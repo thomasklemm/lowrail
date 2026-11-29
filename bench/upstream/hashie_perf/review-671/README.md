@@ -197,6 +197,9 @@ every JIT and with the fix. On ZJIT master the head's time is 0.72 to 0.85 of th
 
 See [draft.md](draft.md). Thomas approves the exact text; both reviewers check it against this record first.
 
+The coordinator decided on 2026-11-29: the draft suggests the `ascii_only?` or `end_with?(suffix)` fix because it is
+measured, has no paragraph on UTF-16 and UTF-32, and goes as a review of type "Comment".
+
 ## Not done
 
 * No Duel run on Ruby master (Duel's jobs run 4.0); master has counters and local readings only.
