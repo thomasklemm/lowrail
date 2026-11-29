@@ -1,0 +1,25 @@
+diff --git a/lib/hashie/mash.rb b/lib/hashie/mash.rb
+index 2014cf7..9b12f0b 100644
+--- a/lib/hashie/mash.rb
++++ b/lib/hashie/mash.rb
+@@ -493,7 +493,7 @@ module Hashie
+     #   mash.prefix_method?(:missing?) # => false
+     def prefix_method?(method_name)
+       method_name = method_name.to_s
+-      SUFFIXES_BY_BYTE.key?(method_name.getbyte(-1)) && key?(method_name.chop)
++      method_name.end_with?(*ALLOWED_SUFFIXES) && key?(method_name.chop)
+     end
+ 
+     # @example Use dynamic assignment, queries, and nested initialization
+diff --git a/spec/hashie/mash_spec.rb b/spec/hashie/mash_spec.rb
+index 1d49e14..2b4b789 100644
+--- a/spec/hashie/mash_spec.rb
++++ b/spec/hashie/mash_spec.rb
+@@ -598,7 +598,6 @@ describe Hashie::Mash do
+       expect(mash["\u540d"]).to eq('closed')
+       expect(mash.public_send("\u524d!")).to be_a(described_class)
+       expect(mash.respond_to?("\u524d_")).to be(true)
+-      expect(mash.prefix_method?("\u540d?")).to be(true)
+     end
+ 
+     it 'reads a key ending in a suffix with brackets' do

@@ -1,0 +1,487 @@
+## ruby 4.0.10 interpreter pass 1 tree 670
+read keys with suffixes                       13.00 objects    4132.1 ns
+read a missing key as a method                 3.00 objects     876.7 ns
+write a new key as a method                    5.00 objects    2078.6 ns
+overwrite a key as a method                    5.00 objects    2248.6 ns
+respond_to? key, suffix, missing               1.00 objects    1315.7 ns
+strict: read a suffixed key                    8.00 objects    2062.8 ns
+Mash.new: a nested JSON response              21.05 objects   59813.8 ns
+Mash#dup: a nested Mash                       20.04 objects   60092.9 ns
+## ruby 4.0.10 interpreter pass 1 tree 671
+read keys with suffixes                       10.00 objects    3512.7 ns
+read a missing key as a method                 3.00 objects     770.8 ns
+write a new key as a method                    4.00 objects    1846.6 ns
+overwrite a key as a method                    4.00 objects    1958.2 ns
+respond_to? key, suffix, missing               0.00 objects     957.2 ns
+strict: read a suffixed key                    6.00 objects    1749.0 ns
+Mash.new: a nested JSON response              21.05 objects   56097.3 ns
+Mash#dup: a nested Mash                       20.04 objects   56597.0 ns
+## ruby 4.0.10 interpreter pass 1 tree 671a
+read keys with suffixes                       10.00 objects    3770.2 ns
+read a missing key as a method                 3.00 objects     763.8 ns
+write a new key as a method                    4.00 objects    1888.2 ns
+overwrite a key as a method                    4.00 objects    2040.8 ns
+respond_to? key, suffix, missing               0.00 objects    1070.9 ns
+strict: read a suffixed key                    6.00 objects    1904.0 ns
+Mash.new: a nested JSON response              21.05 objects   56698.0 ns
+Mash#dup: a nested Mash                       20.04 objects   57454.0 ns
+## ruby 4.0.10 interpreter pass 2 tree 670
+read keys with suffixes                       13.00 objects    4128.7 ns
+read a missing key as a method                 3.00 objects     887.2 ns
+write a new key as a method                    5.00 objects    2129.1 ns
+overwrite a key as a method                    5.00 objects    2300.1 ns
+respond_to? key, suffix, missing               1.00 objects    1267.5 ns
+strict: read a suffixed key                    8.00 objects    2037.5 ns
+Mash.new: a nested JSON response              21.05 objects   59146.9 ns
+Mash#dup: a nested Mash                       20.04 objects   59647.5 ns
+## ruby 4.0.10 interpreter pass 2 tree 671
+read keys with suffixes                       10.00 objects    3522.4 ns
+read a missing key as a method                 3.00 objects     769.7 ns
+write a new key as a method                    4.00 objects    1800.6 ns
+overwrite a key as a method                    4.00 objects    1950.9 ns
+respond_to? key, suffix, missing               0.00 objects     971.3 ns
+strict: read a suffixed key                    6.00 objects    1734.4 ns
+Mash.new: a nested JSON response              21.05 objects   54796.6 ns
+Mash#dup: a nested Mash                       20.04 objects   56024.6 ns
+## ruby 4.0.10 interpreter pass 2 tree 671a
+read keys with suffixes                       10.00 objects    3748.6 ns
+read a missing key as a method                 3.00 objects     767.5 ns
+write a new key as a method                    4.00 objects    1894.0 ns
+overwrite a key as a method                    4.00 objects    2025.5 ns
+respond_to? key, suffix, missing               0.00 objects    1046.1 ns
+strict: read a suffixed key                    6.00 objects    1888.9 ns
+Mash.new: a nested JSON response              21.05 objects   55902.2 ns
+Mash#dup: a nested Mash                       20.04 objects   56735.9 ns
+## ruby 4.0.10 interpreter pass 3 tree 670
+read keys with suffixes                       13.00 objects    4125.2 ns
+read a missing key as a method                 3.00 objects     878.4 ns
+write a new key as a method                    5.00 objects    2110.1 ns
+overwrite a key as a method                    5.00 objects    2306.0 ns
+respond_to? key, suffix, missing               1.00 objects    1274.9 ns
+strict: read a suffixed key                    8.00 objects    2072.1 ns
+Mash.new: a nested JSON response              21.05 objects   59458.4 ns
+Mash#dup: a nested Mash                       20.04 objects   60650.7 ns
+## ruby 4.0.10 interpreter pass 3 tree 671
+read keys with suffixes                       10.00 objects    3515.7 ns
+read a missing key as a method                 3.00 objects     770.2 ns
+write a new key as a method                    4.00 objects    1785.8 ns
+overwrite a key as a method                    4.00 objects    1937.3 ns
+respond_to? key, suffix, missing               0.00 objects     992.2 ns
+strict: read a suffixed key                    6.00 objects    1790.0 ns
+Mash.new: a nested JSON response              21.05 objects   57606.6 ns
+Mash#dup: a nested Mash                       20.04 objects   56146.3 ns
+## ruby 4.0.10 interpreter pass 3 tree 671a
+read keys with suffixes                       10.00 objects    3747.5 ns
+read a missing key as a method                 3.00 objects     760.5 ns
+write a new key as a method                    4.00 objects    1840.4 ns
+overwrite a key as a method                    4.00 objects    2031.0 ns
+respond_to? key, suffix, missing               0.00 objects    1019.4 ns
+strict: read a suffixed key                    6.00 objects    1891.3 ns
+Mash.new: a nested JSON response              21.05 objects   56416.5 ns
+Mash#dup: a nested Mash                       20.04 objects   57352.2 ns
+## ruby 4.0.10 --yjit pass 1 tree 670
+read keys with suffixes                       13.00 objects    2404.2 ns
+read a missing key as a method                 3.00 objects     710.6 ns
+write a new key as a method                    5.00 objects    1111.3 ns
+overwrite a key as a method                    5.00 objects    1243.2 ns
+respond_to? key, suffix, missing               1.00 objects     652.2 ns
+strict: read a suffixed key                    8.00 objects    1101.0 ns
+Mash.new: a nested JSON response              25.05 objects   25496.8 ns
+Mash#dup: a nested Mash                       24.04 objects   26581.8 ns
+## ruby 4.0.10 --yjit pass 1 tree 671
+read keys with suffixes                       10.00 objects    2019.8 ns
+read a missing key as a method                 3.00 objects     530.1 ns
+write a new key as a method                    4.00 objects    1062.8 ns
+overwrite a key as a method                    4.00 objects    1273.0 ns
+respond_to? key, suffix, missing               0.00 objects     540.6 ns
+strict: read a suffixed key                    6.00 objects    1109.3 ns
+Mash.new: a nested JSON response              25.05 objects   23748.6 ns
+Mash#dup: a nested Mash                       24.04 objects   24935.4 ns
+## ruby 4.0.10 --yjit pass 1 tree 671a
+read keys with suffixes                       10.00 objects    2258.4 ns
+read a missing key as a method                 3.00 objects     530.3 ns
+write a new key as a method                    4.00 objects    1114.4 ns
+overwrite a key as a method                    4.00 objects    1319.8 ns
+respond_to? key, suffix, missing               0.00 objects     602.6 ns
+strict: read a suffixed key                    6.00 objects    1276.0 ns
+Mash.new: a nested JSON response              25.05 objects   24209.2 ns
+Mash#dup: a nested Mash                       24.04 objects   25214.3 ns
+## ruby 4.0.10 --yjit pass 2 tree 670
+read keys with suffixes                       13.00 objects    2410.0 ns
+read a missing key as a method                 3.00 objects     746.2 ns
+write a new key as a method                    5.00 objects    1108.2 ns
+overwrite a key as a method                    5.00 objects    1218.2 ns
+respond_to? key, suffix, missing               1.00 objects     654.7 ns
+strict: read a suffixed key                    8.00 objects    1104.5 ns
+Mash.new: a nested JSON response              25.05 objects   26009.9 ns
+Mash#dup: a nested Mash                       24.04 objects   27035.1 ns
+## ruby 4.0.10 --yjit pass 2 tree 671
+read keys with suffixes                       10.00 objects    2015.2 ns
+read a missing key as a method                 3.00 objects     532.9 ns
+write a new key as a method                    4.00 objects    1048.5 ns
+overwrite a key as a method                    4.00 objects    1272.6 ns
+respond_to? key, suffix, missing               0.00 objects     542.6 ns
+strict: read a suffixed key                    6.00 objects    1098.3 ns
+Mash.new: a nested JSON response              25.05 objects   24214.1 ns
+Mash#dup: a nested Mash                       24.04 objects   24853.1 ns
+## ruby 4.0.10 --yjit pass 2 tree 671a
+read keys with suffixes                       10.00 objects    2191.6 ns
+read a missing key as a method                 3.00 objects     556.5 ns
+write a new key as a method                    4.00 objects    1099.9 ns
+overwrite a key as a method                    4.00 objects    1336.2 ns
+respond_to? key, suffix, missing               0.00 objects     607.5 ns
+strict: read a suffixed key                    6.00 objects    1269.4 ns
+Mash.new: a nested JSON response              25.05 objects   24286.3 ns
+Mash#dup: a nested Mash                       24.04 objects   25313.4 ns
+## ruby 4.0.10 --yjit pass 3 tree 670
+read keys with suffixes                       13.00 objects    2384.7 ns
+read a missing key as a method                 3.00 objects     742.7 ns
+write a new key as a method                    5.00 objects    1188.6 ns
+overwrite a key as a method                    5.00 objects    1253.3 ns
+respond_to? key, suffix, missing               1.00 objects     657.9 ns
+strict: read a suffixed key                    8.00 objects    1161.6 ns
+Mash.new: a nested JSON response              25.05 objects   25647.9 ns
+Mash#dup: a nested Mash                       24.04 objects   26673.5 ns
+## ruby 4.0.10 --yjit pass 3 tree 671
+read keys with suffixes                       10.00 objects    2031.2 ns
+read a missing key as a method                 3.00 objects     531.7 ns
+write a new key as a method                    4.00 objects    1071.7 ns
+overwrite a key as a method                    4.00 objects    1282.0 ns
+respond_to? key, suffix, missing               0.00 objects     544.2 ns
+strict: read a suffixed key                    6.00 objects    1104.4 ns
+Mash.new: a nested JSON response              25.05 objects   23712.7 ns
+Mash#dup: a nested Mash                       24.04 objects   24633.2 ns
+## ruby 4.0.10 --yjit pass 3 tree 671a
+read keys with suffixes                       10.00 objects    2182.0 ns
+read a missing key as a method                 3.00 objects     555.9 ns
+write a new key as a method                    4.00 objects    1119.4 ns
+overwrite a key as a method                    4.00 objects    1321.3 ns
+respond_to? key, suffix, missing               0.00 objects     602.9 ns
+strict: read a suffixed key                    6.00 objects    1264.0 ns
+Mash.new: a nested JSON response              25.05 objects   24212.1 ns
+Mash#dup: a nested Mash                       24.04 objects   25499.2 ns
+## ruby 4.0.10 --zjit pass 1 tree 670
+read keys with suffixes                       13.00 objects    3885.7 ns
+read a missing key as a method                 3.00 objects     896.7 ns
+write a new key as a method                    5.00 objects    2272.6 ns
+overwrite a key as a method                    5.00 objects    2440.8 ns
+respond_to? key, suffix, missing               1.00 objects    1416.9 ns
+strict: read a suffixed key                    8.00 objects    2108.1 ns
+Mash.new: a nested JSON response              25.05 objects   57743.3 ns
+Mash#dup: a nested Mash                       24.04 objects   59113.3 ns
+## ruby 4.0.10 --zjit pass 1 tree 671
+read keys with suffixes                       10.00 objects    3319.6 ns
+read a missing key as a method                 3.00 objects     772.5 ns
+write a new key as a method                    4.00 objects    1840.6 ns
+overwrite a key as a method                    4.00 objects    2035.3 ns
+respond_to? key, suffix, missing               0.00 objects    1041.3 ns
+strict: read a suffixed key                    6.00 objects    1775.2 ns
+Mash.new: a nested JSON response              25.05 objects   51988.6 ns
+Mash#dup: a nested Mash                       24.04 objects   53297.7 ns
+## ruby 4.0.10 --zjit pass 1 tree 671a
+read keys with suffixes                       10.00 objects    3464.5 ns
+read a missing key as a method                 3.00 objects     770.5 ns
+write a new key as a method                    4.00 objects    1948.2 ns
+overwrite a key as a method                    4.00 objects    2115.6 ns
+respond_to? key, suffix, missing               0.00 objects    1092.1 ns
+strict: read a suffixed key                    6.00 objects    1908.8 ns
+Mash.new: a nested JSON response              25.05 objects   52843.7 ns
+Mash#dup: a nested Mash                       24.04 objects   53783.5 ns
+## ruby 4.0.10 --zjit pass 2 tree 670
+read keys with suffixes                       13.00 objects    3877.4 ns
+read a missing key as a method                 3.00 objects     869.1 ns
+write a new key as a method                    5.00 objects    2176.0 ns
+overwrite a key as a method                    5.00 objects    2402.7 ns
+respond_to? key, suffix, missing               1.00 objects    1385.8 ns
+strict: read a suffixed key                    8.00 objects    2106.0 ns
+Mash.new: a nested JSON response              25.05 objects   58561.8 ns
+Mash#dup: a nested Mash                       24.04 objects   58756.8 ns
+## ruby 4.0.10 --zjit pass 2 tree 671
+read keys with suffixes                       10.00 objects    3113.8 ns
+read a missing key as a method                 3.00 objects     786.4 ns
+write a new key as a method                    4.00 objects    1837.8 ns
+overwrite a key as a method                    4.00 objects    2007.7 ns
+respond_to? key, suffix, missing               0.00 objects    1034.8 ns
+strict: read a suffixed key                    6.00 objects    1702.4 ns
+Mash.new: a nested JSON response              25.05 objects   52372.2 ns
+Mash#dup: a nested Mash                       24.04 objects   53854.7 ns
+## ruby 4.0.10 --zjit pass 2 tree 671a
+read keys with suffixes                       10.00 objects    3475.4 ns
+read a missing key as a method                 3.00 objects     771.3 ns
+write a new key as a method                    4.00 objects    1909.9 ns
+overwrite a key as a method                    4.00 objects    2105.8 ns
+respond_to? key, suffix, missing               0.00 objects    1113.1 ns
+strict: read a suffixed key                    6.00 objects    1893.0 ns
+Mash.new: a nested JSON response              25.05 objects   53326.0 ns
+Mash#dup: a nested Mash                       24.04 objects   54171.8 ns
+## ruby 4.0.10 --zjit pass 3 tree 670
+read keys with suffixes                       13.00 objects    3943.9 ns
+read a missing key as a method                 3.00 objects     899.0 ns
+write a new key as a method                    5.00 objects    2241.2 ns
+overwrite a key as a method                    5.00 objects    2394.1 ns
+respond_to? key, suffix, missing               1.00 objects    1388.4 ns
+strict: read a suffixed key                    8.00 objects    2112.0 ns
+Mash.new: a nested JSON response              25.05 objects   57594.0 ns
+Mash#dup: a nested Mash                       24.04 objects   58644.9 ns
+## ruby 4.0.10 --zjit pass 3 tree 671
+read keys with suffixes                       10.00 objects    3104.0 ns
+read a missing key as a method                 3.00 objects     773.1 ns
+write a new key as a method                    4.00 objects    1827.7 ns
+overwrite a key as a method                    4.00 objects    2009.5 ns
+respond_to? key, suffix, missing               0.00 objects    1027.4 ns
+strict: read a suffixed key                    6.00 objects    1739.9 ns
+Mash.new: a nested JSON response              25.05 objects   52342.1 ns
+Mash#dup: a nested Mash                       24.04 objects   53324.4 ns
+## ruby 4.0.10 --zjit pass 3 tree 671a
+read keys with suffixes                       10.00 objects    3448.2 ns
+read a missing key as a method                 3.00 objects     784.6 ns
+write a new key as a method                    4.00 objects    1965.4 ns
+overwrite a key as a method                    4.00 objects    2090.1 ns
+respond_to? key, suffix, missing               0.00 objects    1095.6 ns
+strict: read a suffixed key                    6.00 objects    1910.6 ns
+Mash.new: a nested JSON response              25.05 objects   53148.0 ns
+Mash#dup: a nested Mash                       24.04 objects   54135.6 ns
+## ruby master interpreter pass 1 tree 670
+read keys with suffixes                       13.00 objects    3947.7 ns
+read a missing key as a method                 2.00 objects     747.0 ns
+write a new key as a method                    5.00 objects    2137.2 ns
+overwrite a key as a method                    4.00 objects    2099.4 ns
+respond_to? key, suffix, missing               1.00 objects    1163.4 ns
+strict: read a suffixed key                    8.00 objects    1867.6 ns
+Mash.new: a nested JSON response              19.02 objects   61185.2 ns
+Mash#dup: a nested Mash                       18.02 objects   61299.8 ns
+## ruby master interpreter pass 1 tree 671
+read keys with suffixes                       10.00 objects    3240.2 ns
+read a missing key as a method                 2.00 objects     669.1 ns
+write a new key as a method                    4.00 objects    1773.6 ns
+overwrite a key as a method                    3.00 objects    1795.7 ns
+respond_to? key, suffix, missing               0.00 objects     961.1 ns
+strict: read a suffixed key                    6.00 objects    1608.8 ns
+Mash.new: a nested JSON response              19.02 objects   57156.1 ns
+Mash#dup: a nested Mash                       18.02 objects   57918.4 ns
+## ruby master interpreter pass 1 tree 671a
+read keys with suffixes                       10.00 objects    3444.4 ns
+read a missing key as a method                 2.00 objects     656.7 ns
+write a new key as a method                    4.00 objects    1913.2 ns
+overwrite a key as a method                    3.00 objects    1947.1 ns
+respond_to? key, suffix, missing               0.00 objects    1041.6 ns
+strict: read a suffixed key                    6.00 objects    1743.5 ns
+Mash.new: a nested JSON response              19.02 objects   58454.9 ns
+Mash#dup: a nested Mash                       18.02 objects   58077.4 ns
+## ruby master interpreter pass 2 tree 670
+read keys with suffixes                       13.00 objects    3744.4 ns
+read a missing key as a method                 2.00 objects     793.6 ns
+write a new key as a method                    5.00 objects    2114.8 ns
+overwrite a key as a method                    4.00 objects    2083.1 ns
+respond_to? key, suffix, missing               1.00 objects    1224.4 ns
+strict: read a suffixed key                    8.00 objects    1933.6 ns
+Mash.new: a nested JSON response              19.02 objects   63047.8 ns
+Mash#dup: a nested Mash                       18.02 objects   66069.5 ns
+## ruby master interpreter pass 2 tree 671
+read keys with suffixes                       10.00 objects    3403.9 ns
+read a missing key as a method                 2.00 objects     678.9 ns
+write a new key as a method                    4.00 objects    1800.5 ns
+overwrite a key as a method                    3.00 objects    1860.1 ns
+respond_to? key, suffix, missing               0.00 objects     972.3 ns
+strict: read a suffixed key                    6.00 objects    1608.3 ns
+Mash.new: a nested JSON response              19.02 objects   57150.8 ns
+Mash#dup: a nested Mash                       18.02 objects   58015.2 ns
+## ruby master interpreter pass 2 tree 671a
+read keys with suffixes                       10.00 objects    3357.4 ns
+read a missing key as a method                 2.00 objects     674.8 ns
+write a new key as a method                    4.00 objects    1862.1 ns
+overwrite a key as a method                    3.00 objects    1927.8 ns
+respond_to? key, suffix, missing               0.00 objects    1040.2 ns
+strict: read a suffixed key                    6.00 objects    1699.2 ns
+Mash.new: a nested JSON response              19.02 objects   59348.2 ns
+Mash#dup: a nested Mash                       18.02 objects   59393.8 ns
+## ruby master interpreter pass 3 tree 670
+read keys with suffixes                       13.00 objects    3749.8 ns
+read a missing key as a method                 2.00 objects     806.5 ns
+write a new key as a method                    5.00 objects    2114.0 ns
+overwrite a key as a method                    4.00 objects    2112.9 ns
+respond_to? key, suffix, missing               1.00 objects    1162.3 ns
+strict: read a suffixed key                    8.00 objects    1925.5 ns
+Mash.new: a nested JSON response              19.02 objects   61046.3 ns
+Mash#dup: a nested Mash                       18.02 objects   61464.7 ns
+## ruby master interpreter pass 3 tree 671
+read keys with suffixes                       10.00 objects    3232.8 ns
+read a missing key as a method                 2.00 objects     662.2 ns
+write a new key as a method                    4.00 objects    1800.8 ns
+overwrite a key as a method                    3.00 objects    1846.8 ns
+respond_to? key, suffix, missing               0.00 objects     975.5 ns
+strict: read a suffixed key                    6.00 objects    1588.8 ns
+Mash.new: a nested JSON response              19.02 objects   56737.9 ns
+Mash#dup: a nested Mash                       18.02 objects   57546.1 ns
+## ruby master interpreter pass 3 tree 671a
+read keys with suffixes                       10.00 objects    3485.2 ns
+read a missing key as a method                 2.00 objects     660.3 ns
+write a new key as a method                    4.00 objects    1840.5 ns
+overwrite a key as a method                    3.00 objects    1879.6 ns
+respond_to? key, suffix, missing               0.00 objects    1046.2 ns
+strict: read a suffixed key                    6.00 objects    1794.1 ns
+Mash.new: a nested JSON response              19.02 objects   57548.4 ns
+Mash#dup: a nested Mash                       18.02 objects   58241.3 ns
+## ruby master --yjit pass 1 tree 670
+read keys with suffixes                       13.00 objects    2171.9 ns
+read a missing key as a method                 2.00 objects     709.9 ns
+write a new key as a method                    5.00 objects    1329.4 ns
+overwrite a key as a method                    4.00 objects    1263.5 ns
+respond_to? key, suffix, missing               1.00 objects     699.7 ns
+strict: read a suffixed key                    8.00 objects    1030.6 ns
+Mash.new: a nested JSON response              23.02 objects   27718.8 ns
+Mash#dup: a nested Mash                       22.02 objects   28293.7 ns
+## ruby master --yjit pass 1 tree 671
+read keys with suffixes                       10.00 objects    1868.2 ns
+read a missing key as a method                 2.00 objects     470.4 ns
+write a new key as a method                    4.00 objects    1229.0 ns
+overwrite a key as a method                    3.00 objects    1211.6 ns
+respond_to? key, suffix, missing               0.00 objects     615.2 ns
+strict: read a suffixed key                    6.00 objects    1123.8 ns
+Mash.new: a nested JSON response              23.02 objects   25461.0 ns
+Mash#dup: a nested Mash                       22.02 objects   25865.9 ns
+## ruby master --yjit pass 1 tree 671a
+read keys with suffixes                       10.00 objects    2035.3 ns
+read a missing key as a method                 2.00 objects     466.5 ns
+write a new key as a method                    4.00 objects    1330.0 ns
+overwrite a key as a method                    3.00 objects    1295.1 ns
+respond_to? key, suffix, missing               0.00 objects     686.3 ns
+strict: read a suffixed key                    6.00 objects    1257.4 ns
+Mash.new: a nested JSON response              23.02 objects   26711.2 ns
+Mash#dup: a nested Mash                       22.02 objects   27153.2 ns
+## ruby master --yjit pass 2 tree 670
+read keys with suffixes                       13.00 objects    2104.0 ns
+read a missing key as a method                 2.00 objects     638.1 ns
+write a new key as a method                    5.00 objects    1254.9 ns
+overwrite a key as a method                    4.00 objects    1198.8 ns
+respond_to? key, suffix, missing               1.00 objects     666.2 ns
+strict: read a suffixed key                    8.00 objects     987.6 ns
+Mash.new: a nested JSON response              23.02 objects   27053.3 ns
+Mash#dup: a nested Mash                       22.02 objects   27681.9 ns
+## ruby master --yjit pass 2 tree 671
+read keys with suffixes                       10.00 objects    1859.3 ns
+read a missing key as a method                 2.00 objects     463.9 ns
+write a new key as a method                    4.00 objects    1232.2 ns
+overwrite a key as a method                    3.00 objects    1224.2 ns
+respond_to? key, suffix, missing               0.00 objects     598.7 ns
+strict: read a suffixed key                    6.00 objects    1142.3 ns
+Mash.new: a nested JSON response              23.02 objects   25874.5 ns
+Mash#dup: a nested Mash                       22.02 objects   26376.5 ns
+## ruby master --yjit pass 2 tree 671a
+read keys with suffixes                       10.00 objects    2027.0 ns
+read a missing key as a method                 2.00 objects     462.6 ns
+write a new key as a method                    4.00 objects    1348.5 ns
+overwrite a key as a method                    3.00 objects    1289.3 ns
+respond_to? key, suffix, missing               0.00 objects     677.8 ns
+strict: read a suffixed key                    6.00 objects    1282.7 ns
+Mash.new: a nested JSON response              23.02 objects   27760.9 ns
+Mash#dup: a nested Mash                       22.02 objects   27932.4 ns
+## ruby master --yjit pass 3 tree 670
+read keys with suffixes                       13.00 objects    2284.0 ns
+read a missing key as a method                 2.00 objects     778.1 ns
+write a new key as a method                    5.00 objects    1325.0 ns
+overwrite a key as a method                    4.00 objects    1220.8 ns
+respond_to? key, suffix, missing               1.00 objects     682.3 ns
+strict: read a suffixed key                    8.00 objects    1071.2 ns
+Mash.new: a nested JSON response              23.02 objects   28241.2 ns
+Mash#dup: a nested Mash                       22.02 objects   28981.9 ns
+## ruby master --yjit pass 3 tree 671
+read keys with suffixes                       10.00 objects    1923.9 ns
+read a missing key as a method                 2.00 objects     491.9 ns
+write a new key as a method                    4.00 objects    1363.4 ns
+overwrite a key as a method                    3.00 objects    1249.0 ns
+respond_to? key, suffix, missing               0.00 objects     612.5 ns
+strict: read a suffixed key                    6.00 objects    1076.2 ns
+Mash.new: a nested JSON response              23.02 objects   25740.7 ns
+Mash#dup: a nested Mash                       22.02 objects   26131.8 ns
+## ruby master --yjit pass 3 tree 671a
+read keys with suffixes                       10.00 objects    2033.5 ns
+read a missing key as a method                 2.00 objects     459.2 ns
+write a new key as a method                    4.00 objects    1275.8 ns
+overwrite a key as a method                    3.00 objects    1266.0 ns
+respond_to? key, suffix, missing               0.00 objects     657.7 ns
+strict: read a suffixed key                    6.00 objects    1257.2 ns
+Mash.new: a nested JSON response              23.02 objects   26156.8 ns
+Mash#dup: a nested Mash                       22.02 objects   26819.1 ns
+## ruby master --zjit pass 1 tree 670
+read keys with suffixes                       13.00 objects    2246.2 ns
+read a missing key as a method                 2.00 objects     632.7 ns
+write a new key as a method                    5.00 objects    1769.9 ns
+overwrite a key as a method                    4.00 objects    1405.5 ns
+respond_to? key, suffix, missing               1.00 objects     907.5 ns
+strict: read a suffixed key                    8.00 objects    1412.9 ns
+Mash.new: a nested JSON response              19.02 objects   35596.3 ns
+Mash#dup: a nested Mash                       18.02 objects   36632.8 ns
+## ruby master --zjit pass 1 tree 671
+read keys with suffixes                       10.00 objects    1637.0 ns
+read a missing key as a method                 2.00 objects     548.4 ns
+write a new key as a method                    4.00 objects    1362.5 ns
+overwrite a key as a method                    3.00 objects    1097.1 ns
+respond_to? key, suffix, missing               0.00 objects     652.8 ns
+strict: read a suffixed key                    6.00 objects    1084.6 ns
+Mash.new: a nested JSON response              19.02 objects   30090.0 ns
+Mash#dup: a nested Mash                       18.02 objects   31280.1 ns
+## ruby master --zjit pass 1 tree 671a
+read keys with suffixes                       10.00 objects    1863.5 ns
+read a missing key as a method                 2.00 objects     513.2 ns
+write a new key as a method                    4.00 objects    1289.5 ns
+overwrite a key as a method                    3.00 objects    1093.1 ns
+respond_to? key, suffix, missing               0.00 objects     657.8 ns
+strict: read a suffixed key                    6.00 objects    1208.3 ns
+Mash.new: a nested JSON response              19.02 objects   29074.3 ns
+Mash#dup: a nested Mash                       18.02 objects   29780.8 ns
+## ruby master --zjit pass 2 tree 670
+read keys with suffixes                       13.00 objects    2052.4 ns
+read a missing key as a method                 2.00 objects     631.5 ns
+write a new key as a method                    5.00 objects    1546.6 ns
+overwrite a key as a method                    4.00 objects    1344.1 ns
+respond_to? key, suffix, missing               1.00 objects     894.6 ns
+strict: read a suffixed key                    8.00 objects    1336.1 ns
+Mash.new: a nested JSON response              19.02 objects   34551.7 ns
+Mash#dup: a nested Mash                       18.02 objects   35760.5 ns
+## ruby master --zjit pass 2 tree 671
+read keys with suffixes                       10.00 objects    1592.0 ns
+read a missing key as a method                 2.00 objects     510.3 ns
+write a new key as a method                    4.00 objects    1251.3 ns
+overwrite a key as a method                    3.00 objects     999.8 ns
+respond_to? key, suffix, missing               0.00 objects     645.5 ns
+strict: read a suffixed key                    6.00 objects    1099.9 ns
+Mash.new: a nested JSON response              19.02 objects   29095.4 ns
+Mash#dup: a nested Mash                       18.02 objects   29675.4 ns
+## ruby master --zjit pass 2 tree 671a
+read keys with suffixes                       10.00 objects    1711.6 ns
+read a missing key as a method                 2.00 objects     511.2 ns
+write a new key as a method                    4.00 objects    1291.6 ns
+overwrite a key as a method                    3.00 objects    1028.1 ns
+respond_to? key, suffix, missing               0.00 objects     668.3 ns
+strict: read a suffixed key                    6.00 objects    1170.5 ns
+Mash.new: a nested JSON response              19.02 objects   28785.2 ns
+Mash#dup: a nested Mash                       18.02 objects   29734.2 ns
+## ruby master --zjit pass 3 tree 670
+read keys with suffixes                       13.00 objects    2039.8 ns
+read a missing key as a method                 2.00 objects     616.9 ns
+write a new key as a method                    5.00 objects    1543.3 ns
+overwrite a key as a method                    4.00 objects    1334.7 ns
+respond_to? key, suffix, missing               1.00 objects     947.4 ns
+strict: read a suffixed key                    8.00 objects    1361.8 ns
+Mash.new: a nested JSON response              19.02 objects   35087.8 ns
+Mash#dup: a nested Mash                       18.02 objects   36876.3 ns
+## ruby master --zjit pass 3 tree 671
+read keys with suffixes                       10.00 objects    1640.8 ns
+read a missing key as a method                 2.00 objects     510.0 ns
+write a new key as a method                    4.00 objects    1266.0 ns
+overwrite a key as a method                    3.00 objects    1002.3 ns
+respond_to? key, suffix, missing               0.00 objects     609.8 ns
+strict: read a suffixed key                    6.00 objects    1066.9 ns
+Mash.new: a nested JSON response              19.02 objects   28389.6 ns
+Mash#dup: a nested Mash                       18.02 objects   29526.3 ns
+## ruby master --zjit pass 3 tree 671a
+read keys with suffixes                       10.00 objects    1677.3 ns
+read a missing key as a method                 2.00 objects     516.1 ns
+write a new key as a method                    4.00 objects    1296.9 ns
+overwrite a key as a method                    3.00 objects    1048.5 ns
+respond_to? key, suffix, missing               0.00 objects     641.8 ns
+strict: read a suffixed key                    6.00 objects    1197.6 ns
+Mash.new: a nested JSON response              19.02 objects   28821.4 ns
+Mash#dup: a nested Mash                       18.02 objects   29648.4 ns
+finished

@@ -1,0 +1,31 @@
+# Draft review for hashie pull request 671 (not posted)
+
+For Thomas to approve word for word. It would go as one review of type "Comment" on head
+`c6b53fa7f15ad38beb053f3b8d6b00dc1fed5cb9`. Every number is from [README.md](README.md).
+
+---
+
+Compared with #670 on names in every encoding Ruby has (CRuby 3.0 to master and JRuby 10.1), one thing changes. In Shift_JIS/Windows-31J, Big5 and GBK/GB18030 the second byte of a character can be `0x5F`, the byte of `_`, so a name that ends in such a character now gets the `_` suffix:
+
+```ruby
+name = '得点'.encode('Windows-31J') # 点 is the bytes 93 5F
+mash = Hashie::Mash.new('得'.encode('Windows-31J') => 1)
+name.end_with?('_')    # => false
+mash.respond_to?(name) # => false on master, true here
+mash.public_send(name) # => nil on master, 1 here
+```
+
+With StrictKeyAccess the call returns where master raises `KeyError`. 60 characters end in that byte in Windows-31J (点, 雲, 神, ダ), 94 in Big5 (北, 起, 于) and 126 in GBK (開, 確, 達). `?`, `!` and `=` are not affected, and UTF-8 names behave as on master.
+
+`end_with?` checks the character boundary, and a name that is all ASCII doesn't need it:
+
+```ruby
+suffix = SUFFIXES_BY_BYTE[name.getbyte(-1)]
+if suffix && (name.ascii_only? || name.end_with?(suffix))
+```
+
+With that in both helpers the results match #670 in every ASCII-compatible encoding, and the gain stays, under YJIT and ZJIT too. Duel on a fork with #670 as the base (Ruby 4.0.10 on GitHub's runners, CPU time relative to #670, medians of three runs) has reading keys with suffixes at 0.84 for this PR and 0.86 with the check on the interpreter, 0.80 and 0.81 with YJIT, 0.86 and 0.89 with ZJIT. `end_with?(suffix)` without `ascii_only?` gives back about half (0.92, 0.88, 0.93).
+
+The comment above `SUFFIXES_BY_BYTE` and the description say that no byte of a longer character is ASCII, which holds for UTF-8 but not for these encodings. `expect(described_class.new.respond_to?('得点'.encode('Windows-31J'))).to be(false)` would pin it, on JRuby too.
+
+UTF-16 and UTF-32 names raise `Encoding::CompatibilityError` on master, even in `mash[key] = 1`, and mostly don't here. That seems fine to leave.

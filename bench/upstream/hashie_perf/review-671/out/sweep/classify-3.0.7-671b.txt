@@ -1,0 +1,38 @@
+rows 5774642, encodings 94
+behaviour rows that differ: 442183; meta rows that differ: 382080
+  0 rows over 0 names: ASCII-8BIT, CESU-8, CP51932, CP850, CP852, CP855, CP949, EUC-JIS-2004, EUC-JP, EUC-KR, EUC-TW, Emacs-Mule, GB12345, GB1988, GB2312, IBM437, IBM720, IBM737, IBM775, IBM852, IBM855, IBM857, IBM860, IBM861, IBM862, IBM863, IBM864, IBM865, IBM866, IBM869, ISO-8859-1, ISO-8859-10, ISO-8859-11, ISO-8859-13, ISO-8859-14, ISO-8859-15, ISO-8859-16, ISO-8859-2, ISO-8859-3, ISO-8859-4, ISO-8859-5, ISO-8859-6, ISO-8859-7, ISO-8859-8, ISO-8859-9, KOI8-R, KOI8-U, TIS-620, US-ASCII, UTF-8, UTF8-DoCoMo, UTF8-KDDI, UTF8-MAC, UTF8-SoftBank, Windows-1250, Windows-1251, Windows-1252, Windows-1253, Windows-1254, Windows-1255, Windows-1256, Windows-1257, Windows-1258, Windows-874, eucJP-ms, macCentEuro, macCroatian, macCyrillic, macGreek, macIceland, macRoman, macRomania, macThai, macTurkish, macUkraine, other, stateless-ISO-2022-JP, stateless-ISO-2022-JP-KDDI
+  2400 rows over 120 names: MacJapanese, SJIS-DoCoMo, SJIS-KDDI, SJIS-SoftBank, Shift_JIS, Windows-31J
+  3760 rows over 188 names: Big5, Big5-HKSCS, CP950, CP951
+  3775 rows over 189 names: Big5-UAO
+  5040 rows over 252 names: GB18030, GBK
+  50568 rows over 2102 names: UTF-16LE
+  50572 rows over 2098 names: UTF-16BE
+  148872 rows over 6194 names: UTF-32LE
+  148876 rows over 6194 names: UTF-32BE
+kinds (group, operation, base -> head): rows
+  UTF-16/32 | * | raises Encoding::CompatibilityError -> raises ArgumentError: 27024
+  UTF-16/32 | * | raises Encoding::CompatibilityError -> raises Encoding::CompatibilityError: 23160
+  UTF-16/32 | * | raises Encoding::CompatibilityError -> returns: 348704
+  other | define send | returns -> returns: 4329
+  other | keep send(7) | returns -> returns: 4329
+  other | respond_to? | returns -> returns: 4330
+  other | send | returns -> returns: 4330
+  other | send(7) | returns -> returns: 4330
+  other | split | returns -> returns: 4330
+  other | strict respond_to? | returns -> returns: 4329
+  other | strict send | raises KeyError -> returns: 4329
+  other | strict send(7) | raises KeyError -> returns: 4329
+  other | suffix | returns -> returns: 4330
+meta (base -> head): rows
+  [false,S(US-ASCII:55532d4153434949)] -> [true,S(US-ASCII:5554462d38)]: 98066
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-32BE and UTF" -> [true,S(US-ASCII:5554462d38)]: 8276
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-32LE and UTF" -> [true,S(US-ASCII:5554462d38)]: 8220
+  nil -> [true,S(US-ASCII:5554462d38)]: 4330
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-32LE and UTF" -> nil: 4186
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-16BE and UTF" -> [true,S(US-ASCII:5554462d38)]: 4180
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-32BE and UTF" -> nil: 4130
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-16LE and UTF" -> [true,S(US-ASCII:5554462d38)]: 4124
+  [false,S(US-ASCII:4350383530)] -> [true,S(US-ASCII:5554462d38)]: 3117
+  [false,S(US-ASCII:4350383532)] -> [true,S(US-ASCII:5554462d38)]: 3117
+  [false,S(US-ASCII:49424d343337)] -> [true,S(US-ASCII:5554462d38)]: 3117
+  [false,S(US-ASCII:49424d373230)] -> [true,S(US-ASCII:5554462d38)]: 3117

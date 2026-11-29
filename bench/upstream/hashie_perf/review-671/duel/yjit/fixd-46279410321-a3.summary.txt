@@ -1,0 +1,50 @@
+== fixd-46279410321-a3 fc6f39dcb4b9f3cb4df9f5c14e6c7ed4ca39c0e8 success job 2026-11-29T15:46:29Z -> 2026-11-29T15:49:58Z
+  Dash#merge: two properties                         3.9s n=1907   cpu 1.020 [1.016, 1.023] same  allocations 2
+  Dash#to_h: set properties and defaults             3.9s n=784    cpu 1.001 [0.990, 1.011] same  allocations 10
+  Dash.new: String keys with IndifferentAccess       4.1s n=186    cpu 1.001 [0.989, 1.006] same  allocations 32
+  Dash.new: coerced nested Dashes                    4.1s n=152    cpu 1.002 [0.996, 1.006] same  allocations 16
+  Dash.new: coerced properties                       4.0s n=346    cpu 1.001 [0.996, 1.009] same  allocations 7
+  Dash.new: required properties and defaults         4.0s n=564    cpu 0.991 [0.987, 0.996] same  allocations 3
+  Dash: read and write properties                    4.1s n=2163   cpu 0.988 [0.982, 0.996] same  allocations 0
+  DeepFind and DeepFetch: nested keys                4.4s n=92     cpu 0.979 [0.977, 0.982] same  allocations 105
+  DeepFind: every match in 50 nested JSON responses   4.1s n=4      cpu 0.983 [0.980, 0.986] same  allocations 2060
+  IndifferentAccess#merge!: one key into a nested JSON response   3.8s n=1547   cpu 0.996 [0.993, 0.999] same  allocations 2
+  IndifferentAccess#merge: one key into a nested JSON response   4.0s n=889    cpu 1.000 [0.996, 1.005] same  allocations 4
+  IndifferentAccess: new from a nested JSON response   5.1s n=26     cpu 1.002 [0.999, 1.006] same  allocations 252
+  IndifferentAccess: read String and Symbol keys     3.8s n=960    cpu 1.016 [1.009, 1.024] same  allocations 1
+  IndifferentAccess: write String and Symbol keys    3.9s n=1205   cpu 1.032 [1.026, 1.038] same  allocations 0
+  KeepOriginalKeys: read String keys as methods      3.8s n=637    cpu 1.012 [1.000, 1.022] same  allocations 5
+  KeepOriginalKeys: read Symbol keys as methods      4.0s n=1228   cpu 0.962 [0.949, 0.971] same  allocations 5
+  Mash#deep_merge: a nested update                   4.2s n=44     cpu 0.945 [0.942, 0.948] faster  allocations 31.55
+  Mash#dup: a nested Mash                            4.4s n=56     cpu 0.924 [0.920, 0.927] faster  allocations 24.43
+  Mash#to_hash: 50 nested Mashes                     4.2s n=4      cpu 1.036 [1.031, 1.042] same  allocations 503
+  Mash#to_hash: a nested Mash                        4.0s n=164    cpu 1.036 [1.027, 1.045] same  allocations 10
+  Mash#to_hash: a nested Mash with Symbol keys       3.8s n=121    cpu 1.007 [1.001, 1.014] same  allocations 10.2
+  Mash#to_json: a nested Mash                        3.9s n=133    cpu 1.028 [1.022, 1.034] same  allocations 14
+  Mash.new: 50 nested JSON responses                 4.3s n=1      cpu 0.922 [0.919, 0.925] faster  allocations 1279
+  Mash.new: a flat Hash                              4.0s n=1197   cpu 0.926 [0.924, 0.929] faster  allocations 3
+  Mash.new: a nested JSON response                   4.3s n=48     cpu 0.924 [0.921, 0.926] faster  allocations 25.5
+  Mash: fetch, key? and values_at                    3.8s n=1850   cpu 1.014 [1.009, 1.018] same  allocations 4
+  Mash: overwrite a key as a method                  3.9s n=758    cpu 0.908 [0.906, 0.911] faster  allocations 5→4
+  Mash: read a missing key as a method               4.0s n=1716   cpu 0.809 [0.807, 0.811] faster  allocations 3
+  Mash: read keys as methods                         3.9s n=865    cpu 1.008 [1.002, 1.014] same  allocations 5
+  Mash: read keys given as Symbols as methods        3.9s n=1044   cpu 1.005 [1.001, 1.011] same  allocations 5
+  Mash: read keys with [] and dig                    3.9s n=1684   cpu 1.035 [1.030, 1.040] same  allocations 4
+  Mash: read keys with suffixes                      4.0s n=477    cpu 0.864 [0.861, 0.867] faster  allocations 13→10
+  Mash: respond_to? a key, a suffix and a missing name   3.9s n=1514   cpu 0.866 [0.863, 0.868] faster  allocations 1→0
+  Mash: slice, except and select                     4.2s n=56     cpu 0.916 [0.913, 0.920] faster  allocations 16.43
+  Mash: write a nested Hash as a method              3.9s n=188    cpu 0.909 [0.905, 0.914] faster  allocations 7.032→6.032
+  Mash: write new keys as methods                    4.1s n=960    cpu 0.826 [0.824, 0.829] faster  allocations 4→3
+  PermissiveRespondTo: Mash.new                      3.9s n=628    cpu 0.999 [0.997, 1.000] same  allocations 3
+  PermissiveRespondTo: include in a Mash subclass    4.2s n=74     cpu 1.001 [0.998, 1.004] same  allocations 15
+  PermissiveRespondTo: overwrite a key as a method   3.9s n=549    cpu 0.922 [0.920, 0.924] faster  allocations 4→3
+  PermissiveRespondTo: write a new key as a method   4.1s n=551    cpu 0.915 [0.913, 0.916] faster  allocations 4→3
+  Rash: look up a String by Regexp                   3.9s n=692    cpu 1.011 [1.007, 1.015] same  allocations 7
+  Rash: look up a number by Range                    4.1s n=1134   cpu 1.007 [1.003, 1.012] same  allocations 5
+  StringifyKeys: a nested JSON response              5.4s n=84     cpu 1.002 [0.999, 1.006] same  allocations 57
+  SymbolizeKeys: a nested JSON response              4.6s n=73     cpu 0.993 [0.990, 0.997] same  allocations 33.25
+  Trash.new: renamed and transformed properties      4.1s n=520    cpu 0.984 [0.979, 0.992] same  allocations 4
+45 benchmarks in 189s: 0 regressed, 0 errors, 0 with a timing too close to the limit to settle
+Comparing 45 benchmarks, 1 at a time: baseline /home/runner/work/hashie/.47702 against candidate /home/runner/work/hashie/hashie (slower: a 99.0% interval above 1.02, over 24 worker processes of each version)
+across the board: cpu 0.992 [0.990, 0.995] same (limit 1.0125, 45 benchmarks)
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]

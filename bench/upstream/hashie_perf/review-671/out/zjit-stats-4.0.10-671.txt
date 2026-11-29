@@ -1,0 +1,111 @@
+***ZJIT: Printing ZJIT statistics on exit***
+Top-20 not inlined C methods (100.0% of total 2,400,911):
+  Hashie::Mash#regular_reader: 999,913 (41.6%)
+            Hash#default_proc: 599,971 (25.0%)
+           Kernel#respond_to?: 599,913 (25.0%)
+                   Array#any?: 200,035 ( 8.3%)
+             Numeric#nonzero?:     277 ( 0.0%)
+                Regexp#match?:     139 ( 0.0%)
+                  Array#fetch:     101 ( 0.0%)
+                String#chomp!:      75 ( 0.0%)
+                 String#split:      75 ( 0.0%)
+                   File.file?:      67 ( 0.0%)
+                     String#+:      67 ( 0.0%)
+                    String#[]:      57 ( 0.0%)
+        String#delete_prefix!:      57 ( 0.0%)
+           String#start_with?:      57 ( 0.0%)
+                    String#-@:      57 ( 0.0%)
+                  String#to_i:      45 ( 0.0%)
+          Kernel#instance_of?:       2 ( 0.0%)
+                    Array.new:       1 ( 0.0%)
+             String#end_with?:       1 ( 0.0%)
+             File.expand_path:       1 ( 0.0%)
+Top-20 calls to C functions from JIT code (100.0% of total 26,206,010):
+          rb_vm_opt_send_without_block: 15,800,623 (60.3%)
+                     rb_vm_invokesuper:  3,200,083 (12.2%)
+                     rb_obj_is_kind_of:  2,400,085 ( 9.2%)
+                                 _bi28:  1,199,978 ( 4.6%)
+           Hashie::Mash#regular_reader:    999,913 ( 3.8%)
+                     Hash#default_proc:    599,971 ( 2.3%)
+                    Kernel#respond_to?:    599,913 ( 2.3%)
+        rb_ivar_get_at_no_ractor_check:    400,129 ( 1.5%)
+                            Module#===:    400,015 ( 1.5%)
+                          rb_obj_alloc:    200,001 ( 0.8%)
+             rb_vm_setinstancevariable:    199,975 ( 0.8%)
+                            Array#any?:    199,975 ( 0.8%)
+                             String#==:        834 ( 0.0%)
+  rb_zjit_writebarrier_check_immediate:        639 ( 0.0%)
+                                 _bi12:        430 ( 0.0%)
+                           rb_gvar_get:        286 ( 0.0%)
+                                _bi290:        277 ( 0.0%)
+                      Numeric#nonzero?:        277 ( 0.0%)
+                       rb_vm_env_write:        231 ( 0.0%)
+                           io_readline:        229 ( 0.0%)
+Top-1 not optimized method types for send (100.0% of total 57):
+  iseq: 57 (100.0%)
+Top-1 not optimized method types for send_without_block (100.0% of total 1,399,797):
+  null: 1,399,797 (100.0%)
+Top-2 instructions with uncategorized fallback reason (100.0% of total 3,200,151):
+  invokesuper: 3,200,083 (100.0%)
+  invokeblock:        68 ( 0.0%)
+Top-8 send fallback reasons (100.0% of total 19,000,888):
+                send_without_block_polymorphic: 13,800,564 (72.6%)
+                                 uncategorized:  3,200,151 (16.8%)
+  send_without_block_not_optimized_method_type:  1,399,797 ( 7.4%)
+                send_without_block_no_profiles:    400,003 ( 2.1%)
+                  one_or_more_complex_arg_pass:    200,201 ( 1.1%)
+       send_without_block_cfunc_array_variadic:         58 ( 0.0%)
+                send_not_optimized_method_type:         57 ( 0.0%)
+                      obj_to_string_not_string:         57 ( 0.0%)
+Top-1 setivar fallback reasons (100.0% of total 199,975):
+  not_t_object: 199,975 (100.0%)
+Top-1 getivar fallback reasons (100.0% of total 87):
+  not_monomorphic: 87 (100.0%)
+Top-1 invokeblock handler (100.0% of total 68):
+  monomorphic_iseq: 68 (100.0%)
+Top-3 popular complex argument-parameter features not optimized (100.0% of total 200,201):
+      param_block: 199,973 (99.9%)
+     param_kw_opt:     171 ( 0.1%)
+  caller_blockarg:      57 ( 0.0%)
+Top-1 unhandled YARV insns (100.0% of total 199,975):
+  getblockparam: 199,975 (100.0%)
+Top-7 side exit reasons (100.0% of total 2,999,959):
+                   guard_type_failure: 1,200,019 (40.0%)
+             guard_greater_eq_failure: 1,199,978 (40.0%)
+  block_param_proxy_not_iseq_or_ifunc:   399,974 (13.3%)
+                  unhandled_yarv_insn:   199,975 ( 6.7%)
+           block_param_proxy_modified:         9 ( 0.0%)
+                  guard_shape_failure:         3 ( 0.0%)
+                            interrupt:         1 ( 0.0%)
+                             send_count: 33,406,315
+                     dynamic_send_count: 19,000,888 (56.9%)
+                   optimized_send_count: 14,405,427 (43.1%)
+                  dynamic_setivar_count:    199,975 ( 0.6%)
+                  dynamic_getivar_count:         87 ( 0.0%)
+              dynamic_definedivar_count:          0 ( 0.0%)
+              iseq_optimized_send_count:  4,601,961 (13.8%)
+      inline_cfunc_optimized_send_count:  6,202,088 (18.6%)
+       inline_iseq_optimized_send_count:  1,200,467 ( 3.6%)
+non_variadic_cfunc_optimized_send_count:  1,600,411 ( 4.8%)
+    variadic_cfunc_optimized_send_count:    800,500 ( 2.4%)
+compiled_iseq_count:                                     68
+failed_iseq_count:                                        0
+compile_time:                                          38ms
+profile_time:                                           0ms
+gc_time:                                                0ms
+invalidation_time:                                      0ms
+vm_write_pc_count:                               27,605,576
+vm_write_sp_count:                               27,605,576
+vm_write_locals_count:                           26,404,606
+vm_write_stack_count:                            26,404,606
+vm_write_to_parent_iseq_local_count:                    102
+vm_read_from_parent_iseq_local_count:                   502
+guard_type_count:                                15,409,123
+guard_type_exit_ratio:                                 7.8%
+guard_shape_count:                                  404,351
+guard_shape_exit_ratio:                                0.0%
+code_region_bytes:                                  184,320
+zjit_alloc_bytes:                                   664,747
+total_mem_bytes:                                    849,067
+side_exit_count:                                  2,999,959
+zjit_insn_count:                                139,835,783

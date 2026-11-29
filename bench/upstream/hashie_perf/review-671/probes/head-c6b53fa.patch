@@ -1,0 +1,80 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0b3615c..2487fdb 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -27,6 +27,7 @@ Any violations of this scheme are considered to be bugs.
+ * [#663](https://github.com/hashie/hashie/pull/663): Duel comments on a pull request with its report when the benchmarks pass too - [@thomasklemm](https://github.com/thomasklemm).
+ * [#664](https://github.com/hashie/hashie/pull/664): Avoid creating comments for empty Danger reports - [@thomasklemm](https://github.com/thomasklemm).
+ * [#670](https://github.com/hashie/hashie/pull/670): Convert only the merged keys in `IndifferentAccess#merge` and `#merge!`, not every key of the receiver - [@dblock](https://github.com/dblock).
++* [#671](https://github.com/hashie/hashie/pull/671): Find a Mash method's suffix from the last byte of its name - [@dblock](https://github.com/dblock).
+ * Your contribution here.
+ 
+ ### Deprecated
+diff --git a/lib/hashie/mash.rb b/lib/hashie/mash.rb
+index 1d46a64..9b12f0b 100644
+--- a/lib/hashie/mash.rb
++++ b/lib/hashie/mash.rb
+@@ -72,6 +72,12 @@ module Hashie
+ 
+     ALLOWED_SUFFIXES = %w[? ! = _].freeze
+ 
++    # Each allowed suffix by its byte. A method name's last byte is enough
++    # to find its suffix, as every suffix is one ASCII character, and no
++    # byte of a character longer than one byte is ASCII.
++    SUFFIXES_BY_BYTE = ALLOWED_SUFFIXES.to_h { |suffix| [suffix.ord, suffix] }.freeze
++    private_constant :SUFFIXES_BY_BYTE
++
+     # Loads YAML without evaluating ERB. Pass YamlErbParser explicitly to
+     # evaluate templates from trusted files.
+     #
+@@ -585,8 +591,9 @@ module Hashie
+ 
+     def _method_name_and_suffix(method_name)
+       name = method_name.is_a?(Symbol) ? method_name.name : method_name.to_s
+-      if name.end_with?(*ALLOWED_SUFFIXES)
+-        [name[0..-2], name[-1]]
++      suffix = SUFFIXES_BY_BYTE[name.getbyte(-1)]
++      if suffix
++        [name[0..-2], suffix]
+       else
+         [method_name.is_a?(Symbol) ? method_name.to_s : name, nil]
+       end
+@@ -594,7 +601,7 @@ module Hashie
+ 
+     def _method_suffix(method_name)
+       method_name = method_name.is_a?(Symbol) ? method_name.name : method_name.to_s
+-      method_name[-1] if method_name.end_with?(*ALLOWED_SUFFIXES)
++      SUFFIXES_BY_BYTE[method_name.getbyte(-1)]
+     end
+ 
+     protected
+diff --git a/spec/hashie/mash_spec.rb b/spec/hashie/mash_spec.rb
+index 90eddf8..2b4b789 100644
+--- a/spec/hashie/mash_spec.rb
++++ b/spec/hashie/mash_spec.rb
+@@ -586,6 +586,25 @@ describe Hashie::Mash do
+     end
+   end
+ 
++  describe 'method suffixes on names with characters longer than one byte' do
++    subject(:mash) { described_class.new("\u540d" => 'open', "\u524d?" => 'key') }
++
++    # JRuby 10.1 raises `EncodingError` turning such a name ending in a
++    # suffix into a Symbol, before the Mash is called.
++    it 'reads, asks about and writes such keys as methods', if: RUBY_ENGINE == 'ruby' do
++      expect(mash.public_send("\u540d")).to eq('open')
++      expect(mash.public_send("\u540d?")).to be(true)
++      mash.public_send("\u540d=", 'closed')
++      expect(mash["\u540d"]).to eq('closed')
++      expect(mash.public_send("\u524d!")).to be_a(described_class)
++      expect(mash.respond_to?("\u524d_")).to be(true)
++    end
++
++    it 'reads a key ending in a suffix with brackets' do
++      expect(mash["\u524d?"]).to eq('key')
++    end
++  end
++
+   describe '#respond_to?' do
+     subject do
+       described_class.new(abc: 'def')

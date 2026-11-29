@@ -1,0 +1,10 @@
+== master
+670:  send_count: 49,004,865; dynamic_send_count: 3,599,809 ; caller_splat_optimized: 0 ;side_exit_count: 95;zjit_insn_count: 198,630,401
+671:  send_count: 49,804,909; dynamic_send_count: 1,599,832 ; caller_splat_optimized: 0 ;side_exit_count: 85;zjit_insn_count: 199,030,547
+671a:  send_count: 51,004,842; dynamic_send_count: 1,599,832 ; caller_splat_optimized: 0 ;side_exit_count: 95;zjit_insn_count: 207,030,272
+671c:  send_count: 52,204,812; dynamic_send_count: 1,599,832 ; caller_splat_optimized: 0 ;side_exit_count: 95;zjit_insn_count: 208,230,237
+== 4.0.10
+670:  caller_splat: 1,199,978 ; send_count: 42,006,230; dynamic_send_count: 24,200,717 ;side_exit_count: 1,799,982;zjit_insn_count: 177,435,453
+671:  guard_greater_eq_failure: 1,199,978 ; send_count: 33,406,315; dynamic_send_count: 19,000,888 ;side_exit_count: 2,999,959;zjit_insn_count: 139,835,783
+671a:  guard_greater_eq_failure: 1,199,978 ; send_count: 33,406,315; dynamic_send_count: 19,000,888 ;side_exit_count: 2,999,959;zjit_insn_count: 139,835,783
+671c:  guard_greater_eq_failure: 1,199,978 ; send_count: 33,406,315; dynamic_send_count: 19,000,888 ;side_exit_count: 2,999,959;zjit_insn_count: 139,835,783

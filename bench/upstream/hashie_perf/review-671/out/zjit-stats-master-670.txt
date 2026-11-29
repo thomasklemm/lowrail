@@ -1,0 +1,145 @@
+***ZJIT: Printing ZJIT statistics on exit***
+Top-20 not inlined C methods (100.0% of total 12,201,022):
+                   String#===: 2,999,850 (24.6%)
+                    Hash#key?: 2,800,010 (22.9%)
+                    String#[]: 2,199,999 (18.0%)
+  Hashie::Mash#regular_reader:   999,954 ( 8.2%)
+           Kernel#respond_to?:   999,919 ( 8.2%)
+            Hash#default_proc:   599,980 ( 4.9%)
+   Kernel#respond_to_missing?:   400,006 ( 3.3%)
+  Hashie::Mash#regular_writer:   399,978 ( 3.3%)
+    Hashie::Mash#regular_key?:   399,958 ( 3.3%)
+                   Array#any?:   200,033 ( 1.6%)
+                     Hash.new:   199,971 ( 1.6%)
+             Numeric#nonzero?:       260 ( 0.0%)
+                   String#<=>:       260 ( 0.0%)
+                Regexp#match?:       174 ( 0.0%)
+        String#delete_prefix!:       106 ( 0.0%)
+                  Array#fetch:        81 ( 0.0%)
+                String#chomp!:        68 ( 0.0%)
+                 String#split:        68 ( 0.0%)
+                     String#+:        58 ( 0.0%)
+                   File.file?:        58 ( 0.0%)
+Top-20 calls to C functions from JIT code (99.9% of total 24,833,972):
+                         _bi13: 5,199,979 (20.9%)
+  rb_vm_opt_send_without_block: 3,399,776 (13.7%)
+                    String#===: 2,999,850 (12.1%)
+                     Hash#key?: 2,800,010 (11.3%)
+                     String#[]: 2,199,999 ( 8.9%)
+             rb_vm_splat_array: 1,999,977 ( 8.1%)
+   Hashie::Mash#regular_reader:   999,954 ( 4.0%)
+            Kernel#respond_to?:   999,919 ( 4.0%)
+             rb_obj_is_kind_of:   800,030 ( 3.2%)
+             Hash#default_proc:   599,980 ( 2.4%)
+                 rb_str_intern:   400,006 ( 1.6%)
+    Kernel#respond_to_missing?:   400,006 ( 1.6%)
+   Hashie::Mash#regular_writer:   399,978 ( 1.6%)
+     Hashie::Mash#regular_key?:   399,958 ( 1.6%)
+                    Array#any?:   200,033 ( 0.8%)
+     rb_vm_setinstancevariable:   199,979 ( 0.8%)
+                  rb_hash_init:   199,975 ( 0.8%)
+             rb_vm_invokesuper:   199,975 ( 0.8%)
+           rb_vm_bh_to_procval:   199,975 ( 0.8%)
+                      Hash.new:   199,971 ( 0.8%)
+Top-20 most called JIT functions (100.0% of total 10,003,477):
+                                         key?@/home/user/w/hashie-670/lib/hashie/mash.rb:343: 1,400,027 (14.0%)
+                               method_missing@/home/user/w/hashie-670/lib/hashie/mash.rb:501: 1,399,942 (14.0%)
+                      _method_name_and_suffix@/home/user/w/hashie-670/lib/hashie/mash.rb:587: 1,199,971 (12.0%)
+                          respond_to_missing?@/home/user/w/hashie-670/lib/hashie/mash.rb:473: 1,000,009 (10.0%)
+                                  convert_key@/home/user/w/hashie-670/lib/hashie/mash.rb:605:   800,086 ( 8.0%)
+                               _method_suffix@/home/user/w/hashie-670/lib/hashie/mash.rb:596:   800,006 ( 8.0%)
+                                custom_reader@/home/user/w/hashie-670/lib/hashie/mash.rb:189:   599,980 ( 6.0%)
+                                convert_value@/home/user/w/hashie-670/lib/hashie/mash.rb:610:   400,015 ( 4.0%)
+                              _log_collision?@/home/user/w/hashie-670/lib/hashie/mash.rb:644:   400,006 ( 4.0%)
+                                custom_writer@/home/user/w/hashie-670/lib/hashie/mash.rb:204:   400,006 ( 4.0%)
+                              assign_property@/home/user/w/hashie-670/lib/hashie/mash.rb:431:   399,986 ( 4.0%)
+                             underbang_reader@/home/user/w/hashie-670/lib/hashie/mash.rb:242:   199,990 ( 2.0%)
+  disable_warnings?@/home/user/w/hashie-670/lib/hashie/extensions/key_conflict_warning.rb:56:   199,984 ( 2.0%)
+                          initializing_reader@/home/user/w/hashie-670/lib/hashie/mash.rb:229:   199,984 ( 2.0%)
+                                                               initialize@<internal:hash>:37:   199,975 ( 2.0%)
+                                   initialize@/home/user/w/hashie-670/lib/hashie/mash.rb:138:   199,975 ( 2.0%)
+               block in <main>@bench/upstream/hashie_perf/review-671/probes/zjit_stats.rb:12:   199,971 ( 2.0%)
+         data@/home/user/w/rubies/master/lib/ruby/4.1.0+7/rubygems/stub_specification.rb:114:       989 ( 0.0%)
+         name@/home/user/w/rubies/master/lib/ruby/4.1.0+7/rubygems/stub_specification.rb:173:       670 ( 0.0%)
+                                                                zero?@<internal:numeric>:290:       264 ( 0.0%)
+Top-1 not optimized method types for send (100.0% of total 1,399,797):
+  null: 1,399,797 (100.0%)
+Top-5 send fallback reasons (100.0% of total 3,599,809):
+    one_or_more_complex_arg_pass: 2,000,031 (55.6%)
+  send_not_optimized_method_type: 1,399,797 (38.9%)
+         super_complex_args_pass:   199,975 ( 5.6%)
+     invokeblock_not_specialized:         4 ( 0.0%)
+       send_polymorphic_fallback:         2 ( 0.0%)
+Top-1 setivar fallback reasons (100.0% of total 199,979):
+  not_t_object: 199,979 (100.0%)
+Top-2 HIR-level inlining rejection reasons (100.0% of total 69):
+  budget_exceeded: 45 (65.2%)
+        too_large: 24 (34.8%)
+Top-7 side exit reasons (100.0% of total 95):
+  function_stub_not_profiled: 46 (48.4%)
+             no_profile_send: 23 (24.2%)
+         guard_shape_failure: 12 (12.6%)
+   invoke_block_iseq_changed:  5 ( 5.3%)
+          no_profile_getivar:  5 ( 5.3%)
+          guard_type_failure:  3 ( 3.2%)
+                   interrupt:  1 ( 1.1%)
+                             send_count: 49,004,865
+                     dynamic_send_count:  3,599,809 ( 7.3%)
+                   optimized_send_count: 45,405,056 (92.7%)
+              iseq_optimized_send_count:  7,001,807 (14.3%)
+      inline_cfunc_optimized_send_count: 15,001,747 (30.6%)
+       inline_iseq_optimized_send_count: 11,200,451 (22.9%)
+                    inline_method_count:         28 ( 0.0%)
+      inline_block_optimized_send_count:         29 ( 0.0%)
+                     inline_block_count:          5 ( 0.0%)
+               empty_inline_frame_count:          0 ( 0.0%)
+non_variadic_cfunc_optimized_send_count:  8,600,561 (17.6%)
+    variadic_cfunc_optimized_send_count:  3,600,461 ( 7.3%)
+                 caller_splat_optimized:          0 ( 0.0%)
+dynamic_setivar_count:                                             199,979
+dynamic_getivar_count:                                                   0
+dynamic_definedivar_count:                                               0
+compiled_iseq_count:                                                    59
+compiled_side_exit_count:                                            1,051
+failed_iseq_count:                                                       0
+compile_time:                                                         33ms
+compile_side_exit_time:                                                2ms
+compile_side_exit_time_ratio:                                         6.7%
+compile_hir_time:                                                     10ms
+compile_hir_build_time:                                                3ms
+compile_hir_strength_reduce_time:                                      2ms
+compile_hir_inline_methods_time:                                       0ms
+compile_hir_remove_trivial_block_params_time:                          0ms
+compile_hir_optimize_load_store_time:                                  0ms
+compile_hir_canonicalize_time:                                         1ms
+compile_hir_fold_constants_time:                                       0ms
+compile_hir_clean_cfg_time:                                            0ms
+compile_hir_remove_redundant_patch_points_time:                        0ms
+compile_hir_remove_duplicate_check_interrupts_time:                    0ms
+compile_hir_eliminate_empty_inline_frames_time:                        0ms
+compile_hir_eliminate_dead_code_time:                                  0ms
+compile_lir_time:                                                     20ms
+profile_time:                                                          0ms
+gc_time:                                                               0ms
+invalidation_time:                                                     0ms
+vm_write_jit_frame_count:                                       36,035,698
+vm_write_sp_count:                                              36,035,698
+vm_write_stack_count:                                           15,800,835
+vm_write_to_parent_iseq_local_count:                                    82
+guard_type_count:                                               12,404,589
+guard_type_exit_ratio:                                                0.0%
+guard_shape_count:                                                 402,055
+guard_shape_exit_ratio:                                               0.0%
+load_field_count:                                               16,809,412
+store_field_count:                                               1,002,746
+throw_count:                                                             0
+side_exit_size_bytes:                                               71,098
+side_exit_size_ratio:                                                39.4%
+jit_frame_heap_bytes:                                                    0
+jit_frame_region_bytes:                                             49,152
+code_region_bytes:                                                 180,224
+zjit_alloc_bytes:                                                  223,188
+total_mem_bytes:                                                   452,564
+total_native_stack_bytes:                                                0
+side_exit_count:                                                        95
+zjit_insn_count:                                               198,630,401

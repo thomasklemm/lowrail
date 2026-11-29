@@ -1,0 +1,12 @@
+suffix of :a? is frozen, encoding: [true, #<Encoding:UTF-8>]
+suffix of "a?" is frozen, encoding: [true, #<Encoding:UTF-8>]
+same object on two calls: true
+a caller appends to the suffix: FrozenError: can't modify frozen String: "="
+suffix == and case with a US-ASCII literal: [true, true]
+SUFFIXES_BY_BYTE is private: NameError: private constant Hashie::Mash::SUFFIXES_BY_BYTE referenced
+SUFFIXES_BY_BYTE shareable: true
+ALLOWED_SUFFIXES shareable: true
+in a Ractor: a?, a=, respond_to?, strict: [true, 2, true, Hashie::Mash, true]
+a subclass with its own ALLOWED_SUFFIXES: a_, a?: [#<Class:0x>, false]
+a subclass overriding _method_suffix: respond_to?(:a_), (:a?): [false, true]
+after replacing ALLOWED_SUFFIXES without _: a_, respond_to?(:a_), prefix_method?: [1, true, false]
