@@ -190,12 +190,16 @@ every JIT and with the fix. On ZJIT master the head's time is 0.72 to 0.85 of th
 * **Astra** (`T-01a22631-74dc-7570-9aeb-54fb782fa174`), independent pass without this record: **request changes** on
   `c6b53fa`, the same finding with its own repro (`"x\x83\x5f"` in Windows-31J reads the key `x`), on CRuby 3.0.7 to
   master and JRuby 10.1.0.0 and 10.1.3.0. Record: [astra.md](astra.md).
-* **thermos-sol** (`T-01a22631-66d1-7451-818c-5ab703764ee5`): first answered an earlier task; the brief was sent
-  again in full. At 15:54 UTC its pass was still running and nothing of it is recorded; `thermos-sol.md` holds it
-  when it arrives.
-* Astra approved the draft text `2697e71c…` (its astra.md, Draft text) and noted that its character counts are of
-  byte sequences Ruby accepts, not of mapped characters. The text was changed to give no counts and went back to
-  Astra. thermos-sol has not answered on the text.
+* **thermos-sol** (`T-01a22631-66d1-7451-818c-5ab703764ee5`), independent pass: **request changes** on `c6b53fa`,
+  the same finding with its own repro (`"stem\x81_"` in Windows-31J reads the key `stem`), on CRuby 3.0 to master and
+  JRuby 10.1.3. Its own check of the suggested fix: no difference from the base in 1,066,508 comparisons per Ruby
+  over the 90 ASCII-compatible encodings (3.0.7, 3.4.6, 4.0.10, master; 1,064,756 on JRuby). Record:
+  [thermos-sol.md](thermos-sol.md).
+* **Both approved the draft's exact text**, SHA-256 `2da568d7d51ed8669dbc011fc27d2c0fe6a30ddca6aae3be4f1d117365f9fea7`,
+  unchanged, as a review of type "Comment" on `c6b53fa`: Astra in astra.md (Draft text), thermos-sol in
+  thermos-sol.md (Exact draft audit). Astra first approved `2697e71c…` and noted that its character counts were of
+  byte sequences Ruby accepts, not of mapped characters; the text then lost the counts and both approved that
+  version. Both approve the text, not the pull request's head. Thomas has not approved it yet; nothing is posted.
 
 ## Draft review text (not posted)
 
