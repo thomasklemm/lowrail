@@ -6,8 +6,9 @@ gate. All timing is from GitHub's runners (Ruby 4.0.10), none local.
 
 ## The change
 
-Branch `thomasklemm/duel-interpreter` on thomasklemm/hashie, head `fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22`, one
-commit on hashie master `18fe785` ([patch](head-fae2b1b.patch)). The fork test and both first reviews used
+Branch `thomasklemm/duel-interpreter` on thomasklemm/hashie, head `a8c0ce3b1b1bae0f067e8d91d682964a000a5eff`, one
+commit on hashie master `18fe785` ([patch](head-a8c0ce3.patch)). `fae2b1b` ([patch](head-fae2b1b.patch)) was the same
+commit with number 666, which both reviewers approved before sferik's PR took that number. The fork test and both first reviews used
 `0acff0d13bb77c7f5f4d9e109a304c3854e261d6` on master `f608fb1` ([patch](head-0acff0d.patch)); the rebase after HD3
 merged changed only the CHANGELOG line's number. Master `18fe785` adds `c.comment = :results`, which the fork test's
 base already had.
@@ -16,8 +17,8 @@ base already had.
   `{ jit: yjit, report: YJIT }` and `{ jit: zjit, report: ZJIT }`; the job's name and the `report` input come from
   `matrix.entry.report` instead of `matrix.entry.jit`.
 * `CONTRIBUTING.md`: "once under YJIT and once under ZJIT" becomes "once each with the interpreter, YJIT and ZJIT".
-* A CHANGELOG line for #666: #665, assumed when it was built, went to an issue sferik opened at 12:24 UTC. To
-  recheck right before opening.
+* A CHANGELOG line for #667: #665, assumed when it was built, went to an issue sferik opened at 12:24 UTC, and #666
+  to his pull request at 12:42 UTC. To recheck right before opening.
 
 **Not opened yet.** HD3 merged on 2026-11-29 12:11 UTC; it opens once both reviewers confirm the rebased head.
 

@@ -1,0 +1,71 @@
+From a8c0ce3b1b1bae0f067e8d91d682964a000a5eff Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Sun, 29 Nov 2026 10:54:46 +0000
+Subject: [PATCH] Run Duel with the interpreter too
+
+The Perf workflow compares the benchmarks under YJIT and under ZJIT. Add
+a third job without a JIT, and name the jobs and their reports
+Interpreter, YJIT and ZJIT.
+---
+ .github/workflows/perf.yml | 9 +++++----
+ CHANGELOG.md               | 1 +
+ CONTRIBUTING.md            | 2 +-
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/.github/workflows/perf.yml b/.github/workflows/perf.yml
+index 02757f2..bb59a76 100644
+--- a/.github/workflows/perf.yml
++++ b/.github/workflows/perf.yml
+@@ -20,13 +20,14 @@ permissions: {}
+ 
+ jobs:
+   duel:
+-    name: Duel (${{ matrix.entry.jit }})
++    name: Duel (${{ matrix.entry.report }})
+     strategy:
+       fail-fast: false
+       matrix:
+         entry:
+-          - { jit: yjit }
+-          - { jit: zjit }
++          - { jit: none, report: Interpreter }
++          - { jit: yjit, report: YJIT }
++          - { jit: zjit, report: ZJIT }
+     uses: sferik/duel-ruby/.github/workflows/duel.yml@3c0c99d95dc2d5620f59e4bb298179422086adf7 # v0.3.1
+     permissions:
+       contents: read
+@@ -34,5 +35,5 @@ jobs:
+     with:
+       ruby-version: "4.0"
+       jit: ${{ matrix.entry.jit }}
+-      report: ${{ matrix.entry.jit }}
++      report: ${{ matrix.entry.report }}
+       gemfile: gemfiles/duel.gemfile
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d1b9add..6e60c64 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -14,6 +14,7 @@ Any violations of this scheme are considered to be bugs.
+ 
+ * [#659](https://github.com/hashie/hashie/pull/659): Added performance regression guards for pull requests, with [Duel](https://github.com/sferik/duel-ruby) - [@thomasklemm](https://github.com/thomasklemm).
+ * [#660](https://github.com/hashie/hashie/pull/660): Added a Duel job under ZJIT next to the YJIT one - [@thomasklemm](https://github.com/thomasklemm).
++* [#667](https://github.com/hashie/hashie/pull/667): Added a Duel job with the interpreter next to the YJIT and ZJIT ones - [@thomasklemm](https://github.com/thomasklemm).
+ * Your contribution here.
+ 
+ ### Changed
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index bb226a8..c762f18 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -43,7 +43,7 @@ CI reports code coverage to Coveralls. Coverage excludes `spec/` and `script/`;
+ 
+ #### Benchmark
+ 
+-The benchmarks in [benchmarks](benchmarks) guard each pull request that changes `lib`: the Perf workflow runs them with [Duel](https://github.com/sferik/duel-ruby), once under YJIT and once under ZJIT, on the pull request and on the branch it targets, side by side, and fails a pull request that makes them slower or allocate more. A scenario on a hot path, which a change to Hashie could slow down, goes there, in a `benchmarks/*_benchmark.rb` file; an extension gets its own scenarios next to the plain `Mash` ones. To run them, on Ruby 3.4 or later:
++The benchmarks in [benchmarks](benchmarks) guard each pull request that changes `lib`: the Perf workflow runs them with [Duel](https://github.com/sferik/duel-ruby), once each with the interpreter, YJIT and ZJIT, on the pull request and on the branch it targets, side by side, and fails a pull request that makes them slower or allocate more. A scenario on a hot path, which a change to Hashie could slow down, goes there, in a `benchmarks/*_benchmark.rb` file; an extension gets its own scenarios next to the plain `Mash` ones. To run them, on Ruby 3.4 or later:
+ 
+ ```
+ BUNDLE_GEMFILE=gemfiles/duel.gemfile bundle install
+-- 
+2.47.3
+
