@@ -13,7 +13,7 @@ Two candidates, one concern each, both one commit on hashie master `f608fb1`. No
 
 | item | branch (thomasklemm/hashie) | head | change |
 | --- | --- | --- | --- |
-| [HD3](../../pr-queue/items/HD3.md) | `thomasklemm/duel-comment-results` | `57616aaee35999f34648a41a3d8383338888197c` | `.duel.rb`: `c.comment = :results`; CHANGELOG line |
+| [HD3](../../pr-queue/items/HD3.md) | `thomasklemm/duel-comment-results` | `34cba22f9dd4722c64614f1d0b27b1632a6da206` (same tree as `57616aa`, which the fork test and the first reviews used; the commit message was reworded after Astra's first pass) | `.duel.rb`: `c.comment = :results`; CHANGELOG line |
 | [HDC1](../../pr-queue/items/HDC1.md) | `thomasklemm/danger-comment-empty` | `2960c2d70225e1e986d7def1b154bf05dabc28cf` | `danger-comment.yml`: `with: comment-empty: false`; CHANGELOG line |
 
 The CHANGELOG lines assume the PR numbers 663 (HD3) and 664 (HDC1); the latest hashie number was 662 when they were
