@@ -140,7 +140,8 @@ key, a frozen subclass, a `disable_warnings(:zip)` subclass and `quiet(:zip)` wi
 * **R1 and R2 stay gone:** R1's versions (hashie 3.5.3 and 3.5.4 on Ruby 3.0.7) no longer resolve, and on Ruby
   3.0.7 with 3.5.6 every Ractor case raises on both. The selective subclass, `quiet(:zip)` and the raising logger
   give the same result on both in every cell before 6.0.0.
-* **No case where master works and the head fails.**
+* **None of these cases has master working and the head failing.** Astra's third pass found one that does
+  ([F1 below](#f1-an-inherited-hook-that-freezes-the-child-before-super-astra-reproduced-here)).
 * **Two cases where master raises and the head returns the message** (Thomas, 2026-11-29: within a bugfix PR's
   contract, since no working caller changes; kept out of the body unless a reviewer asks):
   * a frozen subclass of `Message` given a `size` key: `FrozenError` on master with hashie 3.5.6 to 6.0.0 on all
@@ -151,6 +152,24 @@ key, a frozen subclass, a `disable_warnings(:zip)` subclass and `quiet(:zip)` wi
     3.0.7 with 3.5.6 is the same on both.
 * **Hashie 6.0.0:** the plain and nested keys stop warning, the frozen subclass stops raising, and a raising logger
   is no longer reached for a plain `Message`.
+
+### F1: an `inherited` hook that freezes the child before `super` (Astra, reproduced here)
+
+Astra's third pass, verdict changes on `335beb9`: a subclass of `Message` whose own `inherited` freezes the new
+child and then calls `super`. Hashie's hook then runs `subclass.disable_warnings` on the frozen child and raises
+`FrozenError` when the child is defined. Rerun here with [f1.rb](f1.rb) ([out/f1.txt](out/f1.txt)) on Ruby 3.4.7
+with hashie 3.5.6, 5.2.0 and 6.0.0 and on Ruby 3.0.7 and 4.0.9 with 6.0.0, the same in all five cells:
+
+| hook | key | master | head `335beb9` |
+| --- | --- | --- | --- |
+| freezes, then `super` | `ok` | returns the Hash | **`FrozenError`** |
+| freezes, then `super` | `size` | `FrozenError` | `FrozenError` |
+| `super`, then freezes | `ok` | returns the Hash | returns the Hash |
+| `super`, then freezes | `size` | `FrozenError` | returns the Hash |
+
+Any class that calls Hashie's `disable_warnings` has this; neither a floor nor a version gate removes it on hashie
+6.0.0. The only way around it that I see is not to call `disable_warnings` and to override the renamed private
+method instead, which both reviewers advised against. Whether the case is accepted, and with which sentence in the body, is with Thomas.
 
 ## Astra SRC1: changes on dfbf7013bfaf7abf982a09ef29d732e6b452de71
 

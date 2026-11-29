@@ -1,0 +1,50 @@
+== ruby 3.4.7 hashie 3.5.6 base
+freeze before super, ok key | {"ok" => true}
+freeze before super, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+super before freeze, ok key | {"ok" => true}
+super before freeze, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+== ruby 3.4.7 hashie 3.5.6 head
+freeze before super, ok key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+freeze before super, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+super before freeze, ok key | {"ok" => true}
+super before freeze, size key | {"size" => 7}
+== ruby 3.4.7 hashie 5.2.0 base
+freeze before super, ok key | {"ok" => true}
+freeze before super, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+super before freeze, ok key | {"ok" => true}
+super before freeze, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+== ruby 3.4.7 hashie 5.2.0 head
+freeze before super, ok key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+freeze before super, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+super before freeze, ok key | {"ok" => true}
+super before freeze, size key | {"size" => 7}
+== ruby 3.4.7 hashie 6.0.0 base
+freeze before super, ok key | {"ok" => true}
+freeze before super, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+super before freeze, ok key | {"ok" => true}
+super before freeze, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+== ruby 3.4.7 hashie 6.0.0 head
+freeze before super, ok key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+freeze before super, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+super before freeze, ok key | {"ok" => true}
+super before freeze, size key | {"size" => 7}
+== ruby 3.0.7 hashie 6.0.0 base
+freeze before super, ok key | {"ok"=>true}
+freeze before super, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+super before freeze, ok key | {"ok"=>true}
+super before freeze, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+== ruby 3.0.7 hashie 6.0.0 head
+freeze before super, ok key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+freeze before super, size key | FrozenError: can't modify frozen #<Class:#<Class:X>>: #<Class:X
+super before freeze, ok key | {"ok"=>true}
+super before freeze, size key | {"size"=>7}
+== ruby 4.0.9 hashie 6.0.0 base
+freeze before super, ok key | {"ok" => true}
+freeze before super, size key | FrozenError: can't modify frozen Class: #<Class:X>
+super before freeze, ok key | {"ok" => true}
+super before freeze, size key | FrozenError: can't modify frozen Class: #<Class:X>
+== ruby 4.0.9 hashie 6.0.0 head
+freeze before super, ok key | FrozenError: can't modify frozen Class: #<Class:X>
+freeze before super, size key | FrozenError: can't modify frozen Class: #<Class:X>
+super before freeze, ok key | {"ok" => true}
+super before freeze, size key | {"size" => 7}
