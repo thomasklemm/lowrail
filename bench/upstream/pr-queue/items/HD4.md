@@ -21,7 +21,8 @@ state: built
 pr:
 note: "2026-11-29: asked for by the coordinator. Not to open before HD3 or HDC1 merges; then rebase on that master, recheck the CHANGELOG number (665 assumed, 664 was the latest when built) and get both reviewers' delta confirms. Jobs and reports are renamed to Interpreter, YJIT and ZJIT (the builder's decision: Duel takes report as free text, earlier comments are matched by their marker line, hashie has no required checks); the check names change with them. Fork test on the real workflow: one comment with three reports, earlier comments hidden as outdated. The interpreter's intervals are about 1.4 times YJIT's at the median and no wider at the 90th percentile, so the body says nothing about width. One table with a column per JIT would read better but is a duel-ruby change; noted in the record, not built."
 ownership: {date: 2026-11-29, checked: ["hashie/hashie#660 and what references it"], hits: ["tracker: hashie/hashie#660 (merged): Run Duel under ZJIT next to YJIT","references hashie/hashie#660: ruby-grape/grape#3115 (PR, open, dblock): Run Duel under ZJIT next to YJIT"]}
-passes: []
+passes:
+  - {reviewer: astra, head: "0acff0d13bb77c7f5f4d9e109a304c3854e261d6", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: changes, open: "Code and rename accepted; correct CPU limit/sensitivity, no-extra-wait claim, medians and protection wording; qualify missing-comment causality and A/A timing in body/impact. Exact replacements and primary evidence in interpreter/README.md and astra-hd4.tar.gz."}
 ---
 
 # Run Duel with the interpreter too
