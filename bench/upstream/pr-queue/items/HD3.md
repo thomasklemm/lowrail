@@ -17,7 +17,7 @@ impact: "Enables Duel report comments on passing hashie PR runs, as dblock reque
 evidence: [bench/upstream/hashie_duel/comment-settings, bench/upstream/hashie_duel/no-comment-662]
 rank: 1
 risky: false
-state: ready
+state: merged
 pr: 663
 note: "2026-11-29: new head 34cba22f9d after Astra's changes verdict on 57616aaee3: the same tree, only the commit message differs; body, commit message and impact are Astra's approved wording (the default also comments on status changes, outdated heads are skipped, hiding earlier comments can fail, a report can be missing). Earlier: 2026-11-29: asked for by dblock on HM5's PR (issuecomment-7243185952). Opens first: its CHANGELOG line assumes PR number 663. Fork test: one comment with both reports on a passing run; on the next push a new comment, the earlier one hidden as outdated, not edited in place."
 ownership: {date: 2026-11-29, checked: ["hashie/hashie#662 and what references it"], hits: ["tracker: hashie/hashie#662 (merged): Read each value once in Hashie::Hash#to_hash"]}

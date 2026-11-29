@@ -6,9 +6,9 @@ kind: feature
 area: CI, the Perf workflow's Duel jobs (.github/workflows/perf.yml, CONTRIBUTING.md, CHANGELOG.md)
 reviewer: dblock
 branch: thomasklemm/duel-interpreter
-head: "0acff0d13bb77c7f5f4d9e109a304c3854e261d6"
+head: "fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22"
 base: master
-built_on: "f608fb1"
+built_on: "18fe7859f4"
 tracker: [hashie/hashie#660]
 depends_on: []
 stacked_on:
@@ -19,7 +19,7 @@ rank: 2
 risky: false
 state: built
 pr:
-note: "2026-11-29: asked for by the coordinator. Not to open before HD3 or HDC1 merges; then rebase on that master, recheck the CHANGELOG number (665 assumed, 664 was the latest when built) and get both reviewers' delta confirms. Jobs and reports are renamed to Interpreter, YJIT and ZJIT (the builder's decision: Duel takes report as free text, earlier comments are matched by their marker line, hashie's branch rules require no status checks); the check names change with them. Fork test on the real workflow: one comment with three reports, earlier comments hidden as outdated. The interpreter's intervals are about 1.4 times YJIT's at the median and no wider at the 90th percentile, and ten A/A runs do not establish equal sensitivity (hashie's cpu limit is 1.05), so the body says nothing about width. thermos-sol's first pass (changes, text only) is applied too: the body's second paragraph says Perf Comment combines the available reports, since a comment has only the sections whose reports exist. Astra's first pass (changes, text only) is applied: body paragraph, impact and the record's limit, waiting, median, branch-rule and missing-comment wording. One table with a column per JIT would read better but is a duel-ruby change; noted in the record, not built."
+note: "2026-11-29, after HD3 merged (12:11 UTC): rebased by hand on master 18fe7859f4 as head fae2b1bd8d; the commit's diff is the same except that the CHANGELOG line says 666 instead of 665 (sferik opened issue 665 at 12:24 UTC), and the message is byte-identical. Both reviewers' first passes were on 0acff0d13b; they confirm this head and the body before it opens. Earlier, 2026-11-29: asked for by the coordinator. Not to open before HD3 or HDC1 merges; then rebase on that master, recheck the CHANGELOG number (665 assumed, 664 was the latest when built) and get both reviewers' delta confirms. Jobs and reports are renamed to Interpreter, YJIT and ZJIT (the builder's decision: Duel takes report as free text, earlier comments are matched by their marker line, hashie's branch rules require no status checks); the check names change with them. Fork test on the real workflow: one comment with three reports, earlier comments hidden as outdated. The interpreter's intervals are about 1.4 times YJIT's at the median and no wider at the 90th percentile, and ten A/A runs do not establish equal sensitivity (hashie's cpu limit is 1.05), so the body says nothing about width. thermos-sol's first pass (changes, text only) is applied too: the body's second paragraph says Perf Comment combines the available reports, since a comment has only the sections whose reports exist. Astra's first pass (changes, text only) is applied: body paragraph, impact and the record's limit, waiting, median, branch-rule and missing-comment wording. One table with a column per JIT would read better but is a duel-ruby change; noted in the record, not built."
 ownership: {date: 2026-11-29, checked: ["hashie/hashie#660 and what references it"], hits: ["tracker: hashie/hashie#660 (merged): Run Duel under ZJIT next to YJIT","references hashie/hashie#660: ruby-grape/grape#3115 (PR, open, dblock): Run Duel under ZJIT next to YJIT"]}
 passes:
   - {reviewer: astra, head: "0acff0d13bb77c7f5f4d9e109a304c3854e261d6", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: changes, open: "Code and rename accepted; correct CPU limit/sensitivity, no-extra-wait claim, medians and protection wording; qualify missing-comment causality and A/A timing in body/impact. Exact replacements and primary evidence in interpreter/README.md and astra-hd4.tar.gz."}
