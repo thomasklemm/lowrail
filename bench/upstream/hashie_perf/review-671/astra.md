@@ -99,3 +99,5 @@ The code comment/body really make the false multibyte claim. Independently ran `
 Tone complies with Upstream etiquette and Nothing internal upstream: invited, concrete review; no ping, credit claim, internal names, queue/process details or Lowrail link. The measurements bear on the proposed fix. No required wording replacements. No GitHub posting or draft edit was made.
 
 Evidence: [astra/draft-text-evidence.tar.gz](astra/draft-text-evidence.tar.gz), plus the existing Duel logs, sweep summaries and original Astra archive.
+
+2026-11-29 confirmation: **approve** body SHA-256 **`2da568d7d51ed8669dbc011fc27d2c0fe6a30ddca6aae3be4f1d117365f9fea7`** at Lowrail `6d259802`, superseding `2697e71c…`; the body diff changes only the counts sentence to “Dozens of characters…”. `out/trail-bytes.txt` supports dozens even among Unicode-mapped characters (Shift_JIS 37, Windows-31J 52, Big5 89, GBK 117, GB18030 126), and my retained `check-base.txt` verifies every named example's final byte is 95 (`0x5F`). No wording changes required; the existing Comment-review approval and its scope remain unchanged. Nothing posted upstream.
