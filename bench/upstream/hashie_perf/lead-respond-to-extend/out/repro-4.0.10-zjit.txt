@@ -1,0 +1,7 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +ZJIT +PRISM [x86_64-linux]
+batch 1: 4.42 us/call  compiled_iseq_count +4, code_region_bytes +4096, exit_patchpoint_no_singleton_class +4969, side_exit_count +4969
+batch 2: 1.97 us/call  compiled_iseq_count +2, code_region_bytes +4096, exit_patchpoint_no_singleton_class +5000, side_exit_count +5000
+batch 3: 1.30 us/call  compiled_iseq_count +1, exit_patchpoint_no_singleton_class +5000, side_exit_count +5000
+batch 4: 1.45 us/call  exit_patchpoint_no_singleton_class +5069, side_exit_count +5069
+batch 5: 1.44 us/call  exit_patchpoint_no_singleton_class +5069, side_exit_count +5069
+batch 6: 1.41 us/call  exit_patchpoint_no_singleton_class +5069, side_exit_count +5069

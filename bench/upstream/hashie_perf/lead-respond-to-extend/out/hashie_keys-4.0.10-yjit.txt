@@ -1,0 +1,7 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]
+batch 1: 114.18 us/call  invalidation_count +4972, code_region_size +2441216, compiled_iseq_count +9
+batch 2: 122.36 us/call  invalidation_count +5000, code_region_size +2441216
+batch 3: 114.42 us/call  invalidation_count +5000, code_region_size +2441216
+batch 4: 110.22 us/call  invalidation_count +5000, code_region_size +2441216
+batch 5: 110.56 us/call  invalidation_count +5000, code_region_size +2445312
+batch 6: 112.44 us/call  invalidation_count +5000, code_region_size +2441216

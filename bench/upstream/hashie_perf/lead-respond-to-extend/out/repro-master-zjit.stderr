@@ -1,0 +1,86 @@
+***ZJIT: Printing ZJIT statistics on exit***
+Top-4 not inlined C methods (100.0% of total 5,622):
+     String#match?: 5,596 (99.5%)
+  String#end_with?:    22 ( 0.4%)
+     Kernel#extend:     2 ( 0.0%)
+        Kernel#dup:     2 ( 0.0%)
+Top-9 calls to C functions from JIT code (100.0% of total 101,685):
+  rb_vm_opt_send_without_block: 90,359 (88.9%)
+                         _bi13:  5,618 ( 5.5%)
+                 String#match?:  5,596 ( 5.5%)
+                  rb_hash_aref:     84 ( 0.1%)
+              String#end_with?:     22 ( 0.0%)
+                 Kernel#extend:      2 ( 0.0%)
+                    Kernel#dup:      2 ( 0.0%)
+    rb_zjit_materialize_frames:      1 ( 0.0%)
+                exit_recompile:      1 ( 0.0%)
+Top-6 most called JIT functions (100.0% of total 36,235):
+                                                                             block (2 levels) in <main>@repro.rb:25: 29,942 (82.6%)
+  block in counters@/home/user/workspace/repo/bench/upstream/hashie_perf/lead-respond-to-extend/repro_counters.rb:9:  5,596 (15.4%)
+                                                                             block (2 levels) in <main>@repro.rb:28:    620 ( 1.7%)
+                                                                                        to_i@<internal:numeric>:273:     46 ( 0.1%)
+                                                                                      !=@<internal:basic_object>:14:     30 ( 0.1%)
+                                                                                                   step@repro.rb:12:      1 ( 0.0%)
+Top-1 send fallback reasons (100.0% of total 90,359):
+  singleton_class_seen: 90,359 (100.0%)
+Top-1 side exit reasons (100.0% of total 1):
+  guard_type_failure: 1 (100.0%)
+                             send_count: 139,781
+                     dynamic_send_count:  90,359 (64.6%)
+                   optimized_send_count:  49,422 (35.4%)
+              iseq_optimized_send_count:       0 ( 0.0%)
+      inline_cfunc_optimized_send_count:   7,002 ( 5.0%)
+       inline_iseq_optimized_send_count:  36,798 (26.3%)
+                    inline_method_count:       5 ( 0.0%)
+      inline_block_optimized_send_count:       0 ( 0.0%)
+                     inline_block_count:       0 ( 0.0%)
+               empty_inline_frame_count:       0 ( 0.0%)
+non_variadic_cfunc_optimized_send_count:       2 ( 0.0%)
+    variadic_cfunc_optimized_send_count:   5,620 ( 4.0%)
+                 caller_splat_optimized:       0 ( 0.0%)
+dynamic_setivar_count:                                                  0
+dynamic_getivar_count:                                                  0
+dynamic_definedivar_count:                                              0
+compiled_iseq_count:                                                    8
+compiled_side_exit_count:                                              80
+failed_iseq_count:                                                      0
+compile_time:                                                         3ms
+compile_side_exit_time:                                               0ms
+compile_side_exit_time_ratio:                                        6.4%
+compile_hir_time:                                                     1ms
+compile_hir_build_time:                                               0ms
+compile_hir_strength_reduce_time:                                     0ms
+compile_hir_inline_methods_time:                                      0ms
+compile_hir_remove_trivial_block_params_time:                         0ms
+compile_hir_optimize_load_store_time:                                 0ms
+compile_hir_canonicalize_time:                                        0ms
+compile_hir_fold_constants_time:                                      0ms
+compile_hir_clean_cfg_time:                                           0ms
+compile_hir_remove_redundant_patch_points_time:                       0ms
+compile_hir_remove_duplicate_check_interrupts_time:                   0ms
+compile_hir_eliminate_empty_inline_frames_time:                       0ms
+compile_hir_eliminate_dead_code_time:                                 0ms
+compile_lir_time:                                                     1ms
+profile_time:                                                         0ms
+gc_time:                                                              0ms
+invalidation_time:                                                    0ms
+vm_write_jit_frame_count:                                         132,244
+vm_write_sp_count:                                                132,244
+vm_write_stack_count:                                              95,981
+vm_write_to_parent_iseq_local_count:                                    0
+guard_type_count:                                                  42,007
+guard_type_exit_ratio:                                               0.0%
+guard_shape_count:                                                      0
+load_field_count:                                                  43,025
+store_field_count:                                                      0
+throw_count:                                                            0
+side_exit_size_bytes:                                               5,434
+side_exit_size_ratio:                                               33.2%
+jit_frame_heap_bytes:                                                   0
+jit_frame_region_bytes:                                             4,096
+code_region_bytes:                                                 16,384
+zjit_alloc_bytes:                                                  27,208
+total_mem_bytes:                                                   47,688
+total_native_stack_bytes:                                               0
+side_exit_count:                                                        1
+zjit_insn_count:                                                  519,742

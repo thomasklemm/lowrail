@@ -1,0 +1,48 @@
+***ZJIT: Printing ZJIT statistics on exit***
+Top-3 not inlined C methods (100.0% of total 4,860):
+  String#match?: 4,856 (99.9%)
+  Kernel#extend:     2 ( 0.0%)
+     Kernel#dup:     2 ( 0.0%)
+Top-7 calls to C functions from JIT code (100.0% of total 14,664):
+             rb_obj_is_kind_of: 4,856 (33.1%)
+                 String#match?: 4,856 (33.1%)
+                         _bi12: 4,856 (33.1%)
+                  rb_hash_aref:    80 ( 0.5%)
+  rb_vm_opt_send_without_block:    12 ( 0.1%)
+                    Kernel#dup:     2 ( 0.0%)
+                 Kernel#extend:     2 ( 0.0%)
+Top-1 send fallback reasons (100.0% of total 12):
+  send_without_block_no_profiles: 12 (100.0%)
+Top-1 side exit reasons (100.0% of total 30,245):
+  patchpoint_no_singleton_class: 30,245 (100.0%)
+                             send_count: 44,797
+                     dynamic_send_count:     12 ( 0.0%)
+                   optimized_send_count: 44,785 (100.0%)
+                  dynamic_setivar_count:      0 ( 0.0%)
+                  dynamic_getivar_count:      0 ( 0.0%)
+              dynamic_definedivar_count:      0 ( 0.0%)
+              iseq_optimized_send_count: 29,971 (66.9%)
+      inline_cfunc_optimized_send_count:  5,018 (11.2%)
+       inline_iseq_optimized_send_count:  4,936 (11.0%)
+non_variadic_cfunc_optimized_send_count:      2 ( 0.0%)
+    variadic_cfunc_optimized_send_count:  4,858 (10.8%)
+compiled_iseq_count:                          7
+failed_iseq_count:                            0
+compile_time:                               4ms
+profile_time:                               0ms
+gc_time:                                    0ms
+invalidation_time:                          0ms
+vm_write_pc_count:                       39,779
+vm_write_sp_count:                       39,779
+vm_write_locals_count:                   34,923
+vm_write_stack_count:                    34,923
+vm_write_to_parent_iseq_local_count:          0
+vm_read_from_parent_iseq_local_count:    30,327
+guard_type_count:                        39,929
+guard_type_exit_ratio:                     0.0%
+guard_shape_count:                            0
+code_region_bytes:                       12,288
+zjit_alloc_bytes:                       307,442
+total_mem_bytes:                        319,730
+side_exit_count:                         30,245
+zjit_insn_count:                        205,787

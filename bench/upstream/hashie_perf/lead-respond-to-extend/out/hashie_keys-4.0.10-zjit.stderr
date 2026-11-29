@@ -1,0 +1,101 @@
+***ZJIT: Printing ZJIT statistics on exit***
+Top-18 not inlined C methods (100.0% of total 6,594):
+          String#match?: 5,455 (82.7%)
+       Numeric#nonzero?:   277 ( 4.2%)
+          Regexp#match?:   139 ( 2.1%)
+            Array#fetch:   101 ( 1.5%)
+           String#split:    75 ( 1.1%)
+          String#chomp!:    75 ( 1.1%)
+               String#+:    67 ( 1.0%)
+             File.file?:    67 ( 1.0%)
+             Array#any?:    59 ( 0.9%)
+              String#[]:    57 ( 0.9%)
+     String#start_with?:    57 ( 0.9%)
+  String#delete_prefix!:    57 ( 0.9%)
+              String#-@:    57 ( 0.9%)
+            String#to_i:    45 ( 0.7%)
+             Kernel#dup:     2 ( 0.0%)
+          Kernel#extend:     2 ( 0.0%)
+       File.expand_path:     1 ( 0.0%)
+       String#end_with?:     1 ( 0.0%)
+Top-20 calls to C functions from JIT code (99.9% of total 2,301,531):
+          rb_vm_opt_send_without_block: 1,500,395 (65.2%)
+                     rb_obj_is_kind_of:   575,457 (25.0%)
+                            rb_vm_send:   150,087 ( 6.5%)
+                     rb_vm_invokeblock:    30,039 ( 1.3%)
+                            Array#each:    29,997 ( 1.3%)
+                         String#match?:     5,455 ( 0.2%)
+                                 _bi12:     5,455 ( 0.2%)
+  rb_zjit_writebarrier_check_immediate:       639 ( 0.0%)
+                             String#==:       401 ( 0.0%)
+                           rb_gvar_get:       286 ( 0.0%)
+                      Numeric#nonzero?:       277 ( 0.0%)
+                                _bi290:       277 ( 0.0%)
+                       rb_vm_env_write:       232 ( 0.0%)
+                           io_readline:       229 ( 0.0%)
+                          rb_ary_entry:       228 ( 0.0%)
+                          rb_hash_aref:       197 ( 0.0%)
+        rb_ivar_get_at_no_ractor_check:       175 ( 0.0%)
+                         Regexp#match?:       139 ( 0.0%)
+               rb_obj_as_string_result:       114 ( 0.0%)
+                           Array#fetch:       101 ( 0.0%)
+Top-1 not optimized method types for send (100.0% of total 57):
+  iseq: 57 (100.0%)
+Top-2 instructions with uncategorized fallback reason (100.0% of total 30,103):
+  invokeblock: 30,039 (99.8%)
+  invokesuper:     64 ( 0.2%)
+Top-9 send fallback reasons (100.0% of total 1,680,585):
+           send_without_block_polymorphic: 1,200,155 (71.4%)
+           send_without_block_no_profiles:   299,954 (17.8%)
+                         send_no_profiles:   149,971 ( 8.9%)
+                            uncategorized:    30,103 ( 1.8%)
+             one_or_more_complex_arg_pass:       228 ( 0.0%)
+  send_without_block_cfunc_array_variadic:        58 ( 0.0%)
+           send_not_optimized_method_type:        57 ( 0.0%)
+                 obj_to_string_not_string:        57 ( 0.0%)
+                         send_megamorphic:         2 ( 0.0%)
+Top-1 getivar fallback reasons (100.0% of total 84):
+  not_monomorphic: 84 (100.0%)
+Top-1 invokeblock handler (100.0% of total 30,039):
+  monomorphic_iseq: 30,039 (100.0%)
+Top-2 popular complex argument-parameter features not optimized (100.0% of total 228):
+     param_kw_opt: 171 (75.0%)
+  caller_blockarg:  57 (25.0%)
+Top-5 side exit reasons (100.0% of total 30,250):
+        patchpoint_no_singleton_class: 30,245 (100.0%)
+                   guard_type_failure:      2 ( 0.0%)
+                  guard_shape_failure:      1 ( 0.0%)
+                            interrupt:      1 ( 0.0%)
+  block_param_proxy_not_iseq_or_ifunc:      1 ( 0.0%)
+                             send_count: 3,021,896
+                     dynamic_send_count: 1,680,585 (55.6%)
+                   optimized_send_count: 1,341,311 (44.4%)
+                  dynamic_setivar_count:         0 ( 0.0%)
+                  dynamic_getivar_count:        84 ( 0.0%)
+              dynamic_definedivar_count:         0 ( 0.0%)
+              iseq_optimized_send_count:   722,053 (23.9%)
+      inline_cfunc_optimized_send_count:   577,075 (19.1%)
+       inline_iseq_optimized_send_count:     5,592 ( 0.2%)
+non_variadic_cfunc_optimized_send_count:    30,524 ( 1.0%)
+    variadic_cfunc_optimized_send_count:     6,067 ( 0.2%)
+compiled_iseq_count:                                     62
+failed_iseq_count:                                        0
+compile_time:                                          30ms
+profile_time:                                           0ms
+gc_time:                                                0ms
+invalidation_time:                                      0ms
+vm_write_pc_count:                                2,446,224
+vm_write_sp_count:                                2,446,224
+vm_write_locals_count:                            2,440,207
+vm_write_stack_count:                             2,440,207
+vm_write_to_parent_iseq_local_count:                    102
+vm_read_from_parent_iseq_local_count:               750,740
+guard_type_count:                                   740,067
+guard_type_exit_ratio:                                 0.0%
+guard_shape_count:                                    4,388
+guard_shape_exit_ratio:                                0.0%
+code_region_bytes:                                  131,072
+zjit_alloc_bytes:                                   555,654
+total_mem_bytes:                                    686,726
+side_exit_count:                                     30,250
+zjit_insn_count:                                 12,305,084

@@ -380,3 +380,9 @@ Not opened, so no Duel run and no reviews. The block form isn't exact. The level
 `warn?` matches `warn`, and its win needs both a payload with method-name keys and a logger level above WARN, which
 neither Duel's benchmarks nor default Rails setups have. Duel's own setup, `Logger.new(nil)`, would show no change
 under YJIT or ZJIT.
+
+## Lead: `respond_to?` then `extend` under ZJIT (2026-11-29)
+
+From hashie issue 665 (sferik; nothing upstream from us): the pattern that makes YJIT invalidate on every call makes
+ZJIT 4.0.10 side-exit on every call, and ZJIT on master (`0d399335b7`) does neither. Counters and scripts:
+[lead-respond-to-extend](lead-respond-to-extend/README.md).
