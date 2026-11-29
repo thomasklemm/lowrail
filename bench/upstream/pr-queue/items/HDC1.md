@@ -24,6 +24,7 @@ ownership: {date: 2026-11-29, checked: ["hashie/hashie#662 and what references i
 passes:
   - {reviewer: astra, head: "2960c2d70225e1e986d7def1b154bf05dabc28cf", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: approve, open: "None. Real warning/error/empty reports and released script preserve findings and clear existing comments. Missing reports can leave old comments under either input; fork probe was not a true missing-changelog case. Primary evidence and limits in comment-settings/README.md."}
   - {reviewer: thermos-sol, head: "2960c2d70225e1e986d7def1b154bf05dabc28cf", date: 2026-11-29, orb: T-01a22631-66d1-7451-818c-5ab703764ee5, verdict: changes, open: "Implementation approved under both rubrics, text changes required: title/CHANGELOG/impact must say creation is suppressed, not all empty comments; existing comments still update. Remove universal/future delivery promises from body/message. Exact replacements, real warning probe and primary evidence in comment-settings/README.md and thermos-sol-comment-settings.tar.gz."}
+  - {reviewer: astra, head: "df1ff06a85a64a15f9b51e746a19057b8cb19265", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: approve, open: "None. Exact remote head and direct tree delta verified; workflow unchanged. All revised text approved unchanged against the released script and rerun differential. Default-branch timing is accurate; 664 remains the expected next number. Second-pass evidence retained in the record and archive."}
 ---
 
 # Don't create comments for empty Danger reports

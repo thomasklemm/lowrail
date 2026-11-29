@@ -658,3 +658,35 @@ Commit body (the head wraps these words at 72 columns):
 `impact`:
 
 > Enables Duel report comments on passing hashie PR runs, as dblock requested on 2026-11-28. Available YJIT and ZJIT reports appear together; outdated heads are skipped. Duel posts a new comment and tries to hide its earlier comments as outdated.
+
+## Astra HDC1 second pass: approve on df1ff06a85a64a15f9b51e746a19057b8cb19265
+
+2026-11-29, `T-01a22631-74dc-7570-9aeb-54fb782fa174`. **Approve the exact new title, body, commit message,
+CHANGELOG line and impact unchanged**, as read at Lowrail `1cae189f`; no word changes or remaining findings.
+The live fork branch matches this head. Direct recursive-tree comparisons against `2960c2d70225e1e986d7def1b154bf05dabc28cf`
+find only CHANGELOG.md changed, with one removed/added line; every other file's blob and mode, including
+danger-comment.yml, is identical. Both commits have parent `f608fb16a98df6c99471e22b32e5a28bec4d7001`.
+The GitHub three-dot compare is not that direct delta: these amended commits diverge from their common parent.
+
+Checked each sentence against the released v0.3.0 workflow and my own actual-script probes, rerun for this pass:
+
+* Title/subject and CHANGELOG now explicitly say **creation** is suppressed. The default-true input and
+  `!empty || COMMENT_EMPTY !== 'false'` condition establish the opening body/message claim and the false-input
+  effect. The title no longer needs the creation-only interpretation used in my first pass.
+* Nonempty reports still create comments, including the real warning/error artifacts and message/markdown-only
+  fixtures. Existing comments are updated independently of the flag, including to "No issues found." when a
+  successful report clears findings. This supports the body, commit's stale-finding explanation and impact;
+  it does not claim to repair missing reports or failed API writes. Those previously demonstrated limits remain.
+* "The setting takes effect after merge because Danger Comment runs from master" is accurate: fresh repository
+  metadata names master as the default, and its current `workflow_run` caller still lacks `comment-empty`.
+  GitHub's default-branch execution contract, already checked above, means the PR's new caller input does not
+  configure its own pre-merge commenter. This states when the setting becomes available, not guaranteed delivery
+  or retroactive replacement of queued runs.
+* Refetched dblock's linked request and date. The input already exists in the pinned workflow. The impact is
+  confined to creation and existing-report updates, matching the actual code rather than an all-comments promise.
+
+`python hdc1-second-pass.py` passes remote-head, direct-delta, all-text and number checks;
+`node probe-danger.cjs` passes the original true/false differential again. Raw inputs, item snapshot, direct diff,
+script and outputs are added to `astra-comment-settings.tar.gz`. No new live run was dispatched and no fresh
+exact-head CI result is claimed. HD3 occupies 663 at the approved head; the latest issue/PR is 663 and 664 returns
+404, so **664 is still the expected next number, not reserved**. No fork or upstream state was changed.
