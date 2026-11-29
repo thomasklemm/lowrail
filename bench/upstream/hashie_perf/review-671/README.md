@@ -32,8 +32,10 @@ only). `671` and `671b` have the same two helpers; they differ in `prefix_method
 
 The code comment and the body say "no byte of a character longer than one byte is ASCII". That holds for UTF-8 and
 EUC, not for every encoding Ruby has. In 13 of Ruby's 90 ASCII-compatible encodings a two-byte character can end in
-`0x5F`, the byte of `_`: 60 characters in Shift_JIS and Windows-31J (点, 雲, 神, ダ), 94 in Big5 (北, 起, 于) and 126
-in GBK and GB18030 (開, 確, 達). `end_with?` checks the character boundary; `getbyte(-1)` does not.
+`0x5F`, the byte of `_`: 60 two-byte sequences in Shift_JIS and Windows-31J (点, 雲, 神, ダ), 94 in Big5 (北, 起, 于)
+and 126 in GBK and GB18030 (開, 確, 達). Those count what Ruby accepts as one character; with a Unicode mapping it is
+37 in Shift_JIS, 52 in Windows-31J, 89 in Big5, 117 in GBK and 126 in GB18030 (Astra's note). `end_with?` checks the
+character boundary; `getbyte(-1)` does not.
 
 ```ruby
 name = '得点'.encode('Windows-31J') # "score"; 点 is the bytes 93 5F
@@ -191,7 +193,9 @@ every JIT and with the fix. On ZJIT master the head's time is 0.72 to 0.85 of th
 * **thermos-sol** (`T-01a22631-66d1-7451-818c-5ab703764ee5`): first answered an earlier task; the brief was sent
   again in full. At 15:54 UTC its pass was still running and nothing of it is recorded; `thermos-sol.md` holds it
   when it arrives.
-* Neither reviewer has approved the draft's exact text yet. Astra was asked at 15:54 UTC.
+* Astra approved the draft text `2697e71c…` (its astra.md, Draft text) and noted that its character counts are of
+  byte sequences Ruby accepts, not of mapped characters. The text was changed to give no counts and went back to
+  Astra. thermos-sol has not answered on the text.
 
 ## Draft review text (not posted)
 

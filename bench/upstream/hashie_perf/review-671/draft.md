@@ -9,6 +9,10 @@ review. Without that paragraph the first sentence says "every ASCII-compatible e
 names also behave differently (README, Differential probe). The text is everything below the rule; its SHA-256 is
 that of `sed -n '/^---$/,$p' draft.md | sed 1d`.
 
+After Astra's note on the first approved version (`2697e71c…`): the text no longer counts the characters. 60, 94 and
+126 are the two-byte sequences Ruby accepts as one character; 37 to 126 of them have a Unicode mapping, depending
+on the encoding, so a count would need a qualifier the reader does not need.
+
 ---
 
 Compared with #670 on names in every ASCII-compatible encoding Ruby has (CRuby 3.0 to master and JRuby 10.1), one thing changes. In Shift_JIS/Windows-31J, Big5 and GBK/GB18030 the second byte of a character can be `0x5F`, the byte of `_`, so a name that ends in such a character now gets the `_` suffix:
@@ -21,7 +25,7 @@ mash.respond_to?(name) # => false on master, true here
 mash.public_send(name) # => nil on master, 1 here
 ```
 
-With StrictKeyAccess the call returns where master raises `KeyError`. 60 characters end in that byte in Windows-31J (点, 雲, 神, ダ), 94 in Big5 (北, 起, 于) and 126 in GBK (開, 確, 達). `?`, `!` and `=` are not affected, and UTF-8 names behave as on master.
+With StrictKeyAccess the call returns where master raises `KeyError`. Dozens of characters end in that byte in each: 点, 雲, 神 and ダ in Windows-31J, 北, 起 and 于 in Big5, 開, 確 and 達 in GBK. `?`, `!` and `=` are not affected, and UTF-8 names behave as on master.
 
 `end_with?` checks the character boundary, and a name that is all ASCII doesn't need it:
 
