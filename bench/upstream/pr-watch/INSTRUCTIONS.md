@@ -100,6 +100,7 @@ Known reds that are not ours (don't report):
 Ours, open (watch CI, comments, state):
 - rails/rails: #60043 (QCK1, head 40e4c9db8f, opened ready 2026-11-28 12:06 UTC), #59565. (#60024 merged 2026-11-28, removed.) (#60020 merged 2026-11-27, removed.)
 - rails/solid_cable#105 (SCB1) merged 2026-11-28 15:35 UTC, removed.
+- hashie/hashie#663 (HD3, `c.comment = :results`, head 34cba22f9d, opened ready 2026-11-29 07:45 UTC; gh polling only). #664 (HDC1, Danger) follows: add it to `watch.txt` when it appears (`gh pr view 664 -R hashie/hashie`).
 - hashie/hashie#662 (HM5, merged 2026-11-28 13:12 UTC, stays watched): report maintainer replies (michaelherold, dblock) to our answer issuecomment-7241379662 (2026-11-28 15:19 UTC), which offered a `c.comment = :results` change; dblock answered 2026-11-28 17:39 UTC (yes to `:results`, and silence Danger when it has no comments).
 - ruby/uri#276 (UR1, head e2d2e21a57 after Thomas's rework push 2026-11-27 23:45 UTC; opened ready 20:56 UTC at c43954f; CI workflow action_required, waiting for a maintainer).
 - ruby/ruby: #20266 (SHK1, head 2bda3f18fa, prism) and #20267 (URF1, head 151bebd34d, VM), both opened ready
