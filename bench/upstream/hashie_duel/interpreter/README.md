@@ -22,7 +22,8 @@ base already had.
 * A CHANGELOG line for #668: #665, assumed when it was built, went to an issue sferik opened at 12:24 UTC, #666 to
   his pull request at 12:42 UTC and #667 to another at 12:53 UTC. To recheck right before opening.
 
-**Not opened yet.** HD3 merged on 2026-11-29 12:11 UTC; it opens once both reviewers confirm the rebased head.
+**Opened ready as hashie pull request 668 on 2026-11-29 12:59 UTC**, at the 668 head, after both reviewers confirmed
+it. The 669 and 670 spare branches are deleted.
 
 ## Names (read from Duel 0.3.1, then run)
 
