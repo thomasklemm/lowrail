@@ -33,7 +33,7 @@ The gemspec has `s.add_dependency 'hashie'` without a constraint, and faraday-ma
 ## The fix
 
 Branch `thomasklemm/message-disable-warnings` on thomasklemm/slack-ruby-client, head
-`335beb99424b4bc19972c11149af99d36df14b41`, one commit on master `0f1757e` ([patch](head-335beb9.patch)):
+`3aee57d90cab06f8b3c95dfdf82fe7d7de23f833`, one commit on master `0f1757e` ([patch](head-3aee57d.patch)):
 
 * `Message` calls `disable_warnings`, Hashie's public switch. The private `log_built_in_message` override stays, with
   a comment that says Hashie before 6.0.0 warns through it. There is no version check in the class body.
@@ -48,7 +48,8 @@ Branch `thomasklemm/message-disable-warnings` on thomasklemm/slack-ruby-client, 
 | `54c6b98` (not pushed) | `disable_warnings`, override removed, hashie `>= 3.5.2` | on hashie 3.5.2 a subclass of `Message` warned: subclasses inherit the setting only from 3.5.3 |
 | `dfbf701` | same, hashie `>= 3.5.3` | Astra, verdict changes ([below](#astra-src1-changes-on-dfbf7013bfaf7abf982a09ef29d732e6b452de71)): R1, on Ruby 3.0.7 with hashie 3.5.3 or 3.5.4 a `Message` with a conflicting key built in a Ractor raised where master worked; R2, on hashie 4.0.0 to 5.2.0 a subclass with `disable_warnings(:zip)` or `Message.quiet(:zip)` warned for other keys, and raised when the logger raised. Both reproduced here before the head changed. |
 | `66b1ec6` | `disable_warnings` added, override kept, hashie `>= 3.5.2` | thermos-sol, verdict changes ([below](#thermos-sol-src1-changes-on-66b1ec68dd3996621d229d3f6d6e53406c37c586)): on hashie 3.5.3 to 3.5.5 a subclass of `Message` defined in a Ractor raised where master worked. Reproduced here; runs in [out/66b1ec6/](out/66b1ec6), patch [head-66b1ec6.patch](head-66b1ec6.patch). |
-| `335beb9` | the same two lines, hashie `>= 3.5.6` | current |
+| `335beb9` | the same two lines, hashie `>= 3.5.6` | Astra and thermos-sol, verdict changes: F1 below, which Thomas accepted. Replaced only for its commit message ([patch](head-335beb9.patch)). |
+| `3aee57d` | the same tree as `335beb9` (`d7c6922`); the commit message's floor sentence reworded to match the body | current |
 
 ### The floor is `>= 3.5.6` (Thomas, 2026-11-29)
 
@@ -69,8 +70,10 @@ What the floor does, read from hashie's tags and run below:
 * hashie 3.5.2 has `disable_warnings` and no hook, so the head worked on it; it is excluded because a floor cannot
   leave out 3.5.3 to 3.5.5 only.
 
-The body's sentence is worded to stay true to this: on 3.5.3 to 3.5.5 the call *would break* defining a subclass of
-`Message` in a Ractor, because they copy the setting into the subclass. It does not say later versions stop copying.
+The body and the commit message use Astra's sentence, which Thomas took on 2026-11-29 because the earlier one
+("because they copy the setting into the subclass") could read as if copying stopped in 3.5.6: "The gemspec, which
+had no constraint, now requires Hashie 3.5.6 or newer to exclude 3.5.3–3.5.5, where enabling the setting can make
+defining a `Message` subclass in a Ractor fail."
 
 The override stays for the reason it stayed in `66b1ec6`: with it, Hashie before 6.0.0 takes master's path, so R1 and
 R2 are gone. The head does not override the renamed `_log_built_in_message`.
@@ -83,8 +86,8 @@ lockfile is tracked.
 ## Suites ([out/matrix.txt](out/matrix.txt))
 
 `matrix.sh RUBY [full] -- VERSIONS...` pins hashie through a Gemfile that evaluates the tree's own, and runs the new
-spec and, with `full`, `rake spec`, on master `0f1757e` with the new spec copied in ("slack-base") and on the head
-`335beb9`. 19 cells, 2026-11-29:
+spec and, with `full`, `rake spec`, on master `0f1757e` with the new spec copied in ("slack-base") and on
+`335beb9`, whose tree the current head `3aee57d` shares. 19 cells, 2026-11-29:
 
 | Ruby | hashie | master + new spec | head |
 | --- | --- | --- | --- |
@@ -169,7 +172,20 @@ with hashie 3.5.6, 5.2.0 and 6.0.0 and on Ruby 3.0.7 and 4.0.9 with 6.0.0, the s
 
 Any class that calls Hashie's `disable_warnings` has this; neither a floor nor a version gate removes it on hashie
 6.0.0. The only way around it that I see is not to call `disable_warnings` and to override the renamed private
-method instead, which both reviewers advised against. Whether the case is accepted, and with which sentence in the body, is with Thomas.
+method instead, which both reviewers advised against.
+
+**Accepted (Thomas, 2026-11-29): outside the contract, no sentence in the body and no README line.** The repro:
+
+```ruby
+require 'slack-ruby-client'
+class FrozenChildren < Slack::Messages::Message
+  def self.inherited(child)
+    child.freeze
+    super
+  end
+end
+Class.new(FrozenChildren).new('ok' => true).to_hash # master: {"ok"=>true}; head: FrozenError
+```
 
 ## Astra SRC1: changes on dfbf7013bfaf7abf982a09ef29d732e6b452de71
 
