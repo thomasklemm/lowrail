@@ -54,6 +54,26 @@ and run the repo's tests on `refs/rebase/ID` if the base moved code the PR touch
 (same trees, a new committer date), force-pushes with `--force-with-lease` on the old head, prepends a dated
 entry to `note` and sets `head` and `built_on`; the new head has no passes yet.
 
+## PR numbers in CHANGELOG lines on busy repos
+
+Some repos (hashie, slack-ruby-client) want the pull request's own number in its CHANGELOG line, so the line is
+written before the number exists. Right before `open`, check the next free number
+(`gh api 'repos/OWNER/REPO/issues?state=all&per_page=1'`, plus one). If the line has another number, fix it and get a
+delta confirm from both reviewers on the new head: the diff is one number.
+
+When others open issues or PRs faster than a confirmation round takes (HD4, 2026-11-29: the number went three times
+in half an hour), stop renumbering one head at a time (Thomas, 2026-11-29):
+
+1. **Spare heads.** Build several heads that differ only in the number (the next free one and the two after it),
+   push the first to the PR branch and the others to spare fork branches, and have both reviewers confirm all of
+   them in one pass, each with its own `passes` entries. Right before `open`, the head whose number is the next
+   free one becomes the item's `head` and the PR branch; delete the spare branches.
+2. **If every spare number is taken** by the time both have confirmed: open the approved head whose number is
+   closest, then, once GitHub has assigned the number, push a number-only CHANGELOG fix to the PR. That push needs
+   only a delta confirm from both reviewers.
+
+Either way `open` runs on a head both reviewers approved exactly; the number is the only thing allowed to trail.
+
 ## Commits without trailers
 
 `script/commit -F MSGFILE` (or `-m MESSAGE`, `--amend` to replace HEAD and keep its author date) commits the staged
