@@ -1,0 +1,101 @@
+﻿2026-11-29T07:19:06.6815327Z Current runner version: '2.338.2'
+2026-11-29T07:19:06.6832647Z ##[group]Runner Image Provisioner
+2026-11-29T07:19:06.6833186Z Hosted Compute Agent
+2026-11-29T07:19:06.6833586Z Version: 20261111.635
+2026-11-29T07:19:06.6833976Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T07:19:06.6834454Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T07:19:06.6834905Z Worker ID: {2b1a09aa-1ab8-4387-9f9f-e0da09fce9db}
+2026-11-29T07:19:06.6835326Z Region: southcentralus
+2026-11-29T07:19:06.6835693Z Cloud: Azure
+2026-11-29T07:19:06.6836034Z ##[endgroup]
+2026-11-29T07:19:06.6836826Z ##[group]Operating System
+2026-11-29T07:19:06.6837230Z Ubuntu
+2026-11-29T07:19:06.6837543Z 26.04.1
+2026-11-29T07:19:06.6837841Z LTS
+2026-11-29T07:19:06.6838194Z ##[endgroup]
+2026-11-29T07:19:06.6838581Z ##[group]Runner Image
+2026-11-29T07:19:06.6838966Z Image: ubuntu-26.04
+2026-11-29T07:19:06.6839308Z Version: 20261122.9.1
+2026-11-29T07:19:06.6840072Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T07:19:06.6840976Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T07:19:06.6841556Z ##[endgroup]
+2026-11-29T07:19:06.6842387Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T07:19:06.6843806Z Actions: read
+2026-11-29T07:19:06.6844153Z Metadata: read
+2026-11-29T07:19:06.6844515Z PullRequests: write
+2026-11-29T07:19:06.6844905Z ##[endgroup]
+2026-11-29T07:19:06.6846200Z Secret source: Actions
+2026-11-29T07:19:06.6846791Z Cache mode: read
+2026-11-29T07:19:06.6847237Z Prepare workflow directory
+2026-11-29T07:19:06.7055450Z Prepare all required actions
+2026-11-29T07:19:06.7087949Z Getting action download info
+2026-11-29T07:19:06.9666768Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-11-29T07:19:07.4514150Z Download action repository 'ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0' (SHA:f9c4492e86def3e644ab32a0ef185eda5b0c20d0)
+2026-11-29T07:19:07.8609068Z Uses: sferik/duel-ruby/.github/workflows/duel-comment.yml@3c0c99d95dc2d5620f59e4bb298179422086adf7
+2026-11-29T07:19:07.8611651Z ##[group] Inputs
+2026-11-29T07:19:07.8612123Z   accept-label: duel: accept
+2026-11-29T07:19:07.8612439Z   perf-workflow: Perf
+2026-11-29T07:19:07.8612717Z   marker: duel
+2026-11-29T07:19:07.8612984Z ##[endgroup]
+2026-11-29T07:19:07.8613265Z Complete job name: comment / Comment
+2026-11-29T07:19:07.9168534Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-11-29T07:19:07.9169188Z with:
+2026-11-29T07:19:07.9169469Z   pattern: duel-report*
+2026-11-29T07:19:07.9169796Z   path: /home/runner/work/_temp/report
+2026-11-29T07:19:07.9170152Z   run-id: 46237232489
+2026-11-29T07:19:07.9173153Z   github-token: ***
+2026-11-29T07:19:07.9173474Z   merge-multiple: false
+2026-11-29T07:19:07.9173820Z   repository: thomasklemm/hashie
+2026-11-29T07:19:07.9174201Z   skip-decompress: false
+2026-11-29T07:19:07.9174524Z   digest-mismatch: error
+2026-11-29T07:19:07.9174977Z ##[endgroup]
+2026-11-29T07:19:08.1402303Z Fetching artifact list for workflow run 46237232489 in repository thomasklemm/hashie
+2026-11-29T07:19:08.5275693Z Found 2 artifact(s)
+2026-11-29T07:19:08.5278751Z Filtering artifacts by pattern 'duel-report*'
+2026-11-29T07:19:08.5288348Z Preparing to download the following artifacts:
+2026-11-29T07:19:08.5290831Z - duel-report-zjit (ID: 15300542964, Size: 1256, Expected Digest: sha256:e01650d228b653e658ca703951d5142acba8b77dba6f173e232909c2e0297cb1)
+2026-11-29T07:19:08.5294300Z - duel-report-yjit (ID: 15300027994, Size: 1234, Expected Digest: sha256:c25275daa861927a064f4988f9d7c3d9d92a129945d8310d213f34609b60f5a5)
+2026-11-29T07:19:08.5308050Z Downloading artifact '15300542964' from 'thomasklemm/hashie'
+2026-11-29T07:19:08.5319832Z Downloading artifact '15300027994' from 'thomasklemm/hashie'
+2026-11-29T07:19:08.9051621Z Starting download of artifact to: /home/runner/work/_temp/report/duel-report-zjit
+2026-11-29T07:19:09.0722798Z Starting download of artifact to: /home/runner/work/_temp/report/duel-report-yjit
+2026-11-29T07:19:09.0839949Z (node:2084) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-11-29T07:19:09.0842675Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T07:19:09.0880935Z SHA256 digest of downloaded artifact is e01650d228b653e658ca703951d5142acba8b77dba6f173e232909c2e0297cb1
+2026-11-29T07:19:09.0882752Z Artifact download completed successfully.
+2026-11-29T07:19:09.2529272Z SHA256 digest of downloaded artifact is c25275daa861927a064f4988f9d7c3d9d92a129945d8310d213f34609b60f5a5
+2026-11-29T07:19:09.2531439Z Artifact download completed successfully.
+2026-11-29T07:19:09.2532887Z Total of 2 artifact(s) downloaded
+2026-11-29T07:19:09.2533797Z Download artifact has finished successfully
+2026-11-29T07:19:09.2811447Z ##[group]Run ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0
+2026-11-29T07:19:09.2812499Z with:
+2026-11-29T07:19:09.2813021Z   ruby-version: ruby
+2026-11-29T07:19:09.2813599Z   bundler-cache: false
+2026-11-29T07:19:09.2818873Z   token: ***
+2026-11-29T07:19:09.2819393Z ##[endgroup]
+2026-11-29T07:19:09.3805150Z ##[group]Modifying PATH
+2026-11-29T07:19:09.3806267Z Entries added to PATH to use selected Ruby:
+2026-11-29T07:19:09.3807393Z   /opt/hostedtoolcache/Ruby/4.0.10/x64/bin
+2026-11-29T07:19:09.3809350Z ##[endgroup]
+2026-11-29T07:19:09.3810809Z ##[group]Print Ruby version
+2026-11-29T07:19:09.3862098Z [command]/opt/hostedtoolcache/Ruby/4.0.10/x64/bin/ruby --version
+2026-11-29T07:19:09.7237844Z ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+2026-11-29T07:19:09.7291402Z Took   0.35 seconds
+2026-11-29T07:19:09.7293384Z ##[endgroup]
+2026-11-29T07:19:09.7294344Z ##[group]Installing Bundler
+2026-11-29T07:19:09.7295655Z Using Bundler shipped with ruby-4.0.10
+2026-11-29T07:19:09.7296640Z Took   0.00 seconds
+2026-11-29T07:19:09.7297546Z ##[endgroup]
+2026-11-29T07:19:09.7444508Z ##[group]Run gem install duel --version '0.3.1' --no-document
+2026-11-29T07:19:09.7445610Z gem install duel --version '0.3.1' --no-document
+2026-11-29T07:19:09.7446822Z duel comment --report "$RUNNER_TEMP/report" --head "$HEAD_SHA" --marker "$MARKER"
+2026-11-29T07:19:09.7481391Z shell: /usr/bin/bash -e {0}
+2026-11-29T07:19:09.7482188Z env:
+2026-11-29T07:19:09.7487660Z   GH_TOKEN: ***
+2026-11-29T07:19:09.7488290Z   HEAD_SHA: 4496280114ee5b1ce43c7a0edcb4409d732353a0
+2026-11-29T07:19:09.7489041Z   MARKER: duel
+2026-11-29T07:19:09.7489555Z ##[endgroup]
+2026-11-29T07:19:11.4194562Z Successfully installed duel-0.3.1
+2026-11-29T07:19:11.4195020Z 1 gem installed
+2026-11-29T07:19:13.2632392Z duel comment: commented on pull request 37
+2026-11-29T07:19:14.2476491Z Cleaning up orphan processes

@@ -1,0 +1,31 @@
+== fork PR #37 ctest/aa -> ctest/duel-base head 4496280114 open
+   comment 7252350794 github-actions created 2026-11-29T07:14:33Z edited - hidden true outdated | <!-- duel status=passed --> / ## yjit / ### 🟢 Duel: 100% of benchmarks passed / Compared 686cb03 (merged with `ctest/duel-base`) with 57616aa (where HEAD left `origin/ctest/duel-base`).
+   comment 7252399380 github-actions created 2026-11-29T07:19:12Z edited - hidden false  | <!-- duel status=passed --> / ## yjit / ### 🟢 Duel: 100% of benchmarks passed / Compared 4496280 (merged with `ctest/duel-base`) with 57616aa (where HEAD left `origin/ctest/duel-base`).
+== fork PR #38 ctest/duel-self -> ctest/master-base head 57616aaee3 open
+   comment 7252352528 github-actions created 2026-11-29T07:14:43Z edited - hidden false  | <!-- duel status=passed --> / ## yjit / ### 🟢 Duel: 100% of benchmarks passed / Compared 57616aa (merged with `ctest/master-base`) with f608fb1 (where HEAD left `origin/ctest/master-base`).
+== fork PR #39 ctest/danger-clean -> ctest/danger-base head e4ea279272 open
+== fork PR #40 ctest/danger-warn -> ctest/danger-base head d2eb4d61ac open
+   comment 7252377113 github-actions created 2026-11-29T07:17:04Z edited 2026-11-29T07:18:19Z hidden false  | <!-- danger-report --> / ## Danger Report / No issues found. / [View run](https://github.com/thomasklemm/hashie/actions/runs/46237327000)
+== runs since 2026-11-29T07:00:00Z
+46236855707	Perf	pull_request	completed/success	ctest/aa	686cb035a3	2026-11-29T07:11:36Z
+46236855871	Danger	pull_request	completed/success	ctest/aa	686cb035a3	2026-11-29T07:11:36Z
+46236858898	Perf	pull_request	completed/success	ctest/duel-self	57616aaee3	2026-11-29T07:11:38Z
+46236858907	Danger	pull_request	completed/success	ctest/duel-self	57616aaee3	2026-11-29T07:11:38Z
+46236860447	Danger	pull_request	completed/success	ctest/danger-clean	e4ea279272	2026-11-29T07:11:40Z
+46236861351	Danger	pull_request	completed/success	ctest/danger-warn	c0313ddc78	2026-11-29T07:11:40Z
+46236904052	Danger Comment	workflow_run	completed/failure	ctest/danger-base	2960c2d702	2026-11-29T07:12:15Z
+46236909116	Danger Comment	workflow_run	completed/failure	ctest/danger-base	2960c2d702	2026-11-29T07:12:19Z
+46236941749	Danger Comment	workflow_run	completed/success	ctest/danger-base	2960c2d702	2026-11-29T07:12:44Z
+46236975842	Danger Comment	workflow_run	completed/success	ctest/danger-base	2960c2d702	2026-11-29T07:13:10Z
+46237067572	Perf Comment	workflow_run	completed/success	ctest/danger-base	2960c2d702	2026-11-29T07:14:24Z
+46237082075	Perf Comment	workflow_run	completed/success	ctest/danger-base	2960c2d702	2026-11-29T07:14:35Z
+46237110679	Danger	pull_request	completed/success	ctest/danger-warn	4332171e8a	2026-11-29T07:14:58Z
+46237151210	Danger Comment	workflow_run	completed/success	ctest/danger-base	2960c2d702	2026-11-29T07:15:24Z
+46237229511	Danger	pull_request	completed/failure	ctest/danger-warn	b513ae41d1	2026-11-29T07:16:25Z
+46237232442	Danger	pull_request	completed/success	ctest/aa	4496280114	2026-11-29T07:16:28Z
+46237232489	Perf	pull_request	completed/success	ctest/aa	4496280114	2026-11-29T07:16:28Z
+46237258321	Danger Comment	workflow_run	completed/success	ctest/danger-base	2960c2d702	2026-11-29T07:16:48Z
+46237277096	Danger Comment	workflow_run	completed/failure	ctest/danger-base	2960c2d702	2026-11-29T07:17:02Z
+46237327000	Danger	pull_request	completed/success	ctest/danger-warn	d2eb4d61ac	2026-11-29T07:17:41Z
+46237367891	Danger Comment	workflow_run	completed/success	ctest/danger-base	2960c2d702	2026-11-29T07:18:14Z
+46237431289	Perf Comment	workflow_run	completed/success	ctest/danger-base	2960c2d702	2026-11-29T07:19:03Z

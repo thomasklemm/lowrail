@@ -1,0 +1,230 @@
+﻿2026-11-29T07:18:16.5649589Z Current runner version: '2.338.2'
+2026-11-29T07:18:16.5672735Z ##[group]Runner Image Provisioner
+2026-11-29T07:18:16.5673464Z Hosted Compute Agent
+2026-11-29T07:18:16.5674051Z Version: 20261111.635
+2026-11-29T07:18:16.5674592Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T07:18:16.5675225Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T07:18:16.5675870Z Worker ID: {85d88fe0-0418-4f22-820c-8ecbf8c5fbee}
+2026-11-29T07:18:16.5676471Z Region: eastus2
+2026-11-29T07:18:16.5677031Z Cloud: Azure
+2026-11-29T07:18:16.5677531Z ##[endgroup]
+2026-11-29T07:18:16.5678720Z ##[group]Operating System
+2026-11-29T07:18:16.5679313Z Ubuntu
+2026-11-29T07:18:16.5679767Z 26.04.1
+2026-11-29T07:18:16.5680236Z LTS
+2026-11-29T07:18:16.5680688Z ##[endgroup]
+2026-11-29T07:18:16.5681191Z ##[group]Runner Image
+2026-11-29T07:18:16.5681734Z Image: ubuntu-26.04
+2026-11-29T07:18:16.5682454Z Version: 20261122.9.1
+2026-11-29T07:18:16.5683569Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T07:18:16.5684810Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T07:18:16.5685654Z ##[endgroup]
+2026-11-29T07:18:16.5686861Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T07:18:16.5688750Z Actions: read
+2026-11-29T07:18:16.5689292Z Issues: write
+2026-11-29T07:18:16.5689824Z Metadata: read
+2026-11-29T07:18:16.5690323Z PullRequests: write
+2026-11-29T07:18:16.5690825Z ##[endgroup]
+2026-11-29T07:18:16.5693404Z Secret source: Actions
+2026-11-29T07:18:16.5694589Z Cache mode: read
+2026-11-29T07:18:16.5695463Z Prepare workflow directory
+2026-11-29T07:18:16.6060291Z Prepare all required actions
+2026-11-29T07:18:16.6116395Z Getting action download info
+2026-11-29T07:18:16.7674307Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-11-29T07:18:16.9988955Z Download action repository 'actions/github-script@v7' (SHA:f28e40c7f34bde8b3046d885e986cb6290c5673b)
+2026-11-29T07:18:17.2209656Z Uses: danger/danger-pr-comment/.github/workflows/danger-comment.yml@refs/tags/v0.3.0 (645e89bcc7be89ee7e8362166110b05cbced8e59)
+2026-11-29T07:18:17.2214265Z ##[group] Inputs
+2026-11-29T07:18:17.2214736Z   report-artifact-name: danger-report
+2026-11-29T07:18:17.2215223Z   report-file: danger-report.json
+2026-11-29T07:18:17.2215666Z   comment-title: Danger Report
+2026-11-29T07:18:17.2216119Z   comment-marker: <!-- danger-report -->
+2026-11-29T07:18:17.2216904Z   comment-empty: false
+2026-11-29T07:18:17.2217298Z   base-branch: 
+2026-11-29T07:18:17.2217657Z ##[endgroup]
+2026-11-29T07:18:17.2218027Z Complete job name: comment / comment
+2026-11-29T07:18:17.2851270Z ##[group]Run actions/download-artifact@v4
+2026-11-29T07:18:17.2851976Z with:
+2026-11-29T07:18:17.2852482Z   name: danger-report
+2026-11-29T07:18:17.2852895Z   path: report
+2026-11-29T07:18:17.2853248Z   run-id: 46237327000
+2026-11-29T07:18:17.2856482Z   github-token: ***
+2026-11-29T07:18:17.2856875Z   merge-multiple: false
+2026-11-29T07:18:17.2857303Z   repository: thomasklemm/hashie
+2026-11-29T07:18:17.2857871Z ##[endgroup]
+2026-11-29T07:18:17.5759445Z Downloading single artifact
+2026-11-29T07:18:17.5826626Z (node:2072) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T07:18:17.5828539Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T07:18:17.6010881Z (node:2072) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T07:18:17.8109838Z Preparing to download the following artifacts:
+2026-11-29T07:18:17.8112066Z - danger-report (ID: 15300074244, Size: 246, Expected Digest: sha256:1cd7fddf90bd9835ca6c32df1e0b15f5db41450cde085f334bcd6fd83b674900)
+2026-11-29T07:18:17.8155931Z Downloading artifact '15300074244' from 'thomasklemm/hashie'
+2026-11-29T07:18:18.0289166Z Starting download of artifact to: /home/runner/work/hashie/hashie/report
+2026-11-29T07:18:18.0585099Z (node:2072) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-11-29T07:18:18.0609608Z SHA256 digest of downloaded artifact is 1cd7fddf90bd9835ca6c32df1e0b15f5db41450cde085f334bcd6fd83b674900
+2026-11-29T07:18:18.0612462Z Artifact download completed successfully.
+2026-11-29T07:18:18.0613781Z Total of 1 artifact(s) downloaded
+2026-11-29T07:18:18.0614687Z Download artifact has finished successfully
+2026-11-29T07:18:18.0929324Z ##[group]Run actions/github-script@v7
+2026-11-29T07:18:18.0930493Z with:
+2026-11-29T07:18:18.0939746Z   github-token: ***
+2026-11-29T07:18:18.0990867Z   script: const fs = require('fs');
+
+const marker = process.env.COMMENT_MARKER;
+const title = process.env.COMMENT_TITLE;
+const reportPath = process.env.REPORT_PATH;
+
+if (!fs.existsSync(reportPath)) {
+  core.setFailed(`Report file not found at ${reportPath}`);
+  return;
+}
+
+const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+const prNumber = report.pr_number;
+
+if (!Number.isSafeInteger(prNumber) || prNumber < 1) {
+  core.setFailed('Danger report must identify a valid pull request');
+  return;
+}
+
+const run = context.payload.workflow_run;
+const repositoryId = context.payload.repository?.id;
+const headOwner = run.head_repository?.owner?.login;
+const runCreatedAt = typeof run.created_at === 'string' ? Date.parse(run.created_at) : NaN;
+if (typeof run.head_sha !== 'string' || !run.head_sha ||
+    typeof run.head_branch !== 'string' || !run.head_branch ||
+    !Number.isSafeInteger(run.head_repository?.id) || run.head_repository.id < 1 ||
+    typeof headOwner !== 'string' || !headOwner ||
+    !Number.isSafeInteger(repositoryId) || repositoryId < 1 ||
+    !Number.isFinite(runCreatedAt) || !process.env.BASE_BRANCH) {
+  core.setFailed('Triggering run is missing required PR matching metadata');
+  return;
+}
+
+const matchesHead = pr =>
+  pr.head?.sha === run.head_sha &&
+  pr.head?.ref === run.head_branch &&
+  pr.head?.repo?.id === run.head_repository.id &&
+  pr.base?.repo?.id === repositoryId;
+
+const pulls = await github.paginate(github.rest.pulls.list, {
+  ...context.repo,
+  state: 'open',
+  head: `${headOwner}:${run.head_branch}`,
+  per_page: 100,
+});
+const matches = pulls.filter(matchesHead);
+if (matches.length === 0) {
+  core.notice(`Skipping report: no current open PR matches source ${headOwner}:${run.head_branch} at ${run.head_sha}`);
+  return;
+}
+if (matches.length !== 1) {
+  core.setFailed(`Ambiguous report destination: ${matches.length} open PRs match the run across all bases`);
+  return;
+}
+if (matches[0].number !== prNumber) {
+  core.setFailed(`Report claims PR #${prNumber}, but the run resolves to PR #${matches[0].number}`);
+  return;
+}
+
+const { data: pr } = await github.rest.pulls.get({
+  ...context.repo,
+  pull_number: matches[0].number,
+});
+const prCreatedAt = typeof pr.created_at === 'string' ? Date.parse(pr.created_at) : NaN;
+if (pr.head?.ref !== run.head_branch ||
+    pr.head?.repo?.id !== run.head_repository.id || pr.base?.repo?.id !== repositoryId) {
+  core.setFailed('Current PR source branch or repository no longer matches the run');
+  return;
+}
+if (!Number.isFinite(prCreatedAt) || prCreatedAt > runCreatedAt) {
+  core.setFailed(`PR creation time ${pr.created_at} is invalid or newer than run creation time ${run.created_at}`);
+  return;
+}
+if (typeof pr.base?.ref !== 'string' || !pr.base.ref ||
+    (process.env.BASE_BRANCH !== '*' && pr.base.ref !== process.env.BASE_BRANCH)) {
+  core.setFailed(`Current PR base ${pr.base?.ref} does not match allowed base ${process.env.BASE_BRANCH}`);
+  return;
+}
+if (!['open', 'closed'].includes(pr.state) || typeof pr.head?.sha !== 'string' || !pr.head.sha) {
+  core.setFailed('Current PR is missing a valid open/closed state or head SHA');
+  return;
+}
+if (pr.state === 'closed') {
+  core.notice(`Skipping report for PR #${prNumber}: expected open state, current state is closed`);
+  return;
+}
+if (pr.head.sha !== run.head_sha) {
+  core.notice(`Skipping report for PR #${prNumber}: run head ${run.head_sha}, current head ${pr.head.sha}`);
+  return;
+}
+
+const sections = [];
+const addList = (label, items) => {
+  if (!Array.isArray(items) || items.length === 0) return;
+  const lines = items.map(item => `- ${item}`);
+  sections.push(`### ${label}\n${lines.join('\n')}`);
+};
+
+addList('Errors', report.errors);
+addList('Warnings', report.warnings);
+addList('Messages', report.messages);
+
+if (Array.isArray(report.markdowns) && report.markdowns.length > 0) {
+  sections.push(`### Markdowns\n${report.markdowns.join('\n\n')}`);
+}
+
+const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.payload.workflow_run.id}`;
+let body = `${marker}\n## ${title}\n`;
+const emptyMessage = 'No issues found.';
+const content = typeof report.rendered_markdown === 'string'
+  ? report.rendered_markdown
+  : sections.join('\n\n');
+const empty = content.trim() === '' || content.trim() === emptyMessage;
+body += empty ? `${emptyMessage}\n` : content.replace(/\n*$/, '\n');
+
+body += `\n[View run](${runUrl})`;
+
+const { owner, repo } = context.repo;
+const comments = await github.paginate(github.rest.issues.listComments, {
+  owner,
+  repo,
+  issue_number: prNumber,
+  per_page: 100,
+});
+
+const existing = comments.find(comment =>
+  comment.user?.type === 'Bot' &&
+  comment.user?.login === 'github-actions[bot]' &&
+  comment.body?.startsWith(`${marker}\n`)
+);
+
+if (existing) {
+  await github.rest.issues.updateComment({
+    owner,
+    repo,
+    comment_id: existing.id,
+    body,
+  });
+} else if (!empty || process.env.COMMENT_EMPTY !== 'false') {
+  await github.rest.issues.createComment({
+    owner,
+    repo,
+    issue_number: prNumber,
+    body,
+  });
+}
+
+2026-11-29T07:18:18.1048265Z   debug: false
+2026-11-29T07:18:18.1049247Z   user-agent: actions/github-script
+2026-11-29T07:18:18.1050371Z   result-encoding: json
+2026-11-29T07:18:18.1051333Z   retries: 0
+2026-11-29T07:18:18.1052409Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-11-29T07:18:18.1053617Z env:
+2026-11-29T07:18:18.1054530Z   REPORT_PATH: report/danger-report.json
+2026-11-29T07:18:18.1055729Z   COMMENT_MARKER: <!-- danger-report -->
+2026-11-29T07:18:18.1056892Z   COMMENT_TITLE: Danger Report
+2026-11-29T07:18:18.1057991Z   COMMENT_EMPTY: false
+2026-11-29T07:18:18.1058977Z   BASE_BRANCH: ctest/danger-base
+2026-11-29T07:18:18.1060028Z ##[endgroup]
+2026-11-29T07:18:19.6061393Z Cleaning up orphan processes
+2026-11-29T07:18:19.6367109Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/github-script@v7. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
