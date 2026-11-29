@@ -725,3 +725,23 @@ differential successfully. No new CI or live workflow run is claimed, and no for
 Scripts, commit objects/diffs, primary API responses, text snapshots and outputs for both confirmations are in
 [astra-rebase-confirm.tar.gz](astra-rebase-confirm.tar.gz). Existing released-source fixtures remain in the
 earlier evidence archives. The coordinator retains the lease-protected PR-branch update; this review made none.
+
+## thermos-sol HDC1 rebase confirmation: approve on fc32b9576053983142d5b91d48687599efd7442d
+
+2026-11-29, `T-01a22631-66d1-7451-818c-5ab703764ee5`, current text at Lowrail `ff55e5c6`. **Approve.**
+Fetched the review branch and PR branch separately: the candidate is exactly this head, with sole parent
+`18fe7859f4481bfd9cc6ce7ba0f7d135dc2673d5`; the PR remains at `df1ff06a85a64a15f9b51e746a19057b8cb19265`.
+The parent-relative patch has the same files/additions/removals as the approved commit (only blob/index and
+hunk/context headers differ). The complete old-to-new head delta is exactly master's merged HD3 delta: its
+`.duel.rb` setting and CHANGELOG entry, nothing else. Both CHANGELOG lines survive unchanged, 663 before 664.
+The workflow blob is byte-identical to the approved head. Full message and author/date are byte-identical;
+committer is Thomas, the SSH signature is GitHub-verified, trailers are empty, and `git diff --check` passes.
+Current title/body/impact match the prior approval; title/body also match the live PR. No replacement text needed.
+
+`python3 check.py` passes every assertion, including complete tree equality, and the bundled-history offline
+replay also passes. Evidence is in [thermos-sol-rebase-confirmations.tar.gz](thermos-sol-rebase-confirmations.tar.gz):
+script/output, original and candidate commit objects/diffs/trees, item snapshots, primary API responses and a
+complete Git bundle for both confirmations. Confirmed dblock's actual "Rebase thx" comment at 12:12:31 UTC.
+This is an exact-delta confirmation, not a new runtime/CI claim; no fork push, settings change, live workflow or
+upstream write was made. The candidate is approved for the coordinator's proposed lease-protected update;
+the PR branch has not been changed by this reviewer.

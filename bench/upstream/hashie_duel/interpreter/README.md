@@ -372,3 +372,24 @@ Effective master rules still require no status checks. At the 12:40 UTC check, s
 HD3 is merged, so the opening hold's merge prerequisite is satisfied. No new CI/benchmark run is claimed and
 no fork/upstream write occurred. `check.py` and the partial-report probe pass; evidence is retained with the
 HDC1 confirmation in [astra-rebase-confirm.tar.gz](../comment-settings/astra-rebase-confirm.tar.gz).
+
+## thermos-sol HD4 rebase confirmation: approve on fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22
+
+2026-11-29, `T-01a22631-66d1-7451-818c-5ab703764ee5`, current text at Lowrail `ff55e5c6`. **Approve.**
+Fetched the branch myself: exact requested head, one commit on `18fe7859f4481bfd9cc6ce7ba0f7d135dc2673d5`.
+Against the old head `0acff0d13bb77c7f5f4d9e109a304c3854e261d6`, the complete tree delta is only the merged
+HD3 setting/CHANGELOG entry and this entry's 665-to-666 renumbering. Its parent-relative patch is otherwise
+unchanged, including the workflow and CONTRIBUTING blobs. Full commit message and author/date are byte-identical;
+committer is Thomas, SSH signature is GitHub-verified, trailers are empty, and whitespace checks pass.
+
+The title and complete current body are approved unchanged: paragraph two matches my replacement word for word,
+so the previous finding is closed; the last paragraph and impact match my approved `7800500f` snapshots.
+Master's new `c.comment = :results` configuration is byte-identical to the calibrated fork base's configuration,
+not an untested new gate setting. Fresh effective rules still require no status checks. Issue 665 was opened by
+sferik at 12:24:23 UTC; the combined issue/PR list ends at 665 and 666 returns 404. **666 is the next free number
+at this read, not reserved.** HD3's merge prerequisite is satisfied; no additional wording changes are requested.
+
+`python3 check.py` and its offline bundled-history replay pass all patch/tree/metadata/text/number assertions.
+Shared evidence: [thermos-sol-rebase-confirmations.tar.gz](../comment-settings/thermos-sol-rebase-confirmations.tar.gz).
+This short confirmation carries forward the earlier implementation review and kept calibration; it claims no
+new live workflow or exact-head CI result. No fork push, settings change or upstream write was made.
