@@ -6,9 +6,9 @@ kind: feature
 area: CI, Danger's pull request comment (.github/workflows/danger-comment.yml, CHANGELOG.md)
 reviewer: dblock
 branch: thomasklemm/danger-comment-empty
-head: "df1ff06a85a64a15f9b51e746a19057b8cb19265"
+head: "fc32b9576053983142d5b91d48687599efd7442d"
 base: master
-built_on: "f608fb1"
+built_on: "18fe7859f4"
 tracker: [hashie/hashie#662]
 depends_on: []
 stacked_on:
@@ -19,7 +19,7 @@ rank: 2
 risky: false
 state: ready
 pr: 664
-note: "2026-11-29, after HD3 merged (12:11 UTC) the CHANGELOG line conflicts and dblock asked for a rebase (12:12 UTC). script/pr-queue rebase refuses (the entry is not on top of its list), so rebased by hand on master 18fe7859f4: candidate fc32b95760 on the fork branch thomasklemm/danger-comment-empty-rebase, both CHANGELOG lines kept with HD3's first, the commit's own diff and message identical, author date kept. The PR branch is still at df1ff06a85 until both reviewers confirm the candidate. Earlier: 2026-11-29: new head df1ff06a85 after thermos-sol's changes verdict on 2960c2d702 (text only): title, commit message, CHANGELOG line, body and impact are its approved wording, which says the input stops creating comments for empty reports and no more; danger-comment.yml is unchanged against 2960c2d702. Astra had approved 2960c2d702. Earlier: 2026-11-29: asked for by dblock on HM5's PR (issuecomment-7243191677). Opens second: its CHANGELOG line assumes PR number 664. Danger Comment runs from master, so the PR itself still gets the old empty comment; the body says so."
+note: "2026-11-29 (CHANGELOG rebase, pushed): after Astra and thermos-sol approved the exact candidate, fc32b95760 was force-pushed to the PR branch with a lease on df1ff06a85 (Thomas asked for the rebase; dblock had too). Before that, 2026-11-29, after HD3 merged (12:11 UTC) the CHANGELOG line conflicts and dblock asked for a rebase (12:12 UTC). script/pr-queue rebase refuses (the entry is not on top of its list), so rebased by hand on master 18fe7859f4: candidate fc32b95760 on the fork branch thomasklemm/danger-comment-empty-rebase, both CHANGELOG lines kept with HD3's first, the commit's own diff and message identical, author date kept. The PR branch is still at df1ff06a85 until both reviewers confirm the candidate. Earlier: 2026-11-29: new head df1ff06a85 after thermos-sol's changes verdict on 2960c2d702 (text only): title, commit message, CHANGELOG line, body and impact are its approved wording, which says the input stops creating comments for empty reports and no more; danger-comment.yml is unchanged against 2960c2d702. Astra had approved 2960c2d702. Earlier: 2026-11-29: asked for by dblock on HM5's PR (issuecomment-7243191677). Opens second: its CHANGELOG line assumes PR number 664. Danger Comment runs from master, so the PR itself still gets the old empty comment; the body says so."
 ownership: {date: 2026-11-29, checked: ["hashie/hashie#662 and what references it"], hits: ["tracker: hashie/hashie#662 (merged): Read each value once in Hashie::Hash#to_hash","references hashie/hashie#662: hashie/hashie#663 (PR, open, thomasklemm): Comment with Duel's report on passing runs too"]}
 passes:
   - {reviewer: astra, head: "2960c2d70225e1e986d7def1b154bf05dabc28cf", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: approve, open: "None. Real warning/error/empty reports and released script preserve findings and clear existing comments. Missing reports can leave old comments under either input; fork probe was not a true missing-changelog case. Primary evidence and limits in comment-settings/README.md."}
