@@ -17,7 +17,7 @@ Two candidates, one concern each, both one commit on hashie master `f608fb1`. No
 | [HDC1](../../pr-queue/items/HDC1.md) | `thomasklemm/danger-comment-empty` | `df1ff06a85a64a15f9b51e746a19057b8cb19265` (same `danger-comment.yml` as `2960c2d`, which the fork test and the first reviews used; the commit message and the CHANGELOG line were reworded after thermos-sol's first pass) | `danger-comment.yml`: `with: comment-empty: false`; CHANGELOG line |
 
 The CHANGELOG lines assume the PR numbers 663 (HD3) and 664 (HDC1); the latest hashie number was 662 when they were
-built, and the items open in that order. HD3 opened as PR 663 on 2026-11-29.
+built, and the items open in that order. HD3 opened as PR 663 on 2026-11-29. HDC1 opened as PR 664 on 2026-11-29, after both reviewers approved its reworded head.
 
 ## What the tools offer
 

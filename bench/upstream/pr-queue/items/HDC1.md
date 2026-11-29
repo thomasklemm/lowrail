@@ -17,8 +17,8 @@ impact: "Avoids creating new Danger comments for empty reports on hashie PRs. No
 evidence: [bench/upstream/hashie_duel/comment-settings]
 rank: 2
 risky: false
-state: built
-pr:
+state: ready
+pr: 664
 note: "2026-11-29: new head df1ff06a85 after thermos-sol's changes verdict on 2960c2d702 (text only): title, commit message, CHANGELOG line, body and impact are its approved wording, which says the input stops creating comments for empty reports and no more; danger-comment.yml is unchanged against 2960c2d702. Astra had approved 2960c2d702. Earlier: 2026-11-29: asked for by dblock on HM5's PR (issuecomment-7243191677). Opens second: its CHANGELOG line assumes PR number 664. Danger Comment runs from master, so the PR itself still gets the old empty comment; the body says so."
 ownership: {date: 2026-11-29, checked: ["hashie/hashie#662 and what references it"], hits: ["tracker: hashie/hashie#662 (merged): Read each value once in Hashie::Hash#to_hash","references hashie/hashie#662: hashie/hashie#663 (PR, open, thomasklemm): Comment with Duel's report on passing runs too"]}
 passes:
