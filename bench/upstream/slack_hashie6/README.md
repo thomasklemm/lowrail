@@ -33,11 +33,11 @@ The gemspec has `s.add_dependency 'hashie'` without a constraint, and faraday-ma
 ## The fix
 
 Branch `thomasklemm/message-disable-warnings` on thomasklemm/slack-ruby-client, head
-`66b1ec68dd3996621d229d3f6d6e53406c37c586`, one commit on master `0f1757e` ([patch](head-66b1ec6.patch)):
+`335beb99424b4bc19972c11149af99d36df14b41`, one commit on master `0f1757e` ([patch](head-335beb9.patch)):
 
 * `Message` calls `disable_warnings`, Hashie's public switch. The private `log_built_in_message` override stays, with
-  a comment that says Hashie before 6.0.0 warns through it.
-* The gemspec requires `hashie >= 3.5.2`.
+  a comment that says Hashie before 6.0.0 warns through it. There is no version check in the class body.
+* The gemspec requires `hashie >= 3.5.6`.
 * `spec/slack/messages/message_spec.rb` expects no `Hashie.logger.warn` when a `Message` is built with a `size` key.
 * A CHANGELOG line for #620, and `thomasklemm` in `.spellcheck.txt` (the lint task spell-checks contributor handles).
 
@@ -47,39 +47,60 @@ Branch `thomasklemm/message-disable-warnings` on thomasklemm/slack-ruby-client, 
 | --- | --- | --- |
 | `54c6b98` (not pushed) | `disable_warnings`, override removed, hashie `>= 3.5.2` | on hashie 3.5.2 a subclass of `Message` warned: subclasses inherit the setting only from 3.5.3 |
 | `dfbf701` | same, hashie `>= 3.5.3` | Astra, verdict changes ([below](#astra-src1-changes-on-dfbf7013bfaf7abf982a09ef29d732e6b452de71)): R1, on Ruby 3.0.7 with hashie 3.5.3 or 3.5.4 a `Message` with a conflicting key built in a Ractor raised where master worked; R2, on hashie 4.0.0 to 5.2.0 a subclass with `disable_warnings(:zip)` or `Message.quiet(:zip)` warned for other keys, and raised when the logger raised. Both reproduced here before the head changed. |
-| `66b1ec6` | `disable_warnings` added, override kept, hashie `>= 3.5.2` | current |
+| `66b1ec6` | `disable_warnings` added, override kept, hashie `>= 3.5.2` | thermos-sol, verdict changes ([below](#thermos-sol-src1-changes-on-66b1ec68dd3996621d229d3f6d6e53406c37c586)): on hashie 3.5.3 to 3.5.5 a subclass of `Message` defined in a Ractor raised where master worked. Reproduced here; runs in [out/66b1ec6/](out/66b1ec6), patch [head-66b1ec6.patch](head-66b1ec6.patch). |
+| `335beb9` | the same two lines, hashie `>= 3.5.6` | current |
 
-### Why the override stays and the floor is `>= 3.5.2` (my decisions)
+### The floor is `>= 3.5.6` (Thomas, 2026-11-29)
 
-With the old no-op kept, Hashie before 6.0.0 takes the same path as on master, so R1 and R2 are gone and no sentence
-about them is needed in the body; Hashie 6.0.0 never calls the old method and is silenced by `disable_warnings`. The
-head does not override the renamed `_log_built_in_message`.
+After thermos-sol's finding on `66b1ec6` there were three ways: accept the case, call `disable_warnings` only on
+Hashie 6 ([candidate-gate.patch](candidate-gate.patch), tried, never pushed), or raise the floor. **Thomas chose the
+floor:** hashie `>= 3.5.6` in the gemspec, the two plain lines kept (`disable_warnings` and the old override with its
+comment), no version check in the class body.
 
-`disable_warnings` does not exist before hashie 3.5.2 (`NameError` on 3.5.0 and 3.5.1), so that is the lowest floor
-that loads. Subclasses inherit the setting only from 3.5.3 (hashie commit `9636f68`), which is why `dfbf701` required
-3.5.3; with the override kept, a subclass on 3.5.2 is silent through the override, as on master (0 of 2,880 rows
-differ). 3.5.2 rejects fewer setups that resolve today than 3.5.3 does. Both reviewers judged 3.5.3 right for
-`dfbf701`; whether 3.5.2 is right for this head is theirs to judge again.
+What the floor does, read from hashie's tags and run below:
+
+* hashie 3.5.3 to 3.5.5: `Mash.inherited` runs `subclass.disable_warnings if disable_warnings?`, and
+  `disable_warnings?` only reads (`!!@disable_warnings`). On master the setting is off, so a subclass defined in a
+  Ractor works; with the setting on, the hook writes class state in the Ractor and raises. These versions no longer
+  resolve.
+* hashie 3.5.6 and later still copy the setting into subclasses. What changed in 3.5.6 is `disable_warnings?`, which
+  became `@disable_warnings ||= false`: a write on first use. A subclass defined in a Ractor therefore raises on
+  master already, and the head adds no failure there.
+* hashie 3.5.2 has `disable_warnings` and no hook, so the head worked on it; it is excluded because a floor cannot
+  leave out 3.5.3 to 3.5.5 only.
+
+The body's sentence is worded to stay true to this: on 3.5.3 to 3.5.5 the call *would break* defining a subclass of
+`Message` in a Ractor, because they copy the setting into the subclass. It does not say later versions stop copying.
+
+The override stays for the reason it stayed in `66b1ec6`: with it, Hashie before 6.0.0 takes master's path, so R1 and
+R2 are gone. The head does not override the renamed `_log_built_in_message`.
+
+**Nothing else pins hashie.** `git grep -i hashie` outside `lib`, `spec` and CHANGELOG finds the gemspec line,
+`.spellcheck.txt`, two UPGRADING sentences and a benchmark comment. The Gemfile and the four `examples/*/Gemfile` do
+not name it, `.github/workflows/test.yml` has a Ruby matrix only, `dependabot.yml` covers GitHub Actions only, and no
+lockfile is tracked.
 
 ## Suites ([out/matrix.txt](out/matrix.txt))
 
 `matrix.sh RUBY [full] -- VERSIONS...` pins hashie through a Gemfile that evaluates the tree's own, and runs the new
 spec and, with `full`, `rake spec`, on master `0f1757e` with the new spec copied in ("slack-base") and on the head
-`66b1ec6`.
+`335beb9`. 19 cells, 2026-11-29:
 
 | Ruby | hashie | master + new spec | head |
 | --- | --- | --- | --- |
-| 3.4.7 | 3.5.2, 3.5.3, 3.6.0, 4.1.0, 5.0.0, 5.1.0, 5.2.0 | 702 examples, 0 failures | 702, 0 |
+| 3.4.7 | 3.5.6, 3.5.7, 3.6.0, 4.0.0, 4.1.0, 5.0.0, 5.1.0, 5.2.0 | 702 examples, 0 failures | 702, 0 |
 | 3.4.7 | 6.0.0 | 702, **1 failure** (the new spec) | 702, 0 |
-| 3.0.7 | 3.5.3, 5.1.0 | 699, 0 | 699, 0 |
+| 3.0.7 | 3.5.6, 4.0.0, 4.1.0, 5.2.0 | 699, 0 | 699, 0 |
 | 3.0.7 | 6.0.0 | 699, **1 failure** (the new spec) | 699, 0 |
+| 4.0.9 | 3.5.6, 4.0.0, 4.1.0, 5.2.0 | 702, 0 | 702, 0 |
 | 4.0.9 | 6.0.0 | 702, **1 failure** (the new spec) | 702, 0 |
-| 3.4.7 | 3.5.0, 3.5.1 | new spec passes | bundler refuses (below the floor) |
-| 3.4.7 | 3.4.6 | new spec errors (`Hashie.logger` is missing) | bundler refuses |
+| 3.4.7 | 3.5.2, 3.5.3, 3.5.4, 3.5.5 | new spec passes | bundler refuses (below the floor) |
 
-`bundle exec rake lint` on the head (Ruby 3.4.7, hashie 6.0.0): 105 files inspected, no offenses.
-Not run here: Ruby 2.7 (Astra ran 2.7.8 on `dfbf701`; hashie 6 needs Ruby 3.0, so 2.7 resolves hashie 5), JRuby,
-ruby-head. The fork's Actions do not run on a push, so there is no hosted CI result for this head.
+`bundle exec rake lint` on the head (Ruby 3.4.7, hashie 6.0.0): 105 files inspected, no offenses
+([out/lint.txt](out/lint.txt)).
+Not run here: Ruby 2.7 (hashie 6 needs Ruby 3.0, so 2.7 resolves hashie 5; the reviewers ran 2.7.8 on the earlier
+heads), Ruby 3.1 to 3.3, JRuby, ruby-head. The fork's Actions do not run on a push, so there is no hosted CI result
+for this head.
 
 ## Differential ([out/diff-summary.txt](out/diff-summary.txt), rows in `out/diff-rows.tar.xz`)
 
@@ -87,15 +108,15 @@ ruby-head. The fork's Actions do not run on a push, so there is no hosted CI res
 subclass, a subclass with its own method, a subclass that calls `disable_warnings(:zip)` and `Message.quiet(:zip)`,
 both from hashie 4.0.0), 3 seeds, 16 keys, 10 operations (new, `[]=`, setter, merge, update, dup, read,
 `to_s`, `to_hash`, `to_json`), frozen and not. A row is the result, its class, the message afterwards and the warnings
-logged, or the exception.
+logged, or the exception. The same 19 cells:
 
 | Ruby | hashie | rows | rows that differ | which |
 | --- | --- | ---: | ---: | --- |
-| 3.4.7 | 3.5.2, 3.5.3, 3.6.0 | 2,880 | 0 | |
-| 3.4.7 | 4.1.0, 5.0.0, 5.1.0, 5.2.0 | 4,800 | 0 | |
-| 3.0.7 | 3.5.3, 3.5.4 | 2,880 | 0 | |
-| 3.0.7 | 5.1.0 | 4,800 | 0 | |
-| 3.4.7, 3.0.7, 4.0.9 | 6.0.0 | 4,800 | 2,316 | `Message` 764, subclass 764, subclass with own method 788 |
+| 3.4.7 | 3.5.6, 3.5.7, 3.6.0 | 2,880 | 0 | |
+| 3.4.7 | 4.0.0, 4.1.0, 5.0.0, 5.1.0, 5.2.0 | 4,800 | 0 | |
+| 3.0.7, 4.0.9 | 3.5.6 | 2,880 | 0 | |
+| 3.0.7, 4.0.9 | 4.0.0, 4.1.0, 5.2.0 | 4,800 | 0 | |
+| 3.4.7, 3.0.7, 4.0.9 | 6.0.0 | 4,800 | 2,316 | all in the warning count only |
 
 * **Hashie before 6.0.0:** no row differs, the selective subclass and `quiet(:zip)` included (R2).
 * **Hashie 6.0.0:** the rows differ only in the warning count: master warns and the head does not, which is the fix.
@@ -108,55 +129,28 @@ logged, or the exception.
 
 ### The reviewers' cases ([out/repro-summary.txt](out/repro-summary.txt), raw in `out/repro.txt`)
 
-`repro.sh RUBY VERSIONS...` runs [repro.rb](repro.rb) on both trees: a plain and a nested `size` key, a frozen
-subclass, a `disable_warnings(:zip)` subclass and `quiet(:zip)` with a normal and with a raising logger, and a
-`Message` built in a Ractor with and without a conflicting key. Cells: Ruby 3.4.7 with hashie 3.5.2, 3.5.3, 3.5.4,
-3.6.0, 4.0.0, 4.1.0, 5.0.0, 5.1.0, 5.2.0 and 6.0.0; Ruby 3.0.7 with 3.5.2, 3.5.3, 3.5.4, 5.1.0 and 6.0.0; Ruby 4.0.9
-with 5.2.0 and 6.0.0.
+`repro.sh RUBY VERSIONS...` runs [repro.rb](repro.rb) on both trees in the same 19 cells: a plain and a nested `size`
+key, a frozen subclass, a `disable_warnings(:zip)` subclass and `quiet(:zip)` with a normal and with a raising logger
+(Astra's R2), a `Message` built in a Ractor with and without a conflicting key (Astra's R1), and a subclass of
+`Message` defined in a Ractor (thermos-sol's P2).
 
-* **R1 is gone:** Ruby 3.0.7 with hashie 3.5.2, 3.5.3 and 3.5.4: 0 of 5 cases differ; the Ractor with a `size` key
-  returns `{"size"=>7}` on both.
-* **R2 is gone:** on hashie 4.0.0 to 5.2.0 the selective subclass, `quiet(:zip)` and the raising logger give the same
-  result on both.
-* **What still differs before 6.0.0, both where master raises and the head does not:** a frozen subclass of `Message`
-  given a `size` key raises `FrozenError` on master from hashie 3.6.0 to 5.2.0, because Hashie memoizes the
-  subclass's setting on first use, and the head inherits it at definition; and on Ruby 3.4.7 with hashie 3.6.0 a
-  Ractor with a `size` key raises `Ractor::IsolationError` on master for the same write.
+* **thermos-sol's P2 is gone:** in every cell the subclass defined in a Ractor gives the same result on master and
+  on the head, a `Ractor::IsolationError` on both. On hashie 3.5.5, where master returns the Hash, bundler refuses
+  the head.
+* **R1 and R2 stay gone:** R1's versions (hashie 3.5.3 and 3.5.4 on Ruby 3.0.7) no longer resolve, and on Ruby
+  3.0.7 with 3.5.6 every Ractor case raises on both. The selective subclass, `quiet(:zip)` and the raising logger
+  give the same result on both in every cell before 6.0.0.
+* **No case where master works and the head fails.**
+* **Two cases where master raises and the head returns the message** (Thomas, 2026-11-29: within a bugfix PR's
+  contract, since no working caller changes; kept out of the body unless a reviewer asks):
+  * a frozen subclass of `Message` given a `size` key: `FrozenError` on master with hashie 3.5.6 to 6.0.0 on all
+    three Rubies, because Hashie memoizes the subclass's setting on first use, and the head inherits it at
+    definition;
+  * `Message.new('size' => 7)` in a Ractor: `Ractor::IsolationError` on master with hashie 3.5.6, 3.5.7 and 3.6.0
+    on Ruby 3.4.7, and with 3.5.6 on Ruby 4.0.9 (the only one of the three run there), for the same write. Ruby
+    3.0.7 with 3.5.6 is the same on both.
 * **Hashie 6.0.0:** the plain and nested keys stop warning, the frozen subclass stops raising, and a raising logger
   is no longer reached for a plain `Message`.
-
-### After the second passes: a subclass defined in a Ractor (thermos-sol P2), not yet resolved
-
-Astra approved `66b1ec6`; thermos-sol's second pass asks for changes
-([below](#thermos-sol-src1-changes-on-66b1ec68dd3996621d229d3f6d6e53406c37c586)). Its finding reproduces
-here with [repro.rb](repro.rb)'s new last case, `Ractor.new { Class.new(Slack::Messages::Message).new('size' => 17).to_hash }`:
-
-| Ruby | hashie | master | head `66b1ec6` |
-| --- | --- | --- | --- |
-| 3.4.7 | 3.5.2 | returns the Hash | returns the Hash |
-| 3.4.7, 4.0.9 | 3.5.3 (and 3.5.5 on 3.4.7) | returns the Hash | **`Ractor::IsolationError`** |
-| 3.4.7 | 3.5.6, 3.6.0, 4.1.0, 5.2.0, 6.0.0 | `Ractor::IsolationError` | `Ractor::IsolationError` |
-| 4.0.9 | 5.2.0, 6.0.0 | `Ractor::IsolationError` | `Ractor::IsolationError` |
-| 3.0.7 | 3.5.3, 6.0.0 | `Ractor::IsolationError` | `Ractor::IsolationError` |
-
-On hashie 3.5.3 to 3.5.5 the inheritance hook copies the setting to the new class when the parent has it, which
-writes class state in the Ractor; 3.5.2 has no hook, and from 3.5.6 master raises there too.
-
-thermos-sol's correction, tried here as a candidate that is **not pushed** ([candidate-gate.patch](candidate-gate.patch)
-on `66b1ec6`): `disable_warnings if Gem::Version.new(Hashie::VERSION) >= Gem::Version.new('6.0.0')`, the old override
-kept, and no gemspec constraint, because nothing calls `disable_warnings` on older Hashie. Raw rows for master, head
-and candidate are in [out/repro-gate-candidate.txt](out/repro-gate-candidate.txt), on Ruby 3.4.7 with hashie 3.5.2,
-3.5.3, 3.5.5, 3.5.6, 3.6.0, 4.1.0, 5.2.0 and 6.0.0, Ruby 4.0.9 with 3.5.3, 5.2.0 and 6.0.0, and Ruby 3.0.7 with 3.5.3
-and 6.0.0:
-
-* Before hashie 6.0.0 the candidate gives master's result in every case of every cell, the frozen subclass and the
-  Ractor cases included; the head differs there in the P2 case and in the two cases where master raises.
-* On hashie 6.0.0 the candidate and the head give the same results.
-* Candidate on Ruby 3.4.7: `rake spec` 702 examples, 0 failures with hashie 5.2.0 and with 6.0.0; `rake lint` clean.
-  Not run on the candidate: the other suite cells and message_diff.rb.
-
-Which way to go is with Thomas: accept the P2 case as outside the contract and keep `66b1ec6`, take the gate, or
-raise the floor to 3.5.6 (not tried).
 
 ## Astra SRC1: changes on dfbf7013bfaf7abf982a09ef29d732e6b452de71
 

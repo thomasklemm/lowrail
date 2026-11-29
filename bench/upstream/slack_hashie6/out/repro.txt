@@ -1,61 +1,56 @@
-== ruby 3.4.7 hashie 3.5.2 base
+== ruby 3.4.7 hashie 3.5.6 base
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | {"size" => 7} warnings 0
-ractor size | {"size" => 7} warnings 0
-ractor ok | {"ok" => true} warnings 0
-== ruby 3.4.7 hashie 3.5.2 head
-plain size | {"size" => 7} warnings 0
-nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | {"size" => 7} warnings 0
-ractor size | {"size" => 7} warnings 0
-ractor ok | {"ok" => true} warnings 0
-== ruby 3.4.7 hashie 3.5.3 base
-plain size | {"size" => 7} warnings 0
-nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | {"size" => 7} warnings 0
-ractor size | {"size" => 7} warnings 0
-ractor ok | {"ok" => true} warnings 0
-== ruby 3.4.7 hashie 3.5.3 head
-plain size | {"size" => 7} warnings 0
-nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | {"size" => 7} warnings 0
-ractor size | {"size" => 7} warnings 0
-ractor ok | {"ok" => true} warnings 0
-== ruby 3.4.7 hashie 3.5.4 base
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007fb567b65980>>: #<
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
+== ruby 3.4.7 hashie 3.5.6 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
 frozen subclass size | {"size" => 7} warnings 0
 ractor size | {"size" => 7} warnings 0
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
-== ruby 3.4.7 hashie 3.5.4 head
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
+== ruby 3.4.7 hashie 3.5.7 base
+plain size | {"size" => 7} warnings 0
+nested size | {"file" => {"size" => 1}} warnings 0
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f07c7534ed8>>: #<
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
+== ruby 3.4.7 hashie 3.5.7 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
 frozen subclass size | {"size" => 7} warnings 0
 ractor size | {"size" => 7} warnings 0
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
 == ruby 3.4.7 hashie 3.6.0 base
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f3aff075be8>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f1102a351f0>>: #<
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
 == ruby 3.4.7 hashie 3.6.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
 frozen subclass size | {"size" => 7} warnings 0
 ractor size | {"size" => 7} warnings 0
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
 == ruby 3.4.7 hashie 4.0.0 base
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f7a22dd5790>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f5520a34ec8>>: #<
 subclass zip | {"size" => 7} warnings 0
 quiet zip | {"size" => 7} warnings 0
 subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 4.0.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
@@ -66,16 +61,18 @@ subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 4.1.0 base
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f9da8c45700>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f237c5e4ec0>>: #<
 subclass zip | {"size" => 7} warnings 0
 quiet zip | {"size" => 7} warnings 0
 subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 4.1.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
@@ -86,16 +83,18 @@ subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 5.0.0 base
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f80ae7c5700>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f6bc7da4ed8>>: #<
 subclass zip | {"size" => 7} warnings 0
 quiet zip | {"size" => 7} warnings 0
 subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 5.0.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
@@ -106,16 +105,18 @@ subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 5.1.0 base
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f3d329b5660>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007fe1691b4f70>>: #<
 subclass zip | {"size" => 7} warnings 0
 quiet zip | {"size" => 7} warnings 0
 subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 5.1.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
@@ -126,16 +127,18 @@ subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 5.2.0 base
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007fef46d860e8>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007feeddf25660>>: #<
 subclass zip | {"size" => 7} warnings 0
 quiet zip | {"size" => 7} warnings 0
 subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | {"ok" => true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 5.2.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
@@ -146,16 +149,18 @@ subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | {"ok" => true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 6.0.0 base
 plain size | {"size" => 7} warnings 1
 nested size | {"file" => {"size" => 1}} warnings 1
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f0e0d255b58>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x00007f247c7d53c8>>: #<
 subclass zip | {"size" => 7} warnings 1
 quiet zip | {"size" => 7} warnings 1
 subclass zip, raising logger | IOError: IOError logger failed
 plain, raising logger | IOError: IOError logger failed
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | {"ok" => true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 3.4.7 hashie 6.0.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
@@ -166,53 +171,33 @@ subclass zip, raising logger | IOError: IOError logger failed
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | {"ok" => true} warnings 0
-== ruby 3.0.7 hashie 3.5.2 base
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
+== ruby 3.0.7 hashie 3.5.6 base
 plain size | {"size"=>7} warnings 0
 nested size | {"file"=>{"size"=>1}} warnings 0
-frozen subclass size | {"size"=>7} warnings 0
-ractor size | {"size"=>7} warnings 0
-ractor ok | {"ok"=>true} warnings 0
-== ruby 3.0.7 hashie 3.5.2 head
-plain size | {"size"=>7} warnings 0
-nested size | {"file"=>{"size"=>1}} warnings 0
-frozen subclass size | {"size"=>7} warnings 0
-ractor size | {"size"=>7} warnings 0
-ractor ok | {"ok"=>true} warnings 0
-== ruby 3.0.7 hashie 3.5.3 base
-plain size | {"size"=>7} warnings 0
-nested size | {"file"=>{"size"=>1}} warnings 0
-frozen subclass size | {"size"=>7} warnings 0
-ractor size | {"size"=>7} warnings 0
-ractor ok | {"ok"=>true} warnings 0
-== ruby 3.0.7 hashie 3.5.3 head
-plain size | {"size"=>7} warnings 0
-nested size | {"file"=>{"size"=>1}} warnings 0
-frozen subclass size | {"size"=>7} warnings 0
-ractor size | {"size"=>7} warnings 0
-ractor ok | {"ok"=>true} warnings 0
-== ruby 3.0.7 hashie 3.5.4 base
-plain size | {"size"=>7} warnings 0
-nested size | {"file"=>{"size"=>1}} warnings 0
-frozen subclass size | {"size"=>7} warnings 0
-ractor size | {"size"=>7} warnings 0
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x000056069a12b578>>: #<
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
-== ruby 3.0.7 hashie 3.5.4 head
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+== ruby 3.0.7 hashie 3.5.6 head
 plain size | {"size"=>7} warnings 0
 nested size | {"file"=>{"size"=>1}} warnings 0
 frozen subclass size | {"size"=>7} warnings 0
-ractor size | {"size"=>7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
-== ruby 3.0.7 hashie 5.1.0 base
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+== ruby 3.0.7 hashie 4.0.0 base
 plain size | {"size"=>7} warnings 0
 nested size | {"file"=>{"size"=>1}} warnings 0
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x000056382446ee40>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x0000555926086fb8>>: #<
 subclass zip | {"size"=>7} warnings 0
 quiet zip | {"size"=>7} warnings 0
 subclass zip, raising logger | {"size"=>7} warnings 0
 plain, raising logger | {"size"=>7} warnings 0
-ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
-== ruby 3.0.7 hashie 5.1.0 head
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+== ruby 3.0.7 hashie 4.0.0 head
 plain size | {"size"=>7} warnings 0
 nested size | {"file"=>{"size"=>1}} warnings 0
 frozen subclass size | {"size"=>7} warnings 0
@@ -220,18 +205,64 @@ subclass zip | {"size"=>7} warnings 0
 quiet zip | {"size"=>7} warnings 0
 subclass zip, raising logger | {"size"=>7} warnings 0
 plain, raising logger | {"size"=>7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+== ruby 3.0.7 hashie 4.1.0 base
+plain size | {"size"=>7} warnings 0
+nested size | {"file"=>{"size"=>1}} warnings 0
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x000055bc111decc8>>: #<
+subclass zip | {"size"=>7} warnings 0
+quiet zip | {"size"=>7} warnings 0
+subclass zip, raising logger | {"size"=>7} warnings 0
+plain, raising logger | {"size"=>7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
 ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+== ruby 3.0.7 hashie 4.1.0 head
+plain size | {"size"=>7} warnings 0
+nested size | {"file"=>{"size"=>1}} warnings 0
+frozen subclass size | {"size"=>7} warnings 0
+subclass zip | {"size"=>7} warnings 0
+quiet zip | {"size"=>7} warnings 0
+subclass zip, raising logger | {"size"=>7} warnings 0
+plain, raising logger | {"size"=>7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+== ruby 3.0.7 hashie 5.2.0 base
+plain size | {"size"=>7} warnings 0
+nested size | {"file"=>{"size"=>1}} warnings 0
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x000055bd9702f828>>: #<
+subclass zip | {"size"=>7} warnings 0
+quiet zip | {"size"=>7} warnings 0
+subclass zip, raising logger | {"size"=>7} warnings 0
+plain, raising logger | {"size"=>7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+ractor ok | {"ok"=>true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+== ruby 3.0.7 hashie 5.2.0 head
+plain size | {"size"=>7} warnings 0
+nested size | {"file"=>{"size"=>1}} warnings 0
+frozen subclass size | {"size"=>7} warnings 0
+subclass zip | {"size"=>7} warnings 0
+quiet zip | {"size"=>7} warnings 0
+subclass zip, raising logger | {"size"=>7} warnings 0
+plain, raising logger | {"size"=>7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+ractor ok | {"ok"=>true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
 == ruby 3.0.7 hashie 6.0.0 base
 plain size | {"size"=>7} warnings 1
 nested size | {"file"=>{"size"=>1}} warnings 1
-frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x000055a1287da5e0>>: #<
+frozen subclass size | FrozenError: FrozenError can't modify frozen #<Class:#<Class:0x0000562156e1e7e0>>: #<
 subclass zip | {"size"=>7} warnings 1
 quiet zip | {"size"=>7} warnings 1
 subclass zip, raising logger | IOError: IOError logger failed
 plain, raising logger | IOError: IOError logger failed
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
 ractor ok | {"ok"=>true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
 == ruby 3.0.7 hashie 6.0.0 head
 plain size | {"size"=>7} warnings 0
 nested size | {"file"=>{"size"=>1}} warnings 0
@@ -242,16 +273,76 @@ subclass zip, raising logger | IOError: IOError logger failed
 plain, raising logger | {"size"=>7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
 ractor ok | {"ok"=>true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not access instance variables of classes/modules from no
+== ruby 4.0.9 hashie 3.5.6 base
+plain size | {"size" => 7} warnings 0
+nested size | {"file" => {"size" => 1}} warnings 0
+frozen subclass size | FrozenError: FrozenError can't modify frozen Class: #<Class:0x00007f2a580b6920>
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
+== ruby 4.0.9 hashie 3.5.6 head
+plain size | {"size" => 7} warnings 0
+nested size | {"file" => {"size" => 1}} warnings 0
+frozen subclass size | {"size" => 7} warnings 0
+ractor size | {"size" => 7} warnings 0
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not set instance variables of classes/modules by non-mai
+== ruby 4.0.9 hashie 4.0.0 base
+plain size | {"size" => 7} warnings 0
+nested size | {"file" => {"size" => 1}} warnings 0
+frozen subclass size | FrozenError: FrozenError can't modify frozen Class: #<Class:0x00007f3c397f64b8>
+subclass zip | {"size" => 7} warnings 0
+quiet zip | {"size" => 7} warnings 0
+subclass zip, raising logger | {"size" => 7} warnings 0
+plain, raising logger | {"size" => 7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
+== ruby 4.0.9 hashie 4.0.0 head
+plain size | {"size" => 7} warnings 0
+nested size | {"file" => {"size" => 1}} warnings 0
+frozen subclass size | {"size" => 7} warnings 0
+subclass zip | {"size" => 7} warnings 0
+quiet zip | {"size" => 7} warnings 0
+subclass zip, raising logger | {"size" => 7} warnings 0
+plain, raising logger | {"size" => 7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
+== ruby 4.0.9 hashie 4.1.0 base
+plain size | {"size" => 7} warnings 0
+nested size | {"file" => {"size" => 1}} warnings 0
+frozen subclass size | FrozenError: FrozenError can't modify frozen Class: #<Class:0x00007f4bc05c6378>
+subclass zip | {"size" => 7} warnings 0
+quiet zip | {"size" => 7} warnings 0
+subclass zip, raising logger | {"size" => 7} warnings 0
+plain, raising logger | {"size" => 7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
+== ruby 4.0.9 hashie 4.1.0 head
+plain size | {"size" => 7} warnings 0
+nested size | {"file" => {"size" => 1}} warnings 0
+frozen subclass size | {"size" => 7} warnings 0
+subclass zip | {"size" => 7} warnings 0
+quiet zip | {"size" => 7} warnings 0
+subclass zip, raising logger | {"size" => 7} warnings 0
+plain, raising logger | {"size" => 7} warnings 0
+ractor size | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 4.0.9 hashie 5.2.0 base
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
-frozen subclass size | FrozenError: FrozenError can't modify frozen Class: #<Class:0x00007fac9dc99108>
+frozen subclass size | FrozenError: FrozenError can't modify frozen Class: #<Class:0x00007feb93798160>
 subclass zip | {"size" => 7} warnings 0
 quiet zip | {"size" => 7} warnings 0
 subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | {"ok" => true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 4.0.9 hashie 5.2.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
@@ -262,16 +353,18 @@ subclass zip, raising logger | {"size" => 7} warnings 0
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | {"ok" => true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 4.0.9 hashie 6.0.0 base
 plain size | {"size" => 7} warnings 1
 nested size | {"file" => {"size" => 1}} warnings 1
-frozen subclass size | FrozenError: FrozenError can't modify frozen Class: #<Class:0x00007fe36fc98fd8>
+frozen subclass size | FrozenError: FrozenError can't modify frozen Class: #<Class:0x00007fc7912b8170>
 subclass zip | {"size" => 7} warnings 1
 quiet zip | {"size" => 7} warnings 1
 subclass zip, raising logger | IOError: IOError logger failed
 plain, raising logger | IOError: IOError logger failed
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | {"ok" => true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 == ruby 4.0.9 hashie 6.0.0 head
 plain size | {"size" => 7} warnings 0
 nested size | {"file" => {"size" => 1}} warnings 0
@@ -282,3 +375,12 @@ subclass zip, raising logger | IOError: IOError logger failed
 plain, raising logger | {"size" => 7} warnings 0
 ractor size | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
 ractor ok | {"ok" => true} warnings 0
+ractor, subclass defined in it | Ractor::RemoteError: Ractor::IsolationError can not get unshareable values from instance variables of cl
+== ruby 3.4.7 hashie 3.5.5 base
+plain size | {"size" => 7} warnings 0
+nested size | {"file" => {"size" => 1}} warnings 0
+frozen subclass size | {"size" => 7} warnings 0
+ractor size | {"size" => 7} warnings 0
+ractor ok | Ractor::RemoteError: Ractor::IsolationError can not access non-shareable objects in constant Hashie::Mas
+ractor, subclass defined in it | {"size" => 17} warnings 0
+== ruby 3.4.7 hashie 3.5.5 head: bundle failed
