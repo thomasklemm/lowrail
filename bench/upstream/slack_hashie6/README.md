@@ -970,3 +970,26 @@ The queue's historical second-pass head relabeling was verified, but the coordin
 correct `66b1ec6` head by `3fd2e6dc`. Those entries and all Astra content are left unchanged. This is a new exact-head
 pass, not an update of an older approval. No fork push, upstream post or workflow dispatch was made. The archive
 retains two harness-only tooling failures and corrected successful reruns; see `archive-notes.md`.
+
+## Astra SRC1: approve on 3aee57d90cab06f8b3c95dfdf82fe7d7de23f833
+
+2026-11-29, thread `T-01a2221b-8e76-742f-8bca-1918a5fb40a4`. Short direct confirmation of the fetched fork head
+and the item at Lowrail `c657fe49`. **Approve; no replacement text or remaining finding.** Thomas's explicit F1
+decision is applied: outside the contract, retained in the internal record, no body sentence or upstream README line.
+
+`git diff --exit-code 335beb99424b4bc19972c11149af99d36df14b41 3aee57d90cab06f8b3c95dfdf82fe7d7de23f833`
+returns 0 with no diff. Both trees are `d7c692291b4a56720607bbbd1b17a332c9397198`, with the same single parent
+`0f1757ebd856c2fea0ba168420fdaddecec8bf5c`. Only the commit message's floor explanation changed. The title/body
+comparison confirms only the exact accepted floor sentence changed; the message's ending matches the requested
+wording. The unchanged CHANGELOG still says Hashie 3.5.6 or newer and links 620.
+
+Read the revised impact, note, floor and F1 sections: they accurately carry the decision and prior demonstrated
+behavior. The note now distinguishes exception classes from cold-worker diagnostic strings, and both November 28
+second-pass entries again name `66b1ec68dd3996621d229d3f6d6e53406c37c586`. Historical review findings remain historical.
+At 11:23 UTC, the latest visible upstream issue/PR is still 619, 620 returns 404, and there are no open PRs:
+**620 remains the apparent next number, not reserved.**
+
+No runtime matrix was repeated for this message-only amendment: the third-pass 61-cell matrix, full local suites
+and archived probes apply to the identical tree, with F1 now accepted. This is not a new hosted-CI claim. Commands,
+commit messages, reviewed item and fresh GitHub responses are in
+[`astra-SRC1-3aee57d.tar.gz`](astra-SRC1-3aee57d.tar.gz). No fork push, upstream post or workflow dispatch was made.
