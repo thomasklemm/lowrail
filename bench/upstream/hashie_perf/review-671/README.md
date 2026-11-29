@@ -176,7 +176,9 @@ every JIT and with the fix. On ZJIT master the head's time is 0.72 to 0.85 of th
   for an ASCII name.
 * **Specs:** the two new examples use UTF-8 CJK names and pass on master too, as the body says. They do not cover
   an encoding where the byte rule fails. `expect(described_class.new.respond_to?("\u5F97\u70B9".encode('Windows-31J'))).to be(false)`
-  fails on the head and passes on the base and with each fix, on CRuby and JRuby 10.1.3.0.
+  fails on the head and passes on the base and with each fix, run as a spec on Ruby 4.0.10
+  ([probes/win31j_spec.rb](probes/win31j_spec.rb)); on JRuby 10.1.3.0 the repro shows the same answers, the spec
+  itself did not run there.
 * **CHANGELOG:** one line in the right place, matching the title.
 * **Body:** Astra notes that a write reads the suffix once, not twice, unless the key itself has a suffix. Not worth
   a review comment.
@@ -187,7 +189,9 @@ every JIT and with the fix. On ZJIT master the head's time is 0.72 to 0.85 of th
   `c6b53fa`, the same finding with its own repro (`"x\x83\x5f"` in Windows-31J reads the key `x`), on CRuby 3.0.7 to
   master and JRuby 10.1.0.0 and 10.1.3.0. Record: [astra.md](astra.md).
 * **thermos-sol** (`T-01a22631-66d1-7451-818c-5ab703764ee5`): first answered an earlier task; the brief was sent
-  again in full. Its pass is recorded in `thermos-sol.md` when it arrives.
+  again in full. At 15:54 UTC its pass was still running and nothing of it is recorded; `thermos-sol.md` holds it
+  when it arrives.
+* Neither reviewer has approved the draft's exact text yet. Astra was asked at 15:54 UTC.
 
 ## Draft review text (not posted)
 

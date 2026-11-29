@@ -24,7 +24,7 @@ suffix = SUFFIXES_BY_BYTE[name.getbyte(-1)]
 if suffix && (name.ascii_only? || name.end_with?(suffix))
 ```
 
-With that in both helpers the results match #670 in every ASCII-compatible encoding, and the gain stays, under YJIT and ZJIT too. Duel on a fork with #670 as the base (Ruby 4.0.10 on GitHub's runners, CPU time relative to #670, medians of three runs) has reading keys with suffixes at 0.84 for this PR and 0.86 with the check on the interpreter, 0.80 and 0.81 with YJIT, 0.86 and 0.89 with ZJIT. `end_with?(suffix)` without `ascii_only?` gives back about half (0.92, 0.88, 0.93).
+With that in both helpers the results match #670 in every ASCII-compatible encoding, and the gain stays, under YJIT and ZJIT too. Duel on a fork with #670 as the base (Ruby 4.0.10 on GitHub's runners, CPU time relative to #670, medians of three runs) has reading keys with suffixes at 0.84 for this PR and 0.87 with the check on the interpreter, 0.80 and 0.81 with YJIT, 0.86 and 0.89 with ZJIT. `end_with?(suffix)` without `ascii_only?` gives back about half (0.92, 0.88, 0.93).
 
 The comment above `SUFFIXES_BY_BYTE` and the description say that no byte of a longer character is ASCII, which holds for UTF-8 but not for these encodings. `expect(described_class.new.respond_to?('得点'.encode('Windows-31J'))).to be(false)` would pin it, on JRuby too.
 
