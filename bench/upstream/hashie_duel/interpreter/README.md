@@ -221,3 +221,130 @@ does not promise that every slowdown fails, or claim the plant failed only in th
   number, not reserved. The only open PRs were 663 and 664 (both unmerged); the two other open issues concern
   `deep_locate` and a Builder Hash. None implements the interpreter job. Recheck number, base, effective branch
   rules and exact head after the required merge. No fork settings were changed.
+
+## thermos-sol HD4: changes on 0acff0d13bb77c7f5f4d9e109a304c3854e261d6
+
+2026-11-29, orb `T-01a22631-66d1-7451-818c-5ab703764ee5`. Both Thermos rubrics applied here, without
+delegation. Reviewed the exact remote head, its sole parent `f608fb16a98df6c99471e22b32e5a28bec4d7001`, and
+the revised item/record at Lowrail `7800500f617128294ea7d1cd08714f9c44777ba2`. **Implementation accepted;
+one body clause still needs narrowing.** The revised last paragraph, impact, title, commit message and CHANGELOG
+line are accepted unchanged. Evidence: [thermos-sol-HD4.tar.gz](thermos-sol-HD4.tar.gz), with scripts, primary
+API responses/logs/artifacts, exact reviewed text snapshots, released source and a complete pinned Git bundle.
+No fork/upstream writes, settings changes, live reruns or workflow dispatches were made.
+
+### Remaining finding and exact replacement
+
+The second paragraph says Duel's comment "gets a section for each of the three". That overstates delivery when
+a job exports no artifact or the download is incomplete. In the actual released 0.3.1 gem, `reports` only globs
+directories that exist: there is no matrix enumeration from which it could invent the missing report's section.
+`ruby probe/names.rb` supplies only YJIT and ZJIT artifacts to the real `Duel::Comment#run`: one comment posts
+with exactly those two sections. No artifacts means no comment. An existing directory with `comment.env` but
+no Markdown is a different case: the gem can print its "No report" placeholder there. The primary missing-artifact
+runs below independently show why report availability cannot be assumed. This is a text issue, not a new
+workflow defect; do not change the workflow to make the claim true.
+
+Smallest fix: replace only the final clause of that paragraph. Exact second paragraph approved:
+
+> The jobs and their reports are now named Interpreter, YJIT and ZJIT, so the check `Duel (yjit)` becomes `Duel (YJIT)`, and Perf Comment combines the available reports.
+
+Everything else in the current public text is accepted. In particular, the corrected last paragraph is a
+bounded account of the fork observations, not a future reliability or equal-sensitivity claim. Keeping interval
+widths out of this short body is reasonable; they remain in the record with the appropriate qualification.
+
+### Correctness and security rubric
+
+* Read the complete base/head diff, full commit message, `.duel.rb`, Perf/Perf Comment callers, CONTRIBUTING,
+  Dangerfile and recent CHANGELOG entries. `probe/names.rb` parses the two actual YAML versions and asserts
+  that only the third matrix entry and display/report naming change. Triggers, concurrency, `fail-fast: false`,
+  Ruby, Gemfile, thresholds, watched paths, library and benchmark code, and the commenter remain unchanged.
+  `jit: none` skips the reusable workflow's JIT-enabling step; the real calibration logs distinguish plain
+  `+PRISM`, `+YJIT +PRISM` and `+ZJIT +PRISM` on Ruby 4.0.10.
+* Checked Duel's workflows at `3c0c99d95dc2d5620f59e4bb298179422086adf7` and ran the RubyGems 0.3.1 gem
+  (SHA256 `6a5363b2ce2dd6c2eaaff99740c5b88ef14cb6dadec06ac71a8dd98563e53355`). `report` is free text;
+  artifact upload uses that name, the download glob is `duel-report*`, and report grouping uses directory names.
+  `probe/artifacts.py` freshly downloaded all nine latest-attempt artifacts: capitalized Interpreter/YJIT/ZJIT
+  names, correct PR/status/policy metadata, and nonempty `duel.md` contents. No case-specific failure was found.
+* Old comments are selected by their first marker line, not by headings. The actual gem, with transport alone
+  stubbed, posts an uppercase three-report comment and minimizes the real lowercase PR 663 comment's node ID.
+  Upstream PR 661 is merged and its current REST comments contain no Duel comment; it is not a second observed
+  lowercase transition. The fork's reruns demonstrate successful post-and-hide, not an upstream push transition.
+* The label path selects the Perf workflow/head SHA's run ID and reruns that run or its failed jobs; neither
+  its shell nor Hashie's callers contain an old-name selector. Branch metadata says `protected: true` but classic
+  required contexts are empty, and effective rules are deletion/non-fast-forward only. No current required
+  check is orphaned by the rename. Recheck those external settings after the required rebase.
+* An interpreter-only failed report plus passing JIT reports produces one aggregate failed comment in the actual
+  gem probe. The fifth plant regression, `Mash: read keys with suffixes`, is also a real example of additional
+  interpreter detection at benchmark level; the overall planted PR failed in every mode. The new impact does
+  not claim the plant failed only without a JIT, nor that every slowdown must cross the statistical gate.
+* No privileges are added: benchmark jobs still only read, and the separate default-branch commenter uses its
+  existing actions-read/pull-request-write token and released gem, not PR Ruby code. The existing label-rerun job
+  alone needs actions-write. A third report joins one comment, rather than creating a third comment; comment
+  policy, best-effort hiding and potential notifications are unchanged. Passing fork comments additionally
+  depend on the test base's `c.comment = :results`; if only HDC1 merges first, default passing runs stay quiet
+  except for status transitions. No outside-fork PR was exercised by this calibration.
+
+### Primary evidence and corrected claims
+
+`python3 probe/recompute.py` checks all 36 saved job summaries and their metadata against freshly fetched job
+logs/APIs, then all ten saved comments against primary GraphQL bodies and hiding/edit state. All 30 A/A jobs
+succeeded; all six plant jobs failed with regressions and no benchmark errors. The ten attempts are on two
+comment-only PRs, not ten independent PRs or a near-threshold sensitivity experiment.
+
+| Recomputed observation | Interpreter | YJIT | ZJIT |
+|---|---:|---:|---:|
+| A/A final unsettled / 270 | 0 | 2 | 1 |
+| A/A median job seconds | 132 | 133 | 131.5 |
+| Plant regressions, attempts 1 / 2 | 5 / 5 | 4 / 4 | 4 / 4 |
+| Plant job seconds, attempts 1 / 2 | 262 / 266 | 272 / 227 | 240 / 219 |
+| Rounded interval width median / p90 / max | .015 / .023 / .034 | .011 / .023 / .047 | .012 / .020 / .045 |
+
+`widths.py runs aa-` reproduces the kept width output byte for byte; independent decimal arithmetic agrees.
+The interpreter finished after both JIT jobs by 7, 2, 1 and 2 seconds in four A/A attempts, and by 38 seconds in
+plant attempt 2. These are observed completion gaps, not a controlled estimate of added PR latency. The revised
+record correctly says the workflow waits for the last job and uses three runners. It also explains `tally.py`'s
+upper-middle convention instead of carrying those values as conventional medians.
+
+Loading the exact config gives CPU limit 1.05. The real `Stats.decide` calls classify `[1.051, 1.059]` as
+`slower` but the wider equal-center `[1.0475, 1.0625]` as `unsettled` at that limit. The generic 1.02 banner
+does not override the CPU setting. The revised record's refusal to infer equal sensitivity/false-positive rates
+from pooled widths and ten A/A successes is correct; no new benchmark or Duel change is required here.
+
+For the two missing comments, independently downloaded complete commenter logs and source-run attempt metadata:
+run 46255266355 lists zero artifacts at 11:02:53 and exits quietly; its source run had ended at 11:02:39 and
+restarted at 11:02:50. Run 46255693320 lists three artifacts at 11:07:55, downloads the capitalized Interpreter
+artifact, but another download gets 404; its source ended at 11:07:42 and restarted at 11:07:54. Replacement
+uploads occur later. This supports the revised "consistent with" explanation, not proof who removed artifacts.
+The zero list precedes name filtering, and the 404 run had already found the new names. No introduced rename
+defect was demonstrated, but neither path guarantees that every run publishes all three sections.
+
+### Maintainability, conventions and scope
+
+The implementation is L0: one explicit matrix with distinct execution/report fields, no branch/helper growth,
+no duplicated workflow or new abstraction, and no library method to score with flog or RuboCop Metrics. The
+three touched files remain 39, 185 and 669 lines; none crosses the file-size gate. Keeping lowercase JIT names
+would reduce cosmetic churn, but does not remove the need to name the interpreter report or meaningfully simplify
+the matrix. The chosen names are acceptable given the checked consumers; compatibility code is not warranted.
+
+Every title/commit sentence matches the matrix diff. The first body paragraph describes base/head accurately;
+paragraph two has only the availability issue above; both revised final-paragraph sentences match the primary
+pass/fail and A/A timing evidence. The entire revised impact and the factual portions of note are supported;
+the opening hold/rebase and prospective combined-table discussion are decisions, not completed experiments.
+CONTRIBUTING changes one existing clause to match the three modes, without new headings or API support claims.
+The CHANGELOG line follows the preceding Duel entries under Added with the same attribution and placeholder.
+No new code comment is added. `probe/conventions.rb` passes exact-base/diff/whitespace checks and runs the
+actual danger-changelog 0.10.1 Keep A Changelog parser over the complete candidate file with no failures.
+No heading changed for `toc.check!`. I did not claim a new full local Danger run.
+
+Exact-head fork CI run 46256257152 completed successfully, all 12 jobs on this SHA. Its primary lint log
+141325431503 says `124 files inspected, no offenses detected` and `156 files inspected, no offenses detected`;
+the configured spelling plugin is included. No `.spellcheck.txt` change is needed. Fresh metadata identifies
+Duel 0.3.1 as current (2026-11-22), with 21 stars and 8,887 gem downloads; it is directly relevant as the tool
+Hashie already uses. Fresh open issue/PR reads show only HD3/HDC1 as open PRs, no competing interpreter change,
+and 665 still returns 404: expected, not reserved. Both remain unmerged and upstream master remains the base.
+
+Limitations: no live workflow was triggered, no outside-fork contributor or future upstream run was tested,
+and the large planted slowdown is not a threshold-power study. Ruby subclass/frozen/reentrancy differential
+tests are inapplicable because no Ruby contract changes; the YAML and released-commenter probes cover the
+changed execution/report contract. The public wording change above still needs recording and confirmation;
+after HD3 or HDC1 merges, the rebased head, base, number and external check requirements need their planned
+short confirmation. This pass does not authorize opening before that hold clears.

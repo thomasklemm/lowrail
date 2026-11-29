@@ -23,6 +23,7 @@ note: "2026-11-29: asked for by the coordinator. Not to open before HD3 or HDC1 
 ownership: {date: 2026-11-29, checked: ["hashie/hashie#660 and what references it"], hits: ["tracker: hashie/hashie#660 (merged): Run Duel under ZJIT next to YJIT","references hashie/hashie#660: ruby-grape/grape#3115 (PR, open, dblock): Run Duel under ZJIT next to YJIT"]}
 passes:
   - {reviewer: astra, head: "0acff0d13bb77c7f5f4d9e109a304c3854e261d6", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: changes, open: "Code and rename accepted; correct CPU limit/sensitivity, no-extra-wait claim, medians and protection wording; qualify missing-comment causality and A/A timing in body/impact. Exact replacements and primary evidence in interpreter/README.md and astra-hd4.tar.gz."}
+  - {reviewer: thermos-sol, head: "0acff0d13bb77c7f5f4d9e109a304c3854e261d6", date: 2026-11-29, orb: T-01a22631-66d1-7451-818c-5ab703764ee5, verdict: changes, open: "Reviewed revised text at 7800500f; code, rename and prior corrections accepted under both self-applied rubrics. One body clause remains: replace the promise of three comment sections with 'Perf Comment combines the available reports'; actual released-gem partial-artifact probe posts only two. Exact paragraph, primary evidence and limits in interpreter/README.md and thermos-sol-HD4.tar.gz."}
 ---
 
 # Run Duel with the interpreter too
