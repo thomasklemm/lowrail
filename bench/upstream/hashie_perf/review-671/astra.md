@@ -83,3 +83,19 @@ p [mash.respond_to?(name), mash.public_send(name)]
 The name is valid and has no `_` suffix. Against the immediate base this returns `[false, nil]`; this head returns `[true, 73]`. DefineAccessors also loses an exact stored-key read. I reproduced it on Ruby 3.0–4.0, master and JRuby. Please keep the encoding-aware suffix match before returning the shared frozen String, and add a non-UTF-8 regression test.
 
 This is draft text only. Thomas must approve the exact text before any posting. No timing improvement or universal compatibility claim is approved by this review.
+
+## Draft text
+
+2026-11-29: **approve** the text below the rule in `draft.md` at Lowrail `988aac27`, for a review of type **Comment** on `c6b53fa7f15ad38beb053f3b8d6b00dc1fed5cb9`. SHA-256 using `sed -n '/^---$/,$p' draft.md | sed 1d | sha256sum`: **`2697e71cd1ae327c71adb30075f2cba1e2e9246bd9cc42d0cdce7167df0f7df7`**. The two earlier draft hashes are superseded. This approves this review text, not the unfixed upstream head.
+
+**I do not insist on the original splat-based match.** The text now confines the comparison to ASCII-compatible names and no longer calls changed UTF-16/32 error handling harmless. The measured `suffix && (name.ascii_only? || name.end_with?(suffix))` addresses the demonstrated character-boundary regression. Its fetched fork diff matches the supplied patch byte for byte. My 1,839-record Ruby 4.0.9 probe has zero differences in the compared public paths outside UTF-16/32; the 240 differing records within them remain in the evidence, outside this draft's stated comparison. This is not a proof for arbitrary private overrides or every possible String.
+
+The opening claim agrees with the five kept sweep summaries for the tested names across all 90 ASCII-compatible encodings. The Japanese repro, StrictKeyAccess result, trailing-byte examples, suffix distinctions and UTF-8 statement agree with the source, kept sweep summaries and focused checks. Counts 60/94/126 reproduce as Ruby-valid one-character two-byte sequences; they are not counts of Unicode-mappable characters (52/89/117). Read in that Ruby encoding sense, the counts are supported; deleting that sentence is an optional shortening, not a required correction.
+
+Independently extracted the suffix-read row from 36 kept Duel logs and checked four primary GitHub runs' heads and attempts. Head/guard/simple medians: interpreter 0.839/0.865/0.920, YJIT 0.801/0.813/0.875, ZJIT 0.864/0.886/0.929; A/A 0.997/1.004/0.999. **0.87** is the decimal half-up rounding of 0.865. The other rounded values and “about half” agree. These are Ruby 4.0.10 results against #670, not Ruby master timings; the earlier benchmark head's `prefix_method?` change is not on this path.
+
+The code comment/body really make the false multibyte claim. Independently ran `probes/win31j_spec.rb` on Ruby 4.0.9: base and measured guard **1 example, 0 failures**; current head **1 example, 1 failure**, expected false/got true. JRuby 10.1.3.0 reproduces the focused public result; I did not run RSpec there or independently rerun the coordinator's Ruby 4.0.10 spec or multi-million-row sweep.
+
+Tone complies with Upstream etiquette and Nothing internal upstream: invited, concrete review; no ping, credit claim, internal names, queue/process details or Lowrail link. The measurements bear on the proposed fix. No required wording replacements. No GitHub posting or draft edit was made.
+
+Evidence: [astra/draft-text-evidence.tar.gz](astra/draft-text-evidence.tar.gz), plus the existing Duel logs, sweep summaries and original Astra archive.
