@@ -707,3 +707,21 @@ metadata/head/base guards passed against the actual v0.3.0 script. No new workfl
 CI result is claimed. No HD3 change or further review was needed, and no fork/upstream writes were made.
 The existing `thermos-sol-comment-settings.tar.gz` now also retains `second-pass-HDC1/` with the script, raw
 outputs, item/approved-text snapshots and API responses; its pinned Git bundle includes this new head.
+
+## Astra HDC1 rebase: approve on fc32b9576053983142d5b91d48687599efd7442d
+
+2026-11-29, `T-01a22631-74dc-7570-9aeb-54fb782fa174`. **Approve; no replacement text needed.** Fresh GitHub
+refs confirm the review branch at this candidate and PR 664 still at approved `df1ff06a85a64a15f9b51e746a19057b8cb19265`.
+Its sole parent is master `18fe7859f4481bfd9cc6ce7ba0f7d135dc2673d5`. Comparing each commit against its own
+parent gives identical file changes and added/removed lines (only diff indices/hunk positions normalized).
+The direct old-head/new-head tree delta equals master `f608fb1` → `18fe785`: only `.duel.rb` and CHANGELOG
+change. Full blob assertions confirm both CHANGELOG entries remain, 663 immediately before 664, with all other
+blobs and modes unchanged. Message and complete author header/date are byte-identical; committer is Thomas,
+GitHub verifies the SSH signature as valid, and trailers are empty. Title/body exactly match the earlier approved
+snapshot. Read dblock's “Rebase thx” and confirmed HD3 merged at 12:11:56 UTC.
+
+`python3 check.py` passes both exact-head confirmations; reran the actual Danger v0.3.0 script's true/false
+differential successfully. No new CI or live workflow run is claimed, and no fork/upstream write occurred.
+Scripts, commit objects/diffs, primary API responses, text snapshots and outputs for both confirmations are in
+[astra-rebase-confirm.tar.gz](astra-rebase-confirm.tar.gz). Existing released-source fixtures remain in the
+earlier evidence archives. The coordinator retains the lease-protected PR-branch update; this review made none.

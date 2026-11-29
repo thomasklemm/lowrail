@@ -352,3 +352,23 @@ tests are inapplicable because no Ruby contract changes; the YAML and released-c
 changed execution/report contract. The public wording change above still needs recording and confirmation;
 after HD3 or HDC1 merges, the rebased head, base, number and external check requirements need their planned
 short confirmation. This pass does not authorize opening before that hold clears.
+
+## Astra HD4 rebase: approve on fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22
+
+2026-11-29, `T-01a22631-74dc-7570-9aeb-54fb782fa174`. **Approve the exact head and current title/body;
+no replacement text needed.** Fresh remote ref and commit checks confirm this sole-parent replay on master
+`18fe7859f4481bfd9cc6ce7ba0f7d135dc2673d5`. The commit's own patch equals the reviewed `0acff0d` patch except
+for 665 → 666 in the CHANGELOG entry/link. Full tree/blob checks find only master's HD3 additions plus that
+number change; workflow and CONTRIBUTING blobs are identical to the reviewed head. Message and author/date
+are preserved, committer is Thomas, GitHub verifies the signature, and trailers are empty. The new `.duel.rb`
+and Perf workflow exactly match the fork calibration base's blobs, including `c.comment = :results`.
+
+Read the revised title, every body paragraph, impact and corrected record: earlier CPU-limit/sensitivity,
+waiting, medians, protection and missing-comment wording findings are addressed. Approved “and Perf Comment
+combines the available reports” unchanged; a fresh actual Duel 0.3.1 probe with the ZJIT artifact absent posts
+one comment with only Interpreter and YJIT sections. Transport is stubbed; no live publication occurs.
+Effective master rules still require no status checks. At the 12:40 UTC check, sferik's issue 665 (created
+12:24:23 UTC) was the latest public issue/PR and 666 returned 404: **666 is next expected, not reserved**.
+HD3 is merged, so the opening hold's merge prerequisite is satisfied. No new CI/benchmark run is claimed and
+no fork/upstream write occurred. `check.py` and the partial-report probe pass; evidence is retained with the
+HDC1 confirmation in [astra-rebase-confirm.tar.gz](../comment-settings/astra-rebase-confirm.tar.gz).
