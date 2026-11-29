@@ -23,6 +23,7 @@ note: "2026-11-29: new head 34cba22f9d after Astra's changes verdict on 57616aae
 ownership: {date: 2026-11-29, checked: ["hashie/hashie#662 and what references it"], hits: ["tracker: hashie/hashie#662 (merged): Read each value once in Hashie::Hash#to_hash"]}
 passes:
   - {reviewer: astra, head: "57616aaee35999f34648a41a3d8383338888197c", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: changes, open: "Code is correct; narrow body, commit message and impact: default also comments on status changes, stale/manual/cancelled runs do not always comment, and missing artifacts cannot promise both reports. Exact replacements and probes in comment-settings/README.md."}
+  - {reviewer: astra, head: "34cba22f9dd4722c64614f1d0b27b1632a6da206", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: approve, open: "None. Remote head verified; tree and parent identical to the first pass; body, impact and wrapped commit message match the approved replacements. 663 remains the expected next number. Evidence in the second-pass record and archive."}
 ---
 
 # Comment with Duel's report on passing runs too

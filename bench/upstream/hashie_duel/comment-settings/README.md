@@ -304,3 +304,18 @@ version checks and commands are recorded in the preceding section. No wording or
 Limits: no new live fork PR, first-time-contributor authorization test, missing-report Actions run, label/rerun,
 or workflow dispatch was created. Local script execution and already completed live runs are distinguished above.
 No unreviewed fork state was changed. Archive includes scripts/raw outputs; this record is not a timing claim.
+
+## Astra HD3 second pass: approve on 34cba22f9dd4722c64614f1d0b27b1632a6da206
+
+Confirmed on 2026-11-29 in `T-01a22631-74dc-7570-9aeb-54fb782fa174`, after pulling Lowrail `c754d535`.
+The live fork branch resolves to this exact head. GitHub's commit responses give both this head and `57616aa`
+the identical tree `ab97035a1a15ad27614d51a204073fbff367952e` and parent
+`f608fb16a98df6c99471e22b32e5a28bec4d7001`; no code, workflow or CHANGELOG changed. The subject is unchanged.
+Programmatic comparisons against this record's approved replacements confirm the item's body and impact match
+exactly and the commit-message body matches after whitespace normalization for line wrapping. All first-pass
+must-fixes are addressed; the earlier behavioral probes apply to the identical tree, without claiming a fresh CI run.
+
+Read-only `gh api` checks still return 662 as the latest issue/PR and 404 for 663: **663 remains the expected next
+number, not reserved**. `python second-pass.py` reports PASS for the remote head, tree, parent, all three texts and
+number check. Its script, raw API responses and `second-pass.log` are added to `astra-comment-settings.tar.gz`.
+No remaining findings. HDC1 is unchanged and was not re-reviewed; no fork or upstream writes were made.
