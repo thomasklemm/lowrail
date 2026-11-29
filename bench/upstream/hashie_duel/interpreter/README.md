@@ -30,8 +30,8 @@ commit on hashie master `f608fb1` ([patch](head-0acff0d.patch)):
   comment with `## yjit` and `## zjit` on an open pull request is still hidden as outdated when the next one, with
   the new headings, is posted. The reruns below show the hiding on the fork.
 * The checks change name: `Duel (yjit) / Duel (yjit)` becomes `Duel (YJIT) / Duel (YJIT)`, and the same for ZJIT.
-  hashie's master has no required status checks (`gh api repos/hashie/hashie/branches/master`: protection off; its
-  ruleset has only deletion and non-fast-forward rules), so nothing waits on the old names.
+  hashie's master has no required status checks (effective branch rules: deletion and non-fast-forward only; no
+  required status checks), so nothing waits on the old names.
 * Perf Comment needs no change: it downloads `duel-report*`, and its rerun job goes by the Perf run, not by a job
   name ([duel-comment.yml](https://github.com/sferik/duel-ruby/blob/3c0c99d95dc2d5620f59e4bb298179422086adf7/.github/workflows/duel-comment.yml)).
 
@@ -50,11 +50,12 @@ branches deleted ([fork-state.txt](fork-state.txt)); the commits are in `probe-b
 
 | Cohort | Interpreter | YJIT | ZJIT |
 |---|---|---|---|
-| A/A, 10 runs | 0 failed, 0 of 270 verdicts unsettled, job 128–158 s (median 132) | 0 failed, 2 of 270 unsettled, job 124–154 s (median 134) | 0 failed, 1 of 270 unsettled, job 126–152 s (median 132) |
+| A/A, 10 runs | 0 failed, 0 of 270 verdicts unsettled, job 128–158 s (median 132) | 0 failed, 2 of 270 unsettled, job 124–154 s (median 133) | 0 failed, 1 of 270 unsettled, job 126–152 s (median 131.5) |
 | CPU plant, 2 runs | 5 and 5 regressed, job 262 and 266 s | 4 and 4 regressed, job 272 and 227 s | 4 and 4 regressed, job 240 and 219 s |
 
 From [tally-interpreter.txt](tally-interpreter.txt), [tally-yjit.txt](tally-yjit.txt) and
-[tally-zjit.txt](tally-zjit.txt) (`../tally.py`).
+[tally-zjit.txt](tally-zjit.txt) (`../tally.py`). The medians here are the mean of the two middle runs; `tally.py`
+prints the upper middle one (134 and 132 for the JITs).
 
 * **A/A:** every run says "100% of benchmarks passed" under each of the three. The interpreter never needed a
   second measurement and left no verdict unsettled.
@@ -62,8 +63,9 @@ From [tally-interpreter.txt](tally-interpreter.txt), [tally-yjit.txt](tally-yjit
   methods on `Mash` and with `KeepOriginalKeys`); in the first run the ratios are 1.56 to 1.62 under the
   interpreter, 1.35 to 1.55 under YJIT and 1.45 to 1.58 under ZJIT. The interpreter also flags
   `Mash: read keys with suffixes` in both runs (1.060 [1.054, 1.065] in the first), which neither JIT does.
-* **Run time:** the interpreter job takes as long as the other two (median 132 s on A/A). The three run in parallel
-  on separate runners, so a pull request waits no longer; runner minutes go from two jobs to three.
+* **Run time:** On A/A, the interpreter job took 128–158 seconds (median 132), similar to the JIT jobs. The jobs
+  can run in parallel on separate runners, but the workflow waits for the last one; the interpreter finished after
+  both JIT jobs in four A/A runs and one planted-regression run. The workflow uses three runners instead of two.
 * **The jobs really differ:** the logs show `ruby 4.0.10 ... +PRISM`, `+YJIT +PRISM` and `+ZJIT +PRISM`.
 * **Checks** ([checks.txt](checks.txt)): `Duel (Interpreter) / Duel (Interpreter)`, `Duel (YJIT) / Duel (YJIT)`,
   `Duel (ZJIT) / Duel (ZJIT)`. Artifacts: `duel-report-Interpreter`, `duel-report-YJIT`, `duel-report-ZJIT`.
@@ -78,8 +80,10 @@ Duel's 65,000.
 Two of the twelve Perf Comment runs posted nothing ([perf-comment-runs.tsv](perf-comment-runs.tsv)): one found 0
 artifacts and one got "Not Found" on download. They belong to aa-1's second attempt and aa-2's fourth, which
 `round.sh` reran 11 and 12 s after they ended, while Perf Comment was starting; my reading is that the rerun took
-the previous attempt's artifacts away first. That is this harness racing Perf Comment, not the change; it is why
-fork #41 and #42 have four comments each for five attempts. A push was not tested here (HD3's record covers a push); the
+the previous attempt's artifacts away first. The timing is consistent with the harness rerunning Perf while Perf
+Comment reads its artifacts; these logs do not prove how the artifacts became unavailable. I found no dependency
+on the new report names in the failing download path. It is why fork #41 and #42 have four comments each for five
+attempts. A push was not tested here (HD3's record covers a push); the
 reruns exercise the same post-and-hide path.
 
 ## Interval widths ([widths-aa.txt](widths-aa.txt))
@@ -94,9 +98,9 @@ per job:
 | ZJIT | 0.012 | 0.020 | 0.045 |
 
 The interpreter's typical interval is about 1.4 times YJIT's (0.015 against 0.011), the 90th percentile is the
-same, and its widest is narrower than either JIT's. Against Duel's limit (a timing is slower when its interval is
-above 1.02) that leaves the interpreter no worse placed than YJIT: 0 unsettled verdicts against YJIT's 2. So the
-body says nothing about width. Ten runs are a small sample; the YJIT job had 16 of 540 unsettled in the 20-run
+same, and its widest is narrower than either JIT's. Hashie sets the per-benchmark CPU limit to 1.05; Duel's generic
+report legend still says 1.02. These ten A/A runs do not establish equal sensitivity or false-positive rates. The
+width measurements stay in this record; the body makes no claim about them. Ten runs are a small sample; the YJIT job had 16 of 540 unsettled in the 20-run
 [ZJIT calibration](../zjit/README.md).
 
 ## One table with a column per JIT? (not built)
