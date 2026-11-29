@@ -319,3 +319,342 @@ Read-only `gh api` checks still return 662 as the latest issue/PR and 404 for 66
 number, not reserved**. `python second-pass.py` reports PASS for the remote head, tree, parent, all three texts and
 number check. Its script, raw API responses and `second-pass.log` are added to `astra-comment-settings.tar.gz`.
 No remaining findings. HDC1 is unchanged and was not re-reviewed; no fork or upstream writes were made.
+
+## thermos-sol HD3: changes on 57616aaee35999f34648a41a3d8383338888197c
+
+Reviewed 2026-11-29 in `T-01a22631-66d1-7451-818c-5ab703764ee5`. Applied both loaded Thermos rubrics myself, as
+requested: correctness/security, then maintainability, with no subagents or other threads. Read AGENTS and the
+specified DECISIONS sections first. The verdict covers the exact head above and the title/body/impact in the item
+at Lowrail `5866f0a5`, unchanged in `4fca017c`. **The setting is correct; changes are required to the claims in the
+body, commit message and impact.** No fork settings, branches, runs or upstream posts were changed by this review.
+This is historical: HD3 moved to a message-only new head while the review was in progress; the current-head
+verdict at the end supersedes this one for opening.
+
+### Findings and sentence checks
+
+* **HD3-1, must fix: the default is not failure-only after it has commented.** The body and commit say Duel comments
+  "only when a benchmark fails or it can't compare", and that passing benchmarks show "no sign that they ran".
+  The released gem posts on a subsequent passing or neutral status that differs from its last comment, even under
+  `:failures`. I reproduced a passing run after a failed comment: one new post. A first passing run has no Duel
+  comment, not no evidence: the Perf checks, logs and artifacts still exist. The same overstatement is in `impact`.
+* **HD3-2, must fix: "every run" / "each push" promise delivery the workflow does not provide.** Perf has path
+  filters and a manual trigger; its pinned comment job only handles non-cancelled `pull_request` source runs with
+  reports, and the gem skips an obsolete head. Reruns of the same passing head can post again too. The commit's
+  "every run that compared benchmarks" and "Each run gets a new comment", and impact's "Every hashie PR", need the
+  same narrowing. Describe the policy, not guaranteed delivery.
+* **HD3-3, cut the prediction from the body.** The last sentence's mechanism is correct: `.duel.rb` is watched,
+  both versions use the candidate's benchmarks/configuration, and the diff changes neither `lib` nor benchmarks.
+  Fork PR 38 really ran the exact head and received both reports. That establishes the fork result, not what a
+  future upstream run will deliver. "This pull request should get such a comment too" is unnecessary prediction;
+  the evidence belongs here. No change to CONTRIBUTING is required: its Benchmark section explains the guard and
+  JITs, not a conflicting comment policy. Adding a comment above the new setting would merely restate it.
+* **HD3-4, must fix: hiding is attempted, not guaranteed.** `Comment#hide` logs "couldn't hide an earlier comment"
+  if its GraphQL call fails, without undoing the new post or failing the command. The fork demonstrated successful
+  hiding, not guaranteed hiding. Say "tries to hide". Likewise combine the **available** reports: an early failed
+  Duel job may supply none. The current-head follow-up below runs both boundaries explicitly.
+* **Accurate, and worth weighing before merge:** Duel does not edit its earlier report. Source and live GraphQL
+  show two different comment IDs on fork PR 37, neither edited; the first is minimized as `outdated`. Repeated
+  passing runs/reruns now create new comments where the default stayed quiet after a pass. This means more
+  new-comment notification opportunities and collapsed history, not a sticky report. Notification delivery depends
+  on subscriptions/settings; no inbox test was performed. Keep this behavior explicit in the body and commit.
+* **Title:** "Comment with Duel's report on passing runs too" accurately names the change. **CHANGELOG wording:**
+  accurately describes the added passing-run report; author/profile and PR-link syntax match recent entries.
+  The number is still prospective, as checked below. **Combining reports and not editing earlier ones:** verified
+  by source and live comments, qualified by report availability and best-effort hiding above, not an
+  update-in-place defect. **Maintainer/date/link in impact and the opening follow-up sentence:** verified from
+  the exact comment endpoint and the linked PR page. dblock explicitly endorsed the offered `c.comment = :results`
+  and the combined reports on 2026-11-28. The two settings implement what he asked; his second comment suggested
+  doing Danger in the same PR, whereas the requested review scope deliberately keeps them separate.
+
+### Behavior, primary evidence and review gates
+
+Downloaded `duel-0.3.1.gem` from rubygems.org (SHA-256
+`6a5363b2ce2dd6c2eaaff99740c5b88ef14cb6dadec06ac71a8dd98563e53355`). Its Config, CLI and Comment files match
+the source at `3c0c99d95dc2d5620f59e4bb298179422086adf7`, the SHA in both hashie caller workflows and the
+v0.3.1 tag. The reusable commenter installs that exact gem. Ran its unmodified policy/comment code, replacing
+only GitHub transport with offline responses/captured writes, using the real PR 38 reports:
+
+| outcome | default `:failures` | `:results` | no prior comment / prior comment |
+| --- | --- | --- | --- |
+| passed | `change` | `post` | results posts in both cases; default posts only after a different status |
+| failed | `post` | `post` | posts a new comment in both cases |
+| comparison error | `post`, marked failed | `post`, marked failed | posts when Duel produces the error report |
+| nothing to compare | `change`, marked neutral | `change`, marked neutral | no first comment; posts after passed/failed history, not neutral history |
+
+`probe/duel-original-output.txt` in the archive ends:
+`PASS: 16 policy cases, 32 old/new status-history cases, combined reports, minimization and stale heads; no network writes`.
+Loaded both exact `.duel.rb` versions: only `comment` differs (`:failures` → `:results`), not comparison settings.
+The comment-policy change neither accepts regressions nor changes the measurements.
+
+Independently fetched the GitHub API run/job metadata, complete logs and artifacts of Perf runs 46236855707,
+46236858898 and 46237232489, and the three corresponding Perf Comment runs in the table above. All six reports
+say `comment=post`, `status=passed`. The logs resolve the reusable workflow to `3c0c99d`, install Duel 0.3.1,
+download both reports, and log the expected PR number. Live REST and GraphQL comments on closed PRs 37 and 38
+match all three kept comment bodies (ignoring a trailing newline only). GraphQL confirms the minimized state and
+no edit. PR 38's head is exactly the reviewed head; its reports compare it with `f608fb1`. Its lib/benchmark diff
+is empty. PR 37's first passing report has an unsettled timing; it is still an overall pass, not a failure trigger.
+
+Both exact candidate heads are single commits directly on upstream master
+`f608fb16a98df6c99471e22b32e5a28bec4d7001`, which was still master when fetched. Independently inspected CI runs
+46236828529 and 46236829003: all 12 jobs succeeded on each exact head. Their downloaded Ruby 3.2 lint logs report
+`124 files inspected, no offenses detected` and `156 files inspected, no offenses detected`. `git diff --check`
+passes for both patches; HD3 parses as Ruby and HDC1 parses as YAML with a boolean false. No CI was dispatched.
+
+**Maintainability:** approve the implementation under the second rubric. One canonical configuration line is the
+simplest solution, no new layer/branch/helper, no library/API changes, no added code comments. No touched method
+needs Metrics/flog comparison; file-size and branching-growth concerns do not apply. Do not add a Dangerfile edit,
+documentation detour or custom comment updater to these changes. Both patches leave library behavior unchanged;
+the relevant differential boundary is tool policy/history/configuration timing, not arbitrary Ruby argument
+overrides. Exactness checklist items 1–7 do not introduce a new user-object boundary; item 8 was checked through
+the trusted default-branch commenter versus PR configuration paths.
+
+**Conventions and currency, checked for both items:** read CONTRIBUTING, current CHANGELOG, Dangerfile, lint
+configuration and recent workflow/changelog commits (including `9728d43`, `075009a`, `9e313f3`, `62f869a`).
+CONTRIBUTING describes Miscellaneous for CI work, but the current changelog has no such section; recent Danger/CI
+changes are under Changed, and the installed danger-changelog 0.10.1 KeepAChangelog parser accepts Added, Changed,
+Deprecated, Removed, Fixed and Security, not Miscellaneous. **Keep Changed**, consistent with the actual parser
+and maintainer's recent entries; do not introduce Miscellaneous just to follow that stale prose. The parser
+accepts the proposed list items; it does not enforce their PR number or factual accuracy.
+
+GitHub's full open-PR list is empty; the two open issues and searches for Duel, Danger comment, comment-empty and
+`:results` show no competing candidate. The latest combined issue/PR number is 662; 663 and 664 each return 404.
+Thus they remain the expected next numbers in that order, not reservations: recheck immediately before opening.
+Checked metadata for hashie, Duel and danger-pr-comment: all unarchived and recently active; RubyGems still lists
+6.0.0, 0.3.1 and 0.3.0 respectively as their released versions. These are the actual tools, not reach examples.
+
+**Permissions and fork differences:** HD3 adds no permission. Perf runs PR code with read permissions; the
+trusted default-branch commenter downloads reports and installs the released gem, without checking out PR code.
+The comment job needs `actions: read` and `pull-requests: write`, already present; the label-rerun job separately
+uses existing `actions: write`. Its live log confirms effective read/write permissions and successful hiding.
+Source has no same-repository-only PR restriction. Ordinary fork PRs can therefore get these comments through the
+base repository's `workflow_run` token (subject to workflow approval and head/report guards), not the fork's
+read-only PR token. The fork tests used same-repository branches, not a fresh outside contributor; I did not test
+new-contributor approval, notification delivery, missing reports or cancelled/manual runs live. Source and offline
+probes establish those policy/guard boundaries, not successful production writes for all of them. More passing
+comments are the intended change; the existing privileged artifact trust boundary is not widened.
+
+The code line and existing CHANGELOG wording need no change. The exact current-head text approved below replaces
+the old body's claims; do not apply a separate alternative from this historical pass.
+
+### Reproduction and retained evidence
+
+One archive next to this record: [thermos-sol-comment-settings.tar.gz](thermos-sol-comment-settings.tar.gz), under
+10 MB. It contains reviewed item snapshots, diffs/messages, exact source tarballs and released gems, primary API
+responses, run logs and artifact archives, all probes and their outputs. No new performance number is claimed.
+Raw data collection scripts are `fetch-source.sh`, `fetch-evidence.sh`, `check-warning.sh`; additional GraphQL edit
+history and metadata responses are in `api/`. The source clone is excluded; the base and both head trees are kept
+as tarballs, and `source/review-heads.bundle` retains all three reviewed heads and their base for offline Git-based
+checks. Runtime-generated Duel probe inputs are reproducible from its kept reports and script. Extracting the
+archive into a sibling of this review's scratch directory under `.amp/in/orb-backup/` and running
+`RUBY=/home/user/.local/share/mise/installs/ruby/4.0.9/bin/ruby bash probe/reproduce.sh` passed all probes without
+the original clone or network access; the evidence comparison also reads the kept Lowrail comment/report files.
+The archive replay output is retained as `probe/archive-replay-output.txt`. Collection and review commands run:
+
+```text
+bash fetch-source.sh
+bash fetch-evidence.sh
+bash check-warning.sh
+/home/user/.local/share/mise/installs/ruby/4.0.9/bin/ruby probe/duel.rb
+/home/user/.local/share/mise/installs/ruby/4.0.9/bin/ruby -r yaml -r json -e 'w=YAML.load_file(ARGV[0]); w["on"]=w.delete(true) if w.key?(true); puts JSON.pretty_generate(w)' source/danger/.github/workflows/danger-comment.yml > probe/danger-workflow.json
+node probe/danger.js
+/home/user/.local/share/mise/installs/ruby/4.0.9/bin/ruby probe/evidence.rb
+```
+
+Ruby was 4.0.9; Node was v26.13.1. Initial log download needed gh's `--allow-escape-sequences`; the first log
+comparison then exposed deliberate sanitization in the kept copies, not different runs. The final evidence probe
+matches all kept commenter logs after removing only ANSI colors and blob-redirect lines. Comment bodies match
+apart from trailing newline; the three warning-check report files match downloaded artifacts byte for byte.
+The first warning-source lookup used the plugin's loader instead of its implementation; corrected to
+`lib/changelog/plugin.rb` and retained that source/output. No check failure was suppressed.
+
+## thermos-sol HDC1: changes on 2960c2d70225e1e986d7def1b154bf05dabc28cf
+
+Same reviewer/date/orb and both self-applied Thermos rubrics, but a separate verdict on this exact head and its
+unchanged item text. Also read and independently checked the warning explanation added in Lowrail `4fca017c`.
+**The workflow input is correct and does not hide the real CHANGELOG warning. Changes are required to the title,
+CHANGELOG claim and impact, and to remove the body's guaranteed future-PR outcome.**
+
+### Findings and sentence checks
+
+* **HDC1-1, must fix: describe creation, not all empty comments.** The title "Don't comment with an empty Danger
+  report", CHANGELOG's "Danger comments on a pull request only when it has something to report", and impact's
+  "PRs no longer get" the empty comment overstate the change. An existing report is still updated to "No issues
+  found." on every eligible empty run, not deleted or silenced. The body and commit correctly disclose this
+  exception, but the title, changelog and impact must not contradict it. Smallest fix: say "Don't create comments
+  for empty Danger reports"; CHANGELOG wording below. Keep the update behavior and the Dangerfile unchanged.
+* **HDC1-2, must fix: remove the prediction "so this pull request still gets the old comment".** The premise is
+  correct: `workflow_run` uses the trusted default branch, currently master, so this PR's workflow input does not
+  apply to its own run before merge. Whether it actually receives a comment depends on a completed Danger run,
+  report, destination/head checks and token success. State when the setting takes effect, not a promised comment.
+  The opening "every pull request" and commit's "on every pull request" are likewise broader than the documented
+  guards; simply describe the empty-report default without a universal delivery promise.
+* **Other factual sentences:** the follow-up link resolves to dblock's 2026-11-28 request to silence empty Danger;
+  the exact comment and PR page were fetched. The v0.3.0 boolean input exists and defaults to true. It only gates
+  creating a new empty report comment. Real non-empty warning/error reports create a comment with false; an
+  existing matching bot comment is updated when findings clear. These claims in the body, commit and latter part
+  of impact are correct, as the source, docs and executed script show. Author/profile and CHANGELOG list/link
+  formatting match hashie's conventions; Changed is appropriate for the reasons in the HD3 section. No additional
+  code comment was added or needed. The requested behavior is implemented without altering Danger's checks.
+
+### Warning question, primary evidence and limits
+
+Ran the actual JavaScript extracted from danger-pr-comment's `danger-comment.yml` at v0.3.0, resolved to
+`645e89bcc7be89ee7e8362166110b05cbced8e59` in both the tag API and fork job logs. Only filesystem/GitHub transport
+is stubbed. Used newly downloaded real artifacts from upstream runs 45198953059 (warning), 46142873556 (empty),
+and fork run 46237229511 (error), checking both input values and both history states. Also checked legacy arrays,
+messages, markdowns, missing sections, whitespace, rendered overrides, distinct fork/source repository IDs,
+stale heads and wrong bases. `probe/danger-output.txt` ends:
+`PASS: 36 old/new report/history cases, fork metadata, stale head and base guards; actual v0.3.0 script, no network writes`.
+
+**The real warning is not hidden.** Both true and false create/update its "### Warnings" report. An empty effective
+body (blank/whitespace or exactly "No issues found." after trimming) produces no new comment with false, but
+updates an existing comment. A string `rendered_markdown` overrides arrays: a deliberately blank override can
+suppress creation even with a warning array. That is the tool's documented effective-body contract, not a new
+loss of a rendered warning: with true it already displayed "No issues found." instead of those overridden
+arrays. Hashie's real exporter produced a non-empty rendered warning in the downloaded upstream artifact.
+
+Confirmed the account of the unsuccessful warning probe against primary source, not the emulator's conclusion:
+the actual fork Danger job installed Danger 9.6.2 and danger-changelog 0.10.1 (downloaded both matching-checksum
+gems), then ran `danger dry_run`. Its DryRun selects LocalOnlyGitRepo; without `--base`, that class resolves
+`origin/master`. The fork's origin/master is `812c48c`, six commits behind `f608fb1`. Recovered probe commits from
+the kept bundle and ran the diffs: `origin/master..c0313dd` changes 25 files including CHANGELOG; even
+`f608fb1..c0313dd` includes HDC1's own CHANGELOG entry. Only `2960c2d..c0313dd` is Rakefile-only. The plugin checks
+modified/added files for CHANGELOG before warning, so this was not a valid missing-changelog test on either
+master baseline. I did not rerun a live Danger workflow. Both upstream dependabot PRs 654/655 have the stated
+warning in live comments, and their files do not include CHANGELOG. The downloaded warning artifact matches the
+new record's file byte for byte. The linkless list-item probe is also explained by the actual KeepAChangelog
+parser: any list item is accepted; links and authors are not enforced by that parser.
+
+Fetched all fork Danger and Danger Comment runs in the test window, their jobs/logs/artifacts, and closed PRs
+39/40. PR 39 has no comments. PR 40 has one comment ID, created at 07:17:04 UTC and edited at 07:18:19; GraphQL's
+`userContentEdits` exposes both revisions, which match both kept bodies (trailing newline aside). The original
+revision contains the real artifact's error; the current one is "No issues found.". All commenter logs match the
+kept copies after the two documented sanitizations. **Record correction:** there are three failed Danger Comment
+runs in fork-state, not two: 46236904052, 46236909116 and 46237277096. All fail the expected default-base check on
+the Duel probes, not because of `comment-empty: false`.
+
+The fork's trusted default branch during the test was HDC1's head, as run metadata and `COMMENT_EMPTY: false`
+logs show; it is now master and Danger Comment is disabled again. On hashie the input will apply after it reaches
+master. Caller permissions already grant `actions: read`, `issues: write` and `pull-requests: write`; the live
+comment job log confirms them. The unchanged workflow handles fork-source metadata using the base repository's
+trusted token and never executes downloaded report code. This change reduces new empty comments without adding
+privileges or changing warning generation. The live fork tests do not cover an outside fork contributor, a live
+warning-only run with false, notification delivery, all race conditions or a future upstream run; the offline
+actual-script probe covers the warning and current metadata/head/base boundaries without claiming those live
+tests. Exact-head CI/lint, ownership/number checks, maintainability and absence of added comments are as verified
+independently for this head in the preceding section. Maintainability rubric: approve the implementation; no
+simpler correct change than using the existing input, and no structural regression.
+
+### Exact replacement text approved for HDC1
+
+Title and commit subject:
+
+> Don't create comments for empty Danger reports
+
+Body:
+
+> Follow-up to [this comment](https://github.com/hashie/hashie/pull/662#issuecomment-7243191677) on #662. Danger Comment creates a "No issues found." comment for an empty report by default.
+>
+> `comment-empty: false` stops creating comments for empty reports. Non-empty reports still get a comment, and existing report comments are still updated to "No issues found." when findings clear. The setting takes effect after merge because Danger Comment runs from master.
+
+Commit body:
+
+> Danger Comment creates a "No issues found." comment for an empty
+> report by default. With `comment-empty: false` it creates a comment
+> only when the report is non-empty. Existing report comments are
+> still updated when findings clear, so they do not remain stale.
+
+CHANGELOG line (keep its section and recheck the prospective PR number):
+
+> * [#664](https://github.com/hashie/hashie/pull/664): Avoid creating comments for empty Danger reports - [@thomasklemm](https://github.com/thomasklemm).
+
+`impact`:
+
+> Avoids creating new Danger comments for empty reports on hashie PRs. Non-empty reports still create comments, and existing report comments are updated when findings clear. Uses danger-pr-comment v0.3.0's existing input, as requested by dblock on 2026-11-28.
+
+These are the smallest text-only corrections; do not change the input or Dangerfile. Amending the CHANGELOG or
+commit message produces a new head requiring confirmation. The archived probes and primary evidence above support
+the proposed wording, not approval of any unreviewed replacement head.
+
+## thermos-sol HD3: approve on 34cba22f9dd4722c64614f1d0b27b1632a6da206
+
+2026-11-29, same orb `T-01a22631-66d1-7451-818c-5ab703764ee5`, both Thermos rubrics applied here without
+delegation. **Approve this exact head and the exact title/body/impact at Lowrail `c754d535`, unchanged.** Fetched
+the branch and full commit myself. `git diff 57616aa 34cba22` is empty and both tree IDs are identical; this is
+still one commit directly on `f608fb16a98df6c99471e22b32e5a28bec4d7001`. The commit message is the changed
+part, not a different setting. The old-head findings above do not block this head's corrected text.
+
+### Independent confirmation of the four boundaries
+
+Read and executed the released gem's source directly, not Astra's account. Extended `probe/duel.rb` and reran the
+entire policy/history matrix using the new head's exact configuration. Its output now also shows:
+
+```text
+failures, passed, history=failed: posts=1, hidden=1
+results, passed, history=none: posts=1, hidden=0
+results, passed, history=passed: posts=1, hidden=1
+obsolete current head: posts=0; duel comment: no comment (the pull request has moved on since the run)
+single-report: posts=1; duel comment: commented on pull request 38
+no-reports: posts=0; duel comment: no comment (Duel said not to)
+failed minimization: posts=1; hide_attempts=1; exit=0; duel comment: couldn't hide an earlier comment
+PASS: 16 policy cases, 32 old/new status-history cases, combined/single/missing reports, minimization failure and stale heads; no network writes
+```
+
+1. **Default status transitions:** CLI emits `change` for a passing default run, and Comment posts when its last
+   marker differs. The new opening and commit explicitly include the exception. No-history and same-status
+   history stay quiet; different-status history posts. This fixes the earlier failure-only/no-sign wording.
+2. **Outdated head:** Comment checks the live PR head before comment history or posting. The actual code skips
+   an obsolete head with success and no write even for `:results`. The new body, commit and impact say so and no
+   longer promise delivery for every push/run. The reusable workflow's manual/cancelled-run guards remain as read.
+3. **Missing report:** inspected the reusable workflow's conditional download/setup/comment steps and the gem's
+   report glob/merge. With only the actual YJIT artifact, it posts that report, not invented ZJIT content; with no
+   reports it posts nothing. Both available reports still combine in one comment. "Available YJIT and ZJIT
+   reports" is accurate and does not promise that an early failed job exports a report. The final expectation
+   about this configuration-only PR is not a claim that every early job failure has a report.
+4. **Hiding can fail:** the transport-stubbed minimization returns nil, so the actual `hide` method warns and the
+   command still returns success after posting once. This establishes that "tries to hide" is the right wording.
+   It neither edits nor rolls back the new comment. The fork's successful minimization remains an observed case,
+   not proof hiding always works.
+
+Each new sentence was checked against those source paths/probes and the already independently fetched requests:
+the follow-up link and dblock/date in impact match the live comment; the default exception is exact; `:results`
+enables passing-run reports; available reports combine; stale heads skip; new comments are not edits; hiding is
+best effort. The title and unchanged CHANGELOG still correctly describe the policy change. The commit repeats
+those verified facts, with no additional claim; unwrapping its body produces the same words as the new proposal.
+
+**Prediction decision:** the final body sentence now says this PR "should get a report", not that every upstream
+run will post a comment. For this exact diff, only `.duel.rb` and CHANGELOG change: `Baseline#watched` includes
+the config, both versions load the candidate's config/benchmarks, and `lib`/benchmarks are identical. Exact-tree
+fork PR 38 already exercised that self-comparison. The sentence is a reasonable expected effect of the change,
+not evidence that the unopened upstream PR ran or a guarantee against early failure. I approve this wording
+unchanged; the earlier recommendation to cut the old "such a comment" prediction is superseded for this text.
+The one behavioral tradeoff remains worth weighing: more new comments on passing runs/reruns and their potential
+notifications, with best-effort hiding rather than sticky editing. The body makes that choice visible.
+
+Fetched new-head CI run 46238659899: completed success, all 12 jobs successful on this full SHA; its newly
+downloaded lint log again has both no-offenses results. No new Perf comparison was dispatched: the historical
+fork Perf reports exercise the identical tree, while the policy and failure probes above were rerun on the new
+head's config. The archive contains `source/HD3-current.md`, its full message/diff/tree tarball,
+`api/HD3-current-runs.json`, current jobs/lint, and the expanded probe/raw output. The two original code lines,
+permissions, conventions, ownership and test limitations remain as reviewed above. No new finding under either
+rubric; no word change requested for HD3.
+
+### Exact current HD3 text approved unchanged
+
+Title and commit subject:
+
+> Comment with Duel's report on passing runs too
+
+Body:
+
+> Follow-up to [this comment](https://github.com/hashie/hashie/pull/662#issuecomment-7243185952) on #662. Under Duel's default, a passing run stays quiet unless the last Duel comment had a different status.
+>
+> `c.comment = :results` enables reports on passing PR runs too. Perf Comment combines the available YJIT and ZJIT reports, skipping outdated PR heads. Duel posts a new comment rather than editing one, then tries to hide its earlier comments as outdated. Changing `.duel.rb` makes Duel compare the code with itself, so this pull request should get a report too.
+
+Commit body (the head wraps these words at 72 columns):
+
+> Under Duel's default, a passing run stays quiet unless the last Duel comment had a different status. Set `c.comment = :results` to enable reports on passing PR runs too. Perf Comment combines the available YJIT and ZJIT reports and skips outdated PR heads. Duel posts a new comment rather than editing one, then tries to hide its earlier comments as outdated.
+
+`impact`:
+
+> Enables Duel report comments on passing hashie PR runs, as dblock requested on 2026-11-28. Available YJIT and ZJIT reports appear together; outdated heads are skipped. Duel posts a new comment and tries to hide its earlier comments as outdated.
