@@ -1,0 +1,12 @@
+report warning | comment-empty true | existing comment no => createComment: ## Danger Report / ### Warnings / - Unless you're refactoring existing code or improving documentation, please
+report warning | comment-empty true | existing comment yes => updateComment: ## Danger Report / ### Warnings / - Unless you're refactoring existing code or improving documentation, please
+report warning | comment-empty false | existing comment no => createComment: ## Danger Report / ### Warnings / - Unless you're refactoring existing code or improving documentation, please
+report warning | comment-empty false | existing comment yes => updateComment: ## Danger Report / ### Warnings / - Unless you're refactoring existing code or improving documentation, please
+report empty | comment-empty true | existing comment no => createComment: ## Danger Report / No issues found. / [View run](https://github.com/hashie/hashie/actions/runs/1)
+report empty | comment-empty true | existing comment yes => updateComment: ## Danger Report / No issues found. / [View run](https://github.com/hashie/hashie/actions/runs/1)
+report empty | comment-empty false | existing comment no => no call
+report empty | comment-empty false | existing comment yes => updateComment: ## Danger Report / No issues found. / [View run](https://github.com/hashie/hashie/actions/runs/1)
+report error | comment-empty true | existing comment no => createComment: ## Danger Report / ### Errors / - One of the lines below found in CHANGELOG.md doesn't match the [expected for
+report error | comment-empty true | existing comment yes => updateComment: ## Danger Report / ### Errors / - One of the lines below found in CHANGELOG.md doesn't match the [expected for
+report error | comment-empty false | existing comment no => createComment: ## Danger Report / ### Errors / - One of the lines below found in CHANGELOG.md doesn't match the [expected for
+report error | comment-empty false | existing comment yes => updateComment: ## Danger Report / ### Errors / - One of the lines below found in CHANGELOG.md doesn't match the [expected for

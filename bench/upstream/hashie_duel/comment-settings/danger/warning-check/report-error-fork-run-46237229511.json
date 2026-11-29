@@ -1,0 +1,12 @@
+{
+  "pr_number": 40,
+  "errors": [
+    "One of the lines below found in CHANGELOG.md doesn't match the [expected format](https://keepachangelog.com)."
+  ],
+  "warnings": [],
+  "messages": [],
+  "markdowns": [
+    "```markdown\nProbe text that is not a list item.\n```\n"
+  ],
+  "rendered_markdown": "### Errors\n- One of the lines below found in CHANGELOG.md doesn't match the [expected format](https://keepachangelog.com).\n\n### Markdowns\n```markdown\nProbe text that is not a list item.\n```\n\n"
+}

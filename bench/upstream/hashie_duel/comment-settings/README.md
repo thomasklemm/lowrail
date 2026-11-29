@@ -73,13 +73,45 @@ Danger Comment ran from HDC1's head; its logs show `COMMENT_EMPTY: false`. Repor
   (the HM1, Duel guard, ZJIT job, HM2 and HM5 PRs; see the [earlier record](../no-comment-662/README.md)).
 * Two earlier pushes to #40 were meant to make Danger report something and did not: a `Rakefile` change without a
   CHANGELOG line (`c0313dd`) and a list item without a link or author (`4332171`) both gave an empty report and no
-  comment. The second is valid in hashie's `:keep_a_changelog` format, which accepts any list item. Why the first
-  gave no "please update CHANGELOG.md" warning was not investigated; it is Danger's own check, not this change.
+  comment. The second is valid in hashie's `:keep_a_changelog` format, which accepts any list item. The first is
+  explained [below](#why-the-probe-without-a-changelog-line-gave-an-empty-report-2026-11-29): the fork's setup, not
+  this change.
 * The two failed Danger Comment runs in `fork-state.txt` (46236904052, 46236909116) belong to the Duel probe PRs:
   danger-pr-comment refuses a PR whose base is not the default branch ("Current PR base … does not match allowed
   base"). The Duel probes targeted other bases on purpose.
 * On the upstream PR itself Danger Comment still runs from master, without the input, so that PR gets one more
   "No issues found." comment. The body says so.
+
+### Why the probe without a CHANGELOG line gave an empty report (2026-11-29)
+
+Asked by the coordinator: could `comment-empty: false` hide the "please update CHANGELOG.md" warning? No. The empty
+report came from how the fork probe was set up, and a warning is not an empty report.
+
+* **Cause.** hashie's `danger.yml` runs `danger dry_run` without `--base`, and Danger 9.6.2 then diffs against
+  `origin/master` (`lib/danger/ci_source/local_only_git_repo.rb`: "origin/master is expected for base and HEAD for
+  head"). On the fork `master` was `812c48c`, six commits behind upstream, so the diff of probe `c0313dd` against it
+  has 25 files, `CHANGELOG.md` among them, and danger-changelog saw the changelog as updated. Against upstream
+  master `f608fb1` the probe's diff still contains `CHANGELOG.md`, because the probe sat on HDC1's head, which adds a
+  CHANGELOG line. So this probe could not have warned on either base.
+* **On hashie the warning appears.** PRs there that don't touch the changelog get it: the two most recent are the
+  dependabot PRs of 2026-11-23 that bumped the danger-pr-comment workflows, whose Danger comments read "Unless you're
+  refactoring existing code or improving documentation, please update CHANGELOG.md." The report of one of them
+  (Danger run 45198953059) has `warnings: 1` and a `rendered_markdown` that starts "### Warnings".
+* **`comment-empty: false` does not suppress it.** v0.3.0's script treats a report as empty only when its rendered
+  text is blank or exactly "No issues found."; the input only stops `createComment` for such a report. Run here: the
+  script taken from `danger-comment.yml` at v0.3.0, under Node with GitHub's API stubbed
+  ([danger_comment_emulate.js](danger/warning-check/danger_comment_emulate.js)), on three real reports
+  ([calls.txt](danger/warning-check/calls.txt)):
+
+  | report | `comment-empty` | no earlier comment | earlier comment |
+  | --- | --- | --- | --- |
+  | warning (hashie run 45198953059) | `true` or `false` | creates the comment with the warning | updates it |
+  | error (fork run 46237229511) | `true` or `false` | creates the comment with the error | updates it |
+  | empty (hashie run 46142873556, HM5's PR) | `true` | creates "No issues found." | updates it |
+  | empty | `false` | **no call** | updates it to "No issues found." |
+
+  The fork test above shows the error and empty rows with the real workflow; the warning row is shown with the real
+  script and a real report, not with a live fork PR.
 
 ### CI on the exact heads
 
