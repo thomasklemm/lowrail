@@ -690,3 +690,20 @@ Checked each sentence against the released v0.3.0 workflow and my own actual-scr
 script and outputs are added to `astra-comment-settings.tar.gz`. No new live run was dispatched and no fresh
 exact-head CI result is claimed. HD3 occupies 663 at the approved head; the latest issue/PR is 663 and 664 returns
 404, so **664 is still the expected next number, not reserved**. No fork or upstream state was changed.
+
+## thermos-sol HDC1 second pass: approve on df1ff06a85a64a15f9b51e746a19057b8cb19265
+
+2026-11-29, orb `T-01a22631-66d1-7451-818c-5ab703764ee5`. Confirmed the corrections under both Thermos
+rubrics here, without delegation. Fetched the remote branch and independently checked its ref through `gh api`:
+both resolve to this full head. It remains one commit directly on `f608fb16a98df6c99471e22b32e5a28bec4d7001`.
+Against `2960c2d70225e1e986d7def1b154bf05dabc28cf`, only one CHANGELOG line changes in the tree; the workflow is
+byte-identical. The title, body and impact at Lowrail `1cae189f`, the full wrapped commit message, and the
+CHANGELOG line exactly match the replacements approved above. The line remains under Changed. No finding remains.
+
+Fresh GitHub API responses show HD3 is open as 663, the latest combined issue/PR number; 664 returns 404. Thus 664
+is still expected, not reserved. Ran `ruby second-pass-HDC1/check.rb` (Ruby 4.0.9): all exact-head, text, base,
+whitespace and number assertions passed. Reran `node probe/danger.js`: all 36 old/new report/history cases and
+metadata/head/base guards passed against the actual v0.3.0 script. No new workflows were dispatched and no new
+CI result is claimed. No HD3 change or further review was needed, and no fork/upstream writes were made.
+The existing `thermos-sol-comment-settings.tar.gz` now also retains `second-pass-HDC1/` with the script, raw
+outputs, item/approved-text snapshots and API responses; its pinned Git bundle includes this new head.
