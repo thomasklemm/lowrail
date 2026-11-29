@@ -993,3 +993,29 @@ No runtime matrix was repeated for this message-only amendment: the third-pass 6
 and archived probes apply to the identical tree, with F1 now accepted. This is not a new hosted-CI claim. Commands,
 commit messages, reviewed item and fresh GitHub responses are in
 [`astra-SRC1-3aee57d.tar.gz`](astra-SRC1-3aee57d.tar.gz). No fork push, upstream post or workflow dispatch was made.
+
+## thermos-sol SRC1: approve on 3aee57d90cab06f8b3c95dfdf82fe7d7de23f833
+
+2026-11-29, thread `T-01a2221b-855f-7661-a87e-59f64efb922f`. Short confirmation, both Thermos rubrics applied
+directly without delegation. Fetched the exact fork branch and pulled Lowrail `c657fe49` before reviewing its
+title/body, impact, note and the record's floor/F1 sections. **Approve; no required replacement text.** Thomas's
+accepted F1 boundary is outside this pass's contract, not fixed or disproved; no body or upstream README line is
+requested. Historical findings and raw evidence stay unchanged.
+
+`git diff 335beb9 3aee57d` is empty. Both commits have tree `d7c692291b4a56720607bbbd1b17a332c9397198` and parent
+`0f1757ebd856c2fea0ba168420fdaddecec8bf5c`; only the commit's final paragraph changed, and only the PR body's final
+paragraph changed. The new floor sentence has no factual problem and means the same as my prior optional wording.
+The source-only cold/warm Ractor probe confirms master success/head failure on excluded Hashie 3.5.3–3.5.5 and
+master failure already on 3.5.6/3.5.7/3.6.0. Later releases still copy settings; the new sentence does not deny that.
+The changed metadata/record accurately retain that distinction and F1's decision/repro. Unchanged claims retain
+the third pass's audit. No new correctness/security or structural issue: the shared public switch and necessary
+legacy hook remain direct, without a new version branch, wrapper or private renamed-hook override.
+
+`bash scripts/confirm.sh` (in the archive) passed: Ruby 4.0.9, Hashie 3.5.6/5.2.0/6.0.0, three full head suites,
+**702 examples, 0 failures each**; the new spec on master fails only on 6.0.0 at the expected logger warning.
+The 591 extended rows match apart from intended Hashie 6 warnings, not including F1 or known exception changes.
+At **11:26 UTC**, latest visible issue/PR is 619 and 620 is 404: apparent next, not reserved. Fresh RubyGems data
+still supports 96M downloads. Fork checks/runs/statuses are empty, not passing hosted CI. No full Ruby matrix was
+repeated for the identical tree. No fork push, upstream post, workflow dispatch or new thread was made.
+Scripts, raw outputs, reviewed text/commit snapshots and reuse instructions:
+[`thermos-sol-SRC1-3aee57d.tar.gz`](thermos-sol-SRC1-3aee57d.tar.gz).
