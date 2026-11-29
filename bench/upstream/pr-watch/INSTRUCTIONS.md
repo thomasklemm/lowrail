@@ -80,6 +80,10 @@ Known reds that are not ours (don't report):
 
 ## Ledger and commits
 
+- `watch.txt` is never rewritten by opening it for write (a script that writes while it still reads it empties the
+  file). Remove a line with the file-edit tool or `sed -i '\#URL#d' watch.txt`. Before committing, run
+  `test -s watch.txt && git diff --stat watch.txt` and check that the diff removes only the intended lines.
+
 - Ledger: `docs/upstream/contributions.md`. Move merged PRs to `## Merged` (time, merger, merge commit) and closed
   ones to `## Closed` (time, who, reason); keep `## Open` current. Check first whether the coordinator already
   recorded it. Queue items: `bench/upstream/pr-queue/items/*.md` via `script/pr-queue sync`.
