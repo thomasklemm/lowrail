@@ -25,6 +25,11 @@ base already had.
 **Opened ready as hashie pull request 668 on 2026-11-29 12:59 UTC**, at the 668 head, after both reviewers confirmed
 it. The 669 and 670 spare branches are deleted.
 
+On the pull request itself all 16 checks pass, the three Duel jobs among them (`Duel (Interpreter)`, `Duel (YJIT)`,
+`Duel (ZJIT)`, 36 s each). They compare nothing there: the pull request changes no `lib`, `benchmarks`, `Gemfile` or
+`.duel.rb`, so Duel says "nothing to compare", Perf Comment finds the three artifacts and posts no comment. The
+three-report comment is shown by the fork test below, not on the pull request.
+
 ## Names (read from Duel 0.3.1, then run)
 
 * `duel.yml` at the pinned `3c0c99d`: `jit` takes `none` (the default), `yjit` or `zjit` and fails the job on
