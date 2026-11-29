@@ -1,0 +1,33 @@
+job          runs lines not same  median     p90  widest  widest benchmark
+interpreter    10   270        0  0.0150  0.0230  0.0340  DeepFind and DeepFetch: nested keys
+yjit           10   270        2  0.0110  0.0230  0.0470  KeepOriginalKeys: read Symbol keys as methods
+zjit           10   270        1  0.0120  0.0200  0.0450  Mash: read keys with [] and dig
+
+median width per benchmark                           interpreter        yjit        zjit
+Dash.new: String keys with IndifferentAccess              0.0150      0.0130      0.0160
+Dash.new: coerced nested Dashes                           0.0120      0.0100      0.0110
+Dash.new: coerced properties                              0.0160      0.0100      0.0125
+Dash.new: required properties and defaults                0.0150      0.0130      0.0090
+Dash: read and write properties                           0.0215      0.0200      0.0155
+DeepFind and DeepFetch: nested keys                       0.0125      0.0075      0.0135
+IndifferentAccess: new from a nested JSON response        0.0090      0.0075      0.0075
+IndifferentAccess: read String and Symbol keys            0.0185      0.0135      0.0155
+IndifferentAccess: write String and Symbol keys           0.0255      0.0135      0.0155
+KeepOriginalKeys: read String keys as methods             0.0180      0.0155      0.0170
+KeepOriginalKeys: read Symbol keys as methods             0.0190      0.0240      0.0210
+Mash#deep_merge: a nested update                          0.0140      0.0075      0.0105
+Mash#to_hash: a nested Mash                               0.0170      0.0100      0.0180
+Mash.new: a flat Hash                                     0.0160      0.0060      0.0105
+Mash.new: a nested JSON response                          0.0150      0.0075      0.0105
+Mash: overwrite a key as a method                         0.0170      0.0080      0.0100
+Mash: read keys as methods                                0.0210      0.0110      0.0150
+Mash: read keys given as Symbols as methods               0.0205      0.0130      0.0105
+Mash: read keys with [] and dig                           0.0130      0.0115      0.0135
+Mash: read keys with suffixes                             0.0140      0.0080      0.0075
+Mash: respond_to? a key, a suffix and a missing name      0.0130      0.0115      0.0080
+Mash: write new keys as methods                           0.0160      0.0075      0.0095
+PermissiveRespondTo: Mash.new                             0.0115      0.0205      0.0115
+PermissiveRespondTo: include in a Mash subclass           0.0085      0.0080      0.0050
+PermissiveRespondTo: overwrite a key as a method          0.0120      0.0195      0.0105
+PermissiveRespondTo: write a new key as a method          0.0120      0.0130      0.0115
+Trash.new: renamed and transformed properties             0.0165      0.0180      0.0170
