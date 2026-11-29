@@ -394,3 +394,7 @@ at this read, not reserved.** HD3's merge prerequisite is satisfied; no addition
 Shared evidence: [thermos-sol-rebase-confirmations.tar.gz](../comment-settings/thermos-sol-rebase-confirmations.tar.gz).
 This short confirmation carries forward the earlier implementation review and kept calibration; it claims no
 new live workflow or exact-head CI result. No fork push, settings change or upstream write was made.
+
+## thermos-sol HD4 renumbering: changes on a8c0ce3b1b1bae0f067e8d91d682964a000a5eff
+
+2026-11-29, `T-01a22631-66d1-7451-818c-5ab703764ee5`: `python3 check.py` passes the exact delta against approved `fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22` (only CHANGELOG entry/link 666 to 667; parent, message, author/date, title/body/impact unchanged; valid signature, no trailers). **Changes solely for the number:** [sferik's PR 667](https://github.com/hashie/hashie/pull/667) took it at 12:53:01 UTC; at 12:54 UTC the latest combined number is 667 and 668 returns 404, so renumber the entry/link to 668 if still free and confirm the resulting head. PR 666 adds eight benchmarks and a competing CHANGELOG insertion, not workflow changes; it requires no wording change to the historical fork observations, but its merge would require conflict/calibration checks. Raw script/output and primary snapshots: [thermos-sol-HD4-667.tar.gz](thermos-sol-HD4-667.tar.gz). No new runtime/CI result or fork/upstream write is claimed.
