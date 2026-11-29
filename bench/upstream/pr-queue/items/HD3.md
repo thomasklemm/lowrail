@@ -22,6 +22,7 @@ pr:
 note: "2026-11-29: asked for by dblock on HM5's PR (issuecomment-7243185952). Opens first: its CHANGELOG line assumes PR number 663. Fork test: one comment with both reports on a passing run; on the next push a new comment, the earlier one hidden as outdated, not edited in place."
 ownership: {date: 2026-11-29, checked: ["hashie/hashie#662 and what references it"], hits: ["tracker: hashie/hashie#662 (merged): Read each value once in Hashie::Hash#to_hash"]}
 passes:
+  - {reviewer: astra, head: "57616aaee35999f34648a41a3d8383338888197c", date: 2026-11-29, orb: T-01a22631-74dc-7570-9aeb-54fb782fa174, verdict: changes, open: "Code is correct; narrow body, commit message and impact: default also comments on status changes, stale/manual/cancelled runs do not always comment, and missing artifacts cannot promise both reports. Exact replacements and probes in comment-settings/README.md."}
 ---
 
 # Comment with Duel's report on passing runs too
