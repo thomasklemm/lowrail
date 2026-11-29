@@ -666,3 +666,135 @@ harness error and an old-Ruby preload-before-Bundler error are retained under `o
 and explanations in `archive-notes.md`; none count as passing checks, and no warning or assertion was suppressed.
 Toolchains reuse the first pass's recorded binaries/pins. JRuby, Ruby master/ZJIT, live Slack, performance and hosted
 CI were not run. No upstream post, fork push or workflow dispatch was made.
+
+## Astra SRC1: changes on 335beb99424b4bc19972c11149af99d36df14b41
+
+2026-11-29, thread `T-01a2221b-8e76-742f-8bca-1918a5fb40a4`, direct review without delegation.
+Base `0f1757ebd856c2fea0ba168420fdaddecec8bf5c`; the fetched fork branch matched the requested head, one commit
+over that base. Reviewed title/body/impact/note at Lowrail `77731ef6`, preserved in the archive. Evidence:
+[`astra-SRC1-335beb9.tar.gz`](astra-SRC1-335beb9.tar.gz), including independent scripts, raw outputs, dependency
+locks, exact source/API snapshots and reproduction instructions. No performance claim.
+
+### F1: a working custom inheritance hook now fails
+
+The head implements the decided floor and two-line design, but does not satisfy the literal goal that every
+working master caller still works. On every allowed released Hashie version, a subclass that freezes its child
+before delegating the inheritance hook acquires a `FrozenError`, even without a conflicting key:
+
+```ruby
+require 'slack-ruby-client'
+class FrozenChildren < Slack::Messages::Message
+  def self.inherited(child)
+    child.freeze
+    super
+  end
+end
+Class.new(FrozenChildren).new('ok' => true).to_hash
+```
+
+Master returns `{"ok"=>true}`; head raises while Hashie's inherited hook copies the enabled warning setting into
+the frozen child. Tested in 46 paired cells: every allowed Hashie release on Ruby 3.4.7; 3.5.6, 4.0.0, 4.1.0,
+5.0.0, 5.1.0, 5.2.0 and 6.0.0 on Ruby 3.0.7/3.1.7/3.2.9/3.3.10/4.0.9; 3.5.6 and 5.1.0 on Ruby 2.7.8.
+`frozen-hook.rb` and `frozen-hook*.txt` retain the repro and traces. This is not the accepted case where a class
+is frozen after construction and the head removes an exception. Here a successful operation becomes a failure.
+
+**Reach and judgment:** this needs a custom inheritance callback and an unusual freeze-before-super order; ordinary
+Slack Web API use does not hit it. A caller generating frozen empty subclasses can hit it. No actual downstream
+application using this hook was found by the retained code search. Hashie's inherited method is public and marked
+semipublic, not one of the private warning methods; the repro changes no Hashie internals or core methods.
+This is a narrow compatibility boundary, not evidence that the ordinary warning fix is wrong.
+
+**Smallest caller fix:** move `child.freeze` after `super`. `frozen-hook.rb after` succeeds on both trees in 20
+paired cells across all seven tested Rubies. The fixed two-line design necessarily enables Hashie's subclass
+writes, so there is no fix within that design for a child frozen before those writes. Either explicitly accept
+this callback-order boundary or reconsider the design; raising the floor again or gating only old versions would
+not fix the Hashie 6 instance. No upstream code was edited. If the boundary is accepted, exact disclosure text:
+
+> A custom `inherited` hook that freezes a `Message` subclass must call `super` before freezing it, so Hashie can copy the warning setting.
+
+That migration also belongs in README under the project's rule to document external behavior. This request is
+about the new custom-hook boundary, not the already-decided dependency floor or the two accepted improvements.
+
+### Floor sentence, minimum and other claims
+
+The existing floor sentence is **true but incomplete as an explanation**, not a false claim that later releases
+stop copying the setting. Direct-load controls reproduce the excluded 3.5.3–3.5.5 regression on Ruby 3.4.7 and
+4.0.9, cold and warmed; on Ruby 3.0.7 that subclass operation already fails on master. Tagged source confirms
+3.5.6 changes the query from `!!@disable_warnings` to `@disable_warnings ||= false`, while retaining the same
+inheritance hook. On allowed versions the default subclass-in-Ractor operation already fails on master. A reader
+could nevertheless infer that copying stopped at the floor. Optional clearer replacement for the body and commit:
+
+> The gemspec, which had no constraint, now requires Hashie 3.5.6 or newer to exclude 3.5.3–3.5.5, where enabling the setting can make defining a `Message` subclass in a Ractor fail.
+
+The accepted frozen-class and direct-Ractor exception removals do not need body sentences: they introduce no new
+failure in the exercised successful paths. They remain recorded rather than claimed as equivalence. An additional
+nonblocking diagnostic difference: a cold `Ractor.new { Class.new(Slack::Messages::Message).new('size' => 7).to_hash }`
+followed by take/value still raises `Ractor::RemoteError` caused by `Ractor::IsolationError` on both trees, but on
+Ruby 3.1–4.0 / Hashie 4–6 the cause changes from "can not set instance variables" to "can not get unshareable
+values". The head has already initialized the settings array. See `comparison-extra.txt`. This changes diagnostics
+on an already-failing operation, not a newly failing caller; no application depending on that diagnostic was found.
+The item's note should say **"the same exception classes"**, not unqualified "the same", for this Ractor case.
+
+`git grep -in hashie`, all Gemfiles, workflows, tracked lockfile search, CONTRIBUTING and UPGRADING confirm no
+other dependency pin. Hashie is not named in the root or example Gemfiles, and no lockfile is tracked. The minimum
+alone needs no README/UPGRADING addition: the CHANGELOG records it, and the prior Faraday minimum change
+`c0168ae22bd460203811ecd4151a5f8637750daa` likewise changed only the gemspec and CHANGELOG. No client API migration
+is required by changing this minimum. Fresh Bundler resolutions choose Hashie 5.1.0 on Ruby 2.7.8 and 6.0.0 on
+Ruby 3.4.7. Explicit 3.5.5 resolves on master and is rejected by head as intended; 3.5.6 resolves on both.
+
+The floor necessarily rejects exact pins below 3.5.6. Checked current RubyGems metadata for all 98 returned direct
+dependents: six also declare Hashie, none exclude all allowed releases. Fetched the first 100 of 160 GitHub Gemfile
+search hits naming both gems. One app, EmilioZand/SigPong, pins 3.4.6, but also Ruby 2.3.3 (already unsupported by
+master); it has 2 stars and last pushed 2018-11-15. This is not evidence of a newly excluded supported app. No
+current concrete supported dependent blocked by the floor was established. This is a bounded sample, not proof
+about private apps, transitive requirements or all historical releases. No such app is added to upstream prose.
+
+Every factual clause in the title, body, commit, CHANGELOG and compatibility comment was checked: the title and
+nested file-size example against both trees' tests; the warning's literal text against the failing spec and captured
+logger; issue 132 and commit `ffef2a8` against the old no-op; Hashie PR 639, its merge diff and tag containment against
+the rename and first release in 6.0.0; the public/documented setting and retained private method against tagged
+sources; the unconstrained old gemspec and new minimum against diff and Bundler. The one-line comment is justified
+to prevent deleting the legacy hook; the frozen-string comment is conventional. CHANGELOG placement, placeholder,
+credit and spelling entry follow CONTRIBUTING. The body has no unverified performance or test-count claim.
+
+Impact's November 11 release, Ruby 3+ resolution, conflicting file-size trigger, rename, approximately 96M downloads,
+public switch, legacy override and excluded Ractor regression are supported by these same checks. The note's
+decided shape and recorded ordinary differential results are confirmed; its historical review entries are not
+current-head approvals (see below). Ordinary differential equivalence does not cover F1 or the diagnostic strings.
+
+### Independent verification and freshness
+
+* 61 paired runtime cells: all nine released Hashie versions from 3.5.6 through 6.0.0 on Ruby 3.0.7, 3.1.7, 3.2.9,
+  3.3.10, 3.4.7 and 4.0.9; the seven compatible versions through 5.1.0 on Ruby 2.7.8. Hashie 5.2 and 6 require
+  Ruby 3.0. Two further paired cells verify fresh default Bundler resolution. The head's spec passes in every cell;
+  master fails only on Hashie 6, for the single nested `#size` logger call.
+* The independent adversarial probe covers inputs/subclasses, singleton conversions, prepends, copied values,
+  mutation, fibers, threads, selective `disable_warnings(:zip)`/`quiet(:zip)`, raising loggers, frozen values,
+  reload, ordinary Ractors, and the real Slack Web/Faraday/faraday-mashify path with HTTP-only WebMock interception.
+  Successful responses, API errors, 429, 500 and invalid JSON were exercised. No live Slack request was made.
+  No RealTime socket client exists on either tree; retained `rtm.connect` and `rtm.start` Web endpoints were checked.
+* The builder's ordinary differential was independently rerun on Ruby 3+: 2,880 rows per Hashie 3 cell and 4,800
+  per later cell; no changed row before 6, and 2,316 warning-count-only changes on 6. The separate probes preserve
+  exception removals and F1 rather than calling all behavior identical. Ruby 2.7 uses the independent probe because
+  the builder's script uses endless-def syntax. Cold/warmed Ractor subclasses and six load orders ran separately
+  in every Ruby 3+ allowed cell. Load orders produced no newly failing case.
+* Eight locally resolved suite runs: both trees on Ruby 2.7.8 with 3.5.6/5.1.0 and Ruby 3.4.7 with 3.5.6/6.0.0.
+  Each runs 699 examples; all four head runs pass, and only master/6 fails at the new spec. The harness omits the
+  three conditional release-tool examples and lint dependencies. This is not a full hosted-CI claim.
+* Freshness checked 2026-11-29: Hashie 3,035 stars, 507,232,018 downloads, release 6.0.0 on November 11, last push
+  November 28; slack-ruby-client 1,259 stars, 96,296,317 downloads, release 3.4.0 and last push November 24;
+  faraday-mashify 4 stars, 26,832,291 downloads, release 1.0.3 on August 23, last push November 7. None archived.
+  Faraday-mashify is a real runtime dependency, not a promotional relevance example. APIs and source are retained.
+* At the final public-number check (11:03 UTC), 619 is still the latest visible issue/PR and 620 returns 404;
+  **620 is the apparent next number, not reserved**. No open PR or existing Hashie-6 report/fix was found in refreshed
+  issue searches. Exact fork-head checks and Actions runs are empty, not passing CI.
+* No JRuby, Ruby master/ZJIT, new lint or hosted workflow run. Initial missing-gem attempts are retained and were
+  rerun after installing dependencies; Ruby 2.7/Hashie 5.2's Ruby requirement failure is not counted as coverage.
+
+### Queue-history correction needed
+
+Lowrail `77731ef6` labels both 2026-11-28 second-pass entries with this new head, even though their text and archives
+are for `66b1ec68dd3996621d229d3f6d6e53406c37c586`. `queue-history.diff` demonstrates the relabeling against
+`a357b6d654174c6c42e7e02d27e4d640b61e7032`. Restore those two historical `head` fields to the full `66b1ec6` SHA;
+do not count them as passes on `335beb9`. This pass appends its own dated entry and leaves the existing entries and
+the other reviewer's section untouched as requested. The coordinator should correct the historical fields.
