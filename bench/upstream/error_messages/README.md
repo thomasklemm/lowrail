@@ -3,7 +3,7 @@
 Census 14's lead B ([rails-main-census-2026-11-30](../../../docs/upstream/rails-main-census-2026-11-30.md), "New
 leads"): `ActiveModel::Error.generate_message` is 6–49% of every invalid-form request in 5 census apps. Queue item
 [EM1](../pr-queue/items/EM1.md); branch `thomasklemm/error-message-skip-scoped-rewalk` on thomasklemm/rails, head
-`c36278bed7` (same tree as the measured `c2b3e2a970`; only the commit message changed), built on rails/rails main `8b77cc819b` (2026-11-30). a1.xxlarge orb, Intel(R) Xeon(R) Processor @
+`d120739c72` (same tree as the measured `c2b3e2a970`; only the commit message changed), built on rails/rails main `8b77cc819b` (2026-11-30). a1.xxlarge orb, Intel(R) Xeon(R) Processor @
 2.60GHz, 16 vCPUs.
 
 ## What is avoidable
@@ -86,6 +86,17 @@ list is `generate_message`'s internal lookup chain (the method is `:nodoc:`; act
 2176f4b30c (Rails 6.0) added the scoped lookup and a Proc at the first model key started being called with the shorter
 list first; and main already gives such a Proc two different lists and takes whichever non-nil comes first. The body
 says it in one sentence and the commit message names it.
+
+Astra round (2026-11-30, head `c36278bed7`, evidence [astra/em1-astra-evidence.tar.xz](astra/em1-astra-evidence.tar.xz)):
+outside the Proc boundary, 48 of 207 cases per i18n version differ. 12 are a custom backend whose `translate` builds its
+answer from `:default` (same generated-options boundary, without Procs). 36 change the configuration between the
+scoped miss and the next lookup: a backend swap, `store_translations` or a locale switch from another thread, fiber or
+the same caller ([astra/backend_swap_repro.rb](astra/backend_swap_repro.rb), rerun here on Ruby 4.0.10: main "new
+scoped", branch "new generic"), and a scoped translation with a missing interpolation argument added mid-call (main
+raises, the branch returns the generic message). Decision: accept both, no guards. The backend case joins the
+boundary sentence in the body and commit message. The mid-call cases are named in the commit message only: main runs
+two lookups too and its answer also depends on what changed between them; only which keys the later lookup reads
+differs, and no Rails API promises a snapshot across one message.
 
 Checklist (DECISIONS): 1. singleton/prepend on arguments: the change adds no call on `base`, `attribute` or option
 values (the new translate passes the same `options` Hash as call 1, splatted into a new Hash). 2. String/Array
