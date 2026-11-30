@@ -20,11 +20,11 @@ approvals. The body's example was also run against the 6.0.0 tag (`false`, `nil`
 1. The three-line comment above `SUFFIXES_BY_BYTE` says "the last byte of an ASCII name is its suffix", which is
    false for a name without a suffix, and it restates the table. Astra's one-line replacement uses "multibyte",
    which hashie's spellcheck cop rejects, so the prepared line says the same in the words of the comment it replaces:
-   `# A character longer than one byte can end in the byte of \`_\` without being a suffix.`
+   ``# A character longer than one byte can end in the byte of `_` without being a suffix.``
 2. The cost ranges in the body and in this record left out measurements Duel repeated (see the correction note in the
    Duel section). `respond_to?` is 3 to 6% under the interpreter and YJIT and 4 to 8% under ZJIT.
 
-Prepared, not pushed to the fork and not yet reviewed: heads `23d9a8e7cf` (674), `9901e3b9a9` (675) and `27c267292c`
+The fixed heads: `23d9a8e7cf` (674), `9901e3b9a9` (675) and `27c267292c`
 (676), which differ from the reviewed heads in that comment only (suite 1,095 examples, 0 failures; rubocop clean;
 `held/HM6-next*` in the bundle), and Astra's replacement for the body's last paragraph:
 
@@ -33,8 +33,8 @@ Prepared, not pushed to the fork and not yet reviewed: heads `23d9a8e7cf` (674),
 > #671 in the earlier comparison. Under ZJIT `respond_to?` measured 4 to 8% more, versus 1 to 4% on identical code.
 > The ZJIT job failed in two of three attempts.
 
-Stopped here for the coordinator, who asked for a stop and a report if a reviewer blocks. thermos-sol had not
-answered yet.
+The coordinator agreed (2026-11-30): these heads are on the fork branches, the queue item has the new head and
+Astra's paragraph word for word, and both reviewers have them for a pass on the exact heads and body.
 
 ## The bug
 
