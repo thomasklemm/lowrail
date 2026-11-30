@@ -1,0 +1,74 @@
+==96543== Callgrind, a call-graph generating cache profiler
+==96543== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==96543== Using Valgrind-3.19.0-8d3c8034b8-20220411 and LibVEX; rerun with -h for copyright info
+==96543== Command: /home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby --yjit -rbundler/setup /home/user/workspace/repo/script/upstream-bench --worker ir /home/user/workspace/repo/bench/upstream/oo1/oo1_body.rb config.asset_host 2000
+==96543== Parent PID: 92476
+==96543== 
+--96543-- 
+--96543-- Valgrind options:
+--96543--    --verbose
+--96543--    --tool=callgrind
+--96543--    --collect-atstart=no
+--96543--    --toggle-collect=rb_ary_cycle
+--96543--    --smc-check=all
+--96543--    --callgrind-out-file=/home/user/workspace/repo/bench/upstream/oo1/body/cg-4.0.10/raw/ir-yjit-2-config_asset_host-base2-n2000.callgrind
+--96543--    --log-file=/home/user/workspace/repo/bench/upstream/oo1/body/cg-4.0.10/raw/ir-yjit-2-config_asset_host-base2-n2000.valgrind.log
+--96543-- Contents of /proc/version:
+--96543--   Linux version 6.1.189+ (root@ip-172-31-73-130) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov  2 21:08:28 UTC 2026
+--96543-- 
+--96543-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand-rdseed
+--96543-- Page sizes: currently 4096, max supported 4096
+--96543-- Valgrind library directory: /home/user/w/valgrind-brk512/libexec/valgrind
+==96543== For interactive control, run 'callgrind_control -h'.
+--96543-- Reading syms from /home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby
+--96543-- Reading syms from /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+--96543--   Considering /usr/lib/debug/.build-id/f8/cba873b4b012040a77161991425f66a8b2e700.debug ..
+--96543--   .. build-id is valid
+--96543-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/callgrind-amd64-linux
+--96543--    object doesn't have a dynamic symbol table
+--96543-- Scheduler: using generic scheduler lock implementation.
+==96543== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-96543-by-user-on-???
+==96543== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-96543-by-user-on-???
+==96543== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-96543-by-user-on-???
+==96543== 
+==96543== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==96543== don't want to do, unless you know exactly what you're doing,
+==96543== or are doing some strange experiment):
+==96543==   /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=96543 ...command...
+==96543== 
+==96543== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==96543==   /path/to/gdb /home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby
+==96543== and then give GDB the following command
+==96543==   target remote | /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=96543
+==96543== --pid is optional if only one valgrind process is running
+==96543== 
+--96543-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/vgpreload_core-amd64-linux.so
+--96543-- Reading syms from /usr/lib/x86_64-linux-gnu/librt.so.1
+--96543--   Considering /usr/lib/debug/.build-id/ed/4b288a01b5ac2693f3f042164922f685d9fb70.debug ..
+--96543--   .. build-id is valid
+--96543-- Reading syms from /usr/lib/x86_64-linux-gnu/libdl.so.2
+--96543--   Considering /usr/lib/debug/.build-id/3b/b3a48764d826ca0d4f93a35c3c5429ce2bc128.debug ..
+--96543--   .. build-id is valid
+--96543-- Reading syms from /usr/lib/x86_64-linux-gnu/libm.so.6
+--96543--   Considering /usr/lib/debug/.build-id/be/fc0308f899f79b901d4e738992787368cf70f7.debug ..
+--96543--   .. build-id is valid
+--96543-- Reading syms from /usr/lib/x86_64-linux-gnu/libpthread.so.0
+--96543--   Considering /usr/lib/debug/.build-id/bc/4d74abc4a2b14718021bce341e5836b776c90e.debug ..
+--96543--   .. build-id is valid
+--96543-- Reading syms from /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+--96543--    object doesn't have a symbol table
+--96543-- Reading syms from /usr/lib/x86_64-linux-gnu/libc.so.6
+--96543--   Considering /usr/lib/debug/.build-id/93/f70d1a8ae34f8e63c223f1500327fbd717f871.debug ..
+--96543--   .. build-id is valid
+--96543-- Symbol match: found runtime_resolve: ld-linux-x86-64.so.2 +0x13340=0x4013340
+--96543-- Reading syms from /home/user/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/encdb.so
+--96543-- Reading syms from /home/user/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/trans/transdb.so
+--96543-- Reading syms from /home/user/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/monitor.so
+==96543== 
+--96543-- Start dumping at BB 259696786 (Prg.Term.)...
+--96543-- Dump to /home/user/workspace/repo/bench/upstream/oo1/body/cg-4.0.10/raw/ir-yjit-2-config_asset_host-base2-n2000.callgrind
+--96543-- Dumping done.
+==96543== Events    : Ir
+==96543== Collected : 9194071
+==96543== 
+==96543== I   refs:      9,194,071

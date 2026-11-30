@@ -1,0 +1,9 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]
+Warming up --------------------------------------
+ config[:asset_host]   343.260k i/100ms
+   config.asset_host   198.156k i/100ms
+Calculating -------------------------------------
+ config[:asset_host]      3.544M (± 4.2%) i/s  (282.16 ns/i) -     17.850M in   5.036362s
+jit config[:asset_host]	compiled_iseq_count=269>269 compiled_block_count=4573>4573 invalidation_count=61>61
+   config.asset_host      1.845M (±10.3%) i/s  (541.94 ns/i) -      9.313M in   5.047300s
+jit config.asset_host	compiled_iseq_count=273>273 compiled_block_count=4598>4598 invalidation_count=61>61

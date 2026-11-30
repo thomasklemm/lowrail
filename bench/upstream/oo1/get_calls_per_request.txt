@@ -1,0 +1,14 @@
+writebook GET books	274.0 _get calls per request	activesupport/lib/active_support/ordered_options.rb:108 274.0
+writebook GET book	368.0 _get calls per request	activesupport/lib/active_support/ordered_options.rb:108 368.0
+writebook GET leaf	348.0 _get calls per request	activesupport/lib/active_support/ordered_options.rb:108 348.0
+blog GET articles	86.0 _get calls per request	activesupport/lib/active_support/ordered_options.rb:108 86.0
+blog GET article	101.0 _get calls per request	activesupport/lib/active_support/ordered_options.rb:108 101.0
+blog GET article.json	4.0 _get calls per request	activesupport/lib/active_support/ordered_options.rb:108 4.0
+writebook GET books: 73.0 reads, 274.0 calls per request
+writebook GET book: 98.0 reads, 368.0 calls per request
+writebook GET leaf: 92.0 reads, 348.0 calls per request
+blog GET articles: 28.0 reads, 86.0 calls per request
+blog GET article: 33.0 reads, 101.0 calls per request
+blog GET article.json: 2.0 reads, 4.0 calls per request
+writebook GET books reads per request: relative_url_root 30.6, asset_host 30.6, cache_store 3.6, perform_caching 3.2, logger 2.0, allow_forgery_protection 2.0, csrf_token_storage_strategy 2.0, forgery_protection_verification_strategy 1.0, request_forgery_protection_token 1.0, per_form_csrf_tokens 1.0
+blog GET article reads per request: allow_forgery_protection 10.0, forgery_protection_verification_strategy 5.0, per_form_csrf_tokens 5.0, request_forgery_protection_token 5.0, logger 2.0, csrf_token_storage_strategy 2.0, relative_url_root 2.0, asset_host 2.0

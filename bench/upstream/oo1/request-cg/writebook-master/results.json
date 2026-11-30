@@ -1,0 +1,188 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/oo1/oo1_requests.rb",
+  "at": "2026-11-30T21:15:14Z",
+  "n": 10,
+  "warmup": 100,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+      "tree": "/home/user/w/rails-oo1-base",
+      "description": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "8b77cc819b9cae8474619b499094fe1fe0df9460",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+      "tree": "/home/user/w/rails-oo1",
+      "description": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "4015d10270a80e071d90102aa85b4397ade24039",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "zjit writebook GET books": {
+      "base": 4690.737999999999,
+      "base1": 4698.022,
+      "base2": 4683.454,
+      "candidate": 4832.829,
+      "change": 0.030291821883891235,
+      "aa": 0.0031056946689412652,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "zjit writebook GET books": {
+      "base": 14793605.1,
+      "base1": 14505892.5,
+      "base2": 15081317.7,
+      "candidate": 14234234.1,
+      "change": -0.03781167580308065,
+      "aa": 0.03889688795329539,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4672,
+                4672
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90851,
+                90851
+              ],
+              "invalidation_time_ns": [
+                431239669,
+                431239669
+              ]
+            }
+          },
+          {
+            "window": "base n10",
+            "counters": {
+              "compiled_iseq_count": [
+                4666,
+                4666
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90726,
+                90726
+              ],
+              "invalidation_time_ns": [
+                420140672,
+                420140672
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4672,
+                4672
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90868,
+                90868
+              ],
+              "invalidation_time_ns": [
+                429198210,
+                429198210
+              ]
+            }
+          },
+          {
+            "window": "candidate n10",
+            "counters": {
+              "compiled_iseq_count": [
+                4663,
+                4663
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90697,
+                90697
+              ],
+              "invalidation_time_ns": [
+                423537449,
+                423537449
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4680,
+                4680
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90900,
+                90900
+              ],
+              "invalidation_time_ns": [
+                454766536,
+                454766536
+              ]
+            }
+          },
+          {
+            "window": "base2 n10",
+            "counters": {
+              "compiled_iseq_count": [
+                4668,
+                4668
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90633,
+                90633
+              ],
+              "invalidation_time_ns": [
+                452074720,
+                452074720
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

@@ -1,0 +1,9 @@
+ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +ZJIT +PRISM [x86_64-linux]
+Warming up --------------------------------------
+ config[:asset_host]   171.778k i/100ms
+   config.asset_host   136.563k i/100ms
+Calculating -------------------------------------
+ config[:asset_host]      1.924M (± 3.9%) i/s  (519.66 ns/i) -      9.620M in   4.998937s
+jit config[:asset_host]	compiled_iseq_count=238>239 failed_iseq_count=0>0 compiled_side_exit_count=4007>4024 invalidation_time_ns=390488>390488
+   config.asset_host      1.275M (± 6.9%) i/s  (784.40 ns/i) -      6.418M in   5.034653s
+jit config.asset_host	compiled_iseq_count=242>243 failed_iseq_count=0>0 compiled_side_exit_count=4052>4069 invalidation_time_ns=390488>390488

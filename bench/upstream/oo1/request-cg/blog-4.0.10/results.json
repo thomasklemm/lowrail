@@ -1,0 +1,189 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/oo1/oo1_requests.rb",
+  "at": "2026-11-30T20:29:24Z",
+  "n": 10,
+  "warmup": 100,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-oo1-base",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "8b77cc819b9cae8474619b499094fe1fe0df9460",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-oo1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "4015d10270a80e071d90102aa85b4397ade24039",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "interp blog GET article": {
+      "base": 1941.1165,
+      "base1": 1941.234,
+      "base2": 1940.999,
+      "candidate": 1941.498,
+      "change": 0.00019653637481309438,
+      "aa": 0.00012106434621512926,
+      "claim": true
+    },
+    "yjit blog GET article": {
+      "base": 1952.123,
+      "base1": 1952.064,
+      "base2": 1952.182,
+      "candidate": 1951.346,
+      "change": -0.00039802819801826317,
+      "aa": 0.00006044701076722018,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "interp blog GET article": {
+      "base": 8906238.9,
+      "base1": 8921542.9,
+      "base2": 8890934.9,
+      "candidate": 8887185.5,
+      "change": -0.002139331789090093,
+      "aa": 0.0034366920025017517,
+      "claim": false
+    },
+    "yjit blog GET article": {
+      "base": 6245697.7,
+      "base1": 6242579.7,
+      "base2": 6248815.7,
+      "candidate": 6232484.5,
+      "change": -0.002115568289512315,
+      "aa": 0.0009984472991704353,
+      "claim": false,
+      "jit": {
+        "flat": false,
+        "moved": [
+          "base n10 compiled_iseq_count +7",
+          "base n10 compiled_block_count +78",
+          "candidate n10 compiled_iseq_count +7",
+          "candidate n10 compiled_block_count +78",
+          "base2 n10 compiled_iseq_count +7",
+          "base2 n10 compiled_block_count +78"
+        ],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2679,
+                2679
+              ],
+              "compiled_block_count": [
+                42823,
+                42823
+              ],
+              "invalidation_count": [
+                1292,
+                1292
+              ]
+            }
+          },
+          {
+            "window": "base n10",
+            "counters": {
+              "compiled_iseq_count": [
+                2679,
+                2686
+              ],
+              "compiled_block_count": [
+                42828,
+                42906
+              ],
+              "invalidation_count": [
+                1292,
+                1292
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2679,
+                2679
+              ],
+              "compiled_block_count": [
+                42830,
+                42830
+              ],
+              "invalidation_count": [
+                1292,
+                1292
+              ]
+            }
+          },
+          {
+            "window": "candidate n10",
+            "counters": {
+              "compiled_iseq_count": [
+                2679,
+                2686
+              ],
+              "compiled_block_count": [
+                42821,
+                42899
+              ],
+              "invalidation_count": [
+                1292,
+                1292
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2679,
+                2679
+              ],
+              "compiled_block_count": [
+                42845,
+                42845
+              ],
+              "invalidation_count": [
+                1292,
+                1292
+              ]
+            }
+          },
+          {
+            "window": "base2 n10",
+            "counters": {
+              "compiled_iseq_count": [
+                2679,
+                2686
+              ],
+              "compiled_block_count": [
+                42813,
+                42891
+              ],
+              "invalidation_count": [
+                1291,
+                1291
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

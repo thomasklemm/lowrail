@@ -1,0 +1,70 @@
+==110284== Callgrind, a call-graph generating cache profiler
+==110284== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==110284== Using Valgrind-3.19.0-8d3c8034b8-20220411 and LibVEX; rerun with -h for copyright info
+==110284== Command: /home/user/rubies/h8-58ce40c2ca/bin/ruby --zjit -rbundler/setup /home/user/workspace/repo/script/upstream-bench --worker ir /home/user/workspace/repo/bench/upstream/oo1/oo1_body.rb config[:asset_host] 2000
+==110284== Parent PID: 107768
+==110284== 
+--110284-- 
+--110284-- Valgrind options:
+--110284--    --verbose
+--110284--    --tool=callgrind
+--110284--    --collect-atstart=no
+--110284--    --toggle-collect=rb_ary_cycle
+--110284--    --smc-check=all
+--110284--    --callgrind-out-file=/home/user/workspace/repo/bench/upstream/oo1/body/cg-h8-58ce40c2ca/raw/ir-zjit-1-config_asset_host_-candidate-n2000.callgrind
+--110284--    --log-file=/home/user/workspace/repo/bench/upstream/oo1/body/cg-h8-58ce40c2ca/raw/ir-zjit-1-config_asset_host_-candidate-n2000.valgrind.log
+--110284-- Contents of /proc/version:
+--110284--   Linux version 6.1.189+ (root@ip-172-31-73-130) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov  2 21:08:28 UTC 2026
+--110284-- 
+--110284-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand-rdseed
+--110284-- Page sizes: currently 4096, max supported 4096
+--110284-- Valgrind library directory: /home/user/w/valgrind-brk512/libexec/valgrind
+==110284== For interactive control, run 'callgrind_control -h'.
+--110284-- Reading syms from /home/user/rubies/h8-58ce40c2ca/bin/ruby
+--110284-- Reading syms from /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+--110284--   Considering /usr/lib/debug/.build-id/f8/cba873b4b012040a77161991425f66a8b2e700.debug ..
+--110284--   .. build-id is valid
+--110284-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/callgrind-amd64-linux
+--110284--    object doesn't have a dynamic symbol table
+--110284-- Scheduler: using generic scheduler lock implementation.
+==110284== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-110284-by-user-on-???
+==110284== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-110284-by-user-on-???
+==110284== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-110284-by-user-on-???
+==110284== 
+==110284== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==110284== don't want to do, unless you know exactly what you're doing,
+==110284== or are doing some strange experiment):
+==110284==   /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=110284 ...command...
+==110284== 
+==110284== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==110284==   /path/to/gdb /home/user/rubies/h8-58ce40c2ca/bin/ruby
+==110284== and then give GDB the following command
+==110284==   target remote | /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=110284
+==110284== --pid is optional if only one valgrind process is running
+==110284== 
+--110284-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/vgpreload_core-amd64-linux.so
+--110284-- Reading syms from /usr/lib/x86_64-linux-gnu/libz.so.1.3.1
+--110284--    object doesn't have a symbol table
+--110284-- Reading syms from /usr/lib/x86_64-linux-gnu/libgmp.so.10.5.0
+--110284--    object doesn't have a symbol table
+--110284-- Reading syms from /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+--110284--    object doesn't have a symbol table
+--110284-- Reading syms from /usr/lib/x86_64-linux-gnu/libm.so.6
+--110284--   Considering /usr/lib/debug/.build-id/be/fc0308f899f79b901d4e738992787368cf70f7.debug ..
+--110284--   .. build-id is valid
+--110284-- Reading syms from /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+--110284--    object doesn't have a symbol table
+--110284-- Reading syms from /usr/lib/x86_64-linux-gnu/libc.so.6
+--110284--   Considering /usr/lib/debug/.build-id/93/f70d1a8ae34f8e63c223f1500327fbd717f871.debug ..
+--110284--   .. build-id is valid
+--110284-- Symbol match: found runtime_resolve: ld-linux-x86-64.so.2 +0x13340=0x4013340
+--110284-- Reading syms from /home/user/rubies/h8-58ce40c2ca/lib/ruby/4.1.0+6/x86_64-linux/enc/encdb.so
+--110284-- Reading syms from /home/user/rubies/h8-58ce40c2ca/lib/ruby/4.1.0+6/x86_64-linux/enc/trans/transdb.so
+==110284== 
+--110284-- Start dumping at BB 206116221 (Prg.Term.)...
+--110284-- Dump to /home/user/workspace/repo/bench/upstream/oo1/body/cg-h8-58ce40c2ca/raw/ir-zjit-1-config_asset_host_-candidate-n2000.callgrind
+--110284-- Dumping done.
+==110284== Events    : Ir
+==110284== Collected : 4514069
+==110284== 
+==110284== I   refs:      4,514,069

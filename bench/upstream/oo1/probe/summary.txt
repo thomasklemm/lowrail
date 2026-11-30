@@ -1,0 +1,4 @@
+interp: read lines differing 0 of 4229; ext lines differing 646 of 1012
+yjit: read lines differing 0 of 4229; ext lines differing 646 of 1012
+interpreter and YJIT output identical on each side
+master 0d399335b7 --zjit --zjit-call-threshold=1 (gems from 4.0.10's GEM_PATH): read lines differing 0 of 4229; each side's output identical to its 4.0.10 interpreter output

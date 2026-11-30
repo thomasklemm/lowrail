@@ -235,6 +235,12 @@ cheapest way to remove the largest protected site.
 
 If ZJIT compiles protected sends (#1109), the ZJIT row shrinks to roughly the YJIT row; the 4.0.9 gain stays.
 
+**2026-11-30: dropped** ([record](../../bench/upstream/oo1/README.md)). k0kubun's `zjit-headline8` (`58ce40c2ca`) carries
+`1ddd4e91a8` (the guard from our closed ruby/ruby#19483) and compiles the protected send: per read through two levels
+ZJIT is 2,285 → 2,257 Ir there against 4,178 → 2,904 on master `0d399335b7`. ruby/ruby master still falls back, and
+#1109 is open and unassigned. A request-level wall cohort (30 rounds; blog and writebook pages with 86–368 protected
+calls each; 4.0.10 without JIT and YJIT, master ZJIT) found no change outside A/A in any mode.
+
 ## ZJIT-side drafts (not posted)
 
 DECISIONS: performance leads don't become issues on their own, and nothing goes upstream from here. The Z13 run has
