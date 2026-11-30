@@ -23,6 +23,7 @@ note: "HELD 2026-11-30 after Astra round 9: a correct fix needs new model data, 
 ownership: {date: 2026-11-30, checked: ["Shopify/rubydex#1106 comments and assignees", "gh search prs Shopify/rubydex 1106", "open PRs changing search_ancestors in rust/rubydex/src/resolution.rs"], hits: ["#1091, #1074, #1110 change search_ancestors call sites"]}
 passes:
   - {reviewer: astra, orb: "T-01a22dd8-d03a-73eb-a3b7-797ed42228d3", head: "8db7a42f79", date: 2026-11-30, verdict: changes, open: "two regressions vs CRuby 4.0.9: (1) the skip keys on the shared NameId, so with P::S, R::S and `class A < P; include S; include R; def value = S; end` the method's S moves from R::S (base, correct) to P::S; separate mixin-occurrence lookup from ordinary Name lookup; (2) `include S, R` / `prepend S, R` with P::R::S picks P::R::S, but Ruby evaluates all arguments before inserting any: use the call boundary; comment second sentence narrates, drop; commit/PR claim other lookups unchanged, false; checks pass, all three tests fail on base, no panic (own declaration always in Partial chain)"}
+  - {reviewer: thermos-sol, orb: "T-01a22dd8-bfff-756e-b16c-44733dfe15eb", head: "8db7a42f79", date: 2026-11-30, verdict: changes, open: "stopped early after hold; three CRuby-confirmed wrong targets: shared NameId moves a method's S from Later::S to Parent::S (Later::S marked dead); include/prepend S, R picks Parent::R::S; two prepends then include Later picks Later::S; checks pass"}
 ---
 
 # Look up a mixin before the mixins added after it
