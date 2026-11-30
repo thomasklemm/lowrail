@@ -1,19 +1,20 @@
-From 5e9d73decadf6bb2fe1dcc74eabae847dc8720a0 Mon Sep 17 00:00:00 2001
+From 117167e8498c3fedc3f579685ed316f983dc87a4 Mon Sep 17 00:00:00 2001
 From: Thomas Klemm <github@tklemm.eu>
 Date: Thu, 5 Nov 2026 10:27:48 +0000
-Subject: [PATCH] Read the logger once per EventReporter::LogSubscriber#emit
- and #consumes?
+Subject: [PATCH] Read the logger once in EventReporter::LogSubscriber#emit and
+ #consumes?
 
 The logger resolves through the class's @logger and the framework's
 default logger. emit and consumes? each looked it up twice: once for the
 nil check and once in log_level_satisfied?. Pass the logger they already
 have instead, so the level check uses the logger from the nil check even
-if a logger override would return another one on a second call. The new
-tests cover that with a subscriber whose logger changes between calls.
+if logger would return a different one on a second call, such as when
+the framework's logger is reassigned in between. The new tests cover
+that with a subscriber whose logger changes between calls.
 ---
- .../event_reporter/log_subscriber.rb          |  8 ++-
- .../event_reporter/log_subscriber_test.rb     | 66 +++++++++++++++++++
- 2 files changed, 71 insertions(+), 3 deletions(-)
+ .../event_reporter/log_subscriber.rb          |  8 +--
+ .../event_reporter/log_subscriber_test.rb     | 49 +++++++++++++++++++
+ 2 files changed, 54 insertions(+), 3 deletions(-)
 
 diff --git a/activesupport/lib/active_support/event_reporter/log_subscriber.rb b/activesupport/lib/active_support/event_reporter/log_subscriber.rb
 index 8ebec2bf0c..f3da88eb4c 100644
@@ -54,24 +55,22 @@ index 8ebec2bf0c..f3da88eb4c 100644
            return false unless predicate
  
 diff --git a/activesupport/test/event_reporter/log_subscriber_test.rb b/activesupport/test/event_reporter/log_subscriber_test.rb
-index 8ecd73bced..bcd19aaee0 100644
+index 8ecd73bced..b31c2e0475 100644
 --- a/activesupport/test/event_reporter/log_subscriber_test.rb
 +++ b/activesupport/test/event_reporter/log_subscriber_test.rb
-@@ -40,6 +40,26 @@ def conditional(event)
+@@ -40,6 +40,24 @@ def conditional(event)
      event_log_level :conditional, :info, if: -> { MyLogSubscriber.conditional_enabled }
    end
  
 +  class SwitchingLoggerSubscriber < ActiveSupport::EventReporter::LogSubscriber
-+    attr_reader :lookups, :handled
++    attr_reader :handled
 +
 +    def initialize(*loggers)
 +      @loggers = loggers
-+      @lookups = 0
 +      @handled = []
 +    end
 +
 +    def logger
-+      @lookups += 1
 +      @loggers.shift
 +    end
 +
@@ -84,7 +83,7 @@ index 8ecd73bced..bcd19aaee0 100644
    setup do
      @old_logger = nil
      @logger = ActiveSupport::LogSubscriber::TestHelper::MockLogger.new
-@@ -79,6 +99,52 @@ def conditional(event)
+@@ -79,6 +97,37 @@ def conditional(event)
      MyLogSubscriber.conditional_enabled = nil
    end
  
@@ -92,21 +91,10 @@ index 8ecd73bced..bcd19aaee0 100644
 +    info_logger = ActiveSupport::LogSubscriber::TestHelper::MockLogger.new(Logger::INFO)
 +    error_logger = ActiveSupport::LogSubscriber::TestHelper::MockLogger.new(Logger::ERROR)
 +
-+    subscriber = SwitchingLoggerSubscriber.new(info_logger, error_logger)
-+    assert subscriber.consumes?("test.info_only")
-+    assert_equal 1, subscriber.lookups
-+
-+    subscriber = SwitchingLoggerSubscriber.new(error_logger, info_logger)
-+    assert_not subscriber.consumes?("test.info_only")
-+    assert_equal 1, subscriber.lookups
-+
-+    subscriber = SwitchingLoggerSubscriber.new(info_logger, nil)
-+    assert subscriber.consumes?("test.info_only")
-+    assert_equal 1, subscriber.lookups
-+
-+    subscriber = SwitchingLoggerSubscriber.new(nil, info_logger)
-+    assert_not subscriber.consumes?("test.info_only")
-+    assert_equal 1, subscriber.lookups
++    assert SwitchingLoggerSubscriber.new(info_logger, error_logger).consumes?("test.info_only")
++    assert_not SwitchingLoggerSubscriber.new(error_logger, info_logger).consumes?("test.info_only")
++    assert SwitchingLoggerSubscriber.new(info_logger, nil).consumes?("test.info_only")
++    assert_not SwitchingLoggerSubscriber.new(nil, info_logger).consumes?("test.info_only")
 +  end
 +
 +  test "emit checks the level on the logger it looked up" do
@@ -116,22 +104,18 @@ index 8ecd73bced..bcd19aaee0 100644
 +    subscriber = SwitchingLoggerSubscriber.new(info_logger, error_logger)
 +    subscriber.emit(name: "test.info_only")
 +    assert_equal ["test.info_only"], subscriber.handled
-+    assert_equal 1, subscriber.lookups
 +
 +    subscriber = SwitchingLoggerSubscriber.new(error_logger, info_logger)
 +    subscriber.emit(name: "test.info_only")
 +    assert_empty subscriber.handled
-+    assert_equal 1, subscriber.lookups
 +
 +    subscriber = SwitchingLoggerSubscriber.new(info_logger, nil)
 +    subscriber.emit(name: "test.info_only")
 +    assert_equal ["test.info_only"], subscriber.handled
-+    assert_equal 1, subscriber.lookups
 +
 +    subscriber = SwitchingLoggerSubscriber.new(nil, info_logger)
 +    subscriber.emit(name: "test.info_only")
 +    assert_empty subscriber.handled
-+    assert_equal 1, subscriber.lookups
 +  end
 +
    test "events nobody would log are not built" do

@@ -5,7 +5,7 @@ kind: perf
 area: Active Support, event reporter
 reviewer: gmcgibbon (EventReporter::LogSubscriber, aebcb61520), amatsuda (consumes?, 81d95a3f74)
 branch: thomasklemm/log-subscriber-logger-once
-head: "5e9d73decadf6bb2fe1dcc74eabae847dc8720a0"
+head: "117167e8498c3fedc3f579685ed316f983dc87a4"
 base: main
 built_on: "8b77cc819b"
 depends_on: []
@@ -20,6 +20,7 @@ pr: 59674
 note: "2026-11-30 (Thomas via coordinator): reopen with better metrics; this replaces the earlier 'stays closed'. Rebased on main 8b77cc819b as 5e9d73deca: one test conflict with 632d2f4100 (log conditions), both tests kept; the lib change applies unchanged. Scope kept: the rest of the logged-request gate path is owned by open PRs (Rails::Rack::Logger and BroadcastLogger dispatch, the Started line), deliberate (event_methods' Ractor-local store) or unreachable from framework requests (ActiveSupport::LogSubscriber#silenced?); the EventReporter#emitting? double gate (RF2) is now unowned but needs a gate/notify redesign, its own item. Nothing from #58957 is used. Earlier: 2026-11-30 (Thomas): stays closed, decided on the logging-on evidence. 2026-11-30 (coordinator): not reopened. Logging-on evidence (docs/upstream/rails-request-floor-2026-11-30.md, RF7): log_level_satisfied? is 5% of a minimal request with logging at info but a census mean of 0.87% (0.34% at :fatal), it was closed once already, and the area sits next to linyiru's open #58957; put to Thomas with the recommendation not to reopen now. Earlier: parked idea: #59674 closed 2026-11-05 (Thomas), exact and reviewed but too small to move a whole request; not to be reopened as is. Branch kept"
 ownership: {date: 2026-11-30, checked: ["open PRs naming emit, consumes?, log_level_satisfied? that change activesupport/lib/active_support/event_reporter/log_subscriber.rb"], hits: ["names emit, changes its file (49 open PRs name it): rails/rails#59717 (PR, open, sampokuokkanen): Skip capturing source_location for subscribers that don't read it"]}
 passes:
+  - {reviewer: opus, orb: T-01a22e5c-de1a-7541-86bf-74b452c24114, head: "5e9d73decadf6bb2fe1dcc74eabae847dc8720a0", date: 2026-11-30, verdict: changes, open: "lib approved; rafaelfranca criterion met by construction (base-class emit/consumes?, no declaration); scope: no missed exact change. Must-fixes adopted verbatim in 117167e849: drop lookup-count asserts; disclosure widened to a framework logger reassigned between reads (its probe: info->nil main raises, info->error main false/PM3 true, error->info main true/PM3 false); six checks sentence. Nits not applied: per/in in subject (applied), up to twice"}
   - {reviewer: sol, head: "cec8010a8b", date: 2026-11-05, verdict: changes, open: "first review: disclosure, arity, numbers, links; applied in the body"}
   - {reviewer: skeptic, head: "cec8010a8b", date: 2026-11-05, verdict: approve, open: ""}
   - {reviewer: sol, head: "cec8010a8b", date: 2026-11-05, verdict: changes, open: "20:09: snapshot untested, perf method not reproducible, 'on every request' overstated"}
@@ -33,12 +34,12 @@ passes:
 
 # Read the logger once in EventReporter::LogSubscriber#emit and #consumes?
 
-[`emit` and `consumes?`](https://github.com/rails/rails/blob/8b77cc819b9cae8474619b499094fe1fe0df9460/activesupport/lib/active_support/event_reporter/log_subscriber.rb#L63-L97) look up `logger` for the nil check and again in `log_level_satisfied?`. Each lookup goes through `self.class.logger` and `default_logger` to the framework's logger, such as `ActionController::Base.logger`. The event reporter asks `consumes?` before it builds an event, and `emit` checks again when it logs, so a controller request with logging at `:info` makes these checks six times.
+[`emit` and `consumes?`](https://github.com/rails/rails/blob/8b77cc819b9cae8474619b499094fe1fe0df9460/activesupport/lib/active_support/event_reporter/log_subscriber.rb#L63-L97) look up `logger` for the nil check and again in `log_level_satisfied?`. Each lookup goes through `self.class.logger` and `default_logger` to the framework's logger, such as `ActionController::Base.logger`. Action Controller calls `emitting?` before it builds each of its two request events, `notify` asks `consumes?` again, and `emit` checks once more when it logs, so a request with logging at `:info` makes these checks at least six times.
 
-This passes the logger they already have to `log_level_satisfied?`, so the level check uses the logger from the nil check, even if a `logger` override would return another one on a second call.
+This passes the logger they already have to `log_level_satisfied?`, so the level check uses the logger from the nil check even if `logger` would return a different one on a second call, such as when the framework's logger is reassigned in between.
 
 BENCH_TABLE
 
 ## For Thomas
 
-Replaces the closed #59674 (closed 2026-11-05 as too small at `:fatal`); reopened on the logging-on evidence (docs/upstream/rails-request-floor-2026-11-30.md, RF7). Same change as 793a635e4b, rebased on 8b77cc819b (5e9d73deca); the tests now sit next to the log-condition test from 632d2f4100. Receipts in bench/upstream/pm3: probe (692 results, 14 differ, all switching-logger overrides, the disclosed boundary), tests fail on main's code, suites (checks/). The rest of the gate path and why it is not in here: note above and the report.
+Replaces the closed #59674 (closed 2026-11-05 as too small at `:fatal`); reopened on the logging-on evidence (docs/upstream/rails-request-floor-2026-11-30.md, RF7). Same lib change as 793a635e4b, rebased on 8b77cc819b (5e9d73deca, then 117167e849: opus's must-fixes adopted verbatim: tests assert behaviour, not lookup counts; boundary widened to a reassigned framework logger; the six checks spelled out); the tests now sit next to the log-condition test from 632d2f4100. Receipts in bench/upstream/pm3: probe (692 results, 14 differ, all switching-logger overrides, the disclosed boundary), tests fail on main's code, suites (checks/). The rest of the gate path and why it is not in here: note above and the report.

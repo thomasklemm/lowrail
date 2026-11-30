@@ -1,13 +1,13 @@
-# Per-workload instructions per op: base lgen/lgen2 (main) and pm3gen/pm3gen2 (PM3), logging as generated.
-#   ruby census_table.rb DIR
+# Per-workload instructions per op: main (BASE, BASE2) and PM3 (HEAD, HEAD2), logging as generated.
+#   ruby census_table.rb DIR [BASE BASE2 HEAD HEAD2] (default lgenc lgenc2 pmgenc pmgenc2)
 require "json"
 dir = ARGV.fetch(0)
-labels = %w[lgen lgen2 pm3gen pm3gen2]
+labels = ARGV[1] ? ARGV[1..4] : %w[lgenc lgenc2 pmgenc pmgenc2]
 apps = %w[blog redprints-cfp react-starter-kit]
 rows = []
 apps.each do |app|
   data = labels.to_h { |l| [l, JSON.parse(File.read(File.join(dir, l, "#{app}-interpreter.json")))["workloads"].to_h { [_1["workload"], _1] }] }
-  data["lgen"].each_key do |w|
+  data[labels[0]].each_key do |w|
     v = labels.map { |l| data[l][w] }
     ir = v.map { _1["ir_per_op"] }
     obj = v.map { _1["objects_per_op"] }
