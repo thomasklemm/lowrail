@@ -4,6 +4,15 @@ dblock asked on his pull request 671, "Find a Mash method's suffix from the last
 and @thomasklemm want to help review?" ([comment](https://github.com/hashie/hashie/pull/671#issuecomment-7257049644)).
 The coordinator asked for a review for Thomas.
 
+**Superseded, never posted (2026-11-30).** dblock merged 671 at `c6b53fa` on 2026-11-29 21:08 UTC, before the
+review went out; on master it is `32fdb4f25f`, and both helpers read the suffix from the last byte with no boundary
+check. No hashie release has it: the latest gem is 6.0.0 of 2026-11-11, and master is the unreleased 6.1.0. The
+coordinator's call: don't post the draft, and turn the finding into a small fix pull request under "a clear PR before
+a ticket". That is queue item HM6, recorded in [../suffix-boundary/](../suffix-boundary/). [draft.md](draft.md) stays
+as the text both reviewers approved (`2da568d7…`); Thomas never approved it for posting.
+
+What follows is the review as it stood on 2026-11-29.
+
 **Nothing is posted.** It is someone else's pull request: Thomas approves the exact text below first.
 
 **Result: one finding that should be fixed, with a two-line fix that keeps the gain.** In Shift_JIS, Big5 and GBK

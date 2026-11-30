@@ -1,0 +1,80 @@
+diff --git a/.spellcheck.txt b/.spellcheck.txt
+index ada53ed..7edea74 100644
+--- a/.spellcheck.txt
++++ b/.spellcheck.txt
+@@ -158,6 +158,7 @@ galathius
+ gardenofwine
+ garnier
+ gattaca
++gbk
+ gemfile
+ gemfiles
+ gemspec
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index e4b1f23..06f6a35 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -43,6 +43,7 @@ Any violations of this scheme are considered to be bugs.
+ 
+ * [#657](https://github.com/hashie/hashie/pull/657): Fixed release preparation specs failing whenever `CHANGELOG.md` has pending entries - [@dblock](https://github.com/dblock).
+ * [#667](https://github.com/hashie/hashie/pull/667): Stopped `SymbolizeKeys` and `StringifyKeys` from recompiling under YJIT on every call - [@sferik](https://github.com/sferik).
++* [#674](https://github.com/hashie/hashie/pull/674): Fixed Mash reading a `_` suffix from the last byte of a Shift_JIS, Big5 or GBK character - [@thomasklemm](https://github.com/thomasklemm).
+ * Your contribution here.
+ 
+ ### Security
+diff --git a/lib/hashie/mash.rb b/lib/hashie/mash.rb
+index f4f74e5..f09102e 100644
+--- a/lib/hashie/mash.rb
++++ b/lib/hashie/mash.rb
+@@ -72,9 +72,9 @@ module Hashie
+ 
+     ALLOWED_SUFFIXES = %w[? ! = _].freeze
+ 
+-    # Each allowed suffix by its byte. A method name's last byte is enough
+-    # to find its suffix, as every suffix is one ASCII character, and no
+-    # byte of a character longer than one byte is ASCII.
++    # Each allowed suffix by its byte. The last byte of an ASCII name is
++    # its suffix. Other names need `end_with?`, as a character of two bytes
++    # can end in the byte of `_` in Shift_JIS, Big5 and GBK.
+     SUFFIXES_BY_BYTE = ALLOWED_SUFFIXES.to_h { |suffix| [suffix.ord, suffix] }.freeze
+     private_constant :SUFFIXES_BY_BYTE
+ 
+@@ -598,7 +598,7 @@ module Hashie
+     def _method_name_and_suffix(method_name)
+       name = method_name.is_a?(Symbol) ? method_name.name : method_name.to_s
+       suffix = SUFFIXES_BY_BYTE[name.getbyte(-1)]
+-      if suffix
++      if suffix && (name.ascii_only? || name.end_with?(suffix))
+         [name[0..-2], suffix]
+       else
+         [method_name.is_a?(Symbol) ? method_name.to_s : name, nil]
+@@ -607,7 +607,8 @@ module Hashie
+ 
+     def _method_suffix(method_name)
+       method_name = method_name.is_a?(Symbol) ? method_name.name : method_name.to_s
+-      SUFFIXES_BY_BYTE[method_name.getbyte(-1)]
++      suffix = SUFFIXES_BY_BYTE[method_name.getbyte(-1)]
++      suffix if suffix && (method_name.ascii_only? || method_name.end_with?(suffix))
+     end
+ 
+     protected
+diff --git a/spec/hashie/mash_spec.rb b/spec/hashie/mash_spec.rb
+index f4027d7..76fc2cd 100644
+--- a/spec/hashie/mash_spec.rb
++++ b/spec/hashie/mash_spec.rb
+@@ -603,6 +603,15 @@ describe Hashie::Mash do
+     it 'reads a key ending in a suffix with brackets' do
+       expect(mash["\u524d?"]).to eq('key')
+     end
++
++    it 'does not read a suffix from the last byte of a character' do
++      name = "\u5f97\u70b9".encode('Windows-31J')
++      mash = described_class.new("\u5f97".encode('Windows-31J') => 'key')
++
++      expect(name.bytes.last).to eq('_'.ord)
++      expect(mash.respond_to?(name)).to be(false)
++      expect(mash.public_send(name)).to be_nil
++    end
+   end
+ 
+   describe '#respond_to?' do

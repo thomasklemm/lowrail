@@ -1,0 +1,30 @@
+rows 5634503, encodings 94
+behaviour rows that differ: 229844; meta rows that differ: 372743
+  0 rows over 0 names: ASCII-8BIT, CESU-8, CP51932, CP850, CP852, CP855, CP949, EUC-JIS-2004, EUC-JP, EUC-KR, EUC-TW, Emacs-Mule, GB12345, GB1988, GB2312, IBM437, IBM720, IBM737, IBM775, IBM852, IBM855, IBM857, IBM860, IBM861, IBM862, IBM863, IBM864, IBM865, IBM866, IBM869, ISO-8859-1, ISO-8859-10, ISO-8859-11, ISO-8859-13, ISO-8859-14, ISO-8859-15, ISO-8859-16, ISO-8859-2, ISO-8859-3, ISO-8859-4, ISO-8859-5, ISO-8859-6, ISO-8859-7, ISO-8859-8, ISO-8859-9, KOI8-R, KOI8-U, TIS-620, US-ASCII, UTF-8, UTF8-DoCoMo, UTF8-KDDI, UTF8-MAC, UTF8-SoftBank, Windows-1250, Windows-1251, Windows-1252, Windows-1253, Windows-1254, Windows-1255, Windows-1256, Windows-1257, Windows-1258, Windows-874, eucJP-ms, macCentEuro, macCroatian, macCyrillic, macGreek, macIceland, macRoman, macRomania, macThai, macTurkish, macUkraine, other, stateless-ISO-2022-JP, stateless-ISO-2022-JP-KDDI
+  240 rows over 120 names: MacJapanese, SJIS-DoCoMo, SJIS-KDDI, SJIS-SoftBank, Shift_JIS, Windows-31J
+  376 rows over 188 names: Big5, CP950
+  480 rows over 240 names: Big5-HKSCS, Big5-UAO, CP951
+  504 rows over 252 names: GB18030, GBK
+  27170 rows over 2098 names: UTF-16BE
+  27636 rows over 2102 names: UTF-16LE
+  85195 rows over 6194 names: UTF-32BE
+  85203 rows over 6194 names: UTF-32LE
+kinds (group, operation, base -> head): rows
+  UTF-16/32 | * | raises Encoding::CompatibilityError -> raises ArgumentError: 15509
+  UTF-16/32 | * | raises Encoding::CompatibilityError -> raises Encoding::CompatibilityError: 14672
+  UTF-16/32 | * | raises Encoding::CompatibilityError -> returns: 195023
+  other | split | returns -> returns: 2320
+  other | suffix | returns -> returns: 2320
+meta (base -> head): rows
+  [false,S(US-ASCII:55532d4153434949)] -> [true,S(US-ASCII:5554462d38)]: 98065
+  [false,S(US-ASCII:41534349492d38424954)] -> [true,S(US-ASCII:5554462d38)]: 68231
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-32BE and UTF" -> [true,S(US-ASCII:5554462d38)]: 6150
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-32LE and UTF" -> [true,S(US-ASCII:5554462d38)]: 4110
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-32LE and UTF" -> nil: 3117
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-16BE and UTF" -> [true,S(US-ASCII:5554462d38)]: 3107
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-16LE and UTF" -> [true,S(US-ASCII:5554462d38)]: 3088
+  Encoding::CompatibilityError: "incompatible character encodings: UTF-32BE and UTF" -> nil: 3069
+  nil -> [true,S(US-ASCII:5554462d38)]: 2320
+  [false,S(US-ASCII:434553552d38)] -> [true,S(US-ASCII:5554462d38)]: 2114
+  [false,S(US-ASCII:47423132333435)] -> [true,S(US-ASCII:5554462d38)]: 2100
+  [false,S(US-ASCII:43503531393332)] -> [true,S(US-ASCII:5554462d38)]: 2095

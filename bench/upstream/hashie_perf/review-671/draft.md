@@ -1,4 +1,7 @@
-# Draft review for hashie pull request 671 (not posted)
+# Draft review for hashie pull request 671 (superseded, never posted)
+
+**Superseded 2026-11-30:** the pull request merged before this went out. The finding is now a fix pull request,
+queue item HM6 ([../suffix-boundary/](../suffix-boundary/)). Do not post this text.
 
 For Thomas to approve word for word. It would go as one review of type "Comment" on head
 `c6b53fa7f15ad38beb053f3b8d6b00dc1fed5cb9`. Every number is from [README.md](README.md).
