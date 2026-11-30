@@ -160,7 +160,7 @@ doesn't, which is what main's plain jar already did. Symbol keys added the same 
 
 No real application relying on it was found. The only fixes are a guard that re-symbolizes when a non-Symbol key
 appears (DECISIONS rejects guards kept only for "exactly like before for any object") or the revert, which removes
-the change. Held for the coordinator: accept this as outside the contract (then a merged body sentence goes to both
+the change. Decision (lead, 2026-11-30): held, boundary not accepted; reasons and reopen conditions in the item's note. Before that, held for the coordinator: accept this as outside the contract (then a merged body sentence goes to both
 reviewers for one confirm, Astra runs once, and the item opens), or keep CKS1 as a parked idea.
 
 ## Ownership
