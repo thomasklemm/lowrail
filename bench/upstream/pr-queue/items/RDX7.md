@@ -30,7 +30,7 @@ passes:
 
 # Index the expressions in dynamic mixin arguments
 
-Stacked on #RDX8PR, which should merge first; only the last commit (`33a112685f`) is new here.
+Stacked on #1116, which should merge first; only the last commit (`33a112685f`) is new here.
 
 Calls such as `include Searchable[:title]` and `include Rails.application.routes.url_helpers` were reported as dynamic mixins without visiting their argument expressions. Constants and methods used only there could therefore be missing from the index, and a module could look unused.
 
