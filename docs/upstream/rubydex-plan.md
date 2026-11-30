@@ -50,7 +50,7 @@ of both outliers are in [Performance](#performance-release-build-2026-11-30) bel
    | 1 `class B < B` inside a namespace takes the inner B | 56 | #1091, #1074, issue #1073 | wait |
    | 2 two mixins found only through the superclass block each other | 19 | issue #1106, no PR | held (RDX10): needs a per-argument Name, wait for #1091 |
    | 3 class nested under its superclass in an implicit namespace | 1 | #1087, PR #1088 | wait |
-   | 3b a conditional alias (`Minitest = MiniTest unless defined? Minitest`, aasm) sorted before the module turns it into an alias, so `include Minitest::Expectations` on `Object` never resolves (order dependence, see Performance) | 6 + 15,640 of sure's 16,804 unresolved | nothing | issue |
+   | 3b a conditional alias (`Minitest = MiniTest unless defined? Minitest`, aasm) sorted before the module turns it into an alias, so `include Minitest::Expectations` on `Object` never resolves (order dependence, see Performance) | 6 + 15,640 of sure's 16,804 unresolved | issue #811 (vinistock, correctness open); #1091 doesn't fix it | no small exact fix (RDX11 check, 2026-11-30); wait |
    | 4 compact-only namespace read from two levels deep | 1 | our #1117 | wait for #1102 |
    | 5 `include A::M` then a bare `X`: rubydex takes top-level `X` before the included module's | 1 | nothing; the fix is #1101's step 3 (quiescence pass), and #1102 adds its `final_pass` | issue, no PR ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)) |
    | 6 constants in mixin call arguments | 3 | our #1118 | waiting |
@@ -148,3 +148,15 @@ skips the conditional alias when the module loaded first; rubydex does not model
 #1101 and #1102 rework. Plan: replace gap 3b's "issue" with this two-file repro, framed as order dependence (#1101's
 concern), once the earlier items have gone out. Retrying partial ancestors only when something they depend on changed
 would bound the cost generally, but that is the convergence redesign #1102 is doing. No queue item.
+
+**RDX11 feasibility check (2026-11-30): still no small exact fix**, so no branch, no queue item and nothing posted
+([raw data](../../bench/upstream/rubydex_census/alias-order/README.md)). The case is already reported as #811, assigned
+to vinistock, who wrote that correctness is still open ("how to ensure a more accurate approximation"). On main 0e26767
+and on #1091's head, all four guarded forms (`unless defined?` modifier and block, `if !defined?`, `||=`) and the
+unconditional alias flip between alias and module with the filename, so the dependence is in how alias and namespace
+definitions merge, not in the guard; #1091's CONDITIONAL rule skips same-owner writes. A guard rule would need a new
+`defined?` flag in both indexer backends (conflicting with #1091's flag bit and alias-definition lines) and still
+picks a load order. After deleting the module's file, an incremental resolve leaves a Module that a fresh resolve
+makes an alias. Fixing that is the invalidation work #1102 redesigns. Options: wait for #1091 and #1102, then propose
+extending #1091's conditional rule to same-owner namespace definitions; or, for the census only, leave aasm's
+`lib/aasm/minitest.rb` out of indexing. Commenting on #811 needs Thomas.

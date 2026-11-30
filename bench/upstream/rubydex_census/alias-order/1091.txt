@@ -1,0 +1,16 @@
+RDX11 unless-modifier alias.rb: Foo=ConstantAlias Foo::Bar=false
+RDX11 unless-modifier z_alias.rb: Foo=Module Foo::Bar=true
+RDX11 unless-block alias.rb: Foo=ConstantAlias Foo::Bar=false
+RDX11 unless-block z_alias.rb: Foo=Module Foo::Bar=true
+RDX11 if-not alias.rb: Foo=ConstantAlias Foo::Bar=false
+RDX11 if-not z_alias.rb: Foo=Module Foo::Bar=true
+RDX11 or-assign alias.rb: Foo=ConstantAlias Foo::Bar=false
+RDX11 or-assign z_alias.rb: Foo=Module Foo::Bar=true
+RDX11 unconditional alias.rb: Foo=ConstantAlias Foo::Bar=false
+RDX11 unconditional z_alias.rb: Foo=Module Foo::Bar=true
+RDX11 incremental z_alias before delete: Foo=Module Foo::Bar=true
+RDX11 incremental z_alias after deleting foo.rb: Foo=Module Foo::Bar=false
+RDX11 incremental z_alias after re-adding foo.rb: Foo=Module Foo::Bar=true
+RDX11 incremental alias.rb alone: Foo=ConstantAlias Foo::Bar=false
+RDX11 incremental alias.rb then adding foo.rb: Foo=ConstantAlias Foo::Bar=false
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1187 filtered out; finished in 0.01s
