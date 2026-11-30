@@ -6,7 +6,7 @@ kind: fix
 area: file listing
 reviewer: 
 branch: index-explicit-files
-head: "109eef36e0"
+head: "ce02464783"
 base: main
 built_on: "c7d71c99fc"
 tracker: []
@@ -18,11 +18,14 @@ rank:
 risky: false
 state: ready
 pr: 1115
-note: "Round 1 (2026-11-30): changes, comment only. 109eef36e0 deletes the comment and drops the Amp trailer. Needs a confirm on that head and the body. Opened 2026-11-30T09:10:23Z outside the queue, from a thread working on a private app, before Lowrail tracked it (item added 2026-11-30). Known on the opening head: an Amp-Thread-ID trailer on the commit, and body numbers and examples from that private app; both to be removed in the next head and body. Maintainer CI approval pending."
+note: "Round 2 (2026-11-30): ce02464783 deletes the listing.rs comment, nothing else. Needs a round-3 confirm from both. Round 1 (2026-11-30): changes, comment only. 109eef36e0 deletes the comment and drops the Amp trailer. Needs a confirm on that head and the body. Opened 2026-11-30T09:10:23Z outside the queue, from a thread working on a private app, before Lowrail tracked it (item added 2026-11-30). Known on the opening head: an Amp-Thread-ID trailer on the commit, and body numbers and examples from that private app; both to be removed in the next head and body. Maintainer CI approval pending."
 ownership: {date: 2026-11-30, checked: ["open PRs naming handle_file, send_path, run, collect_explicit_files_without_an_indexable_extension that change rust/rubydex/src/listing.rs"], hits: ["names run, changes its file (16 open PRs name it): Shopify/rubydex#1064 (PR, open, marcoroth): Index ERB documents","names run, changes its file (16 open PRs name it): Shopify/rubydex#961 (PR, open, rafaelfranca): Implement initial complexity analysis pass and CLI command"]}
+evidence: [bench/upstream/rubydex_reviews/round2]
 passes:
   - {reviewer: thermos-sol, orb: "T-01a22be2-19a2-77cc-8e40-4062f07907e5", head: "3423524953", date: 2026-11-30, verdict: changes, open: "comment only: delete listing.rs:264 narration; behaviour verified (.rbs stays RBS, ERB not preprocessed, symlinks, dedup, errors); body premise 'parsed as Ruby' corrected"}
   - {reviewer: astra, orb: "T-01a22be2-2154-7483-8e3f-acda183181c8", head: "3423524953", date: 2026-11-30, verdict: changes, open: "comment only; projections unchanged, explicit scripts match index_source oracles"}
+  - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "109eef36e0", date: 2026-11-30, verdict: changes, open: "comment only: production narration at listing.rs:64 must go (DECISIONS); no functional defect; explicit scripts +23 constants +35 methods"}
+  - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "109eef36e0", date: 2026-11-30, verdict: approve, open: "code and body verbatim; directory corpus unchanged"}
 ---
 
 # Index explicitly passed files without a Ruby extension

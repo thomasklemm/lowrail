@@ -6,30 +6,35 @@ kind: fix
 area: indexing, mixins
 reviewer: 
 branch: mixin-references-outside-namespace
-head: "f819c605af"
+head: "d115a3794b"
 base: main
 built_on: "c7d71c99fc"
 tracker: ["Shopify/rubydex#1091", "Shopify/rubydex#837"]
 depends_on: []
-stacked_on:
+stacked_on: RDX8
 alternative_of:
 impact: "include/prepend/extend arguments outside a class body (top level, on_load and other blocks) become constant references, so those modules stop showing as dead code"
 rank:
 risky: false
 state: ready
 pr: 1113
-note: "Round 1 (2026-11-30): changes. f819c605af drops the narration, shares the reference loop in both visitors and rewords the message; the whole-path range also exists for owned mixins and superclasses on main, so it is fixed separately as RDX8 (one concern). Needs a round-2 pass on f819c605af and the body. Opened 2026-11-30T09:10:18Z outside the queue, from a thread working on a private app, before Lowrail tracked it (item added 2026-11-30). Known on the opening head: an Amp-Thread-ID trailer on the commit, and body numbers and examples from that private app; both to be removed in the next head and body. Maintainer CI approval pending."
+note: "Round 2 (2026-11-30): rebased onto RDX8 c4ab1357de as d115a3794b, message says 'the final constant in each argument'; the PR becomes stacked on RDX8's PR. Needs a round-3 pass. Round 1 (2026-11-30): changes. f819c605af drops the narration, shares the reference loop in both visitors and rewords the message; the whole-path range also exists for owned mixins and superclasses on main, so it is fixed separately as RDX8 (one concern). Needs a round-2 pass on f819c605af and the body. Opened 2026-11-30T09:10:18Z outside the queue, from a thread working on a private app, before Lowrail tracked it (item added 2026-11-30). Known on the opening head: an Amp-Thread-ID trailer on the commit, and body numbers and examples from that private app; both to be removed in the next head and body. Maintainer CI approval pending."
 ownership: {date: 2026-11-30, checked: ["open PRs naming index_mixins_outside_namespace_body_as_references that change rust/rubydex/src/indexing/ruby_indexer.rs, rust/rubydex/src/indexing/ruby_indexer_tests.rs, rust/rubydex/src/operation/ruby_builder.rs","Shopify/rubydex#1091 and what references it","Shopify/rubydex#837 and what references it"], hits: ["tracker: Shopify/rubydex#1091 (open): Align constant resolution with CRuby","tracker: Shopify/rubydex#837 (open): Expose mixin locations"]}
+evidence: [bench/upstream/rubydex_reviews/round2]
 passes:
   - {reviewer: thermos-sol, orb: "T-01a22be2-19a2-77cc-8e40-4062f07907e5", head: "bd1537803b", date: 2026-11-30, verdict: changes, open: "qualified argument reference spans the whole path (rename gives include Renamed); delete two-line narration in both visitors; 'arguments entirely' false; share the reverse loop; no #1091 sentence"}
   - {reviewer: astra, orb: "T-01a22be2-2154-7483-8e3f-acda183181c8", head: "bd1537803b", date: 2026-11-30, verdict: changes, open: "same range finding with actual Ruby LSP rename; one Java ref added on the corpus"}
+  - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "f819c605af", date: 2026-11-30, verdict: changes, open: "top-level include A::B newly renamed to include Renamed in Ruby LSP; land RDX8 first, then review the rebased head; say 'final constant in each argument'"}
+  - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "f819c605af", date: 2026-11-30, verdict: changes, open: "same rename finding (also prepend ::A::M in an unowned block); RDX3+RDX8 fixes all nine rename fixtures; make RDX8 a prerequisite"}
 ---
 
 # Reference mixin arguments outside a class or module body
 
-`include`, `prepend` and `extend` outside a class or module body, such as a top-level `include Features::Logging` or `ActiveSupport.on_load(:active_record) { include Auditing }`, recorded no reference to their constant argument. A module used only this way showed up as a dead code candidate.
+Stacked on #RDX8PR, which should merge first; only the last commit (`d115a3794b`) is new here.
 
-This records that reference whether or not the indexer has a namespace to attach the mixin to. Owned mixins, `extend self` and dynamic arguments keep their handling, and calls without an owner still add no ancestors.
+`include`, `prepend` and `extend` outside a class or module body omitted the reference to the final constant in each argument. For example, top-level `include Features::Logging` did not record the use of `Logging`, so a module used only this way could look unused.
+
+This records those references whether or not the indexer has a namespace to attach the mixin to. Owned mixins, `extend self` and dynamic arguments keep their handling, and calls without an owner still add no ancestors.
 
 ## For Thomas
 
