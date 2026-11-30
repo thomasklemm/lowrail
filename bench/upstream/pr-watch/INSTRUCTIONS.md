@@ -98,19 +98,19 @@ Known reds that are not ours (don't report):
 ## Current watch (2026-11-27)
 
 Ours, open (watch CI, comments, state):
-- rails/rails: #60043 (QCK1, head 40e4c9db8f, opened ready 2026-11-28 12:06 UTC), #59565. (#60024 merged 2026-11-28, removed.) (#60020 merged 2026-11-27, removed.)
+- rails/rails: #59565. (#60043 merged 2026-11-30, removed.) (#60024 merged 2026-11-28, removed.) (#60020 merged 2026-11-27, removed.)
 - rails/solid_cable#105 (SCB1) merged 2026-11-28 15:35 UTC, removed.
 - hashie/hashie#668 (HD4) merged 2026-11-29 13:04 UTC, removed; sferik's #666/#667 merged 14:05 UTC, so no CHANGELOG rebase is pending. No hashie PR of ours is open now: watch the hashie thread T-01a21e85-395a-745d-91c1-87edf5e6c7a1 for new ones and add them to `watch.txt`. dblock opened hashie#671 (his, not ours) and asked us to review it; not watched.
-- hashie/hashie#674 (HM6, head 23d9a8e7cf, opened ready 2026-11-30 08:38 UTC; gh polling only): report comments, reviews, merge or close, and the three Duel Perf jobs (Interpreter, YJIT, ZJIT); the ZJIT job may fail as the body says, report its result either way.
+- hashie/hashie#674 (HM6) merged 2026-11-30 13:09 UTC, removed.
 - hashie/hashie#662 (HM5, merged 2026-11-28 13:12 UTC, stays watched): report maintainer replies (michaelherold, dblock) to our answer issuecomment-7241379662 (2026-11-28 15:19 UTC), which offered a `c.comment = :results` change; dblock answered 2026-11-28 17:39 UTC (yes to `:results`, and silence Danger when it has no comments).
 - ruby/uri#276 (UR1, head e2d2e21a57 after Thomas's rework push 2026-11-27 23:45 UTC; opened ready 20:56 UTC at c43954f; CI workflow action_required, waiting for a maintainer).
 - ruby/ruby: #20266 (SHK1, head 2bda3f18fa, prism) and #20267 (URF1, head 151bebd34d, VM), both opened ready
   2026-11-27, no Redmine ticket by Thomas's choice; #20261 (BT1, e75b1f0109), #20208 (TN1, 2e061793aa; khasinski's commit is intended), #20169 (ZSV1,
   d0f0dc2da5), #19912 (ZS1; Rafael França's ported commit is intended).
-- rack/rack#2557 (e3d53cfdb2; our reply to jeremyevans posted; watch the review thread discussion_r4733501970 for his answer to our reply discussion_r4736026355 (2026-11-30 07:19 UTC, YARD needs the doc lines): report his exact words to the coordinator; if he says to delete, the prepared commit is fork branch thomasklemm/rack:unescape-cgi-8 = a27d826, pushed only by the coordinator's instruction), hashie/hashie#659 (the hashie thread
+- rack/rack#2557 (6bd22a1f5c after the coordinator dropped the doc lines at jeremyevans's request 2026-11-30; our offer of a plain-method variant (discussion_r4737655365, 2efc77d on the fork) is open: report his answer in thread discussion_r4733501970 with his exact words), hashie/hashie#659 (the hashie thread
   T-01a2179d-be22-73a3-8fe1-b196f9746e8c applies dblock's nits and replies; its head change is expected),
   hashie/hashie#660 and #661 (merged 2026-11-27 21:35 and 21:34 UTC, removed; the Amp GitHub App can't access hashie, so gh polling is the only signal; also watch any further hashie PR that the hashie thread T-01a21e85-395a-745d-91c1-87edf5e6c7a1 opens for dblock's candidates and add it to `watch.txt`; report new replies by dblock in the #659 comment thread, including answers to our reply issuecomment-7227673119, posted 2026-11-27 20:36 UTC), coorasse/cancancan#941, freerange/mocha#809, sferik/duel-ruby#9, rmosolgo/graphql-ruby#5908,
-  inertiajs/inertia-rails#449, PostHog/posthog-ruby#395, rails/importmap-rails#336, plus every other open PR of ours
+  inertiajs/inertia-rails#449, rails/importmap-rails#336, plus every other open PR of ours
   the search finds.
 
 Closed, watched only for replies by others after our last comment: rails/rails #60016 (L6), #60017 (TSP1), #60005
