@@ -477,6 +477,22 @@ enter the queue at `built`; an item is `reviewed` only when the floor below appr
   Astra as a delta confirm; any other wording or comment-only change needs only `thermos-sol`. Short replies and
   comments on our own PRs need `thermos-sol` and `opus`, not Astra; issues, comments on others' PRs and replies with
   new measurements or behaviour claims keep Astra.
+* **Focused reviews, fast turnaround** (Thomas, 2026-11-30):
+  * The builder runs the exactness checklist, probe and suites before the first review and hands over their
+    receipts. Reviewers check those receipts and attack the risky parts; they don't redo what the receipts show.
+  * Each brief names the change's risk in one or two sentences and asks for a verdict within about 45 minutes,
+    longer only for builds the review must run itself (a Ruby or Rust build).
+  * One round finds the whole class: when a reviewer finds a bug, it searches for every instance of that pattern in
+    the same pass, not one per round.
+  * Must-fixes come with exact replacement code or text. Adopting a replacement verbatim needs no second round from
+    the reviewer who wrote it. Nits never block and get no re-review.
+  * Later rounds go to the same review thread as a delta (diff and changed text since its approval). The reviewer
+    checks the delta and what it touches, not the whole item again. Review threads stay unarchived until the item
+    opens or the text is posted.
+  * Text-only reviews (bodies, comments, replies) check claims against the kept data and the DECISIONS text rules,
+    nothing else.
+  * When two reviewers both ask for changes to the same text, the coordinator merges them once and sends the merged
+    text to both for one confirm.
 
 Beyond the floor:
 
