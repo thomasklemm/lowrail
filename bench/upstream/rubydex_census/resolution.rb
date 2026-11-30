@@ -52,10 +52,11 @@ ARGV.each do |app|
     File.write(File.join(out, "#{name}.json"), JSON.pretty_generate(
       app: name, rubydex: Rubydex::VERSION, gems:, documents: graph.documents.count, index_errors: errors.size,
       declarations: graph.declarations.count, diagnostics: graph.diagnostics.size,
-      index_seconds: (t1 - t0).round(2), resolve_seconds: (t2 - t1).round(2), peak_rss_mb: rss_kb / 1024,
+      index_seconds: (t1 - t0).round(3), resolve_seconds: (t2 - t1).round(3), peak_rss_mb: rss_kb / 1024,
+      references: graph.constant_references.count, method_references: graph.method_references.count,
       app_references: resolved + unresolved.size, unresolved_count: unresolved.size,
       unresolved: unresolved.sort_by { _1[:name] }))
-    puts "#{name}: docs=#{graph.documents.count} index=#{(t1 - t0).round(1)}s resolve=#{(t2 - t1).round(1)}s " \
+    puts "#{name}: docs=#{graph.documents.count} index=#{(t1 - t0).round(2)}s resolve=#{(t2 - t1).round(2)}s " \
       "rss=#{rss_kb / 1024}MB refs=#{resolved + unresolved.size} unresolved=#{unresolved.size}"
   end
   Process.wait(pid)

@@ -34,9 +34,8 @@ does not fetch, so those numbers are a measurement limit. Two are not yet explai
 and sure (16,804 of 208,043, 8.1%), where gap 3b below is the lead. Discourse's largest unresolved names are
 `<AUTO_GROUPS>`-style singleton references (#809).
 
-**Performance**: the extension built here is a debug build, so its timings are not evidence. One outlier stands out
-anyway: chatwoot resolves in 56 s against 24 s of indexing, while discourse, with 7x the references, resolves in 19 s.
-Release-build measurement and profiling run in a separate orb.
+**Performance**: the timings above came from a debug build and are not evidence; release-build numbers and the cause
+of both outliers are in [Performance](#performance-release-build-2026-11-30) below.
 
 ## Upstream, in order
 
@@ -51,7 +50,7 @@ Release-build measurement and profiling run in a separate orb.
    | 1 `class B < B` inside a namespace takes the inner B | 56 | #1091, #1074, issue #1073 | wait |
    | 2 two mixins found only through the superclass block each other | 19 | issue #1106, no PR | PR (queue) |
    | 3 class nested under its superclass in an implicit namespace | 1 | #1087, PR #1088 | wait |
-   | 3b an unresolvable `include` on `Object` (minitest 5 + aasm) stops placeholder namespaces, so `class A::B` is never declared | 6 + most of sure's 16,804 unresolved | nothing | issue |
+   | 3b a conditional alias (`Minitest = MiniTest unless defined? Minitest`, aasm) sorted before the module turns it into an alias, so `include Minitest::Expectations` on `Object` never resolves (order dependence, see Performance) | 6 + 15,640 of sure's 16,804 unresolved | nothing | issue |
    | 4 compact-only namespace read from two levels deep | 1 | our #1117 | wait for #1102 |
    | 5 `include A::M` then a bare `X`: rubydex takes top-level `X` before the included module's | 1 | nothing (the #1101 design doc names the mechanism) | issue |
    | 6 constants in mixin call arguments | 3 | our #1118 | waiting |
@@ -78,3 +77,70 @@ types, #809; the add-on does it, conditional on a live owner).
 No external PR opened since early October has a review, including ours. Each new PR spends goodwill, so the order is:
 one crash fix with a two-line repro (RDX9), then the #1106 fix, then issues with minimal repros (3b, 5, dynamic
 reads). Nothing comments on #1091, #1101 or #1102 without Thomas.
+
+## Performance (release build, 2026-11-30)
+
+Raw data: [perf-2026-11-30.tar.xz](../../bench/upstream/rubydex_census/perf-2026-11-30.tar.xz) (5 census runs as JSON,
+sure A/B, pass traces, perf reports, debug-build runs, synthetic inputs, the dump and summary scripts). Setup: rubydex
+main c7d71c9, `RELEASE=1 bundle exec rake compile` (LTO, opt-level 3; the `debug_assert` string is absent from the
+`.so`), Ruby 4.0.9, [resolution.rb](../../bench/upstream/rubydex_census/resolution.rb) with each app's locked gems and
+core RBS, one app per fork, runs serial. a1.large-class orb: 16 vCPUs (8 cores × 2 threads), Intel Xeon @ 2.60GHz,
+31 GB. **What was measured: wall time (monotonic clock) and peak RSS (VmHWM)**, not instructions or allocations; it is a
+census and triage cohort, not body evidence (that needs a1.xxlarge).
+
+Five runs of all 20 apps; counts were identical in every run; total resolve time per run 11.5–12.2 s.
+
+| App | Docs | Refs | Index s, median (min–max) | Resolve s | Peak RSS MB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| campfire | 6476 | 156836 | 0.28 (0.26–0.28) | 0.24 (0.23–0.26) | 298 (293–314) |
+| casa | 11874 | 244956 | 0.37 (0.36–0.42) | 0.51 (0.44–0.52) | 427 (419–453) |
+| chatwoot | 20815 | 742461 | 0.76 (0.69–0.78) | 1.14 (1.10–1.19) | 762 (753–773) |
+| codetriage | 9938 | 238192 | 0.33 (0.32–0.36) | 0.39 (0.36–0.45) | 373 (371–393) |
+| discourse | 26944 | 802873 | 1.09 (1.06–1.12) | 1.32 (1.30–1.38) | 987 (967–989) |
+| docuseal | 10901 | 279826 | 0.36 (0.34–0.38) | 0.49 (0.40–0.50) | 422 (416–431) |
+| fizzy-r82 | 9916 | 304853 | 0.35 (0.33–0.38) | 0.44 (0.36–0.45) | 398 (394–401) |
+| flow | 16795 | 560078 | 0.58 (0.53–0.63) | 1.06 (0.92–1.09) | 676 (655–683) |
+| hackatime | 9903 | 241678 | 0.34 (0.32–0.36) | 0.40 (0.39–0.46) | 377 (367–401) |
+| lago | 22681 | 474381 | 0.65 (0.62–0.66) | 0.93 (0.86–0.96) | 686 (676–691) |
+| lobsters | 8153 | 151589 | 0.28 (0.27–0.29) | 0.30 (0.23–0.32) | 313 (306–314) |
+| loomio | 12368 | 325576 | 0.38 (0.37–0.40) | 0.49 (0.48–0.50) | 431 (428–441) |
+| mastodon | 17704 | 366421 | 0.51 (0.51–0.54) | 0.68 (0.57–0.74) | 549 (535–554) |
+| pingcrm | 6982 | 143003 | 0.25 (0.25–0.26) | 0.28 (0.24–0.30) | 272 (270–280) |
+| react-starter-kit | 7034 | 147599 | 0.26 (0.24–0.29) | 0.26 (0.25–0.29) | 286 (277–295) |
+| real-blog-r4 | 6749 | 141516 | 0.25 (0.24–0.28) | 0.25 (0.22–0.27) | 269 (266–296) |
+| redprints-cfp | 8773 | 197582 | 0.31 (0.29–0.35) | 0.33 (0.29–0.37) | 327 (320–346) |
+| sure | 18269 | 610972 | 0.63 (0.62–0.64) | 1.99 (1.77–2.09) | 741 (731–743) |
+| thinkroom | 7625 | 161559 | 0.29 (0.27–0.30) | 0.27 (0.27–0.32) | 315 (313–347) |
+| writebook-r82 | 5600 | 133686 | 0.24 (0.23–0.28) | 0.19 (0.18–0.22) | 233 (216–248) |
+
+Resolve takes about 1–1.5× indexing everywhere except sure (3.2×). Peak RSS grows with documents, about 37 KB each.
+
+**Chatwoot's debug outlier is a debug assertion, not resolution.** `Declaration::add_reference` runs
+`debug_assert!(!references.contains(..))`, a linear scan per added reference, so a declaration with n references costs
+n²/2 comparisons in debug builds only. Chatwoot (Sorbet runtime) has 81,872 references to `T` and 67,296 to `T`'s
+singleton; the sum of squared per-declaration reference counts is 12.5 × 10⁹ against discourse's 1.9 × 10⁹. Debug CLI,
+same paths: chatwoot resolve 36.1 s with the assertion, 4.9 s without; discourse 11.1 s and 6.4 s. Release builds
+don't contain it. A `debug_assert` costing 30 s on a Sorbet app slows rubydex's own debug tests and CI at most; no
+upstream change proposed.
+
+**Sure's release outlier is gap 3b, and 3b is an order dependence.** aasm 5.5.1's `lib/aasm/minitest.rb` starts with
+`Minitest = MiniTest unless defined? Minitest`. Rubydex sorts definitions by URI, `aasm-5.5.1` before
+`minitest-5.27.0`, so the alias definition creates `Minitest` as a `ConstantAlias` (to the unresolvable `MiniTest`), and
+minitest's 17 `module Minitest` definitions attach to it. `Minitest::Expectations` is then never declared, minitest's
+`class Object; include Minitest::Expectations; end` stays unresolved, and `Object`'s ancestors stay `Partial`. Every
+class's chain then stays partial, so about 45,600 `Unit::Ancestors` are re-linearized on each further pass of the
+convergence loop (pass trace: 1.07 M, 2.15 M, 3.21 M cumulative `linearize_ancestors` calls, against 1.12 M total with
+the aasm line removed), and the loop only stops once a pass makes no progress. Same paths with only that aasm line
+removed, 5 alternating runs each: resolve 1.12 s median (1.09–1.19) against 1.93 s (1.81–2.07), and sure's unresolved
+app references fall from 16,804 to 1,164. Minimal repro (`synthetic/uri-order.txt`): `Foo = MissingFoo unless
+defined?(Foo)` in `a/alias.rb` and `module Foo; module Bar; end; end` in `a/foo.rb` make `Foo` an alias and drop
+`Foo::Bar` from `Object`'s ancestors; renaming the alias file `a/z_alias.rb` makes `Foo` a module. Present on #1102's
+and #1091's heads (sure resolve 1.89 s and 2.01 s). A synthetic input with N classes under a poisoned `Object` costs
+about 1.5–1.9× the clean resolve at N = 4,000 and 16,000 (one extra pass, linear in N), so the slowdown is a constant
+number of extra full passes, not a super-linear term.
+
+No small exact fix: which kind wins when an alias and module definitions share a name is a design question (CRuby
+skips the conditional alias when the module loaded first; rubydex does not model `defined?`), and it touches the code
+#1101 and #1102 rework. Plan: replace gap 3b's "issue" with this two-file repro, framed as order dependence (#1101's
+concern), once the earlier items have gone out. Retrying partial ancestors only when something they depend on changed
+would bound the cost generally, but that is the convergence redesign #1102 is doing. No queue item.
