@@ -1,0 +1,74 @@
+==59935== Callgrind, a call-graph generating cache profiler
+==59935== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==59935== Using Valgrind-3.19.0-8d3c8034b8-20220411 and LibVEX; rerun with -h for copyright info
+==59935== Command: /home/user/w/rubies/master-0d399335b7/bin/ruby -rbundler/setup /home/user/workspace/repo/script/upstream-bench --worker ir /home/user/workspace/repo/bench/upstream/rk3/delegate/RK3_delegate.rb Utils.unescape 0
+==59935== Parent PID: 59688
+==59935== 
+--59935-- 
+--59935-- Valgrind options:
+--59935--    --verbose
+--59935--    --tool=callgrind
+--59935--    --collect-atstart=no
+--59935--    --toggle-collect=rb_ary_cycle
+--59935--    --callgrind-out-file=/home/user/workspace/repo/bench/upstream/rk3/delegate/main-vs-pr/callgrind/raw/ir-interp-1-Utils_unescape-candidate-n0.callgrind
+--59935--    --log-file=/home/user/workspace/repo/bench/upstream/rk3/delegate/main-vs-pr/callgrind/raw/ir-interp-1-Utils_unescape-candidate-n0.valgrind.log
+--59935-- Contents of /proc/version:
+--59935--   Linux version 6.1.189+ (root@ip-172-31-73-130) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov  2 21:08:28 UTC 2026
+--59935-- 
+--59935-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand-rdseed
+--59935-- Page sizes: currently 4096, max supported 4096
+--59935-- Valgrind library directory: /home/user/w/valgrind-brk512/libexec/valgrind
+==59935== For interactive control, run 'callgrind_control -h'.
+--59935-- Reading syms from /home/user/w/rubies/master-0d399335b7/bin/ruby
+--59935-- Reading syms from /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+--59935--   Considering /usr/lib/debug/.build-id/f8/cba873b4b012040a77161991425f66a8b2e700.debug ..
+--59935--   .. build-id is valid
+--59935-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/callgrind-amd64-linux
+--59935--    object doesn't have a dynamic symbol table
+--59935-- Scheduler: using generic scheduler lock implementation.
+==59935== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-59935-by-user-on-???
+==59935== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-59935-by-user-on-???
+==59935== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-59935-by-user-on-???
+==59935== 
+==59935== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==59935== don't want to do, unless you know exactly what you're doing,
+==59935== or are doing some strange experiment):
+==59935==   /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=59935 ...command...
+==59935== 
+==59935== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==59935==   /path/to/gdb /home/user/w/rubies/master-0d399335b7/bin/ruby
+==59935== and then give GDB the following command
+==59935==   target remote | /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=59935
+==59935== --pid is optional if only one valgrind process is running
+==59935== 
+--59935-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/vgpreload_core-amd64-linux.so
+--59935-- Reading syms from /usr/lib/x86_64-linux-gnu/libz.so.1.3.1
+--59935--    object doesn't have a symbol table
+--59935-- Reading syms from /usr/lib/x86_64-linux-gnu/libgmp.so.10.5.0
+--59935--    object doesn't have a symbol table
+--59935-- Reading syms from /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+--59935--    object doesn't have a symbol table
+--59935-- Reading syms from /usr/lib/x86_64-linux-gnu/libm.so.6
+--59935--   Considering /usr/lib/debug/.build-id/be/fc0308f899f79b901d4e738992787368cf70f7.debug ..
+--59935--   .. build-id is valid
+--59935-- Reading syms from /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+--59935--    object doesn't have a symbol table
+--59935-- Reading syms from /usr/lib/x86_64-linux-gnu/libc.so.6
+--59935--   Considering /usr/lib/debug/.build-id/93/f70d1a8ae34f8e63c223f1500327fbd717f871.debug ..
+--59935--   .. build-id is valid
+--59935-- Symbol match: found runtime_resolve: ld-linux-x86-64.so.2 +0x13340=0x4013340
+--59935-- Reading syms from /home/user/w/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/encdb.so
+--59935-- Reading syms from /home/user/w/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/trans/transdb.so
+--59935-- Reading syms from /home/user/w/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/cgi/escape.so
+--59935-- Reading syms from /home/user/w/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/etc.so
+--59935-- Reading syms from /home/user/w/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/date_core.so
+--59935-- Reading syms from /home/user/w/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/strscan.so
+--59935-- Reading syms from /home/user/w/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/erb/escape.so
+==59935== 
+--59935-- Start dumping at BB 140886525 (Prg.Term.)...
+--59935-- Dump to /home/user/workspace/repo/bench/upstream/rk3/delegate/main-vs-pr/callgrind/raw/ir-interp-1-Utils_unescape-candidate-n0.callgrind
+--59935-- Dumping done.
+==59935== Events    : Ir
+==59935== Collected : 55
+==59935== 
+==59935== I   refs:      55
