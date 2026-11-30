@@ -1,0 +1,382 @@
+/home/user/workspace/repo/.amp/in/orb-backup/astra-hm6/confirmed-head/lib/hashie/mash.rb
+
+Hashie::Mash
+  inherits from Hash
+  sets hash values through method= calls
+  retrieves set values through method calls
+  retrieves set values through blocks
+  retrieves set values through blocks with method calls
+  tests for already set values when passed a ? method
+  returns false on a ? method if a value has been set to nil or false
+  makes all [] and []= into strings for consistency
+  has a to_s that is identical to its inspect
+  returns nil instead of raising an error for attribute-esque method calls
+  returns the default value if set like Hash
+  gracefully handles being accessed with arguments
+  maintains indifferent access when nested
+  returns a Hashie::Mash when passed a bang method to a nonexistent key
+  returns the existing value when passed a bang method for an existing key
+  returns a Hashie::Mash when passed an under bang method to a nonexistent key
+  returns the existing value when passed an under bang method for an existing key
+  #initializing_reader returns a Hashie::Mash when passed a non-existent key
+  allows for multi-level assignment through bang methods
+  allows for multi-level under bang testing
+  does not call super if id is not a key
+  returns the value if id is a key
+  does not call super if type is not a key
+  returns the value if type is a key
+  logs a warning when overriding built-in methods
+  can set keys more than once and does not warn when doing so
+  does not write to the logger when warnings are disabled
+  does not write to the logger when setting most affixed keys
+  warns when setting a key that looks like a setter
+  cannot disable logging on the base Mash
+  carries over the disable for warnings on grandchild classes
+  writes to logger when a key is overridden that is not ignored
+  does not write to logger when a key is overridden that is ignored
+  carries over the ignored warnings list for warnings on grandchild classes
+  converts hash assignments into Hashie::Mashes
+  does not convert the type of nested Mash subclasses to Hashie::Mash
+  does not change the class of Mashes when converted
+  respects the class when passed a bang method for a non-existent key
+  respects the class when passed an under bang method for a non-existent key
+  respects the class when converting the value
+  respects another subclass when converting the value
+  multiple disable_warnings calls
+    calling disable_warnings multiple times with parameters
+      appends each new parameter to the ignore list
+    calling disable_warnings without keys after calling with keys
+      uses the last call to determine the ignore list
+    calling disable_parameters with keys after calling without keys
+      only ignores logging for ignored methods
+  updating
+    #deep_update
+      recursively Hashie::Mash Hashie::Mashes and hashes together
+      converts values only once
+      makes #update deep by default
+      clones before a #deep_merge
+      default #merge is deep
+      accepts a block
+      copies values for non-duplicate keys when a block is supplied
+      does not raise an exception when default_proc raises an error
+    shallow update
+      shallowly Hashie::Mash Hashie::Mashes and hashes together
+      clones before a #regular_merge
+      default #merge is shallow
+    #replace
+      returns self
+      sets all specified keys to their corresponding values
+      leaves only specified keys
+    delete
+      deletes with String key
+      deletes with Symbol key
+  custom Hash values
+    retains identity, subclass methods, defaults and unconverted contents on assignment
+    retains custom hashes nested in ordinary hashes and arrays
+    retains identity across initialization, replacement, shallow merging and copying
+    replaces an existing nested Mash rather than merging a custom Hash into it
+    passes custom hashes unchanged through merge conflict blocks
+    retains custom hashes returned by a merge conflict block
+    allows explicit conversion of a custom root hash while preserving nested custom values
+    does not duplicate frozen custom hashes during initialization or copying
+    retains Hashie Hash subclasses other than Mash without rebuilding or copying them
+    continues to convert plain hashes into the receiving Mash subclass
+  method suffixes on names with characters longer than one byte
+    reads, asks about and writes such keys as methods
+    reads a key ending in a suffix with brackets
+    does not read a suffix from the last byte of a character
+  #respond_to?
+    responds to a normal method
+    responds to a set key
+    responds to a set key with a suffix
+    is able to access the suffixed key as a method
+    responds to an unknown key with a suffix
+    is able to access an unknown suffixed key as a method
+    does not respond to an unknown key without a suffix
+  accessing a key that is itself suffixed
+    reads a key literally ending in ? via the method accessor
+    ignores a write and returns the literal value when the key ends in =
+    reads a key literally ending in ! via the method accessor
+    reads a key literally ending in _ via the method accessor
+  #prefix_method?
+    is true for a set key with an allowed suffix
+    is false for an unset key with an allowed suffix
+    warns that it is deprecated
+  #extractable_options?
+    is true, playing nice with ActiveSupport Array#extract_options!
+  #initialize
+    converts an existing hash to a Hashie::Mash
+    converts hashes recursively into Hashie::Mashes
+    converts hashes in arrays into Hashie::Mashes
+    copies frozen nested arrays while retaining Hashie array behavior
+    converts array subclasses to independent Hashie arrays on assignment
+    converts an existing Hashie::Mash into a Hashie::Mash
+    accepts a default block
+    allows propagation of a default block
+    allows assignment of an empty array in a default block
+    allows assignment of a non-empty array in a default block
+    allows assignment of an empty hash in a default block
+    allows assignment of a non-empty hash in a default block
+    converts Hashie::Mashes within Arrays back to Hashes
+    only stringifies keys which can be converted to symbols
+    preserves keys which cannot be converted to symbols
+  #dup
+    allocates no more than building the copy with new
+  symbol keys
+    address the same entries as their string names
+    are read without allocating a string
+    are written as new keys without allocating
+  #fetch
+    when key exists
+      returns the value
+      returns the value even if the value is falsy
+      when key has other than original but acceptable type
+        returns the value
+    when key does not exist
+      raises KeyError
+      with default value given
+        returns default value
+        returns default value even if it is falsy
+      with block given
+        returns default value
+  #to_hash
+    returns a standard Hash
+    includes all keys
+    converts keys to symbols when symbolize_keys option is true
+    leaves keys as strings when symbolize_keys option is false
+    symbolizes keys recursively
+  #stringify_keys
+    turns all keys into strings recursively
+  #values_at
+    when the original type is given
+      returns the values
+    when a different, but acceptable type is given
+      returns the values
+    when a key is given that is not in the Mash
+      returns nil for that value
+  .load(filename, options = {})
+    leaves ERB as literal text with the default parser
+    evaluates ERB only when the ERB parser is selected explicitly
+    does not execute embedded Ruby by default
+    if the file exists
+      is expected to be a kind of Hashie::Mash
+      return a Mash from a file
+      freeze the attributes
+    if the files does not exists
+      raise an ArgumentError
+    if the file is passed as Pathname
+      return a Mash from a file
+    results are cached
+      cache the loaded yml file
+    when the file has aliases in it
+      can use the aliases and does not raise an error
+      can override the value of aliases
+    when the file has symbols
+      can override the value of permitted_classes
+      uses defaults for permitted_classes
+      can override the value of permitted_symbols
+      raises an error on insufficient permitted_symbols
+  #to_module(mash_method_name)
+    defines a settings method on the klass class that extends the module
+    when a settings_method_name is set
+      defines a settings method on the klass class that extends the module
+  #reverse_merge
+    unifies strings and symbols
+    does not overwrite values
+    when using with subclass
+      creates an instance of subclass
+  #invert
+    returns a Hashie::Mash
+    returns a mash with the keys and values inverted
+    when using with subclass
+      creates an instance of subclass
+  #reject
+    returns a Hashie::Mash
+    rejects keys for which the block returns true
+    when using with subclass
+      creates an instance of subclass
+  #select
+    returns a Hashie::Mash
+    selects keys for which the block returns true
+    when using with subclass
+      creates an instance of subclass
+  .quiet
+    returns a subclass of the calling class
+    memoizes and returns classes
+  #dig
+    accepts both string and symbol as key
+    when the Mash wraps a Hashie::Array
+      handles digging into an array
+  #transform_values
+    returns a Hashie::Mash
+    transforms the value
+    when using with subclass
+      creates an instance of subclass
+    #compact
+      returns a Hashie::Mash
+      removes keys with nil values
+      when using with subclass
+        creates an instance of subclass
+  #slice
+    returns a Hashie::Mash
+    returns a Mash with only the keys passed
+    when using with subclass
+      creates an instance of subclass
+  #transform_keys
+    returns a Hashie::Mash
+    returns a Mash with transformed keys
+    when using with subclass
+      creates an instance of subclass
+  merging multiple hashes
+    merges multiple hashes and mashes passed to #merge
+  #except
+    return a Hashie::Mash
+    excludes keys
+  when serialized
+    through yaml
+      preserves classes and values at every level
+      creates independent objects and nested containers
+      preserves method access
+    through marshal
+      preserves classes and values at every level
+      creates independent objects and nested containers
+      preserves method access
+
+Hashie::Extensions::Mash::DefineAccessors
+  when included in Mash subclass
+    this subclass
+      behaves like class with dynamically defined accessors
+        does not replace private or protected helpers when their names are read as data
+        defines reader on demand
+        defines writer on demand
+        defines predicate on demand
+        defines initializing reader on demand
+        defines underbang reader on demand
+        when initializing from another hash
+          does not define any accessors
+      #dup
+        after reading the regular_default data accessor
+W, [2026-11-30T08:23:33.246515 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320a746c0>#regular_default defined at /home/user/workspace/repo/.amp/in/orb-backup/astra-hm6/confirmed-head/lib/hashie/extensions/mash/define_accessors.rb:76. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+          preserves nil as the default
+W, [2026-11-30T08:23:33.246690 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320a73180>#regular_default defined at /home/user/workspace/repo/.amp/in/orb-backup/astra-hm6/confirmed-head/lib/hashie/extensions/mash/define_accessors.rb:76. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+          preserves :fallback as the default
+W, [2026-11-30T08:23:33.246840 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320a71b00>#regular_default defined at /home/user/workspace/repo/.amp/in/orb-backup/astra-hm6/confirmed-head/lib/hashie/extensions/mash/define_accessors.rb:76. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+          preserves the default proc and applies it to the copy
+        after reading the regular_default_proc data accessor
+W, [2026-11-30T08:23:33.247086 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320a9fe60>#regular_default_proc defined at /home/user/workspace/repo/.amp/in/orb-backup/astra-hm6/confirmed-head/lib/hashie/extensions/mash/define_accessors.rb:76. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+          preserves nil as the default
+W, [2026-11-30T08:23:33.247419 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320a9e9c0>#regular_default_proc defined at /home/user/workspace/repo/.amp/in/orb-backup/astra-hm6/confirmed-head/lib/hashie/extensions/mash/define_accessors.rb:76. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+          preserves :fallback as the default
+W, [2026-11-30T08:23:33.247579 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320a9d3e0>#regular_default_proc defined at /home/user/workspace/repo/.amp/in/orb-backup/astra-hm6/confirmed-head/lib/hashie/extensions/mash/define_accessors.rb:76. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+          preserves the default proc and applies it to the copy
+      when accessors are overridden in class
+W, [2026-11-30T08:23:33.247804 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320a9b860>#foo defined at /home/user/workspace/repo/.amp/in/orb-backup/astra-hm6/confirmed-head/spec/hashie/extensions/mash/define_accessors_spec.rb:109. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+        allows to call super
+  when Mash instance is extended
+    its singleton class
+      behaves like class with dynamically defined accessors
+        does not replace private or protected helpers when their names are read as data
+        defines reader on demand
+        defines writer on demand
+        defines predicate on demand
+        defines initializing reader on demand
+        defines underbang reader on demand
+        when initializing from another hash
+          does not define any accessors
+  when accessing a key that literally matches the generated method name
+W, [2026-11-30T08:23:33.249161 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320a91ae0>#foo= defined in #<Class:0x00007f9320a91ae0>. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+    reuses the already-defined writer for a literal = key
+    reuses the already-defined predicate for a literal ? key
+    reuses the already-defined initializing reader for a literal ! key
+    reuses the already-defined underbang reader for a literal _ key
+
+Hashie::Extensions::Mash::KeepOriginalKeys
+  keeps the keys in the resulting hash identical to the original
+  indifferently responds to keys
+  responds to all method accessors like a Mash
+  keeps the keys that are directly passed without converting them
+  passes through non-string, non-symbol keys unconverted
+  reuses symbol names for alternate key lookup
+
+Hashie::Extensions::Mash::PermissiveRespondTo
+  allows you to bind to unset getters
+  works properly with SimpleDelegator
+  warnings
+    does not log a collision when setting normal keys
+    logs a collision with a built-in method
+
+Hashie::Extensions::Mash::RequiredKeys
+  when included in a Mash
+    raises an error when a required key is missing
+    raises an error listing all missing required keys
+    does not raise when all required keys are set
+    accepts required keys provided as strings
+    still allows arbitrary, undeclared keys to be set
+    raises an error when a required key is explicitly set to nil
+  when subclassed
+    inherits required keys from the superclass
+    combines required keys from the subclass
+    does not affect the superclass required keys
+    does not raise when all required keys are set
+
+Hashie::Extensions::Mash::SafeAssignment
+  when included in Mash
+    when not attempting to override a method
+      assigns just fine
+    when attempting to override a method
+      raises an error
+    when attempting to override a private method
+      raises an error
+      calls through to the original private method
+    when attempting to initialize with predefined method
+      raises an error
+    when setting as a hash key
+      still raises if conflicts with a method
+
+Hashie::Extensions::Mash::StrictKeyAccess
+  fails to be included in a non-Mash
+  #method_missing
+    returns the value for a set key
+    raises a KeyError for an unset key
+    raises a KeyError for a nested unset key
+    preserves nested Mashes as instances of the same class
+    suffixed methods
+      supports the truthy suffix for a set key
+      supports the truthy suffix for an unset key without raising
+      supports the assignment suffix for a new key
+      supports the bang suffix for an unset key without raising
+      supports the underbang suffix for an unset key without raising
+  #respond_to?
+    is true for a set key
+    is false for an unset key
+    is true for a suffixed method of an unset key
+
+Hashie::Extensions::Mash::SymbolizeKeys
+  raises an error when included in a class that is not a Mash
+  when included in a Mash
+    symbolizes string keys in the Mash
+    preserves keys which cannot be symbolized
+  implicit to_hash on double splat
+    is converted on method calls
+    is converted on explicit operator call
+
+Hashie::Extensions::Mash::TransformKeys
+W, [2026-11-30T08:23:33.255443 #84382]  WARN -- : You are setting a key that conflicts with a built-in method #<Class:0x00007f9320f21ec0>#Name defined in #<Class:0x00007f9320f21ec0>. This can cause unexpected behavior when accessing the key as a property. You can still access the key via the #[] method.
+  normalizes reads, writes, fetch, membership, deletion and merge
+  normalizes nested hashes and hashes in arrays without changing the input
+  uses last assignment for collisions and leaves non-text keys unchanged
+  inherits configuration without changing the parent or siblings when overridden
+  keeps ordinary Mash behavior when no transformer is configured
+  rejects invalid configuration and invalid transformer results explicitly
+
+Hashie::Extensions::Mash::UnderscoreKeys
+  normalizes camelCase, PascalCase, acronyms, hyphens and digit boundaries
+  supports original and normalized method access throughout nested containers
+  uses last assignment for normalized collisions without modifying frozen input keys
+  does not attempt to make arbitrary punctuation or spaces method-safe
+  inherits normalization and permits independent custom overrides
+  rejects inclusion outside Mash
+
+Finished in 0.18093 seconds (files took 1.61 seconds to load)
+258 examples, 0 failures
+

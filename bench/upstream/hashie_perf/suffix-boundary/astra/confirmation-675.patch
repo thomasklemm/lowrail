@@ -1,0 +1,15 @@
+diff --git a/lib/hashie/mash.rb b/lib/hashie/mash.rb
+index f09102e..ab17dd9 100644
+--- a/lib/hashie/mash.rb
++++ b/lib/hashie/mash.rb
+@@ -72,9 +72,7 @@ module Hashie
+ 
+     ALLOWED_SUFFIXES = %w[? ! = _].freeze
+ 
+-    # Each allowed suffix by its byte. The last byte of an ASCII name is
+-    # its suffix. Other names need `end_with?`, as a character of two bytes
+-    # can end in the byte of `_` in Shift_JIS, Big5 and GBK.
++    # A character longer than one byte can end in the byte of `_` without being a suffix.
+     SUFFIXES_BY_BYTE = ALLOWED_SUFFIXES.to_h { |suffix| [suffix.ord, suffix] }.freeze
+     private_constant :SUFFIXES_BY_BYTE
+ 
