@@ -1,0 +1,43 @@
+---
+id: CKS1
+repo: rails/rails
+kind: perf
+area: Action Dispatch, cookies
+reviewer:
+branch: thomasklemm/cookie-jar-symbolize-once
+head: "18cf5776deec321e787134a6e94231c1d91cab68"
+base: main
+built_on: "8b77cc819b"
+introduced_by:
+depends_on: []
+tracker: []
+stacked_on:
+alternative_of:
+evidence: [bench/upstream/cks1/body/CKS1-jar, bench/upstream/cks1/body/CKS1-jar-zjit, bench/upstream/cks1/body/CKS1, bench/upstream/cks1/body/CKS1-zjit, bench/upstream/cks1/census, bench/upstream/cks1/probe-rows.tar.xz, bench/upstream/cks1/probe-summary.txt]
+impact: "Every cookie written through a signed, encrypted or permanent jar (every Rails app with the default cookie session store writes one on each request that changes the session; census 14 lead C: 0.32% mean / 59 of 71 workloads interpreted, 0.59% / 27 under YJIT). AbstractCookieJar#[]= symbolized the options and CookieJar#[]= symbolized them again (three times for permanent.signed). Per write: session cookie -8.4% instructions interpreted, -9.1% ZJIT, 2 objects fewer; permanent.signed 4 objects fewer. Whole request: below the census A/A on blog (sampled symbolize_keys! self cost about halves); minimal-app session write -0.9% ZJIT (A/A 0.15%). Path runs on Rails main and Ruby master."
+rank: 3
+risky: false
+state: built
+pr:
+note: "2026-11-30: built on main 8b77cc819b (record bench/upstream/cks1/README.md). Accepted boundaries outside the contract, kept out of the body: a prepend/override of CookieJar#[]= (class :nodoc:) no longer sees writes from chained jars or the session store (GitHub code search: released overrides prepend handle_options or write_cookie?, both still called); a Hash subclass or singleton overriding symbolize_keys!/transform_keys! sees fewer calls; jar.send(:[]=, ...) on a chained jar returns the stored value instead of the options Hash (assignment syntax returns the right-hand side either way)."
+ownership: {date: 2026-11-30, checked: ["open PRs naming to_header, set_cookie that change actionpack/lib/action_dispatch/middleware/cookies.rb"], hits: []}
+passes: []
+---
+
+# Symbolize cookie options once in signed and encrypted jars
+
+While profiling a few Rails apps, cookie writes showed `symbolize_keys!` running more than once on the same options. A signed, encrypted or permanent jar symbolizes the options in `[]=` and then assigns them to its parent jar, whose `[]=` symbolizes them again, so `cookies.permanent.signed` does it three times. The cookie session store writes the session through the encrypted jar, with about ten options, on every request that changes the session.
+
+This moves what `CookieJar#[]=` does after symbolizing into `set_cookie`, which the chained jars call with their already symbolized options. `[]=` on every jar still symbolizes the caller's Hash in place, as before.
+
+Objects and Callgrind instructions per cookie write, Ruby 4.0.10, no JIT:
+
+| | main | this change |
+|---|---:|---:|
+| session cookie (encrypted) | 79 objects, 228,912 | 77 objects, 209,698 |
+| `cookies.signed[]=` with options | 122 objects, 305,164 | 120 objects, 298,881 |
+| `cookies.permanent.signed[]=` | 73 objects, 216,354 | 69 objects, 208,507 |
+
+## For Thomas
+
+Before: `cookies.signed[:x] = { value: 1, expires: 2.weeks }` calls `symbolize_keys!` on the options Hash in the signed jar, signs the value, then calls `cookies[:x] = options` on the plain jar, which calls `symbolize_keys!` again on a Hash that already has Symbol keys. The session store does this on every session write. After: both jars keep `[]=` as the entry point that normalizes the options, and the work after normalizing lives in `set_cookie`; a signed jar calls its parent's `set_cookie`, so the Hash is symbolized once. Safe because `[]=` itself is unchanged for callers: String keys are still symbolized in the caller's Hash, and the stored options, headers and read-back values are identical across 340 cases in the probe.

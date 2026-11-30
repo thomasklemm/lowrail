@@ -1,0 +1,10 @@
+== cks1-cb2 vs cks1-cb
+blog-interpreter               workloads 10 median  +0.07% min  -0.13% max  +0.53%
+blog-yjit                      workloads  4 median  -0.09% min  -0.44% max  -0.08%
+ALL interpreter workloads  10 median  +0.07% |d| p90  0.53% lower by >= 1%:   0 higher by >= 1%:   0
+ALL yjit        workloads   4 median  -0.09% |d| p90  0.44% lower by >= 1%:   0 higher by >= 1%:   0
+== cks1-ch vs cks1-cb
+blog-interpreter               workloads 10 median  +0.00% min  -0.62% max  +0.25%
+blog-yjit                      workloads  5 median  -0.20% min  -0.33% max  -0.16%
+ALL interpreter workloads  10 median  +0.00% |d| p90  0.62% lower by >= 1%:   0 higher by >= 1%:   0
+ALL yjit        workloads   5 median  -0.20% |d| p90  0.33% lower by >= 1%:   0 higher by >= 1%:   0

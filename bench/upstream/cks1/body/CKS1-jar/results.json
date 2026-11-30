@@ -1,0 +1,470 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/cks1/cks1_jar_body.rb",
+  "at": "2026-11-30T20:20:24Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-main",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "8b77cc819b9cae8474619b499094fe1fe0df9460",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-cks1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "18cf5776deec321e787134a6e94231c1d91cab68",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "interp session cookie (encrypted)": {
+      "base": 78.999,
+      "base1": 78.999,
+      "base2": 78.999,
+      "candidate": 76.999,
+      "change": -0.025316776161723564,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp cookies.signed[]= with options": {
+      "base": 122.001,
+      "base1": 122.001,
+      "base2": 122.001,
+      "candidate": 120.0,
+      "change": -0.016401504905697584,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp cookies.permanent.signed[]=": {
+      "base": 72.9995,
+      "base1": 73.002,
+      "base2": 72.997,
+      "candidate": 69.0,
+      "change": -0.054788046493469134,
+      "aa": 0.00006849361981925154,
+      "claim": true
+    },
+    "yjit session cookie (encrypted)": {
+      "base": 78.999,
+      "base1": 78.999,
+      "base2": 78.999,
+      "candidate": 76.999,
+      "change": -0.025316776161723564,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit cookies.signed[]= with options": {
+      "base": 121.99799999999999,
+      "base1": 121.996,
+      "base2": 122.0,
+      "candidate": 119.999,
+      "change": -0.016385514516631394,
+      "aa": 0.000032787422744675234,
+      "claim": true
+    },
+    "yjit cookies.permanent.signed[]=": {
+      "base": 72.9985,
+      "base1": 72.997,
+      "base2": 73.0,
+      "candidate": 68.998,
+      "change": -0.054802495941697504,
+      "aa": 0.00004109673486441657,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "interp session cookie (encrypted)": {
+      "base": 228912.09175,
+      "base1": 228896.0825,
+      "base2": 228928.101,
+      "candidate": 209698.412,
+      "change": -0.08393475243319026,
+      "aa": 0.00013987247137199597,
+      "claim": true
+    },
+    "interp cookies.signed[]= with options": {
+      "base": 305165.43025,
+      "base1": 305114.8785,
+      "base2": 305215.982,
+      "candidate": 298881.917,
+      "change": -0.02059051460990302,
+      "aa": 0.0003313071861291751,
+      "claim": true
+    },
+    "interp cookies.permanent.signed[]=": {
+      "base": 216354.03075,
+      "base1": 216416.902,
+      "base2": 216291.1595,
+      "candidate": 208507.1045,
+      "change": -0.03626891638116625,
+      "aa": 0.0005811886173976124,
+      "claim": true
+    },
+    "yjit session cookie (encrypted)": {
+      "base": 163322.36375000002,
+      "base1": 163299.806,
+      "base2": 163344.9215,
+      "candidate": 146754.7605,
+      "change": -0.10144111847021942,
+      "aa": 0.0002762358991389832,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                630,
+                630
+              ],
+              "compiled_block_count": [
+                10553,
+                10553
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                630,
+                630
+              ],
+              "compiled_block_count": [
+                10553,
+                10553
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                631,
+                631
+              ],
+              "compiled_block_count": [
+                10548,
+                10548
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                631,
+                631
+              ],
+              "compiled_block_count": [
+                10548,
+                10548
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                630,
+                630
+              ],
+              "compiled_block_count": [
+                10553,
+                10553
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                630,
+                630
+              ],
+              "compiled_block_count": [
+                10553,
+                10553
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit cookies.signed[]= with options": {
+      "base": 216425.00274999999,
+      "base1": 216233.0655,
+      "base2": 216616.94,
+      "candidate": 211040.959,
+      "change": -0.024877180000405397,
+      "aa": 0.0017737068043077817,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                666,
+                666
+              ],
+              "compiled_block_count": [
+                11098,
+                11098
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                666,
+                666
+              ],
+              "compiled_block_count": [
+                11098,
+                11098
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                667,
+                667
+              ],
+              "compiled_block_count": [
+                11093,
+                11093
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                667,
+                667
+              ],
+              "compiled_block_count": [
+                11093,
+                11093
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                666,
+                666
+              ],
+              "compiled_block_count": [
+                11098,
+                11098
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                666,
+                666
+              ],
+              "compiled_block_count": [
+                11098,
+                11098
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit cookies.permanent.signed[]=": {
+      "base": 142575.57325000002,
+      "base1": 142543.9025,
+      "base2": 142607.244,
+      "candidate": 136585.1975,
+      "change": -0.042015442150782345,
+      "aa": 0.00044426614290333594,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                662,
+                662
+              ],
+              "compiled_block_count": [
+                10968,
+                10968
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                662,
+                662
+              ],
+              "compiled_block_count": [
+                10969,
+                10969
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                661,
+                661
+              ],
+              "compiled_block_count": [
+                10949,
+                10949
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                661,
+                661
+              ],
+              "compiled_block_count": [
+                10949,
+                10949
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                662,
+                662
+              ],
+              "compiled_block_count": [
+                10968,
+                10968
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                662,
+                662
+              ],
+              "compiled_block_count": [
+                10968,
+                10968
+              ],
+              "invalidation_count": [
+                299,
+                299
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

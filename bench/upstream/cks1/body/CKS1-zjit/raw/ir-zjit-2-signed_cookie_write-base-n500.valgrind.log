@@ -1,0 +1,117 @@
+==92514== Callgrind, a call-graph generating cache profiler
+==92514== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==92514== Using Valgrind-3.19.0-8d3c8034b8-20220411 and LibVEX; rerun with -h for copyright info
+==92514== Command: /home/user/rubies/master-0d399335b7/bin/ruby --zjit -rbundler/setup /home/user/workspace/repo/script/upstream-bench --worker ir /home/user/workspace/repo/bench/upstream/cks1/cks1_body.rb signed\ cookie\ write 500
+==92514== Parent PID: 74941
+==92514== 
+--92514-- 
+--92514-- Valgrind options:
+--92514--    --verbose
+--92514--    --tool=callgrind
+--92514--    --collect-atstart=no
+--92514--    --toggle-collect=rb_ary_cycle
+--92514--    --smc-check=all
+--92514--    --callgrind-out-file=/home/user/workspace/repo/bench/upstream/cks1/body/CKS1-zjit/raw/ir-zjit-2-signed_cookie_write-base-n500.callgrind
+--92514--    --log-file=/home/user/workspace/repo/bench/upstream/cks1/body/CKS1-zjit/raw/ir-zjit-2-signed_cookie_write-base-n500.valgrind.log
+--92514-- Contents of /proc/version:
+--92514--   Linux version 6.1.189+ (root@ip-172-31-73-130) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov  2 21:08:28 UTC 2026
+--92514-- 
+--92514-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand-rdseed
+--92514-- Page sizes: currently 4096, max supported 4096
+--92514-- Valgrind library directory: /home/user/w/valgrind-brk512/libexec/valgrind
+==92514== For interactive control, run 'callgrind_control -h'.
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/bin/ruby
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+--92514--   Considering /usr/lib/debug/.build-id/f8/cba873b4b012040a77161991425f66a8b2e700.debug ..
+--92514--   .. build-id is valid
+--92514-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/callgrind-amd64-linux
+--92514--    object doesn't have a dynamic symbol table
+--92514-- Scheduler: using generic scheduler lock implementation.
+==92514== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-92514-by-user-on-???
+==92514== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-92514-by-user-on-???
+==92514== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-92514-by-user-on-???
+==92514== 
+==92514== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==92514== don't want to do, unless you know exactly what you're doing,
+==92514== or are doing some strange experiment):
+==92514==   /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=92514 ...command...
+==92514== 
+==92514== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==92514==   /path/to/gdb /home/user/rubies/master-0d399335b7/bin/ruby
+==92514== and then give GDB the following command
+==92514==   target remote | /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=92514
+==92514== --pid is optional if only one valgrind process is running
+==92514== 
+--92514-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/vgpreload_core-amd64-linux.so
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libz.so.1.3.1
+--92514--    object doesn't have a symbol table
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libgmp.so.10.5.0
+--92514--    object doesn't have a symbol table
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+--92514--    object doesn't have a symbol table
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libm.so.6
+--92514--   Considering /usr/lib/debug/.build-id/be/fc0308f899f79b901d4e738992787368cf70f7.debug ..
+--92514--   .. build-id is valid
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+--92514--    object doesn't have a symbol table
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libc.so.6
+--92514--   Considering /usr/lib/debug/.build-id/93/f70d1a8ae34f8e63c223f1500327fbd717f871.debug ..
+--92514--   .. build-id is valid
+--92514-- Symbol match: found runtime_resolve: ld-linux-x86-64.so.2 +0x13340=0x4013340
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/encdb.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/trans/transdb.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/date-3.6.0/lib/date_core.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/psych-5.5.0/lib/psych.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/utf_16le.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/trans/utf_16_32.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/utf_16be.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/utf_32le.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/utf_32be.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/openssl.so
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libssl.so.3
+--92514--    object doesn't have a symbol table
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+--92514--    object doesn't have a symbol table
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7
+--92514--    object doesn't have a symbol table
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/digest.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/socket.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/etc.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/json-3.2.0/lib/json/ext/parser.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/json-3.2.0/lib/json/ext/generator.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/extensions/x86_64-linux/4.1.0+7-static/bigdecimal-4.1.3/bigdecimal.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/strscan.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/cgi/escape.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/erb/escape.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/stringio-3.2.0/lib/stringio.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/nokogiri-1.19.7/lib/nokogiri/nokogiri.so
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1
+--92514--    object doesn't have a symbol table
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/extensions/x86_64-linux/4.1.0+7-static/racc-1.8.1/racc/cparse.so
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP.so
+--92514--   Considering /usr/lib/debug/.build-id/45/3ef331672041300a39bfbcbe40f0792bb9aa77.debug ..
+--92514--   .. build-id is valid
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/gconv/libJIS.so
+--92514--   Considering /usr/lib/debug/.build-id/b2/92785807b77c552bb94c07b0034fdb082a6148.debug ..
+--92514--   .. build-id is valid
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/gconv/libGB.so
+--92514--   Considering /usr/lib/debug/.build-id/6d/6c7b4897e4e1d5d9f8a46d445e7d1c6d974694.debug ..
+--92514--   .. build-id is valid
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/gconv/libKSC.so
+--92514--   Considering /usr/lib/debug/.build-id/7f/86d4e84def1b162b120db3bf66149d066d6057.debug ..
+--92514--   .. build-id is valid
+--92514-- Reading syms from /usr/lib/x86_64-linux-gnu/gconv/CP932.so
+--92514--   Considering /usr/lib/debug/.build-id/08/ce31a7642d677969b12ae749624ac4269d2021.debug ..
+--92514--   .. build-id is valid
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/zlib.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/io-console-0.9.5/lib/io/console.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/digest/sha2.so
+--92514-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/herb-0.11.2/lib/herb/herb.so
+==92514== 
+--92514-- Start dumping at BB 1309244000 (Prg.Term.)...
+--92514-- Dump to /home/user/workspace/repo/bench/upstream/cks1/body/CKS1-zjit/raw/ir-zjit-2-signed_cookie_write-base-n500.callgrind
+--92514-- Dumping done.
+==92514== Events    : Ir
+==92514== Collected : 487203383
+==92514== 
+==92514== I   refs:      487,203,383

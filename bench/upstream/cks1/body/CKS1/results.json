@@ -1,0 +1,326 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/cks1/cks1_body.rb",
+  "at": "2026-11-30T20:03:03Z",
+  "n": 500,
+  "warmup": 500,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-main",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "8b77cc819b9cae8474619b499094fe1fe0df9460",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-cks1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "18cf5776deec321e787134a6e94231c1d91cab68",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "interp session write": {
+      "base": 441.717,
+      "base1": 447.224,
+      "base2": 436.21,
+      "candidate": 438.093,
+      "change": -0.008204348032790132,
+      "aa": 0.02493451689656502,
+      "claim": false
+    },
+    "interp signed cookie write": {
+      "base": 432.494,
+      "base1": 437.995,
+      "base2": 426.993,
+      "candidate": 428.994,
+      "change": -0.008092597816385938,
+      "aa": 0.025438503193107902,
+      "claim": false
+    },
+    "yjit session write": {
+      "base": 445.606,
+      "base1": 449.211,
+      "base2": 442.001,
+      "candidate": 438.177,
+      "change": -0.016671678568062287,
+      "aa": 0.01618021301328985,
+      "claim": true
+    },
+    "yjit signed cookie write": {
+      "base": 436.496,
+      "base1": 439.996,
+      "base2": 432.996,
+      "candidate": 428.99,
+      "change": -0.017196033869726124,
+      "aa": 0.01603680217000843,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "interp session write": {
+      "base": 1622504.727,
+      "base1": 1611316.234,
+      "base2": 1633693.22,
+      "candidate": 1613789.522,
+      "change": -0.005371451222896728,
+      "aa": 0.013791630697665163,
+      "claim": false
+    },
+    "interp signed cookie write": {
+      "base": 1551943.777,
+      "base1": 1548599.212,
+      "base2": 1555288.342,
+      "candidate": 1537289.082,
+      "change": -0.009442800194945478,
+      "aa": 0.0043101625839374,
+      "claim": true
+    },
+    "yjit session write": {
+      "base": 1019706.209,
+      "base1": 1026109.83,
+      "base2": 1013302.588,
+      "candidate": 1000884.458,
+      "change": -0.01845801352769838,
+      "aa": 0.012559737193872446,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1391,
+                1391
+              ],
+              "compiled_block_count": [
+                19995,
+                19995
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "base n500",
+            "counters": {
+              "compiled_iseq_count": [
+                1391,
+                1391
+              ],
+              "compiled_block_count": [
+                19995,
+                19995
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1392,
+                1392
+              ],
+              "compiled_block_count": [
+                19990,
+                19990
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "candidate n500",
+            "counters": {
+              "compiled_iseq_count": [
+                1392,
+                1392
+              ],
+              "compiled_block_count": [
+                19990,
+                19990
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1391,
+                1391
+              ],
+              "compiled_block_count": [
+                19995,
+                19995
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "base2 n500",
+            "counters": {
+              "compiled_iseq_count": [
+                1391,
+                1391
+              ],
+              "compiled_block_count": [
+                19995,
+                19995
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit signed cookie write": {
+      "base": 960649.4979999999,
+      "base1": 951575.774,
+      "base2": 969723.222,
+      "candidate": 962603.698,
+      "change": 0.002034248707846631,
+      "aa": 0.01889081089177853,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1349,
+                1349
+              ],
+              "compiled_block_count": [
+                19721,
+                19721
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "base n500",
+            "counters": {
+              "compiled_iseq_count": [
+                1349,
+                1349
+              ],
+              "compiled_block_count": [
+                19721,
+                19721
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1350,
+                1350
+              ],
+              "compiled_block_count": [
+                19714,
+                19714
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "candidate n500",
+            "counters": {
+              "compiled_iseq_count": [
+                1350,
+                1350
+              ],
+              "compiled_block_count": [
+                19714,
+                19714
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1349,
+                1349
+              ],
+              "compiled_block_count": [
+                19721,
+                19721
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          },
+          {
+            "window": "base2 n500",
+            "counters": {
+              "compiled_iseq_count": [
+                1349,
+                1349
+              ],
+              "compiled_block_count": [
+                19721,
+                19721
+              ],
+              "invalidation_count": [
+                332,
+                332
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

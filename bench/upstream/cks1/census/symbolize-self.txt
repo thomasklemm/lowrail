@@ -1,0 +1,12 @@
+Sampled self Ir/op of Hash#symbolize_keys! (cpu-census sampler, interpreter), blog
+workload                                      cks1-cb   cks1-cb2    cks1-ch
+GET articles                                    42560      45021      19647
+GET article                                     40885      44161      22898
+GET article edit                                40898      47448      27805
+GET articles.json                                   0          0          0
+GET article.json                                    0          0          0
+PATCH article (redirect)                        42535      44157      22896
+POST article invalid (422)                      46676      43403      23749
+POST comment (redirect)                         44157      44160      18809
+PATCH article.json                                  0          0          0
+perform Turbo::Streams::ActionBroadcastJob       1627       4881       4068
