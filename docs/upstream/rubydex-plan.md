@@ -133,7 +133,7 @@ minitest's 17 `module Minitest` definitions attach to it. `Minitest::Expectation
 class's chain then stays partial, so about 45,600 `Unit::Ancestors` are re-linearized on each further pass of the
 convergence loop (pass trace: 1.07 M, 2.15 M, 3.21 M cumulative `linearize_ancestors` calls, against 1.12 M total with
 the aasm line removed), and the loop only stops once a pass makes no progress. Same paths with only that aasm line
-removed, 5 alternating runs each: resolve 1.12 s median (1.09–1.19) against 1.93 s (1.81–2.07), and sure's unresolved
+removed, 5 alternating runs each: resolve 1.14 s median (1.09–1.20) against 1.93 s (1.81–2.07), and sure's unresolved
 app references fall from 16,804 to 1,164. Minimal repro (`synthetic/uri-order.txt`): `Foo = MissingFoo unless
 defined?(Foo)` in `a/alias.rb` and `module Foo; module Bar; end; end` in `a/foo.rb` make `Foo` an alias and drop
 `Foo::Bar` from `Object`'s ancestors; renaming the alias file `a/z_alias.rb` makes `Foo` a module. Present on #1102's
