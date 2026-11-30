@@ -1,0 +1,54 @@
+diff --git a/rust/rubydex/src/resolution_tests.rs b/rust/rubydex/src/resolution_tests.rs
+index 1e04a542..ce057839 100644
+--- a/rust/rubydex/src/resolution_tests.rs
++++ b/rust/rubydex/src/resolution_tests.rs
+@@ -48,6 +48,49 @@ mod constant_resolution_tests {
+         assert_constant_reference_to!(context, "Bar", "file:///foo.rb:2:5-2:8");
+     }
+ 
++    #[test]
++    fn resolving_references_inside_a_compact_namespace_that_starts_as_a_todo() {
++        let mut context = graph_test();
++        context.index_uri("file:///b.rb", {
++            r"
++            class A::B
++              X = 1
++              X
++            end
++            "
++        });
++        context.index_uri("file:///c.rb", {
++            r"
++            class A::B::D; end
++            "
++        });
++        context.resolve();
++
++        assert_declaration_references_count_eq!(context, "A::B::X", 1);
++    }
++
++    #[test]
++    fn resolving_a_path_read_inside_a_deeper_compact_namespace() {
++        let mut context = graph_test();
++        context.index_uri("file:///a.rb", {
++            r"
++            module Top::X
++              Z = 1
++            end
++            "
++        });
++        context.index_uri("file:///b.rb", {
++            r"
++            module A::B::C
++              Top::X::Z
++            end
++            "
++        });
++        context.resolve();
++
++        assert_declaration_references_count_eq!(context, "Top::X::Z", 1);
++    }
++
+     #[test]
+     fn resolving_nested_reference() {
+         let mut context = graph_test();

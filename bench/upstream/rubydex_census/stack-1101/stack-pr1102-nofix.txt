@@ -1,0 +1,11 @@
+1203:thread 'operation::applier::resolution_tests::constant_resolution_tests::resolving_references_inside_a_compact_namespace_that_starts_as_a_todo' (303220) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+1204:resolve #1 gives a different graph when units are reordered under `Perturbation::Kinds` (seed 0). Remove the ordering assumption or record it with `order_dependent(Perturbation::Kinds, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+1205:- default order
+1206:+ reordered
+1207:+ declaration A::B::X: referenced at file:///b.rb:3:3-3:4
+1211:thread 'resolution::tests::constant_resolution_tests::resolving_references_inside_a_compact_namespace_that_starts_as_a_todo' (303634) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+1212:resolve #1 gives a different graph when units are reordered under `Perturbation::Kinds` (seed 0). Remove the ordering assumption or record it with `order_dependent(Perturbation::Kinds, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+1213:- default order
+1214:+ reordered
+1215:+ declaration A::B::X: referenced at file:///b.rb:3:3-3:4
+1222:test result: FAILED. 1168 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.26s

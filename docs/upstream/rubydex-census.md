@@ -133,7 +133,9 @@ Rerunning main reproduces the first run's 13,544 on the 17 apps exactly.
   constant is reported dead (`module Top::X; Z = 1; end` plus `module A::B::C; Top::X::Z; end`), checked on main
   c7d71c9 with [repros.rb](../../bench/upstream/rubydex_census/repros.rb). File order doesn't change the result; the
   draft's `Top` example isn't a dead-code candidate because `Top::X` already references `Top`.
-* RDX6 stays held. Thomas asked for a comment on #1101 offering its repro and fix as context for vinistock's order
-  check; the draft waits for his approval of the exact text.
+* RDX6 stays held. On vinistock's order check (#1101) both the RDX6 case and the #1117 case are unrecorded order
+  dependences, and RDX6 only moves the dependence (default order right, `Kinds` seed 5 wrong; on #1102 the default
+  order is wrong again): [stack-1101](../../bench/upstream/rubydex_census/stack-1101/README.md). The #1101 comment
+  therefore offers both cases as fixtures instead of announcing the fix; the draft waits for Thomas.
 * The polymorphic `x::NAME` question is not raised upstream for now (Thomas: option b). He suggested a separate orb
   to work out a solution later.

@@ -1,0 +1,69 @@
+diff --git a/rust/rubydex/src/resolution.rs b/rust/rubydex/src/resolution.rs
+index 44dc40dc..d82fd837 100644
+--- a/rust/rubydex/src/resolution.rs
++++ b/rust/rubydex/src/resolution.rs
+@@ -1712,12 +1712,13 @@ impl<'a> Resolver<'a> {
+ 
+             // Modules don't inherit from Object, but Ruby gives them a special fallback to Object's ancestors.
+             // For incomplete ancestor chains, we also try Object as a tentative resolution to avoid unnecessary retries.
+-            let is_module = nesting_decl_id.is_some_and(|id| {
+-                matches!(
+-                    self.graph.declarations().get(&id),
+-                    Some(Declaration::Namespace(Namespace::Module(_) | Namespace::Todo(_)))
+-                )
+-            });
++            let nesting_decl = nesting_decl_id.and_then(|id| self.graph.declarations().get(&id));
++            let is_module = matches!(
++                nesting_decl,
++                Some(Declaration::Namespace(Namespace::Module(_) | Namespace::Todo(_)))
++            );
++            // A Todo can still become a class or module later in this pass and gain the member
++            let nesting_is_todo = matches!(nesting_decl, Some(Declaration::Namespace(Namespace::Todo(_))));
+             let chain_incomplete = matches!(
+                 ancestor_outcome,
+                 Outcome::Retry {
+@@ -1738,6 +1739,12 @@ impl<'a> Resolver<'a> {
+                 }
+             }
+ 
++            if nesting_is_todo {
++                return Outcome::Retry {
++                    partial_ancestors: false,
++                };
++            }
++
+             return ancestor_outcome;
+         }
+ 
+diff --git a/rust/rubydex/src/resolution_tests.rs b/rust/rubydex/src/resolution_tests.rs
+index e810aac3..c9685f6d 100644
+--- a/rust/rubydex/src/resolution_tests.rs
++++ b/rust/rubydex/src/resolution_tests.rs
+@@ -47,6 +47,27 @@ mod constant_resolution_tests {
+         assert_constant_reference_to!(context, "Bar", "file:///foo.rb:2:5-2:8");
+     }
+ 
++    #[test]
++    fn resolving_references_inside_a_compact_namespace_that_starts_as_a_todo() {
++        let mut context = graph_test();
++        context.index_uri("file:///b.rb", {
++            r"
++            class A::B
++              X = 1
++              X
++            end
++            "
++        });
++        context.index_uri("file:///c.rb", {
++            r"
++            class A::B::D; end
++            "
++        });
++        context.resolve();
++
++        assert_declaration_references_count_eq!(context, "A::B::X", 1);
++    }
++
+     #[test]
+     fn resolving_nested_reference() {
+         let mut context = graph_test();

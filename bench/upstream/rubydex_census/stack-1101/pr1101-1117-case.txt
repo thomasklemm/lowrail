@@ -1,0 +1,27 @@
+34:thread 'operation::applier::resolution_tests::constant_resolution_tests::resolving_a_path_read_inside_a_deeper_compact_namespace' (304675) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+35:resolve #1 gives a different graph when units are reordered under `Perturbation::Kinds` (seed 0). Remove the ordering assumption or record it with `order_dependent(Perturbation::Kinds, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+36:- default order
+37:+ reordered
+38:+ declaration Top: referenced at file:///b.rb:2:3-2:6
+39:+ declaration Top::X: referenced at file:///b.rb:2:8-2:9
+40:+ declaration Top::X::Z: referenced at file:///b.rb:2:11-2:12
+41:- reference at file:///b.rb:2:11-2:12: resolved to <unresolved>
+42:+ reference at file:///b.rb:2:11-2:12: resolved to Top::X::Z
+43:- reference at file:///b.rb:2:3-2:6: resolved to <unresolved>
+44:+ reference at file:///b.rb:2:3-2:6: resolved to Top
+45:- reference at file:///b.rb:2:8-2:9: resolved to <unresolved>
+46:+ reference at file:///b.rb:2:8-2:9: resolved to Top::X
+51:thread 'resolution::tests::constant_resolution_tests::resolving_a_path_read_inside_a_deeper_compact_namespace' (304676) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+52:resolve #1 gives a different graph when units are reordered under `Perturbation::Kinds` (seed 0). Remove the ordering assumption or record it with `order_dependent(Perturbation::Kinds, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+53:- default order
+54:+ reordered
+55:+ declaration Top: referenced at file:///b.rb:2:3-2:6
+56:+ declaration Top::X: referenced at file:///b.rb:2:8-2:9
+57:+ declaration Top::X::Z: referenced at file:///b.rb:2:11-2:12
+58:- reference at file:///b.rb:2:11-2:12: resolved to <unresolved>
+59:+ reference at file:///b.rb:2:11-2:12: resolved to Top::X::Z
+60:- reference at file:///b.rb:2:3-2:6: resolved to <unresolved>
+61:+ reference at file:///b.rb:2:3-2:6: resolved to Top
+62:- reference at file:///b.rb:2:8-2:9: resolved to <unresolved>
+63:+ reference at file:///b.rb:2:8-2:9: resolved to Top::X
+70:test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 1164 filtered out; finished in 0.06s
