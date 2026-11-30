@@ -11,7 +11,8 @@ the interpreter and YJIT; Ruby master `0d399335b7` built here with `--enable-zji
 
 `AbstractCookieJar#[]=` (signed, encrypted, permanent) symbolized the options and assigned them to its parent jar, whose
 `[]=` symbolized them again: twice for `signed`/`encrypted`, three times for `permanent.signed`. The cookie session store
-writes through `signed_or_encrypted[]=` with 11 keys (value, same_site and the 9 session options).
+writes through `signed_or_encrypted[]=` with 11 keys (value, same_site and the 9 session options) on every request
+that loads the session (rack-session commits any loaded session; opus review, `cks1_session_read.rb`).
 
 Head splits each `[]=` into the normalizing entry point and `set_cookie(name, options)`, which does the rest; a chained
 jar calls its parent's `set_cookie`. Described out loud:
@@ -48,18 +49,25 @@ jar, upgraded names, the `set-cookie` header (encrypted values masked) and the v
 signed or encrypted jar. Rows: [`probe-rows.tar.xz`](probe-rows.tar.xz), classified in
 [`probe-summary.txt`](probe-summary.txt) by [`probe_classify.rb`](probe_classify.rb).
 
-Result: with the return value and call log set aside, all 340 rows of each pass are identical (stored options, caller
-Hash mutation, identity, headers, read-back, exceptions); the serializer-upgrade pass is identical. The differences:
+Result: the plain, prepend_handle_options and prepend_writer passes each contain 340 rows; the serializer-upgrade pass
+contains two rows. These rows agree after excluding the recorded return-value and call-log differences. The
+differences:
 
 1. `jar.public_send(:[]=, name, x)` on a chained jar returned the options Hash (the value of `@parent_jar[name] =
    options`) and now returns the stored value. Assignment syntax returns the right-hand side either way; no caller in
    Rails uses the return value. Outside the contract.
 2. A subclass or singleton overriding `symbolize_keys!` (or `transform_keys!`) is called once instead of two or three
    times on chained jars. That is the change.
-3. A prepend or override of `CookieJar#[]=` (class `:nodoc:`) no longer sees writes from chained jars or the session
-   store. GitHub code search (`CookieJar.prepend`, `CookieJar.class_eval`, `AbstractCookieJar`, `ChainedCookieJars`,
-   the jar class names): released overrides prepend `handle_options` (OSC/ood_appkit) or `write_cookie?` (Mastodon and
-   its forks); both are still called on the same path, and the prepended `handle_options` pass is identical.
+3. A prepend, override or singleton method on `[]=` of any jar (`CookieJar`, `AbstractCookieJar` or its subclasses, all
+   `:nodoc:`) no longer sees writes arriving from a jar chained in front of it; the outermost jar's `[]=` still runs,
+   so the session store's write still reaches a prepend on the encrypted jar. A custom `AbstractCookieJar` subclass
+   whose `commit` adds String-keyed options no longer has them symbolized by the parent, and a key whose `to_sym`
+   returns a String is converted once instead of twice. GitHub code search (`CookieJar.prepend`,
+   `CookieJar.class_eval`, `AbstractCookieJar`, `ChainedCookieJars`, the jar class names): released overrides prepend
+   `handle_options` (OSC/ood_appkit) or `write_cookie?` (Mastodon and its forks), both still called on the same path;
+   openstax/accounts' `SsoCookieJar` merges `Rails.application.secrets` options, which Rails deep-symbolizes, and runs
+   Rails 6.1; Spree's specs only add a reader. (Widened by the opus review, cases demonstrated in its
+   `cks1_attack.rb`.)
 4. The logging subclass's two extra `[:value]` reads on main under encrypted jars come from the probe's own `mask` on
    the returned options Hash (item 1), not from Rails.
 
@@ -68,7 +76,8 @@ Checklist: (1) singleton methods/prepends: covered by items 2–3; (2) Hash subc
 objects: none; skipped: the second and third `symbolize_keys!`; (5) no user result adopted; (6) mutation during
 iteration: no iteration over user data added; (7) frozen Hashes raise the same FrozenError on the first
 `symbolize_keys!` on both, and HashWithIndifferentAccess the same NoMethodError (it undefines `symbolize_keys!`); (8) load order unchanged, no new requires. Other parents: only `CookieJar` and
-`AbstractCookieJar` subclasses include `ChainedCookieJars` in Rails, and code search finds no other includer;
+`AbstractCookieJar` subclasses include `ChainedCookieJars` in Rails, and code search finds one other includer, a spec helper in yaboiishere/rails_payment_system (0 stars,
+last push 2025-11) that writes through a real CookieJar;
 ActionCable's `TestCookieJar` is a HashWithIndifferentAccess with its own `signed`/`encrypted`, not a parent jar.
 
 ## Measurements
@@ -89,7 +98,7 @@ Callgrind instructions per call (A/A in brackets); objects per call:
 
 Every YJIT and ZJIT window JIT-flat. Objects from the stub run and the run's `objects-*.log` (some cells print "–"
 because two base runs differ by 0.005 objects, rounding). The session-cookie row saves more than the others because
-symbolizing walks its 11 keys.
+the micro passes 9 keys before normalization (8 session options plus value).
 
 ### Whole requests, minimal app ([body/CKS1](body/CKS1), [body/CKS1-zjit](body/CKS1-zjit))
 
@@ -114,10 +123,45 @@ claim); ZJIT session −0.9% (A/A 0.15%), signed −0.8% (A/A 1.01%, no claim). 
 * Allocations ([alloc-compare](census/alloc-compare.txt)): median +0.0 interpreted (A/A +0.0), −2.5 under YJIT (A/A
   +0.3); per-workload A/A up to ±27 objects, so not claimed.
 
-### Wall time (`--wall 30`)
+### Wall time (`--wall 30`, [body/CKS1-jar-wall-zjit](body/CKS1-jar-wall-zjit))
 
-See below once the cohorts finish: [body/CKS1-jar-wall-yjit](body/CKS1-jar-wall-yjit),
-[body/CKS1-jar-wall-zjit](body/CKS1-jar-wall-zjit).
+ZJIT, Ruby master `0d399335b7`, thread CPU time per call with GC off, 30 rounds of fresh processes on one pinned
+core, every window JIT-flat (90 processes):
+
+| | main | branch | change [95%] | A/A [95%] |
+| --- | ---: | ---: | --- | --- |
+| session cookie (encrypted) | 15.49 µs | 14.33 µs | −7.8% [−9.0, −7.1] | −0.7% [−2.0, +1.0] |
+| `cookies.signed[]=` with options | 21.58 µs | 20.98 µs | −2.7% [−3.9, −1.9] | −0.4% [−1.6, +0.3] |
+| `cookies.permanent.signed[]=` | 14.72 µs | 14.12 µs | −3.7% [−4.9, −2.6] | +0.3% [−1.0, +1.0] |
+
+The YJIT cohort stopped at round 7: a Lowrail `git pull --rebase` at 20:24 briefly checked out origin/main without
+`bench/upstream/cks1/`, so the worker that started then had no script (empty `wall-r7-base.log`). The partial run was
+dropped in e7abeed7 and not rerun once the item was held; YJIT stands on the Callgrind cells above.
+
+## Exactness finding: user code during `commit` (thermos-sol, 2026-11-30, held)
+
+thermos-sol on head `18cf5776de` (thread T-01a22e24-c1a8-72f0-b9cb-71f84f19b796): user code that runs during `commit`
+can add String keys to the caller's options Hash after the first `symbolize_keys!`: the value's `as_json` (JSON
+serializer), `marshal_dump`, a custom serializer, a default proc read in `expiry_options`, `name.to_s`; a key whose
+`to_sym` returns a String stays a String too. Main's parent `[]=` symbolized them again, so they took effect; head
+drops them. 44 of 70 rows of its fixed-time differential differ across the 10 chains; with `@parent_jar[name] =
+options` restored all 70 match. Reproduced here ([`cks1_callback_repro.rb`](cks1_callback_repro.rb)): a value whose
+`as_json` sets `opts["secure"] = true` and `opts["httponly"] = true` makes main withhold the signed cookie over HTTP
+(secure), while head emits `c=…; path=/old` without `secure` or `httponly`.
+
+opus (thread T-01a22e25-02ad-7455-bf4b-bb2009e46669, `cks1_callback.rb`, 6 cases) judges it outside the contract:
+main's plain jar already drops a String key added during the write (a default proc that adds `"secure"` when
+`handle_options` reads a missing key sends the cookie without `secure` on main), because `CookieJar#[]=` symbolizes
+once before any later work; main's second pass on chained jars came from chaining, not a contract, and Symbol keys
+added the same way behave identically on base and head. Its record text if accepted, as Exactness item 5: "User code
+that runs during the write (a value's `as_json`/`marshal_dump`, a custom serializer, a default proc, `name.to_s`) and
+adds String keys to the options Hash being written: main's chained jars symbolized them again in the parent jar, head
+doesn't, which is what main's plain jar already did. Symbol keys added the same way behave identically."
+
+No real application relying on it was found. The only fixes are a guard that re-symbolizes when a non-Symbol key
+appears (DECISIONS rejects guards kept only for "exactly like before for any object") or the revert, which removes
+the change. Held for the coordinator: accept this as outside the contract (then a merged body sentence goes to both
+reviewers for one confirm, Astra runs once, and the item opens), or keep CKS1 as a parked idea.
 
 ## Ownership
 
