@@ -14,14 +14,15 @@ depends_on: []
 stacked_on:
 alternative_of:
 impact: "reopening a namespace in another document and resolving again no longer adds references sharing a name twice: debug builds stop aborting (declaration.rs:160), release builds stop listing duplicate references that grow with each reopen and stale reference IDs whose #location raises after the document is deleted"
-evidence: [bench/upstream/rubydex_census/panic]
+evidence: [bench/upstream/rubydex_census/panic, bench/upstream/rubydex_reviews/round8]
 rank: 1
 risky: false
 state: in-review
 pr:
-note: "Found by the Rails add-on census (2026-11-30): RubydexRails.apply re-resolves after adding documents; with locked gems indexed, rake's backtrace.rb (SUPPRESSED_PATHS_RE referenced twice in module Rake) plus a document reopening Rake aborts. Minimal repro needs two same-named references in one scope, a later document reopening the namespace, and a second resolve; one resolve over the same documents is fine. Merge-tree clean with #1101, #1102, #1091 and our open PRs; conflicts with #1096 (adds a loop above the changed line; same bug there). The bug reproduces on #1102's head. On #1102 the regression test needs an order_dependent(Perturbation::Kinds, ...) annotation because #1102's reorder check rejects the first resolve (two references sharing a name); record only, not for #1102. No upstream issue found."
+note: "Found by the Rails add-on census (2026-11-30): RubydexRails.apply re-resolves after adding documents; with locked gems indexed, rake's backtrace.rb (SUPPRESSED_PATHS_RE referenced twice in module Rake) plus a document reopening Rake aborts. Minimal repro needs two same-named references in one scope, a later document reopening the namespace, and a second resolve; one resolve over the same documents is fine. Merge-tree clean with #1101, #1102, #1091 and our open PRs; conflicts with #1096 (adds a loop above the changed line; same bug there). The bug reproduces on #1102's head. On #1102 the regression test needs an order_dependent(Perturbation::Kinds, ...) annotation because #1102's reorder check rejects the first resolve (two references sharing a name); record only, not for #1102. No upstream issue found. Astra round 8 found three incremental bugs that exist on base too and are not fixed by RDX9 (leads, not blockers): (1) a reopen followed by deleting the defining document before resolving keeps an orphan Foo::A (defs.rb 'module Foo; A = 1; end', refs.rb 'module Foo; A; A; end', resolve, index reopen.rb 'module Foo; end', delete defs.rb, resolve); (2) the same for a qualified or unresolved namespace (Foo::Missing, family4-seed4 step 11); (3) reindexing refs.rb in 'class Foo; include M; A; A; end' + 'class Foo; include N; end' keeps both A on M::A where a fresh resolve picks N::A. Full sequences in rdx9-mismatches.json."
 ownership: {date: 2026-11-30, checked: ["gh search issues/prs Shopify/rubydex 'Cannot add the same exact reference' and 'duplicate reference'", "open PRs touching unresolve_dependent_references / unresolve_reference in rust/rubydex/src/model/graph.rs"], hits: ["#1096 touches the same function (adds ConstantReceiverDefinition loop)"]}
-passes: []
+passes:
+  - {reviewer: astra, orb: "T-01a22dad-e0f0-7571-a2c1-9385636184e0", head: "21062e5971", date: 2026-11-30, verdict: approve, open: "code and exact title/body approved; commit-message nit 'It unresolved them one by one' -> 'It processed them one by one', re-review the amended SHA; differential probe 240 randomized + 5 directed sequences, 6,393 fresh-vs-incremental checkpoints: base 3,385 mismatches, head 169, every head mismatch also on base; three pre-existing incremental leads recorded in note"}
 ---
 
 Title: Detach every reference sharing a name when unresolving dependents
