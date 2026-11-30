@@ -1,0 +1,1 @@
+It shouldn't. parse.y already rejects it in `eval`; `eval` with Prism doesn't, which is how such a path got this far. The NUL test and discussion are out of this PR now. Making Prism's `eval` reject such a file name like parse.y does is #20302.
