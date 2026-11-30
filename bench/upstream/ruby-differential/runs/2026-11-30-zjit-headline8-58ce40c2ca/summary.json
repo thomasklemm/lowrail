@@ -1,0 +1,827 @@
+[
+  {
+    "app": "blog",
+    "mode": "interp",
+    "tests": 21,
+    "results": {
+      "pass": 21
+    },
+    "exit": 0,
+    "secs": 3,
+    "differ": 0
+  },
+  {
+    "app": "blog",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 21,
+    "tests": 21,
+    "results": {
+      "pass": 21
+    },
+    "exit": 0,
+    "secs": 4,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "blog",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 21,
+    "tests": 21,
+    "results": {
+      "pass": 21
+    },
+    "exit": 0,
+    "secs": 5,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "blog",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 21,
+    "tests": 21,
+    "results": {
+      "pass": 21
+    },
+    "exit": 0,
+    "secs": 10,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "campfire",
+    "mode": "interp",
+    "tests": 634,
+    "results": {
+      "pass": 632,
+      "skip": 2
+    },
+    "exit": 0,
+    "secs": 40,
+    "differ": 0
+  },
+  {
+    "app": "campfire",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 634,
+    "tests": 634,
+    "results": {
+      "pass": 632,
+      "skip": 2
+    },
+    "exit": 0,
+    "secs": 42,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "campfire",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 634,
+    "tests": 634,
+    "results": {
+      "pass": 632,
+      "skip": 2
+    },
+    "exit": 0,
+    "secs": 57,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "campfire",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 634,
+    "tests": 634,
+    "results": {
+      "pass": 632,
+      "skip": 2
+    },
+    "exit": 0,
+    "secs": 63,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "casa",
+    "mode": "interp",
+    "tests": 2992,
+    "results": {
+      "skip": 21,
+      "pass": 2747,
+      "fail": 224
+    },
+    "exit": 1,
+    "secs": 162,
+    "differ": 0
+  },
+  {
+    "app": "casa",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 2992,
+    "tests": 2992,
+    "results": {
+      "skip": 21,
+      "pass": 2747,
+      "fail": 224
+    },
+    "exit": 1,
+    "secs": 147,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "casa",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 2992,
+    "tests": 2992,
+    "results": {
+      "skip": 21,
+      "pass": 481,
+      "fail": 2490
+    },
+    "exit": 1,
+    "secs": 57,
+    "differ": 2270,
+    "top": {
+      "TypeError": 2243,
+      "RSpec::Expectations::ExpectationNotMetError": 14,
+      "RSpec::Core::MultipleExceptionError": 11
+    }
+  },
+  {
+    "app": "casa",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 2992,
+    "tests": 2992,
+    "results": {
+      "skip": 21,
+      "pass": 480,
+      "fail": 2491
+    },
+    "exit": 1,
+    "secs": 65,
+    "differ": 2271,
+    "top": {
+      "TypeError": 2244,
+      "RSpec::Expectations::ExpectationNotMetError": 14,
+      "RSpec::Core::MultipleExceptionError": 11
+    }
+  },
+  {
+    "app": "codetriage",
+    "mode": "interp",
+    "tests": 219,
+    "results": {
+      "pass": 219
+    },
+    "exit": 0,
+    "secs": 11,
+    "differ": 0
+  },
+  {
+    "app": "codetriage",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 219,
+    "tests": 219,
+    "results": {
+      "pass": 219
+    },
+    "exit": 0,
+    "secs": 11,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "codetriage",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 219,
+    "tests": 219,
+    "results": {
+      "pass": 219
+    },
+    "exit": 0,
+    "secs": 13,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "codetriage",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 219,
+    "tests": 219,
+    "results": {
+      "pass": 219
+    },
+    "exit": 0,
+    "secs": 17,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "discourse",
+    "mode": "interp",
+    "tests": 22128,
+    "results": {
+      "pass": 21882,
+      "fail": 238,
+      "skip": 8
+    },
+    "exit": 1,
+    "secs": 4185,
+    "differ": 0
+  },
+  {
+    "app": "discourse",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 22128,
+    "tests": 22128,
+    "results": {
+      "pass": 21882,
+      "fail": 238,
+      "skip": 8
+    },
+    "exit": 1,
+    "secs": 4065,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "discourse",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 22128,
+    "tests": 22126,
+    "results": {
+      "pass": 5255,
+      "fail": 16871
+    },
+    "exit": 1,
+    "secs": 599,
+    "differ": 16769,
+    "top": {
+      "TypeError": 9125,
+      "NoMethodError": 7538,
+      "RSpec::Core::MultipleExceptionError": 59
+    }
+  },
+  {
+    "app": "discourse",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 22128,
+    "tests": 22128,
+    "results": {
+      "pass": 21117,
+      "fail": 1003,
+      "skip": 8
+    },
+    "exit": 1,
+    "secs": 4231,
+    "differ": 765,
+    "top": {
+      "TypeError": 765
+    }
+  },
+  {
+    "app": "fizzy",
+    "mode": "interp",
+    "tests": 1787,
+    "results": {
+      "pass": 1777,
+      "skip": 6,
+      "error": 4
+    },
+    "exit": 1,
+    "secs": 102,
+    "differ": 0
+  },
+  {
+    "app": "fizzy",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 1787,
+    "tests": 1787,
+    "results": {
+      "pass": 1777,
+      "skip": 6,
+      "error": 4
+    },
+    "exit": 1,
+    "secs": 86,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "fizzy",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 1787,
+    "tests": 1787,
+    "results": {
+      "pass": 1777,
+      "skip": 6,
+      "error": 4
+    },
+    "exit": 1,
+    "secs": 95,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "fizzy",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 1787,
+    "tests": 1787,
+    "results": {
+      "pass": 1777,
+      "skip": 6,
+      "error": 4
+    },
+    "exit": 1,
+    "secs": 106,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "hackatime",
+    "mode": "interp",
+    "tests": 794,
+    "results": {
+      "pass": 794
+    },
+    "exit": 0,
+    "secs": 58,
+    "differ": 0
+  },
+  {
+    "app": "hackatime",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 794,
+    "tests": 794,
+    "results": {
+      "pass": 794
+    },
+    "exit": 0,
+    "secs": 52,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "hackatime",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 794,
+    "tests": 794,
+    "results": {
+      "pass": 169,
+      "error": 622,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 16,
+    "differ": 625,
+    "top": {
+      "TypeError": 622,
+      "Minitest::Assertion": 3
+    }
+  },
+  {
+    "app": "hackatime",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 794,
+    "tests": 794,
+    "results": {
+      "pass": 164,
+      "error": 627,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 21,
+    "differ": 630,
+    "top": {
+      "TypeError": 627,
+      "Minitest::Assertion": 3
+    }
+  },
+  {
+    "app": "loomio",
+    "mode": "interp",
+    "tests": 3660,
+    "results": {
+      "pass": 3655,
+      "skip": 2,
+      "error": 2,
+      "fail": 1
+    },
+    "exit": 1,
+    "secs": 675,
+    "differ": 0
+  },
+  {
+    "app": "loomio",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 3660,
+    "tests": 3660,
+    "results": {
+      "pass": 3655,
+      "skip": 2,
+      "error": 2,
+      "fail": 1
+    },
+    "exit": 1,
+    "secs": 576,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "loomio",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 3660,
+    "tests": 3660,
+    "results": {
+      "pass": 1460,
+      "error": 2192,
+      "fail": 6,
+      "skip": 2
+    },
+    "exit": 1,
+    "secs": 273,
+    "differ": 2195,
+    "top": {
+      "TypeError": 2190,
+      "Minitest::Assertion": 5
+    }
+  },
+  {
+    "app": "loomio",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 3660,
+    "tests": 3660,
+    "results": {
+      "error": 2193,
+      "pass": 1459,
+      "fail": 6,
+      "skip": 2
+    },
+    "exit": 1,
+    "secs": 278,
+    "differ": 2196,
+    "top": {
+      "TypeError": 2191,
+      "Minitest::Assertion": 5
+    }
+  },
+  {
+    "app": "mastodon",
+    "mode": "interp",
+    "tests": 7748,
+    "results": {
+      "pass": 6920,
+      "fail": 823,
+      "skip": 5
+    },
+    "exit": 1,
+    "secs": 1117,
+    "differ": 0
+  },
+  {
+    "app": "mastodon",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 7748,
+    "tests": 7748,
+    "results": {
+      "pass": 6920,
+      "fail": 823,
+      "skip": 5
+    },
+    "exit": 1,
+    "secs": 1144,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "mastodon",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 7748,
+    "tests": 0,
+    "results": {},
+    "exit": 1,
+    "secs": 21,
+    "differ": 7748,
+    "top": {}
+  },
+  {
+    "app": "mastodon",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 7748,
+    "tests": 0,
+    "results": {},
+    "exit": 1,
+    "secs": 32,
+    "differ": 7748,
+    "top": {}
+  },
+  {
+    "app": "react-starter-kit",
+    "mode": "interp",
+    "tests": 35,
+    "results": {
+      "pass": 35
+    },
+    "exit": 0,
+    "secs": 3,
+    "differ": 0
+  },
+  {
+    "app": "react-starter-kit",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 35,
+    "tests": 35,
+    "results": {
+      "pass": 35
+    },
+    "exit": 0,
+    "secs": 5,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "react-starter-kit",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 35,
+    "tests": 35,
+    "results": {
+      "pass": 35
+    },
+    "exit": 0,
+    "secs": 8,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "react-starter-kit",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 35,
+    "tests": 35,
+    "results": {
+      "pass": 35
+    },
+    "exit": 0,
+    "secs": 13,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "interp",
+    "tests": 50,
+    "results": {
+      "pass": 47,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 11,
+    "differ": 0
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 47,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 12,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 47,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 16,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 47,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 23,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "sure",
+    "mode": "interp",
+    "tests": 14236,
+    "results": {
+      "pass": 14160,
+      "skip": 37,
+      "fail": 15,
+      "error": 24
+    },
+    "exit": 1,
+    "secs": 1201,
+    "differ": 0
+  },
+  {
+    "app": "sure",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 14236,
+    "tests": 14236,
+    "results": {
+      "pass": 14160,
+      "skip": 37,
+      "fail": 15,
+      "error": 24
+    },
+    "exit": 1,
+    "secs": 1069,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "sure",
+    "mode": "zjit",
+    "tests": null,
+    "exit": 1,
+    "secs": 3536,
+    "differ": "no outcomes"
+  },
+  {
+    "app": "sure",
+    "mode": "zjit1",
+    "tests": null,
+    "exit": 1,
+    "secs": 4161,
+    "differ": "no outcomes"
+  },
+  {
+    "app": "thinkroom",
+    "mode": "interp",
+    "tests": 833,
+    "results": {
+      "pass": 830,
+      "fail": 2,
+      "error": 1
+    },
+    "exit": 1,
+    "secs": 38,
+    "differ": 0
+  },
+  {
+    "app": "thinkroom",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 833,
+    "tests": 833,
+    "results": {
+      "pass": 830,
+      "fail": 2,
+      "error": 1
+    },
+    "exit": 1,
+    "secs": 40,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "thinkroom",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 833,
+    "tests": 833,
+    "results": {
+      "pass": 830,
+      "fail": 2,
+      "error": 1
+    },
+    "exit": 1,
+    "secs": 50,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "thinkroom",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 833,
+    "tests": 833,
+    "results": {
+      "pass": 830,
+      "fail": 2,
+      "error": 1
+    },
+    "exit": 1,
+    "secs": 66,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "writebook",
+    "mode": "interp",
+    "tests": 310,
+    "results": {
+      "pass": 307,
+      "skip": 2,
+      "error": 1
+    },
+    "exit": 1,
+    "secs": 55,
+    "differ": 0
+  },
+  {
+    "app": "writebook",
+    "mode": "yjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 310,
+    "tests": 310,
+    "results": {
+      "pass": 307,
+      "skip": 2,
+      "error": 1
+    },
+    "exit": 1,
+    "secs": 57,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "writebook",
+    "mode": "zjit",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 310,
+    "tests": 310,
+    "results": {
+      "pass": 307,
+      "skip": 2,
+      "error": 1
+    },
+    "exit": 1,
+    "secs": 63,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "writebook",
+    "mode": "zjit1",
+    "base": "2026-11-30-zjit-headline8-58ce40c2ca interp",
+    "base_tests": 310,
+    "tests": 310,
+    "results": {
+      "pass": 307,
+      "skip": 2,
+      "error": 1
+    },
+    "exit": 1,
+    "secs": 71,
+    "differ": 0,
+    "top": {}
+  }
+]

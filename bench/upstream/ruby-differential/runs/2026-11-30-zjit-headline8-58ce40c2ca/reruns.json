@@ -1,0 +1,262 @@
+[
+  {
+    "app": "discourse",
+    "id": "./spec/models/access_control_list_spec.rb[1:2:1]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit1": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ]
+    },
+    "log": "ade26d589a"
+  },
+  {
+    "app": "discourse",
+    "id": "./spec/models/access_control_list_spec.rb[1:2:5]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit1": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ]
+    },
+    "log": "b0f6a99797"
+  },
+  {
+    "app": "discourse",
+    "id": "./spec/models/access_control_list_spec.rb[1:4:4]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ],
+      "zjit1": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ]
+    },
+    "log": "c6b12c8a5b"
+  },
+  {
+    "app": "discourse",
+    "id": "./spec/models/access_control_list_spec.rb[1:7:6]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ],
+      "zjit1": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ]
+    },
+    "log": "0da74b9d9f"
+  },
+  {
+    "app": "discourse",
+    "id": "./spec/models/api_key_spec.rb[1:2]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit1": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ]
+    },
+    "log": "df3a7bf9e6"
+  },
+  {
+    "app": "mastodon",
+    "id": "./spec/config/initializers/rack/attack_spec.rb[1:2:2:2:1]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit1": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "log": "ae30d75d48"
+  },
+  {
+    "app": "mastodon",
+    "id": "./spec/configuration/email_spec.rb[1:1:1]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit1": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "log": "51f635eb4b"
+  },
+  {
+    "app": "mastodon",
+    "id": "./spec/controllers/admin/accounts_controller_spec.rb[1:8:1:1]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit1": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ]
+    },
+    "log": "b20c97d019"
+  },
+  {
+    "app": "mastodon",
+    "id": "./spec/controllers/admin/instances_controller_spec.rb[1:5:1]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit1": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ]
+    },
+    "log": "1bea38e754"
+  },
+  {
+    "app": "mastodon",
+    "id": "./spec/controllers/admin/reports/actions_controller_spec.rb[1:2:2:1:1:1:1]",
+    "modes": [
+      "zjit",
+      "zjit1"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit1": [
+        "fail:TypeError",
+        "fail:TypeError",
+        "fail:TypeError"
+      ]
+    },
+    "log": "5cfcd871dc"
+  }
+]
