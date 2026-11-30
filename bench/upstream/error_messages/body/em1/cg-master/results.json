@@ -1,0 +1,626 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/error_messages/em1_body.rb",
+  "at": "2026-11-30T20:44:52Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+      "tree": "/home/user/w/rails-main",
+      "description": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "8b77cc819b9cae8474619b499094fe1fe0df9460",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+      "tree": "/home/user/w/rails-branch",
+      "description": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "033a4e7f27094c08631deb71f1cca780bb61de8a",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "interp full_messages": {
+      "base": 650.999,
+      "base1": 650.999,
+      "base2": 650.999,
+      "candidate": 593.999,
+      "change": -0.08755773818392965,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp full_messages, fallbacks": {
+      "base": 807.0,
+      "base1": 807.0,
+      "base2": 807.0,
+      "candidate": 747.0,
+      "change": -0.07434944237918217,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit full_messages": {
+      "base": 650.999,
+      "base1": 650.999,
+      "base2": 650.999,
+      "candidate": 593.999,
+      "change": -0.08755773818392965,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit full_messages, fallbacks": {
+      "base": 807.0,
+      "base1": 807.0,
+      "base2": 807.0,
+      "candidate": 747.0,
+      "change": -0.07434944237918217,
+      "aa": 0.0,
+      "claim": true
+    },
+    "zjit full_messages": {
+      "base": 650.999,
+      "base1": 650.999,
+      "base2": 650.999,
+      "candidate": 593.999,
+      "change": -0.08755773818392965,
+      "aa": 0.0,
+      "claim": true
+    },
+    "zjit full_messages, fallbacks": {
+      "base": 807.0,
+      "base1": 807.0,
+      "base2": 807.0,
+      "candidate": 747.0,
+      "change": -0.07434944237918217,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "interp full_messages": {
+      "base": 2661668.7369999997,
+      "base1": 2662554.1705,
+      "base2": 2660783.3035,
+      "candidate": 2401128.7435,
+      "change": -0.09788595773704645,
+      "aa": 0.0006653220873744237,
+      "claim": true
+    },
+    "interp full_messages, fallbacks": {
+      "base": 3190593.45425,
+      "base1": 3190463.4565,
+      "base2": 3190723.452,
+      "candidate": 2887626.044,
+      "change": -0.09495644449669227,
+      "aa": 0.00008148813182509014,
+      "claim": true
+    },
+    "yjit full_messages": {
+      "base": 1484889.49975,
+      "base1": 1486988.3335,
+      "base2": 1482790.666,
+      "candidate": 1352424.7115,
+      "change": -0.08920851569918309,
+      "aa": 0.0028269224751785987,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                371,
+                371
+              ],
+              "compiled_block_count": [
+                6671,
+                6671
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                371,
+                371
+              ],
+              "compiled_block_count": [
+                6671,
+                6671
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                372,
+                372
+              ],
+              "compiled_block_count": [
+                6686,
+                6686
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                372,
+                372
+              ],
+              "compiled_block_count": [
+                6686,
+                6686
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                371,
+                371
+              ],
+              "compiled_block_count": [
+                6671,
+                6671
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                371,
+                371
+              ],
+              "compiled_block_count": [
+                6671,
+                6671
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit full_messages, fallbacks": {
+      "base": 1804256.0247499999,
+      "base1": 1801219.773,
+      "base2": 1807292.2765,
+      "candidate": 1634152.38,
+      "change": -0.0942791058567033,
+      "aa": 0.003365655104763355,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                380,
+                380
+              ],
+              "compiled_block_count": [
+                6945,
+                6945
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                380,
+                380
+              ],
+              "compiled_block_count": [
+                6945,
+                6945
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                381,
+                381
+              ],
+              "compiled_block_count": [
+                6958,
+                6958
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                381,
+                381
+              ],
+              "compiled_block_count": [
+                6958,
+                6958
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                380,
+                380
+              ],
+              "compiled_block_count": [
+                6945,
+                6945
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                380,
+                380
+              ],
+              "compiled_block_count": [
+                6945,
+                6945
+              ],
+              "invalidation_count": [
+                161,
+                161
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit full_messages": {
+      "base": 1710951.3769999999,
+      "base1": 1711118.4365,
+      "base2": 1710784.3175,
+      "candidate": 1559115.51,
+      "change": -0.08874353125465817,
+      "aa": 0.00019528258049391703,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                361,
+                361
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7279,
+                7279
+              ],
+              "invalidation_time_ns": [
+                54601739,
+                54601739
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                361,
+                361
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7279,
+                7279
+              ],
+              "invalidation_time_ns": [
+                50501967,
+                50501967
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                361,
+                361
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7243,
+                7243
+              ],
+              "invalidation_time_ns": [
+                48606479,
+                48606479
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                361,
+                361
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7243,
+                7243
+              ],
+              "invalidation_time_ns": [
+                49207854,
+                49207854
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                361,
+                361
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7279,
+                7279
+              ],
+              "invalidation_time_ns": [
+                47292061,
+                47292061
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                361,
+                361
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7279,
+                7279
+              ],
+              "invalidation_time_ns": [
+                49183154,
+                49183154
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit full_messages, fallbacks": {
+      "base": 2067229.8059999999,
+      "base1": 2067512.3705,
+      "base2": 2066947.2415,
+      "candidate": 1830164.897,
+      "change": -0.11467757881196095,
+      "aa": 0.00027337502505029053,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                372,
+                372
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7507,
+                7507
+              ],
+              "invalidation_time_ns": [
+                48858332,
+                48858332
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                372,
+                372
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7507,
+                7507
+              ],
+              "invalidation_time_ns": [
+                58449735,
+                58449735
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                373,
+                373
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7293,
+                7293
+              ],
+              "invalidation_time_ns": [
+                51542123,
+                51542123
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                373,
+                373
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7293,
+                7293
+              ],
+              "invalidation_time_ns": [
+                49357831,
+                49357831
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                372,
+                372
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7507,
+                7507
+              ],
+              "invalidation_time_ns": [
+                52987765,
+                52987765
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                372,
+                372
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7507,
+                7507
+              ],
+              "invalidation_time_ns": [
+                49851464,
+                49851464
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

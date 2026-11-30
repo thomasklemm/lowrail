@@ -1,0 +1,93 @@
+==140026== Callgrind, a call-graph generating cache profiler
+==140026== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==140026== Using Valgrind-3.19.0-8d3c8034b8-20220411 and LibVEX; rerun with -h for copyright info
+==140026== Command: /home/user/rubies/master-0d399335b7/bin/ruby --yjit -rbundler/setup /home/user/workspace/repo/script/upstream-bench --worker ir /home/user/workspace/repo/bench/upstream/error_messages/em1_body.rb full_messages,\ fallbacks 2000
+==140026== Parent PID: 66059
+==140026== 
+--140026-- 
+--140026-- Valgrind options:
+--140026--    --verbose
+--140026--    --tool=callgrind
+--140026--    --collect-atstart=no
+--140026--    --toggle-collect=rb_ary_cycle
+--140026--    --smc-check=all
+--140026--    --callgrind-out-file=/home/user/workspace/repo/bench/upstream/error_messages/body/em1/cg-master/raw/ir-yjit-2-full_messages_fallbacks-base-n2000.callgrind
+--140026--    --log-file=/home/user/workspace/repo/bench/upstream/error_messages/body/em1/cg-master/raw/ir-yjit-2-full_messages_fallbacks-base-n2000.valgrind.log
+--140026-- Contents of /proc/version:
+--140026--   Linux version 6.1.189+ (root@ip-172-31-73-130) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov  2 21:08:28 UTC 2026
+--140026-- 
+--140026-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand-rdseed
+--140026-- Page sizes: currently 4096, max supported 4096
+--140026-- Valgrind library directory: /home/user/w/valgrind-brk512/libexec/valgrind
+==140026== For interactive control, run 'callgrind_control -h'.
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/bin/ruby
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+--140026--   Considering /usr/lib/debug/.build-id/f8/cba873b4b012040a77161991425f66a8b2e700.debug ..
+--140026--   .. build-id is valid
+--140026-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/callgrind-amd64-linux
+--140026--    object doesn't have a dynamic symbol table
+--140026-- Scheduler: using generic scheduler lock implementation.
+==140026== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-140026-by-user-on-???
+==140026== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-140026-by-user-on-???
+==140026== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-140026-by-user-on-???
+==140026== 
+==140026== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==140026== don't want to do, unless you know exactly what you're doing,
+==140026== or are doing some strange experiment):
+==140026==   /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=140026 ...command...
+==140026== 
+==140026== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==140026==   /path/to/gdb /home/user/rubies/master-0d399335b7/bin/ruby
+==140026== and then give GDB the following command
+==140026==   target remote | /home/user/w/valgrind-brk512/libexec/valgrind/../../bin/vgdb --pid=140026
+==140026== --pid is optional if only one valgrind process is running
+==140026== 
+--140026-- Reading syms from /home/user/w/valgrind-brk512/libexec/valgrind/vgpreload_core-amd64-linux.so
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libz.so.1.3.1
+--140026--    object doesn't have a symbol table
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libgmp.so.10.5.0
+--140026--    object doesn't have a symbol table
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+--140026--    object doesn't have a symbol table
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libm.so.6
+--140026--   Considering /usr/lib/debug/.build-id/be/fc0308f899f79b901d4e738992787368cf70f7.debug ..
+--140026--   .. build-id is valid
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+--140026--    object doesn't have a symbol table
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libc.so.6
+--140026--   Considering /usr/lib/debug/.build-id/93/f70d1a8ae34f8e63c223f1500327fbd717f871.debug ..
+--140026--   .. build-id is valid
+--140026-- Symbol match: found runtime_resolve: ld-linux-x86-64.so.2 +0x13340=0x4013340
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/encdb.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/trans/transdb.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/date-3.6.0/lib/date_core.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/cgi/escape.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/etc.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/strscan.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/psych-5.5.0/lib/psych.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/utf_16le.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/trans/utf_16_32.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/utf_16be.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/utf_32le.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/enc/utf_32be.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/extensions/x86_64-linux/4.1.0+7-static/bigdecimal-4.1.3/bigdecimal.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/openssl.so
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libssl.so.3
+--140026--    object doesn't have a symbol table
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+--140026--    object doesn't have a symbol table
+--140026-- Reading syms from /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7
+--140026--    object doesn't have a symbol table
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/digest.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/socket.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/json-3.2.0/lib/json/ext/parser.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/gems/4.1.0+7/gems/json-3.2.0/lib/json/ext/generator.so
+--140026-- Reading syms from /home/user/rubies/master-0d399335b7/lib/ruby/4.1.0+7/x86_64-linux/erb/escape.so
+==140026== 
+--140026-- Start dumping at BB 2440916953 (Prg.Term.)...
+--140026-- Dump to /home/user/workspace/repo/bench/upstream/error_messages/body/em1/cg-master/raw/ir-yjit-2-full_messages_fallbacks-base-n2000.callgrind
+--140026-- Dumping done.
+==140026== Events    : Ir
+==140026== Collected : 3602439601
+==140026== 
+==140026== I   refs:      3,602,439,601

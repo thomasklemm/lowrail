@@ -1,0 +1,326 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/error_messages/em1_slowest.rb",
+  "at": "2026-11-30T21:26:05Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-main",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "8b77cc819b9cae8474619b499094fe1fe0df9460",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-branch",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "c2b3e2a97002315f2eb96e0a16ef1b1b7f9e7ed1",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "interp model translation": {
+      "base": 68.995,
+      "base1": 68.995,
+      "base2": 68.995,
+      "candidate": 72.999,
+      "change": 0.05803319081092817,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp no translation": {
+      "base": 161.0,
+      "base1": 161.0,
+      "base2": 161.0,
+      "candidate": 198.0,
+      "change": 0.2298136645962734,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit model translation": {
+      "base": 68.995,
+      "base1": 68.995,
+      "base2": 68.995,
+      "candidate": 72.991,
+      "change": 0.05791724037973767,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit no translation": {
+      "base": 161.0,
+      "base1": 161.0,
+      "base2": 161.0,
+      "candidate": 198.0,
+      "change": 0.2298136645962734,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "interp model translation": {
+      "base": 307026.31375,
+      "base1": 306991.704,
+      "base2": 307060.9235,
+      "candidate": 312048.4975,
+      "change": 0.01635750268001268,
+      "aa": 0.00022545136003004342,
+      "claim": true
+    },
+    "interp no translation": {
+      "base": 807751.2005,
+      "base1": 807766.2005,
+      "base2": 807736.2005,
+      "candidate": 975451.766,
+      "change": 0.2076141334066639,
+      "aa": 0.00003714014907242468,
+      "claim": true
+    },
+    "yjit model translation": {
+      "base": 164020.83724999998,
+      "base1": 163821.451,
+      "base2": 164220.2235,
+      "candidate": 169207.3005,
+      "change": 0.0316207582948429,
+      "aa": 0.002431230730716148,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                365,
+                365
+              ],
+              "compiled_block_count": [
+                6423,
+                6423
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                365,
+                365
+              ],
+              "compiled_block_count": [
+                6423,
+                6423
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                366,
+                366
+              ],
+              "compiled_block_count": [
+                6424,
+                6424
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                366,
+                366
+              ],
+              "compiled_block_count": [
+                6424,
+                6424
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                365,
+                365
+              ],
+              "compiled_block_count": [
+                6423,
+                6423
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                365,
+                365
+              ],
+              "compiled_block_count": [
+                6423,
+                6423
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit no translation": {
+      "base": 455262.0665,
+      "base1": 454885.981,
+      "base2": 455638.152,
+      "candidate": 544248.206,
+      "change": 0.1954613530270921,
+      "aa": 0.0016521714751737897,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                369,
+                369
+              ],
+              "compiled_block_count": [
+                6472,
+                6472
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                367,
+                367
+              ],
+              "compiled_block_count": [
+                6427,
+                6427
+              ],
+              "invalidation_count": [
+                187,
+                187
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                369,
+                369
+              ],
+              "compiled_block_count": [
+                6441,
+                6441
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                369,
+                369
+              ],
+              "compiled_block_count": [
+                6441,
+                6441
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                367,
+                367
+              ],
+              "compiled_block_count": [
+                6427,
+                6427
+              ],
+              "invalidation_count": [
+                187,
+                187
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                369,
+                369
+              ],
+              "compiled_block_count": [
+                6472,
+                6472
+              ],
+              "invalidation_count": [
+                188,
+                188
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

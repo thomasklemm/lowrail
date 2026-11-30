@@ -1,0 +1,34 @@
+em1am: Rails /home/user/w/rails@8b77cc819b9cae8474619b499094fe1fe0df9460 8b77cc819b, ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+em1am2: Rails /home/user/w/rails@8b77cc819b9cae8474619b499094fe1fe0df9460 8b77cc819b, ["ruby"]
+em1ab: Rails /home/user/w/rails@033a4e7f27094c08631deb71f1cca780bb61de8a 033a4e7f27, ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+-- A/A control (em1am - em1am2): the noise floor for every comparison below
+== em1am vs em1am2
+blog-interpreter               moved  0/ 1 median   +0.1 min    +0.1 | 
+blog-yjit                      moved  1/ 1 median   -4.9 min    -4.9 | 
+hackatime-interpreter          moved  0/ 1 median   +1.6 min    +1.6 | 
+hackatime-yjit                 moved  0/ 1 median   +2.6 min    +2.6 | 
+pingcrm-interpreter            moved  1/ 1 median   -4.2 min    -4.2 | 
+pingcrm-yjit                   moved  0/ 1 median   +1.1 min    +1.1 | 
+react-starter-kit-interpreter  moved  0/ 1 median   +0.1 min    +0.1 | 
+react-starter-kit-yjit         moved  0/ 1 median   +0.1 min    +0.1 | 
+redprints-cfp-interpreter      moved  1/ 1 median   -1.8 min    -1.8 | 
+redprints-cfp-yjit             moved  0/ 1 median   +0.7 min    +0.7 | 
+ALL interpreter workloads   5  median  +0.1  moved<=-1:   2  moved>=+1:   1
+ALL yjit        workloads   5  median  +0.7  moved<=-1:   1  moved>=+1:   2
+SQL interpreter workloads   5  changed SQL:   0
+SQL yjit        workloads   5  changed SQL:   0
+== em1ab vs em1am
+blog-interpreter               moved  1/ 1 median -188.3 min  -188.3 | 
+blog-yjit                      moved  1/ 1 median -190.9 min  -190.9 | 
+hackatime-interpreter          moved  1/ 1 median  -58.7 min   -58.7 | 
+hackatime-yjit                 moved  1/ 1 median  -57.2 min   -57.2 | 
+pingcrm-interpreter            moved  1/ 1 median  -32.6 min   -32.6 | 
+pingcrm-yjit                   moved  1/ 1 median  -43.4 min   -43.4 | 
+react-starter-kit-interpreter  moved  1/ 1 median  -18.7 min   -18.7 | 
+react-starter-kit-yjit         moved  1/ 1 median  -17.2 min   -17.2 | 
+redprints-cfp-interpreter      moved  1/ 1 median -202.7 min  -202.7 | 
+redprints-cfp-yjit             moved  1/ 1 median -205.2 min  -205.2 | 
+ALL interpreter workloads   5  median -58.7  moved<=-1:   5  moved>=+1:   0
+ALL yjit        workloads   5  median -57.2  moved<=-1:   5  moved>=+1:   0
+SQL interpreter workloads   5  changed SQL:   0
+SQL yjit        workloads   5  changed SQL:   0
