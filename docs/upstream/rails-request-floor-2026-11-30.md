@@ -260,8 +260,9 @@ read for overlap.
 **Ranked by what is free and what it moves:**
 
 1. **RF1** is the only free Rails lead. It is 3.5–4.5% of a minimal request in every mode for clients that send
-   `Accept: */*`: curl, k6, wrk, health checks and most HTTP libraries. Browsers and the census's `text/html`
-   don't pay it. The fix would validate the request's own formats before adding the defaults, which are
+   `Accept: */*`: curl, k6, wrk, health checks and most HTTP libraries. Browsers pay it too in apps on
+   `load_defaults 8.2`, where `strict_accept_header` keeps the `*/*;q=0.8` their `Accept` ends with; the census's
+   `text/html` doesn't. The fix would validate the request's own formats before adding the defaults, which are
    `Mime.symbols` and valid by construction. The one behaviour difference: an app that sets
    `ActionView::Base.default_formats` to an unregistered symbol would no longer get `ArgumentError` on `*/*`
    requests. Next step: a branch and `script/upstream-bench` with A/A in all three modes, then the queue.
