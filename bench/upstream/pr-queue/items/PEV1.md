@@ -56,6 +56,18 @@ passes:
       f=Class.new(String).new("ok.rb"); eval("1".encode("UTF-16LE"), nil, f) then f.frozen?. Fix: rb_fstring first,
       then the source check, then StringValueCStr. BT1 body bf12fdde and reply 50ec04e6 otherwise check out.
       Fixed in 7179df3980.
+  - reviewer: astra
+    orb: T-01a22d13-d5bd-7682-93b4-e6955125ef27
+    head: "7179df39804e8618ea803b452de038c366417874"
+    date: 2026-11-30
+    verdict: approve
+    open: >-
+      None (Lowrail 8d7b73dc). Head, commit message (byte-identical to 6ae7310e83) and body ffc0711a approve. Rebuilt:
+      test_eval+test_backtrace 72 tests/4,409 assertions under both parsers; the 987-line matrix is byte-identical
+      for head Prism, head parse.y and parent parse.y, with the 245 differences from parent Prism only on the seven NUL
+      file names; the 3,505-record adversarial matrix (threads, GC.stress, coercions, fibers) and the 30-case
+      default-path sweep match; the String-subclass repro freezes on all four configurations. The nested default-path
+      case is not a must-fix upstream: the retained differential covers it without pinning the incidental diagnostic.
 ---
 
 # Reject a NUL byte in the file name of eval with Prism
