@@ -27,6 +27,7 @@ passes:
   - {reviewer: thermos-sol, orb: T-01a22e31-5b50-779f-bf45-498a5838d1b5, head: "bb3ef0c04ece9a0db60c3069c3a9e7ca0782f952", date: 2026-11-30, verdict: approve, open: "code, body and commit text approved; own 144-case differential main vs head, zero differences; wording fixes applied (subclass caveat removed, After rewritten); asks for a duplicate-heavy valid-format control in the bench ([:html, :json] * 4); does not sign off the perf gate"}
   - {reviewer: opus, orb: T-01a22e31-63e3-770e-a77e-5225b77ec4fe, head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d", date: 2026-11-30, verdict: approve, open: "delta since 50b186a64f: uniq(uniq(a) + d) == uniq(a + d), error message as main, side-effect order of main restored; own edge differential identical to the approved 50b186a output; nit not applied (new test could drop locale:, variants:, handlers:)"}
   - {reviewer: thermos-sol, orb: T-01a22e31-5b50-779f-bf45-498a5838d1b5, head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d", date: 2026-11-30, verdict: approve, open: "code and unchanged body/commit text approved; template.rb equals main and tests equal bb3ef0c byte for byte; receipts checked (lazy 36/36, focused as bb3ef0c, probe 45 + 4 tracing, mutants, suites); performance gate and BENCH_TABLE pending the new-head runs"}
+  - {reviewer: opus, orb: T-01a22e31-63e3-770e-a77e-5225b77ec4fe, head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d", date: 2026-11-30, verdict: changes, open: "BENCH_TABLE numbers confirmed; must-fix adopted verbatim: 'objects unchanged' cut (browser Accept +1 object from the pre-validation uniq!); record fixes: floor range −2.4% to −3.3%, A/A bound only for request rows, +1 object in note, provenance lines name the Rails trees"}
 ---
 
 # Validate only the requested formats when expanding */*
@@ -35,7 +36,7 @@ passes:
 
 Validate the caller's formats before adding the defaults. Action Dispatch keeps its own default list in sync with the MIME registry. As with `nil` and `[]`, expanding `*/*` now uses custom defaults without validating them; explicit formats are still checked, with the same error message.
 
-Callgrind instructions per call for an API action rendering JSON, Ruby 4.0.10 with YJIT, objects unchanged:
+Callgrind instructions per call for an API action rendering JSON, Ruby 4.0.10 with YJIT:
 
 | | main | this change |
 |---|---:|---:|
