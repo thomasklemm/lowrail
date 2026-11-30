@@ -94,7 +94,7 @@ scoped miss and the next lookup: a backend swap, `store_translations` or a local
 the same caller ([astra/backend_swap_repro.rb](astra/backend_swap_repro.rb), rerun here on Ruby 4.0.10: main "new
 scoped", branch "new generic"), and a scoped translation with a missing interpolation argument added mid-call (main
 raises, the branch returns the generic message). Decision: accept both, no guards. The backend case joins the
-boundary sentence in the body and commit message. The mid-call cases are named in the commit message only: main runs
+boundary sentence in the body and commit message. The mid-call cases were first named in the commit message only, then also in the body at thermos-sol's request (DECISIONS: an accepted difference gets a sentence in the body): main runs
 two lookups too and its answer also depends on what changed between them; only which keys the later lookup reads
 differs, and no Rails API promises a snapshot across one message.
 
