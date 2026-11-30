@@ -292,3 +292,53 @@ Commands and outputs are retained in `astra-confirm-6ae7310e-raw.tar.gz`; `confi
 
 No new performance run, BT1 rebuild, full btest/test-all or hosted Ruby CI claim is made in this delta pass.
 The coordinator's separately running full suites do not replace the demonstrated error-path comparison.
+
+## Final delta confirm on 7179df3980, 2026-11-30
+
+**Approve; no remaining must-fix.** Read Lowrail `1cdf750a`, fetched and independently rebuilt
+`7179df39804e8618ea803b452de038c366417874` with the same configuration. The only source delta from
+`6ae7310e83` moves source validation after `rb_fstring(fname)` inside the supplied-filename branch.
+The test and commit message are byte-identical to the preceding head. This reviewer made no Ruby source changes.
+
+| Artifact | Exact identity | Verdict |
+| --- | --- | --- |
+| PEV1 head | `7179df39804e8618ea803b452de038c366417874` | **approve** |
+| PEV1 commit message | commit `7179df39804e8618ea803b452de038c366417874` | **approve** |
+| PEV1 body | SHA-256 `ffc0711ab72c7a2207b25fa79d054a1e76f9285cb0433f06b7db9cc1d41b68c5` | **approve**, unchanged |
+
+The supplied-filename path now interns/freezes the filename, validates the source encoding, and validates
+the filename's NUL termination in that order, matching parse.y. The omitted-filename path still constructs
+its default path before the existing source check in `pm_parse_string`. This resolves the two error-order
+findings without changing filename freezing on an invalid-source error. No comments, abstraction or
+extra Ruby dispatch were added. The unchanged commit message and body remain accurate; neither adds an
+external-project citation. The preceding BT1 body/reply approvals remain unchanged.
+
+**The omitted upstream nested-eval test is not a must-fix.** The retained differential exercises that
+boundary without making the incidental NUL-byte diagnostic for a wide default path an upstream test
+contract. The kept test already checks the intended NUL rejection and direct source-error precedence.
+This supersedes my earlier request to add the nested fixture upstream; it does not waive runtime equivalence.
+
+Executed checks, retained with scripts and build logs in `astra-confirm-7179df39-raw.tar.gz`:
+
+* `make test-all RUN_OPTS='--parser=prism' TESTS='ruby/test_eval.rb ruby/test_backtrace.rb'`, repeated
+  with parse.y: **72 tests / 4,409 assertions**, zero failures/errors/skips on each parser.
+* Direct runner of `test_file_name_with_nul` on the exact head: **1 test / 8 assertions** under each parser,
+  zero failures/errors/skips. The unchanged test's parent/Prism failure is retained in the preceding archive.
+  An initial make-based name-filter attempt selected zero tests; the direct runs are the counted validation.
+* Independently ran the revised 987-line matrix on parent/head under both parsers. Head Prism, head parse.y
+  and parent parse.y are byte-identical. The **245** differences from parent Prism use only the seven NUL
+  filename labels: `binary-nul`, `nul`, `nul-frozen`, `subclass-nul`, `to_str-nul`, `trailing-nul`, and
+  `utf16-nulchar`. The matrix observes fresh filename objects' frozen state as well as results/errors.
+* Reran the original 3,505-record adversarial matrix under both head parsers, including threads, GC.stress,
+  coercion callbacks and fibers. Output is byte-identical to the first PEV1 head for each parser; the expected
+  NUL differences from master and pre-existing parser diagnostic differences remain as recorded above.
+* Reran the independent 30-case default-path sweep on parent/head under both parsers: all four outputs
+  are byte-identical. In particular, the nested UTF-16 filename repro again raises `string contains null byte`
+  everywhere, resolving the preceding delta finding.
+* Independently ran the String-subclass repro on all four configurations:
+  `f=Class.new(String).new("ok.rb"); eval("1".encode("UTF-16LE"),nil,f)`, rescuing and then observing
+  `f.frozen?`. Every run gives `ArgumentError: invalid source encoding` and `true`.
+
+`final-run.sh` records exact commands and `final-audit.py` asserts the output, test/message and body-hash
+comparisons. No full btest/test-all, new JIT/sanitizer build, performance cohort or hosted Ruby CI result is
+claimed here; the coordinator owns its separately running full suites. No queue edit or upstream action.
