@@ -4,7 +4,11 @@ Follow-up to the [review of pull request 671](../review-671/README.md), which me
 coordinator asked for a small fix pull request, with one condition: the variant has to be exact and green under all
 three of hashie's Perf jobs, settled against A/A reruns; otherwise stop and report.
 
-**Result: the fix is exact, and no variant passed all three Perf jobs. Nothing is opened.** The candidate
+**Opened 2026-11-30 08:38 UTC as [hashie/hashie#674](https://github.com/hashie/hashie/pull/674)**, ready, head
+`23d9a8e7cf`, after thermos-sol ([thermos-sol/README.md](thermos-sol/README.md)) and Astra
+([astra/README.md](astra/README.md)) approved the exact head and body. What follows is the record up to that point.
+
+**Result before opening: the fix is exact, and no variant passed all three Perf jobs.** The candidate
 (`ascii_only? || end_with?`) is green under the interpreter and YJIT in three attempts of three and red under ZJIT in
 two of three. The two cheaper guards the coordinator asked for next (a check on the name's encoding, and `end_with?`
 as the test) are exact too and both cost more than the candidate. Queue item [HM6](../../pr-queue/items/HM6.md) is

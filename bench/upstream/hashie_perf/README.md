@@ -392,5 +392,6 @@ ZJIT 4.0.10 side-exit on every call, and ZJIT on master (`0d399335b7`) does neit
 dblock's pull request 671 reads a Mash method's suffix from the name's last byte. In Shift_JIS, Big5 and GBK a
 character can end in the byte of `_`, so such names are read as suffixed. The review found it
 ([review-671](review-671/README.md)); 671 merged before the review went out, and the draft was never posted. The fix
-is queue item HM6 ([suffix-boundary](suffix-boundary/README.md)): exact against the commit before 671, but held,
-because no variant is green under all three Duel jobs (the candidate fails the ZJIT job in two of three attempts).
+is queue item HM6 ([suffix-boundary](suffix-boundary/README.md)): exact against the commit before 671. No variant is
+green under all three Duel jobs (the candidate fails the ZJIT job in two of three attempts), so it was held first.
+The coordinator then decided to open it with the cost stated in the body: hashie pull request 674, 2026-11-30.
