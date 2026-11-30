@@ -342,3 +342,5 @@ Executed checks, retained with scripts and build logs in `astra-confirm-7179df39
 `final-run.sh` records exact commands and `final-audit.py` asserts the output, test/message and body-hash
 comparisons. No full btest/test-all, new JIT/sanitizer build, performance cohort or hosted Ruby CI result is
 claimed here; the coordinator owns its separately running full suites. No queue edit or upstream action.
+
+2026-11-30 final numbered reply: **approve** SHA-256 `028424f9ee2f05a306d1e186f11bb9a91f4d24cfff5c425c3e0a5979a3a91e4f`. Verified the only change from approved draft `50ec04e6` is `#NNNNN` → `#20302`; live GitHub API reads confirm ruby/ruby#20302 is the open PEV1 at `7179df39804e8618ea803b452de038c366417874` with body `ffc0711a`, and ruby/ruby#20261 is at `54c940128e690373aebacf56a6db9f02a4e03aba` with body `bf12fdde`, only the benchmark/C files in its diff, and the shortened commit message. All statements still hold; no runtime rerun or upstream post.
