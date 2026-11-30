@@ -62,7 +62,7 @@ Known reds that are not ours (don't report):
 - ruby/ruby: Windows 11-arm, MinGW CLANGARM64, flaky IO/socket/SSL timing tests that also fail on master;
 - freerange/mocha: `build-jruby:latest-Gemfile` (fails on mocha main);
 - rack: the Ruby 2.7.3 setup on ubuntu-26.04;
-- sferik/duel-ruby#9 and coorasse/cancancan#941: workflows `action_required`, waiting for the maintainer.
+- coorasse/cancancan#941: workflows `action_required`, waiting for the maintainer.
 
 ## What the watcher may and may not do
 
