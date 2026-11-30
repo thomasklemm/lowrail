@@ -12,7 +12,7 @@ depends_on: []
 stacked_on:
 alternative_of:
 evidence: [bench/upstream/pm3]
-impact: LogSubscriber#consumes? −17% and EventReporter#emitting? −13% instructions per call; Action Controller asks emitting? twice per action
+impact: "Every controller request with logging at :info or lower: whole requests −1.0% (interpreter), −0.5% (YJIT), −0.4% (ZJIT) instructions on a minimal API app, all outside A/A and JIT-flat; census workloads with logging as generated mean −0.14%, 12 of 26 beyond both A/As, max −0.7%. consumes? −14% / −7%, emitting? −10% / −4% (interpreter / YJIT)."
 rank: 13
 risky: false
 state: built
@@ -39,7 +39,16 @@ passes:
 
 This passes the logger they already have to `log_level_satisfied?`, so the level check uses the logger from the nil check even if `logger` would return a different one on a second call, such as when the framework's logger is reassigned in between.
 
-BENCH_TABLE
+Callgrind instructions per call in a new `rails new --api` app in production, with logging as generated, Ruby 4.0.10, objects unchanged:
+
+| | main | this change |
+|---|---:|---:|
+| `GET /items/42` (JSON), no JIT | 1,247,048 | 1,234,851 (−1.0%) |
+| `GET /items/42` (JSON), YJIT | 718,423 | 714,887 (−0.5%) |
+| `ActionController::LogSubscriber#consumes?`, YJIT | 7,797 | 7,239 (−7.2%) |
+| `EventReporter#emitting?`, YJIT | 12,709 | 12,136 (−4.4%) |
+
+With ZJIT on Ruby master the request takes 0.4% fewer instructions.
 
 ## For Thomas
 

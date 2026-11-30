@@ -1,0 +1,614 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/pm3/pm3_floor.rb",
+  "at": "2026-11-30T22:29:41Z",
+  "n": 200,
+  "warmup": 300,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/floorapp",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/floorapp-pm3",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    }
+  },
+  "objects": {
+    "interp GET /ok": {
+      "base": 257.997,
+      "base1": 257.997,
+      "base2": 257.997,
+      "candidate": 257.997,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp GET /items/42": {
+      "base": 269.998,
+      "base1": 269.998,
+      "base2": 269.998,
+      "candidate": 269.998,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp ActionController::LogSubscriber#consumes?": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp EventReporter#emitting?": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit GET /ok": {
+      "base": 261.997,
+      "base1": 261.997,
+      "base2": 261.997,
+      "candidate": 261.997,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit GET /items/42": {
+      "base": 273.998,
+      "base1": 273.998,
+      "base2": 273.998,
+      "candidate": 273.998,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit ActionController::LogSubscriber#consumes?": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit EventReporter#emitting?": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    }
+  },
+  "instructions": {
+    "interp GET /ok": {
+      "base": 1176425.46,
+      "base1": 1176621.74,
+      "base2": 1176229.18,
+      "candidate": 1163450.795,
+      "change": -0.011028888307126561,
+      "aa": 0.0003336887999687255,
+      "claim": true
+    },
+    "interp GET /items/42": {
+      "base": 1247047.6075,
+      "base1": 1247075.515,
+      "base2": 1247019.7,
+      "candidate": 1234850.64,
+      "change": -0.00978067511348002,
+      "aa": 0.000044757713870955105,
+      "claim": true
+    },
+    "interp ActionController::LogSubscriber#consumes?": {
+      "base": 15111.015,
+      "base1": 15109.015,
+      "base2": 15113.015,
+      "candidate": 12932.16,
+      "change": -0.14418985091338998,
+      "aa": 0.00026470756597091595,
+      "claim": true
+    },
+    "interp EventReporter#emitting?": {
+      "base": 22588.417500000003,
+      "base1": 22576.505,
+      "base2": 22600.33,
+      "candidate": 20419.65,
+      "change": -0.09601237005646812,
+      "aa": 0.0010547440961723293,
+      "claim": true
+    },
+    "yjit GET /ok": {
+      "base": 689537.1475,
+      "base1": 689318.945,
+      "base2": 689755.35,
+      "candidate": 685450.15,
+      "change": -0.005927160726318825,
+      "aa": 0.0006328955612939301,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1779,
+                1779
+              ],
+              "compiled_block_count": [
+                29963,
+                29963
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1779,
+                1779
+              ],
+              "compiled_block_count": [
+                29961,
+                29961
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1779,
+                1779
+              ],
+              "compiled_block_count": [
+                29974,
+                29974
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1779,
+                1779
+              ],
+              "compiled_block_count": [
+                29974,
+                29974
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1779,
+                1779
+              ],
+              "compiled_block_count": [
+                29963,
+                29963
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1779,
+                1779
+              ],
+              "compiled_block_count": [
+                29963,
+                29963
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit GET /items/42": {
+      "base": 718423.4875,
+      "base1": 718686.755,
+      "base2": 718160.22,
+      "candidate": 714886.82,
+      "change": -0.0049228171984008195,
+      "aa": 0.0007329033768540767,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30454,
+                30454
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1803,
+                1803
+              ],
+              "compiled_block_count": [
+                30450,
+                30450
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30465,
+                30465
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1803,
+                1803
+              ],
+              "compiled_block_count": [
+                30461,
+                30461
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30454,
+                30454
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30454,
+                30454
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit ActionController::LogSubscriber#consumes?": {
+      "base": 7796.825,
+      "base1": 7797.825,
+      "base2": 7795.825,
+      "candidate": 7238.825,
+      "change": -0.07156759321903472,
+      "aa": 0.00025651467103596654,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1241,
+                1241
+              ],
+              "compiled_block_count": [
+                23830,
+                23830
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1240,
+                1240
+              ],
+              "compiled_block_count": [
+                23826,
+                23826
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1241,
+                1241
+              ],
+              "compiled_block_count": [
+                23831,
+                23831
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1241,
+                1241
+              ],
+              "compiled_block_count": [
+                23831,
+                23831
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1241,
+                1241
+              ],
+              "compiled_block_count": [
+                23830,
+                23830
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1241,
+                1241
+              ],
+              "compiled_block_count": [
+                23830,
+                23830
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit EventReporter#emitting?": {
+      "base": 12699.825,
+      "base1": 12708.825,
+      "base2": 12690.825,
+      "candidate": 12135.825,
+      "change": -0.044410060768553916,
+      "aa": 0.0014173423649538478,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1246,
+                1246
+              ],
+              "compiled_block_count": [
+                23879,
+                23879
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1246,
+                1246
+              ],
+              "compiled_block_count": [
+                23879,
+                23879
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1246,
+                1246
+              ],
+              "compiled_block_count": [
+                23880,
+                23880
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1246,
+                1246
+              ],
+              "compiled_block_count": [
+                23880,
+                23880
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1246,
+                1246
+              ],
+              "compiled_block_count": [
+                23879,
+                23879
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1246,
+                1246
+              ],
+              "compiled_block_count": [
+                23879,
+                23879
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}
