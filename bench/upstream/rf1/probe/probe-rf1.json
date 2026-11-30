@@ -1,0 +1,6170 @@
+{
+  "rails": "8.2.0.alpha",
+  "tree": "/home/user/w/rails-rf1/actionview",
+  "results": {
+    "boot 0 [\"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "boot frozen 0": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "boot 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "boot frozen 1": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "boot 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "boot frozen 2": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "boot 3 [\"*/*\", :js]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "boot frozen 3": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "boot 4 [:js, \"*/*\"]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "boot frozen 4": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "boot 5 [:html]": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "boot frozen 5": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "boot 6 [:json]": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "boot frozen 6": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "boot 7 [:js]": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "boot frozen 7": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "boot 8 []": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "boot frozen 8": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "boot 9 nil": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": "nil"
+    },
+    "boot 10 [:invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "boot frozen 10": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "boot 11 [:invalid, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "boot frozen 11": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "boot 12 [\"*/*\", :invalid, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "boot frozen 12": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "boot 13 [:invalid, \"*/*\", :html, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "boot frozen 13": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "boot 14 [\"*/*\", \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "boot frozen 14": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "boot 15 [:html, :html, \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "boot frozen 15": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "boot 16 [\"also bad\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "boot frozen 16": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "boot 17 [nil, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "boot frozen 17": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "boot 18 [nil]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "boot frozen 18": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "boot 19 [\"*/*\", nil, :html]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "boot frozen 19": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "boot 20 [\"text/html\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "boot frozen 20": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "boot 21 [:json, :html, \"*/*\", :xml]": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "boot frozen 21": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "boot 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "boot frozen 22": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "boot tracing": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":html"
+      ],
+      "calls": [
+        "dup",
+        "delete",
+        "uniq!",
+        "concat",
+        "uniq!"
+      ]
+    },
+    "boot /json \"*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\",\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"pdf\",\"zip\",\"gzip\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"text/html\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"xml\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"text\",\"html\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json nil": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"webp\",\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\",\"xml\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "boot /html \"*/*\"": {
+      "status": 200,
+      "body": "<p>[:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"application/json\"": {
+      "status": 200,
+      "body": "<p>[:json]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"application/json, */*\"": {
+      "status": 200,
+      "body": "<p>[:json, :html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :pdf, :zip, :gzip]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"text/html\"": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "<p>[:html, :xml, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"application/x-unknown\"": {
+      "status": 200,
+      "body": "<p>[:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "<p>[:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "<p>[:text, :html, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip]</p>",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"\"": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html nil": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "<p>[:webp, :html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip]</p>",
+      "content_type": "image/webp; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /html \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "<p>[:json, :xml]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"*/*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"text/html\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"application/x-unknown\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either nil": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /either \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "boot /json?format=json \"*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"text/html\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json nil": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /json?format=json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "boot /either?format=json \"*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"text/html\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json nil": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"text/html\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json nil": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either.json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"*/*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"application/json\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"application/json, */*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"text/html\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"application/x-unknown\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml nil": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /html.xml \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"*/*\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"application/json\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"application/json, */*\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"text/html\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"application/x-unknown\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus nil": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "boot /either?format=bogus \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered 0 [\"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "registered frozen 0": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "registered 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "registered frozen 1": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "registered 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "registered frozen 2": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "registered 3 [\"*/*\", :js]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "registered frozen 3": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "registered 4 [:js, \"*/*\"]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "registered frozen 4": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "registered 5 [:html]": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "registered frozen 5": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "registered 6 [:json]": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "registered frozen 6": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "registered 7 [:js]": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "registered frozen 7": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "registered 8 []": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "registered frozen 8": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "registered 9 nil": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": "nil"
+    },
+    "registered 10 [:invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "registered frozen 10": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "registered 11 [:invalid, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "registered frozen 11": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "registered 12 [\"*/*\", :invalid, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "registered frozen 12": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "registered 13 [:invalid, \"*/*\", :html, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "registered frozen 13": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "registered 14 [\"*/*\", \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "registered frozen 14": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "registered 15 [:html, :html, \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "registered frozen 15": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "registered 16 [\"also bad\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "registered frozen 16": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "registered 17 [nil, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "registered frozen 17": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "registered 18 [nil]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "registered frozen 18": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "registered 19 [\"*/*\", nil, :html]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "registered frozen 19": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "registered 20 [\"text/html\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "registered frozen 20": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "registered 21 [:json, :html, \"*/*\", :xml]": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "registered frozen 21": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "registered 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "registered frozen 22": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "registered tracing": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip",
+        ":probe"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":html"
+      ],
+      "calls": [
+        "dup",
+        "delete",
+        "uniq!",
+        "concat",
+        "uniq!"
+      ]
+    },
+    "registered /json \"*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\",\"probe\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\",\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"pdf\",\"zip\",\"gzip\",\"probe\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"text/html\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"xml\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\",\"probe\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\",\"probe\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\",\"probe\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"text\",\"html\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"webp\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\",\"probe\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json nil": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"webp\",\"html\",\"text\",\"js\",\"css\",\"ics\",\"csv\",\"vcf\",\"vtt\",\"md\",\"png\",\"jpeg\",\"gif\",\"bmp\",\"tiff\",\"svg\",\"mpeg\",\"mp3\",\"ogg\",\"m4a\",\"webm\",\"mp4\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"xml\",\"rss\",\"atom\",\"yaml\",\"multipart_form\",\"url_encoded_form\",\"json\",\"pdf\",\"zip\",\"gzip\",\"probe\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\",\"xml\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "registered /html \"*/*\"": {
+      "status": 200,
+      "body": "<p>[:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip, :probe]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"application/json\"": {
+      "status": 200,
+      "body": "<p>[:json]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"application/json, */*\"": {
+      "status": 200,
+      "body": "<p>[:json, :html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :pdf, :zip, :gzip, :probe]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"text/html\"": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "<p>[:html, :xml, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip, :probe]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"application/x-unknown\"": {
+      "status": 200,
+      "body": "<p>[:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip, :probe]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "<p>[:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip, :probe]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "<p>[:text, :html, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip, :probe]</p>",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"\"": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html nil": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "<p>[:webp, :html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :mpeg, :mp3, :ogg, :m4a, :webm, :mp4, :otf, :ttf, :woff, :woff2, :xml, :rss, :atom, :yaml, :multipart_form, :url_encoded_form, :json, :pdf, :zip, :gzip, :probe]</p>",
+      "content_type": "image/webp; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /html \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "<p>[:json, :xml]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"*/*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"text/html\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"application/x-unknown\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either nil": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /either \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "registered /json?format=json \"*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"text/html\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json nil": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /json?format=json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "registered /either?format=json \"*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"text/html\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json nil": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"text/html\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json nil": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either.json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"*/*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"application/json\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"application/json, */*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"text/html\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"application/x-unknown\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml nil": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /html.xml \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"*/*\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"application/json\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"application/json, */*\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"text/html\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"application/x-unknown\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus nil": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered /either?format=bogus \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "any [:html, :text, :js]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "registered default_formats include :probe": true,
+    "unregistered 0 [\"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "unregistered frozen 0": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "unregistered 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "unregistered frozen 1": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "unregistered 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "unregistered frozen 2": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "unregistered 3 [\"*/*\", :js]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "unregistered frozen 3": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "unregistered 4 [:js, \"*/*\"]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "unregistered frozen 4": {
+      "formats": [
+        ":js",
+        ":html",
+        ":text",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "unregistered 5 [:html]": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "unregistered frozen 5": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "unregistered 6 [:json]": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "unregistered frozen 6": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "unregistered 7 [:js]": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "unregistered frozen 7": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "unregistered 8 []": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "unregistered frozen 8": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "unregistered 9 nil": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": "nil"
+    },
+    "unregistered 10 [:invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "unregistered frozen 10": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "unregistered 11 [:invalid, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "unregistered frozen 11": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "unregistered 12 [\"*/*\", :invalid, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "unregistered frozen 12": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "unregistered 13 [:invalid, \"*/*\", :html, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "unregistered frozen 13": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "unregistered 14 [\"*/*\", \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "unregistered frozen 14": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "unregistered 15 [:html, :html, \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "unregistered frozen 15": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "unregistered 16 [\"also bad\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "unregistered frozen 16": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "unregistered 17 [nil, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "unregistered frozen 17": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "unregistered 18 [nil]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "unregistered frozen 18": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "unregistered 19 [\"*/*\", nil, :html]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "unregistered frozen 19": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "unregistered 20 [\"text/html\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "unregistered frozen 20": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "unregistered 21 [:json, :html, \"*/*\", :xml]": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "unregistered frozen 21": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "unregistered 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "unregistered frozen 22": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "unregistered tracing": {
+      "formats": [
+        ":html",
+        ":text",
+        ":js",
+        ":css",
+        ":ics",
+        ":csv",
+        ":vcf",
+        ":vtt",
+        ":md",
+        ":png",
+        ":jpeg",
+        ":gif",
+        ":bmp",
+        ":tiff",
+        ":svg",
+        ":webp",
+        ":mpeg",
+        ":mp3",
+        ":ogg",
+        ":m4a",
+        ":webm",
+        ":mp4",
+        ":otf",
+        ":ttf",
+        ":woff",
+        ":woff2",
+        ":xml",
+        ":rss",
+        ":atom",
+        ":yaml",
+        ":multipart_form",
+        ":url_encoded_form",
+        ":json",
+        ":pdf",
+        ":zip",
+        ":gzip"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":html"
+      ],
+      "calls": [
+        "dup",
+        "delete",
+        "uniq!",
+        "concat",
+        "uniq!"
+      ]
+    },
+    "unregistered default_formats include :probe": false,
+    "custom default_formats 0 [\"*/*\"]": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "custom default_formats frozen 0": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "custom default_formats 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "custom default_formats frozen 1": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "custom default_formats 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "custom default_formats frozen 2": {
+      "formats": [
+        ":js",
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "custom default_formats 3 [\"*/*\", :js]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "custom default_formats frozen 3": {
+      "formats": [
+        ":js",
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "custom default_formats 4 [:js, \"*/*\"]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "custom default_formats frozen 4": {
+      "formats": [
+        ":js",
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "custom default_formats 5 [:html]": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "custom default_formats frozen 5": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "custom default_formats 6 [:json]": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "custom default_formats frozen 6": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "custom default_formats 7 [:js]": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "custom default_formats frozen 7": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "custom default_formats 8 []": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "custom default_formats frozen 8": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "custom default_formats 9 nil": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": "nil"
+    },
+    "custom default_formats 10 [:invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "custom default_formats frozen 10": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "custom default_formats 11 [:invalid, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "custom default_formats frozen 11": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "custom default_formats 12 [\"*/*\", :invalid, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "custom default_formats frozen 12": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "custom default_formats 13 [:invalid, \"*/*\", :html, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "custom default_formats frozen 13": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "custom default_formats 14 [\"*/*\", \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "custom default_formats frozen 14": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "custom default_formats 15 [:html, :html, \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "custom default_formats frozen 15": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "custom default_formats 16 [\"also bad\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "custom default_formats frozen 16": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "custom default_formats 17 [nil, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "custom default_formats frozen 17": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "custom default_formats 18 [nil]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "custom default_formats frozen 18": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "custom default_formats 19 [\"*/*\", nil, :html]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "custom default_formats frozen 19": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "custom default_formats 20 [\"text/html\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "custom default_formats frozen 20": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "custom default_formats 21 [:json, :html, \"*/*\", :xml]": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "custom default_formats frozen 21": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "custom default_formats 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "custom default_formats frozen 22": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "custom default_formats tracing": {
+      "formats": [
+        ":html",
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":html"
+      ],
+      "calls": [
+        "dup",
+        "delete",
+        "uniq!",
+        "concat",
+        "uniq!"
+      ]
+    },
+    "custom default_formats /json \"*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\",\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"text/html\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"xml\",\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"text\",\"html\",\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json nil": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"webp\",\"html\",\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\",\"xml\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "custom default_formats /html \"*/*\"": {
+      "status": 200,
+      "body": "<p>[:html, :json]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"application/json\"": {
+      "status": 200,
+      "body": "<p>[:json]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"application/json, */*\"": {
+      "status": 200,
+      "body": "<p>[:json, :html]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"text/html\"": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "<p>[:html, :xml, :json]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"application/x-unknown\"": {
+      "status": 200,
+      "body": "<p>[:html, :json]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "<p>[:html, :json]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "<p>[:text, :html, :json]</p>",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"\"": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html nil": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "<p>[:webp, :html, :json]</p>",
+      "content_type": "image/webp; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /html \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "<p>[:json, :xml]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"*/*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"text/html\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"application/x-unknown\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either nil": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /either \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "custom default_formats /json?format=json \"*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"text/html\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json nil": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /json?format=json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "custom default_formats /either?format=json \"*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"text/html\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json nil": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"text/html\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json nil": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either.json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"*/*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"application/json\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"application/json, */*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"text/html\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"application/x-unknown\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml nil": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /html.xml \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"*/*\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"application/json\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"application/json, */*\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"text/html\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"application/x-unknown\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus nil": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "custom default_formats /either?format=bogus \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "any [:html, :json]",
+      "content_type": "text/plain; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats 0 [\"*/*\"]": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "invalid default_formats frozen 0": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\""
+      ]
+    },
+    "invalid default_formats 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "invalid default_formats frozen 1": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "Mime[*/*]"
+      ]
+    },
+    "invalid default_formats 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "invalid default_formats frozen 2": {
+      "formats": [
+        ":js",
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "Mime[*/*]"
+      ]
+    },
+    "invalid default_formats 3 [\"*/*\", :js]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "invalid default_formats frozen 3": {
+      "formats": [
+        ":js",
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":js"
+      ]
+    },
+    "invalid default_formats 4 [:js, \"*/*\"]": {
+      "formats": [
+        ":js",
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "invalid default_formats frozen 4": {
+      "formats": [
+        ":js",
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":js",
+        "\"*/*\""
+      ]
+    },
+    "invalid default_formats 5 [:html]": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "invalid default_formats frozen 5": {
+      "formats": [
+        ":html"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html"
+      ]
+    },
+    "invalid default_formats 6 [:json]": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "invalid default_formats frozen 6": {
+      "formats": [
+        ":json"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json"
+      ]
+    },
+    "invalid default_formats 7 [:js]": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "invalid default_formats frozen 7": {
+      "formats": [
+        ":js",
+        ":html"
+      ],
+      "html_fallback": true,
+      "input_after": [
+        ":js"
+      ]
+    },
+    "invalid default_formats 8 []": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "invalid default_formats frozen 8": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": []
+    },
+    "invalid default_formats 9 nil": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": "nil"
+    },
+    "invalid default_formats 10 [:invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "invalid default_formats frozen 10": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "invalid default_formats 11 [:invalid, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "invalid default_formats frozen 11": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "invalid default_formats 12 [\"*/*\", :invalid, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "invalid default_formats frozen 12": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "invalid default_formats 13 [:invalid, \"*/*\", :html, :invalid]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "invalid default_formats frozen 13": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :invalid"
+    },
+    "invalid default_formats 14 [\"*/*\", \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "invalid default_formats frozen 14": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        "\"*/*\""
+      ]
+    },
+    "invalid default_formats 15 [:html, :html, \"*/*\"]": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "invalid default_formats frozen 15": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":html",
+        ":html",
+        "\"*/*\""
+      ]
+    },
+    "invalid default_formats 16 [\"also bad\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "invalid default_formats frozen 16": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"also bad\""
+    },
+    "invalid default_formats 17 [nil, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "invalid default_formats frozen 17": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "invalid default_formats 18 [nil]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "invalid default_formats frozen 18": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "invalid default_formats 19 [\"*/*\", nil, :html]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "invalid default_formats frozen 19": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: nil"
+    },
+    "invalid default_formats 20 [\"text/html\", \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "invalid default_formats frozen 20": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: \"text/html\""
+    },
+    "invalid default_formats 21 [:json, :html, \"*/*\", :xml]": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "invalid default_formats frozen 21": {
+      "formats": [
+        ":json",
+        ":html",
+        ":xml",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        ":json",
+        ":html",
+        "\"*/*\"",
+        ":xml"
+      ]
+    },
+    "invalid default_formats 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "invalid default_formats frozen 22": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+    },
+    "invalid default_formats tracing": {
+      "formats": [
+        ":html",
+        ":not_registered"
+      ],
+      "html_fallback": null,
+      "input_after": [
+        "\"*/*\"",
+        ":html"
+      ],
+      "calls": [
+        "dup",
+        "delete",
+        "uniq!",
+        "concat",
+        "uniq!"
+      ]
+    },
+    "invalid default_formats /json \"*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"not_registered\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\",\"html\",\"not_registered\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"text/html\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"xml\",\"not_registered\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"not_registered\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\",\"not_registered\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"text\",\"html\",\"not_registered\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json nil": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"html\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"webp\",\"html\",\"not_registered\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\",\"xml\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With"
+    },
+    "invalid default_formats /html \"*/*\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /html \"application/json\"": {
+      "status": 200,
+      "body": "<p>[:json]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /html \"application/json, */*\"": {
+      "status": 500,
+      "body": "{\"status\":500,\"error\":\"Internal Server Error\"}",
+      "content_type": "application/json; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /html \"text/html\"": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /html \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /html \"application/x-unknown\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /html \"application/x-unknown, */*\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /html \"text/plain, */*;q=0.1\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /html \"\"": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /html nil": {
+      "status": 200,
+      "body": "<p>[:html]</p>",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /html \"image/webp,*/*\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /html \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "<p>[:json, :xml]</p>",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"*/*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"text/html\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"application/x-unknown\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either nil": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "html [:html]",
+      "content_type": "text/html; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /either \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Accept, X-Requested-With, Sec-Fetch-Site"
+    },
+    "invalid default_formats /json?format=json \"*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"text/html\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json nil": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /json?format=json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"ok\":true,\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=json \"*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"text/html\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json nil": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"application/json, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"text/html\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"application/x-unknown\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json nil": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either.json \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "{\"formats\":[\"json\"]}",
+      "content_type": "application/json; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"*/*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"application/json\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"application/json, */*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"text/html\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"application/x-unknown\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"application/x-unknown, */*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"text/plain, */*;q=0.1\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml nil": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"image/webp,*/*\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /html.xml \"application/xml;q=0.5, application/json\"": {
+      "status": 200,
+      "body": "<p>[:xml]</p>",
+      "content_type": "application/xml; charset=utf-8",
+      "vary": "Sec-Fetch-Site"
+    },
+    "invalid default_formats /either?format=bogus \"*/*\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"application/json\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"application/json, */*\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"text/html\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"application/x-unknown\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"application/x-unknown, */*\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"text/plain, */*;q=0.1\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus nil": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"image/webp,*/*\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    },
+    "invalid default_formats /either?format=bogus \"application/xml;q=0.5, application/json\"": {
+      "status": 500,
+      "body": "",
+      "content_type": "text/html; charset=UTF-8",
+      "vary": null
+    }
+  }
+}

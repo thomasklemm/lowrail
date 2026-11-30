@@ -1,0 +1,8 @@
+== mutant: validate before uniq!
+--- expected
+1 runs, 4 assertions, 1 failures, 0 errors, 0 skips
+== mutant: skip validation when */* is present
+ArgumentError expected but nothing was raised.
+1 runs, 3 assertions, 1 failures, 0 errors, 0 skips
+== branch as committed
+1 runs, 4 assertions, 0 failures, 0 errors, 0 skips
