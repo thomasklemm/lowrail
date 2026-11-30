@@ -1,0 +1,188 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/rf1/rf1_browser.rb",
+  "at": "2026-11-30T21:34:48Z",
+  "n": 200,
+  "warmup": 300,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+      "tree": "/home/user/w/floorapp",
+      "description": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    },
+    "candidate": {
+      "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+      "tree": "/home/user/w/floorapp-rf1",
+      "description": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    }
+  },
+  "objects": {
+    "zjit GET /items/42, browser Accept": {
+      "base": 348.997,
+      "base1": 348.997,
+      "base2": 348.997,
+      "candidate": 349.997,
+      "change": 0.0028653541434453533,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "zjit GET /items/42, browser Accept": {
+      "base": 914264.27,
+      "base1": 914126.915,
+      "base2": 914401.625,
+      "candidate": 894138.745,
+      "change": -0.022012809272312528,
+      "aa": 0.00030047110995594606,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1920,
+                1920
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38358,
+                38358
+              ],
+              "invalidation_time_ns": [
+                369842004,
+                369842004
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1919,
+                1919
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38351,
+                38351
+              ],
+              "invalidation_time_ns": [
+                348888852,
+                348888852
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1919,
+                1919
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38353,
+                38353
+              ],
+              "invalidation_time_ns": [
+                369152666,
+                369152666
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1920,
+                1920
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38358,
+                38358
+              ],
+              "invalidation_time_ns": [
+                398185241,
+                398185241
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1919,
+                1919
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38351,
+                38351
+              ],
+              "invalidation_time_ns": [
+                369099747,
+                369099747
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1919,
+                1919
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38351,
+                38351
+              ],
+              "invalidation_time_ns": [
+                384315688,
+                384315688
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

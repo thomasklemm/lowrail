@@ -1,0 +1,638 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/pm3/pm3_floor.rb",
+  "at": "2026-11-30T21:56:50Z",
+  "n": 200,
+  "warmup": 300,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+      "tree": "/home/user/w/floorapp",
+      "description": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    },
+    "candidate": {
+      "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+      "tree": "/home/user/w/floorapp-pm3",
+      "description": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    }
+  },
+  "objects": {
+    "zjit GET /ok": {
+      "base": 255.997,
+      "base1": 255.997,
+      "base2": 255.997,
+      "candidate": 255.997,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit GET /items/42": {
+      "base": 266.998,
+      "base1": 266.998,
+      "base2": 266.998,
+      "candidate": 266.998,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit ActionController::LogSubscriber#consumes?": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit EventReporter#emitting?": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    }
+  },
+  "instructions": {
+    "zjit GET /ok": {
+      "base": 697534.015,
+      "base1": 697678.23,
+      "base2": 697389.8,
+      "candidate": 694721.425,
+      "change": -0.004032190458840845,
+      "aa": 0.00041349954811871763,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1888,
+                1888
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                37574,
+                37574
+              ],
+              "invalidation_time_ns": [
+                357700316,
+                357700316
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1888,
+                1888
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                37574,
+                37574
+              ],
+              "invalidation_time_ns": [
+                377417777,
+                377417777
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1887,
+                1887
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                37543,
+                37543
+              ],
+              "invalidation_time_ns": [
+                358592665,
+                358592665
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1887,
+                1887
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                37543,
+                37543
+              ],
+              "invalidation_time_ns": [
+                344277427,
+                344277427
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1888,
+                1888
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                37574,
+                37574
+              ],
+              "invalidation_time_ns": [
+                371233659,
+                371233659
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1888,
+                1888
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                37574,
+                37574
+              ],
+              "invalidation_time_ns": [
+                371382973,
+                371382973
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit GET /items/42": {
+      "base": 742666.5375,
+      "base1": 741405.065,
+      "base2": 743928.01,
+      "candidate": 739808.63,
+      "change": -0.003848170552588015,
+      "aa": 0.003397143768578728,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1910,
+                1910
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38102,
+                38102
+              ],
+              "invalidation_time_ns": [
+                374207363,
+                374207363
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1910,
+                1910
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38102,
+                38102
+              ],
+              "invalidation_time_ns": [
+                365338367,
+                365338367
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1909,
+                1909
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38071,
+                38071
+              ],
+              "invalidation_time_ns": [
+                374392268,
+                374392268
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1909,
+                1909
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38071,
+                38071
+              ],
+              "invalidation_time_ns": [
+                356828551,
+                356828551
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1911,
+                1911
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38131,
+                38131
+              ],
+              "invalidation_time_ns": [
+                370572287,
+                370572287
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1910,
+                1910
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                38102,
+                38102
+              ],
+              "invalidation_time_ns": [
+                355685437,
+                355685437
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit ActionController::LogSubscriber#consumes?": {
+      "base": 7774.07,
+      "base1": 7775.07,
+      "base2": 7773.07,
+      "candidate": 7166.07,
+      "change": -0.07820871178160216,
+      "aa": 0.0002572654992815861,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1460,
+                1460
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29734,
+                29734
+              ],
+              "invalidation_time_ns": [
+                361581359,
+                361581359
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1460,
+                1460
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29734,
+                29734
+              ],
+              "invalidation_time_ns": [
+                374990274,
+                374990274
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1458,
+                1458
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29676,
+                29676
+              ],
+              "invalidation_time_ns": [
+                361889726,
+                361889726
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1458,
+                1458
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29676,
+                29676
+              ],
+              "invalidation_time_ns": [
+                350215531,
+                350215531
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1460,
+                1460
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29734,
+                29734
+              ],
+              "invalidation_time_ns": [
+                344813836,
+                344813836
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1460,
+                1460
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29734,
+                29734
+              ],
+              "invalidation_time_ns": [
+                375287778,
+                375287778
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit EventReporter#emitting?": {
+      "base": 13006.36,
+      "base1": 12996.36,
+      "base2": 13016.36,
+      "candidate": 12364.07,
+      "change": -0.049382763509544625,
+      "aa": 0.001537709243785348,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1464,
+                1464
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29774,
+                29774
+              ],
+              "invalidation_time_ns": [
+                380913400,
+                380913400
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1464,
+                1464
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29774,
+                29774
+              ],
+              "invalidation_time_ns": [
+                385895456,
+                385895456
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1462,
+                1462
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29730,
+                29730
+              ],
+              "invalidation_time_ns": [
+                363125369,
+                363125369
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1462,
+                1462
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29730,
+                29730
+              ],
+              "invalidation_time_ns": [
+                358221381,
+                358221381
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1464,
+                1464
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29774,
+                29774
+              ],
+              "invalidation_time_ns": [
+                387147879,
+                387147879
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1464,
+                1464
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                29774,
+                29774
+              ],
+              "invalidation_time_ns": [
+                408158981,
+                408158981
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

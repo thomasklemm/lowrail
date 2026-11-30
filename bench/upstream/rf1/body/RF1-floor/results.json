@@ -1,0 +1,470 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/rf1/rf1_floor.rb",
+  "at": "2026-11-30T22:24:45Z",
+  "n": 200,
+  "warmup": 300,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/floorapp",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/floorapp-rf1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    }
+  },
+  "objects": {
+    "interp GET /ok": {
+      "base": 257.997,
+      "base1": 257.997,
+      "base2": 257.997,
+      "candidate": 257.997,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp GET /items/42": {
+      "base": 269.998,
+      "base1": 269.998,
+      "base2": 269.998,
+      "candidate": 269.998,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp GET /items/42, Accept: application/json": {
+      "base": 269.998,
+      "base1": 269.998,
+      "base2": 269.998,
+      "candidate": 269.998,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit GET /ok": {
+      "base": 261.997,
+      "base1": 261.997,
+      "base2": 261.997,
+      "candidate": 261.997,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit GET /items/42": {
+      "base": 273.998,
+      "base1": 273.998,
+      "base2": 273.998,
+      "candidate": 273.998,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit GET /items/42, Accept: application/json": {
+      "base": 273.998,
+      "base1": 273.998,
+      "base2": 273.998,
+      "candidate": 273.998,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    }
+  },
+  "instructions": {
+    "interp GET /ok": {
+      "base": 1177279.01,
+      "base1": 1176922.55,
+      "base2": 1177635.47,
+      "candidate": 1146399.305,
+      "change": -0.026229725271327164,
+      "aa": 0.0006055658802580074,
+      "claim": true
+    },
+    "interp GET /items/42": {
+      "base": 1247680.82,
+      "base1": 1247422.655,
+      "base2": 1247938.985,
+      "candidate": 1217496.97,
+      "change": -0.024191964416027556,
+      "aa": 0.0004138318003478442,
+      "claim": true
+    },
+    "interp GET /items/42, Accept: application/json": {
+      "base": 1207742.94,
+      "base1": 1207820.125,
+      "base2": 1207665.755,
+      "candidate": 1208771.57,
+      "change": 0.0008516961399087641,
+      "aa": 0.00012781693428910607,
+      "claim": true
+    },
+    "yjit GET /ok": {
+      "base": 690013.4075,
+      "base1": 689978.58,
+      "base2": 690048.235,
+      "candidate": 667862.78,
+      "change": -0.03210173492172319,
+      "aa": 0.00010094731383901107,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1779,
+                1779
+              ],
+              "compiled_block_count": [
+                29963,
+                29963
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1778,
+                1778
+              ],
+              "compiled_block_count": [
+                29956,
+                29956
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1778,
+                1778
+              ],
+              "compiled_block_count": [
+                29966,
+                29966
+              ],
+              "invalidation_count": [
+                1150,
+                1150
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1777,
+                1777
+              ],
+              "compiled_block_count": [
+                29960,
+                29960
+              ],
+              "invalidation_count": [
+                1150,
+                1150
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1779,
+                1779
+              ],
+              "compiled_block_count": [
+                29963,
+                29963
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1778,
+                1778
+              ],
+              "compiled_block_count": [
+                29959,
+                29959
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit GET /items/42": {
+      "base": 719295.2424999999,
+      "base1": 719262.02,
+      "base2": 719328.465,
+      "candidate": 697340.065,
+      "change": -0.03052317908247526,
+      "aa": 0.00009237514176933929,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30454,
+                30454
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30454,
+                30454
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1803,
+                1803
+              ],
+              "compiled_block_count": [
+                30457,
+                30457
+              ],
+              "invalidation_count": [
+                1150,
+                1150
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1803,
+                1803
+              ],
+              "compiled_block_count": [
+                30457,
+                30457
+              ],
+              "invalidation_count": [
+                1150,
+                1150
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30454,
+                30454
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30454,
+                30454
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit GET /items/42, Accept: application/json": {
+      "base": 687926.0025,
+      "base1": 687850.275,
+      "base2": 688001.73,
+      "candidate": 688225.835,
+      "change": 0.00043584992994949445,
+      "aa": 0.00022016176078466828,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30467,
+                30467
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30467,
+                30467
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1805,
+                1805
+              ],
+              "compiled_block_count": [
+                30473,
+                30473
+              ],
+              "invalidation_count": [
+                1150,
+                1150
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1805,
+                1805
+              ],
+              "compiled_block_count": [
+                30489,
+                30489
+              ],
+              "invalidation_count": [
+                1153,
+                1153
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1805,
+                1805
+              ],
+              "compiled_block_count": [
+                30471,
+                30471
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1804,
+                1804
+              ],
+              "compiled_block_count": [
+                30467,
+                30467
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

@@ -1,0 +1,184 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/rf1/rf1_browser.rb",
+  "at": "2026-11-30T21:43:28Z",
+  "n": 200,
+  "warmup": 300,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/floorapp",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/floorapp-rf1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "fatal: not a git repository (or any of the parent directories): .git",
+      "dirty": true
+    }
+  },
+  "objects": {
+    "interp GET /items/42, browser Accept": {
+      "base": 352.997,
+      "base1": 352.997,
+      "base2": 352.997,
+      "candidate": 353.997,
+      "change": 0.002832885265313889,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit GET /items/42, browser Accept": {
+      "base": 356.997,
+      "base1": 356.997,
+      "base2": 356.997,
+      "candidate": 357.997,
+      "change": 0.0028011439872044352,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "interp GET /items/42, browser Accept": {
+      "base": 1473044.6575,
+      "base1": 1473395.52,
+      "base2": 1472693.795,
+      "candidate": 1450146.185,
+      "change": -0.015544995451028942,
+      "aa": 0.0004763772750725944,
+      "claim": true
+    },
+    "yjit GET /items/42, browser Accept": {
+      "base": 891562.72,
+      "base1": 891511.985,
+      "base2": 891613.455,
+      "candidate": 871673.04,
+      "change": -0.022308783839683155,
+      "aa": 0.00011381139848464285,
+      "claim": false,
+      "jit": {
+        "flat": false,
+        "moved": [
+          "base n200 compiled_block_count +1"
+        ],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1811,
+                1811
+              ],
+              "compiled_block_count": [
+                30691,
+                30691
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1811,
+                1811
+              ],
+              "compiled_block_count": [
+                30690,
+                30691
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1811,
+                1811
+              ],
+              "compiled_block_count": [
+                30698,
+                30698
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1811,
+                1811
+              ],
+              "compiled_block_count": [
+                30698,
+                30698
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                1811,
+                1811
+              ],
+              "compiled_block_count": [
+                30694,
+                30694
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                1811,
+                1811
+              ],
+              "compiled_block_count": [
+                30694,
+                30694
+              ],
+              "invalidation_count": [
+                1151,
+                1151
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}
