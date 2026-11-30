@@ -1,0 +1,69 @@
+warning: `package.homepage` is redundant with `package.repository`
+ --> rubydex-sys/Cargo.toml:8:12
+  |
+8 | homepage = "https://github.com/Shopify/rubydex"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9 | repository = "https://github.com/Shopify/rubydex"
+  |              ------------------------------------
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rubydex-sys` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+ --> rubydex/Cargo.toml:8:12
+  |
+8 | homepage = "https://github.com/Shopify/rubydex"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9 | repository = "https://github.com/Shopify/rubydex"
+  |              ------------------------------------
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rubydex` (manifest) generated 1 warning
+   Compiling rubydex v0.4.4 (/tmp/mx-wt-1101/rust/rubydex)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 36.31s
+     Running unittests src/lib.rs (/home/user/workspace/rdx-target/debug/build/rubydex/627a691614f04acb/out/rubydex-627a691614f04acb)
+
+running 2 tests
+test resolution::tests::include_tests::control_superclass_constant_with_top_level_decoy ... FAILED
+test resolution::tests::include_tests::included_constant_is_looked_up_before_later_includes ... FAILED
+
+failures:
+
+---- resolution::tests::include_tests::control_superclass_constant_with_top_level_decoy stdout ----
+
+thread 'resolution::tests::include_tests::control_superclass_constant_with_top_level_decoy' (515356) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+resolve #1 gives a different graph when units are reordered under `Perturbation::Kinds` (seed 0). Remove the ordering assumption or record it with `order_dependent(Perturbation::Kinds, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+- default order
++ reordered
+- declaration Base::Rate: referenced at file:///foo.rb:9:9-9:13
++ declaration Rate: referenced at file:///foo.rb:9:9-9:13
+- declaration Shop::Synth::X: alias of [Base::Rate]
++ declaration Shop::Synth::X: alias of [Rate]
+- reference at file:///foo.rb:9:9-9:13: resolved to Base::Rate
++ reference at file:///foo.rb:9:9-9:13: resolved to Rate
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- resolution::tests::include_tests::included_constant_is_looked_up_before_later_includes stdout ----
+
+thread 'resolution::tests::include_tests::included_constant_is_looked_up_before_later_includes' (515357) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+resolve #1 gives a different graph when units are reordered under `Perturbation::Kinds` (seed 0). Remove the ordering assumption or record it with `order_dependent(Perturbation::Kinds, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+- default order
++ reordered
+- declaration Base::Rate: descendant Shop::Synth
+- declaration Base::Rate: referenced at file:///foo.rb:12:13-12:17
++ declaration Rate: descendant Shop::Synth
++ declaration Rate: referenced at file:///foo.rb:12:13-12:17
+- declaration Shop::Synth: complete ancestors [Shop::Synth, Shop::Price, Base::Tax, Base::Rate, Base, Object, Kernel, BasicObject]
++ declaration Shop::Synth: complete ancestors [Shop::Synth, Shop::Price, Base::Tax, Rate, Base, Object, Kernel, BasicObject]
+- reference at file:///foo.rb:12:13-12:17: resolved to Base::Rate
++ reference at file:///foo.rb:12:13-12:17: resolved to Rate
+
+
+failures:
+    resolution::tests::include_tests::control_superclass_constant_with_top_level_decoy
+    resolution::tests::include_tests::included_constant_is_looked_up_before_later_includes
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 1168 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `-p rubydex --lib`

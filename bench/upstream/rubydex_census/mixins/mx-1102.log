@@ -1,0 +1,65 @@
+warning: `package.homepage` is redundant with `package.repository`
+ --> rubydex-sys/Cargo.toml:8:12
+  |
+8 | homepage = "https://github.com/Shopify/rubydex"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9 | repository = "https://github.com/Shopify/rubydex"
+  |              ------------------------------------
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rubydex-sys` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+ --> rubydex/Cargo.toml:8:12
+  |
+8 | homepage = "https://github.com/Shopify/rubydex"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9 | repository = "https://github.com/Shopify/rubydex"
+  |              ------------------------------------
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rubydex` (manifest) generated 1 warning
+   Compiling rubydex v0.4.4 (/tmp/mx-wt-1101/rust/rubydex)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 58.62s
+     Running unittests src/lib.rs (/home/user/workspace/rdx-target/debug/build/rubydex/627a691614f04acb/out/rubydex-627a691614f04acb)
+
+running 6 tests
+test resolution::tests::include_tests::include_on_dynamic_namespace_definitions ... ok
+test resolution::tests::include_tests::included_constant_is_looked_up_before_later_includes ... FAILED
+test resolution::tests::include_tests::included_modules_involved_in_definitions ... ok
+test resolution::tests::include_tests::includes_resolved_through_superclass ... FAILED
+test resolution::tests::include_tests::includes_involving_parent_scopes ... ok
+test resolution::tests::prepend_tests::prepends_resolved_through_superclass ... FAILED
+
+failures:
+
+---- resolution::tests::include_tests::included_constant_is_looked_up_before_later_includes stdout ----
+
+thread 'resolution::tests::include_tests::included_constant_is_looked_up_before_later_includes' (516000) panicked at rubydex/src/resolution_tests.rs:1330:9:
+assertion `left == right` failed: Expected reference at `file:///foo.rb:12:13-12:17` to be resolved to `Base::Rate`, but got `Rate`
+  left: "Rate"
+ right: "Base::Rate"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- resolution::tests::include_tests::includes_resolved_through_superclass stdout ----
+
+thread 'resolution::tests::include_tests::includes_resolved_through_superclass' (516003) panicked at rubydex/src/resolution_tests.rs:1285:9:
+Reference to found at `file:///foo.rb:7:11-7:15` is unresolved
+
+---- resolution::tests::prepend_tests::prepends_resolved_through_superclass stdout ----
+
+thread 'resolution::tests::prepend_tests::prepends_resolved_through_superclass' (516004) panicked at rubydex/src/resolution_tests.rs:1718:9:
+assertion `left == right` failed: Incorrect ancestors for Synth
+  left: ["Base::Price", "Base::Rate", "Synth", "Base", "Object", "Kernel", "BasicObject"]
+ right: ["Partial(Price)", "Partial(Rate)", "Synth", "Base", "Object", "Kernel", "BasicObject"]
+
+
+failures:
+    resolution::tests::include_tests::included_constant_is_looked_up_before_later_includes
+    resolution::tests::include_tests::includes_resolved_through_superclass
+    resolution::tests::prepend_tests::prepends_resolved_through_superclass
+
+test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 1168 filtered out; finished in 0.63s
+
+error: test failed, to rerun pass `-p rubydex --lib`

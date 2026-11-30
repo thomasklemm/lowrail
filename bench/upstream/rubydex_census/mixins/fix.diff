@@ -1,0 +1,255 @@
+commit 8db7a42f7975658b4c14e0ce3fd9071e29affbc2
+Author: Thomas Klemm <github@tklemm.eu>
+Date:   Mon Nov 30 18:40:13 2026 +0000
+
+    Look up a mixin's constant before the mixins added after it
+    
+    When a class includes two modules that it can only reach through its
+    superclass, neither include resolved:
+    
+        class Base
+          module Rate; end
+          module Price; end
+        end
+    
+        class Synth < Base
+          include Rate
+          include Price
+        end
+    
+    While a mixin is unresolved, the ancestor chain holds a partial entry for
+    it, and searching that chain stops at any partial entry with a different
+    name. Later includes come before earlier ones in the chain, so looking up
+    `Rate` stopped at `Price`, looking up `Price` stopped at `Rate`, and the
+    resolution loop gave up on both.
+    
+    Ruby looks up a mixin's constant when the `include` or `prepend` runs,
+    before the later mixins are added. When the name being looked up is the
+    mixin's own partial entry in the chain, skip the mixins added after it:
+    later includes sit between the declaration and that entry, later prepends
+    before it. This also keeps a later include, or the top-level constant
+    found through `Object` while the chain is partial, from answering the
+    lookup. Other lookups find no such entry and search the chain as before.
+
+diff --git a/rust/rubydex/src/resolution.rs b/rust/rubydex/src/resolution.rs
+index 44dc40dc..a1e35f7e 100644
+--- a/rust/rubydex/src/resolution.rs
++++ b/rust/rubydex/src/resolution.rs
+@@ -1478,7 +1478,7 @@ impl<'a> Resolver<'a> {
+ 
+         match name.parent_scope() {
+             ParentScope::TopLevel => {
+-                let result = self.search_ancestors(*OBJECT_ID, *name.str());
++                let result = self.search_ancestors(*OBJECT_ID, &name);
+ 
+                 if let Outcome::Resolved(declaration_id) = result {
+                     self.graph.record_resolved_name(name_id, declaration_id);
+@@ -1568,7 +1568,7 @@ impl<'a> Resolver<'a> {
+                         Some(Declaration::Namespace(_)) => {
+                             found_namespace = true;
+ 
+-                            match self.search_ancestors(id, *name.str()) {
++                            match self.search_ancestors(id, &name) {
+                                 Outcome::Resolved(declaration_id) => {
+                                     self.graph.record_resolved_name(name_id, declaration_id);
+                                     return Outcome::Resolved(declaration_id);
+@@ -1689,7 +1689,7 @@ impl<'a> Resolver<'a> {
+                             }
+                             Some(Declaration::Namespace(_)) => {
+                                 decl_id = Some(id);
+-                                result = self.search_ancestors(id, str_id);
++                                result = self.search_ancestors(id, name);
+                                 break;
+                             }
+                             _ => {}
+@@ -1726,7 +1726,7 @@ impl<'a> Resolver<'a> {
+             );
+ 
+             if is_module || chain_incomplete {
+-                let object_outcome = self.search_ancestors(*OBJECT_ID, str_id);
++                let object_outcome = self.search_ancestors(*OBJECT_ID, name);
+ 
+                 match object_outcome {
+                     // Found the constant through Object's ancestors.
+@@ -1744,11 +1744,13 @@ impl<'a> Resolver<'a> {
+         // When there's no nesting, we're working at the top level of a script. The top level is the magic `<main>`
+         // object, which is an instance of `Object`. To resolve constants at the top level, we need to search the
+         // ancestors of `Object`
+-        self.search_ancestors(*OBJECT_ID, str_id)
++        self.search_ancestors(*OBJECT_ID, name)
+     }
+ 
+     /// Search for a member in a declaration's ancestor chain.
+-    fn search_ancestors(&mut self, declaration_id: DeclarationId, str_id: StringId) -> Outcome {
++    fn search_ancestors(&mut self, declaration_id: DeclarationId, name: &Name) -> Outcome {
++        let str_id = *name.str();
++
+         match self.linearize_ancestors(declaration_id) {
+             Ancestors::Complete(ids) | Ancestors::Cyclic(ids) => ids
+                 .iter()
+@@ -1768,7 +1770,30 @@ impl<'a> Resolver<'a> {
+                 })
+                 .unwrap_or(Outcome::Unresolved),
+             Ancestors::Partial(ids) => {
+-                for ancestor_id in ids {
++                // Ruby looks up a mixin's constant before the later mixins are added. Later prepends come first in the
++                // chain, later includes right after the declaration itself
++                let mixin = Ancestor::Partial(name.id());
++                let later_mixins = ids
++                    .iter()
++                    .position(|ancestor| *ancestor == mixin)
++                    .map_or(0..0, |mixin_index| {
++                        let own_index = ids
++                            .iter()
++                            .position(|ancestor| *ancestor == Ancestor::Complete(declaration_id))
++                            .unwrap();
++
++                        if mixin_index < own_index {
++                            0..mixin_index
++                        } else {
++                            own_index + 1..mixin_index
++                        }
++                    });
++
++                for (index, ancestor_id) in ids.into_iter().enumerate() {
++                    if later_mixins.contains(&index) {
++                        continue;
++                    }
++
+                     match ancestor_id {
+                         Ancestor::Partial(name_id) => {
+                             // Stop at unresolved ancestors to avoid resolving to a later one.
+diff --git a/rust/rubydex/src/resolution_tests.rs b/rust/rubydex/src/resolution_tests.rs
+index e810aac3..1d39e119 100644
+--- a/rust/rubydex/src/resolution_tests.rs
++++ b/rust/rubydex/src/resolution_tests.rs
+@@ -1233,6 +1233,87 @@ mod include_tests {
+         );
+     }
+ 
++    #[test]
++    fn includes_resolved_through_superclass() {
++        let mut context = graph_test();
++        context.index_uri("file:///foo.rb", {
++            r"
++            class Base
++              module Rate; end
++              module Price; end
++            end
++
++            class Synth < Base
++              include Rate
++              include Price
++            end
++            "
++        });
++        context.resolve();
++
++        assert_no_diagnostics!(&context);
++
++        assert_constant_reference_to!(context, "Base::Rate", "file:///foo.rb:7:11-7:15");
++        assert_constant_reference_to!(context, "Base::Price", "file:///foo.rb:8:11-8:16");
++        assert_ancestors_eq!(
++            context,
++            "Synth",
++            [
++                "Synth",
++                "Base::Price",
++                "Base::Rate",
++                "Base",
++                "Object",
++                "Kernel",
++                "BasicObject"
++            ]
++        );
++    }
++
++    #[test]
++    fn included_constant_is_looked_up_before_later_includes() {
++        let mut context = graph_test();
++        context.index_uri("file:///foo.rb", {
++            r"
++            module Rate; end
++
++            class Base
++              module Rate; end
++              module Tax; end
++            end
++
++            module Shop
++              module Price; end
++
++              class Synth < Base
++                include Rate
++                include Tax
++                include Price
++              end
++            end
++            "
++        });
++        context.resolve();
++
++        assert_no_diagnostics!(&context);
++
++        assert_constant_reference_to!(context, "Base::Rate", "file:///foo.rb:12:13-12:17");
++        assert_ancestors_eq!(
++            context,
++            "Shop::Synth",
++            [
++                "Shop::Synth",
++                "Shop::Price",
++                "Base::Tax",
++                "Base::Rate",
++                "Base",
++                "Object",
++                "Kernel",
++                "BasicObject"
++            ]
++        );
++    }
++
+     #[test]
+     fn linearizing_included_modules() {
+         let mut context = graph_test();
+@@ -1754,6 +1835,41 @@ mod prepend_tests {
+         assert_ancestors_eq!(context, "Foo", ["A", "B", "Foo", "Object", "Kernel", "BasicObject"]);
+     }
+ 
++    #[test]
++    fn prepends_resolved_through_superclass() {
++        let mut context = graph_test();
++        context.index_uri("file:///foo.rb", {
++            r"
++            class Base
++              module Rate; end
++              module Price; end
++            end
++
++            class Synth < Base
++              prepend Rate
++              prepend Price
++            end
++            "
++        });
++        context.resolve();
++
++        assert_no_diagnostics!(&context);
++
++        assert_ancestors_eq!(
++            context,
++            "Synth",
++            [
++                "Base::Price",
++                "Base::Rate",
++                "Synth",
++                "Base",
++                "Object",
++                "Kernel",
++                "BasicObject"
++            ]
++        );
++    }
++
+     #[test]
+     fn prepends_involving_parent_scopes() {
+         let mut context = graph_test();

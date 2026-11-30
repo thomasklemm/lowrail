@@ -1,0 +1,47 @@
+---
+id: RDX10
+repo: Shopify/rubydex
+fork: thomasklemm/rubydex
+kind: fix
+area: resolution, ancestors
+reviewer:
+branch: mixins-through-superclass
+head: "8db7a42f79"
+base: main
+built_on: "c7d71c99fc"
+tracker: ["Shopify/rubydex#1106"]
+depends_on: []
+stacked_on:
+alternative_of:
+impact: "two or more includes or prepends that a class reaches only through its superclass resolve instead of deadlocking each other, and a mixin is no longer answered by a later include or a top-level constant of the same name; on the census only sure changes: 16 Provider classes gain their ancestors, 125 unresolved references resolve, no resolved reference changes target"
+evidence: [bench/upstream/rubydex_census/mixins]
+rank: 2
+risky: false
+state: in-review
+pr:
+note: "Fixes dai199's issue #1106 (open, no assignee, no comments, no PR as of 2026-11-30). Neither #1091 nor #1102 fixes it (new tests fail on both heads). Merge-tree clean with #1101, #1102, #1088, #1096, our open PRs and RDX9; conflicts in resolution.rs search_ancestors call sites with #1091, #1074, #1110 (each adds its own argument; they conflict with each other there too). Under #1101's reorder harness the two issue-shape tests need order_dependent(Full, AbsenceReadEarly) and the asymmetric one Kinds (a mixin-free control flips the same way, existing behaviour); whichever merges second adds them. Not fixed: include then prepend both found only through the superclass (p8) still deadlocks, as on main. Pacing: open only after #1119 has been out a while or gets a response; cap allows it (7 of 10)."
+ownership: {date: 2026-11-30, checked: ["Shopify/rubydex#1106 comments and assignees", "gh search prs Shopify/rubydex 1106", "open PRs changing search_ancestors in rust/rubydex/src/resolution.rs"], hits: ["#1091, #1074, #1110 change search_ancestors call sites"]}
+passes: []
+---
+
+# Look up a mixin before the mixins added after it
+
+When a class includes two modules that it can only reach through its superclass, neither include resolves, and the constants read through them stay unresolved too:
+
+```ruby
+class Base
+  module Rate; end
+  module Price; end
+end
+
+class Synth < Base
+  include Rate
+  include Price
+end
+```
+
+Ruby gives `[Synth, Base::Price, Base::Rate, Base, ...]`. While both are unresolved, the lookup of each one stops at the other's entry in the partial ancestor chain, so the resolution loop gives up on both. Prepends run into the same cycle.
+
+Ruby looks up a mixin's constant when the `include` or `prepend` runs, before the later mixins are added. The ancestor search now skips those later mixins when it looks up that mixin itself, which also keeps a later include or a top-level constant of the same name from being picked. Other lookups search the chain as before.
+
+Fixes #1106

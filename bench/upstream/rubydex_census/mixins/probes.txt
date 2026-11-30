@@ -1,0 +1,201 @@
+=== m1: 
+ ruby: [A, P::R, P::S, P] 
+ main:
+     L2:10 P -> P
+     L3:10 S UNRESOLVED(S)
+     L4:10 R UNRESOLVED(R)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L2:10 P -> P
+     L3:10 S -> P::S
+     L4:10 R -> P::R
+     ancestors(A) = ["A", "P::R", "P::S", "P", "Object", "Kernel", "BasicObject"]
+=== m2: 
+ ruby: [N::A, N::R, N::P::S, N::P] 
+ main:
+     L5:12 P -> N::P
+     L6:12 S -> S
+     L7:12 R -> N::R
+     ancestors(N::A) = ["N::A", "N::R", "S", "N::P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L5:12 P -> N::P
+     L6:12 S -> N::P::S
+     L7:12 R -> N::R
+     ancestors(N::A) = ["N::A", "N::R", "N::P::S", "N::P", "Object", "Kernel", "BasicObject"]
+=== m3: 
+ ruby: [P::R, P::S, A, P] 
+ main:
+     L2:10 P -> P
+     L3:10 S UNRESOLVED(S)
+     L4:10 R UNRESOLVED(R)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L2:10 P -> P
+     L3:10 S -> P::S
+     L4:10 R -> P::R
+     ancestors(A) = ["P::R", "P::S", "A", "P", "Object", "Kernel", "BasicObject"]
+=== m4: 
+ ruby: [A, P::S, P::R, P] 
+ main:
+     L2:10 P -> P
+     L3:10 S UNRESOLVED(S)
+     L3:13 R UNRESOLVED(R)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L2:10 P -> P
+     L3:10 S -> P::S
+     L3:13 R -> P::R
+     ancestors(A) = ["A", "P::S", "P::R", "P", "Object", "Kernel", "BasicObject"]
+=== m5: 
+ ruby: [A, Foo::Baz, Foo::Bar, Foo] 
+ main:
+     L3:10 Foo -> Foo
+     L4:10 Bar UNRESOLVED(Bar)
+     L5:10 Baz UNRESOLVED(Baz)
+     ancestors(A) = ["A", "Foo", "Object", "Kernel", "BasicObject"]
+ fix:
+     L3:10 Foo -> Foo
+     L4:10 Bar -> Foo::Bar
+     L5:10 Baz -> Foo::Baz
+     ancestors(A) = ["A", "Foo::Baz", "Foo::Bar", "Foo", "Object", "Kernel", "BasicObject"]
+=== m6: 
+ ruby: [A, R, P::S, P] 
+ main:
+     L3:10 P -> P
+     L4:10 S -> R::S
+     L5:10 R -> R
+     ancestors(A) = ["A", "R", "R::S", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L3:10 P -> P
+     L4:10 S -> P::S
+     L5:10 R -> R
+     ancestors(A) = ["A", "R", "P::S", "P", "Object", "Kernel", "BasicObject"]
+=== p1: # prepend X before include S: X's constant S must win (earlier prepend is visible)
+ ruby: [X, A, X::S, P] 
+ same:
+     L4:10 P -> P
+     L5:10 X -> X
+     L6:10 S -> X::S
+     ancestors(A) = ["X", "A", "X::S", "P", "Object", "Kernel", "BasicObject"]
+=== p2: # later include R has constant S: include S must still be P::S
+ ruby: [A, R, P::S, P] 
+ main:
+     L4:10 P -> P
+     L5:10 S -> R::S
+     L6:10 R -> R
+     ancestors(A) = ["A", "R", "R::S", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L4:10 P -> P
+     L5:10 S -> P::S
+     L6:10 R -> R
+     ancestors(A) = ["A", "R", "P::S", "P", "Object", "Kernel", "BasicObject"]
+=== p3: # earlier include R has constant S: include S must be R::S
+ ruby: [A, R::S, R, P] 
+ same:
+     L4:10 P -> P
+     L5:10 R -> R
+     L6:10 S -> R::S
+     ancestors(A) = ["A", "R::S", "R", "P", "Object", "Kernel", "BasicObject"]
+=== p4: # earlier include E (found through P) defines S: include S must be P::E::S, not P::S
+ ruby: [A, P::E::S, P::E, P] 
+ main:
+     L3:10 P -> P
+     L4:10 E UNRESOLVED(E)
+     L5:10 S UNRESOLVED(S)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L3:10 P -> P
+     L4:10 E -> P::E
+     L5:10 S -> P::E::S
+     ancestors(A) = ["A", "P::E::S", "P::E", "P", "Object", "Kernel", "BasicObject"]
+=== p5: # reopened in two bodies
+ ruby: [A, P::R, P::S, P] 
+ main:
+     L3:10 P -> P
+     L4:10 S UNRESOLVED(S)
+     L7:10 R UNRESOLVED(R)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L3:10 P -> P
+     L4:10 S -> P::S
+     L7:10 R -> P::R
+     ancestors(A) = ["A", "P::R", "P::S", "P", "Object", "Kernel", "BasicObject"]
+=== p6: # constant path to A::S from outside while A's chain is partial
+ ruby: P::S P::R 
+ main:
+     L3:10 P -> P
+     L4:10 S UNRESOLVED(S)
+     L5:10 R UNRESOLVED(R)
+     L7:4 A -> A
+     L7:7 S UNRESOLVED(S)
+     L8:4 A -> A
+     L8:7 R UNRESOLVED(R)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L3:10 P -> P
+     L4:10 S -> P::S
+     L5:10 R -> P::R
+     L7:4 A -> A
+     L7:7 S -> P::S
+     L8:4 A -> A
+     L8:7 R -> P::R
+     ancestors(A) = ["A", "P::R", "P::S", "P", "Object", "Kernel", "BasicObject"]
+=== p7: # extends through superclass
+ ruby: [#<Class:A>, P::R, P::S, #<Class:P>] 
+ same:
+     L3:10 P -> P
+     L4:9 S -> P::S
+     L5:9 R -> P::R
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+=== p8: # include then prepend, both through superclass
+ ruby: [P::R, A, P::S, P] 
+ same:
+     L3:10 P -> P
+     L4:10 S UNRESOLVED(S)
+     L5:10 R UNRESOLVED(R)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+=== p9: # missing module included later must not block
+ ruby: p9.rb:5:in '<class:A>': uninitialized constant A::Missing (NameError)  
+ main:
+     L3:10 P -> P
+     L4:10 S UNRESOLVED(S)
+     L5:10 Missing UNRESOLVED(Missing)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L3:10 P -> P
+     L4:10 S -> P::S
+     L5:10 Missing UNRESOLVED(Missing)
+     ancestors(A) = ["A", "P::S", "P", "Object", "Kernel", "BasicObject"]
+=== p10: # alias of a superclass module
+ ruby: [A, P::R, P::S, P] 
+ main:
+     L2:28 S -> P::S
+     L3:10 P -> P
+     L4:10 T UNRESOLVED(T)
+     L5:10 R UNRESOLVED(R)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]
+ fix:
+     L2:28 S -> P::S
+     L3:10 P -> P
+     L4:10 T -> P::T
+     L5:10 R -> P::R
+     ancestors(A) = ["A", "P::R", "P::S", "P", "Object", "Kernel", "BasicObject"]
+=== p11: # module (not class) with two includes from an earlier include
+ ruby: [M, Foo::Baz, Foo::Bar, Foo] 
+ main:
+     L4:10 Foo -> Foo
+     L5:10 Bar UNRESOLVED(Bar)
+     L6:10 Baz UNRESOLVED(Baz)
+     ancestors(M) = ["M", "Foo"]
+ fix:
+     L4:10 Foo -> Foo
+     L5:10 Bar -> Foo::Bar
+     L6:10 Baz -> Foo::Baz
+     ancestors(M) = ["M", "Foo::Baz", "Foo::Bar", "Foo"]
+=== p12: # singleton class body includes found through superclass's singleton? (class << self)
+ ruby: p12.rb:5:in 'singleton class': uninitialized constant #<Class:A>::S (NameError)  
+ same:
+     L3:10 P -> P
+     L5:12 S UNRESOLVED(S)
+     L6:12 R UNRESOLVED(R)
+     ancestors(A) = ["A", "P", "Object", "Kernel", "BasicObject"]

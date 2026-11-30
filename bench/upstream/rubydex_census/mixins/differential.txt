@@ -1,0 +1,128 @@
+campfire: refs=10543/10543 unresolved=1034->1034 changed_refs=0 changed_ancestor_lines=0
+casa: refs=10448/10448 unresolved=247->247 changed_refs=0 changed_ancestor_lines=0
+chatwoot: refs=58035/58035 unresolved=809->809 changed_refs=0 changed_ancestor_lines=0
+codetriage: refs=3447/3447 unresolved=43->43 changed_refs=0 changed_ancestor_lines=0
+discourse: refs=422828/422828 unresolved=5451->5451 changed_refs=0 changed_ancestor_lines=0
+docuseal: refs=11031/11031 unresolved=875->875 changed_refs=0 changed_ancestor_lines=0
+fizzy-r82: refs=27371/27371 unresolved=1846->1846 changed_refs=0 changed_ancestor_lines=0
+flow: refs=133909/133909 unresolved=2494->2494 changed_refs=0 changed_ancestor_lines=0
+hackatime: refs=16255/16255 unresolved=288->288 changed_refs=0 changed_ancestor_lines=0
+lago: refs=129631/129631 unresolved=1025->1025 changed_refs=0 changed_ancestor_lines=0
+lobsters: refs=7173/7173 unresolved=138->138 changed_refs=0 changed_ancestor_lines=0
+loomio: refs=70387/70387 unresolved=1106->1106 changed_refs=0 changed_ancestor_lines=0
+mastodon: refs=45069/45069 unresolved=897->897 changed_refs=0 changed_ancestor_lines=0
+pingcrm: refs=632/632 unresolved=10->10 changed_refs=0 changed_ancestor_lines=0
+react-starter-kit: refs=279/279 unresolved=2->2 changed_refs=0 changed_ancestor_lines=0
+real-blog-r4: refs=289/289 unresolved=2->2 changed_refs=0 changed_ancestor_lines=0
+redprints-cfp: refs=1294/1294 unresolved=17->17 changed_refs=0 changed_ancestor_lines=0
+sure: refs=208024/208024 unresolved=16804->16679 changed_refs=77 changed_ancestor_lines=16
+  app/models/provider/alpha_vantage.rb:151:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/alpha_vantage.rb:206:9: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/alpha_vantage.rb:2:11: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/alpha_vantage.rb:2:28: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/alpha_vantage.rb:80:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/binance_public.rb:163:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/binance_public.rb:237:23: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/binance_public.rb:2:11: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/binance_public.rb:2:28: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/binance_public.rb:330:9: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/binance_public.rb:66:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/chimnie.rb:2:11: UNRESOLVED PropertyValuationConcept  =>  Provider::PropertyValuationConcept
+  app/models/provider/chimnie.rb:2:37: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/chimnie.rb:62:7: UNRESOLVED <PropertyValuation> | UNRESOLVED PropertyValuation  =>  Provider::PropertyValuationConcept::PropertyValuation | Provider::PropertyValuationConcept::PropertyValuation::<PropertyValuation>
+  app/models/provider/eodhd.rb:109:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/eodhd.rb:181:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/eodhd.rb:239:9: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/eodhd.rb:2:11: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/eodhd.rb:2:28: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/frankfurter.rb:128:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/frankfurter.rb:146:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/frankfurter.rb:15:11: UNRESOLVED ExchangeRateConcept  =>  Provider::ExchangeRateConcept
+  app/models/provider/frankfurter.rb:15:32: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/frankfurter.rb:38:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/frankfurter.rb:51:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/frankfurter.rb:62:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/mansa.rb:157:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/mansa.rb:182:7: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/mansa.rb:208:9: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/mansa.rb:26:11: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/mansa.rb:26:28: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/mansa.rb:97:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/mfapi.rb:126:9: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/mfapi.rb:26:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/mfapi.rb:2:11: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/mfapi.rb:2:28: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/mfapi.rb:76:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/moex_public.rb:113:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/moex_public.rb:14:11: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/moex_public.rb:14:28: UNRESOLVED ExchangeRateConcept  =>  Provider::ExchangeRateConcept
+  app/models/provider/moex_public.rb:14:49: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/moex_public.rb:391:7: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/moex_public.rb:451:7: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/moex_public.rb:496:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/moex_public.rb:76:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/realie.rb:2:11: UNRESOLVED PropertyValuationConcept  =>  Provider::PropertyValuationConcept
+  app/models/provider/realie.rb:2:37: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/realie.rb:76:7: UNRESOLVED <PropertyValuation> | UNRESOLVED PropertyValuation  =>  Provider::PropertyValuationConcept::PropertyValuation | Provider::PropertyValuationConcept::PropertyValuation::<PropertyValuation>
+  app/models/provider/rentcast.rb:2:11: UNRESOLVED PropertyValuationConcept  =>  Provider::PropertyValuationConcept
+  app/models/provider/rentcast.rb:2:37: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/rentcast.rb:57:7: UNRESOLVED <PropertyValuation> | UNRESOLVED PropertyValuation  =>  Provider::PropertyValuationConcept::PropertyValuation | Provider::PropertyValuationConcept::PropertyValuation::<PropertyValuation>
+  app/models/provider/tiingo.rb:146:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/tiingo.rb:200:9: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/tiingo.rb:2:11: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/tiingo.rb:2:28: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/tiingo.rb:58:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/tinkoff_invest.rb:102:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/tinkoff_invest.rb:154:31: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/tinkoff_invest.rb:22:11: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/tinkoff_invest.rb:22:28: UNRESOLVED RateLimitable  =>  Provider::RateLimitable
+  app/models/provider/tinkoff_invest.rb:66:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/twelve_data.rb:125:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/twelve_data.rb:187:7: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/twelve_data.rb:239:9: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/twelve_data.rb:2:11: UNRESOLVED ExchangeRateConcept  =>  Provider::ExchangeRateConcept
+  app/models/provider/twelve_data.rb:2:32: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/twelve_data.rb:51:7: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/twelve_data.rb:75:7: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/yahoo_finance.rb:110:20: UNRESOLVED <UsageData> | UNRESOLVED UsageData  =>  Provider::UsageData | Provider::UsageData::<UsageData>
+  app/models/provider/yahoo_finance.rb:129:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/yahoo_finance.rb:277:23: UNRESOLVED <SecurityInfo> | UNRESOLVED SecurityInfo  =>  Provider::SecurityConcept::SecurityInfo | Provider::SecurityConcept::SecurityInfo::<SecurityInfo>
+  app/models/provider/yahoo_finance.rb:367:19: UNRESOLVED <Price> | UNRESOLVED Price  =>  Provider::SecurityConcept::Price | Provider::SecurityConcept::Price::<Price>
+  app/models/provider/yahoo_finance.rb:4:11: UNRESOLVED ExchangeRateConcept  =>  Provider::ExchangeRateConcept
+  app/models/provider/yahoo_finance.rb:4:32: UNRESOLVED SecurityConcept  =>  Provider::SecurityConcept
+  app/models/provider/yahoo_finance.rb:802:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/yahoo_finance.rb:809:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  app/models/provider/yahoo_finance.rb:821:9: UNRESOLVED <Rate> | UNRESOLVED Rate  =>  Provider::ExchangeRateConcept::Rate | Provider::ExchangeRateConcept::Rate::<Rate>
+  anc- Provider::AlphaVantage Provider::AlphaVantage Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::BinancePublic Provider::BinancePublic Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::Chimnie Provider::Chimnie Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::Eodhd Provider::Eodhd Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::Frankfurter Provider::Frankfurter Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::Mansa Provider::Mansa Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::Mfapi Provider::Mfapi Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::MoexPublic Provider::MoexPublic Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::Realie Provider::Realie Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::Rentcast Provider::Rentcast Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::Tiingo Provider::Tiingo Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::TinkoffInvest Provider::TinkoffInvest Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::TwelveData Provider::TwelveData Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc- Provider::YahooFinance Provider::YahooFinance Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::AlphaVantage Provider::AlphaVantage Provider::SecurityConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::BinancePublic Provider::BinancePublic Provider::SecurityConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::Chimnie Provider::Chimnie Provider::PropertyValuationConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::Eodhd Provider::Eodhd Provider::SecurityConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::Frankfurter Provider::Frankfurter Provider::ExchangeRateConcept::RateValidation Provider::ExchangeRateConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::Mansa Provider::Mansa Provider::SecurityConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::Mfapi Provider::Mfapi Provider::SecurityConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::MoexPublic Provider::MoexPublic Provider::SecurityConcept Provider::ExchangeRateConcept::RateValidation Provider::ExchangeRateConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::Realie Provider::Realie Provider::PropertyValuationConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::Rentcast Provider::Rentcast Provider::PropertyValuationConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::SecurityConcept::Price Provider::SecurityConcept::Price
+  anc+ Provider::SecurityConcept::SecurityInfo Provider::SecurityConcept::SecurityInfo
+  anc+ Provider::Tiingo Provider::Tiingo Provider::SecurityConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::TinkoffInvest Provider::TinkoffInvest Provider::SecurityConcept Provider::RateLimitable Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::TwelveData Provider::TwelveData Provider::ExchangeRateConcept::RateValidation Provider::ExchangeRateConcept Provider::SecurityConcept Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+  anc+ Provider::YahooFinance Provider::YahooFinance Provider::ExchangeRateConcept::RateValidation Provider::ExchangeRateConcept Provider::SecurityConcept Provider Object PP::ObjectMixin Mocha::ParameterMatchers::InstanceMethods Mocha::Inspect::ObjectMethods JSON::GeneratorMethods Hashery::Association::Kernel ActiveSupport::Tryable DEBUGGER__::ForkInterceptor DEBUGGER__::TrapInterceptor Kernel BasicObject
+thinkroom: refs=13333/13333 unresolved=213->213 changed_refs=0 changed_ancestor_lines=0
+writebook-r82: refs=3773/3773 unresolved=263->263 changed_refs=0 changed_ancestor_lines=0
+TOTAL: refs=1173751 unresolved=33564->33439 changed_refs=77 changed_ancestor_decls=16
