@@ -266,7 +266,12 @@ Evidence per rule: [pr-retrospective](upstream/pr-retrospective.md).
   Report `zjit_alloc_bytes` for new per-ISEQ or per-profile state.
 * **Evidence:** one base / A/A / head comparison, only stats that move, under about 120 words of prose. **Show the
   mechanism** (HIR or the changed path) on the real call shape and the smallest common input.
-* **No follow-ups to a fix a maintainer called narrow, nothing in code a maintainer is reworking.**
+* **No follow-ups to a fix a maintainer called narrow, nothing in code a maintainer is reworking.** Exception
+  (Thomas, 2026-11-30): a fix that solves the same problem better and completely than an open PR may open as an
+  alternative. It counts as better when it covers that PR's cases plus more, or is simpler, and has no regression the
+  other lacks. Its body links the other PR first and says in one or two plain sentences what it does differently and
+  why. A partial fix, or one that only moves the problem, does not qualify. The pacing rules for the repository
+  still apply.
 * **Answer review with the change or one named blocker**, not a menu.
 * **Tests test one thing**, plus asserts on the invariants the change relies on.
 * **Rails:** small, obvious, numbers from real apps; drop or simplify L2 candidates and any needing more than two
