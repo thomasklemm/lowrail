@@ -1,0 +1,221 @@
+# Astra exact-head review, 2026-11-30
+
+Reviewer: `astra`. Independent source builds and adversarial runs in
+[this thread](https://ampcode.com/threads/T-01a22d13-d5bd-7682-93b4-e6955125ef27), starting from Lowrail
+`f89348361e3861140f5247e948909d84d68d3105`. Read AGENTS.md and DECISIONS, including Pull requests,
+PR descriptions, Review gates, Exactness checklist and Claims are checked. No delegation, GitHub post,
+Ruby-fork push or queue-item edit. Raw scripts, outputs and build/test logs are in `astra-review-raw.tar.gz`.
+
+## Verdicts
+
+| Artifact | Exact identity reviewed | Verdict |
+| --- | --- | --- |
+| PEV1 head | `b15cec1cd3b119ba0e734d1d588fb637d2d2cb7a` | **changes**: source-encoding error precedence |
+| PEV1 title/body | `PrQueue.parse(...).body` SHA-256 `ffc0711ab72c7a2207b25fa79d054a1e76f9285cb0433f06b7db9cc1d41b68c5`; title “Reject a NUL byte in the file name of eval with Prism” | **approve** as text; not permission to open the blocked head |
+| PEV1 commit message | commit `b15cec1cd3b119ba0e734d1d588fb637d2d2cb7a` | **approve** |
+| BT1 head | `54c940128e690373aebacf56a6db9f02a4e03aba` | **approve**; the known NUL behavior difference remains, not a new regression in this amendment |
+| BT1 proposed body | SHA-256 `a61474f7f8dd460af9e93d735f224ec2a0c75f8d9c22bb167af25dc159ba1a91` | **changes**: unqualified equivalence sentence |
+| BT1 commit message | commit `54c940128e690373aebacf56a6db9f02a4e03aba` | **approve** |
+| Reply to nobu | SHA-256 `fe5cf968a798a6d34709febe64479d460ec70478e3a33769cb70da5f6e1479de` | **changes**: “only about speed” overstates the split |
+
+The PEV1 title-and-body block below the front matter, with its original final newline, separately hashes to
+`1a21bba905b00d6376aef611736e464c403cafb9cb93a09d203c5b927ec18d57`.
+The body hash above is the actual queue parser's result, without title or trailing newline.
+
+## Must-fix 1: PEV1 changes which error wins
+
+Minimal input, run with the encoding extension load path available:
+
+```ruby
+eval("1".encode("UTF-16LE"), nil, "a\0b.rb")
+```
+
+| Executable/parser | Result |
+| --- | --- |
+| parent `8759a4d5ceb619b5c6af66ec8593d02c653fab84`, Prism | `ArgumentError: invalid source encoding` |
+| parent, parse.y | `ArgumentError: invalid source encoding` |
+| PEV1, Prism | `ArgumentError: string contains null byte` |
+| PEV1, parse.y | `ArgumentError: invalid source encoding` |
+
+`source-encoding-order.txt` demonstrates the same discrepancy for eval with a binding, Binding#eval,
+instance_eval, class_eval and module_eval. `edge_probe.rb` also retains the individual repro.
+This is not the pre-existing difference in SyntaxError wording: both parsers agreed before the change.
+
+Cause: the new `StringValueCStr(fname)` in `pm_eval_make_iseq` executes before `pm_parse_string` checks
+`rb_enc_asciicompat(rb_enc_get(source))`. parse.y rejects this source encoding before its filename check.
+The new filename check therefore wins over an existing source error only under Prism.
+
+Smallest fix: preserve source-encoding validation before the added filename validation, either checking
+source encoding first or deferring the filename check until after that validation. Add one regression
+asserting `invalid source encoding` for UTF-16LE source plus a NUL filename under both parsers. No change
+to the intended rejection of a NUL filename with valid source is requested. Re-review the new exact head.
+
+## Must-fixes 2 and 3: BT1 still changes the NUL error path
+
+On the exact BT1 base and amended head, with Prism:
+
+```ruby
+eval("caller(0, 1)", nil, "a\0b.rb")
+```
+
+Base `274cfe719ad275bcd66bd8c7201ff871e217c9a2` raises `ArgumentError: string contains null byte`;
+BT1 returns a String containing the whole `a\0b.rb` path. Explicitly rescuing an exception from that
+eval and requesting `Exception#backtrace` has the same error-to-result change. These runs are in
+`edge-bt-base-prism.txt` and `edge-bt-prism.txt`.
+
+The implementation still removes the formatter's `StringValueCStr` check. Removing its test and prose
+does not remove that behavior. PEV1 is a separate unmerged fix and is not part of this exact BT1 head.
+
+* **Body:** “It builds the same strings as before.” is supportable only for cases where the old formatter
+  successfully built a string. It is not an unqualified equivalence statement for all accepted eval inputs.
+  Smallest fix: say “The strings are unchanged where formatting already succeeds.” This avoids reintroducing
+  the NUL example while accurately bounding the claim. The new body must be rehashed and checked.
+* **Reply:** the parenthetical “test, description and commit message” accurately names the removed material,
+  but “so it's only about speed” suggests the behavior change is gone too. Smallest fix: remove that clause,
+  and call the removed material the “NUL test and discussion” rather than the “NUL part”. For example:
+  “The NUL test and discussion are out of this PR now.” Keep the separate-fix sentence and substitute the
+  real PEV1 PR number only after it exists. This pass does not approve an uncreated PR reference.
+
+No further C change is requested for BT1: the behavior difference is already known, belongs to invalid
+filename handling, and the separate eval rejection is the chosen policy. The text must not imply that this
+amendment eliminated it. All successfully returned old strings in the differential remained identical.
+
+## Builds, regression test and suites
+
+Built the exact PEV1 head, its parent, the exact BT1 head and its parent from the fork's Git objects.
+The source checkout had no tracked modifications. Baseline and head use one toolchain/configuration;
+only the Git revision changes between incremental `make -j2` builds. GCC, platform, configuration and
+binary hashes are retained in `provenance.txt` and the configure/build logs. Ruby 4.0.9 is the baseruby.
+
+```sh
+git clone --depth 1 --branch thomasklemm/prism-eval-nul-file-name https://github.com/thomasklemm/ruby.git ruby
+git -C ruby fetch --depth=2 origin b15cec1cd3b119ba0e734d1d588fb637d2d2cb7a 54c940128e690373aebacf56a6db9f02a4e03aba
+git -C ruby fetch --depth=1 origin thomasklemm/backtrace-format-length
+# In ruby:
+./autogen.sh
+./configure --disable-install-doc --disable-yjit --disable-zjit \
+  --with-baseruby=/home/user/.local/share/mise/installs/ruby/4.0.9/bin/ruby
+make -j2
+# run_review.sh records subsequent checkouts/builds, probes and suites.
+make test-all RUN_OPTS='--parser=prism' TESTS='ruby/test_eval.rb ruby/test_backtrace.rb'
+make test-all RUN_OPTS='--parser=parse.y' TESTS='ruby/test_eval.rb ruby/test_backtrace.rb'
+```
+
+PEV1: both suite invocations pass, **72 tests / 4,407 assertions**, zero failures/errors/skips.
+BT1: `test_backtrace.rb` alone passes under both parsers, **32 tests / 3,863 assertions**, zero failures/errors/skips.
+
+Copied PEV1's exact `test_eval.rb` outside the checkout and ran its new test against saved parent/head binaries:
+
+```sh
+../ruby-master --disable-gems -I. -Ilib -I.ext/common -I.ext/x86_64-linux -Itest/lib \
+  --parser=prism test/runner.rb /home/user/workspace/repo/.amp/in/orb-backup/test_eval_pev.rb \
+  -n test_file_name_with_nul
+```
+
+Repeat with `ruby-pev` and each parser. Parent/Prism fails as required: **1 test, 1 failure**, ArgumentError
+expected but nothing raised. Parent/parse.y and both head parsers pass: **1 test, 6 assertions** each.
+The earlier `make test-all TESTS=ABSOLUTE_PATH TESTOPTS=...` attempts selected zero tests; they are retained
+in the logs but explicitly do not count as validation. The direct runner results supersede them.
+The added test is behavior-only; no new code comments need removal.
+
+## Adversarial coverage and exactness
+
+`eval_probe.rb` runs **3,505 records per build/parser**: seven eval call forms; ordinary, frozen,
+String-subclass, singleton-method, public/private/GC-triggering/yielding/wrong-result/raising `to_str`, and
+method_missing filename objects; empty, Unicode, invalid byte, substring, 1 MiB and NUL-at-both-ends
+filenames; eleven encoding names, including wide encodings; source and line errors; omitted filename;
+nested evals; four threads; and `GC.stress = true` around every eval route. Output includes bytes,
+encoding, validity and frozen state; long outputs use length plus SHA-256. Conversion events and fiber
+yields are recorded. `edge_probe.rb` adds extend/prepend, mutation of the filename in source/line coercion,
+nested eval inside coercion, invalid bindings, non-ASCII-compatible source, warnings and edited ISeq input.
+
+* parse.y parent/head: all 3,505 records identical.
+* Prism parent/head: 1,094 records differ, all involving NUL filenames, including the mixed thread/stress
+  records. No change was observed for a filename without NUL.
+* PEV1 Prism/parse.y: the main matrix has only 14 existing diagnostic differences: seven syntax-error
+  messages and seven unknown-source-encoding magic-comment messages. The separate non-ASCII-compatible
+  source probe finds the new precedence mismatch above; the broad matrix alone would miss it.
+* Wide filenames use the same `StringValueCStr` behavior and error text as parse.y: embedded zero bytes
+  are not automatically a NUL character in UTF-16/32. Tests compare results rather than assuming every
+  zero byte must reject.
+* Edited-ISeq binding plus omitted filename evaluates on both parsers; nested eval from such an ISeq
+  raises on both. This unverified binary-loader route is not evidence of a new PEV1 regression.
+
+`bt_probe.rb` defines real methods in each tested filename, rather than accidentally formatting the harness's
+own frame. Its **504 records per build/parser** cover twelve filename encodings, four actual method-name
+encodings, invalid byte sequences, substring and 1 MiB paths with non-ASCII early/late, caller, location
+path/label/to_s/inspect, exception backtraces, Thread#backtrace, String subclasses, conversion, four threads
+and GC.stress. Base/head differences: **51 Prism records, 16 parse.y records**, all in NUL-byte filename
+cases changing a formatter error into a result. The parse.y cases are malformed wide-encoding paths whose
+zero bytes pass its character check but fail the old formatter after conversion. No other public-output
+change or crash was observed. Output strings' bytes, encoding, validity, ascii-only and frozen state match
+for every previously successful record.
+
+Checklist: both changes keep existing coercion at the API boundary, do not dispatch new Ruby methods on
+String subclasses, do not adopt caller-owned strings as accumulators, and keep frozen inputs working.
+PEV1 checks the existing interned filename before parser resource allocation; it adds no persistent state.
+BT1 appends to a fresh output string, retains the prior encoding-compatibility/conversion branches, and
+guards the converted temporary with `RB_GC_GUARD`. No new load-order/configuration boundary is introduced.
+There is no Ruby callback inside the formatter to suspend/reload; fibers and coercion mutation are exercised
+at its actual public entry boundary. Flog/RuboCop Metrics do not apply to these C functions.
+
+## Exact amendment and sentence-by-sentence claim audit
+
+`audit.py` asserts the entire old/new BT1 tree diff names only `test/ruby/test_backtrace.rb`, and that its
+contents are precisely the parser_support require and six-line test deletion. It also asserts:
+
+* `vm_backtrace.c` has identical blob `4de49ef81254e86b71504c5b8b68d7ab9f29bb52` on old and amended heads.
+* `benchmark/vm_backtrace_to_s.yml` has identical blob `1c284efa00933a848d09d23dd52643f76387e230`.
+* The proposed body is byte-identical to `body-posted.md` from “This makes backtraces faster again.” onward.
+* The amended message ends its first paragraph at “slower than in 4.0.” and drops the NUL clause, with
+  the final encoding paragraph unchanged. No trailers or unnecessary comments were added.
+
+PEV1 body: the listed eval forms reject under parse.y, and ISeq.compile rejects under both parsers;
+the parent Prism build accepts the body example and prints 1. Running caller/backtrace explicitly on that
+input raises; warning stderr contains `a:1: warning: warning probe`, demonstrating truncation. The head
+rejects the example. The implementation adds the same check in the named function. All factual sentences
+and the example are supported; the error-precedence edge is the head blocker, not a false body example.
+The commit's C-string explanation is confirmed by `parse.y`'s `ruby_sourcefile = StringValueCStr(fname)`.
+
+BT1 body/message: inspected `ruby__sfvextra` in `sprintf.c` and both formatter versions. The conversion,
+encoding check, old `StringValueCStr`, and new explicit-length append are as described. The encoding
+branches match; no dependence on an input NUL terminator is reintroduced. The equivalence sentence has
+the limitation above. The regression/speed statements are supported by the retained measurements audited
+below. No factual problem was found in the shortened commit message.
+
+Reply: “It shouldn't” states the agreed policy; parse.y/Prism behavior is independently reproduced.
+The exact amended diff and text demonstrate the named removals. The “only about speed” qualification is
+the text blocker. `#NNNNN` remains an explicit publication-time placeholder, not an existing PR checked here.
+
+Neither body nor the reply cites an external application, gem or project. The external-project currency,
+reach and citation-order check therefore has nothing to verify; no popularity facts were invented.
+
+## Performance evidence audit, not a new timing run
+
+This 2-vCPU orb did not rerun or invent the xxlarge timing cohort. The behavioral runs above are new;
+the unchanged performance claims were checked by executing `audit.py` and `audit_ci.rb` against committed
+raw data, not by accepting a previous review's verdict.
+
+* The twelve `callgrind-body-line.txt` entries round to 1.09M/0.85M and 1.10M/0.86M. Maximum paired drift
+  is 0.024158%, below 0.03%. These are instruction counts, not time. These summaries are not newly collected
+  profiles; the existing `backtrace-format/astra/raw.tar.gz` retains independent raw profiles.
+* Parsed all ten `hb2` driver outputs: ratios 1.180680813–1.226719913. Parsed both ten-run A/A sets:
+  combined range 1.000022591–1.055674217. These support 1.18x–1.23x and 1.00x–1.06x. The representative
+  table is `hb2-6.txt`; the printed values and version lines match. Release/head ratios
+  0.983136752–1.048528762 support “about the same speed”, not exact equivalence.
+* Read the three-case, 50-frame fixture. Parsed all 180 raw JIT process logs and checked the 30 windows
+  per case and zero-movement counters. Independently recomputed point estimates in Python; then reran the
+  inspected seeded bootstrap functions from `script/upstream-bench` on the raw arrays in Ruby. All six
+  estimates, exact confidence intervals and gate decisions match `results.json`.
+* Change estimates span −19.337104% to −17.831902%; change interval endpoints −19.782831% to −17.365084%;
+  A/A estimates −1.090636% to +0.472239%; A/A endpoints −8.717567% to +3.633162%. All body rounding is correct.
+  Every A/A interval contains zero and every change interval excludes it. “Intervals” describes the six
+  intervals' envelope, not a pooled interval. These measurements use thread CPU time, GC off, not app latency.
+
+**Keep the table's `5fc1871eec` version line.** It truthfully identifies the binary measured. The amended
+head differs only in tests, and its runtime and benchmark are byte-identical. Relabeling old measurements
+with `54c940128e` would be less accurate. No new measurement is needed for this test/message-only amendment.
+
+Limitations: no full Ruby test-all, hosted Ruby CI, sanitizer, new JIT executable, arm64 run or fresh performance
+cohort. Bounded threads and GC.stress found no crash; that is not a proof of memory safety for every input.
+The one demonstrated PEV1 precedence regression and two BT1 text issues must be resolved before a clean pass.
