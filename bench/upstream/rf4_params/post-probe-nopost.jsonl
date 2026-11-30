@@ -1,0 +1,12 @@
+{"case":"GET, Puma NullIO","params":"NameError: uninitialized constant ActiveSupport::HashWithIndifferentAcc","rack_keys":[]}
+{"case":"GET, no rack.input","params":"NameError: uninitialized constant ActiveSupport::HashWithIndifferentAcc","rack_keys":[]}
+{"case":"HEAD, Puma NullIO","params":"NameError: uninitialized constant ActiveSupport::HashWithIndifferentAcc","rack_keys":[]}
+{"case":"POST form, length set","params":{"a":"1","b":{"c":"2"}},"rack_keys":["rack.request.form_hash","rack.request.form_pairs","rack.request.form_vars"]}
+{"case":"POST, no type, length set","params":{"a":"1"},"rack_keys":["rack.request.form_hash","rack.request.form_pairs","rack.request.form_vars"]}
+{"case":"POST, no type, no length","params":{},"rack_keys":[]}
+{"case":"POST form, no length","params":{"a":"1"},"rack_keys":["rack.request.form_hash","rack.request.form_pairs","rack.request.form_vars"]}
+{"case":"POST form, chunked","params":{"a":"1"},"rack_keys":["rack.request.form_hash","rack.request.form_pairs","rack.request.form_vars"]}
+{"case":"GET form body, length set","params":{"a":"1"},"rack_keys":["rack.request.form_hash","rack.request.form_pairs","rack.request.form_vars"]}
+{"case":"POST JSON","params":{"a":1},"rack_keys":[]}
+{"case":"POST text/plain","params":{},"rack_keys":["rack.request.form_hash","rack.request.form_pairs"]}
+{"case":"POST form, depth 40","params":"ActionController::BadRequest: Invalid request parameters: Rack::QueryParser::QueryLimitErr","rack_keys":["rack.request.form_pairs","rack.request.form_vars"]}

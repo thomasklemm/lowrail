@@ -1,0 +1,50 @@
+# ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]; valgrind-3.24.0; Model name: Intel(R) Xeon(R) Processor @ 2.60GHz
+case	key	ir_per_call	aa_ir_per_call
+precompiled union	controller	10287	10287
+precompiled union	action	6863	6863
+precompiled union	id	1102	1102
+precompiled union	format	4944	4944
+precompiled union	page	4957	4957
+precompiled union	per_page	10078	10078
+precompiled union	authenticity_token	12838	12838
+precompiled union	zzzzzzzzzz	1190	1190
+one /i alternation	controller	10287	10287
+one /i alternation	action	6863	6863
+one /i alternation	id	1102	1102
+one /i alternation	format	4944	4944
+one /i alternation	page	4957	4957
+one /i alternation	per_page	10078	10078
+one /i alternation	authenticity_token	12838	12838
+one /i alternation	zzzzzzzzzz	1190	1190
+no /i	controller	7581	7581
+no /i	action	5134	5134
+no /i	id	1102	1102
+no /i	format	3893	3893
+no /i	page	3848	3848
+no /i	per_page	7443	7443
+no /i	authenticity_token	9423	9423
+no /i	zzzzzzzzzz	1190	1190
+factored /i	controller	7453	7453
+factored /i	action	5217	5217
+factored /i	id	1102	1102
+factored /i	format	3768	3768
+factored /i	page	3781	3781
+factored /i	per_page	7120	7120
+factored /i	authenticity_token	9524	9524
+factored /i	zzzzzzzzzz	1190	1190
+/i without s,k literals	controller	5534	5534
+/i without s,k literals	action	3527	3527
+/i without s,k literals	id	1102	1102
+/i without s,k literals	format	2419	2419
+/i without s,k literals	page	2293	2293
+/i without s,k literals	per_page	3322	3322
+/i without s,k literals	authenticity_token	5629	5629
+/i without s,k literals	zzzzzzzzzz	1190	1190
+single /i literal	controller	1149	1149
+single /i literal	action	1149	1149
+single /i literal	id	994	994
+single /i literal	format	1149	1149
+single /i literal	page	994	994
+single /i literal	per_page	1194	1194
+single /i literal	authenticity_token	1253	1253
+single /i literal	zzzzzzzzzz	1149	1149
