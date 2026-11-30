@@ -5,7 +5,7 @@ kind: perf
 area: Action View, LookupContext
 reviewer: jhawthorn
 branch: thomasklemm/lookup-context-star-formats
-head: "bb3ef0c04ece9a0db60c3069c3a9e7ca0782f952"
+head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d"
 base: main
 built_on: "8b77cc819b"
 introduced_by: 35661
@@ -19,11 +19,12 @@ rank: 3
 risky: false
 state: built
 pr:
-note: "2026-11-30: built on main 8b77cc819b. Accepted boundary: when an app's custom default_formats contains a value absent from the current MIME registry, wildcard expansion uses it without validation, as nil and [] already do. This includes a valid custom subset made stale by later unregistration. Action Dispatch refreshes its registry-backed defaults only while default_formats still points to its tracked Array; it deliberately preserves custom lists. Array subclasses may observe an additional uniq! on the internal dup; the caller's Array remains untouched. Head history: 50b186a64f (first build), f8620b2eaf (opus message), af2ad81e4c (validate_formats lists each invalid value once, since validation now runs before uniq!), bb3ef0c04e (thermos-sol: defaults read before validating, so lazy loading installs the MIME validator; isolated-process test)."
+note: "2026-11-30: built on main 8b77cc819b. Accepted boundary: when an app's custom default_formats contains a value absent from the current MIME registry, wildcard expansion uses it without validation, as nil and [] already do. This includes a valid custom subset made stale by later unregistration. Action Dispatch refreshes its registry-backed defaults only while default_formats still points to its tracked Array; it deliberately preserves custom lists. Array subclasses may observe an additional uniq! on the internal dup when */* is present; the caller's Array remains untouched. Head history: 50b186a64f (first build), f8620b2eaf (opus message), af2ad81e4c (validate_formats lists each invalid value once, since validation now runs before uniq!), bb3ef0c04e (thermos-sol: defaults read before validating, so lazy loading installs the MIME validator; isolated-process test), b7c28a0972 (thermos-sol's duplicate control measured bb3ef0c04e at +40.5% instructions for formats = [:html, :json] * 4, interpreter: requested formats are de-duplicated before validating again, as on main, and again after appending defaults; template.rb back to main)."
 ownership: {date: 2026-11-30, checked: ["open PRs cross-referencing #35661","open PRs naming formats= that change actionview/lib/action_view/lookup_context.rb"], hits: ["names formats=, changes its file (22 open PRs name it): rails/rails#39476 (PR, open, tenderlove): Remove HTML fallback for JS requests"]}
 passes:
   - {reviewer: opus, orb: T-01a22e31-63e3-770e-a77e-5225b77ec4fe, head: "50b186a64fe3c7696ace01295a88708da1b9635b", date: 2026-11-30, verdict: changes, open: "code approved; commit message, body paragraphs 1-2 and impact replaced with its text verbatim (browsers pay it under strict_accept_header); amended to f8620b2eaf, same tree"}
   - {reviewer: thermos-sol, orb: T-01a22e31-5b50-779f-bf45-498a5838d1b5, head: "f8620b2eaf487dfcb7c7fb236779f1676bc4709b", date: 2026-11-30, verdict: changes, open: "P2: validating before reading default_formats rejected 30 registered symbols when ActionView::Base was not yet loaded; its correction (read defaults first) adopted in bb3ef0c04e with an isolated-process test; body, commit message, impact and note replaced with its text"}
+  - {reviewer: thermos-sol, orb: T-01a22e31-5b50-779f-bf45-498a5838d1b5, head: "bb3ef0c04ece9a0db60c3069c3a9e7ca0782f952", date: 2026-11-30, verdict: approve, open: "code, body and commit text approved; own 144-case differential main vs head, zero differences; wording fixes applied (subclass caveat removed, After rewritten); asks for a duplicate-heavy valid-format control in the bench ([:html, :json] * 4); does not sign off the perf gate"}
 ---
 
 # Validate only the requested formats when expanding */*
@@ -36,4 +37,4 @@ BENCH_TABLE
 
 ## For Thomas
 
-Before: `self.formats = ["*/*"]` (what every rendering controller does for `Accept: */*`) became a 36-element Array of every registered MIME symbol, and `Template.validate_formats` checked each one with `Mime::Mimes#valid_symbols?`. After: the requested formats (without `*/*`) are de-duplicated and validated first, then the defaults are appended and the list de-duplicated, giving the identical Array. The defaults are read before validating, as main read them, so a lookup context built before `ActionView::Base` loads still gets the MIME validator installed first. Safe because Action Dispatch's defaults are `Mime.symbols`; what behaves differently is a custom `ActionView::Base.default_formats` holding a symbol the registry no longer has, which main rejects on `*/*` and now passes through, as `nil` and `[]` already did.
+Before: `self.formats = ["*/*"]` (what every rendering controller does for `Accept: */*`) became a 36-element Array of every registered MIME symbol, and `Template.validate_formats` checked each one with `Mime::Mimes#valid_symbols?`. After: the requested formats (without `*/*`) are de-duplicated and validated first, as on main. The defaults are then appended and the list de-duplicated again, giving the same Array for registered formats. The defaults are read before validating, as main read them, so a lookup context built before `ActionView::Base` loads still gets the MIME validator installed first. Safe because Action Dispatch's defaults are `Mime.symbols`; what behaves differently is a custom `ActionView::Base.default_formats` holding a symbol the registry no longer has, which main rejects on `*/*` and now passes through, as `nil` and `[]` already did.

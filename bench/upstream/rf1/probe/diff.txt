@@ -1,181 +1,148 @@
-616 results per tree (base rails main 8b77cc819b, branch formats= reading defaults before validating), Mime::Type addresses and @hash normalized; 45 differ, all with an unregistered symbol in ActionView::Base.default_formats
-
+616 results, 49 differ per tree (base rails main 8b77cc819b, branch b7c28a0972), Mime::Type addresses and @hash normalized by probe_diff.rb; 45 with an unregistered symbol in ActionView::Base.default_formats (accepted boundary), 4 tracing cases where an Array subclass sees uniq! twice on the internal dup (same formats)
+boot tracing
+  base:   {"formats":[":html",":text",":js",":css",":ics",":csv",":vcf",":vtt",":md",":png",":jpeg",":gif",":bmp",":tiff",":svg",":webp",":mpeg",":mp3",":ogg",":m4a",":webm",":mp4",":otf",":ttf",":woff",":woff2",":xml",":rss",":atom",":yaml",":multipart_form",":url_encoded_form",":json",":pdf",":zip",":gzip"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","concat","uniq!"]}
+  branch: {"formats":[":html",":text",":js",":css",":ics",":csv",":vcf",":vtt",":md",":png",":jpeg",":gif",":bmp",":tiff",":svg",":webp",":mpeg",":mp3",":ogg",":m4a",":webm",":mp4",":otf",":ttf",":woff",":woff2",":xml",":rss",":atom",":yaml",":multipart_form",":url_encoded_form",":json",":pdf",":zip",":gzip"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","uniq!","concat","uniq!"]}
+registered tracing
+  base:   {"formats":[":html",":text",":js",":css",":ics",":csv",":vcf",":vtt",":md",":png",":jpeg",":gif",":bmp",":tiff",":svg",":webp",":mpeg",":mp3",":ogg",":m4a",":webm",":mp4",":otf",":ttf",":woff",":woff2",":xml",":rss",":atom",":yaml",":multipart_form",":url_encoded_form",":json",":pdf",":zip",":gzip",":probe"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","concat","uniq!"]}
+  branch: {"formats":[":html",":text",":js",":css",":ics",":csv",":vcf",":vtt",":md",":png",":jpeg",":gif",":bmp",":tiff",":svg",":webp",":mpeg",":mp3",":ogg",":m4a",":webm",":mp4",":otf",":ttf",":woff",":woff2",":xml",":rss",":atom",":yaml",":multipart_form",":url_encoded_form",":json",":pdf",":zip",":gzip",":probe"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","uniq!","concat","uniq!"]}
+unregistered tracing
+  base:   {"formats":[":html",":text",":js",":css",":ics",":csv",":vcf",":vtt",":md",":png",":jpeg",":gif",":bmp",":tiff",":svg",":webp",":mpeg",":mp3",":ogg",":m4a",":webm",":mp4",":otf",":ttf",":woff",":woff2",":xml",":rss",":atom",":yaml",":multipart_form",":url_encoded_form",":json",":pdf",":zip",":gzip"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","concat","uniq!"]}
+  branch: {"formats":[":html",":text",":js",":css",":ics",":csv",":vcf",":vtt",":md",":png",":jpeg",":gif",":bmp",":tiff",":svg",":webp",":mpeg",":mp3",":ogg",":m4a",":webm",":mp4",":otf",":ttf",":woff",":woff2",":xml",":rss",":atom",":yaml",":multipart_form",":url_encoded_form",":json",":pdf",":zip",":gzip"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","uniq!","concat","uniq!"]}
+custom default_formats tracing
+  base:   {"formats":[":html",":json"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","concat","uniq!"]}
+  branch: {"formats":[":html",":json"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","uniq!","concat","uniq!"]}
 invalid default_formats 0 ["*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\""]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":["\"*/*\""]}
 invalid default_formats frozen 0
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\""]}
-
-invalid default_formats 1 [#<Mime::AllType: @symbol=nil, @synonyms=[], @string="*/*", >]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["Mime[*/*]"]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":["\"*/*\""]}
+invalid default_formats 1 [#<Mime::AllType @symbol=nil, @synonyms=[], @string="*/*", >]
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":["Mime[*/*]"]}
 invalid default_formats frozen 1
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["Mime[*/*]"]}
-
-invalid default_formats 2 [:js, #<Mime::AllType: @symbol=nil, @synonyms=[], @string="*/*", >]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":js", ":html", ":not_registered"], "html_fallback": null, "input_after": [":js", "Mime[*/*]"]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":["Mime[*/*]"]}
+invalid default_formats 2 [:js, #<Mime::AllType @symbol=nil, @synonyms=[], @string="*/*", >]
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":js",":html",":not_registered"],"html_fallback":null,"input_after":[":js","Mime[*/*]"]}
 invalid default_formats frozen 2
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":js", ":html", ":not_registered"], "html_fallback": null, "input_after": [":js", "Mime[*/*]"]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":js",":html",":not_registered"],"html_fallback":null,"input_after":[":js","Mime[*/*]"]}
 invalid default_formats 3 ["*/*", :js]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":js", ":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\"", ":js"]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":js",":html",":not_registered"],"html_fallback":null,"input_after":["\"*/*\"",":js"]}
 invalid default_formats frozen 3
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":js", ":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\"", ":js"]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":js",":html",":not_registered"],"html_fallback":null,"input_after":["\"*/*\"",":js"]}
 invalid default_formats 4 [:js, "*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":js", ":html", ":not_registered"], "html_fallback": null, "input_after": [":js", "\"*/*\""]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":js",":html",":not_registered"],"html_fallback":null,"input_after":[":js","\"*/*\""]}
 invalid default_formats frozen 4
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":js", ":html", ":not_registered"], "html_fallback": null, "input_after": [":js", "\"*/*\""]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":js",":html",":not_registered"],"html_fallback":null,"input_after":[":js","\"*/*\""]}
 invalid default_formats 11 [:invalid, "*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :invalid, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: :invalid"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :invalid, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: :invalid"}
 invalid default_formats frozen 11
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :invalid, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: :invalid"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :invalid, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: :invalid"}
 invalid default_formats 12 ["*/*", :invalid, :invalid]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :invalid, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: :invalid"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :invalid, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: :invalid"}
 invalid default_formats frozen 12
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :invalid, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: :invalid"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :invalid, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: :invalid"}
 invalid default_formats 13 [:invalid, "*/*", :html, :invalid]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :invalid, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: :invalid"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :invalid, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: :invalid"}
 invalid default_formats frozen 13
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :invalid, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: :invalid"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :invalid, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: :invalid"}
 invalid default_formats 14 ["*/*", "*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\"", "\"*/*\""]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":["\"*/*\"","\"*/*\""]}
 invalid default_formats frozen 14
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\"", "\"*/*\""]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":["\"*/*\"","\"*/*\""]}
 invalid default_formats 15 [:html, :html, "*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": [":html", ":html", "\"*/*\""]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":[":html",":html","\"*/*\""]}
 invalid default_formats frozen 15
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": [":html", ":html", "\"*/*\""]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":[":html",":html","\"*/*\""]}
 invalid default_formats 16 ["also bad", "*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: \"also bad\", :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: \"also bad\""}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: \"also bad\", :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: \"also bad\""}
 invalid default_formats frozen 16
-  base:   {"error": "ArgumentError", "message": "Invalid formats: \"also bad\", :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: \"also bad\""}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: \"also bad\", :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: \"also bad\""}
 invalid default_formats 17 [nil, "*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: nil, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: nil"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: nil, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: nil"}
 invalid default_formats frozen 17
-  base:   {"error": "ArgumentError", "message": "Invalid formats: nil, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: nil"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: nil, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: nil"}
 invalid default_formats 19 ["*/*", nil, :html]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: nil, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: nil"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: nil, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: nil"}
 invalid default_formats frozen 19
-  base:   {"error": "ArgumentError", "message": "Invalid formats: nil, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: nil"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: nil, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: nil"}
 invalid default_formats 20 ["text/html", "*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: \"text/html\", :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: \"text/html\""}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: \"text/html\", :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: \"text/html\""}
 invalid default_formats frozen 20
-  base:   {"error": "ArgumentError", "message": "Invalid formats: \"text/html\", :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: \"text/html\""}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: \"text/html\", :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: \"text/html\""}
 invalid default_formats 21 [:json, :html, "*/*", :xml]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":json", ":html", ":xml", ":not_registered"], "html_fallback": null, "input_after": [":json", ":html", "\"*/*\"", ":xml"]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":json",":html",":xml",":not_registered"],"html_fallback":null,"input_after":[":json",":html","\"*/*\"",":xml"]}
 invalid default_formats frozen 21
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
-  branch: {"formats": [":json", ":html", ":xml", ":not_registered"], "html_fallback": null, "input_after": [":json", ":html", "\"*/*\"", ":xml"]}
-
-invalid default_formats 22 [#<Mime::Type: @symbol=:json, @synonyms=["text/x-json", "application/jsonrequest", "application/problem+json"], @string="application/json", >, "*/*"]
-  base:   {"error": "ArgumentError", "message": "Invalid formats: #<Mime::Type: @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", >, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: #<Mime::Type: @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", >"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered"}
+  branch: {"formats":[":json",":html",":xml",":not_registered"],"html_fallback":null,"input_after":[":json",":html","\"*/*\"",":xml"]}
+invalid default_formats 22 [#<Mime::Type @symbol=:json, @synonyms=["text/x-json", "application/jsonrequest", "application/problem+json"], @string="application/json", >, "*/*"]
+  base:   {"error":"ArgumentError","message":"Invalid formats: #<Mime::Type @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", >, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: #<Mime::Type @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", >"}
 invalid default_formats frozen 22
-  base:   {"error": "ArgumentError", "message": "Invalid formats: #<Mime::Type: @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", >, :not_registered"}
-  branch: {"error": "ArgumentError", "message": "Invalid formats: #<Mime::Type: @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", >"}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: #<Mime::Type @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", >, :not_registered"}
+  branch: {"error":"ArgumentError","message":"Invalid formats: #<Mime::Type @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", >"}
 invalid default_formats tracing
-  base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered", "calls": ["dup", "delete", "concat", "uniq!"]}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "calls": ["dup", "delete", "concat", "uniq!"]}
-
+  base:   {"error":"ArgumentError","message":"Invalid formats: :not_registered","calls":["dup","delete","concat","uniq!"]}
+  branch: {"formats":[":html",":not_registered"],"html_fallback":null,"input_after":["\"*/*\"",":html"],"calls":["dup","delete","uniq!","concat","uniq!"]}
 invalid default_formats /json "*/*"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "{\"ok\":true,\"formats\":[\"html\",\"not_registered\"]}", "content_type": "application/json; charset=utf-8", "vary": "Accept, X-Requested-With"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"{\"ok\":true,\"formats\":[\"html\",\"not_registered\"]}","content_type":"application/json; charset=utf-8","vary":"Accept, X-Requested-With"}
 invalid default_formats /json "application/json, */*"
-  base:   {"status": 500, "body": "{\"status\":500,\"error\":\"Internal Server Error\"}", "content_type": "application/json; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "{\"ok\":true,\"formats\":[\"json\",\"html\",\"not_registered\"]}", "content_type": "application/json; charset=utf-8", "vary": "Accept, X-Requested-With"}
-
+  base:   {"status":500,"body":"{\"status\":500,\"error\":\"Internal Server Error\"}","content_type":"application/json; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"{\"ok\":true,\"formats\":[\"json\",\"html\",\"not_registered\"]}","content_type":"application/json; charset=utf-8","vary":"Accept, X-Requested-With"}
 invalid default_formats /json "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "{\"ok\":true,\"formats\":[\"html\",\"xml\",\"not_registered\"]}", "content_type": "application/json; charset=utf-8", "vary": "Accept, X-Requested-With"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"{\"ok\":true,\"formats\":[\"html\",\"xml\",\"not_registered\"]}","content_type":"application/json; charset=utf-8","vary":"Accept, X-Requested-With"}
 invalid default_formats /json "application/x-unknown, */*"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "{\"ok\":true,\"formats\":[\"html\",\"not_registered\"]}", "content_type": "application/json; charset=utf-8", "vary": "Accept, X-Requested-With"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"{\"ok\":true,\"formats\":[\"html\",\"not_registered\"]}","content_type":"application/json; charset=utf-8","vary":"Accept, X-Requested-With"}
 invalid default_formats /json "text/plain, */*;q=0.1"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "{\"ok\":true,\"formats\":[\"text\",\"html\",\"not_registered\"]}", "content_type": "application/json; charset=utf-8", "vary": "Accept, X-Requested-With"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"{\"ok\":true,\"formats\":[\"text\",\"html\",\"not_registered\"]}","content_type":"application/json; charset=utf-8","vary":"Accept, X-Requested-With"}
 invalid default_formats /json "image/webp,*/*"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "{\"ok\":true,\"formats\":[\"webp\",\"html\",\"not_registered\"]}", "content_type": "application/json; charset=utf-8", "vary": "Accept, X-Requested-With"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"{\"ok\":true,\"formats\":[\"webp\",\"html\",\"not_registered\"]}","content_type":"application/json; charset=utf-8","vary":"Accept, X-Requested-With"}
 invalid default_formats /either "*/*"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "html [:html]", "content_type": "text/html; charset=utf-8", "vary": "Accept, X-Requested-With, Sec-Fetch-Site"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"html [:html]","content_type":"text/html; charset=utf-8","vary":"Accept, X-Requested-With, Sec-Fetch-Site"}
 invalid default_formats /either "application/json, */*"
-  base:   {"status": 500, "body": "{\"status\":500,\"error\":\"Internal Server Error\"}", "content_type": "application/json; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "{\"formats\":[\"json\"]}", "content_type": "application/json; charset=utf-8", "vary": "Accept, X-Requested-With, Sec-Fetch-Site"}
-
+  base:   {"status":500,"body":"{\"status\":500,\"error\":\"Internal Server Error\"}","content_type":"application/json; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"{\"formats\":[\"json\"]}","content_type":"application/json; charset=utf-8","vary":"Accept, X-Requested-With, Sec-Fetch-Site"}
 invalid default_formats /either "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "html [:html]", "content_type": "text/html; charset=utf-8", "vary": "Accept, X-Requested-With, Sec-Fetch-Site"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"html [:html]","content_type":"text/html; charset=utf-8","vary":"Accept, X-Requested-With, Sec-Fetch-Site"}
 invalid default_formats /either "application/x-unknown, */*"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "html [:html]", "content_type": "text/html; charset=utf-8", "vary": "Accept, X-Requested-With, Sec-Fetch-Site"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"html [:html]","content_type":"text/html; charset=utf-8","vary":"Accept, X-Requested-With, Sec-Fetch-Site"}
 invalid default_formats /either "text/plain, */*;q=0.1"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "html [:html]", "content_type": "text/html; charset=utf-8", "vary": "Accept, X-Requested-With, Sec-Fetch-Site"}
-
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"html [:html]","content_type":"text/html; charset=utf-8","vary":"Accept, X-Requested-With, Sec-Fetch-Site"}
 invalid default_formats /either "image/webp,*/*"
-  base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}
-  branch: {"status": 200, "body": "html [:html]", "content_type": "text/html; charset=utf-8", "vary": "Accept, X-Requested-With, Sec-Fetch-Site"}
+  base:   {"status":500,"body":"","content_type":"text/html; charset=UTF-8","vary":null}
+  branch: {"status":200,"body":"html [:html]","content_type":"text/html; charset=utf-8","vary":"Accept, X-Requested-With, Sec-Fetch-Site"}

@@ -1,16 +1,16 @@
-== mutant: no uniq on the invalid list
---- expected
+RF1 b7c28a0972 mutants (bench/upstream/rf1/checks/mutants.sh): lookup_context_test.rb -n "/invalid|before_ActionView/"
+== branch
+2 runs, 5 assertions, 0 failures, 0 errors, 0 skips
+== mutant: validate before de-duplicating (the 2026-11-30 bb3ef0c04e shape)
 -"Invalid formats: :invalid"
 +"Invalid formats: :invalid, :invalid"
-1 runs, 4 assertions, 1 failures, 0 errors, 0 skips
+2 runs, 5 assertions, 1 failures, 0 errors, 0 skips
 == mutant: skip validation when */* is present
 ArgumentError expected but nothing was raised.
-1 runs, 3 assertions, 1 failures, 0 errors, 0 skips
-== branch
-1 runs, 4 assertions, 0 failures, 0 errors, 0 skips
-== mutant: read defaults after validating (reviewed f8620b2eaf's order)
-/home/user/w/rails-rf1/actionview/lib/action_view/template.rb:241:in 'ActionView::Template.validate_formats': Invalid formats: :csv (ArgumentError)
-        raise ArgumentError, "Invalid formats: #{invalid.map(&:inspect).join(", ")}"
+2 runs, 4 assertions, 1 failures, 0 errors, 0 skips
+== mutant: read defaults after validating
 Expected: "[:csv, :html]"
   Actual: ""
-1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+2 runs, 5 assertions, 1 failures, 0 errors, 0 skips
+ actionview/lib/action_view/lookup_context.rb | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
