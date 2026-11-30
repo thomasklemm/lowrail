@@ -130,6 +130,7 @@ evidence: [bench/upstream/form_helper_stack/body/fb1]  # repo paths with the raw
 rank: 2                       # 1 opens first
 risky: false                  # true: hot path, concurrency, earlier pushback or critical; critical gets Astra's adversarial round (DECISIONS, Required passes)
 guard_review: true            # optional: reviews our own safety guards; thermos-opus/-fable from another orb fill the Astra slot
+cap_exception: {by: Thomas, date: 2026-11-30, reason: ...}  # optional: Thomas allowed this item past the repo's open cap; only `open` reads it
 state: draft
 pr: 59667
 note:                         # one line: why it is held, superseded, ...

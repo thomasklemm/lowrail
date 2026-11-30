@@ -355,7 +355,7 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   A named item opens once built and reviewed, after "Thomas can explain it first". Named and unopened: ZJIT lead 3
   (ZL3; 2026-11-14). Earlier exceptions are in the archive. Other recorded slots (GC pool-budget fix, Z13's top lead,
   Shopify/ruby#1064, #1065, #1091, #1058) don't open. At most 10 of ours open, all kinds counted. Open ones stay unless
-  there is a reason to close one and report an issue instead, proposed to Thomas. Not covered: ruby/ruby-bench, and a
+  there is a reason to close one and report an issue instead, proposed to Thomas. Exception: PEV1 opens as an 11th (Thomas, 2026-11-30, recorded as its `cap_exception`). Not covered: ruby/ruby-bench, and a
   fix for our own test that turns others' CI red (2026-11-04).
 * **Gems: at most 2 of our PRs without a maintainer response per repository** (2026-11-04); **ruby/ruby-bench** is
   exempt (2026-11-05), and **Shopify/rubydex** has its own cap: at most 10 of our PRs open (Thomas, 2026-11-30).
