@@ -1,0 +1,189 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/attr_methods/attr_body.rb",
+  "at": "2026-11-30T22:42:01Z",
+  "n": 200,
+  "warmup": 50,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/rails-main",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "8b77cc819b9cae8474619b499094fe1fe0df9460",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/rails-cand",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "e97b531a7c7b259096cad1b09e690cbf764e22eb",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "interp define_attribute_methods (10 columns)": {
+      "base": 1717.0,
+      "base1": 1717.0,
+      "base2": 1717.0,
+      "candidate": 1532.0,
+      "change": -0.10774606872451953,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit define_attribute_methods (10 columns)": {
+      "base": 1719.0,
+      "base1": 1719.0,
+      "base2": 1719.0,
+      "candidate": 1534.0,
+      "change": -0.10762070971495052,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "interp define_attribute_methods (10 columns)": {
+      "base": 9898839.635,
+      "base1": 9898058.395,
+      "base2": 9899620.875,
+      "candidate": 9301742.04,
+      "change": -0.060319958400861684,
+      "aa": 0.00015784476338780965,
+      "claim": true
+    },
+    "yjit define_attribute_methods (10 columns)": {
+      "base": 11037758.9375,
+      "base1": 11039822.96,
+      "base2": 11035694.915,
+      "candidate": 10488715.37,
+      "change": -0.04974230462985241,
+      "aa": 0.0003739930382042544,
+      "claim": false,
+      "jit": {
+        "flat": false,
+        "moved": [
+          "base n200 compiled_block_count +3227",
+          "base n200 invalidation_count +3200",
+          "candidate n200 compiled_block_count +3224",
+          "candidate n200 invalidation_count +3200",
+          "base2 n200 compiled_block_count +3224",
+          "base2 n200 invalidation_count +3200"
+        ],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                711,
+                711
+              ],
+              "compiled_block_count": [
+                13378,
+                13378
+              ],
+              "invalidation_count": [
+                801,
+                801
+              ]
+            }
+          },
+          {
+            "window": "base n200",
+            "counters": {
+              "compiled_iseq_count": [
+                711,
+                711
+              ],
+              "compiled_block_count": [
+                13378,
+                16605
+              ],
+              "invalidation_count": [
+                801,
+                4001
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                711,
+                711
+              ],
+              "compiled_block_count": [
+                13390,
+                13390
+              ],
+              "invalidation_count": [
+                801,
+                801
+              ]
+            }
+          },
+          {
+            "window": "candidate n200",
+            "counters": {
+              "compiled_iseq_count": [
+                711,
+                711
+              ],
+              "compiled_block_count": [
+                13385,
+                16609
+              ],
+              "invalidation_count": [
+                800,
+                4000
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                711,
+                711
+              ],
+              "compiled_block_count": [
+                13395,
+                13395
+              ],
+              "invalidation_count": [
+                801,
+                801
+              ]
+            }
+          },
+          {
+            "window": "base2 n200",
+            "counters": {
+              "compiled_iseq_count": [
+                711,
+                711
+              ],
+              "compiled_block_count": [
+                13378,
+                16602
+              ],
+              "invalidation_count": [
+                801,
+                4001
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

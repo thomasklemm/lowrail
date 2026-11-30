@@ -1,0 +1,76 @@
+From e97b531a7c7b259096cad1b09e690cbf764e22eb Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Mon, 30 Nov 2026 22:11:44 +0000
+Subject: [PATCH] Build attribute method names without String#% and reuse proxy
+ namespaces
+
+Defining attribute methods formats every pattern's method name with
+`String#%` and interpolates a namespace Symbol for every attribute and
+pattern, although the namespace depends only on the pattern. Interpolate
+the name instead and build each pattern's namespace once, next to the
+`define_method_*` target it already keeps.
+
+Models define their attribute methods lazily, so every process that
+forks after boot repeats this work on its first requests.
+---
+ .../lib/active_model/attribute_methods.rb        | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/activemodel/lib/active_model/attribute_methods.rb b/activemodel/lib/active_model/attribute_methods.rb
+index 42a12eafd3..d899dedd28 100644
+--- a/activemodel/lib/active_model/attribute_methods.rb
++++ b/activemodel/lib/active_model/attribute_methods.rb
+@@ -375,7 +375,7 @@ def define_attribute_method_pattern(pattern, attr_name, owner:, as:, override: f
+             pattern.proxy_target,
+             pattern.parameters,
+             attr_name.to_s,
+-            namespace: :active_model_proxy,
++            namespace: pattern.proxy_namespace,
+             as: public_method_name
+           )
+         end
+@@ -441,12 +441,6 @@ def instance_method_already_implemented?(method_name)
+         def define_proxy_call(code_generator, name, proxy_target, parameters, *call_args, namespace:, as: name)
+           mangled_name = build_mangled_name(name)
+ 
+-          # We have to use a different namespace for every target method, because
+-          # if someone defines an attribute that look like an attribute method we could clash, e.g.
+-          #   attribute :title_was
+-          #   attribute :title
+-          namespace = :"#{namespace}_#{proxy_target}"
+-
+           define_call(code_generator, proxy_target, mangled_name, parameters, call_args, namespace: namespace, as: as)
+         end
+ 
+@@ -486,7 +480,7 @@ def record_alias_by_attribute_name(old_name, new_name)
+         end
+ 
+         class AttributeMethodPattern # :nodoc:
+-          attr_reader :prefix, :suffix, :define_method_proxy_target, :proxy_target, :parameters
++          attr_reader :prefix, :suffix, :define_method_proxy_target, :proxy_target, :proxy_namespace, :parameters
+ 
+           AttributeMethod = Struct.new(:proxy_target, :attr_name)
+ 
+@@ -499,7 +493,9 @@ def initialize(prefix: "", suffix: "", parameters: nil)
+             @unaffixed = @prefix.empty? && @suffix.empty?
+             @proxy_target = "#{@prefix}attribute#{@suffix}".freeze
+             @define_method_proxy_target = :"define_method_#{@proxy_target}"
+-            @method_name = "#{prefix}%s#{suffix}".freeze
++            # Each target method gets its own namespace, because an attribute
++            # can look like another attribute's method, e.g. `title_was` and `title`.
++            @proxy_namespace = :"active_model_proxy_#{@proxy_target}"
+             freeze
+           end
+ 
+@@ -515,7 +511,7 @@ def method_for_attr(attr_name)
+           end
+ 
+           def method_name(attr_name)
+-            @method_name % attr_name
++            "#{@prefix}#{attr_name}#{@suffix}"
+           end
+ 
+           BASE = new
+-- 
+2.55.0
+

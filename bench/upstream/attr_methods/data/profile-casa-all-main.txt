@@ -1,0 +1,21 @@
+==================================
+  Mode: cpu(100)
+  Samples: 70 (0.00% miss rate)
+  GC: 27 (38.57%)
+==================================
+     TOTAL    (pct)     SAMPLES    (pct)     FRAME
+        26  (37.1%)          26  (37.1%)     (marking)
+         6   (8.6%)           6   (8.6%)     Module#define_method
+         5   (7.1%)           5   (7.1%)     Module#private_method_defined?
+         4   (5.7%)           4   (5.7%)     Module#method_defined?
+         4   (5.7%)           4   (5.7%)     Module#module_eval
+         2   (2.9%)           2   (2.9%)     String#%
+         2   (2.9%)           2   (2.9%)     String#inspect
+         2   (2.9%)           2   (2.9%)     Array#join
+         2   (2.9%)           2   (2.9%)     Regexp#match?
+        12  (17.1%)           2   (2.9%)     ActiveModel::AttributeMethods::ClassMethods#define_proxy_call
+         2   (2.9%)           2   (2.9%)     String#to_sym
+         7  (10.0%)           2   (2.9%)     ActiveSupport::CodeGenerator::MethodSet#define_cached_method
+        27  (38.6%)           2   (2.9%)     ActiveModel::AttributeMethods::ClassMethods#define_attribute_method_pattern
+         1   (1.4%)           1   (1.4%)     ActiveSupport::CodeGenerator#initialize
+         1   (1.4%)           1   (1.4%)     (sweeping)

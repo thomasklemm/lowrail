@@ -299,6 +299,9 @@ Schema loading and callback chain compiles are under 4 M Ir each.
   * An app can take that path itself (schema cache dump plus `check_schema_cache_dump_version = false`).
   * The exact Rails lever is the cost of definition. That area saw allocation cuts by skipkayhil in 2026-08; it
     would need a rails-main micro, an L0/L1 shape and the review gates before it could be an item.
+  * **Followed up (AMD1, 2026-11-30): dropped.** An exact cut of the definition (−12% CPU, −16% objects per
+    attribute) moved no worker's first request or first cycle outside A/A, because attribute methods are 7–10% of a
+    worker's first cycle ([record](../../bench/upstream/attr_methods/README.md)).
 * **Constants autoloaded after boot:** on blog, pingcrm and react-starter-kit, the workers loaded these after an
   eager-loaded boot:
   * `active_record/key.rb`;

@@ -1,0 +1,36 @@
+==================================
+  Mode: cpu(50)
+  Samples: 192 (0.00% miss rate)
+  GC: 0 (0.00%)
+==================================
+     TOTAL    (pct)     SAMPLES    (pct)     FRAME
+        33  (17.2%)          33  (17.2%)     Module#define_method
+        16   (8.3%)          16   (8.3%)     String#%
+        21  (10.9%)          13   (6.8%)     ActiveSupport::CodeGenerator::MethodSet#define_cached_method
+        57  (29.7%)          13   (6.8%)     ActiveModel::AttributeMethods::ClassMethods#define_proxy_call
+       130  (67.7%)          13   (6.8%)     ActiveModel::AttributeMethods::ClassMethods#define_attribute_method_pattern
+        12   (6.2%)          12   (6.2%)     Regexp#match?
+         9   (4.7%)           9   (4.7%)     Set#include?
+         7   (3.6%)           7   (3.6%)     Module#method_defined?
+       140  (72.9%)           7   (3.6%)     ActiveModel::AttributeMethods::ClassMethods#define_attribute_method
+        10   (5.2%)           6   (3.1%)     Kernel#respond_to?
+        29  (15.1%)           5   (2.6%)     ActiveSupport::CodeGenerator#define_cached_method
+        19   (9.9%)           4   (2.1%)     ActiveRecord::AttributeMethods::ClassMethods#instance_method_already_implemented?
+         9   (4.7%)           4   (2.1%)     ActiveRecord::AttributeMethods::ClassMethods#dangerous_attribute_method?
+        44  (22.9%)           4   (2.1%)     ActiveSupport::CodeGenerator::MethodSet#apply
+         4   (2.1%)           4   (2.1%)     ActiveRecord::DynamicMatchers#respond_to_missing?
+        41  (21.4%)           3   (1.6%)     Hash#each
+        27  (14.1%)           3   (1.6%)     ActiveRecord::AttributeMethods::PrimaryKey::ClassMethods#instance_method_already_implemented?
+         3   (1.6%)           3   (1.6%)     Module#instance_method
+        15   (7.8%)           3   (1.6%)     Hash#fetch
+        32  (16.7%)           3   (1.6%)     ActiveModel::AttributeMethods::ClassMethods#define_call
+       192 (100.0%)           3   (1.6%)     Array#each
+         2   (1.0%)           2   (1.0%)     String#to_sym
+         6   (3.1%)           2   (1.0%)     ActiveModel::AttributeMethods::ClassMethods#instance_method_already_implemented?
+         5   (2.6%)           2   (1.0%)     ActiveRecord::AttributeMethods::Read::ClassMethods#define_method_attribute
+         2   (1.0%)           2   (1.0%)     ActiveSupport::CodeGenerator::MethodSet#initialize
+         3   (1.6%)           2   (1.0%)     ActiveModel::AttributeMethods::AttrNames.define_attribute_accessor_method
+         2   (1.0%)           2   (1.0%)     Hash#clear
+         2   (1.0%)           1   (0.5%)     ActiveSupport::ClassAttribute.redefine
+         4   (2.1%)           1   (0.5%)     ActiveRecord::AttributeMethods::ClassMethods#define_id_value
+         1   (0.5%)           1   (0.5%)     ActiveSupport::IsolatedExecutionState.[]
