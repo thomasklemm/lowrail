@@ -24,7 +24,8 @@ These hold above everything below.
 * **Thomas sees before posting:** replies that push back on a maintainer or answer "is this worth it" (drafted and
   checked once for facts and tone), and reply drafts to a maintainer's review comments (2026-11-18).
 * **New issues** need his OK. **ruby/ruby PRs** open only for items he names, after he can retell the change.
-* **Only Thomas marks a draft ready**; neither the coordinator nor W1 runs `script/pr-queue ready`.
+* **Only Thomas marks a draft ready**; neither the coordinator nor W1 runs `script/pr-queue ready`. Exception:
+  Shopify/rubydex (below).
 * **Ask him** for destructive or irreversible actions, releases, visibility changes and reversing his decisions.
 
 ## Lowrail reoriented toward upstream fixes and advisory types (2026-11-02)
@@ -348,6 +349,8 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   released bugs aren't closed to free a slot (2026-11-25).
 * **Other repositories open as drafts, and only Thomas marks them ready** (2026-11-05 night). Agents may open reviewed
   items as drafts where the repo has room, every pass on the exact head.
+* **Shopify/rubydex opens ready** (Thomas, 2026-11-30): once both reviewers approve the exact head and body, the
+  agent opens it without `--draft`, or marks an existing draft ready with `script/pr-queue ready ID`.
 * **ruby/ruby: none open unless Thomas names the item** (2026-11-04): we have to get better at ruby/ruby PRs first.
   A named item opens once built and reviewed, after "Thomas can explain it first". Named and unopened: ZJIT lead 3
   (ZL3; 2026-11-14). Earlier exceptions are in the archive. Other recorded slots (GC pool-budget fix, Z13's top lead,
