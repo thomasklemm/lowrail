@@ -19,6 +19,12 @@ risky: false
 state: ready
 pr: 2557
 note: >-
+  2026-11-30 (delegation offered): measured on a1.xxlarge, Ruby master 0d399335b7 with ZJIT (bench/upstream/rk3/delegate,
+  Lowrail 617cd0a5): fork branch unescape-cgi-10 at 2efc77de on 6bd22a1f; delegation vs PR instructions +3.2%/+2.5%
+  interpreter, +0.6%/+0.5% YJIT, +0.4%/+0.5% ZJIT (Utils.unescape/parse_cookies_header), wall +4.9%/+2.2% interpreter,
+  +2.4%/+1.0% ZJIT, YJIT within noise; QueryParser control unchanged. Thomas chose to keep the PR as is and offer it
+  as a diff. Both reviewers approved the exact text after one round (merged paragraph); posted
+  https://github.com/rack/rack/pull/2557#discussion_r4737655365 (read back identical).
   2026-11-30 (jeremyevans: "Please drop it anyway", https://github.com/rack/rack/pull/2557#discussion_r4736119637,
   with rack#2576 moving documentation_uri to the RDoc-built https://rack.github.io/rack/; its workflow runs
   `bundle exec rdoc` on the latest MRI, so RDoc 8): coordinator amended e3d53cfd instead of stacking a27d826, deleting
