@@ -76,8 +76,10 @@ types, #809; the add-on does it, conditional on a live owner).
 
 No external PR opened since early October has a review, including ours. Thomas, 2026-11-30: don't overwhelm the
 maintainers (DECISIONS). With 7 PRs and one issue open and no response yet, nothing new is posted. Next in line, one
-at a time once a maintainer responds: the alias-order fix (RDX11) or its issue, then the included-constant fix (RDX12)
-or its issue. Issue 3 (by-name `expr::NAME`) and RDX10 stay held. Nothing comments on #1091, #1101 or #1102 without
+at a time once a maintainer responds: the alias-order fix (RDX11), then the included-constant fix (RDX12) or its
+issue (approved by thermos-sol and Astra). The alias-order issue will not be posted: it is already reported as #811
+(open, correctness still under consideration), so its filename-dependent repro goes into RDX11's body, and without a
+fix nothing new is posted. Issue 3 (by-name `expr::NAME`) and RDX10 stay held. Nothing comments on #1091, #1101 or #1102 without
 Thomas.
 
 ## Performance (release build, 2026-11-30)

@@ -1,3 +1,6 @@
+<!-- Not to be posted (2026-11-30): already reported in Shopify/rubydex#811; retain the filename-dependent reproducer
+for a fix PR (thermos-sol and Astra). If a separate post is ever wanted, also take thermos-sol's wording: "Classes that
+inherit from `Object` also keep partial ancestor chains." -->
 # A guarded alias in an earlier file turns a module into an alias
 
 Related to #811, a guarded alias and a module definition with the same name resolve differently depending on their filenames:
