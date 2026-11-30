@@ -1,0 +1,9 @@
+blog | GET article | 4.0.10:interpreter | main 1941.35 / 1939.3 | to1 1917.2 | Δ -23.1 | traced 1944.4 / 1940.5 → 1921.9 | ms 3.692
+blog | GET article | 4.0.10:yjit | main 1948.15 / 1951.25 | to1 1928.3 | Δ -21.4 | traced 1949.2 / 1951.8 → 1932.3 | ms 2.826
+blog | GET article | master:zjit | main 1920.8 / 1920.55 | to1 1902.95 | Δ -17.7 | traced 1925.8 / 1926.6 → 1902.3 | ms 1.906
+writebook | GET books | 4.0.10:interpreter | main 4356.95 / 4358.7 | to1 4290.1 | Δ -67.7 | traced 4358.0 / 4357.4 → 4290.2 | ms 6.74
+writebook | GET books | 4.0.10:yjit | main 4372.65 / 4373.15 | to1 4305.5 | Δ -67.4 | traced 4381.0 / 4371.5 → 4303.7 | ms 6.579
+writebook | GET books | master:zjit | main 4367.3 / 4367.8 | to1 4295.3 | Δ -72.3 | traced 4364.2 / 4363.3 → 4299.2 | ms 4.002
+casa | GET casa case edit | 4.0.10:interpreter | main 22491.6 / 22490.35 | to1 22438.45 | Δ -52.5 | traced 22493.7 / 22488.7 → 22440.1 | ms 63.994
+casa | GET casa case edit | 4.0.10:yjit | main 22702.25 / 22705.9 | to1 22653.05 | Δ -51.0 | traced 22703.5 / 22700.3 → 22655.0 | ms 41.348
+casa | GET casa case edit | master:zjit | main 22317.0 / 22312.6 | to1 22261.25 | Δ -53.5 | traced 22322.5 / 22314.1 → 22257.4 | ms 43.193
