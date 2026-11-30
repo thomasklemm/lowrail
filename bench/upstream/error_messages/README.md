@@ -3,7 +3,7 @@
 Census 14's lead B ([rails-main-census-2026-11-30](../../../docs/upstream/rails-main-census-2026-11-30.md), "New
 leads"): `ActiveModel::Error.generate_message` is 6–49% of every invalid-form request in 5 census apps. Queue item
 [EM1](../pr-queue/items/EM1.md); branch `thomasklemm/error-message-skip-scoped-rewalk` on thomasklemm/rails, head
-`c2b3e2a970`, built on rails/rails main `8b77cc819b` (2026-11-30). a1.xxlarge orb, Intel(R) Xeon(R) Processor @
+`c36278bed7` (same tree as the measured `c2b3e2a970`; only the commit message changed), built on rails/rails main `8b77cc819b` (2026-11-30). a1.xxlarge orb, Intel(R) Xeon(R) Processor @
 2.60GHz, 16 vCPUs.
 
 ## What is avoidable
@@ -70,11 +70,22 @@ Compared: the result's class and value, or the exception's class and message; ev
 | 1.15.2 | all | 0 | 266 | 158 |
 | 1.15.2 | no Procs | 0 | 0 | 0 |
 
-Accepted difference: a Proc translation stored at one of the model's keys can be called a different number of
-times. Per case, branch minus main: −2 in 7 cases, −1 in 153, +1 in 99, +2 in 7. A Proc at the model's first key
-also receives `default: [generic keys]` where main passed the full list. Main already calls such Procs more than once
-per message (calls 1 and 2), and the return value is used the same way. Proc translations returning nil at a model
-key mean "missing" on both sides.
+Accepted difference: a Proc translation at one of the candidate keys can be called a different number of times. Per case, branch minus main: −2 in 7 cases, −1 in 153, +1 in 99, +2 in 7. Procs at the model's keys run less or more often, and a Proc at a generic key (`errors.attributes.*`, `errors.messages.*`) that returns nil runs once more: in the generic lookup and again in the full one. The model's first key is also the key of the new lookup, so what sees that lookup's options gets `default: [generic keys]` where main passed the full list: a Proc stored at that key, `I18n::Backend::Fallbacks#on_fallback`, and `translation_metadata[:default]` from `I18n::Backend::Metadata` when a generic key answers. Main already calls such Procs more than once per message (calls 1 and 2), and the return value is used the same way. Proc translations returning nil mean "missing" on both sides.
+
+Accepted boundary (thermos-sol R1, decided by the builder 2026-11-30, put to thermos-sol for its verdict): a Proc at the
+model's first key whose result depends on the `:default` it receives can answer differently or raise.
+[proc_default_probe.rb](proc_default_probe.rb) ([output](proc_default_probe.txt)): a pure Proc that returns nil unless
+`:default` contains `errors.messages.custom`, then `"fallback through #{default.first}"`, gives main "fallback through
+activemodel.errors.models.article.custom" and the branch "fallback through errors.attributes.title.custom"; a variant
+that raises when the first default starts with `errors.` raises on the branch only (Simple, Fallbacks, Chain; i18n
+1.14.8 and 1.15.2). No shape that skips the re-walk avoids this: `I18n.translate(nil, default: [generic keys])` (the
+form `translation_helper.rb` uses) doesn't call that Proc in the new lookup, so where a generic key has a translation
+it returns that instead of the Proc's answer to main's longer list. Why it is accepted rather than held: the `:default`
+list is `generate_message`'s internal lookup chain (the method is `:nodoc:`; activemodel's `en.yml` names `model`,
+`attribute`, `value` and `count` as what a message gets, not the defaults); Rails changed it before without a note, when
+2176f4b30c (Rails 6.0) added the scoped lookup and a Proc at the first model key started being called with the shorter
+list first; and main already gives such a Proc two different lists and takes whichever non-nil comes first. The body
+says it in one sentence and the commit message names it.
 
 Checklist (DECISIONS): 1. singleton/prepend on arguments: the change adds no call on `base`, `attribute` or option
 values (the new translate passes the same `options` Hash as call 1, splatted into a new Hash). 2. String/Array
@@ -98,7 +109,7 @@ When the model's own translation hits, the two-element array of lookups and the 
 built before the first lookup returns (+4 objects, about 5,000 instructions). A shape with two `catch` blocks, the
 second building its keys only when it runs, avoids this but repeats the block. That is the open readability question
 for review. When no translation exists, the branch runs one more lookup (the generic keys) before the full one. That
-case returns or raises "Translation missing" and shows up in development, not in a working app.
+case returns or raises "Translation missing", or reaches a custom exception handler, which can run in production.
 
 Suites on the branch (Ruby 4.0.10): Active Model `rake test` 1,278 runs, 0 failures; Active Record (sqlite3)
 validations/*, validations, nested_attributes, autosave_association 543 runs, 0 failures (1 skip, as on main); Action
