@@ -40,7 +40,7 @@ Release-build measurement and profiling run in a separate orb.
 
 ## Upstream, in order
 
-1. **RDX9, crash on re-resolve** (in review). Reopening a namespace in another document and resolving again adds
+1. **RDX9, crash on re-resolve** ([#1119](https://github.com/Shopify/rubydex/pull/1119), opened ready 2026-11-30). Reopening a namespace in another document and resolving again adds
    references that share a name twice: debug builds abort, release builds list growing duplicates and stale IDs whose
    `#location` raises after a delete. Ruby LSP re-resolves on every edit. Fix is 30 lines in
    `unresolve_dependent_references`; clean against #1101, #1102 and #1091; reproduces on #1102's head.
