@@ -194,7 +194,7 @@ Ruby 4.0.10's `RubyVM::ZJIT.stats` has no `compiled_side_exit_count`, so the JIT
 optflags=-O3`, the build of the earlier ZJIT records, with interpreter, YJIT and ZJIT on that one binary, in
 [its own thread](https://ampcode.com/threads/T-01a22d2a-cf17-70d7-a83b-8a98a2097045) on an a1.xxlarge orb. Rails main
 is the same `439aad5ac9`. CodeTriage is a gap there because bluecloth 2.2.0 doesn't build on master. Its record is
-[zjit-census-14](zjit-census-14.md) with raw data in `bench/upstream/census14z/`; that thread commits it separately.
+[zjit-census-14](zjit-census-14.md) with raw data in `bench/upstream/census14z/`; committed as Lowrail 56acc58152.
 
 * **Stats:** `--zjit-exec-mem-size=512 --zjit-mem-size=1024`, `compile_error_out_of_memory` 0 in all 14 runs; 577
   fallback reasons pass F1's gate (≥ 3 apps, ≤ 5% drift). The top ones reach all 7 apps: polymorphic send fallback,
@@ -212,11 +212,20 @@ is the same `439aad5ac9`. CodeTriage is a gap there because bluecloth 2.2.0 does
 | redprints-cfp | +7.5% | −39.5% | −43.7% | 0.34%, 0.27%, 0.24% |
 | writebook | +12.2% | −40.9% | −47.4% | 0.01%, 0.01%, 0.04% |
 
-* **Wall time** was still running when this was committed (interim, 4 pinned lanes, JIT-flat windows only): ZJIT /
-  YJIT +6.8% hackatime, +9.6% react-starter-kit, +10.5% blog, +12.4% redprints-cfp, +14.7% writebook, every interval
-  excluding 0; ZJIT is 24–59% faster than the interpreter everywhere. A/A failed for pingcrm (2 rounds), writebook
-  (interpreter and ZJIT) and casa's interpreter, and casa has no JIT-flat YJIT window, so those rows make no claim. The
-  final table is in zjit-census-14.
+* **Wall time** (final, [zjit-census-14](zjit-census-14.md); a1.xxlarge, Intel Xeon @ 2.60GHz, 4 pinned lanes, 0.5 s
+  windows, JIT-flat windows only, 95% bootstrap, 5–6 rounds; casa 4 rounds and ungated because YJIT compiles in every
+  window). Four A/A cells fail (bold); twin a always runs before twin b in a round, so A/A includes drift within a
+  round, and each ratio should be read ± its A/A.
+
+| App | ZJIT / YJIT | ZJIT / interp | A/A interp, YJIT, ZJIT |
+| --- | --- | ---: | --- |
+| blog | +9.9% [+7.6, +13.7] | −59.2% | +0.4%, −0.1%, +3.4% |
+| hackatime | +6.8% [+3.4, +10.2] | −27.4% | −0.3%, −0.7%, +0.9% |
+| pingcrm | +7.2% [+4.9, +9.2] | −38.6% | −5.5%, **−7.7%**, +3.5% |
+| react-starter-kit | +9.6% [+6.6, +13.0] | −37.8% | +1.6%, −1.6%, +0.7% |
+| redprints-cfp | +12.4% [+6.4, +18.4] | −42.2% | −3.2%, −2.1%, −0.0% |
+| writebook | +14.7% [+11.6, +17.8] | −38.2% | **+5.3%**, −4.5%, **−3.6%** |
+| casa (ungated) | +3.2% [+1.6, +5.8] | −24.6% | **−3.7%**, −1.4%, +0.9% |
 
 **Where ZJIT does worse than YJIT on Rails paths, and why** (sampled fallback traces, all 7 apps):
 
