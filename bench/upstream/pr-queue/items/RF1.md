@@ -5,7 +5,7 @@ kind: perf
 area: Action View, LookupContext
 reviewer: jhawthorn
 branch: thomasklemm/lookup-context-star-formats
-head: "f8620b2eaf487dfcb7c7fb236779f1676bc4709b"
+head: "bb3ef0c04ece9a0db60c3069c3a9e7ca0782f952"
 base: main
 built_on: "8b77cc819b"
 introduced_by: 35661
@@ -14,25 +14,26 @@ tracker: []
 stacked_on:
 alternative_of:
 evidence: [bench/upstream/rf1]
-impact: "Every request whose Accept includes */* to a controller that renders: curl, k6, wrk, health checks, most HTTP libraries, and browsers in apps on load_defaults 8.2 (strict_accept_header; older defaults send browsers to [:html]). LookupContext#formats= expanded */* to all 36 registered MIME symbols and validated each, 3.5% of a minimal JSON request interpreted and 4.5% under YJIT and ZJIT (docs/upstream/rails-request-floor-2026-11-30.md). Census workloads send text/html, so census reach is about 0. Path runs on Rails main and Ruby master."
+impact: "Requests whose negotiated formats include */* to a controller with rendering support: curl, k6, wrk, health checks, HTTP clients sending the wildcard, and browser requests under load_defaults 8.2 (strict_accept_header), unless a format parameter or other negotiation override takes precedence. LookupContext#formats= expanded */* to all 36 registered MIME symbols and validated each, 3.5% of a minimal JSON request interpreted and 4.5% under YJIT and ZJIT (docs/upstream/rails-request-floor-2026-11-30.md). Census workloads send text/html, so census reach is about 0. Path runs on Rails main and Ruby master."
 rank: 3
 risky: false
 state: built
 pr:
-note: "2026-11-30: built on main 8b77cc819b. Accepted boundary outside the contract, kept out of the body: an app that sets ActionView::Base.default_formats itself to a symbol that isn't a registered MIME type no longer gets ArgumentError on */* requests (Action Dispatch keeps default_formats equal to Mime.symbols, also after late registration and unregistration; GitHub code search finds no setter outside copies of Rails' own tests). An Array subclass passed as formats sees one more uniq! on the internal dup; the caller's Array is untouched."
+note: "2026-11-30: built on main 8b77cc819b. Accepted boundary: when an app's custom default_formats contains a value absent from the current MIME registry, wildcard expansion uses it without validation, as nil and [] already do. This includes a valid custom subset made stale by later unregistration. Action Dispatch refreshes its registry-backed defaults only while default_formats still points to its tracked Array; it deliberately preserves custom lists. Array subclasses may observe an additional uniq! on the internal dup; the caller's Array remains untouched. Head history: 50b186a64f (first build), f8620b2eaf (opus message), af2ad81e4c (validate_formats lists each invalid value once, since validation now runs before uniq!), bb3ef0c04e (thermos-sol: defaults read before validating, so lazy loading installs the MIME validator; isolated-process test)."
 ownership: {date: 2026-11-30, checked: ["open PRs cross-referencing #35661","open PRs naming formats= that change actionview/lib/action_view/lookup_context.rb"], hits: ["names formats=, changes its file (22 open PRs name it): rails/rails#39476 (PR, open, tenderlove): Remove HTML fallback for JS requests"]}
 passes:
   - {reviewer: opus, orb: T-01a22e31-63e3-770e-a77e-5225b77ec4fe, head: "50b186a64fe3c7696ace01295a88708da1b9635b", date: 2026-11-30, verdict: changes, open: "code approved; commit message, body paragraphs 1-2 and impact replaced with its text verbatim (browsers pay it under strict_accept_header); amended to f8620b2eaf, same tree"}
+  - {reviewer: thermos-sol, orb: T-01a22e31-5b50-779f-bf45-498a5838d1b5, head: "f8620b2eaf487dfcb7c7fb236779f1676bc4709b", date: 2026-11-30, verdict: changes, open: "P2: validating before reading default_formats rejected 30 registered symbols when ActionView::Base was not yet loaded; its correction (read defaults first) adopted in bb3ef0c04e with an isolated-process test; body, commit message, impact and note replaced with its text"}
 ---
 
 # Validate only the requested formats when expanding */*
 
-`LookupContext#formats=` replaces `*/*` with the default formats, which are the registered MIME symbols, and then validates every value. So each request that accepts `*/*` checks all 36 default formats against the registry before rendering: curl, HTTP libraries and health checks, and with the 8.2 default `strict_accept_header` also browsers, whose `Accept` ends in `*/*;q=0.8`.
+`LookupContext#formats=` expands `*/*` to the default formats and then validates every value. With Rails' normal defaults, this checks all 36 registered MIME symbols before rendering. This applies when the negotiated formats include `*/*`, including curl requests and browser requests with the 8.2 `strict_accept_header` default.
 
-This validates the formats the caller passed before adding the defaults. Action Dispatch keeps the defaults equal to the registered symbols, and `formats=` already uses them unvalidated when given `nil` or `[]`. Explicit formats are checked as before, with the same error message.
+Validate the caller's formats before adding the defaults. Action Dispatch keeps its own default list in sync with the MIME registry. As with `nil` and `[]`, expanding `*/*` now uses custom defaults without validating them; explicit formats are still checked, with the same error message.
 
 BENCH_TABLE
 
 ## For Thomas
 
-Before: `self.formats = ["*/*"]` (what every rendering controller does for `Accept: */*`) became a 36-element Array of every registered MIME symbol, and `Template.validate_formats` checked each one with `Mime::Mimes#valid_symbols?`. After: the requested formats (without `*/*`) are de-duplicated and validated first, then the defaults are appended and the list de-duplicated again, giving the identical Array. Safe because the defaults come from `Mime.symbols`, which Action Dispatch keeps in sync on every registration; the only input that behaves differently is an app that sets `ActionView::Base.default_formats` to an unregistered symbol, which on main raises on every `*/*` request.
+Before: `self.formats = ["*/*"]` (what every rendering controller does for `Accept: */*`) became a 36-element Array of every registered MIME symbol, and `Template.validate_formats` checked each one with `Mime::Mimes#valid_symbols?`. After: the requested formats (without `*/*`) are de-duplicated and validated first, then the defaults are appended and the list de-duplicated, giving the identical Array. The defaults are read before validating, as main read them, so a lookup context built before `ActionView::Base` loads still gets the MIME validator installed first. Safe because Action Dispatch's defaults are `Mime.symbols`; what behaves differently is a custom `ActionView::Base.default_formats` holding a symbol the registry no longer has, which main rejects on `*/*` and now passes through, as `nil` and `[]` already did.

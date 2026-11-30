@@ -1,0 +1,273 @@
+{
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+  "order": "dispatch-first",
+  "results": {
+    "Array subclass, frozen": {
+      "formats": [
+        "xml",
+        "json",
+        "html",
+        "text",
+        "js",
+        "css",
+        "ics",
+        "csv",
+        "vcf",
+        "vtt",
+        "md",
+        "png",
+        "jpeg",
+        "gif",
+        "bmp",
+        "tiff",
+        "svg",
+        "webp",
+        "mpeg",
+        "mp3",
+        "ogg",
+        "m4a",
+        "webm",
+        "mp4",
+        "otf",
+        "ttf",
+        "woff",
+        "woff2",
+        "rss",
+        "atom",
+        "yaml",
+        "multipart_form",
+        "url_encoded_form",
+        "pdf",
+        "zip",
+        "gzip"
+      ],
+      "fallback": null,
+      "input": [
+        "xml",
+        "*/*",
+        "json",
+        "xml"
+      ],
+      "class": "FormatsArray"
+    },
+    "frozen intermediate copy": {
+      "error": "FrozenError",
+      "message": "can't modify frozen FrozenCopyArray: [\"*/*\"]"
+    },
+    "private uniq!": {
+      "error": "NoMethodError",
+      "message": "private method 'uniq!' called for an instance of PrivateUniqArray"
+    },
+    "singleton conversions": {
+      "formats": [
+        "json",
+        "html",
+        "text",
+        "js",
+        "css",
+        "ics",
+        "csv",
+        "vcf",
+        "vtt",
+        "md",
+        "png",
+        "jpeg",
+        "gif",
+        "bmp",
+        "tiff",
+        "svg",
+        "webp",
+        "mpeg",
+        "mp3",
+        "ogg",
+        "m4a",
+        "webm",
+        "mp4",
+        "otf",
+        "ttf",
+        "woff",
+        "woff2",
+        "xml",
+        "rss",
+        "atom",
+        "yaml",
+        "multipart_form",
+        "url_encoded_form",
+        "pdf",
+        "zip",
+        "gzip"
+      ],
+      "fallback": null,
+      "input": [
+        "*/*",
+        "json"
+      ],
+      "class": "Array"
+    },
+    "custom valid duplicate defaults": {
+      "formats": [
+        "xml",
+        "js",
+        "json",
+        "html"
+      ],
+      "fallback": null,
+      "input": [
+        "xml",
+        "*/*",
+        "js",
+        "xml"
+      ],
+      "class": "Array"
+    },
+    "custom valid duplicates plus invalid explicit": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :bad, :other_bad"
+    },
+    "custom registered subset before unregister": {
+      "formats": [
+        "html",
+        "rf1_review"
+      ],
+      "fallback": null,
+      "input": [
+        "*/*"
+      ],
+      "class": "Array"
+    },
+    "custom registered subset after unregister": {
+      "formats": [
+        "html",
+        "rf1_review"
+      ],
+      "fallback": null,
+      "input": [
+        "*/*"
+      ],
+      "class": "Array"
+    },
+    "custom stale subset plus invalid explicit": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :bad"
+    },
+    "explicit unregistered defaults": {
+      "formats": [
+        "html",
+        "not_registered"
+      ],
+      "fallback": null,
+      "input": [
+        "*/*"
+      ],
+      "class": "Array"
+    },
+    "normal defaults after frozen-registry register": {
+      "formats": [
+        "json",
+        "html",
+        "text",
+        "js",
+        "css",
+        "ics",
+        "csv",
+        "vcf",
+        "vtt",
+        "md",
+        "png",
+        "jpeg",
+        "gif",
+        "bmp",
+        "tiff",
+        "svg",
+        "webp",
+        "mpeg",
+        "mp3",
+        "ogg",
+        "m4a",
+        "webm",
+        "mp4",
+        "otf",
+        "ttf",
+        "woff",
+        "woff2",
+        "xml",
+        "rss",
+        "atom",
+        "yaml",
+        "multipart_form",
+        "url_encoded_form",
+        "pdf",
+        "zip",
+        "gzip",
+        "rf1_review"
+      ],
+      "fallback": null,
+      "input": [
+        "json",
+        "*/*"
+      ],
+      "class": "Array"
+    },
+    "normal defaults after frozen-registry unregister": {
+      "formats": [
+        "json",
+        "html",
+        "text",
+        "js",
+        "css",
+        "ics",
+        "csv",
+        "vcf",
+        "vtt",
+        "md",
+        "png",
+        "jpeg",
+        "gif",
+        "bmp",
+        "tiff",
+        "svg",
+        "webp",
+        "mpeg",
+        "mp3",
+        "ogg",
+        "m4a",
+        "webm",
+        "mp4",
+        "otf",
+        "ttf",
+        "woff",
+        "woff2",
+        "xml",
+        "rss",
+        "atom",
+        "yaml",
+        "multipart_form",
+        "url_encoded_form",
+        "pdf",
+        "zip",
+        "gzip"
+      ],
+      "fallback": null,
+      "input": [
+        "json",
+        "*/*"
+      ],
+      "class": "Array"
+    },
+    "custom builtin subset after frozen-registry unregister": {
+      "formats": [
+        "html",
+        "json"
+      ],
+      "fallback": null,
+      "input": [
+        "*/*"
+      ],
+      "class": "Array"
+    },
+    "custom builtin subset invalid explicit": {
+      "error": "ArgumentError",
+      "message": "Invalid formats: :bad"
+    }
+  }
+}

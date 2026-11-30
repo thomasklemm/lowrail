@@ -90,7 +90,7 @@
         "\"*/*\""
       ]
     },
-    "boot 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "boot 1 [#<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":html",
         ":text",
@@ -178,7 +178,7 @@
         "Mime[*/*]"
       ]
     },
-    "boot 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "boot 2 [:js, #<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":js",
         ":html",
@@ -978,13 +978,13 @@
         ":xml"
       ]
     },
-    "boot 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+    "boot 22 [#<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>, \"*/*\"]": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "boot frozen 22": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "boot tracing": {
       "formats": [
@@ -1033,7 +1033,6 @@
       "calls": [
         "dup",
         "delete",
-        "uniq!",
         "concat",
         "uniq!"
       ]
@@ -1704,7 +1703,7 @@
         "\"*/*\""
       ]
     },
-    "registered 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "registered 1 [#<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":html",
         ":text",
@@ -1794,7 +1793,7 @@
         "Mime[*/*]"
       ]
     },
-    "registered 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "registered 2 [:js, #<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":js",
         ":html",
@@ -2609,13 +2608,13 @@
         ":xml"
       ]
     },
-    "registered 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+    "registered 22 [#<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>, \"*/*\"]": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "registered frozen 22": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "registered tracing": {
       "formats": [
@@ -2665,7 +2664,6 @@
       "calls": [
         "dup",
         "delete",
-        "uniq!",
         "concat",
         "uniq!"
       ]
@@ -3335,7 +3333,7 @@
         "\"*/*\""
       ]
     },
-    "unregistered 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "unregistered 1 [#<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":html",
         ":text",
@@ -3423,7 +3421,7 @@
         "Mime[*/*]"
       ]
     },
-    "unregistered 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "unregistered 2 [:js, #<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":js",
         ":html",
@@ -4223,13 +4221,13 @@
         ":xml"
       ]
     },
-    "unregistered 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+    "unregistered 22 [#<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>, \"*/*\"]": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "unregistered frozen 22": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "unregistered tracing": {
       "formats": [
@@ -4278,7 +4276,6 @@
       "calls": [
         "dup",
         "delete",
-        "uniq!",
         "concat",
         "uniq!"
       ]
@@ -4304,7 +4301,7 @@
         "\"*/*\""
       ]
     },
-    "custom default_formats 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "custom default_formats 1 [#<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":html",
         ":json"
@@ -4324,7 +4321,7 @@
         "Mime[*/*]"
       ]
     },
-    "custom default_formats 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "custom default_formats 2 [:js, #<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":js",
         ":html",
@@ -4622,13 +4619,13 @@
         ":xml"
       ]
     },
-    "custom default_formats 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+    "custom default_formats 22 [#<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>, \"*/*\"]": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "custom default_formats frozen 22": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "custom default_formats tracing": {
       "formats": [
@@ -4643,7 +4640,6 @@
       "calls": [
         "dup",
         "delete",
-        "uniq!",
         "concat",
         "uniq!"
       ]
@@ -5244,7 +5240,7 @@
         "\"*/*\""
       ]
     },
-    "invalid default_formats 1 [#<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "invalid default_formats 1 [#<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":html",
         ":not_registered"
@@ -5264,7 +5260,7 @@
         "Mime[*/*]"
       ]
     },
-    "invalid default_formats 2 [:js, #<Mime::AllType:0x00007fce785791f0 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1340437047074391439>]": {
+    "invalid default_formats 2 [:js, #<Mime::AllType:0x00007f3cd7c2a248 @symbol=nil, @synonyms=[], @string=\"*/*\", @hash=1885096049057153889>]": {
       "formats": [
         ":js",
         ":html",
@@ -5564,13 +5560,13 @@
         ":xml"
       ]
     },
-    "invalid default_formats 22 [#<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>, \"*/*\"]": {
+    "invalid default_formats 22 [#<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>, \"*/*\"]": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "invalid default_formats frozen 22": {
       "error": "ArgumentError",
-      "message": "Invalid formats: #<Mime::Type:0x00007fce78575fa0 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=13822433416031325>"
+      "message": "Invalid formats: #<Mime::Type:0x00007f3cd7c27b38 @symbol=:json, @synonyms=[\"text/x-json\", \"application/jsonrequest\", \"application/problem+json\"], @string=\"application/json\", @hash=1956313303645652226>"
     },
     "invalid default_formats tracing": {
       "formats": [
@@ -5585,7 +5581,6 @@
       "calls": [
         "dup",
         "delete",
-        "uniq!",
         "concat",
         "uniq!"
       ]

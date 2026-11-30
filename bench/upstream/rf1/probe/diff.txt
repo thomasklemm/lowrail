@@ -1,20 +1,4 @@
-616 results per tree (base ~/w/rails-main 8b77cc819b, branch 50b186a64f); 49 differ
-
-boot tracing
-  base:   {"formats": [":html", ":text", ":js", ":css", ":ics", ":csv", ":vcf", ":vtt", ":md", ":png", ":jpeg", ":gif", ":bmp", ":tiff", ":svg", ":webp", ":mpeg", ":mp3", ":ogg", ":m4a", ":webm", ":mp4", ":otf", ":ttf", ":woff", ":woff2", ":xml", ":rss", ":atom", ":yaml", ":multipart_form", ":url_encoded_form", ":json", ":pdf", ":zip", ":gzip"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "c
-  branch: {"formats": [":html", ":text", ":js", ":css", ":ics", ":csv", ":vcf", ":vtt", ":md", ":png", ":jpeg", ":gif", ":bmp", ":tiff", ":svg", ":webp", ":mpeg", ":mp3", ":ogg", ":m4a", ":webm", ":mp4", ":otf", ":ttf", ":woff", ":woff2", ":xml", ":rss", ":atom", ":yaml", ":multipart_form", ":url_encoded_form", ":json", ":pdf", ":zip", ":gzip"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "c
-
-registered tracing
-  base:   {"formats": [":html", ":text", ":js", ":css", ":ics", ":csv", ":vcf", ":vtt", ":md", ":png", ":jpeg", ":gif", ":bmp", ":tiff", ":svg", ":webp", ":mpeg", ":mp3", ":ogg", ":m4a", ":webm", ":mp4", ":otf", ":ttf", ":woff", ":woff2", ":xml", ":rss", ":atom", ":yaml", ":multipart_form", ":url_encoded_form", ":json", ":pdf", ":zip", ":gzip", ":probe"], "html_fallback": null, "input_after": ["\"*/*\"", ":
-  branch: {"formats": [":html", ":text", ":js", ":css", ":ics", ":csv", ":vcf", ":vtt", ":md", ":png", ":jpeg", ":gif", ":bmp", ":tiff", ":svg", ":webp", ":mpeg", ":mp3", ":ogg", ":m4a", ":webm", ":mp4", ":otf", ":ttf", ":woff", ":woff2", ":xml", ":rss", ":atom", ":yaml", ":multipart_form", ":url_encoded_form", ":json", ":pdf", ":zip", ":gzip", ":probe"], "html_fallback": null, "input_after": ["\"*/*\"", ":
-
-unregistered tracing
-  base:   {"formats": [":html", ":text", ":js", ":css", ":ics", ":csv", ":vcf", ":vtt", ":md", ":png", ":jpeg", ":gif", ":bmp", ":tiff", ":svg", ":webp", ":mpeg", ":mp3", ":ogg", ":m4a", ":webm", ":mp4", ":otf", ":ttf", ":woff", ":woff2", ":xml", ":rss", ":atom", ":yaml", ":multipart_form", ":url_encoded_form", ":json", ":pdf", ":zip", ":gzip"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "c
-  branch: {"formats": [":html", ":text", ":js", ":css", ":ics", ":csv", ":vcf", ":vtt", ":md", ":png", ":jpeg", ":gif", ":bmp", ":tiff", ":svg", ":webp", ":mpeg", ":mp3", ":ogg", ":m4a", ":webm", ":mp4", ":otf", ":ttf", ":woff", ":woff2", ":xml", ":rss", ":atom", ":yaml", ":multipart_form", ":url_encoded_form", ":json", ":pdf", ":zip", ":gzip"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "c
-
-custom default_formats tracing
-  base:   {"formats": [":html", ":json"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "calls": ["dup", "delete", "concat", "uniq!"]}
-  branch: {"formats": [":html", ":json"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "calls": ["dup", "delete", "uniq!", "concat", "uniq!"]}
+616 results per tree (base rails main 8b77cc819b, branch formats= reading defaults before validating), Mime::Type addresses and @hash normalized; 45 differ, all with an unregistered symbol in ActionView::Base.default_formats
 
 invalid default_formats 0 ["*/*"]
   base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered"}
@@ -146,7 +130,7 @@ invalid default_formats frozen 22
 
 invalid default_formats tracing
   base:   {"error": "ArgumentError", "message": "Invalid formats: :not_registered", "calls": ["dup", "delete", "concat", "uniq!"]}
-  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "calls": ["dup", "delete", "uniq!", "concat", "uniq!"]}
+  branch: {"formats": [":html", ":not_registered"], "html_fallback": null, "input_after": ["\"*/*\"", ":html"], "calls": ["dup", "delete", "concat", "uniq!"]}
 
 invalid default_formats /json "*/*"
   base:   {"status": 500, "body": "", "content_type": "text/html; charset=UTF-8", "vary": null}

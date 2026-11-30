@@ -1,8 +1,16 @@
-== mutant: validate before uniq!
+== mutant: no uniq on the invalid list
 --- expected
+-"Invalid formats: :invalid"
++"Invalid formats: :invalid, :invalid"
 1 runs, 4 assertions, 1 failures, 0 errors, 0 skips
 == mutant: skip validation when */* is present
 ArgumentError expected but nothing was raised.
 1 runs, 3 assertions, 1 failures, 0 errors, 0 skips
-== branch as committed
+== branch
 1 runs, 4 assertions, 0 failures, 0 errors, 0 skips
+== mutant: read defaults after validating (reviewed f8620b2eaf's order)
+/home/user/w/rails-rf1/actionview/lib/action_view/template.rb:241:in 'ActionView::Template.validate_formats': Invalid formats: :csv (ArgumentError)
+        raise ArgumentError, "Invalid formats: #{invalid.map(&:inspect).join(", ")}"
+Expected: "[:csv, :html]"
+  Actual: ""
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
