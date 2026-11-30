@@ -61,14 +61,96 @@ document. It cut that app's candidates by about 80% and left only a few constant
 * **Check persisted names first.** Job classes and serialized class names can live on in a database after their last
   reference is gone; look there before deleting.
 
+## Prototype and results (2026-11-30)
+
+The prototype is [rubydex-rails/](../rubydex-rails/README.md): `RubydexRails.documents(graph, root)` and a
+`rubydex-rails` command. It reads only source and config files through Prism, never boots the app, and adds the
+documents to the already resolved graph and resolves again. That gives the same candidates as indexing them with the
+workspace before the first resolve (checked on pingcrm, writebook and mastodon), so the workspace is indexed once.
+Its rules are the table above minus the Zeitwerk namespaces and app-specific registries. They also apply to engines
+and plugins inside the app (`engines/*/app`, `plugins/*/test`), and an isolated engine's routes
+(`X::Engine.routes.draw` plus `isolate_namespace X`) resolve under `X::`.
+
+On the 20 census apps with rubydex main c7d71c9, run by
+[addon.rb](../bench/upstream/rubydex_census/addon.rb) with raw data in
+[addon-2026-11-30-20apps.tar.gz](../bench/upstream/rubydex_census/addon-2026-11-30-20apps.tar.gz), candidates fall from
+**15,951 to 3,943 (−75.3%)**. No new candidate appears.
+
+| App | Main | With add-on | Removed |
+| --- | ---: | ---: | ---: |
+| campfire | 180 | 5 | 97% |
+| casa | 296 | 19 | 93% |
+| chatwoot | 766 | 349 | 54% |
+| codetriage | 163 | 8 | 95% |
+| discourse | 4,256 | 1,580 | 62% |
+| docuseal | 300 | 41 | 86% |
+| fizzy-r82 | 569 | 78 | 86% |
+| flow | 1,912 | 366 | 80% |
+| hackatime | 351 | 15 | 95% |
+| lago | 1,974 | 1,132 | 42% |
+| lobsters | 225 | 11 | 95% |
+| loomio | 1,615 | 71 | 95% |
+| mastodon | 1,060 | 107 | 89% |
+| pingcrm | 27 | 4 | 85% |
+| react-starter-kit | 16 | 1 | 93% |
+| real-blog-r4 | 17 | 2 | 88% |
+| redprints-cfp | 57 | 21 | 63% |
+| sure | 1,930 | 125 | 93% |
+| thinkroom | 144 | 2 | 98% |
+| writebook-r82 | 93 | 6 | 93% |
+
+Removed per rule (a candidate can count for two): migrations 7,020, tests 3,179, routes 1,310, companions 141,
+helpers 118, templates 59, mailer previews 55, class names 40, boot 38, associations 24, channels 17, rubocop 13,
+validators 11, config names 8, generators 7, mailboxes 2.
+
+**False negatives** (constants the add-on keeps alive that are dead), audited by hand on a sample of 159 removed
+candidates across all rules ([audit](../bench/upstream/rubydex_census/addon-false-negatives.md), on the run before the
+fixes below): 166 of 175 rule attributions held. Of the nine wrong ones, one was a real false negative
+(`ApplicationCable::Channel` without subclasses); the other eight sat on candidates a second rule correctly kept. All
+nine are fixed: template constants now come from Prism's lexer, so words in strings no longer count; strings in
+test files no longer name classes; `test/lib/generators` is not a generator; `ApplicationCable::Channel` is only a
+base class. The fixture test covers each. Two caveats from the audit: companions held in all 12 lines, but in flow,
+loomio and discourse because the app's own code builds the name, not because a gem does; and Rails convention does not
+mean reachable (casa has an Action Cable connection and no consumer; empty default helpers stay "used").
+
+**What remains** (3,943): polymorphic `x::NAME` constants 1,543 (39%, such as `self.class::Result` and Administrate's
+`ATTRIBUTE_TYPES`), anonymous classes 873 (22%, fixed by #1111), test support 50, and 1,477 others, 238 of them
+defined only under `vendor/`. A hand-checked sample of 40 others
+([sample](../bench/upstream/rubydex_census/addon-remaining-sample.md)): 14 conventions, 13 vendored or generated,
+9 real dead code (for example an exception class never raised, a constant that shadows its parent's and is unused, an
+unused enum value), 4 rubydex gaps. All four gaps are already covered: `include` at top level or in a block (#1113),
+an extensionless script (#1115), and `class Inner::Leaf` inside `module Outer` where only Zeitwerk defines
+`Outer::Inner` (the Todo-nesting case reported on #1101). The conventions are mostly app-specific: Discourse's
+`Jobs.enqueue(:sym)` and site-settings YAML (`enum:`, `validator:`), steps found through `Module#constants`, and
+class names built with `"Prefix::#{name}".constantize`. Possible next rules, not yet built: a prefix-constantize rule
+that keeps the direct children of `Prefix`, `enum:`/`validator:` keys in `site_settings.yml`, STI `type: "X"` strings,
+and dropping vendored candidates from the report.
+
+## Where it lives
+
+Decided: **a standalone gem in its own repository**, prepared in Lowrail under `rubydex-rails/` until Thomas
+approves the repository, the gem name and the first release. Evidence (rubydex c7d71c9, ruby-lsp v0.27.0.beta5,
+ruby-lsp-rails 830e797, spoom 88c3169):
+
+* **Not rubydex core or `rdx dead_code`.** The maintainers declined gem-specific behaviour in the core (#997: "we
+  might find ourselves with requests to bake more gem-specific logic"), #958 plans DSL support as registered
+  compilers rather than Ruby callbacks, #418 "Explore indexer plugins" was closed, and #1048 called dead-code
+  configuration premature. `rdx dead_code` has no hook between indexing and resolving, and `rubydex.toml` rejects
+  unknown sections. The only public API needed is `index_source`, `resolve` and `dead_code_candidates`.
+* **Not ruby-lsp-rails.** It boots the app (`rails runner`) for every fact it has, which this add-on must not do,
+  and only reads the graph.
+* **Not Spoom yet.** Spoom's Rails dead-code plugins are callbacks on Spoom's own index; its move to rubydex (#290)
+  has no code beyond a WIP branch.
+* **Runner-up:** a Ruby LSP add-on file in the same gem. Ruby LSP activates add-ons before its initial indexing, so
+  `index_source` in `activate` would reach the graph before resolve (inferred from the source, not run), but Ruby
+  LSP has no dead-code view to show the result.
+* **Name.** `rubydex-rails` and the alternatives checked are free on rubygems.org, but `rubydex-rails` may read as an
+  official Shopify gem; a neutral name is safer. Thomas decides.
+
 ## Open questions
 
 * Namespace modules whose members are live (`Activities::AgentCredentials`) are candidates because rubydex counts
   references, not reachability. A consumer filter that drops a namespace with any non-candidate member fits here,
   not in the core.
-* Polymorphic constants (`self.class::Result`, 11% of candidates) are not a Rails convention; they need either a
-  core heuristic or a per-app allow list. See the census doc.
-* Where it lives: a separate gem using the Ruby API, or a Ruby LSP add-on that already knows the Rails app. Ruby LSP's
-  Rails add-on boots the app for some facts; this one must not.
-* Measuring it: rerun the census with the add-on and report the remaining "other" bucket, which is where real dead
-  code is.
+* Polymorphic constants (`self.class::Result`) are not a Rails convention; they need either a core heuristic or a
+  per-app allow list. See the census doc.

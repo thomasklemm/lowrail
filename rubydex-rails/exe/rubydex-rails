@@ -1,0 +1,32 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# rubydex-rails [--rules] [ROOT]: rubydex's dead code candidates for a Rails app, minus what Rails uses by convention.
+require "rubydex"
+require "rubydex_rails"
+
+rules = ARGV.delete("--rules")
+root = File.expand_path(ARGV.first || Dir.pwd)
+Dir.chdir(root)
+graph = Rubydex::Graph.configure_for_workspace(root)
+graph.index_workspace
+graph.resolve
+entry_points = RubydexRails.entry_points(graph, root)
+
+if rules
+  entry_points.each { |rule, names| names.each { puts("#{rule}\t#{_1}") } }
+  exit
+end
+
+RubydexRails.documents(graph, root, entry_points).each { |uri, source| graph.index_source(uri, source, "ruby") }
+graph.resolve
+candidates = graph.dead_code_candidates.select do |candidate|
+  candidate.definitions.any? { _1.location.to_display.uri.start_with?("file://#{root}/") }
+end.sort_by(&:name)
+candidates.each do |candidate|
+  puts(candidate.name)
+  candidate.definitions.map { _1.location.to_display }.sort_by { [_1.uri, _1.start_line] }.each do |location|
+    puts("  #{location.uri.delete_prefix("file://#{root}/")}:#{location.start_line}")
+  end
+end
+warn("#{candidates.size} dead code candidates (#{entry_points.sum { _2.size }} constants used by Rails conventions)")

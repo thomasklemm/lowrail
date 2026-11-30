@@ -30,6 +30,8 @@ holds the rules for upstream work, and its first section lists what needs Thomas
 
 * `script/`: census, `pr-queue`, `ownership`, `upstream-bench`, `commit` and the other tools.
 * `bench/upstream/`: queue items and raw data per topic. `docs/upstream/`: census rounds, bets, leads, the ledger.
+* `rubydex-rails/`: Rails conventions for rubydex dead-code detection, prepared for its own gem
+  ([design note](docs/rubydex-rails-addon.md)).
 * `gem/lowrail-profile.gemspec`: lowrail-profile, the allocation profiler for any Rails app
   ([gem/README-profile.md](gem/README-profile.md)). It ships no lowering code.
 * **Paused:** the Rust core in `src/` and the lowering runtime in `gem/` (`lowrail.gemspec`, `lowrail/setup` and the
