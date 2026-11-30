@@ -6,7 +6,7 @@ kind: perf
 area: Rack::Utils.escape/unescape, QueryParser#unescape
 reviewer: jeremyevans
 branch: thomasklemm/unescape-cgi
-head: "e3d53cfdb2"
+head: "6bd22a1f5c"
 base: main
 built_on: "b432304e"
 depends_on: []
@@ -19,6 +19,16 @@ risky: false
 state: ready
 pr: 2557
 note: >-
+  2026-11-30 (jeremyevans: "Please drop it anyway", https://github.com/rack/rack/pull/2557#discussion_r4736119637,
+  with rack#2576 moving documentation_uri to the RDoc-built https://rack.github.io/rack/; its workflow runs
+  `bundle exec rdoc` on the latest MRI, so RDoc 8): coordinator amended e3d53cfd instead of stacking a27d826, deleting
+  utils.rb 74-78 (YARD block, blank, lone `##`) and changing the message to "an RDoc method entry"; new head
+  6bd22a1f5c, pushed with --force-with-lease from e3d53cfdb2 on Thomas's instruction (requested change). Suite 4.0.7
+  1317 runs 0 failures; RuboCop on the touched files as base. Docs: RDoc 8.1.0 keeps signature and prose, RDoc 7.0.4
+  and YARD 0.9.46 lose them (accepted by the maintainer). No reply posted. Follow-up proposal under measurement
+  (thread T-01a22b63-226a-70d4-8353-1a54461b471f): a real `def unescape` in Utils delegating to
+  `Unescape.unescape` (Unescape uses module_function), which documents correctly in YARD and RDoc 7/8 without
+  directives at the cost of one call on Utils.unescape and cookie parsing.
   2026-11-30 (jeremyevans's suggestion on utils.rb 74-78, "This looks redundant with the method documentation.",
   https://github.com/rack/rack/pull/2557#discussion_r4733501970, approved again with it): applied exactly as 4th
   commit a27d826 (5 deletions; suite 4.0.9 green, 40 files 2,634 runs 0 failures). Both reviewers: changes, docs
