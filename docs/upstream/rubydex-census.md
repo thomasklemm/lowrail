@@ -120,25 +120,13 @@ Rerunning main reproduces the first run's 13,544 on the 17 apps exactly.
   on purpose (`dead_code_candidates_counts_references_rather_than_reachability`, and the README; counted with [namespaces.rb](../../bench/upstream/rubydex_census/namespaces.rb)), so this belongs
   in a consumer's filter or the Rails add-on, not in a PR.
 
-## Issue draft for Thomas (not posted)
+## Issue and follow-ups (2026-11-30)
 
-Title: Constant reads resolve or not depending on file order when the namespace is only implied
-
-> When a namespace exists only through compact definitions, a bare constant read can stay unresolved depending on
-> the order in which units are processed:
->
-> ```ruby
-> # a.rb
-> module Top::X; end
-> # b.rb
-> module A::B::C
->   Top
-> end
-> ```
->
-> `Top` in b.rb is unresolved, and `Graph#dead_code_candidates` lists constants that are only read this way. With
-> `module A::B` instead of `module A::B::C` it resolves. The reference is looked up after `A::B::C` is declared but
-> before the Todo for `Top` exists, and the lookup through Object's ancestors then gives up for the rest of the pass.
-> It reproduces on main (c7d71c9). The order check in #1101 may be a natural home for this case.
-
-Posting needs Thomas (new issue, and it names maintainers' drafts).
+* Posted as [#1117](https://github.com/Shopify/rubydex/issues/1117) with Thomas's approval, with a repro whose
+  constant is reported dead (`module Top::X; Z = 1; end` plus `module A::B::C; Top::X::Z; end`), checked on main
+  c7d71c9 with [repros.rb](../../bench/upstream/rubydex_census/repros.rb). File order doesn't change the result; the
+  draft's `Top` example isn't a dead-code candidate because `Top::X` already references `Top`.
+* RDX6 stays held. Thomas asked for a comment on #1101 offering its repro and fix as context for vinistock's order
+  check; the draft waits for his approval of the exact text.
+* The polymorphic `x::NAME` question is not raised upstream for now (Thomas: option b). He suggested a separate orb
+  to work out a solution later.
