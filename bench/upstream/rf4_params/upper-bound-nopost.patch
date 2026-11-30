@@ -1,0 +1,15 @@
+diff --git a/actionpack/lib/action_dispatch/http/request.rb b/actionpack/lib/action_dispatch/http/request.rb
+index 22e671d051..22844ffd7d 100644
+--- a/actionpack/lib/action_dispatch/http/request.rb
++++ b/actionpack/lib/action_dispatch/http/request.rb
+@@ -530,6 +530,10 @@ def GET
+     # Override Rack's POST method to support indifferent access.
+     def POST
+       fetch_header("action_dispatch.request.request_parameters") do
++        if media_type.nil? && content_length.zero?
++          next self.request_parameters = ActiveSupport::HashWithIndifferentAccess.new
++        end
++
+         encoding_template = Http::Utils::CustomParamEncoder.action_encoding_template(routed_controller_class, path_parameters[:action])
+ 
+         param_list = nil
