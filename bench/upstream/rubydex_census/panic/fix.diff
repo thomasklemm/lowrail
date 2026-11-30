@@ -1,0 +1,53 @@
+--- rubydex-main/rust/rubydex/src/model/graph.rs	2026-11-30 10:02:05.086315180 +0000
++++ rubydex-panicfix/rust/rubydex/src/model/graph.rs	2026-11-30 17:43:50.303464055 +0000
+@@ -1366,12 +1366,18 @@
+         let dependents: Vec<NameDependent> = self.name_dependents.get(&name_id).cloned().unwrap_or_default();
+         self.queue_ancestor_triggered_invalidation(name_id, queue);
+ 
+-        let is_resolved = matches!(self.names.get(&name_id), Some(NameRef::Resolved(_)));
++        let old_decl_id = match self.names.get(&name_id) {
++            Some(NameRef::Resolved(resolved)) => Some(*resolved.declaration_id()),
++            _ => None,
++        };
+ 
+         for dep in &dependents {
+             if let NameDependent::Reference(ref_id) = dep {
+-                if is_resolved {
+-                    self.unresolve_reference(*ref_id);
++                if let Some(old_decl_id) = old_decl_id {
++                    self.unresolve_name(name_id);
++                    if let Some(decl) = self.declarations.get_mut(&old_decl_id) {
++                        decl.remove_constant_reference(ref_id);
++                    }
+                 }
+                 self.push_work(Unit::ConstantRef(*ref_id));
+             }
+@@ -2582,6 +2588,28 @@
+     }
+ 
+     #[test]
++    fn reopening_namespace_does_not_duplicate_references_sharing_a_name() {
++        let mut context = GraphTest::new();
++
++        context.index_uri(
++            "file:///foo.rb",
++            r"
++            module Foo
++              A = 1
++              A
++              A
++            end
++            ",
++        );
++        context.resolve();
++        assert_declaration_references_count_eq!(context, "Foo::A", 2);
++
++        context.index_uri("file:///reopen.rb", "module Foo; end");
++        context.resolve();
++        assert_declaration_references_count_eq!(context, "Foo::A", 2);
++    }
++
++    #[test]
+     fn new_namespace_shadowing_include_target_invalidates_references() {
+         let mut context = GraphTest::new();
+ 

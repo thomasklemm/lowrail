@@ -1,0 +1,48 @@
+warning: `package.homepage` is redundant with `package.repository`
+ --> rubydex-sys/Cargo.toml:8:12
+  |
+8 | homepage = "https://github.com/Shopify/rubydex"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9 | repository = "https://github.com/Shopify/rubydex"
+  |              ------------------------------------
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rubydex-sys` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+ --> rubydex/Cargo.toml:8:12
+  |
+8 | homepage = "https://github.com/Shopify/rubydex"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9 | repository = "https://github.com/Shopify/rubydex"
+  |              ------------------------------------
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rubydex` (manifest) generated 1 warning
+   Compiling rubydex v0.4.4 (/home/user/workspace/tmp-pr1102-probe/rust/rubydex)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 41.63s
+     Running unittests src/lib.rs (/home/user/workspace/rubydex-panicfix/rust/target/debug/build/rubydex/627a691614f04acb/out/rubydex-627a691614f04acb)
+
+running 1 test
+test model::graph::incremental_resolution_tests::reopening_namespace_does_not_duplicate_references_sharing_a_name ... FAILED
+
+failures:
+
+---- model::graph::incremental_resolution_tests::reopening_namespace_does_not_duplicate_references_sharing_a_name stdout ----
+
+thread 'model::graph::incremental_resolution_tests::reopening_namespace_does_not_duplicate_references_sharing_a_name' (455464) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+resolve #1 gives a different graph when units are reordered under `Perturbation::Kinds` (seed 3). Remove the ordering assumption or record it with `order_dependent(Perturbation::Kinds, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+- default order
++ reordered
+- declaration Foo::A: referenced at file:///foo.rb:3:3-3:4
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    model::graph::incremental_resolution_tests::reopening_namespace_does_not_duplicate_references_sharing_a_name
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1168 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p rubydex --lib`
+exit=101

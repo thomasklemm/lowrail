@@ -7,9 +7,8 @@ require "active_support/inflector"
 # Feeds Rails conventions to a rubydex graph as synthetic references, without booting the app.
 #
 #   graph.index_all(paths); graph.resolve
-#   RubydexRails.documents(graph, root).each { |uri, source| fresh_graph.index_source(uri, source, "ruby") }
+#   RubydexRails.apply(graph, root)
 #
-# Each rule becomes one document, rails-addon:///RULE, whose lines are fully qualified constant paths (`::Admin::UsersController`).
 # The resolved graph supplies the names of the constants defined in each file; the documents only name declarations that exist.
 module RubydexRails
   CONSTANT_KINDS = %w[Class Module Constant ConstantAlias].freeze
@@ -31,18 +30,42 @@ module RubydexRails
   VENDORED = %r{(?:\A|/)(?:vendor|node_modules|tmp)/}
   TESTS = %r{(?:\A|/)(?:test|spec)/}
 
-  # { "rails-addon:///RULE" => "::Name\n..." } for the app at root.
-  def self.documents(graph, root, entry_points = self.entry_points(graph, root))
-    entry_points.to_h { |rule, names| ["rails-addon:///#{rule}", names.map { "::#{_1}\n" }.join] }
+  # Adds the app's Rails conventions to a resolved graph and resolves it again. Returns { rule => [names] }.
+  # gem_paths: directories of the app's gems, read only for the constants their classes look up polymorphically.
+  #
+  # Each rule becomes one document, rails-addon:///RULE. Entry points (routes, migrations, tests...) are written as
+  # constant paths, which also keep their namespaces alive. Conditional uses (a subclass's `Result` read through
+  # `self.class::Result`, a model's policy, a concern's ClassMethods) count only while their owner is not a candidate,
+  # so they are added in rounds until nothing changes, and written inside their owner's body so they do not keep the
+  # owner itself alive.
+  def self.apply(graph, root, gem_paths: [])
+    analyzer = Analyzer.new(graph, root, gem_paths:)
+    used = analyzer.entry_points
+    used.each { |rule, names| graph.index_source("rails-addon:///#{rule}", names.map { "::#{_1}\n" }.join, "ruby") }
+    graph.resolve
+    active = Hash.new { |h, k| h[k] = Set.new }
+    loop do
+      dead = graph.dead_code_candidates.to_set(&:name)
+      grown = analyzer.conditional.select do |rule, pairs|
+        pairs.count { |name, requires| !requires.all? { dead.include?(_1) } && active[rule].add?(name) }.positive?
+      end.keys
+      break if grown.empty?
+
+      grown.each { |rule| graph.index_source("rails-addon:///#{rule}", analyzer.scoped(active[rule]), "ruby") }
+      graph.resolve
+    end
+    used.merge(active.transform_values { _1.to_a.sort }) { |_, a, b| (a + b).uniq.sort }
   end
 
-  # { rule => [names] }, for attribution.
-  def self.entry_points(graph, root) = Analyzer.new(graph, root).entry_points
-
   class Analyzer
-    def initialize(graph, root)
+    def initialize(graph, root, gem_paths: [])
+      @graph = graph
+      @gem_paths = gem_paths
+      @polymorphic = Hash.new { |h, k| h[k] = Set.new }
       @root = File.expand_path(root)
       @names = Set.new
+      @kinds = {}
+      @conditional = Hash.new { |h, k| h[k] = {} }
       @by_file = Hash.new { |h, k| h[k] = [] }
       prefix = "file://#{@root}/"
       graph.declarations.each do |decl|
@@ -51,6 +74,7 @@ module RubydexRails
         next if decl.name.include?("<")
 
         @names << decl.name
+        @kinds[decl.name] = kind
         decl.definitions.each do |definition|
           uri = definition.location.to_display.uri
           @by_file[uri.delete_prefix(prefix)] << [decl.name, kind] if uri.start_with?(prefix)
@@ -71,15 +95,36 @@ module RubydexRails
         templates
         companions
         boot
+        polymorphic
         found.transform_values { _1.to_a.sort }.reject { |_, v| v.empty? }.sort.to_h
       end
     end
 
+    # { rule => [[name, owners]] }: name is used while any of its owners is not a dead code candidate.
+    def conditional
+      entry_points
+      @conditional.transform_values(&:to_a)
+    end
+
+    # Ruby that references each name from inside its owner's body, so the owner itself gets no reference.
+    def scoped(names)
+      names.sort.map do |name|
+        *path, last = name.split("::")
+        opening = path.each_with_index.map do |segment, i|
+          keyword = @kinds[path[0..i].join("::")] == "Module" ? "module" : "class"
+          "#{keyword} #{i.zero? ? "::" : ""}#{segment}; "
+        end
+        "#{opening.join}#{last}#{"; end" * path.size}\n"
+      end.join
+    end
+
     private
 
-    def add(rule, name)
+    def add(rule, name, owners: nil)
       name = name.delete_prefix("::")
-      @found[rule] << name if @names.include?(name)
+      return unless @names.include?(name)
+
+      owners ? (@conditional[rule][name] ||= []).concat(owners).uniq! : @found[rule] << name
     end
 
     # The first of name, Outer::Inner::name, Outer::name, ... that exists, as Ruby and Active Record look it up.
@@ -150,6 +195,32 @@ module RubydexRails
     public def found_class_string(value, nesting) = lookup("class_names", value, nesting)
     public def found_qualified_string(value) = add("class_names", value)
     public def found_enum_value(name) = add("enum_values", name)
+    public def found_polymorphic(name, nesting) = (@polymorphic[nesting.last] << name unless nesting.empty?)
+
+    # `self.class::NAME`, `self::NAME` and `const_get(:NAME)` in a class or module read NAME from whichever class the
+    # receiver is at runtime: that class or any class that inherits from it or includes it.
+    def polymorphic
+      gem_scan = GemScan.new(self)
+      @gem_paths.each do |dir|
+        Dir.glob("**/*.rb", base: dir).each do |rel|
+          path = File.join(dir, rel)
+          source = File.read(path)
+          next unless source.include?("self.class::") || source.include?("self::") || source.include?("const_")
+
+          Prism.parse(source).value.accept(CodeVisitor.new(gem_scan))
+        rescue StandardError
+          nil
+        end
+      end
+      @polymorphic.each do |namespace, names|
+        declaration = @graph[namespace] or next
+        next unless declaration.respond_to?(:descendants)
+
+        declaration.descendants.each do |descendant|
+          names.each { add("polymorphic", "#{descendant.name}::#{_1}", owners: [descendant.name]) }
+        end
+      end
+    end
 
     def routes
       glob("**/config/routes.rb").each { |rel| parse_routes(rel, []) }
@@ -229,8 +300,9 @@ module RubydexRails
         next if base == name
         next unless @names.include?(base) || @names.include?("#{base}Controller")
 
-        add("companions", name)
-        add("companions", "#{name}::Scope")
+        owners = [base, "#{base}Controller", "#{base.pluralize}Controller"].select { @names.include?(_1) }
+        add("companions", name, owners:)
+        add("companions", "#{name}::Scope", owners: [name])
       end
     end
 
@@ -244,7 +316,7 @@ module RubydexRails
 
         decls.each { |name, _| concerns << name }
       end
-      concerns.each { add("boot", "#{_1}::ClassMethods") }
+      concerns.each { add("concerns", "#{_1}::ClassMethods", owners: [_1]) }
     end
 
     def load_inflections
@@ -253,6 +325,17 @@ module RubydexRails
 
       Prism.parse_file(path).value.accept(InflectionsVisitor.new)
     end
+  end
+
+  # Gem code counts only for polymorphic lookups: a gem's associations or strings say nothing about the app.
+  class GemScan
+    def initialize(analyzer) = @analyzer = analyzer
+    def found_polymorphic(name, nesting) = @analyzer.found_polymorphic(name, nesting)
+    def found_association(*) = nil
+    def found_validator(*) = nil
+    def found_class_string(*) = nil
+    def found_qualified_string(*) = nil
+    def found_enum_value(*) = nil
   end
 
   # The app's literal inflection rules (acronym, irregular, plural, singular, uncountable), applied without running the file.
@@ -300,8 +383,12 @@ module RubydexRails
         options.each_key { @analyzer.found_validator(_1.to_s, @nesting) unless BUILTIN_VALIDATIONS.include?(_1) }
       elsif %i[constantize safe_constantize].include?(node.name) && (value = string(node.receiver))
         @analyzer.found_class_string(value, @nesting) if value.match?(CONST_PATH)
-      elsif node.name == :const_get && (value = string(args.first))
-        @analyzer.found_class_string(value, @nesting) if value.match?(CONST_PATH)
+      elsif %i[const_get const_defined? const_source_location].include?(node.name) && (value = string(args.first))
+        if value.match?(/\A[A-Z]\w*\z/) && polymorphic_receiver?(node.receiver)
+          @analyzer.found_polymorphic(value, @nesting)
+        elsif node.name == :const_get && value.match?(CONST_PATH)
+          @analyzer.found_class_string(value, @nesting)
+        end
       end
       if @enum && node.name == :enums && node.block
         @in_enums = true
@@ -310,6 +397,14 @@ module RubydexRails
       else
         super
       end
+    end
+
+    def visit_constant_path_node(node)
+      parent = node.parent
+      if parent.is_a?(Prism::SelfNode) || (parent.is_a?(Prism::CallNode) && parent.name == :class && self_or_nil?(parent.receiver))
+        @analyzer.found_polymorphic(node.name.to_s, @nesting)
+      end
+      super
     end
 
     def visit_assoc_node(node)
@@ -333,6 +428,12 @@ module RubydexRails
       yield
     ensure
       @nesting.pop
+    end
+
+    def self_or_nil?(node) = node.nil? || node.is_a?(Prism::SelfNode)
+
+    def polymorphic_receiver?(node)
+      self_or_nil?(node) || (node.is_a?(Prism::CallNode) && node.name == :class && self_or_nil?(node.receiver))
     end
 
     def qualify(name) = @nesting.empty? ? name : "#{@nesting.last}::#{name}"

@@ -17,13 +17,13 @@ From Ruby:
 graph = Rubydex::Graph.configure_for_workspace(root)
 graph.index_workspace
 graph.resolve
-RubydexRails.documents(graph, root).each { |uri, source| graph.index_source(uri, source, "ruby") }
-graph.resolve
+RubydexRails.apply(graph, root)   # adds the documents and resolves again; returns { rule => [names] }
 graph.dead_code_candidates
 ```
 
 Each convention becomes one document, `rails-addon:///RULE`, listing fully qualified constants. Only constants the
-graph already declares are listed.
+graph already declares are listed. Conditional uses (a subclass's `Result` read through `self.class::Result`, a
+model's policy, a concern's `ClassMethods`) count only while their owner is not a candidate.
 
 | Rule | Marks as used |
 | --- | --- |

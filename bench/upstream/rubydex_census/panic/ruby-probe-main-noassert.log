@@ -1,0 +1,3 @@
+first resolve: 2 references ["/uses.rb:2:3-2:4", "/uses.rb:3:3-3:4"]
+after reopen: 3 references ["/uses.rb:3:3-3:4", "/uses.rb:2:3-2:4", "/uses.rb:3:3-3:4"]
+after deleting uses.rb: 2 references ["error: Constant reference must exist for a valid id", "error: Constant reference must exist for a valid id"]

@@ -3,6 +3,7 @@
 
 # rubydex-rails [--rules] [ROOT]: rubydex's dead code candidates for a Rails app, minus what Rails uses by convention.
 require "rubydex"
+require "bundler"
 require "rubydex_rails"
 
 rules = ARGV.delete("--rules")
@@ -11,15 +12,19 @@ Dir.chdir(root)
 graph = Rubydex::Graph.configure_for_workspace(root)
 graph.index_workspace
 graph.resolve
-entry_points = RubydexRails.entry_points(graph, root)
+specs = File.file?("Gemfile.lock") ? Bundler.locked_gems.specs : []
+gem_paths = specs.filter_map do |spec|
+  Gem::Specification.find_by_name(spec.name).then { File.join(_1.full_gem_path, "lib") }
+rescue Gem::MissingSpecError
+  nil
+end
+entry_points = RubydexRails.apply(graph, root, gem_paths:)
 
 if rules
   entry_points.each { |rule, names| names.each { puts("#{rule}\t#{_1}") } }
   exit
 end
 
-RubydexRails.documents(graph, root, entry_points).each { |uri, source| graph.index_source(uri, source, "ruby") }
-graph.resolve
 candidates = graph.dead_code_candidates.select do |candidate|
   candidate.definitions.any? { _1.location.to_display.uri.start_with?("file://#{root}/") }
 end.sort_by(&:name)

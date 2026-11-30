@@ -1,0 +1,86 @@
+diff --git a/rust/rubydex/src/model/graph.rs b/rust/rubydex/src/model/graph.rs
+index 2a8ec558..57010bc4 100644
+--- a/rust/rubydex/src/model/graph.rs
++++ b/rust/rubydex/src/model/graph.rs
+@@ -2581,6 +2581,81 @@ mod incremental_resolution_tests {
+         );
+     }
+ 
++    #[test]
++    fn zz_release_probe() {
++        fn show(context: &GraphTest, label: &str) {
++            let decl = context
++                .graph()
++                .declarations()
++                .get(&crate::model::ids::DeclarationId::from("Foo::A"));
++            match decl {
++                None => println!("PROBE {label}: Foo::A missing"),
++                Some(decl) => {
++                    let refs = decl.constant_references().unwrap().to_vec();
++                    let dangling = refs
++                        .iter()
++                        .filter(|id| !context.graph().constant_references().contains_key(*id))
++                        .count();
++                    let mut unique = refs.clone();
++                    unique.sort_by_key(|id| **id);
++                    unique.dedup();
++                    println!(
++                        "PROBE {label}: references={} unique={} dangling={dangling}",
++                        refs.len(),
++                        unique.len()
++                    );
++                }
++            }
++        }
++
++        // Single-file repro
++        let mut context = GraphTest::new();
++        context.index_uri("file:///foo.rb", "module Foo\n  A = 1\n  A\n  A\nend\n");
++        context.resolve();
++        show(&context, "1 first resolve");
++        context.index_uri("file:///reopen.rb", "module Foo; end");
++        context.resolve();
++        show(&context, "1 after reopen");
++        context.index_uri("file:///reopen2.rb", "module Foo; end");
++        context.resolve();
++        show(&context, "1 after second reopen");
++
++        // Constant defined in one file, referenced in another; then delete the referencing file
++        let mut context = GraphTest::new();
++        context.index_uri("file:///a.rb", "module Foo\n  A = 1\nend\n");
++        context.index_uri("file:///uses.rb", "module Foo\n  A\n  A\nend\n");
++        context.resolve();
++        show(&context, "2 first resolve");
++        context.index_uri("file:///reopen.rb", "module Foo; end");
++        context.resolve();
++        show(&context, "2 after reopen");
++        context.delete_uri("file:///uses.rb");
++        context.resolve();
++        show(&context, "2 after deleting uses.rb");
++    }
++
++    #[test]
++    fn reopening_namespace_does_not_duplicate_references_sharing_a_name() {
++        let mut context = GraphTest::new();
++
++        context.index_uri(
++            "file:///foo.rb",
++            r"
++            module Foo
++              A = 1
++              A
++              A
++            end
++            ",
++        );
++        context.resolve();
++        assert_declaration_references_count_eq!(context, "Foo::A", 2);
++
++        context.index_uri("file:///reopen.rb", "module Foo; end");
++        context.resolve();
++        assert_declaration_references_count_eq!(context, "Foo::A", 2);
++    }
++
+     #[test]
+     fn new_namespace_shadowing_include_target_invalidates_references() {
+         let mut context = GraphTest::new();
