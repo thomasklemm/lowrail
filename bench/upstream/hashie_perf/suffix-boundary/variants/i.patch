@@ -1,0 +1,25 @@
+diff --git a/lib/hashie/mash.rb b/lib/hashie/mash.rb
+index f4f74e5..0af7f11 100644
+--- a/lib/hashie/mash.rb
++++ b/lib/hashie/mash.rb
+@@ -597,9 +597,8 @@ module Hashie
+ 
+     def _method_name_and_suffix(method_name)
+       name = method_name.is_a?(Symbol) ? method_name.name : method_name.to_s
+-      suffix = SUFFIXES_BY_BYTE[name.getbyte(-1)]
+-      if suffix
+-        [name[0..-2], suffix]
++      if name.end_with?(*ALLOWED_SUFFIXES)
++        [name[0..-2], SUFFIXES_BY_BYTE[name.getbyte(-1)]]
+       else
+         [method_name.is_a?(Symbol) ? method_name.to_s : name, nil]
+       end
+@@ -607,7 +606,7 @@ module Hashie
+ 
+     def _method_suffix(method_name)
+       method_name = method_name.is_a?(Symbol) ? method_name.name : method_name.to_s
+-      SUFFIXES_BY_BYTE[method_name.getbyte(-1)]
++      SUFFIXES_BY_BYTE[method_name.getbyte(-1)] if method_name.end_with?(*ALLOWED_SUFFIXES)
+     end
+ 
+     protected

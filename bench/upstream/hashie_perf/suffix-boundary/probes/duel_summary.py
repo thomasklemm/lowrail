@@ -16,7 +16,7 @@ line = re.compile(r'^(!?)\s*(.+?)\s+\d+\.\d+s n=\d+\s+cpu (\d\.\d+) \[(\d\.\d+),
 BENCH = ['Mash: respond_to? a key, a suffix and a missing name', 'Mash: read keys with suffixes',
          'Mash: write new keys as methods', 'Mash: overwrite a key as a method', 'Mash.new: a nested JSON response']
 MARK = {'same': '', 'faster': '', 'unsettled': ' ?', 'slower': ' !'}
-order = ['aa', 'fix', 'd', 'e', 'f', 'g']
+order = ['aa', 'fix', 'd', 'e', 'f', 'g', 'aa2', 'h', 'i']
 for jit in ('interpreter', 'yjit', 'zjit'):
     rows = collections.defaultdict(dict)
     jobs = {}

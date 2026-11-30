@@ -6,7 +6,9 @@ three of hashie's Perf jobs, settled against A/A reruns; otherwise stop and repo
 
 **Result: the fix is exact, and no variant passed all three Perf jobs. Nothing is opened.** The candidate
 (`ascii_only? || end_with?`) is green under the interpreter and YJIT in three attempts of three and red under ZJIT in
-two of three. Queue item [HM6](../../pr-queue/items/HM6.md) is held for Thomas's call.
+two of three. The two cheaper guards the coordinator asked for next (a check on the name's encoding, and `end_with?`
+as the test) are exact too and both cost more than the candidate. Queue item [HM6](../../pr-queue/items/HM6.md) is
+held for the coordinator's and Thomas's call.
 
 ## The bug
 
@@ -55,16 +57,19 @@ base's; the summaries are in [out/sweep/](out/sweep/).
 | candidate (`sb`) | 0 rows outside UTF-16/32 | 0 rows outside UTF-16/32 |
 | variant d (`sbd`) | 0 rows outside UTF-16/32 | 0 rows outside UTF-16/32 |
 | variant e (`sbe`) | 0 rows outside UTF-16/32 | 0 rows outside UTF-16/32 |
+| variant h (`sbh`) | 0 rows outside UTF-16/32 | 0 rows outside UTF-16/32 |
+| variant i (`sbi`) | 0 rows | 0 rows |
 
 UTF-16 and UTF-32 names differ under every head and are not a finding: they are not ASCII-compatible, the old
-`end_with?('?', …)` raised `Encoding::CompatibilityError` for them, and no method name has such an encoding. Variants f
-and g were not swept; only the repro was run on them (Ruby 4.0.10).
+`end_with?('?', …)` raised `Encoding::CompatibilityError` for them, and no method name has such an encoding. Variant i
+keeps that `end_with?` call, so it raises there as before. Variants f and g were not swept; only the repro was run on
+them (Ruby 4.0.10). The suite passes on h and i (1,094 examples without the new spec, 0 failures, Ruby 4.0.10).
 
 ## Duel: no variant is green under all three jobs
 
 hashie's own Perf workflow on the fork, Ruby 4.0.10, CPU limit 1.05, each variant as a pull request against a copy of
-master (`ctest/sb-base`). The A/A probe (a comment-only change) was green in all nine jobs, so the red jobs are the
-change and not the runners. Jobs per attempt:
+master (`ctest/sb-base`). The A/A probe (a comment-only change) was green in all nine jobs of both rounds, so the red
+jobs are the change and not the runners. Jobs per attempt:
 
 | Variant | Check added after the table lookup | Interpreter | YJIT | ZJIT |
 |---|---|---|---|---|
@@ -74,6 +79,9 @@ change and not the runners. Jobs per attempt:
 | `e` | `suffix != '_' \|\| ascii_only? \|\| end_with?` | green ×3 | green, green, red | red, red, green |
 | `f` | `!suffix.equal?(UNDERSCORE) \|\| ascii_only? \|\| end_with?` | green ×2 | red ×2 | red, green |
 | `g` | `byte != UNDERSCORE_BYTE \|\| ascii_only? \|\| end_with?` | green ×2 | red ×2 | red, green |
+| A/A, second round | none | green ×3 | green ×3 | green ×3 |
+| `h` | `name.encoding == Encoding::US_ASCII \|\| name.encoding == Encoding::UTF_8 \|\| end_with?` | green ×2 | red ×2 | red, green |
+| `i` | none: `end_with?(*ALLOWED_SUFFIXES)` decides, the table only picks the suffix | red | red | red |
 
 The candidate's first CPU ratio to master per attempt ([duel/summary.md](duel/summary.md) has every variant):
 
@@ -99,23 +107,45 @@ What this shows:
   against its base read medians of 0.865, 0.813 and 0.886 on "read keys with suffixes" (interpreter, YJIT, ZJIT;
   [review-671](../review-671/README.md)).
 
-Runs: aa 46371759816, fix 46371763347, d 46372630748, e 46372635707, g 46373441524, f 46373445604. Per attempt and
+### The two cheaper guards (second round, 2026-11-30)
+
+Asked for by the coordinator after the first report: one Duel round each with a fresh A/A probe (`aa2`). Both cost
+more than the candidate.
+
+* **`h`, the encoding check** ([variants/h.patch](variants/h.patch)): two `encoding ==` comparisons are dearer than one
+  `ascii_only?`. First CPU ratio to master in two attempts: `respond_to?` 1.056 (unsettled) and 1.039 under the
+  interpreter, 1.092 and 1.089 (slower) under YJIT, 1.113 (slower) and 1.051 (unsettled) under ZJIT; "read keys with
+  suffixes" 1.072 and 1.058 (slower) under YJIT. The candidate reads 1.05 and 1.03 to 1.04 on those two under YJIT.
+* **`i`, `end_with?` as the test** ([variants/i.patch](variants/i.patch)): gives 671's gain back. One attempt, red
+  under all three: 14 benchmarks slower than master in every measurement, by 1.095 to 1.232 under the interpreter,
+  1.062 to 1.345 under YJIT and 1.063 to 1.360 under ZJIT (`respond_to?` 1.209, 1.189 and 1.320; `Mash.new` of a
+  nested JSON response 1.121, 1.094 and 1.142). It was not run again.
+* **A/A spread of `respond_to?` under ZJIT:** over the six A/A attempts of both rounds it read 1.042, 1.008, 1.012,
+  1.012, 1.037 and 1.031, each time "same". The candidate's 1.071, 1.065 and 1.044 are 3 to 6 points above the low
+  A/A readings and 0 to 4 above the high ones.
+
+So the candidate (`ascii_only? || end_with?`) stays the cheapest exact check measured: of seven variants it is the
+only one green under the interpreter and YJIT in every attempt.
+
+Runs: aa 46371759816, fix 46371763347, d 46372630748, e 46372635707, g 46373441524, f 46373445604; second round aa2
+46375953816, h 46375958308, i 46375960752. Per attempt and
 job: `duel/JIT/NAME-RUN-aN.summary.txt` and `.json`; the job logs are in [duel/logs.tar.gz](duel/logs.tar.gz).
 Table: `python3 -I probes/duel_summary.py duel`.
 
 ## Held, and what would unblock it
 
 Held by the coordinator's rule (no variant passes ZJIT cleanly). Not sent to thermos-sol or Astra; nothing is opened
-or posted on hashie. The choices for Thomas:
+or posted on hashie. The choices as they stood after the first round:
 
 1. **Open the candidate as it is** and say in the body that the ZJIT job may fail on `respond_to?` by 4 to 7%. It
-   fixes wrong answers in an unreleased change, and the net against the commit before 671 stays a gain. dblock sees a red Perf job on
-   a bugfix.
-2. **Try cheaper guards first**, one more Duel round each. Not tried, so no claim that they are cheaper: a check on
-   `name.encoding` instead of `ascii_only?`; or keeping `end_with?(*ALLOWED_SUFFIXES)` as the test and using the
-   table only to pick the suffix, which gives back part of 671's gain.
+   fixes wrong answers in an unreleased change, and the net against the commit before 671 stays a gain. dblock sees a
+   red Perf job on a bugfix.
+2. **Try cheaper guards first.** Done in the second round: both are dearer than the candidate.
 3. **Report it as an issue** with the repro and leave the fix to dblock.
 
+The coordinator named option 1 as the fallback and decides it with Thomas. If it opens, the head goes to thermos-sol
+and Astra first, the CHANGELOG number is rechecked, and the body states the ZJIT cost.
+
 All heads are in [candidates.bundle](candidates.bundle) (`held/HM6`, `held/HM6-675`, `held/HM6-676`, and the variants
-`held/HM6-d` to `-g`), the lib diffs in [variants/](variants/). The fork's probe pull requests 49 to 54 are closed and
-their `ctest/sb-*` branches deleted; the candidate branch stays on the fork until Thomas decides.
+`held/HM6-d` to `-i`), the lib diffs in [variants/](variants/). The fork's probe pull requests 49 to 57 are closed and
+their `ctest/sb-*` branches deleted; the candidate branch stays on the fork until HM6 is opened or dropped.
