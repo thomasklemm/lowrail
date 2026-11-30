@@ -14,7 +14,7 @@ depends_on: []
 stacked_on: RDX8
 alternative_of:
 impact: "constants and methods used inside non-constant mixin arguments (include Searchable[:title], include Rails.application.routes.url_helpers) get references; 34 such sites in the 17 census apps; on all 20 census apps RDX7 alone removes 4 dead-code false positives (Flow Shrine uploaders, Lobsters FullTextSearch) and adds none"
-evidence: [bench/upstream/rubydex_census/census-2026-11-30.tar.gz, bench/upstream/rubydex_census/census-2026-11-30-20apps.tar.gz, bench/upstream/rubydex_census/main-vs-rdx7.txt, bench/upstream/rubydex_reviews/round2, bench/upstream/rubydex_reviews/round3]
+evidence: [bench/upstream/rubydex_census/census-2026-11-30.tar.gz, bench/upstream/rubydex_census/census-2026-11-30-20apps.tar.gz, bench/upstream/rubydex_census/main-vs-rdx7.txt, bench/upstream/rubydex_reviews/round2, bench/upstream/rubydex_reviews/round3, bench/upstream/rubydex_reviews/round4]
 rank: 2
 risky: false
 state: built
@@ -26,6 +26,7 @@ passes:
   - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "457c05adda", date: 2026-11-30, verdict: changes, open: "duplicate DynamicConstantReference for include self.class::M.build in both backends, API and CLI; two-line trial fix passes all gates; narrow body/commit (extend self already works)"}
   - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "e546aa5310", date: 2026-11-30, verdict: changes, open: "include factory::Mixin.singleton_class.build still emits two identical DynamicConstantReference (three with two wrappers): method_receiver recurses through singleton_class, then the fallback revisits; body and commit approved; rename of Module.new { include A::B } keeps qualifiers"}
   - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "e546aa5310", date: 2026-11-30, verdict: changes, open: "same singleton_class repro, 18 of 504 receiver cases per backend; the helper guard itself checks out; body wording approved"}
+  - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "c8088192e3", date: 2026-11-30, verdict: approve, open: "head and body; only the two doc comments differ from 33a112685f; 24/504 receiver cases lose only duplicate diagnostics, 306-case matrix and 1,441-file corpus unchanged; 417/1845 at seeds 11284, 34450, 31348 (our 1843 at seed 31348 not reproduced, cause unknown)"}
 ---
 
 # Index the expressions in dynamic mixin arguments
