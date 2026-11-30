@@ -1,0 +1,16 @@
+diff --git a/vm_eval.c b/vm_eval.c
+index a4e162c3eb..28661ffd94 100644
+--- a/vm_eval.c
++++ b/vm_eval.c
+@@ -1732,7 +1732,10 @@ pm_eval_make_iseq(VALUE src, VALUE fname, int line,
+     }
+ 
+     if (!UNDEF_P(fname)) {
+-        if (!NIL_P(fname)) fname = rb_fstring(fname);
++        if (!NIL_P(fname)) {
++            fname = rb_fstring(fname);
++            StringValueCStr(fname);
++        }
+     }
+     else {
+         fname = get_eval_default_path();

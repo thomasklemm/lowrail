@@ -1,0 +1,74 @@
+a:1: warning: w
+# ruby 4.1.0dev (2026-11-27T13:11:57Z HEAD 274cfe719a) +PRISM [x86_64-linux] parser=prism
+eval/raise/e.backtrace[0] !! ArgumentError: "string contains null byte" @ Exception#backtrace ("probe.rb":27) < block in <main> ("probe.rb":27)
+eval/raise/e.message => "boom"
+eval/raise/e.backtrace_locations[0].path => "a\u0000b.rb"
+eval/raise/full_message !! ArgumentError: "string contains null byte" @ Exception#full_message ("probe.rb":30) < block in <main> ("probe.rb":30)
+eval/caller !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+eval/caller_locations.to_s !! ArgumentError: "string contains null byte" @ Thread::Backtrace::Location#to_s ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+eval/caller_locations.inspect !! ArgumentError: "string contains null byte" @ Thread::Backtrace::Location#inspect ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+eval/caller_locations.path => "a\u0000b.rb"
+eval/__FILE__ => "a\u0000b.rb"
+eval/Thread#backtrace !! ArgumentError: "string contains null byte" @ Thread#backtrace ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+eval/each_caller_location.to_s !! ArgumentError: "string contains null byte" @ Thread::Backtrace::Location#to_s ("a\u0000b.rb":1) < block in Object#ecl_m ("a\u0000b.rb":1)
+eval/proc called later, caller !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < block (2 levels) in <main> ("a\u0000b.rb":1)
+eval/def in eval, raise later !! ArgumentError: "string contains null byte" @ Exception#backtrace ("probe.rb":39) < block in <main> ("probe.rb":39)
+eval/file via to_str !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+instance_eval !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+class_eval !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+module_eval !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+instance_exec(n/a: no file arg) => :na
+Binding#eval !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+TOPLEVEL_BINDING.eval !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < <main> ("a\u0000b.rb":1)
+ERB#filename + result !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < block in <main> ("a\u0000b.rb":1)
+ERB#location= + result !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":2) < block in <main> ("a\u0000b.rb":2)
+ISeq.compile !! ArgumentError: "string contains null byte" @ RubyVM::InstructionSequence.compile ("probe.rb":49) < block in <main> ("probe.rb":49)
+ISeq.compile_prism !! ArgumentError: "string contains null byte" @ RubyVM::InstructionSequence.compile_prism ("probe.rb":50) < block in <main> ("probe.rb":50)
+ISeq.compile_parsey !! ArgumentError: "string contains null byte" @ RubyVM::InstructionSequence.compile_parsey ("probe.rb":51) < block in <main> ("probe.rb":51)
+ISeq.new !! ArgumentError: "string contains null byte" @ RubyVM::InstructionSequence.new ("probe.rb":52) < block in <main> ("probe.rb":52)
+ISeq.compile(path arg 3) => "a.rb:1:in '<compiled>'"
+ISeq.compile_file !! ArgumentError: "path name contains null byte" @ RubyVM::InstructionSequence.compile_file ("probe.rb":54) < block in <main> ("probe.rb":54)
+ISeq.compile_file_prism !! ArgumentError: "path name contains null byte" @ RubyVM::InstructionSequence.compile_file_prism ("probe.rb":55) < block in <main> ("probe.rb":55)
+  (patched 2, path="a\u0000b.rb") ISeq.load_from_binary (patched path) !! ArgumentError: "string contains null byte" @ Kernel#caller ("a\u0000b.rb":1) < <compiled> ("a\u0000b.rb":1)
+ISeq.load_from_binary (patched, raise) !! ArgumentError: "string contains null byte" @ Exception#backtrace ("probe.rb":64) < block in <main> ("probe.rb":64)
+  (patched 2) ISeq.load_from_binary (patched method label) !! ArgumentError: "string contains null byte" @ Kernel#caller ("lbl.rb":1) < <label raised string contains null byte> ("lbl.rb":1)
+ISeq.load_from_binary (patched label, raise) !! ArgumentError: "string contains null byte" @ Thread::Backtrace::Location#label ("lbl.rb":1) < <compiled> ("lbl.rb":1)
+load !! ArgumentError: "string contains null byte" @ Kernel#load ("probe.rb":77) < block (2 levels) in <main> ("probe.rb":77)
+load(wrap) !! ArgumentError: "string contains null byte" @ Kernel#load ("probe.rb":78) < block (2 levels) in <main> ("probe.rb":78)
+require !! ArgumentError: "path name contains null byte" @ Kernel#require ("probe.rb":79) < block (2 levels) in <main> ("probe.rb":79)
+require_relative !! ArgumentError: "path name contains null byte" @ Kernel#require_relative ("probe.rb":80) < block (2 levels) in <main> ("probe.rb":80)
+autoload !! ArgumentError: "path name contains null byte" @ Module#autoload ("probe.rb":81) < block (2 levels) in <main> ("probe.rb":81)
+$LOAD_PATH entry with NUL !! ArgumentError: "path name contains null byte" @ Kernel#require ("probe.rb":82) < block (2 levels) in <main> ("probe.rb":82)
+File.write NUL path !! ArgumentError: "path name contains null byte" @ IO.write ("probe.rb":83) < block (2 levels) in <main> ("probe.rb":83)
+Kernel#warn uplevel in eval => :warned
+Prism.parse filepath (no iseq) => 0
+label/singleton alias_method => "probe.rb:90:in 'm'"
+label/define_singleton_method => "probe.rb:93:in 'block in <main>'"
+label/define_method raise e.backtrace[0] => "probe.rb:96:in 'block (2 levels) in <main>'"
+label/define_method raise backtrace_locations[0].label => "block (2 levels) in <main>"
+label/block in define_method => "probe.rb:97:in 'block (3 levels) in <main>'"
+label/alias_method of def => "probe.rb:98:in 'plain'"
+label/alias_method of def, raise => "probe.rb:100:in 'raiser'"
+label/constant-named class alias => "probe.rb:108:in 'NamedK#m'"
+label/set_temporary_name with NUL => "fake\u0000name"
+label/temp-named class method caller => "probe.rb:110:in 'm'"
+label/temp-named class raise e.backtrace[0] => "probe.rb:110:in 'r'"
+label/temp-named class + NUL method => "probe.rb:110:in 'block (2 levels) in <main>'"
+label/temp-named singleton => "probe.rb:115:in 'sm'"
+label/Module temp name NUL => "probe.rb:116:in 'mm'"
+label/C method alias (Array#each) => "probe.rb:118:in 'Array#each'"
+label/C method alias raise => "probe.rb:119:in 'Array#fetch'"
+label/define_method(UnboundMethod of C) => "probe.rb:120:in 'Array#fetch'"
+label/C method on temp-named class => "probe.rb:121:in 'Array#fetch'"
+label/method_missing NUL name => "probe.rb:122:in 'method_missing'"
+label/full_message, NUL method => "probe.rb:96:in 'block (2 levels) in <main>': in nul method (RuntimeError)\n"
+label/Thread#backtrace NUL method => "probe.rb:124:in 'block (3 levels) in <main>'"
+label/caller_locations.inspect NUL method => "\"probe.rb:125:in 'block (3 levels) in <main>'\""
+label/caller_locations.label NUL method => "block (3 levels) in <main>"
+label/def with NUL in source name !! SyntaxError: "(eval at probe.rb:127):1: syntax errors found\n> 1 | def src_a\u0000b = caller(0, 1)[0]; src_a\n    | ^~~ expected an `end` to close the `def` statement\n    |          ^ unexpected end-of-input, assuming it is closing the parent top level context\n    |          ^ expected a delimiter to close the parameters\n" @ Kernel#eval ("probe.rb":127) < block in <main> ("probe.rb":127)
+label/send dynamic def name via define_method(Method of def) => "probe.rb:128:in 'orig'"
+label/C method alias raise, permanent owner => ["Array#fetch", "probe.rb:129:in 'Array#fetch'"]
+uncaught eval raise (child stderr) => "-e: boom (RuntimeError)\n exit=1"
+uncaught NUL-path raise inside method (child stderr) => "-e: boom (RuntimeError)\n exit=1"
+label/define_method with Symbol#to_proc body => ["probe.rb:135:in 'block in <main>'", "probe.rb:15:in 'Object#t'"]
+label/define_method(Method of C, permanent owner) raise => "probe.rb:136:in 'String#center'"

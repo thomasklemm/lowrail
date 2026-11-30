@@ -1,0 +1,36 @@
+=== binary-patched NUL method label, v4010
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3799
+#1  rb_string_value_cstr (ptr=...) at ../string.c:2967
+#2  ruby__sfvextra (fp=..., valsize=..., valp=..., sz=..., sign=...) at ../sprintf.c:1172
+#3  BSD_vfprintf (fp=..., fmt0=..., ap=...) at ../vsnprintf.c:830
+#4  ruby_vsprintf0 (result=..., p=..., fmt=..., ap=...) at ../sprintf.c:1198
+#5  rb_enc_vsprintf (enc=..., fmt=..., ap=...) at ../sprintf.c:1227
+#6  rb_vsprintf (fmt=..., ap=...) at ../sprintf.c:1247
+#7  rb_sprintf (format=...) at ../sprintf.c:1257
+#8  rb_gen_method_name (owner=..., name=...) at ../vm_backtrace.c:218
+#9  location_to_str (loc=...) at ../vm_backtrace.c:491
+#10 location_to_str_dmyarg (loc=..., dmy=...) at ../vm_backtrace.c:796
+=== binary-patched NUL method label, master
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3941
+#1  str_to_cstr (str=...) at ../string.c:3060
+#2  rb_string_value_cstr (ptr=...) at ../string.c:3048
+#3  ruby__sfvextra (fp=..., valsize=..., valp=..., sz=..., sign=...) at ../sprintf.c:1183
+#4  BSD_vfprintf (fp=..., fmt0=..., ap=...) at ../vsnprintf.c:825
+#5  ruby_vsprintf0 (result=..., p=..., fmt=..., ap=...) at ../sprintf.c:1216
+#6  rb_enc_vsprintf (enc=..., fmt=..., ap=...) at ../sprintf.c:1249
+#7  rb_vsprintf (fmt=..., ap=...) at ../sprintf.c:1269
+#8  rb_sprintf (format=...) at ../sprintf.c:1279
+#9  rb_gen_method_name (owner=..., name=...) at ../vm_backtrace.c:218
+#10 location_to_str (loc=...) at ../vm_backtrace.c:744
+=== binary-patched NUL method label, head
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3941
+#1  str_to_cstr (str=...) at ../string.c:3060
+#2  rb_string_value_cstr (ptr=...) at ../string.c:3048
+#3  ruby__sfvextra (fp=..., valsize=..., valp=..., sz=..., sign=...) at ../sprintf.c:1181
+#4  BSD_vfprintf (fp=..., fmt0=..., ap=...) at ../vsnprintf.c:825
+#5  ruby_vsprintf0 (result=..., p=..., fmt=..., ap=...) at ../sprintf.c:1214
+#6  rb_enc_vsprintf (enc=..., fmt=..., ap=...) at ../sprintf.c:1247
+#7  rb_vsprintf (fmt=..., ap=...) at ../sprintf.c:1267
+#8  rb_sprintf (format=...) at ../sprintf.c:1277
+#9  rb_gen_method_name (owner=..., name=...) at ../vm_backtrace.c:224
+#10 location_to_str (loc=...) at ../vm_backtrace.c:778

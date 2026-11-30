@@ -1,0 +1,70 @@
+=== Kernel#eval file name (prism)
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3941
+#1  str_to_cstr (str=...) at ../string.c:3060
+#2  rb_string_value_cstr (ptr=...) at ../string.c:3048
+#3  pm_eval_make_iseq (src=..., fname=..., line=..., base_block=...) at ../vm_eval.c:1737
+#4  eval_make_iseq (src=..., fname=..., line=..., base_block=...) at ../vm_eval.c:1951
+#5  eval_string_with_cref (self=..., src=..., cref=..., file=..., line=...) at ../vm_eval.c:2026
+#6  rb_f_eval (argc=..., argv=..., self=...) at ../vm_eval.c:2118
+#7  vm_call_cfunc_with_frame_ (ec=..., reg_cfp=..., calling=..., argc=..., argv=..., stack_bottom=...) at ../vm_insnhelper.c:3957
+#8  vm_sendish (ec=..., reg_cfp=..., cd=..., block_handler=..., method_explorer=...) at ../vm_callinfo.h:481
+#9  vm_exec_core (ec=...) at ../insns.def:914
+#10 rb_vm_exec (ec=...) at ../vm.c:2959
+#11 rb_iseq_eval_main (iseq=...) at ../vm.c:3454
+#12 rb_ec_exec_node (ec=..., n=...) at ../eval.c:301
+=== Exception#backtrace (prism)
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3941
+#1  str_to_cstr (str=...) at ../string.c:3060
+#2  rb_string_value_cstr (ptr=...) at ../string.c:3048
+#3  pm_eval_make_iseq (src=..., fname=..., line=..., base_block=...) at ../vm_eval.c:1737
+#4  eval_make_iseq (src=..., fname=..., line=..., base_block=...) at ../vm_eval.c:1951
+#5  eval_string_with_cref (self=..., src=..., cref=..., file=..., line=...) at ../vm_eval.c:2026
+#6  rb_f_eval (argc=..., argv=..., self=...) at ../vm_eval.c:2118
+#7  vm_call_cfunc_with_frame_ (ec=..., reg_cfp=..., calling=..., argc=..., argv=..., stack_bottom=...) at ../vm_insnhelper.c:3957
+#8  vm_sendish (ec=..., reg_cfp=..., cd=..., block_handler=..., method_explorer=...) at ../vm_callinfo.h:481
+#9  vm_exec_core (ec=...) at ../insns.def:914
+#10 rb_vm_exec (ec=...) at ../vm.c:2959
+#11 rb_iseq_eval_main (iseq=...) at ../vm.c:3454
+#12 rb_ec_exec_node (ec=..., n=...) at ../eval.c:301
+=== ISeq.compile file (prism)
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3941
+#1  str_to_cstr (str=...) at ../string.c:3060
+#2  rb_string_value_cstr (ptr=...) at ../string.c:3048
+#3  pm_iseq_compile_with_option (src=..., file=..., realpath=..., line=..., opt=...) at ../iseq.c:1524
+#4  iseqw_s_compile_parser (argc=..., argv=..., prism=..., self=...) at ../iseq.c:1770
+#5  vm_call_cfunc_with_frame_ (ec=..., reg_cfp=..., calling=..., argc=..., argv=..., stack_bottom=...) at ../vm_insnhelper.c:3957
+#6  vm_sendish (ec=..., reg_cfp=..., cd=..., block_handler=..., method_explorer=...) at ../vm_callinfo.h:481
+#7  vm_exec_core (ec=...) at ../insns.def:914
+#8  rb_vm_exec (ec=...) at ../vm.c:2959
+#9  rb_iseq_eval_main (iseq=...) at ../vm.c:3454
+#10 rb_ec_exec_node (ec=..., n=...) at ../eval.c:301
+#11 ruby_run_node (n=...) at ../eval.c:339
+#12 rb_main (argc=..., argv=...) at ../main.c:42
+=== load NUL path (prism)
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3941
+#1  str_to_cstr (str=...) at ../string.c:3060
+#2  rb_string_value_cstr (ptr=...) at ../string.c:3048
+#3  rb_find_file (path=...) at ../file.c:8253
+#4  rb_load_entrypoint (fname=..., wrap=...) at ../load.c:1193
+#5  rb_f_load (argc=..., argv=..., _=...) at ../load.c:1241
+#6  vm_call_cfunc_with_frame_ (ec=..., reg_cfp=..., calling=..., argc=..., argv=..., stack_bottom=...) at ../vm_insnhelper.c:3957
+#7  vm_sendish (ec=..., reg_cfp=..., cd=..., block_handler=..., method_explorer=...) at ../vm_callinfo.h:481
+#8  vm_exec_core (ec=...) at ../insns.def:914
+#9  rb_vm_exec (ec=...) at ../vm.c:2959
+#10 rb_iseq_eval_main (iseq=...) at ../vm.c:3454
+#11 rb_ec_exec_node (ec=..., n=...) at ../eval.c:301
+#12 ruby_run_node (n=...) at ../eval.c:339
+=== require NUL path (prism)
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3941
+#1  rb_get_path_check_no_convert (obj=...) at ../file.c:241
+#2  rb_get_path_check_no_convert (obj=...) at ../file.c:237
+#3  rb_get_path_check_convert (obj=...) at ../file.c:231
+#4  rb_get_path (obj=...) at ../file.c:256
+#5  rb_require_string (fname=...) at ../load.c:1752
+#6  rb_f_require (obj=..., fname=...) at ../load.c:1342
+#7  vm_call_cfunc_with_frame_ (ec=..., reg_cfp=..., calling=..., argc=..., argv=..., stack_bottom=...) at ../vm_insnhelper.c:3957
+#8  vm_sendish (ec=..., reg_cfp=..., cd=..., block_handler=..., method_explorer=...) at ../vm_callinfo.h:481
+#9  vm_exec_core (ec=...) at ../insns.def:914
+#10 rb_vm_exec (ec=...) at ../vm.c:2959
+#11 rb_iseq_eval_main (iseq=...) at ../vm.c:3454
+#12 rb_ec_exec_node (ec=..., n=...) at ../eval.c:301

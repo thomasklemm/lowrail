@@ -1,0 +1,44 @@
+=== Kernel#eval file name (prism)
+=== Exception#backtrace (prism)
+=== ISeq.compile file (prism)
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3799
+#1  rb_string_value_cstr (ptr=...) at ../string.c:2967
+#2  pm_iseq_compile_with_option (src=..., file=..., realpath=..., line=..., opt=...) at ../iseq.c:1404
+#3  iseqw_s_compile_parser (argc=..., argv=..., prism=..., self=...) at ../iseq.c:1652
+#4  vm_call_cfunc_with_frame_ (ec=..., reg_cfp=..., calling=..., argc=..., argv=..., stack_bottom=...) at ../vm_insnhelper.c:3918
+#5  vm_sendish (ec=..., reg_cfp=..., cd=..., block_handler=..., method_explorer=...) at ../vm_callinfo.h:466
+#6  vm_exec_core (ec=...) at ~/rb/ruby-4.0.10/build/insns.def:907
+#7  vm_exec_loop (ec=..., state=..., tag=..., result=...) at ../vm.c:2851
+#8  rb_vm_exec (ec=...) at ../vm.c:2827
+#9  rb_iseq_eval_main (iseq=...) at ../vm.c:3090
+#10 rb_ec_exec_node (ec=..., n=...) at ../eval.c:294
+#11 ruby_run_node (n=...) at ../eval.c:332
+#12 rb_main (argc=..., argv=...) at ../main.c:42
+=== load NUL path (prism)
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3799
+#1  rb_string_value_cstr (ptr=...) at ../string.c:2967
+#2  rb_find_file (path=...) at ../file.c:6651
+#3  rb_load_entrypoint (fname=..., wrap=...) at ../load.c:887
+#4  rb_f_load (argc=..., argv=..., _=...) at ../load.c:935
+#5  vm_call_cfunc_with_frame_ (ec=..., reg_cfp=..., calling=..., argc=..., argv=..., stack_bottom=...) at ../vm_insnhelper.c:3918
+#6  vm_sendish (ec=..., reg_cfp=..., cd=..., block_handler=..., method_explorer=...) at ../vm_callinfo.h:466
+#7  vm_exec_core (ec=...) at ~/rb/ruby-4.0.10/build/insns.def:907
+#8  vm_exec_loop (ec=..., state=..., tag=..., result=...) at ../vm.c:2851
+#9  rb_vm_exec (ec=...) at ../vm.c:2827
+#10 rb_iseq_eval_main (iseq=...) at ../vm.c:3090
+#11 rb_ec_exec_node (ec=..., n=...) at ../eval.c:294
+#12 ruby_run_node (n=...) at ../eval.c:332
+=== require NUL path (prism)
+#0  rb_raise (exc_class=..., fmt=...) at ../error.c:3799
+#1  rb_get_path_check_convert (obj=...) at ../file.c:249
+#2  rb_get_path_check_convert (obj=...) at ../file.c:243
+#3  rb_require_string (fname=...) at ../load.c:1426
+#4  rb_f_require (obj=..., fname=...) at ../load.c:1036
+#5  vm_call_cfunc_with_frame_ (ec=..., reg_cfp=..., calling=..., argc=..., argv=..., stack_bottom=...) at ../vm_insnhelper.c:3918
+#6  vm_sendish (ec=..., reg_cfp=..., cd=..., block_handler=..., method_explorer=...) at ../vm_callinfo.h:466
+#7  vm_exec_core (ec=...) at ~/rb/ruby-4.0.10/build/insns.def:907
+#8  vm_exec_loop (ec=..., state=..., tag=..., result=...) at ../vm.c:2851
+#9  rb_vm_exec (ec=...) at ../vm.c:2827
+#10 rb_iseq_eval_main (iseq=...) at ../vm.c:3090
+#11 rb_ec_exec_node (ec=..., n=...) at ../eval.c:294
+#12 ruby_run_node (n=...) at ../eval.c:332
