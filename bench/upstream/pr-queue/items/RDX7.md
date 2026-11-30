@@ -14,7 +14,7 @@ depends_on: []
 stacked_on: RDX8
 alternative_of:
 impact: "constants and methods used inside non-constant mixin arguments (include Searchable[:title], include Rails.application.routes.url_helpers) get references; 34 such sites in the 17 census apps; on all 20 census apps RDX7 alone removes 4 dead-code false positives (Flow Shrine uploaders, Lobsters FullTextSearch) and adds none"
-evidence: [bench/upstream/rubydex_census/census-2026-11-30.tar.gz, bench/upstream/rubydex_census/census-2026-11-30-20apps.tar.gz, bench/upstream/rubydex_census/main-vs-rdx7.txt, bench/upstream/rubydex_reviews/round2, bench/upstream/rubydex_reviews/round3, bench/upstream/rubydex_reviews/round4, bench/upstream/rubydex_reviews/round5, bench/upstream/rubydex_reviews/round6]
+evidence: [bench/upstream/rubydex_census/census-2026-11-30.tar.gz, bench/upstream/rubydex_census/census-2026-11-30-20apps.tar.gz, bench/upstream/rubydex_census/main-vs-rdx7.txt, bench/upstream/rubydex_reviews/round2, bench/upstream/rubydex_reviews/round3, bench/upstream/rubydex_reviews/round4, bench/upstream/rubydex_reviews/round5, bench/upstream/rubydex_reviews/round6, bench/upstream/rubydex_reviews/round7]
 rank: 2
 risky: false
 state: built
@@ -31,6 +31,7 @@ passes:
   - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "d6e843fc5c", date: 2026-11-30, verdict: nits, open: "runtime change and body approved; nit: the || guard is untested (removing it passes the suite); 900-case new-form matrix changes 176 cases only by removing 192 duplicate diagnostics; corpus identical; 0ba558944f adds the || case"}
   - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "0ba558944f", date: 2026-11-30, verdict: approve, open: "head and body; test-only versus d6e843fc5c; each backend OR guard now fails its own regression when removed alone; Rust gates pass"}
   - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "0ba558944f", date: 2026-11-30, verdict: changes, open: "receiver guards work; index_constant_alias_target still duplicates (A = factory::Mixin in a mixin block: 2, chained: 3+); cut 'which reported the same diagnostic twice' (singleton_class could report three); gates pass, corpus identical to d6e843fc5c"}
+  - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "6289fdbfe4", date: 2026-11-30, verdict: approve, open: "head and body; 960 alias cases per backend change 220 only by removing 360 duplicate diagnostics; receiver, mixin and logical matrices, corpus and LSP unchanged; each alias guard fails its backend test when removed"}
 ---
 
 # Index the expressions in dynamic mixin arguments
