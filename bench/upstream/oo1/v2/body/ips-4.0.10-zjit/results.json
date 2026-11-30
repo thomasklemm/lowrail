@@ -1,0 +1,407 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/oo1/oo1_body2.rb",
+  "at": "2026-11-30T22:17:21Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/rubies/4.0.10-zjit/bin/ruby",
+      "tree": "/home/user/w/rails-oo1-base",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/rubies/4.0.10-zjit/bin/ruby",
+      "tree": "/home/user/w/rails-oo1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "a804b8a707302723db1f764ef3e4f128ba05645c",
+      "dirty": false
+    }
+  },
+  "objects": {},
+  "instructions": {},
+  "ips": {
+    "controller config[:allow_forgery_protection]": {
+      "base": 1463500.0,
+      "base1": 1464000.0,
+      "base2": 1463000.0,
+      "candidate": 2041000.0,
+      "change": 0.3946019815510762,
+      "aa": 0.0006832934745473181,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "r1 base",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                582707,
+                582707
+              ]
+            }
+          },
+          {
+            "window": "r1 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                462463,
+                462463
+              ]
+            }
+          },
+          {
+            "window": "r1 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                576689,
+                576689
+              ]
+            }
+          },
+          {
+            "window": "r2 base",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                463400,
+                463400
+              ]
+            }
+          },
+          {
+            "window": "r2 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                475174,
+                475174
+              ]
+            }
+          },
+          {
+            "window": "r2 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                485864,
+                485864
+              ]
+            }
+          },
+          {
+            "window": "r3 base",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                548894,
+                548894
+              ]
+            }
+          },
+          {
+            "window": "r3 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                494309,
+                494309
+              ]
+            }
+          },
+          {
+            "window": "r3 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                217,
+                217
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                444126,
+                444126
+              ]
+            }
+          }
+        ]
+      },
+      "rounds": {
+        "base": [
+          1456000.0,
+          1458000.0,
+          1464000.0
+        ],
+        "candidate": [
+          2029999.9999999998,
+          1983000.0,
+          2041000.0
+        ],
+        "base2": [
+          1433000.0,
+          1424000.0,
+          1463000.0
+        ]
+      }
+    },
+    "view config.asset_host": {
+      "base": 891512.5,
+      "base1": 893035.0,
+      "base2": 889990.0,
+      "candidate": 1147000.0,
+      "change": 0.2865775858442814,
+      "aa": 0.0034155438089763183,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "r1 base",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                582707,
+                582707
+              ]
+            }
+          },
+          {
+            "window": "r1 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                462463,
+                462463
+              ]
+            }
+          },
+          {
+            "window": "r1 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                576689,
+                576689
+              ]
+            }
+          },
+          {
+            "window": "r2 base",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                463400,
+                463400
+              ]
+            }
+          },
+          {
+            "window": "r2 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                475174,
+                475174
+              ]
+            }
+          },
+          {
+            "window": "r2 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                485864,
+                485864
+              ]
+            }
+          },
+          {
+            "window": "r3 base",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                548894,
+                548894
+              ]
+            }
+          },
+          {
+            "window": "r3 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                494309,
+                494309
+              ]
+            }
+          },
+          {
+            "window": "r3 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                221,
+                221
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "invalidation_time_ns": [
+                444126,
+                444126
+              ]
+            }
+          }
+        ]
+      },
+      "rounds": {
+        "base": [
+          893035.0,
+          889495.0,
+          880940.0
+        ],
+        "candidate": [
+          1078000.0,
+          1109000.0,
+          1147000.0
+        ],
+        "base2": [
+          839858.0,
+          853525.0,
+          889990.0
+        ]
+      }
+    }
+  },
+  "wall": {}
+}

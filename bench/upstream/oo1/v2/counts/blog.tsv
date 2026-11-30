@@ -1,0 +1,10 @@
+blog GET articles	28.0	86.0	allow_forgery_protection 8.0, forgery_protection_verification_strategy 4.0, per_form_csrf_tokens 4.0, request_forgery_protection_token 4.0
+blog GET article	33.0	101.0	allow_forgery_protection 10.0, forgery_protection_verification_strategy 5.0, per_form_csrf_tokens 5.0, request_forgery_protection_token 5.0
+blog GET article edit	18.0	56.0	allow_forgery_protection 4.0, logger 2.0, forgery_protection_verification_strategy 2.0, per_form_csrf_tokens 2.0
+blog GET articles.json	2.0	4.0	logger 2.0
+blog GET article.json	2.0	4.0	logger 2.0
+blog PATCH article (redirect)	3.0	9.0	allow_forgery_protection 1.0, forgery_protection_origin_check 1.0, forgery_protection_verification_strategy 1.0
+blog POST article invalid (422)	21.0	67.0	allow_forgery_protection 5.0, forgery_protection_verification_strategy 3.0, logger 2.0, per_form_csrf_tokens 2.0
+blog POST comment (redirect)	4.0	11.0	allow_forgery_protection 2.0, forgery_protection_origin_check 1.0, forgery_protection_verification_strategy 1.0
+blog PATCH article.json	5.2	15.2	logger 2.0, allow_forgery_protection 1.0, forgery_protection_origin_check 1.0, forgery_protection_verification_strategy 1.0
+blog perform Turbo::Streams::ActionBroadcastJob	1.0	2.0	allow_forgery_protection 1.0

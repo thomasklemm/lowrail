@@ -1,0 +1,9 @@
+campfire GET room	1.0	3.0	relative_url_root 1.0
+campfire GET sidebar	1.0	3.0	relative_url_root 1.0
+campfire GET search	1.0	3.0	relative_url_root 1.0
+campfire POST message (turbo_stream)	24.0	85.0	relative_url_root 8.0, asset_host 7.0, perform_caching 4.0, logger 2.0
+campfire PATCH message (redirect)	5.0	13.0	relative_url_root 1.0, allow_forgery_protection 1.0, forgery_protection_origin_check 1.0, forgery_protection_verification_strategy 1.0
+campfire GET bot messages.json	3.0	12.0	logger 2.0, relative_url_root 1.0
+campfire POST bot message (201)	19.0	90.0	relative_url_root 8.0, asset_host 7.0, perform_caching 4.0
+campfire perform Room::PushMessageJob	0.0	0.0	
+campfire perform Message::BroadcastUnreadRoomJob	0.0	0.0	

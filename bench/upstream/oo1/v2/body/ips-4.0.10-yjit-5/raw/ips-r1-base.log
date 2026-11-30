@@ -1,0 +1,9 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]
+Warming up --------------------------------------
+controller config[:allow_forgery_protection]   253.900k i/100ms
+                      view config.asset_host   133.881k i/100ms
+Calculating -------------------------------------
+controller config[:allow_forgery_protection]      2.511M (± 5.6%) i/s  (398.21 ns/i) -     12.695M in   5.055260s
+jit controller config[:allow_forgery_protection]	compiled_iseq_count=267>267 compiled_block_count=4395>4395 invalidation_count=59>59
+                      view config.asset_host      1.311M (± 3.2%) i/s  (762.93 ns/i) -      6.560M in   5.004939s
+jit view config.asset_host	compiled_iseq_count=271>271 compiled_block_count=4420>4420 invalidation_count=59>59

@@ -1,0 +1,8 @@
+redprints-cfp GET home	21.0	67.0	logger 4.0, relative_url_root 4.0, asset_host 4.0, allow_forgery_protection 3.0
+redprints-cfp GET proposals	21.0	67.0	logger 4.0, relative_url_root 4.0, asset_host 4.0, allow_forgery_protection 3.0
+redprints-cfp GET proposal	21.0	67.0	logger 4.0, relative_url_root 4.0, asset_host 4.0, allow_forgery_protection 3.0
+redprints-cfp GET proposal edit	21.0	67.0	logger 4.0, relative_url_root 4.0, asset_host 4.0, allow_forgery_protection 3.0
+redprints-cfp GET proposals (Inertia JSON)	8.0	20.0	logger 4.0, csrf_token_storage_strategy 2.0, allow_forgery_protection 1.0, per_form_csrf_tokens 1.0
+redprints-cfp PATCH proposal (Inertia redirect)	7.0	21.0	allow_forgery_protection 2.0, csrf_token_storage_strategy 2.0, forgery_protection_origin_check 1.0, forgery_protection_verification_strategy 1.0
+redprints-cfp POST proposal invalid (Inertia errors)	7.0	21.0	allow_forgery_protection 2.0, csrf_token_storage_strategy 2.0, forgery_protection_origin_check 1.0, forgery_protection_verification_strategy 1.0
+redprints-cfp deliver ProposalMailer#proposal_submitted	0.0	0.0	

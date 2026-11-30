@@ -1,0 +1,8 @@
+writebook GET books	73.0	274.0	relative_url_root 30.0, asset_host 30.0, logger 2.0, perform_caching 2.0
+writebook GET book	98.0	368.0	relative_url_root 40.0, asset_host 40.0, allow_forgery_protection 4.0, logger 2.0
+writebook GET leaf	92.0	348.0	relative_url_root 39.0, asset_host 39.0, allow_forgery_protection 4.0, logger 2.0
+writebook GET leaf.md	2.0	4.0	logger 2.0
+writebook PATCH page (turbo_stream)	23.0	92.0	cache_store 4.0, allow_forgery_protection 3.0, perform_caching 3.0, forgery_protection_verification_strategy 2.0
+writebook POST search	73.0	270.0	relative_url_root 28.0, asset_host 28.0, allow_forgery_protection 5.0, forgery_protection_verification_strategy 3.0
+writebook POST page (turbo_stream)	23.0	93.0	allow_forgery_protection 5.0, forgery_protection_verification_strategy 3.0, relative_url_root 3.0, asset_host 3.0
+writebook perform Turbo::Streams::BroadcastJob	2.0	6.0	relative_url_root 1.0, asset_host 1.0

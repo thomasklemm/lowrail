@@ -17,8 +17,11 @@ if ARGV.first == "--worker"
   # docs/bench.md's JIT-flat counters, read before and after each measured window; a missing one fails the gate.
   keys, stats = if defined?(RubyVM::ZJIT) && RubyVM::ZJIT.enabled?
     # Ruby master from about 2026-11 reports invalidation_time_ns but no invalidation_count; any rise means one ran.
-    invalidation = (RubyVM::ZJIT.stats || {}).key?(:invalidation_count) ? :invalidation_count : :invalidation_time_ns
-    [[:compiled_iseq_count, :failed_iseq_count, :compiled_side_exit_count, invalidation], -> { RubyVM::ZJIT.stats || {} }]
+    zjit_stats = RubyVM::ZJIT.stats || {}
+    invalidation = zjit_stats.key?(:invalidation_count) ? :invalidation_count : :invalidation_time_ns
+    # Ruby 4.0's ZJIT compiles side exits with their ISEQ, so it has no compiled_side_exit_count.
+    side_exits = :compiled_side_exit_count unless zjit_stats.key?(:compiled_iseq_count) && !zjit_stats.key?(:compiled_side_exit_count)
+    [[:compiled_iseq_count, :failed_iseq_count, side_exits, invalidation].compact, -> { RubyVM::ZJIT.stats || {} }]
   elsif defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled?
     [%i[compiled_iseq_count compiled_block_count invalidation_count], -> { RubyVM::YJIT.runtime_stats }]
   end

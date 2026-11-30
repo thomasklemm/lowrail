@@ -1,0 +1,5 @@
+interp: read lines differing 0 of 4229; ext lines differing 646 of 1012
+yjit: read lines differing 0 of 4229; ext lines differing 646 of 1012
+interpreter and YJIT output identical on each side
+ZJIT 4.0.10-zjit (--zjit-call-threshold=1): read lines differing 0 of 4229; each side identical to its interpreter output: yes
+ZJIT master-0d399335b7 (--zjit-call-threshold=1): read lines differing 0 of 4229; each side identical to its interpreter output: yes

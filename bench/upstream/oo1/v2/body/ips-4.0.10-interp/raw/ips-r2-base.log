@@ -1,0 +1,7 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+Warming up --------------------------------------
+controller config[:allow_forgery_protection]   177.446k i/100ms
+                      view config.asset_host    92.489k i/100ms
+Calculating -------------------------------------
+controller config[:allow_forgery_protection]      1.743M (± 4.6%) i/s  (573.83 ns/i) -      8.872M in   5.091222s
+                      view config.asset_host    979.154k (± 6.0%) i/s    (1.02 μs/i) -      4.902M in   5.006276s
