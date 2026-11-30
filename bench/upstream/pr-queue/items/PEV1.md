@@ -5,7 +5,7 @@ kind: fix
 area: "vm_eval.c, pm_eval_make_iseq (eval, instance_eval, class_eval, module_eval and Binding#eval with Prism)"
 reviewer: "nobu (asked on ruby/ruby#20261; added the parse.y check in 6916130566)"
 branch: thomasklemm/prism-eval-nul-file-name
-head: "6ae7310e8368c6e565688311b50221451be9f684"
+head: "7179df39804e8618ea803b452de038c366417874"
 base: master
 built_on: "8759a4d5ceb619b5c6af66ec8593d02c653fab84"
 tracker: [ruby/ruby#20261]
@@ -34,6 +34,28 @@ passes:
       parent report 'invalid source encoding' (eval with/without binding, Binding#eval, instance/class/module_eval);
       check the source encoding first and add a combined-invalid-input regression. Fixed in 6ae7310e83.
       Review: evidence/prism-eval-nul/astra-review.md (Lowrail d2991d64).
+  - reviewer: astra
+    orb: T-01a22d13-d5bd-7682-93b4-e6955125ef27
+    head: "6ae7310e8368c6e565688311b50221451be9f684"
+    date: 2026-11-30
+    verdict: changes
+    open: >-
+      Delta confirm (Lowrail 65abfe32): the first three findings are fixed; commit message and unchanged body
+      ffc0711a approve. Must-fix: the unconditional early source check preempts the default-path error, e.g.
+      eval('eval("1".encode("UTF-16LE"))', nil, 'safe.rb'.encode('UTF-16LE')) raises 'string contains null byte'
+      on the parent and on parse.y but 'invalid source encoding' under Prism; move the check into the
+      supplied-file-name branch just before StringValueCStr. Fixed in 7179df3980.
+  - reviewer: thermos-sol
+    orb: T-01a22d13-4dbb-759e-9481-a44b9d2557ab
+    head: "6ae7310e8368c6e565688311b50221451be9f684"
+    date: 2026-11-30
+    verdict: changes
+    open: >-
+      Exactness finding (review record in progress): the source check ahead of rb_fstring left a String-subclass or
+      singleton file name unfrozen under Prism (parent and parse.y freeze it), e.g.
+      f=Class.new(String).new("ok.rb"); eval("1".encode("UTF-16LE"), nil, f) then f.frozen?. Fix: rb_fstring first,
+      then the source check, then StringValueCStr. BT1 body bf12fdde and reply 50ec04e6 otherwise check out.
+      Fixed in 7179df3980.
 ---
 
 # Reject a NUL byte in the file name of eval with Prism

@@ -357,6 +357,15 @@ passes:
       strings as before.' becomes 'The strings are unchanged where formatting already succeeds.' (body bf12fdde).
       Reply changes: drop 'so it's only about speed', say 'The NUL test and discussion are out of this PR now.'
       Review: evidence/prism-eval-nul/astra-review.md (Lowrail d2991d64).
+  - reviewer: astra
+    orb: T-01a22d13-d5bd-7682-93b4-e6955125ef27
+    head: "54c940128e690373aebacf56a6db9f02a4e03aba"
+    date: 2026-11-30
+    verdict: approve
+    open: >-
+      Delta confirm (Lowrail 65abfe32): body bf12fdde43d393b7332e6f620439d483db6b85118a91d7126f902debead95d75
+      approve; reply 50ec04e6 approve as the placeholder draft, the numbered text needs a last confirm. Head and
+      commit message approved earlier.
 ---
 
 # Append backtrace location strings by length

@@ -1,686 +1,987 @@
-eval | utf8 | none => ok "(eval at eval-matrix.rb:20)" ASCII-8BIT
-eval | utf8 | nil => !! TypeError: no implicit conversion of nil into String
-eval | utf8 | plain => ok "f.rb" UTF-8
-eval | utf8 | frozen => ok "f.rb" UTF-8
-eval | utf8 | nul => !! ArgumentError: string contains null byte
-eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte
-eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte
-eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE
-eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char
-eval | utf8 | binary-nul => !! ArgumentError: string contains null byte
-eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP
-eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte
-eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8
-eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8
-eval | utf16 | none => !! ArgumentError: invalid source encoding
-eval | utf16 | nil => !! TypeError: no implicit conversion of nil into String
-eval | utf16 | plain => !! ArgumentError: invalid source encoding
-eval | utf16 | frozen => !! ArgumentError: invalid source encoding
-eval | utf16 | nul => !! ArgumentError: invalid source encoding
-eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding
-eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding
-eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding
-eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding
-eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding
-eval | utf16 | eucjp => !! ArgumentError: invalid source encoding
-eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding
-eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding
-eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding
-eval | utf32 | none => !! ArgumentError: invalid source encoding
-eval | utf32 | nil => !! TypeError: no implicit conversion of nil into String
-eval | utf32 | plain => !! ArgumentError: invalid source encoding
-eval | utf32 | frozen => !! ArgumentError: invalid source encoding
-eval | utf32 | nul => !! ArgumentError: invalid source encoding
-eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding
-eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding
-eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding
-eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding
-eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding
-eval | utf32 | eucjp => !! ArgumentError: invalid source encoding
-eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding
-eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding
-eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding
-eval | binary | none => ok "(eval at eval-matrix.rb:20)" ASCII-8BIT
-eval | binary | nil => !! TypeError: no implicit conversion of nil into String
-eval | binary | plain => ok "f.rb" UTF-8
-eval | binary | frozen => ok "f.rb" UTF-8
-eval | binary | nul => !! ArgumentError: string contains null byte
-eval | binary | nul-frozen => !! ArgumentError: string contains null byte
-eval | binary | trailing-nul => !! ArgumentError: string contains null byte
-eval | binary | utf16-plain => ok "f.rb" UTF-16LE
-eval | binary | utf16-nulchar => !! ArgumentError: string contains null char
-eval | binary | binary-nul => !! ArgumentError: string contains null byte
-eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP
-eval | binary | to_str-nul => !! ArgumentError: string contains null byte
-eval | binary | to_str-ok => ok "dyn.rb" UTF-8
-eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8
-eval | eucjp | none => ok "(eval at eval-matrix.rb:20)" ASCII-8BIT
-eval | eucjp | nil => !! TypeError: no implicit conversion of nil into String
-eval | eucjp | plain => ok "f.rb" UTF-8
-eval | eucjp | frozen => ok "f.rb" UTF-8
-eval | eucjp | nul => !! ArgumentError: string contains null byte
-eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte
-eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte
-eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE
-eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char
-eval | eucjp | binary-nul => !! ArgumentError: string contains null byte
-eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP
-eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte
-eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8
-eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8
-eval | syntax-error | none => !! SyntaxError
-eval | syntax-error | nil => !! TypeError: no implicit conversion of nil into String
-eval | syntax-error | plain => !! SyntaxError
-eval | syntax-error | frozen => !! SyntaxError
-eval | syntax-error | nul => !! ArgumentError: string contains null byte
-eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte
-eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte
-eval | syntax-error | utf16-plain => !! SyntaxError
-eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char
-eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte
-eval | syntax-error | eucjp => !! SyntaxError
-eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte
-eval | syntax-error | to_str-ok => !! SyntaxError
-eval | syntax-error | invalid-utf8 => !! SyntaxError
-eval | nul-in-source | none => ok "(eval at eval-matrix.rb:20)" ASCII-8BIT
-eval | nul-in-source | nil => !! TypeError: no implicit conversion of nil into String
-eval | nul-in-source | plain => ok "f.rb" UTF-8
-eval | nul-in-source | frozen => ok "f.rb" UTF-8
-eval | nul-in-source | nul => !! ArgumentError: string contains null byte
-eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte
-eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte
-eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE
-eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char
-eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte
-eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP
-eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte
-eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8
-eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8
-eval+binding | utf8 | none => ok "(eval at eval-matrix.rb:21)" ASCII-8BIT
-eval+binding | utf8 | nil => !! TypeError: no implicit conversion of nil into String
-eval+binding | utf8 | plain => ok "f.rb" UTF-8
-eval+binding | utf8 | frozen => ok "f.rb" UTF-8
-eval+binding | utf8 | nul => !! ArgumentError: string contains null byte
-eval+binding | utf8 | nul-frozen => !! ArgumentError: string contains null byte
-eval+binding | utf8 | trailing-nul => !! ArgumentError: string contains null byte
-eval+binding | utf8 | utf16-plain => ok "f.rb" UTF-16LE
-eval+binding | utf8 | utf16-nulchar => !! ArgumentError: string contains null char
-eval+binding | utf8 | binary-nul => !! ArgumentError: string contains null byte
-eval+binding | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP
-eval+binding | utf8 | to_str-nul => !! ArgumentError: string contains null byte
-eval+binding | utf8 | to_str-ok => ok "dyn.rb" UTF-8
-eval+binding | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8
-eval+binding | utf16 | none => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | nil => !! TypeError: no implicit conversion of nil into String
-eval+binding | utf16 | plain => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | frozen => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | nul => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | nul-frozen => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | trailing-nul => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | utf16-plain => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | binary-nul => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | eucjp => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | to_str-nul => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | to_str-ok => !! ArgumentError: invalid source encoding
-eval+binding | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | none => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | nil => !! TypeError: no implicit conversion of nil into String
-eval+binding | utf32 | plain => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | frozen => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | nul => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | nul-frozen => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | trailing-nul => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | utf16-plain => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | binary-nul => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | eucjp => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | to_str-nul => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | to_str-ok => !! ArgumentError: invalid source encoding
-eval+binding | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding
-eval+binding | binary | none => ok "(eval at eval-matrix.rb:21)" ASCII-8BIT
-eval+binding | binary | nil => !! TypeError: no implicit conversion of nil into String
-eval+binding | binary | plain => ok "f.rb" UTF-8
-eval+binding | binary | frozen => ok "f.rb" UTF-8
-eval+binding | binary | nul => !! ArgumentError: string contains null byte
-eval+binding | binary | nul-frozen => !! ArgumentError: string contains null byte
-eval+binding | binary | trailing-nul => !! ArgumentError: string contains null byte
-eval+binding | binary | utf16-plain => ok "f.rb" UTF-16LE
-eval+binding | binary | utf16-nulchar => !! ArgumentError: string contains null char
-eval+binding | binary | binary-nul => !! ArgumentError: string contains null byte
-eval+binding | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP
-eval+binding | binary | to_str-nul => !! ArgumentError: string contains null byte
-eval+binding | binary | to_str-ok => ok "dyn.rb" UTF-8
-eval+binding | binary | invalid-utf8 => ok "\xFF.rb" UTF-8
-eval+binding | eucjp | none => ok "(eval at eval-matrix.rb:21)" ASCII-8BIT
-eval+binding | eucjp | nil => !! TypeError: no implicit conversion of nil into String
-eval+binding | eucjp | plain => ok "f.rb" UTF-8
-eval+binding | eucjp | frozen => ok "f.rb" UTF-8
-eval+binding | eucjp | nul => !! ArgumentError: string contains null byte
-eval+binding | eucjp | nul-frozen => !! ArgumentError: string contains null byte
-eval+binding | eucjp | trailing-nul => !! ArgumentError: string contains null byte
-eval+binding | eucjp | utf16-plain => ok "f.rb" UTF-16LE
-eval+binding | eucjp | utf16-nulchar => !! ArgumentError: string contains null char
-eval+binding | eucjp | binary-nul => !! ArgumentError: string contains null byte
-eval+binding | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP
-eval+binding | eucjp | to_str-nul => !! ArgumentError: string contains null byte
-eval+binding | eucjp | to_str-ok => ok "dyn.rb" UTF-8
-eval+binding | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8
-eval+binding | syntax-error | none => !! SyntaxError
-eval+binding | syntax-error | nil => !! TypeError: no implicit conversion of nil into String
-eval+binding | syntax-error | plain => !! SyntaxError
-eval+binding | syntax-error | frozen => !! SyntaxError
-eval+binding | syntax-error | nul => !! ArgumentError: string contains null byte
-eval+binding | syntax-error | nul-frozen => !! ArgumentError: string contains null byte
-eval+binding | syntax-error | trailing-nul => !! ArgumentError: string contains null byte
-eval+binding | syntax-error | utf16-plain => !! SyntaxError
-eval+binding | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char
-eval+binding | syntax-error | binary-nul => !! ArgumentError: string contains null byte
-eval+binding | syntax-error | eucjp => !! SyntaxError
-eval+binding | syntax-error | to_str-nul => !! ArgumentError: string contains null byte
-eval+binding | syntax-error | to_str-ok => !! SyntaxError
-eval+binding | syntax-error | invalid-utf8 => !! SyntaxError
-eval+binding | nul-in-source | none => ok "(eval at eval-matrix.rb:21)" ASCII-8BIT
-eval+binding | nul-in-source | nil => !! TypeError: no implicit conversion of nil into String
-eval+binding | nul-in-source | plain => ok "f.rb" UTF-8
-eval+binding | nul-in-source | frozen => ok "f.rb" UTF-8
-eval+binding | nul-in-source | nul => !! ArgumentError: string contains null byte
-eval+binding | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte
-eval+binding | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte
-eval+binding | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE
-eval+binding | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char
-eval+binding | nul-in-source | binary-nul => !! ArgumentError: string contains null byte
-eval+binding | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP
-eval+binding | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte
-eval+binding | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8
-eval+binding | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8
-Binding#eval | utf8 | none => ok "(eval at eval-matrix.rb:22)" ASCII-8BIT
-Binding#eval | utf8 | nil => !! TypeError: no implicit conversion of nil into String
-Binding#eval | utf8 | plain => ok "f.rb" UTF-8
-Binding#eval | utf8 | frozen => ok "f.rb" UTF-8
-Binding#eval | utf8 | nul => !! ArgumentError: string contains null byte
-Binding#eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte
-Binding#eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte
-Binding#eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE
-Binding#eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char
-Binding#eval | utf8 | binary-nul => !! ArgumentError: string contains null byte
-Binding#eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP
-Binding#eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte
-Binding#eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8
-Binding#eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8
-Binding#eval | utf16 | none => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | nil => !! TypeError: no implicit conversion of nil into String
-Binding#eval | utf16 | plain => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | frozen => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | nul => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | eucjp => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding
-Binding#eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | none => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | nil => !! TypeError: no implicit conversion of nil into String
-Binding#eval | utf32 | plain => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | frozen => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | nul => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | eucjp => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding
-Binding#eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding
-Binding#eval | binary | none => ok "(eval at eval-matrix.rb:22)" ASCII-8BIT
-Binding#eval | binary | nil => !! TypeError: no implicit conversion of nil into String
-Binding#eval | binary | plain => ok "f.rb" UTF-8
-Binding#eval | binary | frozen => ok "f.rb" UTF-8
-Binding#eval | binary | nul => !! ArgumentError: string contains null byte
-Binding#eval | binary | nul-frozen => !! ArgumentError: string contains null byte
-Binding#eval | binary | trailing-nul => !! ArgumentError: string contains null byte
-Binding#eval | binary | utf16-plain => ok "f.rb" UTF-16LE
-Binding#eval | binary | utf16-nulchar => !! ArgumentError: string contains null char
-Binding#eval | binary | binary-nul => !! ArgumentError: string contains null byte
-Binding#eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP
-Binding#eval | binary | to_str-nul => !! ArgumentError: string contains null byte
-Binding#eval | binary | to_str-ok => ok "dyn.rb" UTF-8
-Binding#eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8
-Binding#eval | eucjp | none => ok "(eval at eval-matrix.rb:22)" ASCII-8BIT
-Binding#eval | eucjp | nil => !! TypeError: no implicit conversion of nil into String
-Binding#eval | eucjp | plain => ok "f.rb" UTF-8
-Binding#eval | eucjp | frozen => ok "f.rb" UTF-8
-Binding#eval | eucjp | nul => !! ArgumentError: string contains null byte
-Binding#eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte
-Binding#eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte
-Binding#eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE
-Binding#eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char
-Binding#eval | eucjp | binary-nul => !! ArgumentError: string contains null byte
-Binding#eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP
-Binding#eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte
-Binding#eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8
-Binding#eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8
-Binding#eval | syntax-error | none => !! SyntaxError
-Binding#eval | syntax-error | nil => !! TypeError: no implicit conversion of nil into String
-Binding#eval | syntax-error | plain => !! SyntaxError
-Binding#eval | syntax-error | frozen => !! SyntaxError
-Binding#eval | syntax-error | nul => !! ArgumentError: string contains null byte
-Binding#eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte
-Binding#eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte
-Binding#eval | syntax-error | utf16-plain => !! SyntaxError
-Binding#eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char
-Binding#eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte
-Binding#eval | syntax-error | eucjp => !! SyntaxError
-Binding#eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte
-Binding#eval | syntax-error | to_str-ok => !! SyntaxError
-Binding#eval | syntax-error | invalid-utf8 => !! SyntaxError
-Binding#eval | nul-in-source | none => ok "(eval at eval-matrix.rb:22)" ASCII-8BIT
-Binding#eval | nul-in-source | nil => !! TypeError: no implicit conversion of nil into String
-Binding#eval | nul-in-source | plain => ok "f.rb" UTF-8
-Binding#eval | nul-in-source | frozen => ok "f.rb" UTF-8
-Binding#eval | nul-in-source | nul => !! ArgumentError: string contains null byte
-Binding#eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte
-Binding#eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte
-Binding#eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE
-Binding#eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char
-Binding#eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte
-Binding#eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP
-Binding#eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte
-Binding#eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8
-Binding#eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8
-instance_eval | utf8 | none => ok "(eval at eval-matrix.rb:23)" ASCII-8BIT
-instance_eval | utf8 | nil => ok "(eval at eval-matrix.rb:23)" ASCII-8BIT
-instance_eval | utf8 | plain => ok "f.rb" UTF-8
-instance_eval | utf8 | frozen => ok "f.rb" UTF-8
-instance_eval | utf8 | nul => !! ArgumentError: string contains null byte
-instance_eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte
-instance_eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte
-instance_eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE
-instance_eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char
-instance_eval | utf8 | binary-nul => !! ArgumentError: string contains null byte
-instance_eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP
-instance_eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte
-instance_eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8
-instance_eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8
-instance_eval | utf16 | none => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | nil => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | plain => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | frozen => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | nul => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | eucjp => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding
-instance_eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | none => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | nil => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | plain => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | frozen => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | nul => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | eucjp => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding
-instance_eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding
-instance_eval | binary | none => ok "(eval at eval-matrix.rb:23)" ASCII-8BIT
-instance_eval | binary | nil => ok "(eval at eval-matrix.rb:23)" ASCII-8BIT
-instance_eval | binary | plain => ok "f.rb" UTF-8
-instance_eval | binary | frozen => ok "f.rb" UTF-8
-instance_eval | binary | nul => !! ArgumentError: string contains null byte
-instance_eval | binary | nul-frozen => !! ArgumentError: string contains null byte
-instance_eval | binary | trailing-nul => !! ArgumentError: string contains null byte
-instance_eval | binary | utf16-plain => ok "f.rb" UTF-16LE
-instance_eval | binary | utf16-nulchar => !! ArgumentError: string contains null char
-instance_eval | binary | binary-nul => !! ArgumentError: string contains null byte
-instance_eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP
-instance_eval | binary | to_str-nul => !! ArgumentError: string contains null byte
-instance_eval | binary | to_str-ok => ok "dyn.rb" UTF-8
-instance_eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8
-instance_eval | eucjp | none => ok "(eval at eval-matrix.rb:23)" ASCII-8BIT
-instance_eval | eucjp | nil => ok "(eval at eval-matrix.rb:23)" ASCII-8BIT
-instance_eval | eucjp | plain => ok "f.rb" UTF-8
-instance_eval | eucjp | frozen => ok "f.rb" UTF-8
-instance_eval | eucjp | nul => !! ArgumentError: string contains null byte
-instance_eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte
-instance_eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte
-instance_eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE
-instance_eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char
-instance_eval | eucjp | binary-nul => !! ArgumentError: string contains null byte
-instance_eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP
-instance_eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte
-instance_eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8
-instance_eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8
-instance_eval | syntax-error | none => !! SyntaxError
-instance_eval | syntax-error | nil => !! SyntaxError
-instance_eval | syntax-error | plain => !! SyntaxError
-instance_eval | syntax-error | frozen => !! SyntaxError
-instance_eval | syntax-error | nul => !! ArgumentError: string contains null byte
-instance_eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte
-instance_eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte
-instance_eval | syntax-error | utf16-plain => !! SyntaxError
-instance_eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char
-instance_eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte
-instance_eval | syntax-error | eucjp => !! SyntaxError
-instance_eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte
-instance_eval | syntax-error | to_str-ok => !! SyntaxError
-instance_eval | syntax-error | invalid-utf8 => !! SyntaxError
-instance_eval | nul-in-source | none => ok "(eval at eval-matrix.rb:23)" ASCII-8BIT
-instance_eval | nul-in-source | nil => ok "(eval at eval-matrix.rb:23)" ASCII-8BIT
-instance_eval | nul-in-source | plain => ok "f.rb" UTF-8
-instance_eval | nul-in-source | frozen => ok "f.rb" UTF-8
-instance_eval | nul-in-source | nul => !! ArgumentError: string contains null byte
-instance_eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte
-instance_eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte
-instance_eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE
-instance_eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char
-instance_eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte
-instance_eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP
-instance_eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte
-instance_eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8
-instance_eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8
-class_eval | utf8 | none => ok "(eval at eval-matrix.rb:24)" ASCII-8BIT
-class_eval | utf8 | nil => ok "(eval at eval-matrix.rb:24)" ASCII-8BIT
-class_eval | utf8 | plain => ok "f.rb" UTF-8
-class_eval | utf8 | frozen => ok "f.rb" UTF-8
-class_eval | utf8 | nul => !! ArgumentError: string contains null byte
-class_eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte
-class_eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte
-class_eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE
-class_eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char
-class_eval | utf8 | binary-nul => !! ArgumentError: string contains null byte
-class_eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP
-class_eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte
-class_eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8
-class_eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8
-class_eval | utf16 | none => !! ArgumentError: invalid source encoding
-class_eval | utf16 | nil => !! ArgumentError: invalid source encoding
-class_eval | utf16 | plain => !! ArgumentError: invalid source encoding
-class_eval | utf16 | frozen => !! ArgumentError: invalid source encoding
-class_eval | utf16 | nul => !! ArgumentError: invalid source encoding
-class_eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding
-class_eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding
-class_eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding
-class_eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding
-class_eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding
-class_eval | utf16 | eucjp => !! ArgumentError: invalid source encoding
-class_eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding
-class_eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding
-class_eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding
-class_eval | utf32 | none => !! ArgumentError: invalid source encoding
-class_eval | utf32 | nil => !! ArgumentError: invalid source encoding
-class_eval | utf32 | plain => !! ArgumentError: invalid source encoding
-class_eval | utf32 | frozen => !! ArgumentError: invalid source encoding
-class_eval | utf32 | nul => !! ArgumentError: invalid source encoding
-class_eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding
-class_eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding
-class_eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding
-class_eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding
-class_eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding
-class_eval | utf32 | eucjp => !! ArgumentError: invalid source encoding
-class_eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding
-class_eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding
-class_eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding
-class_eval | binary | none => ok "(eval at eval-matrix.rb:24)" ASCII-8BIT
-class_eval | binary | nil => ok "(eval at eval-matrix.rb:24)" ASCII-8BIT
-class_eval | binary | plain => ok "f.rb" UTF-8
-class_eval | binary | frozen => ok "f.rb" UTF-8
-class_eval | binary | nul => !! ArgumentError: string contains null byte
-class_eval | binary | nul-frozen => !! ArgumentError: string contains null byte
-class_eval | binary | trailing-nul => !! ArgumentError: string contains null byte
-class_eval | binary | utf16-plain => ok "f.rb" UTF-16LE
-class_eval | binary | utf16-nulchar => !! ArgumentError: string contains null char
-class_eval | binary | binary-nul => !! ArgumentError: string contains null byte
-class_eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP
-class_eval | binary | to_str-nul => !! ArgumentError: string contains null byte
-class_eval | binary | to_str-ok => ok "dyn.rb" UTF-8
-class_eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8
-class_eval | eucjp | none => ok "(eval at eval-matrix.rb:24)" ASCII-8BIT
-class_eval | eucjp | nil => ok "(eval at eval-matrix.rb:24)" ASCII-8BIT
-class_eval | eucjp | plain => ok "f.rb" UTF-8
-class_eval | eucjp | frozen => ok "f.rb" UTF-8
-class_eval | eucjp | nul => !! ArgumentError: string contains null byte
-class_eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte
-class_eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte
-class_eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE
-class_eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char
-class_eval | eucjp | binary-nul => !! ArgumentError: string contains null byte
-class_eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP
-class_eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte
-class_eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8
-class_eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8
-class_eval | syntax-error | none => !! SyntaxError
-class_eval | syntax-error | nil => !! SyntaxError
-class_eval | syntax-error | plain => !! SyntaxError
-class_eval | syntax-error | frozen => !! SyntaxError
-class_eval | syntax-error | nul => !! ArgumentError: string contains null byte
-class_eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte
-class_eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte
-class_eval | syntax-error | utf16-plain => !! SyntaxError
-class_eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char
-class_eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte
-class_eval | syntax-error | eucjp => !! SyntaxError
-class_eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte
-class_eval | syntax-error | to_str-ok => !! SyntaxError
-class_eval | syntax-error | invalid-utf8 => !! SyntaxError
-class_eval | nul-in-source | none => ok "(eval at eval-matrix.rb:24)" ASCII-8BIT
-class_eval | nul-in-source | nil => ok "(eval at eval-matrix.rb:24)" ASCII-8BIT
-class_eval | nul-in-source | plain => ok "f.rb" UTF-8
-class_eval | nul-in-source | frozen => ok "f.rb" UTF-8
-class_eval | nul-in-source | nul => !! ArgumentError: string contains null byte
-class_eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte
-class_eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte
-class_eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE
-class_eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char
-class_eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte
-class_eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP
-class_eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte
-class_eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8
-class_eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8
-module_eval | utf8 | none => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT
-module_eval | utf8 | nil => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT
-module_eval | utf8 | plain => ok "f.rb" UTF-8
-module_eval | utf8 | frozen => ok "f.rb" UTF-8
-module_eval | utf8 | nul => !! ArgumentError: string contains null byte
-module_eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte
-module_eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte
-module_eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE
-module_eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char
-module_eval | utf8 | binary-nul => !! ArgumentError: string contains null byte
-module_eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP
-module_eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte
-module_eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8
-module_eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8
-module_eval | utf16 | none => !! ArgumentError: invalid source encoding
-module_eval | utf16 | nil => !! ArgumentError: invalid source encoding
-module_eval | utf16 | plain => !! ArgumentError: invalid source encoding
-module_eval | utf16 | frozen => !! ArgumentError: invalid source encoding
-module_eval | utf16 | nul => !! ArgumentError: invalid source encoding
-module_eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding
-module_eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding
-module_eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding
-module_eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding
-module_eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding
-module_eval | utf16 | eucjp => !! ArgumentError: invalid source encoding
-module_eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding
-module_eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding
-module_eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding
-module_eval | utf32 | none => !! ArgumentError: invalid source encoding
-module_eval | utf32 | nil => !! ArgumentError: invalid source encoding
-module_eval | utf32 | plain => !! ArgumentError: invalid source encoding
-module_eval | utf32 | frozen => !! ArgumentError: invalid source encoding
-module_eval | utf32 | nul => !! ArgumentError: invalid source encoding
-module_eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding
-module_eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding
-module_eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding
-module_eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding
-module_eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding
-module_eval | utf32 | eucjp => !! ArgumentError: invalid source encoding
-module_eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding
-module_eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding
-module_eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding
-module_eval | binary | none => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT
-module_eval | binary | nil => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT
-module_eval | binary | plain => ok "f.rb" UTF-8
-module_eval | binary | frozen => ok "f.rb" UTF-8
-module_eval | binary | nul => !! ArgumentError: string contains null byte
-module_eval | binary | nul-frozen => !! ArgumentError: string contains null byte
-module_eval | binary | trailing-nul => !! ArgumentError: string contains null byte
-module_eval | binary | utf16-plain => ok "f.rb" UTF-16LE
-module_eval | binary | utf16-nulchar => !! ArgumentError: string contains null char
-module_eval | binary | binary-nul => !! ArgumentError: string contains null byte
-module_eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP
-module_eval | binary | to_str-nul => !! ArgumentError: string contains null byte
-module_eval | binary | to_str-ok => ok "dyn.rb" UTF-8
-module_eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8
-module_eval | eucjp | none => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT
-module_eval | eucjp | nil => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT
-module_eval | eucjp | plain => ok "f.rb" UTF-8
-module_eval | eucjp | frozen => ok "f.rb" UTF-8
-module_eval | eucjp | nul => !! ArgumentError: string contains null byte
-module_eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte
-module_eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte
-module_eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE
-module_eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char
-module_eval | eucjp | binary-nul => !! ArgumentError: string contains null byte
-module_eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP
-module_eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte
-module_eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8
-module_eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8
-module_eval | syntax-error | none => !! SyntaxError
-module_eval | syntax-error | nil => !! SyntaxError
-module_eval | syntax-error | plain => !! SyntaxError
-module_eval | syntax-error | frozen => !! SyntaxError
-module_eval | syntax-error | nul => !! ArgumentError: string contains null byte
-module_eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte
-module_eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte
-module_eval | syntax-error | utf16-plain => !! SyntaxError
-module_eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char
-module_eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte
-module_eval | syntax-error | eucjp => !! SyntaxError
-module_eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte
-module_eval | syntax-error | to_str-ok => !! SyntaxError
-module_eval | syntax-error | invalid-utf8 => !! SyntaxError
-module_eval | nul-in-source | none => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT
-module_eval | nul-in-source | nil => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT
-module_eval | nul-in-source | plain => ok "f.rb" UTF-8
-module_eval | nul-in-source | frozen => ok "f.rb" UTF-8
-module_eval | nul-in-source | nul => !! ArgumentError: string contains null byte
-module_eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte
-module_eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte
-module_eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE
-module_eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char
-module_eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte
-module_eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP
-module_eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte
-module_eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8
-module_eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8
-nested eval | utf8 | none => ok "(eval at outer.rb:1)" ASCII-8BIT
-nested eval | utf8 | nil => !! TypeError: no implicit conversion of nil into String
-nested eval | utf8 | plain => ok "f.rb" UTF-8
-nested eval | utf8 | frozen => ok "f.rb" UTF-8
-nested eval | utf8 | nul => !! ArgumentError: string contains null byte
-nested eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte
-nested eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte
-nested eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE
-nested eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char
-nested eval | utf8 | binary-nul => !! ArgumentError: string contains null byte
-nested eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP
-nested eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte
-nested eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8
-nested eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8
-nested eval | utf16 | none => !! ArgumentError: invalid source encoding
-nested eval | utf16 | nil => !! TypeError: no implicit conversion of nil into String
-nested eval | utf16 | plain => !! ArgumentError: invalid source encoding
-nested eval | utf16 | frozen => !! ArgumentError: invalid source encoding
-nested eval | utf16 | nul => !! ArgumentError: invalid source encoding
-nested eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding
-nested eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding
-nested eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding
-nested eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding
-nested eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding
-nested eval | utf16 | eucjp => !! ArgumentError: invalid source encoding
-nested eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding
-nested eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding
-nested eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding
-nested eval | utf32 | none => !! ArgumentError: invalid source encoding
-nested eval | utf32 | nil => !! TypeError: no implicit conversion of nil into String
-nested eval | utf32 | plain => !! ArgumentError: invalid source encoding
-nested eval | utf32 | frozen => !! ArgumentError: invalid source encoding
-nested eval | utf32 | nul => !! ArgumentError: invalid source encoding
-nested eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding
-nested eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding
-nested eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding
-nested eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding
-nested eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding
-nested eval | utf32 | eucjp => !! ArgumentError: invalid source encoding
-nested eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding
-nested eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding
-nested eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding
-nested eval | binary | none => ok "(eval at outer.rb:1)" ASCII-8BIT
-nested eval | binary | nil => !! TypeError: no implicit conversion of nil into String
-nested eval | binary | plain => ok "f.rb" UTF-8
-nested eval | binary | frozen => ok "f.rb" UTF-8
-nested eval | binary | nul => !! ArgumentError: string contains null byte
-nested eval | binary | nul-frozen => !! ArgumentError: string contains null byte
-nested eval | binary | trailing-nul => !! ArgumentError: string contains null byte
-nested eval | binary | utf16-plain => ok "f.rb" UTF-16LE
-nested eval | binary | utf16-nulchar => !! ArgumentError: string contains null char
-nested eval | binary | binary-nul => !! ArgumentError: string contains null byte
-nested eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP
-nested eval | binary | to_str-nul => !! ArgumentError: string contains null byte
-nested eval | binary | to_str-ok => ok "dyn.rb" UTF-8
-nested eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8
-nested eval | eucjp | none => ok "(eval at outer.rb:1)" ASCII-8BIT
-nested eval | eucjp | nil => !! TypeError: no implicit conversion of nil into String
-nested eval | eucjp | plain => ok "f.rb" UTF-8
-nested eval | eucjp | frozen => ok "f.rb" UTF-8
-nested eval | eucjp | nul => !! ArgumentError: string contains null byte
-nested eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte
-nested eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte
-nested eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE
-nested eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char
-nested eval | eucjp | binary-nul => !! ArgumentError: string contains null byte
-nested eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP
-nested eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte
-nested eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8
-nested eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8
-nested eval | syntax-error | none => !! SyntaxError
-nested eval | syntax-error | nil => !! TypeError: no implicit conversion of nil into String
-nested eval | syntax-error | plain => !! SyntaxError
-nested eval | syntax-error | frozen => !! SyntaxError
-nested eval | syntax-error | nul => !! ArgumentError: string contains null byte
-nested eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte
-nested eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte
-nested eval | syntax-error | utf16-plain => !! SyntaxError
-nested eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char
-nested eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte
-nested eval | syntax-error | eucjp => !! SyntaxError
-nested eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte
-nested eval | syntax-error | to_str-ok => !! SyntaxError
-nested eval | syntax-error | invalid-utf8 => !! SyntaxError
-nested eval | nul-in-source | none => ok "(eval at outer.rb:1)" ASCII-8BIT
-nested eval | nul-in-source | nil => !! TypeError: no implicit conversion of nil into String
-nested eval | nul-in-source | plain => ok "f.rb" UTF-8
-nested eval | nul-in-source | frozen => ok "f.rb" UTF-8
-nested eval | nul-in-source | nul => !! ArgumentError: string contains null byte
-nested eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte
-nested eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte
-nested eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE
-nested eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char
-nested eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte
-nested eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP
-nested eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte
-nested eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8
-nested eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8
+eval | utf8 | subclass => ok "ok.rb" UTF-8 | frozen=true
+eval | utf8 | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval | utf8 | singleton => ok "ok.rb" UTF-8 | frozen=true
+eval | utf8 | plain-dup => ok "f.rb" UTF-8 | frozen=false
+eval | utf8 | none => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT | frozen=
+eval | utf8 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval | utf8 | plain => ok "f.rb" UTF-8 | frozen=false
+eval | utf8 | frozen => ok "f.rb" UTF-8 | frozen=true
+eval | utf8 | nul => !! ArgumentError: string contains null byte | frozen=false
+eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval | utf8 | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+eval | utf16 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf16 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf16 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf16 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf16 | none => !! ArgumentError: invalid source encoding | frozen=
+eval | utf16 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval | utf16 | plain => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf16 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf16 | nul => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf16 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf32 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf32 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf32 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | none => !! ArgumentError: invalid source encoding | frozen=
+eval | utf32 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval | utf32 | plain => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf32 | nul => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+eval | binary | subclass => ok "ok.rb" UTF-8 | frozen=true
+eval | binary | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval | binary | singleton => ok "ok.rb" UTF-8 | frozen=true
+eval | binary | plain-dup => ok "f.rb" UTF-8 | frozen=false
+eval | binary | none => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT | frozen=
+eval | binary | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval | binary | plain => ok "f.rb" UTF-8 | frozen=false
+eval | binary | frozen => ok "f.rb" UTF-8 | frozen=true
+eval | binary | nul => !! ArgumentError: string contains null byte | frozen=false
+eval | binary | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval | binary | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | binary | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+eval | binary | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval | binary | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+eval | binary | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval | binary | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+eval | eucjp | subclass => ok "ok.rb" UTF-8 | frozen=true
+eval | eucjp | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval | eucjp | singleton => ok "ok.rb" UTF-8 | frozen=true
+eval | eucjp | plain-dup => ok "f.rb" UTF-8 | frozen=false
+eval | eucjp | none => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT | frozen=
+eval | eucjp | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval | eucjp | plain => ok "f.rb" UTF-8 | frozen=false
+eval | eucjp | frozen => ok "f.rb" UTF-8 | frozen=true
+eval | eucjp | nul => !! ArgumentError: string contains null byte | frozen=false
+eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval | eucjp | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+eval | syntax-error | subclass => !! SyntaxError | frozen=true
+eval | syntax-error | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval | syntax-error | singleton => !! SyntaxError | frozen=true
+eval | syntax-error | plain-dup => !! SyntaxError | frozen=false
+eval | syntax-error | none => !! SyntaxError | frozen=
+eval | syntax-error | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval | syntax-error | plain => !! SyntaxError | frozen=false
+eval | syntax-error | frozen => !! SyntaxError | frozen=true
+eval | syntax-error | nul => !! ArgumentError: string contains null byte | frozen=false
+eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | syntax-error | utf16-plain => !! SyntaxError | frozen=false
+eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | syntax-error | eucjp => !! SyntaxError | frozen=false
+eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval | syntax-error | to_str-ok => !! SyntaxError | frozen=
+eval | syntax-error | invalid-utf8 => !! SyntaxError | frozen=false
+eval | nul-in-source | subclass => ok "ok.rb" UTF-8 | frozen=true
+eval | nul-in-source | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval | nul-in-source | singleton => ok "ok.rb" UTF-8 | frozen=true
+eval | nul-in-source | plain-dup => ok "f.rb" UTF-8 | frozen=false
+eval | nul-in-source | none => ok "(eval at eval-matrix.rb:25)" ASCII-8BIT | frozen=
+eval | nul-in-source | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval | nul-in-source | plain => ok "f.rb" UTF-8 | frozen=false
+eval | nul-in-source | frozen => ok "f.rb" UTF-8 | frozen=true
+eval | nul-in-source | nul => !! ArgumentError: string contains null byte | frozen=false
+eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+eval+binding | utf8 | subclass => ok "ok.rb" UTF-8 | frozen=true
+eval+binding | utf8 | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | utf8 | singleton => ok "ok.rb" UTF-8 | frozen=true
+eval+binding | utf8 | plain-dup => ok "f.rb" UTF-8 | frozen=false
+eval+binding | utf8 | none => ok "(eval at eval-matrix.rb:26)" ASCII-8BIT | frozen=
+eval+binding | utf8 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval+binding | utf8 | plain => ok "f.rb" UTF-8 | frozen=false
+eval+binding | utf8 | frozen => ok "f.rb" UTF-8 | frozen=true
+eval+binding | utf8 | nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | utf8 | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | utf8 | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | utf8 | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+eval+binding | utf8 | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval+binding | utf8 | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+eval+binding | utf8 | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval+binding | utf8 | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+eval+binding | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+eval+binding | utf16 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf16 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf16 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf16 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf16 | none => !! ArgumentError: invalid source encoding | frozen=
+eval+binding | utf16 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval+binding | utf16 | plain => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf16 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf16 | nul => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf16 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf16 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf16 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf16 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf16 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf16 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+eval+binding | utf16 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+eval+binding | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf32 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf32 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf32 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | none => !! ArgumentError: invalid source encoding | frozen=
+eval+binding | utf32 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval+binding | utf32 | plain => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf32 | nul => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+eval+binding | utf32 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | utf32 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+eval+binding | utf32 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+eval+binding | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+eval+binding | binary | subclass => ok "ok.rb" UTF-8 | frozen=true
+eval+binding | binary | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | binary | singleton => ok "ok.rb" UTF-8 | frozen=true
+eval+binding | binary | plain-dup => ok "f.rb" UTF-8 | frozen=false
+eval+binding | binary | none => ok "(eval at eval-matrix.rb:26)" ASCII-8BIT | frozen=
+eval+binding | binary | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval+binding | binary | plain => ok "f.rb" UTF-8 | frozen=false
+eval+binding | binary | frozen => ok "f.rb" UTF-8 | frozen=true
+eval+binding | binary | nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | binary | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | binary | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | binary | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+eval+binding | binary | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval+binding | binary | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+eval+binding | binary | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval+binding | binary | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+eval+binding | binary | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+eval+binding | eucjp | subclass => ok "ok.rb" UTF-8 | frozen=true
+eval+binding | eucjp | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | eucjp | singleton => ok "ok.rb" UTF-8 | frozen=true
+eval+binding | eucjp | plain-dup => ok "f.rb" UTF-8 | frozen=false
+eval+binding | eucjp | none => ok "(eval at eval-matrix.rb:26)" ASCII-8BIT | frozen=
+eval+binding | eucjp | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval+binding | eucjp | plain => ok "f.rb" UTF-8 | frozen=false
+eval+binding | eucjp | frozen => ok "f.rb" UTF-8 | frozen=true
+eval+binding | eucjp | nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | eucjp | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | eucjp | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | eucjp | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+eval+binding | eucjp | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval+binding | eucjp | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+eval+binding | eucjp | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval+binding | eucjp | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+eval+binding | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+eval+binding | syntax-error | subclass => !! SyntaxError | frozen=true
+eval+binding | syntax-error | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | syntax-error | singleton => !! SyntaxError | frozen=true
+eval+binding | syntax-error | plain-dup => !! SyntaxError | frozen=false
+eval+binding | syntax-error | none => !! SyntaxError | frozen=
+eval+binding | syntax-error | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval+binding | syntax-error | plain => !! SyntaxError | frozen=false
+eval+binding | syntax-error | frozen => !! SyntaxError | frozen=true
+eval+binding | syntax-error | nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | syntax-error | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | syntax-error | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | syntax-error | utf16-plain => !! SyntaxError | frozen=false
+eval+binding | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval+binding | syntax-error | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | syntax-error | eucjp => !! SyntaxError | frozen=false
+eval+binding | syntax-error | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval+binding | syntax-error | to_str-ok => !! SyntaxError | frozen=
+eval+binding | syntax-error | invalid-utf8 => !! SyntaxError | frozen=false
+eval+binding | nul-in-source | subclass => ok "ok.rb" UTF-8 | frozen=true
+eval+binding | nul-in-source | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | nul-in-source | singleton => ok "ok.rb" UTF-8 | frozen=true
+eval+binding | nul-in-source | plain-dup => ok "f.rb" UTF-8 | frozen=false
+eval+binding | nul-in-source | none => ok "(eval at eval-matrix.rb:26)" ASCII-8BIT | frozen=
+eval+binding | nul-in-source | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+eval+binding | nul-in-source | plain => ok "f.rb" UTF-8 | frozen=false
+eval+binding | nul-in-source | frozen => ok "f.rb" UTF-8 | frozen=true
+eval+binding | nul-in-source | nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+eval+binding | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+eval+binding | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+eval+binding | nul-in-source | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+eval+binding | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+eval+binding | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+eval+binding | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+eval+binding | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+Binding#eval | utf8 | subclass => ok "ok.rb" UTF-8 | frozen=true
+Binding#eval | utf8 | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | utf8 | singleton => ok "ok.rb" UTF-8 | frozen=true
+Binding#eval | utf8 | plain-dup => ok "f.rb" UTF-8 | frozen=false
+Binding#eval | utf8 | none => ok "(eval at eval-matrix.rb:27)" ASCII-8BIT | frozen=
+Binding#eval | utf8 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+Binding#eval | utf8 | plain => ok "f.rb" UTF-8 | frozen=false
+Binding#eval | utf8 | frozen => ok "f.rb" UTF-8 | frozen=true
+Binding#eval | utf8 | nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+Binding#eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+Binding#eval | utf8 | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+Binding#eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+Binding#eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+Binding#eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+Binding#eval | utf16 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf16 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf16 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf16 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf16 | none => !! ArgumentError: invalid source encoding | frozen=
+Binding#eval | utf16 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+Binding#eval | utf16 | plain => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf16 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf16 | nul => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf16 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+Binding#eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+Binding#eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf32 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf32 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf32 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | none => !! ArgumentError: invalid source encoding | frozen=
+Binding#eval | utf32 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+Binding#eval | utf32 | plain => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf32 | nul => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+Binding#eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+Binding#eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+Binding#eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+Binding#eval | binary | subclass => ok "ok.rb" UTF-8 | frozen=true
+Binding#eval | binary | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | binary | singleton => ok "ok.rb" UTF-8 | frozen=true
+Binding#eval | binary | plain-dup => ok "f.rb" UTF-8 | frozen=false
+Binding#eval | binary | none => ok "(eval at eval-matrix.rb:27)" ASCII-8BIT | frozen=
+Binding#eval | binary | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+Binding#eval | binary | plain => ok "f.rb" UTF-8 | frozen=false
+Binding#eval | binary | frozen => ok "f.rb" UTF-8 | frozen=true
+Binding#eval | binary | nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | binary | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | binary | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | binary | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+Binding#eval | binary | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+Binding#eval | binary | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+Binding#eval | binary | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+Binding#eval | binary | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+Binding#eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+Binding#eval | eucjp | subclass => ok "ok.rb" UTF-8 | frozen=true
+Binding#eval | eucjp | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | eucjp | singleton => ok "ok.rb" UTF-8 | frozen=true
+Binding#eval | eucjp | plain-dup => ok "f.rb" UTF-8 | frozen=false
+Binding#eval | eucjp | none => ok "(eval at eval-matrix.rb:27)" ASCII-8BIT | frozen=
+Binding#eval | eucjp | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+Binding#eval | eucjp | plain => ok "f.rb" UTF-8 | frozen=false
+Binding#eval | eucjp | frozen => ok "f.rb" UTF-8 | frozen=true
+Binding#eval | eucjp | nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+Binding#eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+Binding#eval | eucjp | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+Binding#eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+Binding#eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+Binding#eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+Binding#eval | syntax-error | subclass => !! SyntaxError | frozen=true
+Binding#eval | syntax-error | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | syntax-error | singleton => !! SyntaxError | frozen=true
+Binding#eval | syntax-error | plain-dup => !! SyntaxError | frozen=false
+Binding#eval | syntax-error | none => !! SyntaxError | frozen=
+Binding#eval | syntax-error | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+Binding#eval | syntax-error | plain => !! SyntaxError | frozen=false
+Binding#eval | syntax-error | frozen => !! SyntaxError | frozen=true
+Binding#eval | syntax-error | nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | syntax-error | utf16-plain => !! SyntaxError | frozen=false
+Binding#eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+Binding#eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | syntax-error | eucjp => !! SyntaxError | frozen=false
+Binding#eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+Binding#eval | syntax-error | to_str-ok => !! SyntaxError | frozen=
+Binding#eval | syntax-error | invalid-utf8 => !! SyntaxError | frozen=false
+Binding#eval | nul-in-source | subclass => ok "ok.rb" UTF-8 | frozen=true
+Binding#eval | nul-in-source | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | nul-in-source | singleton => ok "ok.rb" UTF-8 | frozen=true
+Binding#eval | nul-in-source | plain-dup => ok "f.rb" UTF-8 | frozen=false
+Binding#eval | nul-in-source | none => ok "(eval at eval-matrix.rb:27)" ASCII-8BIT | frozen=
+Binding#eval | nul-in-source | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+Binding#eval | nul-in-source | plain => ok "f.rb" UTF-8 | frozen=false
+Binding#eval | nul-in-source | frozen => ok "f.rb" UTF-8 | frozen=true
+Binding#eval | nul-in-source | nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+Binding#eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+Binding#eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+Binding#eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+Binding#eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+Binding#eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+Binding#eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+Binding#eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+instance_eval | utf8 | subclass => ok "ok.rb" UTF-8 | frozen=true
+instance_eval | utf8 | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | utf8 | singleton => ok "ok.rb" UTF-8 | frozen=true
+instance_eval | utf8 | plain-dup => ok "f.rb" UTF-8 | frozen=false
+instance_eval | utf8 | none => ok "(eval at eval-matrix.rb:28)" ASCII-8BIT | frozen=
+instance_eval | utf8 | nil => ok "(eval at eval-matrix.rb:28)" ASCII-8BIT | frozen=
+instance_eval | utf8 | plain => ok "f.rb" UTF-8 | frozen=false
+instance_eval | utf8 | frozen => ok "f.rb" UTF-8 | frozen=true
+instance_eval | utf8 | nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+instance_eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+instance_eval | utf8 | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+instance_eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+instance_eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+instance_eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+instance_eval | utf16 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf16 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf16 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf16 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf16 | none => !! ArgumentError: invalid source encoding | frozen=
+instance_eval | utf16 | nil => !! ArgumentError: invalid source encoding | frozen=
+instance_eval | utf16 | plain => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf16 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf16 | nul => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf16 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+instance_eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+instance_eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf32 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf32 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf32 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | none => !! ArgumentError: invalid source encoding | frozen=
+instance_eval | utf32 | nil => !! ArgumentError: invalid source encoding | frozen=
+instance_eval | utf32 | plain => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf32 | nul => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+instance_eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+instance_eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+instance_eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+instance_eval | binary | subclass => ok "ok.rb" UTF-8 | frozen=true
+instance_eval | binary | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | binary | singleton => ok "ok.rb" UTF-8 | frozen=true
+instance_eval | binary | plain-dup => ok "f.rb" UTF-8 | frozen=false
+instance_eval | binary | none => ok "(eval at eval-matrix.rb:28)" ASCII-8BIT | frozen=
+instance_eval | binary | nil => ok "(eval at eval-matrix.rb:28)" ASCII-8BIT | frozen=
+instance_eval | binary | plain => ok "f.rb" UTF-8 | frozen=false
+instance_eval | binary | frozen => ok "f.rb" UTF-8 | frozen=true
+instance_eval | binary | nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | binary | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | binary | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | binary | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+instance_eval | binary | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+instance_eval | binary | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+instance_eval | binary | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+instance_eval | binary | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+instance_eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+instance_eval | eucjp | subclass => ok "ok.rb" UTF-8 | frozen=true
+instance_eval | eucjp | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | eucjp | singleton => ok "ok.rb" UTF-8 | frozen=true
+instance_eval | eucjp | plain-dup => ok "f.rb" UTF-8 | frozen=false
+instance_eval | eucjp | none => ok "(eval at eval-matrix.rb:28)" ASCII-8BIT | frozen=
+instance_eval | eucjp | nil => ok "(eval at eval-matrix.rb:28)" ASCII-8BIT | frozen=
+instance_eval | eucjp | plain => ok "f.rb" UTF-8 | frozen=false
+instance_eval | eucjp | frozen => ok "f.rb" UTF-8 | frozen=true
+instance_eval | eucjp | nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+instance_eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+instance_eval | eucjp | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+instance_eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+instance_eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+instance_eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+instance_eval | syntax-error | subclass => !! SyntaxError | frozen=true
+instance_eval | syntax-error | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | syntax-error | singleton => !! SyntaxError | frozen=true
+instance_eval | syntax-error | plain-dup => !! SyntaxError | frozen=false
+instance_eval | syntax-error | none => !! SyntaxError | frozen=
+instance_eval | syntax-error | nil => !! SyntaxError | frozen=
+instance_eval | syntax-error | plain => !! SyntaxError | frozen=false
+instance_eval | syntax-error | frozen => !! SyntaxError | frozen=true
+instance_eval | syntax-error | nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | syntax-error | utf16-plain => !! SyntaxError | frozen=false
+instance_eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+instance_eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | syntax-error | eucjp => !! SyntaxError | frozen=false
+instance_eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+instance_eval | syntax-error | to_str-ok => !! SyntaxError | frozen=
+instance_eval | syntax-error | invalid-utf8 => !! SyntaxError | frozen=false
+instance_eval | nul-in-source | subclass => ok "ok.rb" UTF-8 | frozen=true
+instance_eval | nul-in-source | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | nul-in-source | singleton => ok "ok.rb" UTF-8 | frozen=true
+instance_eval | nul-in-source | plain-dup => ok "f.rb" UTF-8 | frozen=false
+instance_eval | nul-in-source | none => ok "(eval at eval-matrix.rb:28)" ASCII-8BIT | frozen=
+instance_eval | nul-in-source | nil => ok "(eval at eval-matrix.rb:28)" ASCII-8BIT | frozen=
+instance_eval | nul-in-source | plain => ok "f.rb" UTF-8 | frozen=false
+instance_eval | nul-in-source | frozen => ok "f.rb" UTF-8 | frozen=true
+instance_eval | nul-in-source | nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+instance_eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+instance_eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+instance_eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+instance_eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+instance_eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+instance_eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+instance_eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+class_eval | utf8 | subclass => ok "ok.rb" UTF-8 | frozen=true
+class_eval | utf8 | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+class_eval | utf8 | singleton => ok "ok.rb" UTF-8 | frozen=true
+class_eval | utf8 | plain-dup => ok "f.rb" UTF-8 | frozen=false
+class_eval | utf8 | none => ok "(eval at eval-matrix.rb:29)" ASCII-8BIT | frozen=
+class_eval | utf8 | nil => ok "(eval at eval-matrix.rb:29)" ASCII-8BIT | frozen=
+class_eval | utf8 | plain => ok "f.rb" UTF-8 | frozen=false
+class_eval | utf8 | frozen => ok "f.rb" UTF-8 | frozen=true
+class_eval | utf8 | nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+class_eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+class_eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+class_eval | utf8 | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+class_eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+class_eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+class_eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+class_eval | utf16 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf16 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf16 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf16 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf16 | none => !! ArgumentError: invalid source encoding | frozen=
+class_eval | utf16 | nil => !! ArgumentError: invalid source encoding | frozen=
+class_eval | utf16 | plain => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf16 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf16 | nul => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf16 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+class_eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+class_eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf32 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf32 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf32 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | none => !! ArgumentError: invalid source encoding | frozen=
+class_eval | utf32 | nil => !! ArgumentError: invalid source encoding | frozen=
+class_eval | utf32 | plain => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf32 | nul => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+class_eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+class_eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+class_eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+class_eval | binary | subclass => ok "ok.rb" UTF-8 | frozen=true
+class_eval | binary | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+class_eval | binary | singleton => ok "ok.rb" UTF-8 | frozen=true
+class_eval | binary | plain-dup => ok "f.rb" UTF-8 | frozen=false
+class_eval | binary | none => ok "(eval at eval-matrix.rb:29)" ASCII-8BIT | frozen=
+class_eval | binary | nil => ok "(eval at eval-matrix.rb:29)" ASCII-8BIT | frozen=
+class_eval | binary | plain => ok "f.rb" UTF-8 | frozen=false
+class_eval | binary | frozen => ok "f.rb" UTF-8 | frozen=true
+class_eval | binary | nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | binary | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+class_eval | binary | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | binary | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+class_eval | binary | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+class_eval | binary | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+class_eval | binary | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+class_eval | binary | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+class_eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+class_eval | eucjp | subclass => ok "ok.rb" UTF-8 | frozen=true
+class_eval | eucjp | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+class_eval | eucjp | singleton => ok "ok.rb" UTF-8 | frozen=true
+class_eval | eucjp | plain-dup => ok "f.rb" UTF-8 | frozen=false
+class_eval | eucjp | none => ok "(eval at eval-matrix.rb:29)" ASCII-8BIT | frozen=
+class_eval | eucjp | nil => ok "(eval at eval-matrix.rb:29)" ASCII-8BIT | frozen=
+class_eval | eucjp | plain => ok "f.rb" UTF-8 | frozen=false
+class_eval | eucjp | frozen => ok "f.rb" UTF-8 | frozen=true
+class_eval | eucjp | nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+class_eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+class_eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+class_eval | eucjp | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+class_eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+class_eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+class_eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+class_eval | syntax-error | subclass => !! SyntaxError | frozen=true
+class_eval | syntax-error | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+class_eval | syntax-error | singleton => !! SyntaxError | frozen=true
+class_eval | syntax-error | plain-dup => !! SyntaxError | frozen=false
+class_eval | syntax-error | none => !! SyntaxError | frozen=
+class_eval | syntax-error | nil => !! SyntaxError | frozen=
+class_eval | syntax-error | plain => !! SyntaxError | frozen=false
+class_eval | syntax-error | frozen => !! SyntaxError | frozen=true
+class_eval | syntax-error | nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+class_eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | syntax-error | utf16-plain => !! SyntaxError | frozen=false
+class_eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+class_eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | syntax-error | eucjp => !! SyntaxError | frozen=false
+class_eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+class_eval | syntax-error | to_str-ok => !! SyntaxError | frozen=
+class_eval | syntax-error | invalid-utf8 => !! SyntaxError | frozen=false
+class_eval | nul-in-source | subclass => ok "ok.rb" UTF-8 | frozen=true
+class_eval | nul-in-source | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+class_eval | nul-in-source | singleton => ok "ok.rb" UTF-8 | frozen=true
+class_eval | nul-in-source | plain-dup => ok "f.rb" UTF-8 | frozen=false
+class_eval | nul-in-source | none => ok "(eval at eval-matrix.rb:29)" ASCII-8BIT | frozen=
+class_eval | nul-in-source | nil => ok "(eval at eval-matrix.rb:29)" ASCII-8BIT | frozen=
+class_eval | nul-in-source | plain => ok "f.rb" UTF-8 | frozen=false
+class_eval | nul-in-source | frozen => ok "f.rb" UTF-8 | frozen=true
+class_eval | nul-in-source | nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+class_eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+class_eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+class_eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+class_eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+class_eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+class_eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+class_eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+module_eval | utf8 | subclass => ok "ok.rb" UTF-8 | frozen=true
+module_eval | utf8 | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+module_eval | utf8 | singleton => ok "ok.rb" UTF-8 | frozen=true
+module_eval | utf8 | plain-dup => ok "f.rb" UTF-8 | frozen=false
+module_eval | utf8 | none => ok "(eval at eval-matrix.rb:30)" ASCII-8BIT | frozen=
+module_eval | utf8 | nil => ok "(eval at eval-matrix.rb:30)" ASCII-8BIT | frozen=
+module_eval | utf8 | plain => ok "f.rb" UTF-8 | frozen=false
+module_eval | utf8 | frozen => ok "f.rb" UTF-8 | frozen=true
+module_eval | utf8 | nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+module_eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+module_eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+module_eval | utf8 | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+module_eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+module_eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+module_eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+module_eval | utf16 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf16 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf16 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf16 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf16 | none => !! ArgumentError: invalid source encoding | frozen=
+module_eval | utf16 | nil => !! ArgumentError: invalid source encoding | frozen=
+module_eval | utf16 | plain => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf16 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf16 | nul => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf16 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+module_eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+module_eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf32 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf32 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf32 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | none => !! ArgumentError: invalid source encoding | frozen=
+module_eval | utf32 | nil => !! ArgumentError: invalid source encoding | frozen=
+module_eval | utf32 | plain => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf32 | nul => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+module_eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+module_eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+module_eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+module_eval | binary | subclass => ok "ok.rb" UTF-8 | frozen=true
+module_eval | binary | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+module_eval | binary | singleton => ok "ok.rb" UTF-8 | frozen=true
+module_eval | binary | plain-dup => ok "f.rb" UTF-8 | frozen=false
+module_eval | binary | none => ok "(eval at eval-matrix.rb:30)" ASCII-8BIT | frozen=
+module_eval | binary | nil => ok "(eval at eval-matrix.rb:30)" ASCII-8BIT | frozen=
+module_eval | binary | plain => ok "f.rb" UTF-8 | frozen=false
+module_eval | binary | frozen => ok "f.rb" UTF-8 | frozen=true
+module_eval | binary | nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | binary | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+module_eval | binary | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | binary | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+module_eval | binary | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+module_eval | binary | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+module_eval | binary | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+module_eval | binary | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+module_eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+module_eval | eucjp | subclass => ok "ok.rb" UTF-8 | frozen=true
+module_eval | eucjp | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+module_eval | eucjp | singleton => ok "ok.rb" UTF-8 | frozen=true
+module_eval | eucjp | plain-dup => ok "f.rb" UTF-8 | frozen=false
+module_eval | eucjp | none => ok "(eval at eval-matrix.rb:30)" ASCII-8BIT | frozen=
+module_eval | eucjp | nil => ok "(eval at eval-matrix.rb:30)" ASCII-8BIT | frozen=
+module_eval | eucjp | plain => ok "f.rb" UTF-8 | frozen=false
+module_eval | eucjp | frozen => ok "f.rb" UTF-8 | frozen=true
+module_eval | eucjp | nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+module_eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+module_eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+module_eval | eucjp | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+module_eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+module_eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+module_eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+module_eval | syntax-error | subclass => !! SyntaxError | frozen=true
+module_eval | syntax-error | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+module_eval | syntax-error | singleton => !! SyntaxError | frozen=true
+module_eval | syntax-error | plain-dup => !! SyntaxError | frozen=false
+module_eval | syntax-error | none => !! SyntaxError | frozen=
+module_eval | syntax-error | nil => !! SyntaxError | frozen=
+module_eval | syntax-error | plain => !! SyntaxError | frozen=false
+module_eval | syntax-error | frozen => !! SyntaxError | frozen=true
+module_eval | syntax-error | nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+module_eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | syntax-error | utf16-plain => !! SyntaxError | frozen=false
+module_eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+module_eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | syntax-error | eucjp => !! SyntaxError | frozen=false
+module_eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+module_eval | syntax-error | to_str-ok => !! SyntaxError | frozen=
+module_eval | syntax-error | invalid-utf8 => !! SyntaxError | frozen=false
+module_eval | nul-in-source | subclass => ok "ok.rb" UTF-8 | frozen=true
+module_eval | nul-in-source | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+module_eval | nul-in-source | singleton => ok "ok.rb" UTF-8 | frozen=true
+module_eval | nul-in-source | plain-dup => ok "f.rb" UTF-8 | frozen=false
+module_eval | nul-in-source | none => ok "(eval at eval-matrix.rb:30)" ASCII-8BIT | frozen=
+module_eval | nul-in-source | nil => ok "(eval at eval-matrix.rb:30)" ASCII-8BIT | frozen=
+module_eval | nul-in-source | plain => ok "f.rb" UTF-8 | frozen=false
+module_eval | nul-in-source | frozen => ok "f.rb" UTF-8 | frozen=true
+module_eval | nul-in-source | nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+module_eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+module_eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+module_eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+module_eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+module_eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+module_eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+module_eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+nested eval | utf8 | subclass => ok "ok.rb" UTF-8 | frozen=true
+nested eval | utf8 | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+nested eval | utf8 | singleton => ok "ok.rb" UTF-8 | frozen=true
+nested eval | utf8 | plain-dup => ok "f.rb" UTF-8 | frozen=false
+nested eval | utf8 | none => ok "(eval at outer.rb:1)" ASCII-8BIT | frozen=
+nested eval | utf8 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+nested eval | utf8 | plain => ok "f.rb" UTF-8 | frozen=false
+nested eval | utf8 | frozen => ok "f.rb" UTF-8 | frozen=true
+nested eval | utf8 | nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | utf8 | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+nested eval | utf8 | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | utf8 | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+nested eval | utf8 | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+nested eval | utf8 | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | utf8 | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+nested eval | utf8 | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+nested eval | utf8 | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+nested eval | utf8 | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+nested eval | utf16 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf16 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf16 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf16 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf16 | none => !! ArgumentError: invalid source encoding | frozen=
+nested eval | utf16 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+nested eval | utf16 | plain => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf16 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf16 | nul => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf16 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf16 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf16 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf16 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf16 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf16 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf16 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+nested eval | utf16 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+nested eval | utf16 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | subclass => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf32 | subclass-nul => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf32 | singleton => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf32 | plain-dup => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | none => !! ArgumentError: invalid source encoding | frozen=
+nested eval | utf32 | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+nested eval | utf32 | plain => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | frozen => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf32 | nul => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | nul-frozen => !! ArgumentError: invalid source encoding | frozen=true
+nested eval | utf32 | trailing-nul => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | utf16-plain => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | utf16-nulchar => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | binary-nul => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | eucjp => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | utf32 | to_str-nul => !! ArgumentError: invalid source encoding | frozen=
+nested eval | utf32 | to_str-ok => !! ArgumentError: invalid source encoding | frozen=
+nested eval | utf32 | invalid-utf8 => !! ArgumentError: invalid source encoding | frozen=false
+nested eval | binary | subclass => ok "ok.rb" UTF-8 | frozen=true
+nested eval | binary | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+nested eval | binary | singleton => ok "ok.rb" UTF-8 | frozen=true
+nested eval | binary | plain-dup => ok "f.rb" UTF-8 | frozen=false
+nested eval | binary | none => ok "(eval at outer.rb:1)" ASCII-8BIT | frozen=
+nested eval | binary | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+nested eval | binary | plain => ok "f.rb" UTF-8 | frozen=false
+nested eval | binary | frozen => ok "f.rb" UTF-8 | frozen=true
+nested eval | binary | nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | binary | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+nested eval | binary | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | binary | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+nested eval | binary | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+nested eval | binary | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | binary | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+nested eval | binary | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+nested eval | binary | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+nested eval | binary | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+nested eval | eucjp | subclass => ok "ok.rb" UTF-8 | frozen=true
+nested eval | eucjp | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+nested eval | eucjp | singleton => ok "ok.rb" UTF-8 | frozen=true
+nested eval | eucjp | plain-dup => ok "f.rb" UTF-8 | frozen=false
+nested eval | eucjp | none => ok "(eval at outer.rb:1)" ASCII-8BIT | frozen=
+nested eval | eucjp | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+nested eval | eucjp | plain => ok "f.rb" UTF-8 | frozen=false
+nested eval | eucjp | frozen => ok "f.rb" UTF-8 | frozen=true
+nested eval | eucjp | nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | eucjp | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+nested eval | eucjp | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | eucjp | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+nested eval | eucjp | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+nested eval | eucjp | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | eucjp | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+nested eval | eucjp | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+nested eval | eucjp | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+nested eval | eucjp | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+nested eval | syntax-error | subclass => !! SyntaxError | frozen=true
+nested eval | syntax-error | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+nested eval | syntax-error | singleton => !! SyntaxError | frozen=true
+nested eval | syntax-error | plain-dup => !! SyntaxError | frozen=false
+nested eval | syntax-error | none => !! SyntaxError | frozen=
+nested eval | syntax-error | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+nested eval | syntax-error | plain => !! SyntaxError | frozen=false
+nested eval | syntax-error | frozen => !! SyntaxError | frozen=true
+nested eval | syntax-error | nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | syntax-error | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+nested eval | syntax-error | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | syntax-error | utf16-plain => !! SyntaxError | frozen=false
+nested eval | syntax-error | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+nested eval | syntax-error | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | syntax-error | eucjp => !! SyntaxError | frozen=false
+nested eval | syntax-error | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+nested eval | syntax-error | to_str-ok => !! SyntaxError | frozen=
+nested eval | syntax-error | invalid-utf8 => !! SyntaxError | frozen=false
+nested eval | nul-in-source | subclass => ok "ok.rb" UTF-8 | frozen=true
+nested eval | nul-in-source | subclass-nul => !! ArgumentError: string contains null byte | frozen=true
+nested eval | nul-in-source | singleton => ok "ok.rb" UTF-8 | frozen=true
+nested eval | nul-in-source | plain-dup => ok "f.rb" UTF-8 | frozen=false
+nested eval | nul-in-source | none => ok "(eval at outer.rb:1)" ASCII-8BIT | frozen=
+nested eval | nul-in-source | nil => !! TypeError: no implicit conversion of nil into String | frozen=
+nested eval | nul-in-source | plain => ok "f.rb" UTF-8 | frozen=false
+nested eval | nul-in-source | frozen => ok "f.rb" UTF-8 | frozen=true
+nested eval | nul-in-source | nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | nul-in-source | nul-frozen => !! ArgumentError: string contains null byte | frozen=true
+nested eval | nul-in-source | trailing-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | nul-in-source | utf16-plain => ok "f.rb" UTF-16LE | frozen=false
+nested eval | nul-in-source | utf16-nulchar => !! ArgumentError: string contains null char | frozen=false
+nested eval | nul-in-source | binary-nul => !! ArgumentError: string contains null byte | frozen=false
+nested eval | nul-in-source | eucjp => ok "\x{A4A2}.rb" EUC-JP | frozen=false
+nested eval | nul-in-source | to_str-nul => !! ArgumentError: string contains null byte | frozen=
+nested eval | nul-in-source | to_str-ok => ok "dyn.rb" UTF-8 | frozen=
+nested eval | nul-in-source | invalid-utf8 => ok "\xFF.rb" UTF-8 | frozen=false
+default-path outer=utf8 | inner utf8 => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path Binding#eval outer=utf8 | inner utf8 => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path instance_eval outer=utf8 | inner utf8 => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path outer=utf8 | inner utf16 => !! ArgumentError: invalid source encoding
+default-path Binding#eval outer=utf8 | inner utf16 => !! ArgumentError: invalid source encoding
+default-path instance_eval outer=utf8 | inner utf16 => !! ArgumentError: invalid source encoding
+default-path outer=utf8 | inner utf32 => !! ArgumentError: invalid source encoding
+default-path Binding#eval outer=utf8 | inner utf32 => !! ArgumentError: invalid source encoding
+default-path instance_eval outer=utf8 | inner utf32 => !! ArgumentError: invalid source encoding
+default-path outer=utf8 | inner binary => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path Binding#eval outer=utf8 | inner binary => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path instance_eval outer=utf8 | inner binary => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path outer=utf8 | inner eucjp => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path Binding#eval outer=utf8 | inner eucjp => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path instance_eval outer=utf8 | inner eucjp => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path outer=utf8 | inner syntax-error => !! SyntaxError
+default-path Binding#eval outer=utf8 | inner syntax-error => !! SyntaxError
+default-path instance_eval outer=utf8 | inner syntax-error => !! SyntaxError
+default-path outer=utf8 | inner nul-in-source => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path Binding#eval outer=utf8 | inner nul-in-source => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path instance_eval outer=utf8 | inner nul-in-source => ok "(eval at outer.rb:1)" ASCII-8BIT
+default-path outer=utf16 | inner utf8 => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf16 | inner utf8 => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf16 | inner utf8 => !! ArgumentError: string contains null byte
+default-path outer=utf16 | inner utf16 => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf16 | inner utf16 => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf16 | inner utf16 => !! ArgumentError: string contains null byte
+default-path outer=utf16 | inner utf32 => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf16 | inner utf32 => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf16 | inner utf32 => !! ArgumentError: string contains null byte
+default-path outer=utf16 | inner binary => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf16 | inner binary => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf16 | inner binary => !! ArgumentError: string contains null byte
+default-path outer=utf16 | inner eucjp => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf16 | inner eucjp => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf16 | inner eucjp => !! ArgumentError: string contains null byte
+default-path outer=utf16 | inner syntax-error => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf16 | inner syntax-error => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf16 | inner syntax-error => !! ArgumentError: string contains null byte
+default-path outer=utf16 | inner nul-in-source => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf16 | inner nul-in-source => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf16 | inner nul-in-source => !! ArgumentError: string contains null byte
+default-path outer=utf32 | inner utf8 => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf32 | inner utf8 => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf32 | inner utf8 => !! ArgumentError: string contains null byte
+default-path outer=utf32 | inner utf16 => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf32 | inner utf16 => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf32 | inner utf16 => !! ArgumentError: string contains null byte
+default-path outer=utf32 | inner utf32 => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf32 | inner utf32 => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf32 | inner utf32 => !! ArgumentError: string contains null byte
+default-path outer=utf32 | inner binary => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf32 | inner binary => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf32 | inner binary => !! ArgumentError: string contains null byte
+default-path outer=utf32 | inner eucjp => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf32 | inner eucjp => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf32 | inner eucjp => !! ArgumentError: string contains null byte
+default-path outer=utf32 | inner syntax-error => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf32 | inner syntax-error => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf32 | inner syntax-error => !! ArgumentError: string contains null byte
+default-path outer=utf32 | inner nul-in-source => !! ArgumentError: string contains null byte
+default-path Binding#eval outer=utf32 | inner nul-in-source => !! ArgumentError: string contains null byte
+default-path instance_eval outer=utf32 | inner nul-in-source => !! ArgumentError: string contains null byte
+default-path outer=eucjp | inner utf8 => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path Binding#eval outer=eucjp | inner utf8 => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path instance_eval outer=eucjp | inner utf8 => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path outer=eucjp | inner utf16 => !! ArgumentError: invalid source encoding
+default-path Binding#eval outer=eucjp | inner utf16 => !! ArgumentError: invalid source encoding
+default-path instance_eval outer=eucjp | inner utf16 => !! ArgumentError: invalid source encoding
+default-path outer=eucjp | inner utf32 => !! ArgumentError: invalid source encoding
+default-path Binding#eval outer=eucjp | inner utf32 => !! ArgumentError: invalid source encoding
+default-path instance_eval outer=eucjp | inner utf32 => !! ArgumentError: invalid source encoding
+default-path outer=eucjp | inner binary => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path Binding#eval outer=eucjp | inner binary => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path instance_eval outer=eucjp | inner binary => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path outer=eucjp | inner eucjp => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path Binding#eval outer=eucjp | inner eucjp => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path instance_eval outer=eucjp | inner eucjp => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path outer=eucjp | inner syntax-error => !! SyntaxError
+default-path Binding#eval outer=eucjp | inner syntax-error => !! SyntaxError
+default-path instance_eval outer=eucjp | inner syntax-error => !! SyntaxError
+default-path outer=eucjp | inner nul-in-source => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path Binding#eval outer=eucjp | inner nul-in-source => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path instance_eval outer=eucjp | inner nul-in-source => ok "(eval at \x{A4A2}.rb:1)" EUC-JP
+default-path outer=binary | inner utf8 => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path Binding#eval outer=binary | inner utf8 => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path instance_eval outer=binary | inner utf8 => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path outer=binary | inner utf16 => !! ArgumentError: invalid source encoding
+default-path Binding#eval outer=binary | inner utf16 => !! ArgumentError: invalid source encoding
+default-path instance_eval outer=binary | inner utf16 => !! ArgumentError: invalid source encoding
+default-path outer=binary | inner utf32 => !! ArgumentError: invalid source encoding
+default-path Binding#eval outer=binary | inner utf32 => !! ArgumentError: invalid source encoding
+default-path instance_eval outer=binary | inner utf32 => !! ArgumentError: invalid source encoding
+default-path outer=binary | inner binary => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path Binding#eval outer=binary | inner binary => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path instance_eval outer=binary | inner binary => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path outer=binary | inner eucjp => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path Binding#eval outer=binary | inner eucjp => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path instance_eval outer=binary | inner eucjp => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path outer=binary | inner syntax-error => !! SyntaxError
+default-path Binding#eval outer=binary | inner syntax-error => !! SyntaxError
+default-path instance_eval outer=binary | inner syntax-error => !! SyntaxError
+default-path outer=binary | inner nul-in-source => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path Binding#eval outer=binary | inner nul-in-source => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
+default-path instance_eval outer=binary | inner nul-in-source => ok "(eval at o\xFF.rb:1)" ASCII-8BIT
