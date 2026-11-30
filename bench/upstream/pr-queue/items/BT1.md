@@ -376,6 +376,15 @@ passes:
       suites 131 tests/4,630 assertions per parser on base and head; 3,335-record real-frame oracle identical where
       formatting succeeded, NUL errors become output as the revised wording says; keep 5fc1871eec in the table.
       Reply draft 50ec04e6 approve; the numbered text needs a last confirm.
+  - reviewer: astra
+    orb: T-01a22d13-d5bd-7682-93b4-e6955125ef27
+    head: "54c940128e690373aebacf56a6db9f02a4e03aba"
+    date: 2026-11-30
+    verdict: approve
+    open: >-
+      Final reply text SHA-256 028424f9ee2f05a306d1e186f11bb9a91f4d24cfff5c425c3e0a5979a3a91e4f approve (Lowrail
+      e0d8d203): exactly draft 50ec04e6 with #20302; live #20302 at 7179df3980 with body ffc0711a, live #20261 at
+      54c940128e with body bf12fdde, diff only vm_backtrace.c and the benchmark, shortened commit message.
 ---
 
 # Append backtrace location strings by length
