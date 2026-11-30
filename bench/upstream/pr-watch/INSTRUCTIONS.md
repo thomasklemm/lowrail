@@ -106,7 +106,7 @@ Ours, open (watch CI, comments, state):
 - ruby/ruby: #20266 (SHK1, head 2bda3f18fa, prism) and #20267 (URF1, head 151bebd34d, VM), both opened ready
   2026-11-27, no Redmine ticket by Thomas's choice; #20261 (BT1, e75b1f0109), #20208 (TN1, 2e061793aa; khasinski's commit is intended), #20169 (ZSV1,
   d0f0dc2da5), #19912 (ZS1; Rafael França's ported commit is intended).
-- rack/rack#2557 (e3d53cfdb2; our reply to jeremyevans posted), hashie/hashie#659 (the hashie thread
+- rack/rack#2557 (e3d53cfdb2; our reply to jeremyevans posted; watch the review thread discussion_r4733501970 for his answer to our reply discussion_r4736026355 (2026-11-30 07:19 UTC, YARD needs the doc lines): report his exact words to the coordinator; if he says to delete, the prepared commit is fork branch thomasklemm/rack:unescape-cgi-8 = a27d826, pushed only by the coordinator's instruction), hashie/hashie#659 (the hashie thread
   T-01a2179d-be22-73a3-8fe1-b196f9746e8c applies dblock's nits and replies; its head change is expected),
   hashie/hashie#660 and #661 (merged 2026-11-27 21:35 and 21:34 UTC, removed; the Amp GitHub App can't access hashie, so gh polling is the only signal; also watch any further hashie PR that the hashie thread T-01a21e85-395a-745d-91c1-87edf5e6c7a1 opens for dblock's candidates and add it to `watch.txt`; report new replies by dblock in the #659 comment thread, including answers to our reply issuecomment-7227673119, posted 2026-11-27 20:36 UTC), coorasse/cancancan#941, freerange/mocha#809, sferik/duel-ruby#9, rmosolgo/graphql-ruby#5908,
   inertiajs/inertia-rails#449, PostHog/posthog-ruby#395, rails/importmap-rails#336, plus every other open PR of ours
