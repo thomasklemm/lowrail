@@ -30,6 +30,7 @@ require "open3"
 require "optparse"
 require "set"
 require "time"
+require "tmpdir"
 require "zlib"
 
 module RubyDifferential
@@ -174,6 +175,13 @@ module RubyDifferential
     want
   end
 
+  # Path gems resolve next to BUNDLE_GEMFILE: a copy with vendor/f1 runs its own Gemfile, so it loads the extension
+  # fresh_copy installed for this Ruby, not the one the last bundle left in the shared app copy.
+  def work_env(e, work)
+    return e unless Dir.exist?(File.join(work, "vendor/f1"))
+    e.merge("BUNDLE_GEMFILE" => File.join(work, File.basename(e.fetch("BUNDLE_GEMFILE"))))
+  end
+
   def env(app, bin, token, redis, jit: "", mode: "interp")
     path = [bin, node_bin, ENV.fetch("PATH")].compact.join(":")
     { "PATH" => path, "BUNDLE_GEMFILE" => gemfile(app, bin), "RAILS_ENV" => "test", "RACK_ENV" => "test",
@@ -273,6 +281,36 @@ module RubyDifferential
     e = env(app, bin, "tpl", 6379).merge("RUBYOPT" => nil, "RAILS_ENV" => nil, "RACK_ENV" => nil)
     system(e, "bundle", "check", chdir: base(app), out: File::NULL, err: File::NULL) ||
       sh(e, "bundle", "install", "--quiet", "--jobs", "8", chdir: base(app))
+    vendored_extensions(app, bin)
+  end
+
+  # Builds each vendor/f1 extension (overlays/vendor-*-gem.sh) once per Ruby revision as SO.ruby-REVISION, which
+  # fresh_copy picks, and installs it in the app copy for this Ruby's prep: master can change the extension ABI.
+  def vendored_extensions(app, bin)
+    Dir[File.join(base(app), "vendor/f1/*/lib/**/*.so")].each do |so|
+      own = "#{so}.ruby-#{revision(bin)}"
+      unless File.exist?(own)
+        gem_dir = so[%r{\A.*/vendor/f1/[^/]+}]
+        Dir.mktmpdir do |tmp|
+          FileUtils.cp_r(gem_dir, tmp)
+          src = File.join(tmp, File.basename(gem_dir))
+          e = { "PATH" => "#{bin}:#{File.expand_path("~/.cargo/bin")}:#{ENV.fetch("PATH")}", "RUBYOPT" => nil,
+            "BUNDLE_GEMFILE" => nil, "GEM_HOME" => nil, "GEM_PATH" => nil }
+          if File.exist?(File.join(src, "Cargo.toml"))
+            sh(e, "cargo", "build", "--quiet", "--release", chdir: src)
+            built = Dir[File.join(src, "target/release/lib*.so")].first
+          else
+            ext = File.dirname(Dir[File.join(src, "ext/**/extconf.rb")].first)
+            sh(e, "ruby", "extconf.rb", chdir: ext)
+            sh(e, "make", "-s", "clean", chdir: ext)
+            sh(e, "make", "-s", "-j#{Etc.nprocessors}", chdir: ext)
+            built = File.join(ext, File.basename(so))
+          end
+          FileUtils.cp(built, own)
+        end
+      end
+      FileUtils.cp(own, so)
+    end
   end
 
   # A fresh copy of the app (node_modules linked, not copied) and, for server databases, a fresh database
@@ -310,7 +348,7 @@ module RubyDifferential
     return unless (cmd = APPS.fetch(app)[:run_prep])
     ch = APPS.fetch(app)[:clickhouse]
     system("curl", "-fsS", "http://127.0.0.1:8123/", "--data-binary", "DROP DATABASE IF EXISTS #{ch.call(token)}", out: File::NULL, err: File::NULL) if ch
-    sh(env(app, bin, token, redis).merge("RUBYOPT" => nil), *cmd, chdir: work, log: log)
+    sh(work_env(env(app, bin, token, redis).merge("RUBYOPT" => nil), work), *cmd, chdir: work, log: log)
   end
 
   def token(*parts) = Digest::SHA256.hexdigest(parts.join("/"))[0, 10]
@@ -333,7 +371,7 @@ module RubyDifferential
 
   def run_one(app, bin, mode, jit, work, raw, log, args: nil, redis: 1, token:, timeout: ENV.fetch("RDIFF_TIMEOUT", "7200"))
     conf = APPS.fetch(app)
-    e = env(app, bin, token, redis, jit: jit, mode: mode).merge("RDIFF_OUT" => raw, "RDIFF_JIT_OUT" => "#{raw}.jit")
+    e = work_env(env(app, bin, token, redis, jit: jit, mode: mode).merge("RDIFF_OUT" => raw, "RDIFF_JIT_OUT" => "#{raw}.jit"), work)
     cmd = conf.fetch(:cmd)
     if args # a single test replaces the suite's directories and exclusions
       cmd = cmd.take_while { !_1.start_with?("test/", "spec/") }
