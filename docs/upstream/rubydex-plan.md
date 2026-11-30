@@ -48,7 +48,7 @@ of both outliers are in [Performance](#performance-release-build-2026-11-30) bel
    | Gap | Census | Covered by | Plan |
    | --- | ---: | --- | --- |
    | 1 `class B < B` inside a namespace takes the inner B | 56 | #1091, #1074, issue #1073 | wait |
-   | 2 two mixins found only through the superclass block each other | 19 | issue #1106, no PR | PR (queue) |
+   | 2 two mixins found only through the superclass block each other | 19 | issue #1106, no PR | held (RDX10): needs a per-argument Name, wait for #1091 |
    | 3 class nested under its superclass in an implicit namespace | 1 | #1087, PR #1088 | wait |
    | 3b a conditional alias (`Minitest = MiniTest unless defined? Minitest`, aasm) sorted before the module turns it into an alias, so `include Minitest::Expectations` on `Object` never resolves (order dependence, see Performance) | 6 + 15,640 of sure's 16,804 unresolved | nothing | issue |
    | 4 compact-only namespace read from two levels deep | 1 | our #1117 | wait for #1102 |
@@ -75,7 +75,7 @@ types, #809; the add-on does it, conditional on a live owner).
 ## Pacing
 
 No external PR opened since early October has a review, including ours. Each new PR spends goodwill, so the order is:
-one crash fix with a two-line repro (RDX9), then the #1106 fix, then issues with minimal repros (3b, 5, dynamic
+one crash fix with a two-line repro (RDX9), then issues with minimal repros (3b, 5, dynamic
 reads). Nothing comments on #1091, #1101 or #1102 without Thomas.
 
 ## Performance (release build, 2026-11-30)
