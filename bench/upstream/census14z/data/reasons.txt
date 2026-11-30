@@ -1,0 +1,928 @@
+7 apps (7 configurations): blog, casa, hackatime, pingcrm, react-starter-kit, redprints-cfp, writebook
+reason                                                     apps per op (sum)   drift  
+send_fallback_send_polymorphic_fallback                       7      26307.8    0.1%  accepted
+getivar_fallback_no_profile_missing_ic                        7      20406.1    0.0%  accepted
+getivar_fallback_no_side_exits                                7      10651.3    0.2%  accepted
+send_fallback_send_megamorphic                                7       9699.8    0.3%  accepted
+not_inlined_cfuncs_Hash#fetch                                 7       6601.3    0.0%  accepted
+not_annotated_cfuncs_Hash#fetch                               7       6601.3    0.0%  accepted
+send_fallback_send_block_arg_not_nil                          7       3942.3    0.0%  accepted
+send_fallback_one_or_more_complex_arg_pass                    7       2984.5    0.4%  accepted
+send_fallback_invokeblock_not_specialized                     7       2713.8    0.0%  accepted
+send_fallback_sendforward_not_specialized                     7       2569.5    0.0%  accepted
+not_annotated_cfuncs_Hash#key?                                7       2409.3    0.0%  accepted
+not_inlined_cfuncs_Hash#key?                                  7       2400.7    0.0%  accepted
+not_inlined_cfuncs_Array#fetch                                7       2382.6    0.0%  accepted
+not_annotated_cfuncs_Array#fetch                              7       2382.6    0.0%  accepted
+not_inlined_cfuncs_String#<<                                  7       1774.5    0.0%  accepted
+send_fallback_send_not_optimized_method_type_optimized        7       1749.6    0.0%  accepted
+unspecialized_send_def_type_optimized_send                    7       1701.3    0.0%  accepted
+not_inlined_cfuncs_Array#any?                                 7       1657.3    0.0%  accepted
+not_annotated_cfuncs_Array#any?                               7       1657.3    0.0%  accepted
+send_fallback_invokeblock_polymorphic_miss                    7       1624.9    0.0%  accepted
+not_inlined_cfuncs_Hash#delete                                7       1392.8    0.0%  accepted
+not_annotated_cfuncs_Hash#delete                              7       1392.8    0.0%  accepted
+send_fallback_send_not_optimized_need_permission              7       1309.6    0.0%  accepted
+not_annotated_cfuncs_Array#include?                           7       1247.5    0.0%  accepted
+not_inlined_cfuncs_Array#include?                             7       1242.7    0.0%  accepted
+not_inlined_cfuncs_String#match?                              7       1132.4    0.0%  accepted
+not_annotated_cfuncs_String#match?                            7       1132.4    0.0%  accepted
+not_inlined_cfuncs_String#include?                            7       1046.2    0.0%  accepted
+not_annotated_cfuncs_String#include?                          7       1046.2    0.0%  accepted
+not_inlined_cfuncs_Regexp#match?                              7       1022.6    0.0%  accepted
+not_annotated_cfuncs_Regexp#match?                            7       1022.6    0.0%  accepted
+not_inlined_cfuncs_Integer#==                                 7        976.5    0.0%  accepted
+not_inlined_cfuncs_ObjectSpace::WeakKeyMap#[]                 7        887.8    0.0%  accepted
+not_annotated_cfuncs_ObjectSpace::WeakKeyMap#[]               7        887.8    0.0%  accepted
+not_inlined_cfuncs_String.new                                 7        836.8    0.0%  accepted
+not_annotated_cfuncs_String.new                               7        836.8    0.0%  accepted
+not_inlined_cfuncs_Hash#each                                  7        808.4    0.0%  accepted
+not_annotated_cfuncs_Hash#each                                7        808.4    0.0%  accepted
+not_inlined_cfuncs_Kernel#dup                                 7        789.6    0.0%  accepted
+not_inlined_cfuncs_ERB::Util.html_escape                      7        782.2    0.0%  accepted
+not_annotated_cfuncs_ERB::Util.html_escape                    7        782.2    0.0%  accepted
+complex_arg_pass_param_kwrest                                 7        748.4    0.0%  accepted
+not_inlined_cfuncs_Hash#has_key?                              7        719.0    0.0%  accepted
+not_annotated_cfuncs_Hash#has_key?                            7        719.0    0.0%  accepted
+not_inlined_cfuncs_Hash#[]                                    7        697.3    0.0%  accepted
+not_inlined_cfuncs_Process.clock_gettime                      7        673.4    0.0%  accepted
+not_annotated_cfuncs_Process.clock_gettime                    7        673.4    0.0%  accepted
+not_inlined_cfuncs_MatchData#[]                               7        652.2    0.0%  accepted
+not_annotated_cfuncs_MatchData#[]                             7        652.2    0.0%  accepted
+not_inlined_cfuncs_Kernel#respond_to?                         7        608.2    0.0%  accepted
+not_inlined_cfuncs_String#+@                                  7        580.6    0.0%  accepted
+not_annotated_cfuncs_String#+@                                7        580.6    0.0%  accepted
+not_inlined_cfuncs_Fiber.[]                                   7        514.8    0.0%  accepted
+not_annotated_cfuncs_Fiber.[]                                 7        514.8    0.0%  accepted
+not_inlined_cfuncs_Array#reverse_each                         7        482.7    0.0%  accepted
+not_annotated_cfuncs_Array#reverse_each                       7        482.7    0.0%  accepted
+not_inlined_cfuncs_String#==                                  7        441.8    0.0%  accepted
+not_inlined_cfuncs_Set#include?                               7        440.5    0.0%  accepted
+not_annotated_cfuncs_Set#include?                             7        440.5    0.0%  accepted
+send_fallback_super_call_with_block                           7        435.4    0.0%  accepted
+complex_arg_pass_caller_kw_splat                              7        415.3    0.0%  accepted
+not_inlined_cfuncs_String#split                               7        405.8    0.0%  accepted
+not_annotated_cfuncs_String#split                             7        405.8    0.0%  accepted
+not_inlined_cfuncs_Array.new                                  7        398.2    0.0%  accepted
+not_annotated_cfuncs_Array.new                                7        398.2    0.0%  accepted
+not_inlined_cfuncs_String#start_with?                         7        395.6    0.0%  accepted
+not_annotated_cfuncs_String#start_with?                       7        395.6    0.0%  accepted
+not_inlined_cfuncs_Hash#each_pair                             7        394.9    0.0%  accepted
+not_annotated_cfuncs_Hash#each_pair                           7        394.9    0.0%  accepted
+not_inlined_cfuncs_String#freeze                              7        373.5    0.0%  accepted
+not_inlined_cfuncs_Hash#merge                                 7        372.2    0.0%  accepted
+not_annotated_cfuncs_Hash#merge                               7        372.2    0.0%  accepted
+not_inlined_cfuncs_Fiber.current                              7        367.6    0.0%  accepted
+not_annotated_cfuncs_Fiber.current                            7        367.6    0.0%  accepted
+not_inlined_cfuncs_String#downcase                            7        358.2    0.0%  accepted
+not_annotated_cfuncs_String#downcase                          7        358.2    0.0%  accepted
+not_inlined_cfuncs_Hash#[]=                                   7        328.3    0.0%  accepted
+exit_guard_type_failure                                       7        322.8    0.1%  accepted
+not_inlined_cfuncs_Hash#any?                                  7        305.2    0.0%  accepted
+not_annotated_cfuncs_Hash#any?                                7        305.2    0.0%  accepted
+send_fallback_send_not_optimized_method_type                  7        294.3    0.0%  accepted
+not_inlined_cfuncs_Enumerable#flat_map                        7        293.3    0.0%  accepted
+not_annotated_cfuncs_Enumerable#flat_map                      7        293.3    0.0%  accepted
+send_fallback_super_complex_args_pass                         7        293.1    0.0%  accepted
+not_inlined_cfuncs_String#dup                                 7        290.7    0.7%  accepted
+not_annotated_cfuncs_String#dup                               7        290.7    0.7%  accepted
+not_inlined_cfuncs_Kernel#object_id                           7        288.1    0.0%  accepted
+not_annotated_cfuncs_Kernel#object_id                         7        288.1    0.0%  accepted
+not_inlined_cfuncs_Kernel#catch                               7        283.7    0.1%  accepted
+not_annotated_cfuncs_Kernel#catch                             7        283.7    0.1%  accepted
+not_inlined_cfuncs_Kernel#instance_of?                        7        283.4    0.0%  accepted
+not_annotated_cfuncs_Kernel#instance_of?                      7        283.4    0.0%  accepted
+not_inlined_cfuncs_Integer#>                                  7        272.1    0.0%  accepted
+not_inlined_cfuncs_Hash#each_key                              7        272.0    0.0%  accepted
+not_annotated_cfuncs_Hash#each_key                            7        272.0    0.0%  accepted
+not_inlined_cfuncs_Array#shift                                7        257.5    0.0%  accepted
+not_annotated_cfuncs_Array#shift                              7        257.5    0.0%  accepted
+not_inlined_cfuncs_Integer#<=                                 7        255.5    0.0%  accepted
+not_inlined_cfuncs_Kernel#is_a?                               7        253.2    0.0%  accepted
+not_inlined_cfuncs_Array#|                                    7        249.7    0.0%  accepted
+not_annotated_cfuncs_Array#|                                  7        249.7    0.0%  accepted
+not_inlined_cfuncs_Array#join                                 7        249.4    0.0%  accepted
+not_inlined_cfuncs_Array#none?                                7        248.2    0.0%  accepted
+not_annotated_cfuncs_Array#none?                              7        248.2    0.0%  accepted
+not_inlined_cfuncs_ObjectSpace::WeakMap#include?              7        239.8    0.1%  accepted
+not_annotated_cfuncs_ObjectSpace::WeakMap#include?            7        239.8    0.1%  accepted
+not_annotated_cfuncs_Kernel#public_send                       7        239.8    0.0%  accepted
+not_inlined_cfuncs_Kernel#public_send                         7        238.4    0.0%  accepted
+not_inlined_cfuncs_Array#freeze                               7        234.2    0.1%  accepted
+not_inlined_cfuncs_Array#all?                                 7        229.2    0.1%  accepted
+not_annotated_cfuncs_Array#all?                               7        229.2    0.1%  accepted
+not_inlined_cfuncs_String#[]                                  7        226.9    0.0%  accepted
+not_annotated_cfuncs_String#[]                                7        226.9    0.0%  accepted
+not_inlined_cfuncs_String#encoding                            7        224.8    0.1%  accepted
+not_annotated_cfuncs_String#encoding                          7        224.8    0.1%  accepted
+not_inlined_cfuncs_Integer#to_s                               7        222.7    0.0%  accepted
+not_inlined_cfuncs_String#strip                               7        215.7    0.0%  accepted
+not_annotated_cfuncs_String#strip                             7        215.7    0.0%  accepted
+not_inlined_cfuncs_Time#utc?                                  7        209.3    0.1%  accepted
+not_annotated_cfuncs_Time#utc?                                7        209.3    0.1%  accepted
+exit_exception_handler                                        7        207.8    0.0%  accepted
+send_fallback_invokesuperforward_not_specialized              7        206.4    0.0%  accepted
+not_inlined_cfuncs_Module#const_get                           7        204.0    0.0%  accepted
+not_annotated_cfuncs_Module#const_get                         7        204.0    0.0%  accepted
+not_inlined_cfuncs_Array#map!                                 7        201.7    0.0%  accepted
+not_annotated_cfuncs_Array#map!                               7        201.7    0.0%  accepted
+not_inlined_cfuncs_String#force_encoding                      7        199.5    0.0%  accepted
+not_annotated_cfuncs_String#force_encoding                    7        199.5    0.0%  accepted
+not_inlined_cfuncs_Class#allocate                             7        194.4    0.0%  accepted
+not_inlined_cfuncs_Hash.new                                   7        190.8    0.0%  accepted
+not_annotated_cfuncs_Hash.new                                 7        190.8    0.0%  accepted
+not_inlined_cfuncs_Kernel#Array                               7        185.3    0.0%  accepted
+not_annotated_cfuncs_Kernel#Array                             7        185.3    0.0%  accepted
+send_fallback_super_polymorphic                               7        182.3    0.0%  accepted
+not_inlined_cfuncs_String#tr                                  7        178.4    0.0%  accepted
+not_annotated_cfuncs_String#tr                                7        178.4    0.0%  accepted
+not_inlined_cfuncs_Array#-                                    7        165.2    0.0%  accepted
+not_annotated_cfuncs_Array#-                                  7        165.2    0.0%  accepted
+not_inlined_cfuncs_Symbol#end_with?                           7        164.8    0.0%  accepted
+not_annotated_cfuncs_Symbol#end_with?                         7        164.8    0.0%  accepted
+send_fallback_send_polymorphic                                7        162.6    0.0%  accepted
+not_inlined_cfuncs_Class#superclass                           7        159.5    0.1%  accepted
+not_inlined_cfuncs_String#gsub                                7        156.6    0.0%  accepted
+not_annotated_cfuncs_String#gsub                              7        156.6    0.0%  accepted
+not_inlined_cfuncs_Integer#<=>                                7        154.9    0.0%  accepted
+not_annotated_cfuncs_Integer#<=>                              7        154.9    0.0%  accepted
+not_inlined_cfuncs_Array#+                                    7        154.8    0.0%  accepted
+not_annotated_cfuncs_Array#+                                  7        154.8    0.0%  accepted
+not_inlined_cfuncs_String#b                                   7        153.2    0.0%  accepted
+not_annotated_cfuncs_String#b                                 7        153.2    0.0%  accepted
+unspecialized_send_def_type_null                              7        149.8    0.0%  accepted
+not_inlined_cfuncs_Hash#transform_keys                        7        148.9    0.0%  accepted
+not_annotated_cfuncs_Hash#transform_keys                      7        148.9    0.0%  accepted
+not_inlined_cfuncs_Method#owner                               7        148.0    0.0%  accepted
+not_annotated_cfuncs_Method#owner                             7        148.0    0.0%  accepted
+not_inlined_cfuncs_String#=~                                  7        146.9    0.0%  accepted
+not_annotated_cfuncs_String#=~                                7        146.9    0.0%  accepted
+not_inlined_cfuncs_Hash#merge!                                7        143.1    0.0%  accepted
+not_annotated_cfuncs_Hash#merge!                              7        143.1    0.0%  accepted
+complex_arg_pass_caller_kwarg                                 7        142.7    0.0%  accepted
+send_fallback_send_no_profiles                                7        137.3   15.0%  
+send_fallback_super_from_block                                7        135.4    0.0%  accepted
+complex_arg_pass_caller_splat                                 7        134.3    0.0%  accepted
+not_inlined_cfuncs_Regexp#match                               7        129.6    0.0%  accepted
+not_annotated_cfuncs_Regexp#match                             7        129.6    0.0%  accepted
+not_inlined_cfuncs_String#chomp                               7        129.3    0.0%  accepted
+not_annotated_cfuncs_String#chomp                             7        129.3    0.0%  accepted
+not_inlined_cfuncs_String#+                                   7        127.5    0.0%  accepted
+not_annotated_cfuncs_String#+                                 7        127.5    0.0%  accepted
+not_inlined_cfuncs_Enumerable#each_with_index                 7        120.7    0.0%  accepted
+not_annotated_cfuncs_Enumerable#each_with_index               7        120.7    0.0%  accepted
+not_inlined_cfuncs_String#upcase                              7        117.9    0.0%  accepted
+not_annotated_cfuncs_String#upcase                            7        117.9    0.0%  accepted
+setivar_fallback_not_t_object                                 7        117.4    0.2%  accepted
+unspecialized_send_def_type_optimized                         7        117.0    0.1%  accepted
+not_inlined_cfuncs_Array#one?                                 7        116.0    0.0%  accepted
+not_annotated_cfuncs_Array#one?                               7        116.0    0.0%  accepted
+not_inlined_cfuncs_String#end_with?                           7        112.2    0.0%  accepted
+not_annotated_cfuncs_String#end_with?                         7        112.2    0.0%  accepted
+not_inlined_cfuncs_Array#delete                               7        105.2    0.0%  accepted
+not_annotated_cfuncs_Array#delete                             7        105.2    0.0%  accepted
+not_annotated_cfuncs_Enumerable#inject                        7        104.2    0.0%  accepted
+not_inlined_cfuncs_String#tr!                                 7        101.3    0.0%  accepted
+not_annotated_cfuncs_String#tr!                               7        101.3    0.0%  accepted
+not_inlined_cfuncs_Enumerable#inject                          7        101.2    0.0%  accepted
+not_inlined_cfuncs_RubyVM::FrozenCore.core#hash_merge_bang_kwd    7         98.7    0.0%  accepted
+not_annotated_cfuncs_RubyVM::FrozenCore.core#hash_merge_bang_kwd    7         98.7    0.0%  accepted
+not_inlined_cfuncs_Kernel#instance_variable_set               7         98.4    0.0%  accepted
+not_annotated_cfuncs_Kernel#instance_variable_set             7         98.4    0.0%  accepted
+not_inlined_cfuncs_Enumerable#each_with_object                7         96.0    0.0%  accepted
+not_annotated_cfuncs_Enumerable#each_with_object              7         96.0    0.0%  accepted
+not_inlined_cfuncs_Hash#keys                                  7         90.9    0.1%  accepted
+not_annotated_cfuncs_Hash#keys                                7         90.9    0.1%  accepted
+not_annotated_cfuncs_Array#concat                             7         87.5    0.0%  accepted
+not_inlined_cfuncs_Array#concat                               7         87.2    0.0%  accepted
+not_inlined_cfuncs_Struct#initialize                          7         83.6    0.0%  accepted
+not_inlined_cfuncs_Hash#default                               7         82.4    0.0%  accepted
+not_annotated_cfuncs_Hash#default                             7         82.4    0.0%  accepted
+not_inlined_cfuncs_ActiveSupport::HashWithIndifferentAccess#regular_writer    7         81.2    0.0%  accepted
+not_inlined_cfuncs_RubyVM::FrozenCore.lambda                  7         79.1    0.0%  accepted
+not_annotated_cfuncs_RubyVM::FrozenCore.lambda                7         79.1    0.0%  accepted
+not_inlined_cfuncs_Enumerable#map                             7         79.1    0.0%  accepted
+not_annotated_cfuncs_Enumerable#map                           7         79.1    0.0%  accepted
+not_inlined_cfuncs_Process.pid                                7         78.9    0.0%  accepted
+not_annotated_cfuncs_Process.pid                              7         78.9    0.0%  accepted
+not_inlined_cfuncs_Array#flatten                              7         74.3    0.0%  accepted
+not_annotated_cfuncs_Array#flatten                            7         74.3    0.0%  accepted
+not_inlined_cfuncs_Set#each                                   7         73.9    0.0%  accepted
+not_annotated_cfuncs_Set#each                                 7         73.9    0.0%  accepted
+not_inlined_cfuncs_Class#new                                  7         69.0    0.0%  accepted
+not_annotated_cfuncs_Class#new                                7         69.0    0.0%  accepted
+not_inlined_cfuncs_Kernel#respond_to_missing?                 7         68.4    0.0%  accepted
+not_annotated_cfuncs_Kernel#respond_to_missing?               7         68.4    0.0%  accepted
+not_inlined_cfuncs_Array#==                                   7         64.8    0.1%  accepted
+not_inlined_cfuncs_String#gsub!                               7         63.9    0.0%  accepted
+not_annotated_cfuncs_String#gsub!                             7         63.9    0.0%  accepted
+not_inlined_cfuncs_Kernel#method                              7         58.3    0.1%  accepted
+not_annotated_cfuncs_Kernel#method                            7         58.3    0.1%  accepted
+not_inlined_cfuncs_Set#initialize                             7         56.7    0.0%  accepted
+not_annotated_cfuncs_Set#initialize                           7         56.7    0.0%  accepted
+not_inlined_cfuncs_Array#drop                                 7         55.4    0.0%  accepted
+not_annotated_cfuncs_Array#drop                               7         55.4    0.0%  accepted
+not_inlined_cfuncs_Float#<                                    7         54.6    0.1%  accepted
+not_annotated_cfuncs_Float#<                                  7         54.6    0.1%  accepted
+not_annotated_cfuncs_Symbol#start_with?                       7         54.4    0.0%  accepted
+not_inlined_cfuncs_Symbol#start_with?                         7         54.4    0.0%  accepted
+not_inlined_cfuncs_String#to_i                                7         53.9    0.0%  accepted
+not_annotated_cfuncs_String#to_i                              7         53.9    0.0%  accepted
+not_inlined_cfuncs_String#encode!                             7         53.3    0.0%  accepted
+not_annotated_cfuncs_String#encode!                           7         53.3    0.0%  accepted
+not_inlined_cfuncs_Hash#default_proc                          7         52.7    0.0%  accepted
+not_annotated_cfuncs_Hash#default_proc                        7         52.7    0.0%  accepted
+not_inlined_cfuncs_Array#clear                                7         51.9    0.0%  accepted
+not_annotated_cfuncs_Array#clear                              7         51.9    0.0%  accepted
+not_inlined_cfuncs_Integer#+                                  7         50.1    0.1%  accepted
+unspecialized_send_def_type_optimized_block_call              7         48.2    0.0%  accepted
+not_inlined_cfuncs_Module#const_defined?                      7         48.1    0.0%  accepted
+not_annotated_cfuncs_Module#const_defined?                    7         48.1    0.0%  accepted
+not_inlined_cfuncs_RubyVM::FrozenCore.core#hash_merge_bang_ptr    7         48.1    0.0%  accepted
+not_annotated_cfuncs_RubyVM::FrozenCore.core#hash_merge_bang_ptr    7         48.1    0.0%  accepted
+not_inlined_cfuncs_Array#compact                              7         46.4    0.0%  accepted
+not_annotated_cfuncs_Array#compact                            7         46.4    0.0%  accepted
+not_inlined_cfuncs_String#rindex                              7         46.2    0.0%  accepted
+not_annotated_cfuncs_String#rindex                            7         46.2    0.0%  accepted
+not_inlined_cfuncs_String#index                               7         43.0    0.0%  accepted
+not_annotated_cfuncs_String#index                             7         43.0    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#initialize                 7         41.4    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#initialize               7         41.4    0.0%  accepted
+not_inlined_cfuncs_String#prepend                             7         36.0    0.0%  accepted
+not_annotated_cfuncs_String#prepend                           7         36.0    0.0%  accepted
+not_inlined_cfuncs_Hash#clear                                 7         35.7    0.2%  accepted
+not_annotated_cfuncs_Hash#clear                               7         35.7    0.2%  accepted
+not_inlined_cfuncs_Hash#freeze                                7         35.2    0.2%  accepted
+not_inlined_cfuncs_Array#zip                                  7         33.3    0.0%  accepted
+not_annotated_cfuncs_Array#zip                                7         33.3    0.0%  accepted
+not_inlined_cfuncs_Regexp.escape                              7         29.9    0.0%  accepted
+not_annotated_cfuncs_Regexp.escape                            7         29.9    0.0%  accepted
+not_inlined_cfuncs_Hash#values                                7         28.5    0.0%  accepted
+not_annotated_cfuncs_Hash#values                              7         28.5    0.0%  accepted
+not_inlined_cfuncs_Random.urandom                             7         26.7    0.0%  accepted
+not_annotated_cfuncs_Random.urandom                           7         26.7    0.0%  accepted
+not_inlined_cfuncs_Array#uniq!                                7         25.7    0.0%  accepted
+not_annotated_cfuncs_Array#uniq!                              7         25.7    0.0%  accepted
+not_inlined_cfuncs_Hash#to_hash                               7         25.0    0.0%  accepted
+not_annotated_cfuncs_Hash#to_hash                             7         25.0    0.0%  accepted
+not_inlined_cfuncs_Regexp#initialize                          7         24.9    0.0%  accepted
+not_annotated_cfuncs_Regexp#initialize                        7         24.9    0.0%  accepted
+send_fallback_super_not_optimized_method_type                 7         24.6    0.0%  accepted
+not_inlined_cfuncs_Hash#default=                              7         23.9    0.0%  accepted
+not_annotated_cfuncs_Hash#default=                            7         23.9    0.0%  accepted
+not_inlined_cfuncs_Hash#to_h                                  7         23.6    0.0%  accepted
+not_annotated_cfuncs_Hash#to_h                                7         23.6    0.0%  accepted
+not_inlined_cfuncs_Array#index                                7         21.8    0.0%  accepted
+not_annotated_cfuncs_Array#index                              7         21.8    0.0%  accepted
+not_inlined_cfuncs_Array#[]                                   7         20.8    0.0%  accepted
+not_inlined_cfuncs_Fiber.[]=                                  7         20.2    0.1%  accepted
+not_annotated_cfuncs_Fiber.[]=                                7         20.2    0.1%  accepted
+not_inlined_cfuncs_Set#empty?                                 7         19.1    0.0%  accepted
+not_annotated_cfuncs_Set#empty?                               7         19.1    0.0%  accepted
+not_inlined_cfuncs_Hash#transform_keys!                       7         19.0    0.1%  accepted
+not_annotated_cfuncs_Hash#transform_keys!                     7         19.0    0.1%  accepted
+not_inlined_cfuncs_Hash#delete_if                             7         18.4    0.0%  accepted
+not_annotated_cfuncs_Hash#delete_if                           7         18.4    0.0%  accepted
+not_inlined_cfuncs_Unknown.[]                                 7         17.5    0.0%  accepted
+not_annotated_cfuncs_Unknown.[]                               7         17.5    0.0%  accepted
+not_inlined_cfuncs_Kernel#initialize_copy                     7         17.3    0.2%  accepted
+not_annotated_cfuncs_Kernel#initialize_copy                   7         17.3    0.2%  accepted
+not_inlined_cfuncs_Kernel#freeze                              7         17.1    0.2%  accepted
+not_annotated_cfuncs_Kernel#freeze                            7         17.1    0.2%  accepted
+not_inlined_cfuncs_String#chomp!                              7         14.7    0.0%  accepted
+not_annotated_cfuncs_String#chomp!                            7         14.7    0.0%  accepted
+not_inlined_cfuncs_Hash#replace                               7         14.6    0.0%  accepted
+not_annotated_cfuncs_Hash#replace                             7         14.6    0.0%  accepted
+not_inlined_cfuncs_Integer#/                                  7         13.9    0.1%  accepted
+not_inlined_cfuncs_StringIO.new                               7         13.3    0.0%  accepted
+not_annotated_cfuncs_StringIO.new                             7         13.3    0.0%  accepted
+not_inlined_cfuncs_String#delete!                             7         13.0    0.0%  accepted
+not_annotated_cfuncs_String#delete!                           7         13.0    0.0%  accepted
+not_inlined_cfuncs_Float#ceil                                 7         12.6    0.0%  accepted
+not_annotated_cfuncs_Float#ceil                               7         12.6    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#key_len                    7         11.8    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#iv_len                     7         11.8    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#authenticated?             7         11.8    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#key_len                  7         11.8    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#iv_len                   7         11.8    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#authenticated?           7         11.8    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#update                     7         11.8    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#final                      7         11.8    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#iv=                        7         11.8    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#key=                       7         11.8    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::Cipher#auth_data=                 7         11.8    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#key=                     7         11.8    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#auth_data=               7         11.8    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#update                   7         11.8    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#iv=                      7         11.8    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::Cipher#final                    7         11.8    0.0%  accepted
+unspecialized_send_def_type_zsuper                            7         11.8    0.0%  accepted
+not_inlined_cfuncs_ObjectSpace::WeakMap#[]=                   7          8.7    0.2%  accepted
+not_annotated_cfuncs_ObjectSpace::WeakMap#[]=                 7          8.7    0.2%  accepted
+setivar_fallback_no_side_exits                                6        664.9    0.0%  accepted
+complex_arg_pass_caller_blockarg                              6        135.0    0.1%  accepted
+not_inlined_cfuncs_Array#uniq                                 6        132.2    0.0%  accepted
+not_annotated_cfuncs_Array#uniq                               6        132.2    0.0%  accepted
+not_inlined_cfuncs_String#===                                 6        121.7    0.0%  accepted
+not_inlined_cfuncs_Array#flatten!                             6         89.0    0.0%  accepted
+not_annotated_cfuncs_Array#flatten!                           6         89.0    0.0%  accepted
+not_inlined_cfuncs_Array#compact!                             6         69.6    0.0%  accepted
+not_annotated_cfuncs_Array#compact!                           6         69.6    0.0%  accepted
+getivar_fallback_polymorphic                                  6         69.0    0.0%  accepted
+not_inlined_cfuncs_Kernel#instance_variable_get               6         52.4    0.0%  accepted
+not_annotated_cfuncs_Kernel#instance_variable_get             6         52.4    0.0%  accepted
+not_inlined_cfuncs_RubyVM::FrozenCore.core#hash_merge_ptr     6         43.2    0.0%  accepted
+not_annotated_cfuncs_RubyVM::FrozenCore.core#hash_merge_ptr    6         43.2    0.0%  accepted
+not_inlined_cfuncs_Symbol#length                              6         33.7    0.0%  accepted
+not_inlined_cfuncs_Symbol#slice                               6         33.7    0.0%  accepted
+not_annotated_cfuncs_Symbol#slice                             6         33.7    0.0%  accepted
+not_annotated_cfuncs_Symbol#length                            6         33.7    0.0%  accepted
+not_inlined_cfuncs_JSON::Ext::Generator::State#generate       6         27.0    0.0%  accepted
+not_annotated_cfuncs_JSON::Ext::Generator::State#generate     6         27.0    0.0%  accepted
+not_inlined_cfuncs_Enumerable#each_cons                       6         26.2    0.0%  accepted
+not_annotated_cfuncs_Enumerable#each_cons                     6         26.2    0.0%  accepted
+not_inlined_cfuncs_Array#select!                              6         24.1    0.0%  accepted
+not_annotated_cfuncs_Array#select!                            6         24.1    0.0%  accepted
+not_inlined_cfuncs_Array#sort!                                6         23.6    0.1%  accepted
+not_annotated_cfuncs_Array#sort!                              6         23.6    0.1%  accepted
+not_inlined_cfuncs_File.extname                               6         22.4    0.0%  accepted
+not_annotated_cfuncs_File.extname                             6         22.4    0.0%  accepted
+not_inlined_cfuncs_Hash#values_at                             6         22.3    0.0%  accepted
+not_annotated_cfuncs_Hash#values_at                           6         22.3    0.0%  accepted
+not_inlined_cfuncs_Array#to_h                                 6         21.1    0.2%  accepted
+not_annotated_cfuncs_Array#to_h                               6         21.1    0.2%  accepted
+not_inlined_cfuncs_Array#keep_if                              6         19.1    0.0%  accepted
+not_annotated_cfuncs_Array#keep_if                            6         19.1    0.0%  accepted
+not_inlined_cfuncs_Comparable#<                               6         18.3    0.0%  accepted
+not_annotated_cfuncs_Comparable#<                             6         18.3    0.0%  accepted
+not_inlined_cfuncs_Hash#to_a                                  6         17.3    0.0%  accepted
+not_annotated_cfuncs_Hash#to_a                                6         17.3    0.0%  accepted
+not_inlined_cfuncs_Array#reverse!                             6         16.7    0.0%  accepted
+not_annotated_cfuncs_Array#reverse!                           6         16.7    0.0%  accepted
+not_inlined_cfuncs_Array#reject!                              6         15.1    0.0%  accepted
+not_annotated_cfuncs_Array#reject!                            6         15.1    0.0%  accepted
+not_inlined_cfuncs_File.exist?                                6         13.8    0.0%  accepted
+not_annotated_cfuncs_File.exist?                              6         13.8    0.0%  accepted
+not_inlined_cfuncs_OpenSSL::HMAC#update                       6         13.0    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::HMAC#update                     6         13.0    0.0%  accepted
+not_inlined_cfuncs_Set#delete                                 6         12.5    0.0%  accepted
+not_annotated_cfuncs_Set#delete                               6         12.5    0.0%  accepted
+not_inlined_cfuncs_Hash.[]                                    6         12.1    0.0%  accepted
+not_annotated_cfuncs_Hash.[]                                  6         12.1    0.0%  accepted
+not_inlined_cfuncs_Proc.new                                   6         11.5    0.0%  accepted
+not_annotated_cfuncs_Proc.new                                 6         11.5    0.0%  accepted
+not_inlined_cfuncs_Thread#[]                                  5        182.8    0.0%  accepted
+not_annotated_cfuncs_Thread#[]                                5        182.8    0.0%  accepted
+not_inlined_cfuncs_Regexp#===                                 5         70.2    0.0%  accepted
+not_annotated_cfuncs_Regexp#===                               5         70.2    0.0%  accepted
+not_inlined_cfuncs_String#reverse                             5         38.9    0.0%  accepted
+not_annotated_cfuncs_String#reverse                           5         38.9    0.0%  accepted
+not_inlined_cfuncs_Hash#transform_values                      5         29.4    0.0%  accepted
+not_annotated_cfuncs_Hash#transform_values                    5         29.4    0.0%  accepted
+not_inlined_cfuncs_Kernel#throw                               5         23.6    0.0%  accepted
+not_annotated_cfuncs_Kernel#throw                             5         23.6    0.0%  accepted
+not_inlined_cfuncs_String#scan                                5         21.6    0.1%  accepted
+not_annotated_cfuncs_String#scan                              5         21.6    0.1%  accepted
+not_inlined_cfuncs_Array#<=>                                  5         19.5    0.0%  accepted
+not_annotated_cfuncs_Array#<=>                                5         19.5    0.0%  accepted
+not_inlined_cfuncs_Array#reject                               5         17.6    0.0%  accepted
+not_annotated_cfuncs_Array#reject                             5         17.6    0.0%  accepted
+not_inlined_cfuncs_Array#&                                    5         16.2    0.0%  accepted
+not_annotated_cfuncs_Array#&                                  5         16.2    0.0%  accepted
+not_inlined_cfuncs_JSON::Ext::Parser.parse                    5         15.2    0.0%  accepted
+not_annotated_cfuncs_JSON::Ext::Parser.parse                  5         15.2    0.0%  accepted
+not_annotated_cfuncs_Enumerable#filter_map                    5         14.8    0.0%  accepted
+not_inlined_cfuncs_Enumerable#filter_map                      5         14.3    0.0%  accepted
+not_inlined_cfuncs_String#-@                                  5          7.6    0.1%  accepted
+not_inlined_cfuncs_ActiveSupport::WeakSet#each                5          6.8    0.3%  accepted
+not_annotated_cfuncs_ActiveSupport::WeakSet#each              5          6.8    0.3%  accepted
+not_inlined_cfuncs_ERB::Escape.html_escape                    4        207.0    0.0%  accepted
+not_annotated_cfuncs_ERB::Escape.html_escape                  4        207.0    0.0%  accepted
+not_inlined_cfuncs_SQLite3::Statement#step                    4        128.2    0.1%  accepted
+not_annotated_cfuncs_SQLite3::Statement#step                  4        128.2    0.1%  accepted
+not_inlined_cfuncs_SQLite3::Statement#done?                   4        124.6    0.0%  accepted
+not_annotated_cfuncs_SQLite3::Statement#done?                 4        124.6    0.0%  accepted
+not_inlined_cfuncs_Time#nsec                                  4        113.7    0.1%  accepted
+not_annotated_cfuncs_Time#nsec                                4        113.7    0.1%  accepted
+not_inlined_cfuncs_Rational#==                                4         98.5    0.1%  accepted
+not_annotated_cfuncs_Rational#==                              4         98.5    0.1%  accepted
+not_inlined_cfuncs_Time#utc                                   4         92.8    0.0%  accepted
+not_annotated_cfuncs_Time#utc                                 4         92.8    0.0%  accepted
+not_inlined_cfuncs_Hash#==                                    4         90.3    0.0%  accepted
+not_annotated_cfuncs_Hash#==                                  4         90.3    0.0%  accepted
+not_inlined_cfuncs_Kernel#Rational                            4         87.6    0.1%  accepted
+not_annotated_cfuncs_Kernel#Rational                          4         87.6    0.1%  accepted
+not_inlined_cfuncs_Integer#**                                 4         74.4    0.1%  accepted
+not_annotated_cfuncs_Integer#**                               4         74.4    0.1%  accepted
+not_inlined_cfuncs_String#concat                              4         69.1    0.0%  accepted
+not_annotated_cfuncs_String#concat                            4         69.1    0.0%  accepted
+not_inlined_cfuncs_SQLite3::Statement#bind_param              4         68.6    0.0%  accepted
+not_annotated_cfuncs_SQLite3::Statement#bind_param            4         68.6    0.0%  accepted
+not_inlined_cfuncs_Comparable#>=                              4         57.6    0.1%  accepted
+not_annotated_cfuncs_Comparable#>=                            4         57.6    0.1%  accepted
+not_inlined_cfuncs_String#downcase!                           4         51.6    0.0%  accepted
+not_annotated_cfuncs_String#downcase!                         4         51.6    0.0%  accepted
+not_inlined_cfuncs_Thread#[]=                                 4         46.7    0.0%  accepted
+not_annotated_cfuncs_Thread#[]=                               4         46.7    0.0%  accepted
+complex_arg_pass_param_forwardable                            4         46.1    0.0%  accepted
+not_inlined_cfuncs_Hash#key                                   4         45.6    0.0%  accepted
+not_annotated_cfuncs_Hash#key                                 4         45.6    0.0%  accepted
+not_inlined_cfuncs_SQLite3::Database#total_changes            4         38.0    0.3%  accepted
+not_annotated_cfuncs_SQLite3::Database#total_changes          4         38.0    0.3%  accepted
+not_inlined_cfuncs_Time#usec                                  4         35.4    0.2%  accepted
+not_annotated_cfuncs_Time#usec                                4         35.4    0.2%  accepted
+not_inlined_cfuncs_Struct#==                                  4         35.0    0.0%  accepted
+not_annotated_cfuncs_Struct#==                                4         35.0    0.0%  accepted
+not_annotated_cfuncs_Kernel#__callee__                        4         29.4    0.0%  accepted
+not_inlined_cfuncs_Kernel#__callee__                          4         28.6    0.0%  accepted
+not_inlined_cfuncs_SQLite3::Database#closed?                  4         27.6    0.4%  accepted
+not_annotated_cfuncs_SQLite3::Database#closed?                4         27.6    0.4%  accepted
+not_inlined_cfuncs_File.join                                  4         27.6    0.0%  accepted
+not_annotated_cfuncs_File.join                                4         27.6    0.0%  accepted
+not_inlined_cfuncs_String#casecmp?                            4         24.3    0.0%  accepted
+not_annotated_cfuncs_String#casecmp?                          4         24.3    0.0%  accepted
+not_inlined_cfuncs_String#sub                                 4         23.0    0.0%  accepted
+not_annotated_cfuncs_String#sub                               4         23.0    0.0%  accepted
+not_inlined_cfuncs_SQLite3::Statement#column_count            4         22.1    0.3%  accepted
+not_annotated_cfuncs_SQLite3::Statement#column_count          4         22.1    0.3%  accepted
+not_inlined_cfuncs_String#sub!                                4         20.9    0.0%  accepted
+not_annotated_cfuncs_String#sub!                              4         20.9    0.0%  accepted
+not_inlined_cfuncs_Time#compare_without_coercion              4         20.7    0.0%  accepted
+not_annotated_cfuncs_Time#compare_without_coercion            4         20.7    0.0%  accepted
+not_inlined_cfuncs_Hash#except                                4         17.9    0.1%  accepted
+not_annotated_cfuncs_Hash#except                              4         17.9    0.1%  accepted
+not_inlined_cfuncs_Hash#include?                              4         17.0    0.0%  accepted
+not_annotated_cfuncs_Hash#include?                            4         17.0    0.0%  accepted
+not_inlined_cfuncs_SQLite3::Statement#closed?                 4         15.5    0.1%  accepted
+not_annotated_cfuncs_SQLite3::Statement#closed?               4         15.5    0.1%  accepted
+not_inlined_cfuncs_Enumerable#to_a                            4         15.5    0.1%  accepted
+not_annotated_cfuncs_Enumerable#to_a                          4         15.5    0.1%  accepted
+not_inlined_cfuncs_SQLite3::Statement#reset!                  4         15.4    0.1%  accepted
+not_annotated_cfuncs_SQLite3::Statement#reset!                4         15.4    0.1%  accepted
+not_inlined_cfuncs_Array#unshift                              4         15.1    0.1%  accepted
+not_annotated_cfuncs_Array#unshift                            4         15.1    0.1%  accepted
+not_inlined_cfuncs_String#upcase!                             4         14.1    0.0%  accepted
+not_annotated_cfuncs_String#upcase!                           4         14.1    0.0%  accepted
+not_inlined_cfuncs_String#match                               4         14.1    0.0%  accepted
+not_annotated_cfuncs_String#match                             4         14.1    0.0%  accepted
+not_inlined_cfuncs_String#slice                               4         14.0    0.0%  accepted
+not_annotated_cfuncs_String#slice                             4         14.0    0.0%  accepted
+not_inlined_cfuncs_Hash#compare_by_identity                   4         13.3    0.0%  accepted
+not_annotated_cfuncs_Hash#compare_by_identity                 4         13.3    0.0%  accepted
+not_inlined_cfuncs_BasicObject#__id__                         4         11.6    0.0%  accepted
+not_annotated_cfuncs_BasicObject#__id__                       4         11.6    0.0%  accepted
+not_inlined_cfuncs_StringIO#string                            4         11.2    0.0%  accepted
+not_annotated_cfuncs_StringIO#string                          4         11.2    0.0%  accepted
+not_inlined_cfuncs_Numeric#positive?                          4         11.0    0.0%  accepted
+not_annotated_cfuncs_Numeric#positive?                        4         11.0    0.0%  accepted
+not_annotated_cfuncs_Enumerable#any?                          4         10.3    0.0%  accepted
+not_inlined_cfuncs_Encoding.find                              4          8.6    0.0%  accepted
+not_annotated_cfuncs_Encoding.find                            4          8.6    0.0%  accepted
+not_inlined_cfuncs_Time#iso8601                               4          6.2    0.2%  accepted
+not_annotated_cfuncs_Time#iso8601                             4          6.2    0.2%  accepted
+not_inlined_cfuncs_PG::Result#ftype                           3        738.1    0.0%  accepted
+not_annotated_cfuncs_PG::Result#ftype                         3        738.1    0.0%  accepted
+not_inlined_cfuncs_PG::Result#fmod                            3        369.1    0.0%  accepted
+not_annotated_cfuncs_PG::Result#fmod                          3        369.1    0.0%  accepted
+send_fallback_singleton_class_seen                            3        239.1    0.0%  accepted
+not_inlined_cfuncs_Time#to_i                                  3         91.4    0.0%  accepted
+not_annotated_cfuncs_Time#to_i                                3         91.4    0.0%  accepted
+not_inlined_cfuncs_PG::Connection#sync_get_result             3         81.9    0.0%  accepted
+not_inlined_cfuncs_PG::Connection#block                       3         81.9    0.0%  accepted
+not_annotated_cfuncs_PG::Connection#sync_get_result           3         81.9    0.0%  accepted
+not_annotated_cfuncs_PG::Connection#block                     3         81.9    0.0%  accepted
+not_inlined_cfuncs_PG::Result#cmd_tuples                      3         81.9    0.0%  accepted
+not_annotated_cfuncs_PG::Result#cmd_tuples                    3         81.9    0.0%  accepted
+not_inlined_cfuncs_PG::Connection#finished?                   3         80.6    0.0%  accepted
+not_inlined_cfuncs_PG::Connection#status                      3         80.6    0.0%  accepted
+not_annotated_cfuncs_PG::Connection#status                    3         80.6    0.0%  accepted
+not_annotated_cfuncs_PG::Connection#finished?                 3         80.6    0.0%  accepted
+exit_guard_super_method_entry                                 3         73.3    0.0%  accepted
+not_inlined_cfuncs_Time#utc_offset                            3         69.1    0.1%  accepted
+not_annotated_cfuncs_Time#utc_offset                          3         69.1    0.1%  accepted
+not_inlined_cfuncs_Time#year                                  3         66.7    0.1%  accepted
+not_annotated_cfuncs_Time#year                                3         66.7    0.1%  accepted
+not_inlined_cfuncs_Time#subsec                                3         57.3    0.1%  accepted
+not_annotated_cfuncs_Time#subsec                              3         57.3    0.1%  accepted
+not_inlined_cfuncs_Time.utc                                   3         54.8    0.1%  accepted
+not_annotated_cfuncs_Time.utc                                 3         54.8    0.1%  accepted
+not_inlined_cfuncs_Set#<<                                     3         52.2    0.0%  accepted
+not_annotated_cfuncs_Set#<<                                   3         52.2    0.0%  accepted
+not_inlined_cfuncs_Time#month                                 3         49.5    0.1%  accepted
+not_annotated_cfuncs_Time#month                               3         49.5    0.1%  accepted
+not_inlined_cfuncs_Time#hour                                  3         48.9    0.1%  accepted
+not_inlined_cfuncs_Time#day                                   3         48.9    0.1%  accepted
+not_annotated_cfuncs_Time#day                                 3         48.9    0.1%  accepted
+not_annotated_cfuncs_Time#hour                                3         48.9    0.1%  accepted
+exit_guard_shape_failure                                      3         45.8    0.1%  accepted
+not_inlined_cfuncs_PG::Connection#discard_results             3         41.0    0.0%  accepted
+not_inlined_cfuncs_PG::Result#result_status                   3         41.0    0.0%  accepted
+not_inlined_cfuncs_PG::Result#ntuples                         3         41.0    0.0%  accepted
+not_inlined_cfuncs_PG::Result#check                           3         41.0    0.0%  accepted
+not_annotated_cfuncs_PG::Result#ntuples                       3         41.0    0.0%  accepted
+not_annotated_cfuncs_PG::Result#result_status                 3         41.0    0.0%  accepted
+not_annotated_cfuncs_PG::Result#check                         3         41.0    0.0%  accepted
+not_annotated_cfuncs_PG::Connection#discard_results           3         41.0    0.0%  accepted
+not_inlined_cfuncs_PG::Result#clear                           3         41.0    0.0%  accepted
+not_annotated_cfuncs_PG::Result#clear                         3         41.0    0.0%  accepted
+not_inlined_cfuncs_Time#min                                   3         40.2    0.1%  accepted
+not_annotated_cfuncs_Time#min                                 3         40.2    0.1%  accepted
+not_inlined_cfuncs_Time#sec                                   3         39.3    0.1%  accepted
+not_annotated_cfuncs_Time#sec                                 3         39.3    0.1%  accepted
+not_inlined_cfuncs_PG::Result#fields                          3         36.9    0.0%  accepted
+not_annotated_cfuncs_PG::Result#fields                        3         36.9    0.0%  accepted
+not_inlined_cfuncs_PG::Result#values                          3         36.9    0.0%  accepted
+not_annotated_cfuncs_PG::Result#values                        3         36.9    0.0%  accepted
+not_inlined_cfuncs_Set#compare_by_identity                    3         36.2    0.0%  accepted
+not_annotated_cfuncs_Set#compare_by_identity                  3         36.2    0.0%  accepted
+not_inlined_cfuncs_Time#strftime                              3         31.3    0.1%  accepted
+not_annotated_cfuncs_Time#strftime                            3         31.3    0.1%  accepted
+not_inlined_cfuncs_String#to_s                                3         27.6    0.0%  accepted
+not_inlined_cfuncs_String#delete                              3         24.4    0.0%  accepted
+not_annotated_cfuncs_String#delete                            3         24.4    0.0%  accepted
+not_inlined_cfuncs_PG::Connection#send_query_prepared         3         23.6    0.0%  accepted
+not_annotated_cfuncs_PG::Connection#send_query_prepared       3         23.6    0.0%  accepted
+not_inlined_cfuncs_Enumerable#group_by                        3         18.8    0.0%  accepted
+not_annotated_cfuncs_Enumerable#group_by                      3         18.8    0.0%  accepted
+not_inlined_cfuncs_Float#round                                3         17.6    0.0%  accepted
+not_annotated_cfuncs_Float#round                              3         17.6    0.0%  accepted
+not_inlined_cfuncs_Regexp#=~                                  3         17.0    0.0%  accepted
+not_annotated_cfuncs_Regexp#=~                                3         17.0    0.0%  accepted
+not_inlined_cfuncs_Kernel#sprintf                             3         15.9    0.2%  accepted
+not_annotated_cfuncs_Kernel#sprintf                           3         15.9    0.2%  accepted
+not_inlined_cfuncs_Time#getutc                                3         12.6    0.0%  accepted
+not_annotated_cfuncs_Time#getutc                              3         12.6    0.0%  accepted
+not_inlined_cfuncs_String#initialize_copy                     3         11.6    0.0%  accepted
+not_annotated_cfuncs_String#initialize_copy                   3         11.6    0.0%  accepted
+not_inlined_cfuncs_Hash#update                                3         11.4    0.0%  accepted
+not_annotated_cfuncs_Hash#update                              3         11.4    0.0%  accepted
+not_inlined_cfuncs_String#count                               3         11.4    0.0%  accepted
+not_annotated_cfuncs_String#count                             3         11.4    0.0%  accepted
+not_inlined_cfuncs_Array#to_a                                 3         10.4    0.0%  accepted
+not_annotated_cfuncs_Array#to_a                               3         10.4    0.0%  accepted
+not_inlined_cfuncs_Kernel#lambda                              3         10.3    0.1%  accepted
+not_annotated_cfuncs_Kernel#lambda                            3         10.3    0.1%  accepted
+not_inlined_cfuncs_OpenSSL::HMAC#digest                       3          9.1    0.0%  accepted
+not_annotated_cfuncs_OpenSSL::HMAC#digest                     3          9.1    0.0%  accepted
+not_inlined_cfuncs_Kernel.format                              3          8.5    0.0%  accepted
+not_annotated_cfuncs_Kernel.format                            3          8.5    0.0%  accepted
+not_inlined_cfuncs_Array#count                                3          8.0    0.0%  accepted
+not_annotated_cfuncs_Array#count                              3          8.0    0.0%  accepted
+not_inlined_cfuncs_Enumerable#any?                            3          7.3    0.0%  accepted
+not_inlined_cfuncs_Array#reverse                              3          7.1    0.0%  accepted
+exit_patchpoint_method_redefined                              3          6.4    0.0%  accepted
+not_inlined_cfuncs_Kernel#to_s                                3          6.3    0.0%  accepted
+not_annotated_cfuncs_Kernel#to_s                              3          6.3    0.0%  accepted
+not_inlined_cfuncs_PG::Connection#send_query                  3          6.3    0.0%  accepted
+not_annotated_cfuncs_PG::Connection#send_query                3          6.3    0.0%  accepted
+not_inlined_cfuncs_Array#pop                                  3          6.2    0.2%  accepted
+not_inlined_cfuncs_Pathname#chop_basename                     3          6.2    0.0%  accepted
+not_annotated_cfuncs_Pathname#chop_basename                   3          6.2    0.0%  accepted
+not_inlined_cfuncs_String#casecmp                             2        118.2    0.0%  
+not_annotated_cfuncs_String#casecmp                           2        118.2    0.0%  
+not_inlined_cfuncs_Time#to_date                               2         48.6    0.0%  
+not_annotated_cfuncs_Time#to_date                             2         48.6    0.0%  
+exit_patchpoint_no_singleton_class                            2         44.3    0.0%  
+not_inlined_cfuncs_String#ord                                 2         39.1    0.0%  
+not_annotated_cfuncs_String#ord                               2         39.1    0.0%  
+not_inlined_cfuncs_Time#plus_without_duration                 2         33.8    0.0%  
+not_annotated_cfuncs_Time#plus_without_duration               2         33.8    0.0%  
+not_inlined_cfuncs_Kernel#instance_variable_defined?          2         29.9    0.0%  
+not_annotated_cfuncs_Kernel#instance_variable_defined?        2         29.9    0.0%  
+not_inlined_cfuncs_Integer#divmod                             2         29.4    0.0%  
+not_annotated_cfuncs_Integer#divmod                           2         29.4    0.0%  
+not_inlined_cfuncs_Date#plus_without_duration                 2         27.8    0.0%  
+not_annotated_cfuncs_Date#plus_without_duration               2         27.8    0.0%  
+not_inlined_cfuncs_Date#year                                  2         24.2    0.0%  
+not_annotated_cfuncs_Date#year                                2         24.2    0.0%  
+not_inlined_cfuncs_Date#day                                   2         23.1    0.0%  
+not_inlined_cfuncs_Date#month                                 2         23.1    0.0%  
+not_inlined_cfuncs_Date#gregorian                             2         23.1    0.0%  
+not_annotated_cfuncs_Date#gregorian                           2         23.1    0.0%  
+not_annotated_cfuncs_Date#day                                 2         23.1    0.0%  
+not_annotated_cfuncs_Date#month                               2         23.1    0.0%  
+not_inlined_cfuncs_Comparable#==                              2         17.9    0.1%  
+not_annotated_cfuncs_Comparable#==                            2         17.9    0.1%  
+not_inlined_cfuncs_Hash#reject!                               2         17.2    0.0%  
+not_annotated_cfuncs_Hash#reject!                             2         17.2    0.0%  
+not_inlined_cfuncs_Integer#<                                  2         16.5    0.0%  
+not_inlined_cfuncs_Kernel#!~                                  2         14.5    0.0%  
+not_annotated_cfuncs_Kernel#!~                                2         14.5    0.0%  
+not_inlined_cfuncs_CGI::EscapeExt#escape                      2         14.2    0.0%  
+not_annotated_cfuncs_CGI::EscapeExt#escape                    2         14.2    0.0%  
+unspecialized_send_def_type_refined                           2         13.6    0.0%  
+not_inlined_cfuncs_String#hash                                2         13.4    0.0%  
+not_annotated_cfuncs_String#hash                              2         13.4    0.0%  
+not_inlined_cfuncs_String#lstrip!                             2         11.9    0.0%  
+not_annotated_cfuncs_String#lstrip!                           2         11.9    0.0%  
+not_inlined_cfuncs_String#delete_suffix                       2         11.8    0.2%  
+not_annotated_cfuncs_String#delete_suffix                     2         11.8    0.2%  
+not_inlined_cfuncs_String#capitalize                          2         11.7    0.0%  
+not_annotated_cfuncs_String#capitalize                        2         11.7    0.0%  
+not_inlined_cfuncs_Hash#slice                                 2         11.5    0.0%  
+not_annotated_cfuncs_Hash#slice                               2         11.5    0.0%  
+not_inlined_cfuncs_PG::Connection#send_query_params           2         11.2    0.0%  
+not_annotated_cfuncs_PG::Connection#send_query_params         2         11.2    0.0%  
+not_inlined_cfuncs_Time#getlocal                              2         10.9    0.0%  
+not_annotated_cfuncs_Time#getlocal                            2         10.9    0.0%  
+not_inlined_cfuncs_Regexp.last_match                          2         10.6    0.0%  
+not_annotated_cfuncs_Regexp.last_match                        2         10.6    0.0%  
+not_inlined_cfuncs_Array#to_ary                               2          9.6    0.0%  
+not_annotated_cfuncs_Array#to_ary                             2          9.6    0.0%  
+not_inlined_cfuncs_ActiveRecord::QueryMethods::JoinValues.new    2          8.6    0.0%  
+not_annotated_cfuncs_ActiveRecord::QueryMethods::JoinValues.new    2          8.6    0.0%  
+not_inlined_cfuncs_Hash#reject                                2          8.4    0.0%  
+not_annotated_cfuncs_Hash#reject                              2          8.4    0.0%  
+not_inlined_cfuncs_Range#===                                  2          7.8    0.0%  
+not_annotated_cfuncs_Range#===                                2          7.8    0.0%  
+not_inlined_cfuncs_Symbol#downcase                            2          7.6    0.1%  
+not_annotated_cfuncs_Symbol#downcase                          2          7.6    0.1%  
+not_inlined_cfuncs_Enumerable#find                            2          7.5    0.0%  
+not_annotated_cfuncs_Enumerable#find                          2          7.5    0.0%  
+not_inlined_cfuncs_Time#localtime                             2          7.2    0.0%  
+not_annotated_cfuncs_Time#localtime                           2          7.2    0.0%  
+not_inlined_cfuncs_String#strip!                              2          7.1    0.0%  
+not_annotated_cfuncs_String#strip!                            2          7.1    0.0%  
+not_inlined_cfuncs_ActiveRecord::QueryMethods::JoinBuckets.new    2          6.7    0.0%  
+not_annotated_cfuncs_ActiveRecord::QueryMethods::JoinBuckets.new    2          6.7    0.0%  
+not_inlined_cfuncs_Set#add                                    2          6.5    0.0%  
+not_annotated_cfuncs_Set#add                                  2          6.5    0.0%  
+not_inlined_cfuncs_Method#call                                2          6.4    0.0%  
+not_annotated_cfuncs_Method#call                              2          6.4    0.0%  
+not_inlined_cfuncs_Enumerator#with_index                      2          5.8    0.0%  
+not_annotated_cfuncs_Enumerator#with_index                    2          5.8    0.0%  
+not_inlined_cfuncs_Date._parse                                2          5.7    0.0%  
+not_annotated_cfuncs_Date._parse                              2          5.7    0.0%  
+not_inlined_cfuncs_Module#<=                                  2          5.3    0.0%  
+not_annotated_cfuncs_Module#<=                                2          5.3    0.0%  
+not_inlined_cfuncs_String#*                                   2          4.7    0.0%  
+not_annotated_cfuncs_String#*                                 2          4.7    0.0%  
+not_inlined_cfuncs_IO::generic_writable#<<                    2          4.4    0.0%  
+not_annotated_cfuncs_IO::generic_writable#<<                  2          4.4    0.0%  
+not_inlined_cfuncs_String#byteslice                           2          4.2    0.0%  
+not_inlined_cfuncs_Integer#div                                2          4.2    0.0%  
+not_annotated_cfuncs_Integer#div                              2          4.2    0.0%  
+not_inlined_cfuncs_Proc#==                                    2          4.1    0.0%  
+not_annotated_cfuncs_Proc#==                                  2          4.1    0.0%  
+not_inlined_cfuncs_String#%                                   2          4.0    0.0%  
+not_inlined_cfuncs_OpenSSL::HMAC#hexdigest                    2          3.8    0.0%  
+not_annotated_cfuncs_OpenSSL::HMAC#hexdigest                  2          3.8    0.0%  
+not_inlined_cfuncs_Enumerable#sort_by                         2          3.8    0.0%  
+not_annotated_cfuncs_Enumerable#sort_by                       2          3.8    0.0%  
+not_inlined_cfuncs_SQLite3::Statement#prepare                 2          3.6    1.1%  
+not_annotated_cfuncs_SQLite3::Statement#prepare               2          3.6    1.1%  
+not_inlined_cfuncs_SQLite3::Statement#close                   2          3.6    1.0%  
+not_annotated_cfuncs_SQLite3::Statement#close                 2          3.6    1.0%  
+not_inlined_cfuncs_Module#ancestors                           2          3.2    0.0%  
+not_annotated_cfuncs_Module#ancestors                         2          3.2    0.0%  
+not_inlined_cfuncs_Array#sort                                 2          3.2    0.3%  
+not_annotated_cfuncs_Array#sort                               2          3.2    0.3%  
+not_inlined_cfuncs_PG::TextDecoder::Array#decode              2          3.1    0.0%  
+not_annotated_cfuncs_PG::TextDecoder::Array#decode            2          3.1    0.0%  
+not_inlined_cfuncs_SQLite3::Statement#column_name             2          2.9    0.3%  
+not_annotated_cfuncs_SQLite3::Statement#column_name           2          2.9    0.3%  
+not_inlined_cfuncs_Integer#to_f                               2          2.9    0.3%  
+not_annotated_cfuncs_Integer#to_f                             2          2.9    0.3%  
+not_inlined_cfuncs_Time#minus_without_duration                2          2.8    0.0%  
+not_annotated_cfuncs_Time#minus_without_duration              2          2.8    0.0%  
+not_inlined_cfuncs_Array#insert                               2          2.6    0.0%  
+not_annotated_cfuncs_Array#insert                             2          2.6    0.0%  
+not_inlined_cfuncs_Hash#initialize_copy                       2          2.0    0.0%  
+not_annotated_cfuncs_Hash#initialize_copy                     2          2.0    0.0%  
+not_inlined_cfuncs_String.try_convert                         1         64.1    0.0%  
+not_annotated_cfuncs_String.try_convert                       1         64.1    0.0%  
+not_inlined_cfuncs_String#partition                           1         59.5    0.0%  
+not_annotated_cfuncs_String#partition                         1         59.5    0.0%  
+getivar_fallback_megamorphic                                  1         58.2    0.0%  
+not_inlined_cfuncs_Thread#thread_variable_get                 1         51.6    0.0%  
+not_annotated_cfuncs_Thread#thread_variable_get               1         51.6    0.0%  
+not_inlined_cfuncs_Symbol#match?                              1         50.2    0.0%  
+not_annotated_cfuncs_Symbol#match?                            1         50.2    0.0%  
+exit_patchpoint_stable_constant_names                         1         46.5    0.0%  
+not_inlined_cfuncs_Array#slice!                               1         31.4    0.0%  
+not_annotated_cfuncs_Array#slice!                             1         31.4    0.0%  
+not_inlined_cfuncs_Enumerable#all?                            1         31.3    0.0%  
+not_annotated_cfuncs_Enumerable#all?                          1         31.3    0.0%  
+not_inlined_cfuncs_String#delete_prefix!                      1         29.2    0.0%  
+not_inlined_cfuncs_String#delete_suffix!                      1         29.2    0.0%  
+not_inlined_cfuncs_String#squeeze!                            1         29.2    0.0%  
+not_annotated_cfuncs_String#delete_prefix!                    1         29.2    0.0%  
+not_annotated_cfuncs_String#squeeze!                          1         29.2    0.0%  
+not_annotated_cfuncs_String#delete_suffix!                    1         29.2    0.0%  
+not_inlined_cfuncs_String#tr_s!                               1         28.8    0.0%  
+not_annotated_cfuncs_String#tr_s!                             1         28.8    0.0%  
+not_inlined_cfuncs_JSON.dump                                  1         28.3    0.0%  
+not_annotated_cfuncs_JSON.dump                                1         28.3    0.0%  
+not_inlined_cfuncs_PG::Connection#escape                      1         13.7    0.0%  
+not_annotated_cfuncs_PG::Connection#escape                    1         13.7    0.0%  
+not_inlined_cfuncs_Kernel#<=>                                 1         13.1    0.0%  
+not_annotated_cfuncs_Kernel#<=>                               1         13.1    0.0%  
+not_inlined_cfuncs_Time#to_f                                  1         11.0    0.0%  
+not_annotated_cfuncs_Time#to_f                                1         11.0    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::Node#children             1         10.0    0.0%  
+not_inlined_cfuncs_Nokogiri::XML::Node#children               1          9.0    0.0%  
+not_inlined_cfuncs_JSON.parse                                 1          8.5    0.0%  
+not_annotated_cfuncs_JSON.parse                               1          8.5    0.0%  
+not_inlined_cfuncs_Time#wday                                  1          8.1    0.0%  
+not_annotated_cfuncs_Time#wday                                1          8.1    0.0%  
+not_inlined_cfuncs_Date#compare_without_coercion              1          8.1    0.0%  
+not_annotated_cfuncs_Date#compare_without_coercion            1          8.1    0.0%  
+not_inlined_cfuncs_Date#iso8601                               1          7.6    0.0%  
+not_annotated_cfuncs_Date#iso8601                             1          7.6    0.0%  
+not_inlined_cfuncs_Array#hash                                 1          7.4    0.0%  
+not_annotated_cfuncs_Array#hash                               1          7.4    0.0%  
+not_inlined_cfuncs_Psych::Emitter#scalar                      1          7.3    0.0%  
+not_annotated_cfuncs_Psych::Emitter#scalar                    1          7.3    0.0%  
+not_inlined_cfuncs_Oj::Rails::Encoder#encode                  1          7.2    0.0%  
+not_annotated_cfuncs_Oj::Rails::Encoder#encode                1          7.2    0.0%  
+not_inlined_cfuncs_Time#mon                                   1          6.6    0.0%  
+not_annotated_cfuncs_Time#mon                                 1          6.6    0.0%  
+not_inlined_cfuncs_BasicSocket#__read_nonblock                1          6.2    0.0%  
+not_annotated_cfuncs_BasicSocket#__read_nonblock              1          6.2    0.0%  
+not_inlined_cfuncs_IO#to_io                                   1          6.1    0.0%  
+not_annotated_cfuncs_IO#to_io                                 1          6.1    0.0%  
+not_inlined_cfuncs_OpenSSL::Cipher#encrypt                    1          5.9    0.0%  
+not_inlined_cfuncs_OpenSSL::Cipher#auth_tag                   1          5.9    0.0%  
+not_inlined_cfuncs_OpenSSL::Random.random_bytes               1          5.9    0.0%  
+not_annotated_cfuncs_OpenSSL::Random.random_bytes             1          5.9    0.0%  
+not_annotated_cfuncs_OpenSSL::Cipher#encrypt                  1          5.9    0.0%  
+not_annotated_cfuncs_OpenSSL::Cipher#auth_tag                 1          5.9    0.0%  
+not_inlined_cfuncs_OpenSSL::Cipher#decrypt                    1          5.9    0.1%  
+not_inlined_cfuncs_OpenSSL::Cipher#auth_tag=                  1          5.9    0.1%  
+not_annotated_cfuncs_OpenSSL::Cipher#decrypt                  1          5.9    0.1%  
+not_annotated_cfuncs_OpenSSL::Cipher#auth_tag=                1          5.9    0.1%  
+not_inlined_cfuncs_Draper::Decorator.decorate                 1          5.8    0.0%  
+not_annotated_cfuncs_Draper::Decorator.decorate               1          5.8    0.0%  
+not_inlined_cfuncs_Enumerable#grep_v                          1          5.7    0.0%  
+not_annotated_cfuncs_Enumerable#grep_v                        1          5.7    0.0%  
+not_inlined_cfuncs_Set#subtract                               1          5.4    0.0%  
+not_annotated_cfuncs_Set#subtract                             1          5.4    0.0%  
+not_inlined_cfuncs_String#ljust                               1          5.3    0.0%  
+not_annotated_cfuncs_String#ljust                             1          5.3    0.0%  
+not_inlined_cfuncs_Nokogiri::XML::DocumentFragment.native_new    1          5.3    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::DocumentFragment.native_new    1          5.3    0.0%  
+not_annotated_cfuncs_Kernel#extend                            1          5.3    0.0%  
+not_inlined_cfuncs_Digest::Instance#hexdigest                 1          5.2    0.0%  
+not_annotated_cfuncs_Digest::Instance#hexdigest               1          5.2    0.0%  
+not_inlined_cfuncs_ActiveModel::AttributeMethods#respond_to_without_attributes?    1          4.8    0.0%  
+not_inlined_cfuncs_Thread#thread_variable_set                 1          4.6    0.0%  
+not_annotated_cfuncs_Thread#thread_variable_set               1          4.6    0.0%  
+not_inlined_cfuncs_Kernel#__method__                          1          4.3    0.0%  
+not_annotated_cfuncs_Kernel#__method__                        1          4.3    0.0%  
+not_inlined_cfuncs_Time#hash                                  1          4.2    0.0%  
+not_annotated_cfuncs_Time#hash                                1          4.2    0.0%  
+not_inlined_cfuncs_PG::Connection.unescape_bytea              1          4.2    0.0%  
+not_annotated_cfuncs_PG::Connection.unescape_bytea            1          4.2    0.0%  
+not_inlined_cfuncs_Comparable#>                               1          4.0    0.0%  
+not_annotated_cfuncs_Comparable#>                             1          4.0    0.0%  
+not_inlined_cfuncs_Module#private_method_defined?             1          3.8    0.0%  
+not_annotated_cfuncs_Module#private_method_defined?           1          3.8    0.0%  
+not_inlined_cfuncs_Kernel#kind_of?                            1          3.7    0.0%  
+not_inlined_cfuncs_Module#<                                   1          3.5    0.0%  
+not_annotated_cfuncs_Module#<                                 1          3.5    0.0%  
+not_inlined_cfuncs_Proc#arity                                 1          3.4    0.0%  
+not_annotated_cfuncs_Proc#arity                               1          3.4    0.0%  
+exit_guard_less_failure                                       1          3.4    0.0%  
+not_inlined_cfuncs_Thread#status                              1          3.3    0.3%  
+not_annotated_cfuncs_Thread#status                            1          3.3    0.3%  
+not_inlined_cfuncs_StringIO#flush                             1          3.3    0.0%  
+not_annotated_cfuncs_StringIO#flush                           1          3.3    0.0%  
+not_inlined_cfuncs_Module#to_s                                1          3.3    0.0%  
+not_annotated_cfuncs_Module#to_s                              1          3.3    0.0%  
+not_inlined_cfuncs_Nokogiri::XML::XPathContext#evaluate       1          3.2    0.0%  
+not_inlined_cfuncs_Nokogiri::XML::Document#root               1          3.2    0.0%  
+not_inlined_cfuncs_Nokogiri::XML::XPathContext.new            1          3.2    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::Document#root             1          3.2    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::XPathContext.new          1          3.2    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::XPathContext#evaluate     1          3.2    0.0%  
+not_inlined_cfuncs_BasicSocket#__write_nonblock               1          3.2    0.0%  
+not_annotated_cfuncs_BasicSocket#__write_nonblock             1          3.2    0.0%  
+not_inlined_cfuncs_IO#closed?                                 1          3.2    0.0%  
+not_annotated_cfuncs_IO#closed?                               1          3.2    0.0%  
+not_inlined_cfuncs_Date#>>                                    1          3.2    0.0%  
+not_annotated_cfuncs_Date#>>                                  1          3.2    0.0%  
+not_inlined_cfuncs_Enumerable#reduce                          1          3.1    0.0%  
+not_annotated_cfuncs_Enumerable#reduce                        1          3.1    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::NodeSet#+                 1          3.0    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::Node#document             1          3.0    0.0%  
+not_inlined_cfuncs_Kernel#initialize_dup                      1          2.9    0.0%  
+not_annotated_cfuncs_Kernel#initialize_dup                    1          2.9    0.0%  
+not_inlined_cfuncs_Digest::Class.digest                       1          2.9    0.9%  
+not_annotated_cfuncs_Digest::Class.digest                     1          2.9    0.9%  
+not_inlined_cfuncs_Comparable#<=                              1          2.9    0.0%  
+not_annotated_cfuncs_Comparable#<=                            1          2.9    0.0%  
+not_inlined_cfuncs_IO#wait_readable                           1          2.9    0.0%  
+not_annotated_cfuncs_IO#wait_readable                         1          2.9    0.0%  
+not_inlined_cfuncs_Nokogiri::HTML4::Document.new              1          2.8    0.0%  
+not_inlined_cfuncs_Nokogiri::XML::Document#encoding=          1          2.8    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::Document#encoding=        1          2.8    0.0%  
+not_annotated_cfuncs_Nokogiri::HTML4::Document.new            1          2.8    0.0%  
+not_inlined_cfuncs_Date#to_date                               1          2.8    0.0%  
+not_inlined_cfuncs_Regexp#source                              1          2.8    0.0%  
+not_annotated_cfuncs_Date#to_date                             1          2.8    0.0%  
+not_annotated_cfuncs_Regexp#source                            1          2.8    0.0%  
+not_inlined_cfuncs_OpenSSL::Digest#initialize                 1          2.8    0.0%  
+not_annotated_cfuncs_OpenSSL::Digest#initialize               1          2.8    0.0%  
+not_inlined_cfuncs_Hash#dig                                   1          2.7    0.2%  
+not_annotated_cfuncs_Hash#dig                                 1          2.7    0.2%  
+not_inlined_cfuncs_Float#<=                                   1          2.7    0.0%  
+not_annotated_cfuncs_Float#<=                                 1          2.7    0.0%  
+not_inlined_cfuncs_Time#zone                                  1          2.6    0.0%  
+not_annotated_cfuncs_Time#zone                                1          2.6    0.0%  
+not_inlined_cfuncs_String#capitalize!                         1          2.6    0.0%  
+not_annotated_cfuncs_String#capitalize!                       1          2.6    0.0%  
+not_inlined_cfuncs_Symbol#[]                                  1          2.6    0.0%  
+not_annotated_cfuncs_Symbol#[]                                1          2.6    0.0%  
+not_inlined_cfuncs_Set#===                                    1          2.6    0.0%  
+not_annotated_cfuncs_Set#===                                  1          2.6    0.0%  
+not_inlined_cfuncs_String#to_str                              1          2.6    0.0%  
+not_inlined_cfuncs_SQLite3::Database#changes                  1          2.6    0.4%  
+not_annotated_cfuncs_SQLite3::Database#changes                1          2.6    0.4%  
+not_inlined_cfuncs_String#[]=                                 1          2.6    0.0%  
+not_annotated_cfuncs_String#[]=                               1          2.6    0.0%  
+not_inlined_cfuncs_Class#subclasses                           1          2.5    0.0%  
+not_annotated_cfuncs_Class#subclasses                         1          2.5    0.0%  
+not_inlined_cfuncs_UnboundMethod#bind_call                    1          2.5    0.0%  
+not_inlined_cfuncs_Nokogiri::XML::Node#add_child_node         1          2.5    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::Node#add_child_node       1          2.5    0.0%  
+not_annotated_cfuncs_UnboundMethod#bind_call                  1          2.5    0.0%  
+not_inlined_cfuncs_Array#max                                  1          2.5    0.0%  
+not_annotated_cfuncs_Array#max                                1          2.5    0.0%  
+not_inlined_cfuncs_Hash#compact!                              1          2.4    0.0%  
+not_annotated_cfuncs_Hash#compact!                            1          2.4    0.0%  
+not_inlined_cfuncs_Enumerable#each_slice                      1          2.4    0.0%  
+not_inlined_cfuncs_Enumerator#each                            1          2.4    0.0%  
+not_annotated_cfuncs_Enumerator#each                          1          2.4    0.0%  
+not_annotated_cfuncs_Enumerable#each_slice                    1          2.4    0.0%  
+not_inlined_cfuncs_Range#to_a                                 1          2.4    0.0%  
+not_annotated_cfuncs_Range#to_a                               1          2.4    0.0%  
+not_inlined_cfuncs_Float#<=>                                  1          2.3    0.0%  
+not_annotated_cfuncs_Float#<=>                                1          2.3    0.0%  
+not_inlined_cfuncs_Redcarpet::Markdown#render                 1          2.1    0.0%  
+not_annotated_cfuncs_Redcarpet::Markdown#render               1          2.1    0.0%  
+unspecialized_send_def_type_bmethod                           1          2.1    0.0%  
+not_inlined_cfuncs_Enumerable#partition                       1          2.1    0.0%  
+not_annotated_cfuncs_Enumerable#partition                     1          2.1    0.0%  
+not_inlined_cfuncs_Array#rindex                               1          2.0    0.0%  
+not_inlined_cfuncs_Array#take                                 1          2.0    0.0%  
+not_annotated_cfuncs_Array#rindex                             1          2.0    0.0%  
+not_annotated_cfuncs_Array#take                               1          2.0    0.0%  
+not_inlined_cfuncs_Hash#default_proc=                         1          2.0    0.0%  
+not_inlined_cfuncs_Integer#===                                1          2.0    0.0%  
+not_annotated_cfuncs_Hash#default_proc=                       1          2.0    0.0%  
+not_inlined_cfuncs_Array#sum                                  1          1.9    0.0%  
+not_annotated_cfuncs_Array#sum                                1          1.9    0.0%  
+not_inlined_cfuncs_Hash#transform_values!                     1          1.8    0.0%  
+not_annotated_cfuncs_Hash#transform_values!                   1          1.8    0.0%  
+not_inlined_cfuncs_Regexp#casefold?                           1          1.8    0.0%  
+not_annotated_cfuncs_Regexp#casefold?                         1          1.8    0.0%  
+not_inlined_cfuncs_File.path                                  1          1.8    0.0%  
+not_annotated_cfuncs_File.path                                1          1.8    0.0%  
+not_inlined_cfuncs_Exception#message                          1          1.7    0.0%  
+not_annotated_cfuncs_Exception#message                        1          1.7    0.0%  
+not_inlined_cfuncs_SQLite3::Statement#column_decltype_downcased    1          1.6    0.6%  
+not_annotated_cfuncs_SQLite3::Statement#column_decltype_downcased    1          1.6    0.6%  
+not_inlined_cfuncs_Set#+                                      1          1.6    0.0%  
+not_inlined_cfuncs_Set#to_a                                   1          1.6    0.0%  
+not_annotated_cfuncs_Set#to_a                                 1          1.6    0.0%  
+not_annotated_cfuncs_Set#+                                    1          1.6    0.0%  
+not_inlined_cfuncs_Integer#remainder                          1          1.6    0.0%  
+not_inlined_cfuncs_Integer#to_r                               1          1.6    0.0%  
+not_inlined_cfuncs_Time::tm#utc_offset                        1          1.6    0.0%  
+not_inlined_cfuncs_Time::tm#subsec                            1          1.6    0.0%  
+not_inlined_cfuncs_Time::tm#to_i                              1          1.6    0.0%  
+not_annotated_cfuncs_Time::tm#utc_offset                      1          1.6    0.0%  
+not_annotated_cfuncs_Time::tm#subsec                          1          1.6    0.0%  
+not_annotated_cfuncs_Time::tm#to_i                            1          1.6    0.0%  
+not_annotated_cfuncs_Integer#to_r                             1          1.6    0.0%  
+not_annotated_cfuncs_Integer#remainder                        1          1.6    0.0%  
+not_inlined_cfuncs_Time.local                                 1          1.6    0.0%  
+not_annotated_cfuncs_Time.local                               1          1.6    0.0%  
+not_inlined_cfuncs_String#byteindex                           1          1.6    0.0%  
+not_annotated_cfuncs_String#byteindex                         1          1.6    0.0%  
+not_inlined_cfuncs_Kernel#BigDecimal                          1          1.5    0.0%  
+not_annotated_cfuncs_Kernel#BigDecimal                        1          1.5    0.0%  
+not_inlined_cfuncs_Set#add?                                   1          1.5    0.0%  
+not_annotated_cfuncs_Set#add?                                 1          1.5    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::NodeSet#to_a              1          1.5    0.0%  
+not_inlined_cfuncs_Zlib.deflate                               1          1.4    0.0%  
+not_annotated_cfuncs_Zlib.deflate                             1          1.4    0.0%  
+not_inlined_cfuncs_Float#floor                                1          1.4    0.7%  
+not_annotated_cfuncs_Float#floor                              1          1.4    0.7%  
+not_inlined_cfuncs_Date#strftime                              1          1.4    0.0%  
+not_annotated_cfuncs_Date#strftime                            1          1.4    0.0%  
+not_inlined_cfuncs_Range#exclude_end?                         1          1.3    0.0%  
+not_annotated_cfuncs_Range#exclude_end?                       1          1.3    0.0%  
+not_inlined_cfuncs_Float#to_s                                 1          1.3    0.0%  
+not_annotated_cfuncs_Float#to_s                               1          1.3    0.0%  
+not_inlined_cfuncs_SQLite3::Statement#column_decltype         1          1.3    0.0%  
+not_annotated_cfuncs_SQLite3::Statement#column_decltype       1          1.3    0.0%  
+not_inlined_cfuncs_ActiveSupport::SafeBuffer#original_concat    1          1.2    0.0%  
+not_annotated_cfuncs_ActiveSupport::SafeBuffer#original_concat    1          1.2    0.0%  
+not_inlined_cfuncs_Enumerable#reject                          1          1.2    0.0%  
+not_annotated_cfuncs_Enumerable#reject                        1          1.2    0.0%  
+not_inlined_cfuncs_Enumerable#to_set                          1          1.1    0.0%  
+not_annotated_cfuncs_Enumerable#to_set                        1          1.1    0.0%  
+not_inlined_cfuncs_String#eql?                                1          1.0    0.0%  
+not_annotated_cfuncs_String#eql?                              1          1.0    0.0%  
+not_annotated_cfuncs_Nokogiri::XML::Node#name                 1          1.0    0.0%  

@@ -116,7 +116,7 @@ when "traces"
   raise "traces needs two directories" unless dirs.size == 2
   norm = lambda do |site|
     site.sub(%r{/\S*/bundler/gems/rails-\h+/}, "RAILS/").sub(%r{/\S*/gems/[^/ ]+/gems/}, "GEM/")
-      .sub(%r{/\S*/\.corpus/censusf1-[^/]+/}, "APP/")
+      .sub(%r{/\S*/\.corpus/census[a-z0-9]*-[^/]+/}, "APP/")
   end
   runs = dirs.map do |dir|
     Dir[File.join(dir, "*.tsv")].each_with_object(Hash.new { |h, k| h[k] = Hash.new(0) }) do |path, acc|
