@@ -6,7 +6,7 @@ kind: fix
 area: indexing, mixins
 reviewer:
 branch: index-dynamic-mixin-arguments
-head: "c8088192e3"
+head: "d6e843fc5c"
 base: main
 built_on: "c7d71c99fc"
 tracker: []
@@ -19,7 +19,7 @@ rank: 2
 risky: false
 state: built
 pr:
-note: "Round 4 (in progress): Astra found 33a112685f removes only repeated diagnostics (24 of 504 receiver cases) with the corpus unchanged, but its two helper doc comments restated the predicate; c8088192e3 deletes them, nothing else. Round 3: changes (singleton_class wrapper). 33a112685f stops method_receiver from recursing through singleton_class onto a dynamic constant path (helper is_dynamic_constant_path, both backends), regression covers one and two wrappers. Needs round 4. Round 2 (2026-11-30): e546aa5310 is stacked on RDX8 and skips revisiting a constant-path receiver in both the default call visitor and index_method_reference_for_call (Astra's trial covered only the first; include self.class::M.new duplicated through the second), with one test asserting both; message and body replaced. Needs a round-3 pass. Found by the 2026-11-30 rubydex census (Lobsters FullTextSearch[:comment] reported dead). Dynamic superclasses already reference their receiver constant; this visits the whole mixin argument. Merge-tree clean with #1091, #837, #1088, #1102, #1074, RDX3, RDX4, RDX6, RDX8; conflicts only with #937 (already conflicts with main)."
+note: "Round 4: Astra approves c8088192e3; thermos-sol changes (the same duplicate through &&, ||, call &&=/||=/op= and multi-write call targets). d6e843fc5c adds the constant-path guard at those fallbacks in both backends; each guard fails the regression on its backend when removed. Needs round 5. Round 4 (in progress): Astra found 33a112685f removes only repeated diagnostics (24 of 504 receiver cases) with the corpus unchanged, but its two helper doc comments restated the predicate; c8088192e3 deletes them, nothing else. Round 3: changes (singleton_class wrapper). 33a112685f stops method_receiver from recursing through singleton_class onto a dynamic constant path (helper is_dynamic_constant_path, both backends), regression covers one and two wrappers. Needs round 4. Round 2 (2026-11-30): e546aa5310 is stacked on RDX8 and skips revisiting a constant-path receiver in both the default call visitor and index_method_reference_for_call (Astra's trial covered only the first; include self.class::M.new duplicated through the second), with one test asserting both; message and body replaced. Needs a round-3 pass. Found by the 2026-11-30 rubydex census (Lobsters FullTextSearch[:comment] reported dead). Dynamic superclasses already reference their receiver constant; this visits the whole mixin argument. Merge-tree clean with #1091, #837, #1088, #1102, #1074, RDX3, RDX4, RDX6, RDX8; conflicts only with #937 (already conflicts with main)."
 ownership: {date: 2026-11-30, checked: ["open PRs naming index_references_inside_dynamic_mixin_arguments that change rust/rubydex/src/indexing/ruby_indexer.rs, rust/rubydex/src/indexing/ruby_indexer_tests.rs, rust/rubydex/src/operation/ruby_builder.rs"], hits: []}
 passes:
   - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "457c05adda", date: 2026-11-30, verdict: changes, open: "include Module.new { include A::B } newly renamed to include Renamed (needs RDX8 first); include factory::Mixin.build emits two identical DynamicConstantReference diagnostics; fix shared receiver handling; body/message overlook self handling"}
@@ -27,15 +27,16 @@ passes:
   - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "e546aa5310", date: 2026-11-30, verdict: changes, open: "include factory::Mixin.singleton_class.build still emits two identical DynamicConstantReference (three with two wrappers): method_receiver recurses through singleton_class, then the fallback revisits; body and commit approved; rename of Module.new { include A::B } keeps qualifiers"}
   - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "e546aa5310", date: 2026-11-30, verdict: changes, open: "same singleton_class repro, 18 of 504 receiver cases per backend; the helper guard itself checks out; body wording approved"}
   - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "c8088192e3", date: 2026-11-30, verdict: approve, open: "head and body; only the two doc comments differ from 33a112685f; 24/504 receiver cases lose only duplicate diagnostics, 306-case matrix and 1,441-file corpus unchanged; 417/1845 at seeds 11284, 34450, 31348 (our 1843 at seed 31348 not reproduced, cause unknown)"}
+  - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "c8088192e3", date: 2026-11-30, verdict: changes, open: "singleton_class fix works; include(factory::Mixin && Features), ||, &&=, ||=, +=, multi-write targets still emit two identical DynamicConstantReference; body, message and comments approved; 1843 vs 1845 is MCP retry timing, not our change; corpus unchanged from e546aa5310"}
 ---
 
 # Index the expressions in dynamic mixin arguments
 
-Stacked on #1116, which should merge first; only the last commit (`c8088192e3`) is new here.
+Stacked on #1116, which should merge first; only the last commit (`d6e843fc5c`) is new here.
 
 Calls such as `include Searchable[:title]` and `include Rails.application.routes.url_helpers` were reported as dynamic mixins without visiting their argument expressions. Constants and methods used only there could therefore be missing from the index, and a module could look unused.
 
-This visits those argument expressions in both indexing backends while keeping the dynamic-mixin diagnostic. Constant paths with a dynamic parent, such as `include foo::Bar`, remain unvisited to avoid repeating the constant-path diagnostic. For the same reason, a call receiver like `factory::Mixin` in `factory::Mixin.build` is no longer visited a second time after its constant reference was attempted, which reported the same diagnostic twice.
+This visits those argument expressions in both indexing backends while keeping the dynamic-mixin diagnostic. Constant paths with a dynamic parent, such as `include foo::Bar`, remain unvisited to avoid repeating the constant-path diagnostic. For the same reason, a constant path like `factory::Mixin` used as the receiver of a call, `&&`, `||`, a compound assignment or a multiple-assignment target is no longer visited a second time after its constant reference was attempted, also through `singleton_class`, which reported the same diagnostic twice.
 
 ## For Thomas
 
