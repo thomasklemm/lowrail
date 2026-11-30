@@ -10,6 +10,10 @@ two of three. The two cheaper guards the coordinator asked for next (a check on 
 as the test) are exact too and both cost more than the candidate. Queue item [HM6](../../pr-queue/items/HM6.md) is
 held for the coordinator's and Thomas's call.
 
+**Decision (coordinator, 2026-11-30): open the candidate and state the cost in the body in proportion.** The item is
+in review with thermos-sol and Astra on head `83aa1ae250` and the body in the queue item; it opens only with both
+approvals. The body's example was also run against the 6.0.0 tag (`false`, `nil`).
+
 ## The bug
 
 Since 671 (`32fdb4f25f` on master) `_method_name_and_suffix` and `_method_suffix` find the suffix from the name's last
