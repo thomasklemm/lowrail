@@ -26,17 +26,19 @@ passes: []
 
 # Symbolize cookie options once in signed and encrypted jars
 
-While profiling a few Rails apps, cookie writes showed `symbolize_keys!` running more than once on the same options. A signed, encrypted or permanent jar symbolizes the options in `[]=` and then assigns them to its parent jar, whose `[]=` symbolizes them again, so `cookies.permanent.signed` does it three times. The cookie session store writes the session through the encrypted jar, with about ten options, on every request that changes the session.
+While profiling a few Rails apps, cookie writes showed `symbolize_keys!` running more than once on the same options. A signed, encrypted or permanent jar symbolizes the options in `[]=` and then assigns them to its parent jar, whose `[]=` symbolizes them again, so `cookies.permanent.signed` does it three times. The cookie session store writes the session through the encrypted jar, with its session options merged in, on every request that changes the session.
 
 This moves what `CookieJar#[]=` does after symbolizing into `set_cookie`, which the chained jars call with their already symbolized options. `[]=` on every jar still symbolizes the caller's Hash in place, as before.
 
-Objects and Callgrind instructions per cookie write, Ruby 4.0.10, no JIT:
+Callgrind instructions per cookie write on a fresh request, Ruby 4.0.10, no JIT:
 
 | | main | this change |
 |---|---:|---:|
-| session cookie (encrypted) | 79 objects, 228,912 | 77 objects, 209,698 |
-| `cookies.signed[]=` with options | 122 objects, 305,164 | 120 objects, 298,881 |
-| `cookies.permanent.signed[]=` | 73 objects, 216,354 | 69 objects, 208,507 |
+| session cookie (encrypted) | 228,912 | 209,698 |
+| `cookies.signed[]=` with options | 305,165 | 298,882 |
+| `cookies.permanent.signed[]=` | 216,354 | 208,507 |
+
+Each write allocates 2 objects fewer, and `cookies.permanent.signed[]=` 4 fewer. With YJIT on Ruby 4.0.10 and ZJIT on Ruby master the instruction counts fall by a similar share.
 
 ## For Thomas
 
