@@ -6,7 +6,7 @@ kind: perf
 area: Rack::Utils.escape/unescape, QueryParser#unescape
 reviewer: jeremyevans
 branch: thomasklemm/unescape-cgi
-head: "6bd22a1f5c"
+head: "e348e55276"
 base: main
 built_on: "b432304e"
 depends_on: []
@@ -19,6 +19,15 @@ risky: false
 state: ready
 pr: 2557
 note: >-
+  2026-11-30 (jeremyevans, https://github.com/rack/rack/pull/2557#discussion_r4743876317: declined the delegation,
+  asked for `Rack.private_constant :Unescape`): third commit amended with `private_constant :Unescape` after the
+  module in lib/rack/unescape.rb and "a private Rack::Unescape module" in the message (rebuilt with commit-tree, no
+  trailers); head e348e55276, pushed with --force-with-lease from 6bd22a1f5c (requested change). Suite 4.0.7 1317
+  runs 0 failures; rubocop clean. thermos-sol approve (136/136 load-order scenarios on 2.7.3 and 4.0.7, suites 2.7.3
+  1315 and 4.0.7 1317 green) and Astra approve (7 load orders on both Rubies, differential vs 6bd22a1f identical);
+  both noted an optional pre-existing message nit ("still works, including"), not applied. Reply "Done in e348e55."
+  posted https://github.com/rack/rack/pull/2557#discussion_r4744211309. Fork branch unescape-cgi-10 (delegation)
+  is obsolete. Test External red on 3.3/3.4/4.0 is sinatra's CommonMarkerTest, also red on rack main today.
   2026-11-30 (delegation offered): measured on a1.xxlarge, Ruby master 0d399335b7 with ZJIT (bench/upstream/rk3/delegate,
   Lowrail 617cd0a5): fork branch unescape-cgi-10 at 2efc77de on 6bd22a1f; delegation vs PR instructions +3.2%/+2.5%
   interpreter, +0.6%/+0.5% YJIT, +0.4%/+0.5% ZJIT (Utils.unescape/parse_cookies_header), wall +4.9%/+2.2% interpreter,
