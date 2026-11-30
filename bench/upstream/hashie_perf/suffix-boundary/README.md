@@ -8,6 +8,13 @@ three of hashie's Perf jobs, settled against A/A reruns; otherwise stop and repo
 `23d9a8e7cf`, after thermos-sol ([thermos-sol/README.md](thermos-sol/README.md)) and Astra
 ([astra/README.md](astra/README.md)) approved the exact head and body. What follows is the record up to that point.
 
+**Upstream Perf run on the pull request (run 46383456896, one attempt): all three Duel jobs passed.**
+`respond_to?` read 1.032 [1.020, 1.042] under the interpreter and 1.033 [1.025, 1.042] under ZJIT, both "same".
+Under YJIT it read 1.063 [1.058, 1.068] (slower), then 1.047, 1.048, 1.051 and 1.047 (unsettled), which did not fail
+the job. The three other suffix-call benchmarks read 1.017 to 1.037, all "same"; 45 benchmarks, 0 regressed. The
+measurement lines are in [duel-upstream/](duel-upstream/), the job logs in `duel-upstream/logs.tar.gz`. One attempt
+does not take back the body's sentence about the ZJIT job: on the fork it failed in two of three.
+
 **Result before opening: the fix is exact, and no variant passed all three Perf jobs.** The candidate
 (`ascii_only? || end_with?`) is green under the interpreter and YJIT in three attempts of three and red under ZJIT in
 two of three. The two cheaper guards the coordinator asked for next (a check on the name's encoding, and `end_with?`
