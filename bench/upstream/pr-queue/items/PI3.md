@@ -16,7 +16,7 @@ rank: 7
 risky: false
 state: held
 pr:
-note: "Coordinator agreed to hold under the two-round rule; keep fork branch, no further design investigation. Fresh main comparison: 2 -> 1 objects, 3,199 -> 2,794 Ir/call, A/A about 0.0001%. Anonymous forwarding loses the keyword snapshot during to_str/respond_to? and changes Hash-subclass empty? effects; the proposed body below is rejected, not ready to post. Evidence: docs/upstream/app-suites.md, Queue skeptic refresh."
+note: "2026-11-30 (census 14, docs/upstream/rails-main-census-2026-11-30.md): DROP. Object#try is 0.002% mean across 71 workloads; public-API differences blocked it. Coordinator agreed to hold under the two-round rule; keep fork branch, no further design investigation. Fresh main comparison: 2 -> 1 objects, 3,199 -> 2,794 Ir/call, A/A about 0.0001%. Anonymous forwarding loses the keyword snapshot during to_str/respond_to? and changes Hash-subclass empty? effects; the proposed body below is rejected, not ready to post. Evidence: docs/upstream/app-suites.md, Queue skeptic refresh."
 passes:
   - {reviewer: sol, head: "1e3539559d", date: 2026-11-05, verdict: changes, open: identical behaviour with keywords and a block; applied in fb8a273532}
   - {reviewer: skeptic, head: "fb8a27353222a2ea6ba9533ca8c5bfc9a33de564", date: 2026-11-05, verdict: changes, open: "Reproduced on main+patch: method-name to_str mutates caller keywords, target sees before on main but after on head; Hash-subclass empty? raising gives RangeError on main but TypeError on head, clearing itself gives ArgumentError on main but TypeError on head. Held under two-round rule. Fixed-heap/A/A gain is real but not exact."}

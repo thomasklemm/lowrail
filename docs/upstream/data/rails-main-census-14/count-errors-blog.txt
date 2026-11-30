@@ -1,0 +1,13 @@
+# bench/upstream/census14/count_errors.rb blog invalid, Ruby 4.0.10, main 439aad5ac9, per request (10 requests after 5 warmup)
+== blog POST article invalid (422)
+   101.0  :translate_defaults
+    77.0  [:translate, "base.rb:155"]
+    66.0  [:thrown_miss, 155]
+    14.0  [:translate, "translation.rb:85"]
+    11.0  [:translate, "naming.rb:223"]
+    10.0  :message
+    10.0  :generate_message
+    10.0  [:translate, "error.rb:95"]
+    10.0  [:thrown_miss, 95]
+    10.0  [:translate, "error.rb:109"]
+     2.0  :full_message

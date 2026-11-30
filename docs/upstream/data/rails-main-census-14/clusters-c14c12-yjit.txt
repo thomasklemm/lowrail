@@ -1,0 +1,24 @@
+# c14c12 yjit: 37 workloads; cluster self Ir as % of each workload
+query cache key hashing                  mean  1.608%  reach 34/37 (8 apps)  >=1%: 29  max  3.630% casa GET dashboard  score 1.478
+IsolatedExecutionState reads             mean  0.800%  reach 35/37 (8 apps)  >=1%: 10  max  2.049% blog PATCH article.json  score 0.757
+AR connection lookup                     mean  0.506%  reach 34/37 (8 apps)  >=1%:  4  max  1.423% casa PATCH casa case.json  score 0.465
+InheritableOptions parent reads (OO1)    mean  0.747%  reach 33/37 (8 apps)  >=1%: 11  max  2.454% writebook POST search  score 0.667
+filtered parameters                      mean  0.909%  reach 34/37 (8 apps)  >=1%: 10  max  6.579% hackatime PATCH display name (Inertia redirect)  score 0.835
+notifications fan-out                    mean  1.180%  reach 35/37 (8 apps)  >=1%: 17  max  3.011% codetriage perform SendSingleTriageEmailJob  score 1.116
+CSRF token masking                       mean  0.748%  reach 26/37 (7 apps)  >=1%: 14  max  3.036% blog GET article  score 0.526
+tag attribute building (TO1)             mean  1.685%  reach 19/37 (7 apps)  >=1%: 15  max 11.329% blog GET article  score 0.865
+tag escaping super (TE1)                 mean  0.246%  reach 16/37 (6 apps)  >=1%:  2  max  1.374% blog GET article  score 0.106
+env_config merge (build_request)         mean  0.242%  reach 28/37 (8 apps)  >=1%:  1  max  1.189% blog GET article.json  score 0.183
+inertia_rails config (Hash#extract!)     mean  1.024%  reach 19/37 (4 apps)  >=1%: 14  max  4.203% hackatime GET leaderboard entries (deferred)  score 0.526
+cache_quoted_name                        mean  0.010%  reach  0/37 (0 apps)  >=1%:  0  max  0.047% hackatime GET dashboard stats (deferred)  score 0.000
+form builder Tags (FH2)                  mean  0.050%  reach  2/37 (1 apps)  >=1%:  1  max  1.182% blog GET article  score 0.003
+label translation (LBL1)                 mean  0.877%  reach  6/37 (4 apps)  >=1%:  3  max 22.654% blog POST article invalid (422)  score 0.142
+dirty tracking (DT1)                     mean  0.282%  reach 14/37 (8 apps)  >=1%:  4  max  1.934% casa PATCH casa case.json  score 0.107
+TimeWithZone/TZInfo (TWZ1)               mean  0.470%  reach 18/37 (8 apps)  >=1%:  2  max  5.426% hackatime GET dashboard stats (deferred)  score 0.228
+MessageEncryptor (MK1)                   mean  0.655%  reach 30/37 (8 apps)  >=1%: 10  max  1.931% codetriage GET repo info.json  score 0.531
+Object#try (CB1, PI3)                    mean  0.000%  reach  0/37 (0 apps)  >=1%:  0  max  0.000% blog GET article  score 0.000
+debug view (DV1)                         mean  0.000%  reach  0/37 (0 apps)  >=1%:  0  max  0.000% blog GET article  score 0.000
+Hash#symbolize_keys! (cookie jar writes) mean  0.476%  reach 32/37 (8 apps)  >=1%:  0  max  0.979% pingcrm PUT contact (Inertia redirect)  score 0.411
+Arel collectors (Composite, PlainString, Bind) mean  0.459%  reach 30/37 (8 apps)  >=1%:  3  max  1.480% codetriage perform SendSingleTriageEmailJob  score 0.372
+I18n gem (all callers)                   mean  1.801%  reach 26/37 (8 apps)  >=1%:  4  max 42.933% blog POST article invalid (422)  score 1.266
+validation messages (Error.generate_message, incl.) mean  1.639%  reach  2/37 (2 apps)  >=1%:  2  max 46.841% blog POST article invalid (422)  score 0.089

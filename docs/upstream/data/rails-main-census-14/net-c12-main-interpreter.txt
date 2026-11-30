@@ -1,0 +1,147 @@
+# c14c12 -> c14m (A/A c14m2), interpreter: 71 workloads, 0 left out as not JIT-flat in some label
+blog                10 wl  median   -1.90%  min   -3.64%  max   -1.07%  A/A median 0.13%  objects median     -6.0
+casa                10 wl  median   -1.20%  min   -2.36%  max   -0.01%  A/A median 0.05%  objects median    -25.8
+codetriage           7 wl  median   -0.90%  min   -1.41%  max   -0.40%  A/A median 0.06%  objects median    -54.6
+hackatime           12 wl  median   -0.57%  min   -1.68%  max   +0.28%  A/A median 0.08%  objects median    -24.8
+pingcrm              8 wl  median   -1.05%  min   -1.92%  max   -0.27%  A/A median 0.10%  objects median    -11.9
+react-starter-kit    8 wl  median   -2.13%  min   -2.94%  max   -0.50%  A/A median 0.17%  objects median    -10.1
+redprints-cfp        8 wl  median   -0.74%  min   -1.94%  max   -0.22%  A/A median 0.09%  objects median    -20.6
+writebook            8 wl  median   -1.29%  min   -1.82%  max   -0.47%  A/A median 0.08%  objects median    -25.7
+ALL 71 workloads: median -1.15%, faster 43, slower 0 (beyond 1%)
+
+# workloads, change and A/A
+  +0.28% (2nd   -0.32%, A/A  -0.60%)    Ir/op     37429150 ->     37535578  obj  +318.2  hackatime GET dashboard stats (deferred)
+  -0.01% (2nd   -0.02%, A/A  -0.00%)    Ir/op    472076812 ->    472013173  obj    -1.0  casa POST api sign_in.json
+  -0.22% (2nd   -0.12%, A/A  +0.10%)    Ir/op      5773474 ->      5760681  obj   -91.3  redprints-cfp deliver ProposalMailer#proposal_submitted
+  -0.23% (2nd   -0.31%, A/A  -0.08%)    Ir/op     46992824 ->     46885921  obj   -28.2  hackatime GET dashboard (Inertia XHR)
+  -0.27% (2nd   -0.25%, A/A  +0.02%)    Ir/op     14831444 ->     14791204  obj   -10.5  pingcrm GET contacts
+  -0.40% (2nd   -0.46%, A/A  -0.06%)    Ir/op     15495246 ->     15433099  obj   -61.1  codetriage GET repo
+  -0.45% (2nd   -0.48%, A/A  -0.03%)    Ir/op     38967640 ->     38793097  obj   -13.6  hackatime GET settings profile
+  -0.46% (2nd   -0.66%, A/A  -0.20%)    Ir/op     14547492 ->     14480277  obj   -51.9  codetriage GET home
+  -0.47% (2nd   -0.44%, A/A  +0.03%)    Ir/op     29607955 ->     29467399  obj   -36.1  writebook POST page (turbo_stream)
+  -0.50% (2nd   -1.05%, A/A  -0.55%)    Ir/op      7798215 ->      7759123  obj    -8.5  react-starter-kit GET home
+  -0.51% (2nd   -0.56%, A/A  -0.05%)    Ir/op     39142245 ->     38941615  obj   -69.9  hackatime PATCH username invalid (Inertia 422)
+  -0.52% (2nd   -0.60%, A/A  -0.08%)    Ir/op     51462842 ->     51194403  obj   -41.2  hackatime GET dashboard
+  -0.54% (2nd   -0.76%, A/A  -0.22%)    Ir/op      7445080 ->      7405148  obj   -23.8  redprints-cfp GET proposals
+  -0.57% (2nd   -0.82%, A/A  -0.25%)    Ir/op     11326333 ->     11262296  obj   -21.4  hackatime GET leaderboard entries (deferred)
+  -0.58% (2nd   -0.50%, A/A  +0.08%)    Ir/op     16965926 ->     16867329  obj    -3.5  hackatime PATCH display name (Inertia redirect)
+  -0.62% (2nd   -0.45%, A/A  +0.17%)    Ir/op     11426982 ->     11355927  obj   -94.0  redprints-cfp POST proposal invalid (Inertia errors)
+  -0.62% (2nd   -0.43%, A/A  +0.19%)    Ir/op     64370484 ->     63968954  obj   -44.2  hackatime perform DashboardRollupRefreshJob
+  -0.67% (2nd   -0.36%, A/A  +0.32%)    Ir/op     27143083 ->     26960710  obj   -29.6  hackatime GET leaderboards
+  -0.71% (2nd   -0.79%, A/A  -0.08%)    Ir/op      6330838 ->      6285663  obj   -26.4  redprints-cfp GET proposals (Inertia JSON)
+  -0.75% (2nd   -0.64%, A/A  +0.11%)    Ir/op     14109122 ->     14003374  obj   -68.2  codetriage GET user edit (signed in)
+  -0.77% (2nd   -0.77%, A/A  -0.00%)    Ir/op      9789932 ->      9714969  obj    -7.4  redprints-cfp PATCH proposal (Inertia redirect)
+  -0.80% (2nd   -0.80%, A/A  -0.01%)    Ir/op     33785881 ->     33517264  obj   -30.6  hackatime GET projects
+  -0.80% (2nd   -0.99%, A/A  -0.20%)    Ir/op      8172331 ->      8107315  obj   +14.2  pingcrm PUT contact (Inertia redirect)
+  -0.84% (2nd   -1.20%, A/A  -0.37%)    Ir/op     18851793 ->     18693810  obj   -25.6  writebook GET books
+  -0.90% (2nd   -0.91%, A/A  -0.01%)    Ir/op      7570203 ->      7502195  obj   -51.9  codetriage GET repo info.json
+  -0.93% (2nd   -0.89%, A/A  +0.05%)    Ir/op     17851702 ->     17684911  obj   -11.3  pingcrm GET contact edit
+  -0.99% (2nd   -1.00%, A/A  -0.01%)    Ir/op     12949852 ->     12822002  obj   -54.6  codetriage GET subscribers
+  -0.99% (2nd   -0.88%, A/A  +0.11%)    Ir/op     10937736 ->     10829612  obj   -12.5  pingcrm GET organizations (Inertia JSON)
+  -1.01% (2nd   -1.08%, A/A  -0.07%) *  Ir/op     26376016 ->     26109162  obj    +3.7  casa PATCH casa case.json
+  -1.07% (2nd   -1.08%, A/A  -0.02%) *  Ir/op    207359470 ->    205150325  obj  -173.6  casa GET case contacts
+  -1.07% (2nd   +5.49%, A/A  +6.64%)    Ir/op      9670712 ->      9566915  obj   -14.5  blog GET articles
+  -1.09% (2nd   -1.02%, A/A  +0.07%) *  Ir/op     11686680 ->     11559220  obj    -6.0  codetriage perform SendSingleTriageEmailJob
+  -1.11% (2nd   -1.25%, A/A  -0.15%) *  Ir/op     10041070 ->      9930012  obj   -25.1  pingcrm POST contact invalid (Inertia errors)
+  -1.12% (2nd   -1.04%, A/A  +0.08%) *  Ir/op     10475802 ->     10358093  obj   -16.9  redprints-cfp GET proposal edit
+  -1.14% (2nd   -1.21%, A/A  -0.07%) *  Ir/op     38318643 ->     37881872  obj   -12.0  writebook PATCH page (turbo_stream)
+  -1.15% (2nd   -1.08%, A/A  +0.07%) *  Ir/op     12322954 ->     12181017  obj   -17.2  pingcrm GET organizations
+  -1.16% (2nd   -1.33%, A/A  -0.17%) *  Ir/op     27842382 ->     27519236  obj    +6.6  casa PATCH casa case (redirect)
+  -1.19% (2nd   -1.16%, A/A  +0.03%) *  Ir/op     19945349 ->     19708017  obj   -30.6  writebook POST search
+  -1.19% (2nd   -1.16%, A/A  +0.04%) *  Ir/op      4783380 ->      4726234  obj    -6.0  blog PATCH article.json
+  -1.20% (2nd   -1.28%, A/A  -0.08%) *  Ir/op     55214688 ->     54551992  obj   -22.8  casa GET supervisors
+  -1.21% (2nd   -1.20%, A/A  +0.01%) *  Ir/op     58115043 ->     57413480  obj   -94.9  casa GET casa cases
+  -1.28% (2nd   -1.27%, A/A  +0.01%) *  Ir/op     23362465 ->     23064546  obj   -11.6  hackatime POST heartbeat
+  -1.31% (2nd   -1.33%, A/A  -0.02%) *  Ir/op     10258510 ->     10123769  obj   -17.3  redprints-cfp GET proposal
+  -1.34% (2nd   -1.44%, A/A  -0.10%) *  Ir/op     90237653 ->     89031051  obj   -28.7  casa GET volunteers
+  -1.35% (2nd   -1.43%, A/A  -0.08%) *  Ir/op     13616574 ->     13432596  obj   -14.3  pingcrm GET contacts (Inertia JSON)
+  -1.39% (2nd   -1.35%, A/A  +0.04%) *  Ir/op     29626462 ->     29214447  obj   -25.8  writebook GET book
+  -1.41% (2nd   -1.41%, A/A  +0.00%) *  Ir/op     15114890 ->     14901993  obj   -74.9  codetriage PATCH repo subscription (redirect)
+  -1.41% (2nd   -1.56%, A/A  -0.15%) *  Ir/op      2825956 ->      2786005  obj    +0.0  writebook perform Turbo::Streams::BroadcastJob
+  -1.48% (2nd   -1.34%, A/A  +0.14%) *  Ir/op      7920548 ->      7803457  obj   -47.1  blog POST comment (redirect)
+  -1.55% (2nd   -1.42%, A/A  +0.13%) *  Ir/op     14964933 ->     14732888  obj    -3.7  writebook GET leaf.md
+  -1.68% (2nd   -1.53%, A/A  +0.15%) *  Ir/op     11314480 ->     11124948  obj    -6.5  hackatime GET statusbar today
+  -1.70% (2nd   -1.68%, A/A  +0.02%) *  Ir/op      4811076 ->      4729224  obj    -6.0  blog GET articles.json
+  -1.75% (2nd   -1.58%, A/A  +0.17%) *  Ir/op     23093383 ->     22689739  obj    -2.8  casa GET dashboard
+  -1.76% (2nd   -1.63%, A/A  +0.13%) *  Ir/op      3260446 ->      3202958  obj   +80.7  blog perform Turbo::Streams::ActionBroadcastJob
+  -1.82% (2nd   -1.73%, A/A  +0.09%) *  Ir/op     41084716 ->     40335886  obj   -27.5  writebook GET leaf
+  -1.92% (2nd   +5.77%, A/A  +7.83%)    Ir/op      7520343 ->      7376256  obj    -8.8  pingcrm GET dashboard
+  -1.94% (2nd   -2.10%, A/A  -0.17%) *  Ir/op      6326561 ->      6203941  obj   -16.2  redprints-cfp GET home
+  -1.96% (2nd   -1.94%, A/A  +0.02%) *  Ir/op      7843315 ->      7689247  obj   -11.7  react-starter-kit GET dashboard
+  -2.03% (2nd   -1.95%, A/A  +0.08%) *  Ir/op      6723121 ->      6586492  obj   -21.4  blog GET article edit
+  -2.07% (2nd   -2.20%, A/A  -0.13%) *  Ir/op      9056699 ->      8869048  obj    -3.9  blog GET article
+  -2.08% (2nd   -2.12%, A/A  -0.04%) *  Ir/op     94097508 ->     92139090  obj  -102.7  casa GET casa case
+  -2.09% (2nd   -2.29%, A/A  -0.21%) *  Ir/op      5898003 ->      5774868  obj    -8.4  react-starter-kit GET dashboard (Inertia JSON)
+  -2.11% (2nd   -2.07%, A/A  +0.04%) *  Ir/op      4595199 ->      4498200  obj   -87.0  react-starter-kit deliver UserMailer#email_verification
+  -2.16% (2nd   -2.31%, A/A  -0.15%) *  Ir/op      6840970 ->      6693267  obj   -22.6  react-starter-kit PATCH profile invalid (Inertia errors)
+  -2.16% (2nd   -2.35%, A/A  -0.19%) *  Ir/op      8745493 ->      8556448  obj    -8.2  react-starter-kit GET settings sessions
+  -2.28% (2nd   -2.51%, A/A  -0.23%) *  Ir/op      7880008 ->      7700104  obj    -7.5  react-starter-kit GET settings profile
+  -2.33% (2nd   -2.34%, A/A  -0.01%) *  Ir/op      2792493 ->      2727474  obj    +2.7  blog GET article.json
+  -2.36% (2nd   -2.37%, A/A  -0.01%) *  Ir/op    138083464 ->    134830360  obj   -64.7  casa GET casa case edit
+  -2.86% (2nd   -2.67%, A/A  +0.19%) *  Ir/op     16175748 ->     15713878  obj  -153.7  blog POST article invalid (422)
+  -2.94% (2nd   -3.05%, A/A  -0.12%) *  Ir/op      6382128 ->      6194323  obj   -19.1  react-starter-kit PATCH profile (Inertia redirect)
+  -3.64% (2nd   -4.02%, A/A  -0.39%) *  Ir/op      5811185 ->      5599386  obj    +0.4  blog PATCH article (redirect)
+
+# grew: net self Ir by method, % of all c14c12 instructions (A/A: c14m -> c14m2)
+  +0.203% (A/A  -0.005%) 8 apps  RAILS/activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb ActiveRecord::ConnectionAdapters::QueryCache::Store::Key#initialize
+  +0.029% (A/A  +0.003%) 8 apps  <internal:symbol> Symbol#name
+  +0.024% (A/A  -0.001%) 7 apps  RAILS/activerecord/lib/active_record/relation/query_methods.rb ActiveRecord::QueryMethods#fallback_order_values
+  +0.012% (A/A  -0.001%) 8 apps  RAILS/actionpack/lib/action_dispatch/http/utils.rb ActionDispatch::Http::Utils.check_param_encoding
+  +0.012% (A/A  +0.003%) 8 apps  GEM/4.0.0/gems/uri/lib/uri/rfc3986_parser.rb URI::RFC3986_Parser#split
+  +0.012% (A/A  -0.008%) 8 apps  RAILS/activemodel/lib/active_model/attribute_set.rb ActiveModel::LazyIndexedAttributeSet#value_at!
+  +0.011% (A/A  -0.004%) 8 apps  GEM/4.0.0/gems/uri/lib/uri/generic.rb URI::Generic#to_s
+  +0.011% (A/A  +0.000%) 8 apps  RAILS/activerecord/lib/active_record/relation/merger.rb ActiveRecord::Relation::Merger#merge_multi_values
+  +0.010% (A/A  +0.001%) 4 apps  RAILS/activerecord/lib/active_record/associations/preloader/association.rb ActiveRecord::Associations::Preloader::Association.reflection_scope_for
+  +0.010% (A/A  -0.014%) 8 apps  RAILS/activerecord/lib/arel/collectors/plain_string.rb Arel::Collectors::PlainString#<<
+  +0.009% (A/A  -0.008%) 2 apps  GEM/4.0.0/gems/sentry-ruby/lib/sentry/utils/sample_rand.rb Sentry::Utils::SampleRand#random_from_trace_id
+  +0.009% (A/A  +0.001%) 7 apps  RAILS/activerecord/lib/active_record/associations/association_scope.rb ActiveRecord::Associations::AssociationScope#add_constraints
+  +0.008% (A/A  +0.001%) 8 apps  RAILS/activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb ActiveRecord::ConnectionAdapters::QueryCache#cache_sql
+  +0.007% (A/A  +0.003%) 8 apps  GEM/4.0.0/gems/rack/lib/rack/request.rb Rack::Request::Env#set_header
+  +0.007% (A/A  +0.001%) 7 apps  RAILS/activerecord/lib/active_record/validations.rb ActiveRecord::Validations#read_attribute_for_validation
+  +0.006% (A/A  -0.006%) 8 apps  RAILS/activesupport/lib/active_support/notifications/fanout.rb ActiveSupport::Notifications::FanoutIteration#iterate_guarding_exceptions
+  +0.006% (A/A  -0.006%) 8 apps  RAILS/actionpack/lib/action_dispatch/http/parameters.rb ActionDispatch::Http::Parameters#path_parameters
+  +0.005% (A/A  -0.003%) 7 apps  RAILS/activerecord/lib/arel/collectors/composite.rb Arel::Collectors::Composite#<<
+  +0.005% (A/A  -0.003%) 8 apps  GEM/4.0.0/gems/concurrent-ruby/lib/concurrent-ruby/concurrent/map.rb Concurrent::Map#fetch
+  +0.005% (A/A  -0.002%) 8 apps  RAILS/activerecord/lib/active_record/relation/query_methods.rb ActiveRecord::QueryMethods#where_clause
+  +0.004% (A/A  -0.004%) 8 apps  RAILS/activesupport/lib/active_support/core_ext/erb/util.rb ActiveSupport::CoreExt::ERBUtil#html_escape
+  +0.004% (A/A  -0.004%) 8 apps  RAILS/activerecord/lib/arel/visitors/to_sql.rb Arel::Visitors::ToSql#quote_table_name
+  +0.004% (A/A  +0.000%) 8 apps  RAILS/activesupport/lib/active_support/core_ext/erb/util.rb ERB::Util.xml_name_escape
+  +0.004% (A/A  -0.002%) 8 apps  GEM/4.0.0/gems/rack/lib/rack/etag.rb Rack::ETag#digest_body
+  +0.004% (A/A  -0.003%) 4 apps  RAILS/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#get_oid_type
+  +0.004% (A/A  -0.005%) 7 apps  RAILS/activerecord/lib/active_record/relation.rb ActiveRecord::Relation#initialize_copy
+  +0.004% (A/A  -0.003%) 8 apps  RAILS/activerecord/lib/active_record/associations.rb ActiveRecord::Associations#association
+  +0.004% (A/A  -0.001%) 5 apps  RAILS/activerecord/lib/active_record/associations/preloader/association.rb ActiveRecord::Associations::Preloader::Association::LoaderRecords#populate_keys_to_load_and_already_loaded_records
+  +0.004% (A/A  -0.003%) 8 apps  RAILS/activesupport/lib/active_support/notifications/fanout.rb ActiveSupport::Notifications::Fanout#build_handle
+  +0.004% (A/A  -0.002%) 8 apps  RAILS/actionview/lib/action_view/base.rb ActionView::Base#_run
+
+# shrank: net self Ir by method, % of all c14c12 instructions (A/A: c14m -> c14m2)
+  -0.331% (A/A  -0.002%) 8 apps  RAILS/activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb ActiveRecord::ConnectionAdapters::QueryCache::Store#compute_if_absent
+  -0.119% (A/A  -0.001%) 8 apps  RAILS/activerecord/lib/active_record/relation/query_attribute.rb ActiveRecord::Relation::QueryAttribute#hash
+  -0.118% (A/A  +0.001%) 8 apps  RAILS/activemodel/lib/active_model/type/value.rb ActiveModel::Type::Value#hash
+  -0.089% (A/A  +0.001%) 8 apps  RAILS/activemodel/lib/active_model/attribute.rb ActiveModel::Attribute#hash
+  -0.079% (A/A  -0.000%) 8 apps  RAILS/actionview/lib/action_view/helpers/tag_helper.rb ActionView::Helpers::TagHelper::TagBuilder#tag_options
+  -0.072% (A/A  -0.000%) 8 apps  RAILS/actionview/lib/action_view/helpers/tag_helper.rb ActionView::Helpers::TagHelper::TagBuilder#append_tag_option
+  -0.033% (A/A  -0.001%) 8 apps  RAILS/activesupport/lib/active_support/core_ext/hash/keys.rb Hash#stringify_keys
+  -0.033% (A/A  +0.036%) 8 apps  RAILS/railties/lib/rails/engine.rb Rails::Engine#build_request
+  -0.026% (A/A  +0.000%) 8 apps  RAILS/actionpack/lib/action_dispatch/http/session.rb ActionDispatch::Http::Session#stringify_key
+  -0.020% (A/A  -0.002%) 8 apps  RAILS/activerecord/lib/active_record/relation/merger.rb ActiveRecord::Relation::Merger#merge
+  -0.019% (A/A  +0.005%) 8 apps  RAILS/activerecord/lib/active_record/connection_handling.rb ActiveRecord::ConnectionHandling#connection_specification_name
+  -0.018% (A/A  +0.002%) 8 apps  GEM/4.0.0/gems/rack-test/lib/rack/test/cookie_jar.rb Rack::Test::Cookie#valid?
+  -0.014% (A/A  +0.005%) 8 apps  RAILS/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb ActiveRecord::ConnectionAdapters::ConnectionPool::LeaseRegistry#lease
+  -0.014% (A/A  +0.006%) 8 apps  RAILS/activerecord/lib/active_record/relation/query_methods.rb ActiveRecord::QueryMethods#build_where_clause
+  -0.013% (A/A  +0.004%) 8 apps  RUBY/monitor.rb MonitorMixin#mon_synchronize
+  -0.011% (A/A  +0.000%) 7 apps  RAILS/activerecord/lib/active_record/relation/query_methods.rb ActiveRecord::QueryMethods#default_order_values
+  -0.011% (A/A  +0.004%) 4 apps  GEM/4.0.0/gems/sqlite3/lib/sqlite3/statement.rb SQLite3::Statement#each
+  -0.011% (A/A  +0.006%) 7 apps  RAILS/actionview/lib/action_view/buffers.rb ActionView::OutputBuffer#<<
+  -0.011% (A/A  +0.001%) 8 apps  RAILS/activerecord/lib/active_record/attribute_methods.rb ActiveRecord::AttributeMethods#respond_to?
+  -0.010% (A/A  -0.001%) 5 apps  RAILS/activerecord/lib/active_record/associations/preloader/association.rb ActiveRecord::Associations::Preloader::Association#reflection_scope
+  -0.010% (A/A  +0.008%) 8 apps  GEM/4.0.0/gems/concurrent-ruby/lib/concurrent-ruby/concurrent/collection/map/non_concurrent_map_backend.rb Concurrent::Collection::NonConcurrentMapBackend#[]
+  -0.010% (A/A  -0.001%) 8 apps  RAILS/activerecord/lib/active_record/connection_adapters/abstract_adapter.rb ActiveRecord::ConnectionAdapters::AbstractAdapter#expire
+  -0.008% (A/A  +0.004%) 8 apps  RAILS/activesupport/lib/active_support/isolated_execution_state.rb ActiveSupport::IsolatedExecutionState.context
+  -0.008% (A/A  +0.005%) 8 apps  RAILS/actionview/lib/action_view/buffers.rb ActionView::OutputBuffer#safe_concat
+  -0.007% (A/A  +0.005%) 8 apps  RAILS/activemodel/lib/active_model/indexed_row.rb ActiveModel::IndexedRow.key_at?
+  -0.007% (A/A  -0.001%) 7 apps  GEM/4.0.0/gems/uri/lib/uri/rfc2396_parser.rb URI::RFC2396_Parser#unescape
+  -0.007% (A/A  -0.001%) 8 apps  RAILS/activerecord/lib/active_record/connection_adapters/abstract/connection_pool/queue.rb ActiveRecord::ConnectionAdapters::ConnectionPool::Queue#add
+  -0.006% (A/A  +0.002%) 8 apps  GEM/4.0.0/gems/i18n/lib/i18n/backend/fallbacks.rb I18n::Backend::Fallbacks#translate
+  -0.006% (A/A  +0.002%) 5 apps  RAILS/activerecord/lib/active_record/associations/preloader/association.rb ActiveRecord::Associations::Preloader::Association#load_records
+  -0.006% (A/A  +0.001%) 8 apps  RAILS/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb ActiveRecord::ConnectionAdapters::ConnectionPool#checkin

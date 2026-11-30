@@ -1,0 +1,46 @@
+a14c12: Rails rails/rails@088fc0cf61e4ba0c7987decafacc69adb3e22eec 088fc0cf61, ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+a14m2: Rails rails/rails@439aad5ac9b0af1c24ef0aa0ff05b0d07c9da9a7 439aad5ac9, ["ruby"]
+a14m: Rails rails/rails@439aad5ac9b0af1c24ef0aa0ff05b0d07c9da9a7 439aad5ac9, ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+-- A/A control (a14c12 - a14m2): the noise floor for every comparison below
+== a14c12 vs a14m2
+blog-interpreter               moved  0/10 median  +12.5 min    +0.4 | 
+blog-yjit                      moved  0/10 median  +12.3 min    +1.0 | 
+casa-interpreter               moved  0/10 median  +25.3 min    +1.0 | 
+casa-yjit                      moved  0/10 median  +33.5 min    +1.0 | 
+codetriage-interpreter         moved  0/ 7 median  +58.5 min    +6.0 | 
+codetriage-yjit                moved  0/ 7 median  +59.3 min    +6.0 | 
+hackatime-interpreter          moved  0/12 median  +25.6 min    -0.7 | 
+hackatime-yjit                 moved  0/12 median  +28.8 min    +4.3 | 
+pingcrm-interpreter            moved  1/ 8 median  +20.4 min    -2.1 | 
+pingcrm-yjit                   moved  0/ 8 median  +24.7 min    +6.6 | 
+react-starter-kit-interpreter  moved  0/ 8 median  +11.5 min    +7.5 | 
+react-starter-kit-yjit         moved  0/ 8 median  +13.3 min   +10.2 | 
+redprints-cfp-interpreter      moved  0/ 8 median  +21.7 min    +7.4 | 
+redprints-cfp-yjit             moved  0/ 8 median  +17.7 min    +3.3 | 
+writebook-interpreter          moved  0/ 8 median  +18.4 min    +0.0 | 
+writebook-yjit                 moved  0/ 8 median  +17.6 min    +0.0 | 
+ALL interpreter workloads  71  median +18.6  moved<=-1:   1  moved>=+1:  67
+ALL yjit        workloads  71  median +19.4  moved<=-1:   0  moved>=+1:  70
+SQL interpreter workloads  71  changed SQL:   1
+SQL yjit        workloads  71  changed SQL:   1
+== a14m vs a14c12
+blog-interpreter               moved  9/10 median  -12.3 min  -171.0 | 
+blog-yjit                      moved 10/10 median   -7.2 min  -155.9 | 
+casa-interpreter               moved 10/10 median  -18.9 min  -177.6 | 
+casa-yjit                      moved 10/10 median  -20.9 min  -171.9 | 
+codetriage-interpreter         moved  7/ 7 median  -57.9 min   -77.8 | 
+codetriage-yjit                moved  7/ 7 median  -57.1 min   -72.1 | 
+hackatime-interpreter          moved 11/12 median  -23.7 min   -71.1 | 
+hackatime-yjit                 moved 11/12 median  -27.0 min   -73.6 | 
+pingcrm-interpreter            moved  8/ 8 median  -22.6 min   -32.5 | 
+pingcrm-yjit                   moved  8/ 8 median  -18.2 min   -27.4 | 
+react-starter-kit-interpreter  moved  8/ 8 median  -10.5 min   -85.9 | 
+react-starter-kit-yjit         moved  8/ 8 median  -11.7 min   -86.1 | 
+redprints-cfp-interpreter      moved  8/ 8 median  -18.6 min   -90.3 | 
+redprints-cfp-yjit             moved  8/ 8 median  -20.0 min   -92.4 | 
+writebook-interpreter          moved  7/ 8 median  -15.4 min   -26.4 | 
+writebook-yjit                 moved  7/ 8 median  -16.2 min   -25.2 | 
+ALL interpreter workloads  71  median -20.8  moved<=-1:  68  moved>=+1:   2
+ALL yjit        workloads  71  median -19.7  moved<=-1:  69  moved>=+1:   1
+SQL interpreter workloads  71  changed SQL:   1
+SQL yjit        workloads  71  changed SQL:   1

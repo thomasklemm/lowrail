@@ -1,0 +1,214 @@
+label	app	workload	jit_flat	warmup	compiled_iseq_count	compiled_block_count	invalidation_count	code_gc_count
+c14m	blog	GET articles	false	230	1	64	0	0
+c14m	blog	GET article	true	230	0	0	0	0
+c14m	blog	GET article edit	false	230	1	9	0	0
+c14m	blog	GET articles.json	true	230	0	0	0	0
+c14m	blog	GET article.json	false	230	0	5	0	0
+c14m	blog	PATCH article (redirect)	true	230	0	0	0	0
+c14m	blog	POST article invalid (422)	false	230	0	29	0	0
+c14m	blog	POST comment (redirect)	false	290	1	85	0	0
+c14m	blog	PATCH article.json	false	230	0	14	0	0
+c14m	blog	perform Turbo::Streams::ActionBroadcastJob	false	230	5	48	0	0
+c14m	casa	GET dashboard	false	230	0	11	0	0
+c14m	casa	GET casa cases	false	230	0	30	0	0
+c14m	casa	GET casa case	false	700	0	59	50	0
+c14m	casa	GET casa case edit	false	700	0	10	10	0
+c14m	casa	GET volunteers	false	230	2	28	0	0
+c14m	casa	GET supervisors	false	230	0	5	0	0
+c14m	casa	GET case contacts	false	700	7	249	120	0
+c14m	casa	POST api sign_in.json	false	230	59	556	0	0
+c14m	casa	PATCH casa case (redirect)	false	230	0	1	0	0
+c14m	casa	PATCH casa case.json	true	230	0	0	0	0
+c14m	codetriage	GET home	false	700	3	107	40	0
+c14m	codetriage	GET repo	false	230	2	19	0	0
+c14m	codetriage	GET subscribers	false	700	0	20	20	0
+c14m	codetriage	GET user edit (signed in)	false	230	0	16	0	0
+c14m	codetriage	GET repo info.json	true	230	0	0	0	0
+c14m	codetriage	PATCH repo subscription (redirect)	false	230	0	2	0	0
+c14m	codetriage	perform SendSingleTriageEmailJob	true	270	0	0	0	0
+c14m	hackatime	GET dashboard	false	230	16	536	0	0
+c14m	hackatime	GET projects	false	230	0	2	0	0
+c14m	hackatime	GET leaderboards	false	230	1	3	0	0
+c14m	hackatime	GET settings profile	true	230	0	0	0	0
+c14m	hackatime	GET dashboard (Inertia XHR)	true	230	0	0	0	0
+c14m	hackatime	GET dashboard stats (deferred)	true	230	0	0	0	0
+c14m	hackatime	GET leaderboard entries (deferred)	true	230	0	0	0	0
+c14m	hackatime	PATCH display name (Inertia redirect)	false	230	6	68	0	0
+c14m	hackatime	PATCH username invalid (Inertia 422)	false	230	0	1	0	0
+c14m	hackatime	GET statusbar today	true	230	0	0	0	0
+c14m	hackatime	POST heartbeat	false	230	0	17	0	0
+c14m	hackatime	perform DashboardRollupRefreshJob	false	230	0	5	0	0
+c14m	pingcrm	GET dashboard	true	230	0	0	0	0
+c14m	pingcrm	GET contacts	true	230	0	0	0	0
+c14m	pingcrm	GET organizations	false	230	1	3	0	0
+c14m	pingcrm	GET contact edit	true	230	0	0	0	0
+c14m	pingcrm	GET contacts (Inertia JSON)	true	230	0	0	0	0
+c14m	pingcrm	GET organizations (Inertia JSON)	false	230	0	5	0	0
+c14m	pingcrm	PUT contact (Inertia redirect)	true	230	0	0	0	0
+c14m	pingcrm	POST contact invalid (Inertia errors)	true	230	0	0	0	0
+c14m	react-starter-kit	GET home	true	230	0	0	0	0
+c14m	react-starter-kit	GET dashboard	true	230	0	0	0	0
+c14m	react-starter-kit	GET settings profile	false	230	1	3	0	0
+c14m	react-starter-kit	GET settings sessions	true	230	0	0	0	0
+c14m	react-starter-kit	GET dashboard (Inertia JSON)	true	230	0	0	0	0
+c14m	react-starter-kit	PATCH profile (Inertia redirect)	false	230	0	1	0	0
+c14m	react-starter-kit	PATCH profile invalid (Inertia errors)	true	230	0	0	0	0
+c14m	react-starter-kit	deliver UserMailer#email_verification	true	230	0	0	0	0
+c14m	redprints-cfp	GET home	false	230	0	20	0	0
+c14m	redprints-cfp	GET proposals	true	230	0	0	0	0
+c14m	redprints-cfp	GET proposal	false	230	2	26	0	0
+c14m	redprints-cfp	GET proposal edit	true	230	0	0	0	0
+c14m	redprints-cfp	GET proposals (Inertia JSON)	true	230	0	0	0	0
+c14m	redprints-cfp	PATCH proposal (Inertia redirect)	false	230	0	61	0	0
+c14m	redprints-cfp	POST proposal invalid (Inertia errors)	true	230	0	0	0	0
+c14m	redprints-cfp	deliver ProposalMailer#proposal_submitted	true	230	0	0	0	0
+c14m	writebook	GET books	false	230	1	22	0	0
+c14m	writebook	GET book	true	230	0	0	0	0
+c14m	writebook	GET leaf	false	230	1	3	0	0
+c14m	writebook	GET leaf.md	true	240	0	0	0	0
+c14m	writebook	PATCH page (turbo_stream)	true	230	0	0	0	0
+c14m	writebook	POST search	false	260	0	14	0	0
+c14m	writebook	POST page (turbo_stream)	false	240	0	1	0	0
+c14m	writebook	perform Turbo::Streams::BroadcastJob	false	230	0	5	0	0
+c14m2	blog	GET articles	false	230	1	48	0	0
+c14m2	blog	GET article	true	230	0	0	0	0
+c14m2	blog	GET article edit	false	230	1	3	0	0
+c14m2	blog	GET articles.json	false	230	2	29	0	0
+c14m2	blog	GET article.json	true	230	0	0	0	0
+c14m2	blog	PATCH article (redirect)	false	230	0	32	0	0
+c14m2	blog	POST article invalid (422)	true	230	0	0	0	0
+c14m2	blog	POST comment (redirect)	false	300	1	35	0	0
+c14m2	blog	PATCH article.json	true	230	0	0	0	0
+c14m2	blog	perform Turbo::Streams::ActionBroadcastJob	false	230	0	23	0	0
+c14m2	casa	GET dashboard	false	240	0	2	0	0
+c14m2	casa	GET casa cases	false	230	0	8	0	0
+c14m2	casa	GET casa case	false	700	1	83	50	0
+c14m2	casa	GET casa case edit	false	700	27	268	10	0
+c14m2	casa	GET volunteers	false	230	2	26	0	0
+c14m2	casa	GET supervisors	false	230	1	4	0	0
+c14m2	casa	GET case contacts	false	700	6	219	122	0
+c14m2	casa	POST api sign_in.json	false	240	11	81	0	0
+c14m2	casa	PATCH casa case (redirect)	false	260	0	1	0	0
+c14m2	casa	PATCH casa case.json	true	230	0	0	0	0
+c14m2	codetriage	GET home	false	700	3	94	40	0
+c14m2	codetriage	GET repo	false	230	1	48	0	0
+c14m2	codetriage	GET subscribers	false	700	0	20	20	0
+c14m2	codetriage	GET user edit (signed in)	true	230	0	0	0	0
+c14m2	codetriage	GET repo info.json	true	230	0	0	0	0
+c14m2	codetriage	PATCH repo subscription (redirect)	true	230	0	0	0	0
+c14m2	codetriage	perform SendSingleTriageEmailJob	true	270	0	0	0	0
+c14m2	hackatime	GET dashboard	false	260	20	592	0	0
+c14m2	hackatime	GET projects	true	230	0	0	0	0
+c14m2	hackatime	GET leaderboards	true	240	0	0	0	0
+c14m2	hackatime	GET settings profile	true	230	0	0	0	0
+c14m2	hackatime	GET dashboard (Inertia XHR)	true	230	0	0	0	0
+c14m2	hackatime	GET dashboard stats (deferred)	true	230	0	0	0	0
+c14m2	hackatime	GET leaderboard entries (deferred)	true	230	0	0	0	0
+c14m2	hackatime	PATCH display name (Inertia redirect)	true	230	0	0	0	0
+c14m2	hackatime	PATCH username invalid (Inertia 422)	false	230	6	66	0	0
+c14m2	hackatime	GET statusbar today	true	230	0	0	0	0
+c14m2	hackatime	POST heartbeat	false	230	1	1	0	0
+c14m2	hackatime	perform DashboardRollupRefreshJob	false	230	1	10	0	0
+c14m2	pingcrm	GET dashboard	true	230	0	0	0	0
+c14m2	pingcrm	GET contacts	true	230	0	0	0	0
+c14m2	pingcrm	GET organizations	false	230	1	3	0	0
+c14m2	pingcrm	GET contact edit	true	230	0	0	0	0
+c14m2	pingcrm	GET contacts (Inertia JSON)	true	230	0	0	0	0
+c14m2	pingcrm	GET organizations (Inertia JSON)	true	230	0	0	0	0
+c14m2	pingcrm	PUT contact (Inertia redirect)	true	230	0	0	0	0
+c14m2	pingcrm	POST contact invalid (Inertia errors)	true	230	0	0	0	0
+c14m2	react-starter-kit	GET home	true	230	0	0	0	0
+c14m2	react-starter-kit	GET dashboard	true	230	0	0	0	0
+c14m2	react-starter-kit	GET settings profile	false	230	1	3	0	0
+c14m2	react-starter-kit	GET settings sessions	true	230	0	0	0	0
+c14m2	react-starter-kit	GET dashboard (Inertia JSON)	true	230	0	0	0	0
+c14m2	react-starter-kit	PATCH profile (Inertia redirect)	false	230	0	1	0	0
+c14m2	react-starter-kit	PATCH profile invalid (Inertia errors)	true	230	0	0	0	0
+c14m2	react-starter-kit	deliver UserMailer#email_verification	true	230	0	0	0	0
+c14m2	redprints-cfp	GET home	false	230	0	7	0	0
+c14m2	redprints-cfp	GET proposals	true	230	0	0	0	0
+c14m2	redprints-cfp	GET proposal	false	230	1	3	0	0
+c14m2	redprints-cfp	GET proposal edit	false	230	0	70	0	0
+c14m2	redprints-cfp	GET proposals (Inertia JSON)	true	230	0	0	0	0
+c14m2	redprints-cfp	PATCH proposal (Inertia redirect)	true	230	0	0	0	0
+c14m2	redprints-cfp	POST proposal invalid (Inertia errors)	false	230	0	18	0	0
+c14m2	redprints-cfp	deliver ProposalMailer#proposal_submitted	true	230	0	0	0	0
+c14m2	writebook	GET books	false	230	0	5	0	0
+c14m2	writebook	GET book	true	230	0	0	0	0
+c14m2	writebook	GET leaf	false	230	1	3	0	0
+c14m2	writebook	GET leaf.md	true	230	0	0	0	0
+c14m2	writebook	PATCH page (turbo_stream)	false	230	0	27	0	0
+c14m2	writebook	POST search	false	230	0	10	0	0
+c14m2	writebook	POST page (turbo_stream)	true	230	0	0	0	0
+c14m2	writebook	perform Turbo::Streams::BroadcastJob	false	230	0	9	0	0
+c14c12	blog	GET articles	false	230	0	18	0	0
+c14c12	blog	GET article	true	230	0	0	0	0
+c14c12	blog	GET article edit	false	230	1	3	0	0
+c14c12	blog	GET articles.json	false	230	1	77	0	0
+c14c12	blog	GET article.json	true	230	0	0	0	0
+c14c12	blog	PATCH article (redirect)	false	230	0	56	0	0
+c14c12	blog	POST article invalid (422)	true	230	0	0	0	0
+c14c12	blog	POST comment (redirect)	false	280	0	131	0	0
+c14c12	blog	PATCH article.json	true	230	0	0	0	0
+c14c12	blog	perform Turbo::Streams::ActionBroadcastJob	false	230	5	28	0	0
+c14c12	casa	GET dashboard	true	230	0	0	0	0
+c14c12	casa	GET casa cases	false	230	0	27	0	0
+c14c12	casa	GET casa case	false	700	1	61	50	0
+c14c12	casa	GET casa case edit	false	700	2	26	10	0
+c14c12	casa	GET volunteers	false	230	2	26	0	0
+c14c12	casa	GET supervisors	false	230	1	4	0	0
+c14c12	casa	GET case contacts	false	700	0	140	120	0
+c14c12	casa	POST api sign_in.json	false	240	5	42	0	0
+c14c12	casa	PATCH casa case (redirect)	false	260	0	1	0	0
+c14c12	casa	PATCH casa case.json	true	230	0	0	0	0
+c14c12	codetriage	GET home	false	700	3	100	60	0
+c14c12	codetriage	GET repo	false	230	1	21	0	0
+c14c12	codetriage	GET subscribers	false	700	0	81	30	0
+c14c12	codetriage	GET user edit (signed in)	false	230	0	12	0	0
+c14c12	codetriage	GET repo info.json	true	230	0	0	0	0
+c14c12	codetriage	PATCH repo subscription (redirect)	true	230	0	0	0	0
+c14c12	codetriage	perform SendSingleTriageEmailJob	true	250	0	0	0	0
+c14c12	hackatime	GET dashboard	false	260	3	83	0	0
+c14c12	hackatime	GET projects	true	230	0	0	0	0
+c14c12	hackatime	GET leaderboards	true	240	0	0	0	0
+c14c12	hackatime	GET settings profile	true	230	0	0	0	0
+c14c12	hackatime	GET dashboard (Inertia XHR)	true	230	0	0	0	0
+c14c12	hackatime	GET dashboard stats (deferred)	true	230	0	0	0	0
+c14c12	hackatime	GET leaderboard entries (deferred)	true	230	0	0	0	0
+c14c12	hackatime	PATCH display name (Inertia redirect)	true	230	0	0	0	0
+c14c12	hackatime	PATCH username invalid (Inertia 422)	false	230	6	69	0	0
+c14c12	hackatime	GET statusbar today	true	230	0	0	0	0
+c14c12	hackatime	POST heartbeat	false	230	1	1	0	0
+c14c12	hackatime	perform DashboardRollupRefreshJob	false	230	1	12	0	0
+c14c12	pingcrm	GET dashboard	true	230	0	0	0	0
+c14c12	pingcrm	GET contacts	true	230	0	0	0	0
+c14c12	pingcrm	GET organizations	false	230	1	3	0	0
+c14c12	pingcrm	GET contact edit	true	230	0	0	0	0
+c14c12	pingcrm	GET contacts (Inertia JSON)	true	230	0	0	0	0
+c14c12	pingcrm	GET organizations (Inertia JSON)	true	230	0	0	0	0
+c14c12	pingcrm	PUT contact (Inertia redirect)	true	230	0	0	0	0
+c14c12	pingcrm	POST contact invalid (Inertia errors)	true	230	0	0	0	0
+c14c12	react-starter-kit	GET home	true	230	0	0	0	0
+c14c12	react-starter-kit	GET dashboard	true	230	0	0	0	0
+c14c12	react-starter-kit	GET settings profile	false	230	1	3	0	0
+c14c12	react-starter-kit	GET settings sessions	true	230	0	0	0	0
+c14c12	react-starter-kit	GET dashboard (Inertia JSON)	false	230	0	73	0	0
+c14c12	react-starter-kit	PATCH profile (Inertia redirect)	false	230	0	1	0	0
+c14c12	react-starter-kit	PATCH profile invalid (Inertia errors)	false	230	0	13	0	0
+c14c12	react-starter-kit	deliver UserMailer#email_verification	true	230	0	0	0	0
+c14c12	redprints-cfp	GET home	false	230	0	4	0	0
+c14c12	redprints-cfp	GET proposals	true	230	0	0	0	0
+c14c12	redprints-cfp	GET proposal	false	230	2	14	0	0
+c14c12	redprints-cfp	GET proposal edit	true	230	0	0	0	0
+c14c12	redprints-cfp	GET proposals (Inertia JSON)	false	230	0	22	0	0
+c14c12	redprints-cfp	PATCH proposal (Inertia redirect)	true	230	0	0	0	0
+c14c12	redprints-cfp	POST proposal invalid (Inertia errors)	false	230	0	4	0	0
+c14c12	redprints-cfp	deliver ProposalMailer#proposal_submitted	true	230	0	0	0	0
+c14c12	writebook	GET books	false	230	1	41	0	0
+c14c12	writebook	GET book	true	230	0	0	0	0
+c14c12	writebook	GET leaf	false	230	1	3	0	0
+c14c12	writebook	GET leaf.md	true	230	0	0	0	0
+c14c12	writebook	PATCH page (turbo_stream)	true	230	0	0	0	0
+c14c12	writebook	POST search	true	230	0	0	0	0
+c14c12	writebook	POST page (turbo_stream)	false	230	0	2	0	0
+c14c12	writebook	perform Turbo::Streams::BroadcastJob	true	230	0	0	0	0

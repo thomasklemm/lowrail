@@ -1,0 +1,38 @@
+== c14m vs c14c12
+blog-interpreter               workloads 10 median  -1.76% min  -3.64% max  -1.07%
+blog-yjit                      workloads  1 median  -0.46% min  -0.46% max  -0.46%
+casa-interpreter               workloads 10 median  -1.20% min  -2.36% max  -0.01%
+casa-yjit                      workloads  1 median  -1.17% min  -1.17% max  -1.17%
+codetriage-interpreter         workloads  7 median  -0.90% min  -1.41% max  -0.40%
+codetriage-yjit                workloads  2 median  -1.20% min  -1.45% max  -1.20%
+hackatime-interpreter          workloads 12 median  -0.57% min  -1.68% max  +0.28%
+hackatime-yjit                 workloads  5 median  -0.79% min  -1.82% max  -0.33%
+pingcrm-interpreter            workloads  8 median  -0.99% min  -1.92% max  -0.27%
+pingcrm-yjit                   workloads  6 median  -0.58% min  -1.11% max  -0.43%
+react-starter-kit-interpreter  workloads  8 median  -2.11% min  -2.94% max  -0.50%
+react-starter-kit-yjit         workloads  4 median  -0.65% min  -1.11% max  -0.58%
+redprints-cfp-interpreter      workloads  8 median  -0.71% min  -1.94% max  -0.22%
+redprints-cfp-yjit             workloads  3 median  -0.74% min  -1.36% max  -0.32%
+writebook-interpreter          workloads  8 median  -1.19% min  -1.82% max  -0.47%
+writebook-yjit                 workloads  3 median  -1.49% min  -1.55% max  -1.14%
+ALL interpreter workloads  71 median  -1.15% |d| p90  2.16% lower by >= 1%:  43 higher by >= 1%:   0
+ALL yjit        workloads  25 median  -0.91% |d| p90  1.49% lower by >= 1%:  11 higher by >= 1%:   0
+== c14m2 vs c14c12
+blog-interpreter               workloads 10 median  -1.68% min  -4.02% max  +5.49%
+blog-yjit                      workloads  4 median  -0.58% min  -0.90% max  -0.52%
+casa-interpreter               workloads 10 median  -1.28% min  -2.37% max  -0.02%
+casa-yjit                      workloads  1 median  -0.99% min  -0.99% max  -0.99%
+codetriage-interpreter         workloads  7 median  -0.91% min  -1.41% max  -0.46%
+codetriage-yjit                workloads  3 median  -1.65% min  -2.01% max  -1.09%
+hackatime-interpreter          workloads 12 median  -0.50% min  -1.53% max  -0.31%
+hackatime-yjit                 workloads  8 median  -0.67% min  -1.57% max  -0.54%
+pingcrm-interpreter            workloads  8 median  -0.89% min  -1.43% max  +5.77%
+pingcrm-yjit                   workloads  7 median  -0.58% min  -0.82% max  -0.37%
+react-starter-kit-interpreter  workloads  8 median  -2.29% min  -3.05% max  -1.05%
+react-starter-kit-yjit         workloads  4 median  -0.92% min  -1.12% max  -0.86%
+redprints-cfp-interpreter      workloads  8 median  -0.77% min  -2.10% max  -0.12%
+redprints-cfp-yjit             workloads  3 median  -0.78% min  -1.09% max  -0.53%
+writebook-interpreter          workloads  8 median  -1.21% min  -1.73% max  -0.44%
+writebook-yjit                 workloads  2 median  -1.17% min  -1.40% max  -1.17%
+ALL interpreter workloads  71 median  -1.16% |d| p90  2.35% lower by >= 1%:  43 higher by >= 1%:   2
+ALL yjit        workloads  32 median  -0.80% |d| p90  1.40% lower by >= 1%:  11 higher by >= 1%:   0

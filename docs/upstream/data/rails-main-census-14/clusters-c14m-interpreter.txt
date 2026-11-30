@@ -1,0 +1,24 @@
+# c14m interpreter: 71 workloads; cluster self Ir as % of each workload
+query cache key hashing                  mean  0.683%  reach 67/71 (8 apps)  >=1%: 13  max  1.412% casa GET dashboard  score 0.644
+IsolatedExecutionState reads             mean  0.991%  reach 68/71 (8 apps)  >=1%: 37  max  1.877% react-starter-kit PATCH profile (Inertia redirect)  score 0.949
+AR connection lookup                     mean  0.776%  reach 67/71 (8 apps)  >=1%: 20  max  1.886% writebook PATCH page (turbo_stream)  score 0.732
+InheritableOptions parent reads (OO1)    mean  0.739%  reach 62/71 (8 apps)  >=1%: 20  max  2.554% writebook GET books  score 0.645
+filtered parameters                      mean  0.505%  reach 56/71 (8 apps)  >=1%:  9  max  3.923% hackatime PATCH display name (Inertia redirect)  score 0.398
+notifications fan-out                    mean  2.067%  reach 69/71 (8 apps)  >=1%: 56  max  6.823% codetriage GET home  score 2.009
+CSRF token masking                       mean  0.769%  reach 52/71 (8 apps)  >=1%: 24  max  3.384% blog GET article  score 0.563
+tag attribute building (TO1)             mean  2.301%  reach 41/71 (8 apps)  >=1%: 36  max 10.816% blog GET article  score 1.329
+tag escaping super (TE1)                 mean  0.356%  reach 37/71 (7 apps)  >=1%: 10  max  1.540% blog GET article  score 0.186
+env_config merge (build_request)         mean  0.382%  reach 52/71 (8 apps)  >=1%:  7  max  2.711% blog GET article.json  score 0.280
+inertia_rails config (Hash#extract!)     mean  0.990%  reach 29/71 (4 apps)  >=1%: 21  max  9.010% react-starter-kit GET dashboard (Inertia JSON)  score 0.404
+cache_quoted_name                        mean  0.041%  reach  3/71 (2 apps)  >=1%:  0  max  0.188% hackatime POST heartbeat  score 0.002
+form builder Tags (FH2)                  mean  0.125%  reach  7/71 (3 apps)  >=1%:  4  max  2.351% codetriage GET user edit (signed in)  score 0.012
+label translation (LBL1)                 mean  1.141%  reach 19/71 (7 apps)  >=1%: 11  max 25.963% blog POST article invalid (422)  score 0.305
+dirty tracking (DT1)                     mean  0.383%  reach 34/71 (8 apps)  >=1%:  9  max  2.927% hackatime PATCH display name (Inertia redirect)  score 0.183
+TimeWithZone/TZInfo (TWZ1)               mean  0.812%  reach 47/71 (8 apps)  >=1%:  8  max 15.790% hackatime perform DashboardRollupRefreshJob  score 0.537
+MessageEncryptor (MK1)                   mean  0.554%  reach 56/71 (8 apps)  >=1%: 14  max  1.489% blog PATCH article (redirect)  score 0.437
+Object#try (CB1, PI3)                    mean  0.002%  reach  0/71 (0 apps)  >=1%:  0  max  0.018% hackatime GET leaderboards  score 0.000
+debug view (DV1)                         mean  0.000%  reach  0/71 (0 apps)  >=1%:  0  max  0.000% blog GET articles  score 0.000
+Hash#symbolize_keys! (cookie jar writes) mean  0.316%  reach 59/71 (8 apps)  >=1%:  0  max  0.788% blog PATCH article (redirect)  score 0.262
+Arel collectors (Composite, PlainString, Bind) mean  0.972%  reach 57/71 (8 apps)  >=1%: 32  max  3.416% codetriage perform SendSingleTriageEmailJob  score 0.780
+I18n gem (all callers)                   mean  2.427%  reach 66/71 (8 apps)  >=1%: 16  max 50.664% blog POST article invalid (422)  score 2.256
+validation messages (Error.generate_message, incl.) mean  1.759%  reach  5/71 (5 apps)  >=1%:  5  max 48.872% blog POST article invalid (422)  score 0.124

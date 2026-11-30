@@ -16,7 +16,7 @@ rank:
 risky: true
 state: held
 pr:
-note: "parked idea (coordinator 2026-11-06, DECISIONS 6c1439e): exact after four review rounds, measurable per request only on DST-crossing dates; rails/rails at the open cap. Thomas may pick it up after the 8.2 beta; needs Sol/Astra on this head first. Record: docs/upstream/ruby-bench-dst.md"
+note: "2026-11-30 (census 14, docs/upstream/rails-main-census-2026-11-30.md): STAYS HELD (no change). TimeWithZone/TZInfo is 0.81% mean, 47/71, but concentrated in hackatime's rollup job (15.8%), and TWZ1 only acts on DST-crossing dates; Thomas's after-8.2-beta condition stands. parked idea (coordinator 2026-11-06, DECISIONS 6c1439e): exact after four review rounds, measurable per request only on DST-crossing dates; rails/rails at the open cap. Thomas may pick it up after the 8.2 beta; needs Sol/Astra on this head first. Record: docs/upstream/ruby-bench-dst.md"
 passes:
   - {reviewer: sol, head: "4779066d80", date: 2026-11-05, verdict: changes, open: "Julian DateTime picks another period; fixed"}
   - {reviewer: astra, head: "4779066d80", date: 2026-11-05, verdict: changes, open: "same Julian DateTime finding; fixed"}

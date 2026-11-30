@@ -1,0 +1,61 @@
+  1 activerecord/lib/active_record/relation/query_methods.rb:193           apps  8 Ir/op   211295
+      file: 33 more (#39445 #40401 #41622 #42602 #45231 #45613 #45724 #45864 ...)
+  6 activesupport/lib/active_support/core_ext/object/blank.rb:193          apps  8 Ir/op    81008
+      file: 2 more (#56383 #56874)
+  7 activesupport/lib/active_support/core_ext/time/calculations.rb:173     apps  8 Ir/op    78382
+      file: 5 more (#45902 #51575 #56758 #57114 #57117)
+  8 activemodel/lib/active_model/attribute_set.rb:523                      apps  8 Ir/op    75942
+      file: 2 more (#53344 #58380)
+ 10 actionview/lib/action_view/buffers.rb:47                               apps  7 Ir/op    68925
+      file: 1 more (#46805)
+ 11 activerecord/lib/active_record/relation/predicate_builder.rb:251       apps  8 Ir/op    68543
+      file: 8 more (#39863 #48538 #50829 #54753 #57694 #58074 #58465 #59031)
+ 12 activesupport/lib/active_support/parameter_filter.rb:196               apps  8 Ir/op    66612
+      line: #58958 Cache ParameterFilter regexp matches within arrays (rwalters44)
+      file: 2 more (#45545 #59395)
+ 16 activerecord/lib/active_record/connection_adapters/abstract/query_cach apps  8 Ir/op    61837
+      file: 2 more (#55939 #57089)
+ 17 activesupport/lib/active_support/core_ext/string/output_safety.rb:258  apps  8 Ir/op    61803
+      file: 2 more (#45236 #46893)
+ 18 activerecord/lib/arel/collectors/composite.rb:21                       apps  7 Ir/op    61456
+      file: 1 more (#57694)
+ 19 activesupport/lib/active_support/core_ext/object/blank.rb:192          apps  8 Ir/op    58602
+      file: 2 more (#56383 #56874)
+ 21 actionview/lib/action_view/helpers/tag_helper.rb:1540                  apps  8 Ir/op    55210
+      line: #57999 Avoid intermediate strings for tag attributes (ikraamg)
+      file: 9 more (#45236 #47159 #47163 #49377 #51646 #52365 #54042 #56596 ...)
+ 22 activerecord/lib/active_record/relation/where_clause.rb:8              apps  8 Ir/op    53608
+      line: #46805 Reduce usage of method delegations to gain more speed (amatsuda)
+      file: 3 more (#48284 #48531 #54946)
+ 23 actionpack/lib/action_controller/metal/request_forgery_protection.rb:8 apps  8 Ir/op    52965
+      file: 9 more (#54948 #55535 #58233 #58947 #58989 #59500 #59547 #59778 ...)
+ 24 activerecord/lib/arel/collectors/composite.rb:22                       apps  8 Ir/op    52943
+      file: 1 more (#57694)
+ 25 actionview/lib/action_view/helpers/tag_helper.rb:1554                  apps  8 Ir/op    52765
+      file: 10 more (#45236 #47159 #47163 #49377 #51646 #52365 #54042 #56596 ...)
+ 26 activerecord/lib/arel/table.rb:105                                     apps  8 Ir/op    52032
+      file: 3 more (#48932 #59768 #59773)
+ 27 activerecord/lib/active_record/relation/delegation.rb:146              apps  8 Ir/op    51139
+      file: 4 more (#46805 #47686 #56793 #57123)
+ 29 activerecord/lib/active_record/relation.rb:102                         apps  7 Ir/op    45914
+      line: #57123 Add durable named default scopes (AIndrewn617)
+      file: 29 more (#37724 #41622 #45161 #45231 #45413 #45565 #45724 #46524 ...)
+ 30 activemodel/lib/active_model/attribute_set.rb:555                      apps  8 Ir/op    45257
+      line: #58380 Introduce `ActiveModel::StoreAttribute` and rewrite `store_accessor` on top of i (kamipo)
+      file: 1 more (#53344)
+ 31 activesupport/lib/active_support/core_ext/string/output_safety.rb:73   apps  8 Ir/op    45051
+      file: 2 more (#45236 #46893)
+ 35 activerecord/lib/active_record/result.rb:276                           apps  8 Ir/op    42043
+      file: 1 more (#53999)
+ 36 actionview/lib/action_view/helpers/tag_helper.rb:1547                  apps  8 Ir/op    40125
+      line: #57999 Avoid intermediate strings for tag attributes (ikraamg)
+      file: 9 more (#45236 #47159 #47163 #49377 #51646 #52365 #54042 #56596 ...)
+ 37 activerecord/lib/active_record/connection_handling.rb:370              apps  8 Ir/op    39733
+      file: 7 more (#43510 #47755 #49584 #56850 #58731 #59029 #59135)
+ 38 activerecord/lib/active_record/result.rb:275                           apps  8 Ir/op    39342
+      file: 1 more (#53999)
+ 39 activemodel/lib/active_model/attribute_methods.rb:64                   apps  8 Ir/op    38531
+      line: #53886 Backport `#[]` and `#[]=` to Active Model (seanpdoyle)
+      file: 1 more (#39487)
+ 40 railties/lib/rails/engine.rb:851                                       apps  8 Ir/op    38066
+      file: 7 more (#45565 #46805 #51223 #54916 #56477 #57230 #58951)

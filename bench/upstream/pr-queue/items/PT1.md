@@ -17,7 +17,7 @@ rank: 25
 risky: true
 state: held
 pr:
-note: "parked idea; branch kept, not to open as-is. Corrected head keeps main's ordering and passed skeptical review. Four-app controls and full-suite A/A/candidate cohort finished; full-suite comparison rejected for the same checkpoint-test failure in every arm. No Sol/Astra on this head or Ruby master/ZJIT pass requested without sufficient impact. No upstream action authorized. Record: docs/upstream/test-overhead.md."
+note: "2026-11-30 (census 14, docs/upstream/rails-main-census-2026-11-30.md): DROP. Test-only path, not in request workloads; no accepted whole-suite benefit (test-overhead), and census 14 adds nothing new. parked idea; branch kept, not to open as-is. Corrected head keeps main's ordering and passed skeptical review. Four-app controls and full-suite A/A/candidate cohort finished; full-suite comparison rejected for the same checkpoint-test failure in every arm. No Sol/Astra on this head or Ruby master/ZJIT pass requested without sufficient impact. No upstream action authorized. Record: docs/upstream/test-overhead.md."
 passes:
   - {reviewer: skeptic, head: "75ff72edf42381d97398281399c0878c5e8cb08a", date: 2026-11-05, verdict: nits, open: "No demonstrated blockers; 13 graph scenarios, 500 mutation traces, live SQLite/thread/self-proxy and pin-failure probes. Optional reach wording applied; private map shape and return values intentionally differ."}
   - {reviewer: sol, head: "75ff72edf42381d97398281399c0878c5e8cb08a", date: 2026-11-05, verdict: changes, open: "Lazy shard insertion reverses restoration and orphan disconnection when a reader is added on an earlier writing-only shard mid-test."}

@@ -1,0 +1,24 @@
+# c14m yjit: 31 workloads; cluster self Ir as % of each workload
+query cache key hashing                  mean  0.892%  reach 29/31 (8 apps)  >=1%:  9  max  1.775% hackatime GET statusbar today  score 0.834
+IsolatedExecutionState reads             mean  0.741%  reach 29/31 (8 apps)  >=1%:  4  max  1.397% blog PATCH article (redirect)  score 0.693
+AR connection lookup                     mean  0.442%  reach 29/31 (8 apps)  >=1%:  4  max  1.375% casa PATCH casa case.json  score 0.413
+InheritableOptions parent reads (OO1)    mean  0.677%  reach 26/31 (7 apps)  >=1%:  6  max  2.305% writebook GET book  score 0.568
+filtered parameters                      mean  0.715%  reach 29/31 (8 apps)  >=1%:  5  max  3.486% hackatime GET statusbar today  score 0.669
+notifications fan-out                    mean  0.985%  reach 30/31 (8 apps)  >=1%: 11  max  3.205% codetriage perform SendSingleTriageEmailJob  score 0.953
+CSRF token masking                       mean  0.867%  reach 22/31 (6 apps)  >=1%: 15  max  2.970% blog GET article  score 0.616
+tag attribute building (TO1)             mean  1.246%  reach 13/31 (6 apps)  >=1%: 11  max 11.304% blog GET article  score 0.522
+tag escaping super (TE1)                 mean  0.186%  reach 12/31 (5 apps)  >=1%:  2  max  1.445% blog GET article  score 0.072
+env_config merge (build_request)         mean  0.260%  reach 23/31 (8 apps)  >=1%:  0  max  0.813% blog PATCH article (redirect)  score 0.193
+inertia_rails config (Hash#extract!)     mean  1.625%  reach 18/31 (4 apps)  >=1%: 16  max  8.742% react-starter-kit GET dashboard (Inertia JSON)  score 0.944
+cache_quoted_name                        mean  0.009%  reach  0/31 (0 apps)  >=1%:  0  max  0.039% codetriage perform SendSingleTriageEmailJob  score 0.000
+form builder Tags (FH2)                  mean  0.046%  reach  1/31 (1 apps)  >=1%:  1  max  1.429% blog GET article  score 0.001
+label translation (LBL1)                 mean  1.042%  reach  6/31 (6 apps)  >=1%:  4  max 18.102% redprints-cfp POST proposal invalid (Inertia errors)  score 0.202
+dirty tracking (DT1)                     mean  0.200%  reach 12/31 (6 apps)  >=1%:  1  max  1.734% casa PATCH casa case.json  score 0.077
+TimeWithZone/TZInfo (TWZ1)               mean  0.504%  reach 17/31 (8 apps)  >=1%:  2  max  5.375% hackatime GET dashboard stats (deferred)  score 0.276
+MessageEncryptor (MK1)                   mean  0.841%  reach 26/31 (8 apps)  >=1%: 16  max  1.879% blog PATCH article (redirect)  score 0.705
+Object#try (CB1, PI3)                    mean  0.000%  reach  0/31 (0 apps)  >=1%:  0  max  0.000% blog GET article  score 0.000
+debug view (DV1)                         mean  0.000%  reach  0/31 (0 apps)  >=1%:  0  max  0.000% blog GET article  score 0.000
+Hash#symbolize_keys! (cookie jar writes) mean  0.589%  reach 27/31 (8 apps)  >=1%:  5  max  1.320% blog PATCH article (redirect)  score 0.513
+Arel collectors (Composite, PlainString, Bind) mean  0.387%  reach 23/31 (8 apps)  >=1%:  1  max  1.590% codetriage perform SendSingleTriageEmailJob  score 0.287
+I18n gem (all callers)                   mean  2.021%  reach 22/31 (8 apps)  >=1%:  5  max 33.470% redprints-cfp POST proposal invalid (Inertia errors)  score 1.434
+validation messages (Error.generate_message, incl.) mean  2.153%  reach  3/31 (3 apps)  >=1%:  3  max 43.176% redprints-cfp POST proposal invalid (Inertia errors)  score 0.208

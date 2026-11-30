@@ -1,0 +1,34 @@
+I18n: 719307 Ir/op self in matching frames (10.51% of the window's work)
+   248771  34.6%  actionview/lib/action_view/helpers/tags/translator.rb:15 ActionView::Helpers::Tags::Translator#translate <- actionview/lib/action_view/helpers/tags/label.rb:23 ActionView::Helpers::Tags::Label::LabelBuilder#translation
+   238133  33.1%  activemodel/lib/active_model/translation.rb:85 ActiveModel::Translation#human_attribute_name <- actionview/lib/action_view/helpers/tags/translator.rb:33 ActionView::Helpers::Tags::Translator#human_attribute_name
+   134205  18.7%  actionview/lib/action_view/helpers/form_helper.rb:3045 ActionView::Helpers::FormBuilder#submit_default_value <- actionview/lib/action_view/helpers/form_helper.rb:2925 ActionView::Helpers::FormBuilder#submit
+    76923  10.7%  activemodel/lib/active_model/naming.rb:223 ActiveModel::Name#human <- actionview/lib/action_view/helpers/form_helper.rb:3030 ActionView::Helpers::FormBuilder#submit_default_value
+     6547   0.9%  actionview/lib/action_view/lookup_context.rb:46 block in <class:LookupContext> <- actionview/lib/action_view/lookup_context.rb:273 ActionView::LookupContext#initialize_details
+     4092   0.6%  actionview/lib/action_view/lookup_context.rb:48 block in <class:LookupContext> <- actionview/lib/action_view/lookup_context.rb:273 ActionView::LookupContext#initialize_details
+     4092   0.6%  actionview/lib/action_view/rendering.rb:40 ActionView::Rendering#process <- actionpack/lib/action_controller/metal.rb:331 ActionController::Metal#dispatch
+     3273   0.5%  actionview/lib/action_view/rendering.rb:43 ActionView::Rendering#process <- actionpack/lib/action_controller/metal.rb:331 ActionController::Metal#dispatch
+     3273   0.5%  actionview/lib/action_view/lookup_context.rb:47 block in <class:LookupContext> <- actionview/lib/action_view/lookup_context.rb:273 ActionView::LookupContext#initialize_details
+Tags::(Translator|Label): 35188 Ir/op self in matching frames (0.51% of the window's work)
+    35188 100.0%  actionview/lib/action_view/helpers/form_helper.rb:1298 ActionView::Helpers::FormHelper#label <- actionview/lib/action_view/helpers/form_helper.rb:2718 ActionView::Helpers::FormBuilder#label
+TagBuilder#(tag_options|append_tag_option): 405889 Ir/op self in matching frames (5.93% of the window's work)
+   126840  31.2%  actionview/lib/action_view/helpers/tag_helper.rb:1614 ActionView::Helpers::TagHelper::TagBuilder#self_closing_tag_string <- actionview/lib/action_view/helpers/tag_helper.rb:1386 ActionView::Helpers::TagHelper::TagBuilder#link
+    84287  20.8%  actionview/lib/action_view/helpers/tag_helper.rb:1533 ActionView::Helpers::TagHelper::TagBuilder#content_tag_string <- actionview/lib/action_view/helpers/tag_helper.rb:1806 ActionView::Helpers::TagHelper#content_tag
+    39280   9.7%  actionview/lib/action_view/helpers/tag_helper.rb:1763 ActionView::Helpers::TagHelper#tag <- actionview/lib/action_view/helpers/asset_tag_helper.rb:253 ActionView::Helpers::AssetTagHelper#stylesheet_link_tag
+    32733   8.1%  actionview/lib/action_view/helpers/tag_helper.rb:1763 ActionView::Helpers::TagHelper#tag <- actionview/lib/action_view/helpers/form_tag_helper.rb:596 ActionView::Helpers::FormTagHelper#submit_tag
+    31096   7.7%  actionview/lib/action_view/helpers/tag_helper.rb:1763 ActionView::Helpers::TagHelper#tag <- actionview/lib/action_view/helpers/active_model_helper.rb:26 ActionView::Helpers::ActiveModelInstanceTag#tag
+    26186   6.5%  actionview/lib/action_view/helpers/tag_helper.rb:1533 ActionView::Helpers::TagHelper::TagBuilder#content_tag_string <- actionview/lib/action_view/helpers/tag_helper.rb:1610 ActionView::Helpers::TagHelper::TagBuilder#tag_string
+    20458   5.0%  actionview/lib/action_view/helpers/tag_helper.rb:1763 ActionView::Helpers::TagHelper#tag <- actionview/lib/action_view/helpers/form_tag_helper.rb:1166 ActionView::Helpers::FormTagHelper#token_tag
+    17185   4.2%  actionview/lib/action_view/helpers/tag_helper.rb:1763 ActionView::Helpers::TagHelper#tag <- actionview/lib/action_view/helpers/form_tag_helper.rb:1175 ActionView::Helpers::FormTagHelper#method_tag
+    12275   3.0%  actionview/lib/action_view/helpers/tag_helper.rb:1763 ActionView::Helpers::TagHelper#tag <- actionview/lib/action_view/helpers/csrf_helper.rb:29 ActionView::Helpers::CsrfHelper#csrf_meta_tags
+    12275   3.0%  actionview/lib/action_view/helpers/tag_helper.rb:1763 ActionView::Helpers::TagHelper#tag <- actionview/lib/action_view/helpers/csrf_helper.rb:30 ActionView::Helpers::CsrfHelper#csrf_meta_tags
+     3273   0.8%  actionview/lib/action_view/helpers/tag_helper.rb:1673 ActionView::Helpers::TagHelper::TagBuilder#append_prefix_tag_option <- actionview/lib/action_view/helpers/tag_helper.rb:1763 ActionView::Helpers::TagHelper#tag
+InheritableOptions#initialize: 68739 Ir/op self in matching frames (1.00% of the window's work)
+    18821  27.4%  activesupport/lib/active_support/ordered_options.rb:49 ActiveSupport::OrderedOptions#[] <- activesupport/lib/active_support/ordered_options.rb:65 ActiveSupport::OrderedOptions#method_missing
+     9820  14.3%  activesupport/lib/active_support/ordered_options.rb:49 ActiveSupport::OrderedOptions#[] <- actionpack/lib/action_controller/metal/request_forgery_protection.rb:347 ActionController::RequestForgeryProtection#per_form_csrf_tokens
+     9820  14.3%  activesupport/lib/active_support/ordered_options.rb:49 ActiveSupport::OrderedOptions#[] <- actionpack/lib/action_controller/metal/request_forgery_protection.rb:347 ActionController::RequestForgeryProtection#allow_forgery_protection
+     8183  11.9%  activesupport/lib/active_support/ordered_options.rb:49 ActiveSupport::OrderedOptions#[] <- actionpack/lib/action_controller/metal/request_forgery_protection.rb:347 ActionController::RequestForgeryProtection#forgery_protection_verification_strategy
+     8183  11.9%  activesupport/lib/active_support/ordered_options.rb:49 ActiveSupport::OrderedOptions#[] <- actionpack/lib/abstract_controller/logger.rb:32 AbstractController::Logger#logger
+     6547   9.5%  activesupport/lib/active_support/ordered_options.rb:49 ActiveSupport::OrderedOptions#[] <- actionpack/lib/action_controller/metal/request_forgery_protection.rb:347 ActionController::RequestForgeryProtection#request_forgery_protection_token
+     3273   4.8%  activesupport/lib/active_support/ordered_options.rb:49 ActiveSupport::OrderedOptions#[] <- actionpack/lib/action_controller/metal/request_forgery_protection.rb:347 ActionController::RequestForgeryProtection#csrf_token_storage_strategy
+     2455   3.6%  activesupport/lib/active_support/ordered_options.rb:163 ActiveSupport::InheritableOptions#inheritable_copy <- actionpack/lib/abstract_controller/base.rb:195 AbstractController::Base#config
+     1637   2.4%  activesupport/lib/active_support/ordered_options.rb:163 ActiveSupport::InheritableOptions#inheritable_copy <- actionview/lib/action_view/base.rb:307 ActionView::Base#config

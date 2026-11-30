@@ -1,0 +1,19 @@
+I18n: 7959763 Ir/op self in matching frames (49.59% of the window's work)
+  3002525  37.7%  activemodel/lib/active_model/error.rb:109 ActiveModel::Error.generate_message <- activemodel/lib/active_model/error.rb:149 ActiveModel::Error#message
+  1821996  22.9%  activemodel/lib/active_model/error.rb:95 ActiveModel::Error.generate_message <- activemodel/lib/active_model/error.rb:94 ActiveModel::Error.generate_message
+  1225587  15.4%  activemodel/lib/active_model/translation.rb:85 ActiveModel::Translation#human_attribute_name <- activemodel/lib/active_model/error.rb:76 ActiveModel::Error.generate_message
+   740595   9.3%  activemodel/lib/active_model/naming.rb:223 ActiveModel::Name#human <- activemodel/lib/active_model/error.rb:75 ActiveModel::Error.generate_message
+   274446   3.4%  activemodel/lib/active_model/translation.rb:85 ActiveModel::Translation#human_attribute_name <- activemodel/lib/active_model/error.rb:59 ActiveModel::Error.full_message
+   246592   3.1%  actionview/lib/action_view/helpers/tags/translator.rb:15 ActionView::Helpers::Tags::Translator#translate <- actionview/lib/action_view/helpers/tags/label.rb:23 ActionView::Helpers::Tags::Label::LabelBuilder#translation
+   235942   3.0%  activemodel/lib/active_model/translation.rb:85 ActiveModel::Translation#human_attribute_name <- actionview/lib/action_view/helpers/tags/translator.rb:33 ActionView::Helpers::Tags::Translator#human_attribute_name
+   172860   2.2%  activemodel/lib/active_model/error.rb:64 ActiveModel::Error.full_message <- activemodel/lib/active_model/error.rb:175 ActiveModel::Error#full_message
+   139271   1.7%  actionview/lib/action_view/helpers/form_helper.rb:3045 ActionView::Helpers::FormBuilder#submit_default_value <- actionview/lib/action_view/helpers/form_helper.rb:2925 ActionView::Helpers::FormBuilder#submit
+    72913   0.9%  activemodel/lib/active_model/naming.rb:223 ActiveModel::Name#human <- actionview/lib/action_view/helpers/form_helper.rb:3030 ActionView::Helpers::FormBuilder#submit_default_value
+    11469   0.1%  actionview/lib/action_view/rendering.rb:40 ActionView::Rendering#process <- actionpack/lib/action_controller/metal.rb:331 ActionController::Metal#dispatch
+     4096   0.1%  actionview/lib/action_view/rendering.rb:43 ActionView::Rendering#process <- actionpack/lib/action_controller/metal.rb:331 ActionController::Metal#dispatch
+     3277   0.0%  actionview/lib/action_view/lookup_context.rb:48 block in <class:LookupContext> <- actionview/lib/action_view/lookup_context.rb:273 ActionView::LookupContext#initialize_details
+     3277   0.0%  actionview/lib/action_view/lookup_context.rb:47 block in <class:LookupContext> <- actionview/lib/action_view/lookup_context.rb:273 ActionView::LookupContext#initialize_details
+     3277   0.0%  actionview/lib/action_view/lookup_context.rb:46 block in <class:LookupContext> <- actionview/lib/action_view/lookup_context.rb:273 ActionView::LookupContext#initialize_details
+     1638   0.0%  actionview/lib/action_view/helpers/text_helper.rb:334 ActionView::Helpers::TextHelper#pluralize <- /home/user/workspace/repo/.corpus/census14s-blog/app/views/articles/_form.html.erb:4 #<Class:0x000000004a1c1188>#_app_views_articles__form_html_erb___4481695050682479495_13552
+apply_inflections: 60624 Ir/op self in matching frames (0.38% of the window's work)
+    60624 100.0%  activesupport/lib/active_support/inflector/methods.rb:37 ActiveSupport::Inflector#pluralize <- activesupport/lib/active_support/core_ext/string/inflections.rb:45 String#pluralize

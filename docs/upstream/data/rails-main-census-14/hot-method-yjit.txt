@@ -1,0 +1,61 @@
+# c14m yjit by method: 31 workloads; mean share, reach (workloads >= 0.1%), apps, max share, score = mean x reach/31
+  1  1.625% reach 18/31 apps 4 max  8.742% (react-starter-kit GET dashboard (Inertia JSON) score 0.944  activesupport/lib/active_support/core_ext/hash/slice.rb Hash#extract!
+  2  0.705% reach 29/31 apps 8 max  1.371% (blog PATCH article (redirect)) score 0.659  activesupport/lib/active_support/isolated_execution_state.rb ActiveSupport::IsolatedExecutionState.[]
+  3  0.661% reach 28/31 apps 8 max  3.266% (hackatime GET statusbar today) score 0.597  activesupport/lib/active_support/parameter_filter.rb ActiveSupport::ParameterFilter#value_for_key
+  4  1.318% reach 14/31 apps 4 max 10.748% (pingcrm GET contact edit) score 0.595  activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb ActiveRecord::ConnectionAdapters::PostgreSQL::DatabaseStatements#cast_result
+  5  0.589% reach 27/31 apps 8 max  1.320% (blog PATCH article (redirect)) score 0.513  activesupport/lib/active_support/core_ext/hash/keys.rb Hash#symbolize_keys!
+  6  0.655% reach 22/31 apps 6 max  1.943% (blog GET article) score 0.465  actionpack/lib/action_controller/metal/request_forgery_protection.rb ActionController::RequestForgeryProtection#csrf_token_hmac
+  7  0.511% reach 25/31 apps 7 max  1.669% (writebook GET book) score 0.412  activesupport/lib/active_support/ordered_options.rb ActiveSupport::InheritableOptions#initialize
+  8  0.347% reach 29/31 apps 8 max  0.775% (codetriage perform SendSingleTriageEmailJob) score 0.324  activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb ActiveRecord::ConnectionAdapters::QueryCache::Store::Key#initialize
+  9  0.393% reach 25/31 apps 7 max  1.133% (redprints-cfp GET proposals) score 0.317  actionpack/lib/action_dispatch/http/headers.rb ActionDispatch::Http::Headers#env_name
+ 10  1.093% reach  8/31 apps 3 max  9.311% (pingcrm POST contact invalid (Inertia errors)) score 0.282  activesupport/lib/active_support/inflector/methods.rb ActiveSupport::Inflector#apply_inflections
+ 11  0.292% reach 26/31 apps 8 max  0.899% (casa PATCH casa case.json) score 0.245  activerecord/lib/active_record/relation/merger.rb ActiveRecord::Relation::Merger#merge
+ 12  0.251% reach 28/31 apps 8 max  0.920% (hackatime GET statusbar today) score 0.226  activerecord/lib/active_record/result.rb ActiveRecord::Result::RowLayout#initialize
+ 13  0.562% reach 12/31 apps 6 max  6.193% (hackatime GET dashboard stats (deferred)) score 0.217  activesupport/lib/active_support/core_ext/time/calculations.rb Time#change
+ 14  0.258% reach 26/31 apps 8 max  0.918% (codetriage perform SendSingleTriageEmailJob) score 0.216  activesupport/lib/active_support/notifications/fanout.rb ActiveSupport::Notifications::Fanout#build_handle
+ 15  0.238% reach 28/31 apps 8 max  0.711% (codetriage perform SendSingleTriageEmailJob) score 0.215  activesupport/lib/active_support/notifications/fanout.rb ActiveSupport::Notifications::Fanout#groups_for
+ 16  0.516% reach 12/31 apps 6 max  4.448% (blog GET article) score 0.200  actionview/lib/action_view/helpers/tag_helper.rb ActionView::Helpers::TagHelper::TagBuilder#tag_options
+ 17  0.280% reach 22/31 apps 8 max  0.701% (react-starter-kit GET dashboard (Inertia JSON) score 0.199  activesupport/lib/active_support/message_encryptor.rb ActiveSupport::MessageEncryptor#new_cipher
+ 18  0.250% reach 23/31 apps 8 max  0.813% (blog PATCH article (redirect)) score 0.186  railties/lib/rails/engine.rb Rails::Engine#build_request
+ 19  0.250% reach 23/31 apps 8 max  1.041% (blog PATCH article (redirect)) score 0.185  activesupport/lib/active_support/callbacks.rb ActiveSupport::Callbacks#run_callbacks
+ 20  0.317% reach 18/31 apps 6 max  0.997% (pingcrm GET contact edit) score 0.184  actionpack/lib/abstract_controller/rendering.rb AbstractController::Rendering#view_assigns
+ 21  0.246% reach 23/31 apps 8 max  1.397% (blog GET article) score 0.183  activesupport/lib/active_support/core_ext/hash/keys.rb Hash#stringify_keys
+ 22  0.279% reach 20/31 apps 7 max  1.552% (casa PATCH casa case.json) score 0.180  activemodel/lib/active_model/attribute_set.rb ActiveModel::LazyIndexedAttributeSet#index_for_name
+ 23  0.255% reach 21/31 apps 6 max  0.670% (pingcrm GET contact edit) score 0.173  activesupport/lib/active_support/json/encoding.rb ActiveSupport::JSON::Encoding::JSONGemCoderEncoder#escape!
+ 24  0.278% reach 19/31 apps 7 max  1.241% (codetriage perform SendSingleTriageEmailJob) score 0.170  activerecord/lib/arel/visitors/visitor.rb Arel::Visitors::Visitor#visit
+ 25  0.202% reach 26/31 apps 8 max  0.570% (hackatime GET statusbar today) score 0.170  activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb ActiveRecord::ConnectionAdapters::QueryCache::Store#compute_if_absent
+ 26  0.199% reach 24/31 apps 7 max  0.533% (blog PATCH article (redirect)) score 0.154  activesupport/lib/active_support/event_reporter.rb ActiveSupport::EventReporter#emitting?
+ 27  0.213% reach 21/31 apps 7 max  1.086% (codetriage perform SendSingleTriageEmailJob) score 0.144  activerecord/lib/arel/collectors/plain_string.rb Arel::Collectors::PlainString#<<
+ 28  0.316% reach 14/31 apps 4 max  2.624% (codetriage perform SendSingleTriageEmailJob) score 0.142  activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb ActiveRecord::ConnectionAdapters::PostgreSQL::DatabaseStatements#perform_query
+ 29  0.170% reach 23/31 apps 8 max  0.381% (blog PATCH article (redirect)) score 0.126  activerecord/lib/active_record/connection_adapters/abstract/database_statements.rb ActiveRecord::ConnectionAdapters::DatabaseStatements#start_intent_log
+ 30  0.186% reach 21/31 apps 7 max  0.556% (writebook GET leaf.md) score 0.126  activerecord/lib/active_record/relation/where_clause.rb ActiveRecord::Relation::WhereClause#empty?
+ 31  0.185% reach 21/31 apps 8 max  0.594% (casa PATCH casa case.json) score 0.126  activerecord/lib/active_record/relation/delegation.rb ActiveRecord::Delegation::ClassMethods#create
+ 32  0.188% reach 20/31 apps 7 max  0.570% (hackatime GET statusbar today) score 0.121  activerecord/lib/active_record/relation/predicate_builder.rb ActiveRecord::PredicateBuilder#expand_from_hash
+ 33  0.533% reach  7/31 apps 2 max  3.463% (hackatime GET dashboard (Inertia XHR)) score 0.120  activesupport/lib/active_support/core_ext/object/deep_dup.rb Object#deep_dup
+ 34  0.242% reach 15/31 apps 7 max  1.483% (pingcrm GET contact edit) score 0.117  activemodel/lib/active_model/type/string.rb ActiveModel::Type::String#cast_value
+ 35  0.186% reach 19/31 apps 6 max  0.470% (writebook GET leaf.md) score 0.114  activerecord/lib/active_record/relation/predicate_builder.rb ActiveRecord::PredicateBuilder#handler_for
+ 36  0.147% reach 24/31 apps 8 max  0.349% (codetriage perform SendSingleTriageEmailJob) score 0.114  activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb ActiveRecord::ConnectionAdapters::QueryCache#cache_sql
+ 37  0.166% reach 21/31 apps 7 max  0.582% (codetriage perform SendSingleTriageEmailJob) score 0.112  activesupport/lib/active_support/event_reporter/log_subscriber.rb ActiveSupport::EventReporter::LogSubscriber.subscription_filter
+ 38  0.164% reach 21/31 apps 8 max  0.508% (blog PATCH article (redirect)) score 0.111  activesupport/lib/active_support/callbacks.rb ActiveSupport::Callbacks::CallbackChain::DefaultTerminator#call_direct
+ 39  0.197% reach 17/31 apps 7 max  0.801% (codetriage perform SendSingleTriageEmailJob) score 0.108  activerecord/lib/arel/table.rb Arel::Table#[]
+ 40  0.151% reach 22/31 apps 8 max  0.306% (casa PATCH casa case.json) score 0.107  activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb ActiveRecord::ConnectionAdapters::ConnectionPool::LeaseRegistry#lease
+ 41  0.275% reach 11/31 apps 5 max  2.794% (blog GET article) score 0.098  actionview/lib/action_view/helpers/tag_helper.rb ActionView::Helpers::TagHelper::TagBuilder#append_tag_option
+ 42  0.268% reach 11/31 apps 5 max  2.617% (blog GET article) score 0.095  activesupport/lib/active_support/core_ext/erb/util.rb ERB::Util.xml_name_escape
+ 43  0.208% reach 14/31 apps 4 max  0.771% (react-starter-kit GET dashboard (Inertia JSON) score 0.094  actionpack/lib/action_controller/metal/rendering.rb ActionController::Rendering#_set_vary_header
+ 44  0.171% reach 16/31 apps 4 max  0.803% (blog GET article) score 0.088  actionpack/lib/action_controller/metal/request_forgery_protection.rb ActionController::RequestForgeryProtection#xor_byte_strings
+ 45  0.137% reach 17/31 apps 8 max  0.454% (hackatime GET statusbar today) score 0.075  activerecord/lib/active_record/scoping.rb ActiveRecord::Scoping::ScopeRegistry#value_for
+ 46  0.134% reach 17/31 apps 7 max  0.466% (blog GET articles.json) score 0.074  activesupport/lib/active_support/callbacks.rb ActiveSupport::Callbacks::CallTemplate::ObjectCall#make_lambda
+ 47  0.162% reach 14/31 apps 4 max  0.737% (codetriage perform SendSingleTriageEmailJob) score 0.073  activerecord/lib/active_record/type/hash_lookup_type_map.rb ActiveRecord::Type::HashLookupTypeMap#key?
+ 48  0.141% reach 16/31 apps 7 max  0.456% (codetriage GET repo info.json) score 0.073  activerecord/lib/active_record/relation.rb ActiveRecord::Relation#initialize_copy
+ 49  0.186% reach 12/31 apps 5 max  1.445% (blog GET article) score 0.072  activesupport/lib/active_support/core_ext/erb/util.rb ActiveSupport::CoreExt::ERBUtil#html_escape
+ 50  0.130% reach 17/31 apps 6 max  0.292% (redprints-cfp GET proposals (Inertia JSON)) score 0.071  activesupport/lib/active_support/key_generator.rb ActiveSupport::CachingKeyGenerator#generate_key
+ 51  0.170% reach 13/31 apps 6 max  0.965% (blog GET articles.json) score 0.071  actionpack/lib/action_dispatch/routing/route_set.rb ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#call
+ 52  0.276% reach  8/31 apps 5 max  2.154% (writebook GET book) score 0.071  actionview/lib/action_view/helpers/asset_url_helper.rb ActionView::Helpers::AssetUrlHelper#asset_path
+ 53  0.166% reach 13/31 apps 5 max  1.397% (blog GET article) score 0.070  activesupport/lib/active_support/core_ext/string/output_safety.rb String#html_safe
+ 54  0.122% reach 17/31 apps 6 max  0.417% (blog GET article) score 0.067  activesupport/lib/active_support/ordered_options.rb ActiveSupport::OrderedOptions#[]
+ 55  0.146% reach 14/31 apps 4 max  0.603% (react-starter-kit deliver UserMailer#email_ve) score 0.066  activesupport/lib/active_support/message_verifier.rb ActiveSupport::MessageVerifier#generate_digest
+ 56  0.143% reach 14/31 apps 6 max  0.518% (hackatime GET statusbar today) score 0.065  activerecord/lib/active_record/relation/query_methods.rb ActiveRecord::QueryMethods#build_where_clause
+ 57  0.167% reach 12/31 apps 3 max  0.701% (react-starter-kit GET dashboard (Inertia JSON) score 0.064  activesupport/lib/active_support/message_verifier.rb ActiveSupport::MessageVerifier#hmac
+ 58  0.132% reach 15/31 apps 7 max  0.362% (codetriage perform SendSingleTriageEmailJob) score 0.064  activerecord/lib/active_record/relation/query_attribute.rb ActiveRecord::Relation::QueryAttribute#hash
+ 59  0.164% reach 12/31 apps 4 max  0.930% (hackatime GET dashboard stats (deferred)) score 0.064  activesupport/lib/active_support/json/decoding.rb ActiveSupport::JSON.decode
+ 60  0.106% reach 18/31 apps 8 max  0.258% (codetriage perform SendSingleTriageEmailJob) score 0.062  activesupport/lib/active_support/notifications/fanout.rb ActiveSupport::Notifications::Fanout::Handle#ensure_state!
