@@ -101,6 +101,7 @@ Ours, open (watch CI, comments, state):
 - rails/rails: #60043 (QCK1, head 40e4c9db8f, opened ready 2026-11-28 12:06 UTC), #59565. (#60024 merged 2026-11-28, removed.) (#60020 merged 2026-11-27, removed.)
 - rails/solid_cable#105 (SCB1) merged 2026-11-28 15:35 UTC, removed.
 - hashie/hashie#668 (HD4) merged 2026-11-29 13:04 UTC, removed; sferik's #666/#667 merged 14:05 UTC, so no CHANGELOG rebase is pending. No hashie PR of ours is open now: watch the hashie thread T-01a21e85-395a-745d-91c1-87edf5e6c7a1 for new ones and add them to `watch.txt`. dblock opened hashie#671 (his, not ours) and asked us to review it; not watched.
+- hashie/hashie#674 (HM6, head 23d9a8e7cf, opened ready 2026-11-30 08:38 UTC; gh polling only): report comments, reviews, merge or close, and the three Duel Perf jobs (Interpreter, YJIT, ZJIT); the ZJIT job may fail as the body says, report its result either way.
 - hashie/hashie#662 (HM5, merged 2026-11-28 13:12 UTC, stays watched): report maintainer replies (michaelherold, dblock) to our answer issuecomment-7241379662 (2026-11-28 15:19 UTC), which offered a `c.comment = :results` change; dblock answered 2026-11-28 17:39 UTC (yes to `:results`, and silence Danger when it has no comments).
 - ruby/uri#276 (UR1, head e2d2e21a57 after Thomas's rework push 2026-11-27 23:45 UTC; opened ready 20:56 UTC at c43954f; CI workflow action_required, waiting for a maintainer).
 - ruby/ruby: #20266 (SHK1, head 2bda3f18fa, prism) and #20267 (URF1, head 151bebd34d, VM), both opened ready
