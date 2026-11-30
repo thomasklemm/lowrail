@@ -14,16 +14,18 @@ depends_on: []
 stacked_on:
 alternative_of:
 impact: "qualified superclass and mixin references point at the constant's name like every other constant reference, so rename and other range edits in Ruby LSP stop rewriting the whole path (include A::B -> include Renamed)"
-evidence: [bench/upstream/rubydex_reviews/round2]
+evidence: [bench/upstream/rubydex_reviews/round2, bench/upstream/rubydex_reviews/round3]
 rank: 1
 risky: false
 state: built
 pr:
-note: "Found by thermos-sol and Astra while reviewing RDX3 round 1 (2026-11-30): RDX3 newly exposed the whole-path range at the top level, but owned mixins and superclasses have it on main. Round 2: c4ab1357de takes both nits (pub(crate), doc) and Astra's commit wording; RDX3 and RDX7 stack on it. #837 (Morriar, e76db1e380) stores its own whole-call mixin offset, so RDX8 does not change Mixin#location; main+#837 fails to compile with or without RDX8 (Mixin size assertion 16 vs 24, from #837 against current main), and with that assertion adjusted both suites pass. Merge-tree clean with #1091, #837, #1088, #1102, #1074, RDX6."
+note: "Round 3: both approve c4ab1357de and the body. Found by thermos-sol and Astra while reviewing RDX3 round 1 (2026-11-30): RDX3 newly exposed the whole-path range at the top level, but owned mixins and superclasses have it on main. Round 2: c4ab1357de takes both nits (pub(crate), doc) and Astra's commit wording; RDX3 and RDX7 stack on it. #837 (Morriar, e76db1e380) stores its own whole-call mixin offset, so RDX8 does not change Mixin#location; main+#837 fails to compile with or without RDX8 (Mixin size assertion 16 vs 24, from #837 against current main), and with that assertion adjusted both suites pass. Merge-tree clean with #1091, #837, #1088, #1102, #1074, RDX6."
 ownership: {date: 2026-11-30, checked: ["open PRs naming from_constant_name, resolving_qualified_superclass_and_mixin_references_at_the_constant_name that change rust/rubydex/src/indexing/ruby_indexer.rs, rust/rubydex/src/indexing/ruby_indexer_tests.rs, rust/rubydex/src/offset.rs, rust/rubydex/src/operation/ruby_builder.rs, rust/rubydex/src/resolution_tests.rs","Shopify/rubydex#837 and what references it"], hits: ["tracker: Shopify/rubydex#837 (open): Expose mixin locations"]}
 passes:
   - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "3409f8be7a", date: 2026-11-30, verdict: approve, open: "code approved; optional nits pub(crate) and a doc matching the fallback; internal #837 note wrong; corpus 609 range starts narrowed, nothing else"}
   - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "3409f8be7a", date: 2026-11-30, verdict: changes, open: "text only: name and link Ruby LSP 0.27.0.beta5's Rubydex backend in body and commit; internal #837 note wrong; Rails corpus 875 range replacements only"}
+  - {reviewer: thermos-sol, orb: "T-01a22c09-755b-75d7-b1a5-f2463a63012e", head: "c4ab1357de", date: 2026-11-30, verdict: approve, open: "nits taken; corpus 609 range starts narrowed only; body and commit approved"}
+  - {reviewer: astra, orb: "T-01a22c09-816c-764e-a113-9958ca991179", head: "c4ab1357de", date: 2026-11-30, verdict: approve, open: "corpus and LSP outputs unchanged from 3409f8be7a; body approved"}
 ---
 
 # Point superclass and mixin references at the constant's name
