@@ -43,7 +43,23 @@ module Redis; end
 | `class_name: "Foo"`, `through:`/`source:` with inferred classes, `has_many :users` | 194 strings + symbols | the class name Active Record infers |
 | `validates :x, email: true`, Pundit `authorize`, serializers by model name | part of "other" | `EmailValidator`, `PostPolicy`, `PostSerializer` |
 | Administrate `app/dashboards`, Pundit `app/policies`, `.rubocop.yml` cop names | 188 + 32 + 11 in Flow | every class in those directories, every cop the config names |
+| Sorbet `T::Enum` values, Concern `ClassMethods`, the application class, `APP_PATH` | small, in every app | read by Sorbet, `ActiveSupport::Concern` and Rails boot |
+| Qualified constant names in strings (`"Billing::Invoice"`) and in shell scripts (`rails runner 'Foo.call'`) | small | a string or script token that names an existing constant |
 | Discourse `Jobs.enqueue(:foo)`, registries (`register_*`, `"name".camelize`, Temporal activities) | app-specific | out of scope for a general add-on; an app can add its own document |
+
+## Lessons from a first consumer
+
+A dead-code cleanup in a private Rails app (2026-11-30) used this mechanism by hand, booting the app's test
+environment to list routes, recurring jobs, registries and association classes, and wrote them into one synthetic
+document. It cut that app's candidates by about 80% and left only a few constants for manual review. Three lessons:
+
+* **Keep the add-on out of production.** Rubydex lives in the development and test groups, so a file that requires it
+  must not sit under an eager-loaded path (`autoload_lib(ignore:)` or outside `app/` and `lib/`); otherwise
+  production boot fails.
+* **Delete in rounds.** The query counts references, not reachability, so removing a dead constant can make the
+  constants only it used into new candidates.
+* **Check persisted names first.** Job classes and serialized class names can live on in a database after their last
+  reference is gone; look there before deleting.
 
 ## Open questions
 

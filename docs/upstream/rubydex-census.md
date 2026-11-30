@@ -122,6 +122,13 @@ Rerunning main reproduces the first run's 13,544 on the 17 apps exactly.
 
 ## Issue and follow-ups (2026-11-30)
 
+* Gaps found earlier in a private app's cleanup, rechecked here: `self.prepend M` and `self.include M` inside a block
+  or `class_eval` leave `M` unreferenced on main and are covered by RDX3 (#1113)
+  ([self_mixin.rb](../../bench/upstream/rubydex_census/self_mixin.rb)). `C.include M` and
+  `C.class_eval { include M }` reference `M` but add no ancestor to `C` (a lead for resolution, not a dead-code bug).
+  A dynamic receiver like `g = G; g::E` is the polymorphic case below. Consumers keep their own `self::X` filtering:
+  #1114 is closed.
+
 * Posted as [#1117](https://github.com/Shopify/rubydex/issues/1117) with Thomas's approval, with a repro whose
   constant is reported dead (`module Top::X; Z = 1; end` plus `module A::B::C; Top::X::Z; end`), checked on main
   c7d71c9 with [repros.rb](../../bench/upstream/rubydex_census/repros.rb). File order doesn't change the result; the
