@@ -1,0 +1,11 @@
+=== master prism
+-e: string contains null byte (ArgumentError)
+=== master parse.y
+-e:1:in 'Kernel#eval': string contains null byte (ArgumentError)
+	from -e:1:in '<main>'
+=== pev prism
+-e:1:in 'Kernel#eval': string contains null byte (ArgumentError)
+	from -e:1:in '<main>'
+=== pev parse.y
+-e:1:in 'Kernel#eval': string contains null byte (ArgumentError)
+	from -e:1:in '<main>'

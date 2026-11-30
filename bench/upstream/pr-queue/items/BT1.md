@@ -5,7 +5,7 @@ kind: fix
 area: vm_backtrace.c, location_format (Exception#backtrace, Kernel#caller, Location#to_s)
 reviewer: "nobu (author of b9ad19da12 in #17882)"
 branch: thomasklemm/backtrace-format-length
-head: "5fc1871eec45270a068d2ecba6654eef979c5f6e"
+head: "54c940128e690373aebacf56a6db9f02a4e03aba"
 base: master
 built_on: "274cfe719a"
 introduced_by: 17882
@@ -349,20 +349,9 @@ passes:
 
 # Append backtrace location strings by length
 
-Since `location_format` switched to `"%"PRIsVALUE`, every backtrace line goes through `ruby__sfvextra`, which converts, encoding-checks and `StringValueCStr`s the file and method name. That made `Kernel#caller` and `Exception#backtrace` slower than in 4.0, and a backtrace whose file path contains a NUL byte can no longer be built. Such a path gets that far through `eval` with Prism, the default parser; parse.y rejects it earlier:
+Since `location_format` switched to `"%"PRIsVALUE`, every backtrace line goes through `ruby__sfvextra`, which converts, encoding-checks and `StringValueCStr`s the file and method name. That made `Kernel#caller` and `Exception#backtrace` slower than in 4.0.
 
-```ruby
-begin
-  eval("raise 'boom'", nil, "a\0b.rb")
-rescue => e
-  p e.backtrace[0].sub("\0", "<NUL>")
-end
-# 4.0.9:  "a:1:in '<main>'"
-# master: string contains null byte (ArgumentError) from Exception#backtrace
-# this:   "a<NUL>b.rb:1:in '<main>'"
-```
-
-This appends both strings by their length instead, choosing the encoding the same way `ruby__sfvextra` does, so it still doesn't depend on NUL termination. The output is unchanged for other paths and names.
+This appends both strings by their length instead, choosing the encoding the same way `ruby__sfvextra` does, so it still doesn't depend on NUL termination. It builds the same strings as before.
 
 This makes backtraces faster again. Under Callgrind, one `caller` on a 150-frame stack takes 1.09M instructions on master and 0.85M with this change, and `Exception#backtrace` 1.10M and 0.86M; repeated runs agree within 0.03%.
 
