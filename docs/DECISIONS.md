@@ -11,7 +11,8 @@ These hold above everything below.
 
 * **Two approvals replace Thomas's** (Thomas, 2026-11-27): the coordinator decides as it would recommend, and posts
   comments and replies, opens PRs and pushes to open PRs itself, on our PRs and others', once `thermos-sol` and Astra
-  both approved the exact text or head. Thomas gets the overview afterwards. The etiquette below still decides whether
+  both approved the exact text or head (for short replies and comments on our own PRs, `thermos-sol` and `opus`; see
+  "Fewer Astra rounds"). Thomas gets the overview afterwards. The etiquette below still decides whether
   a comment belongs at all (no pings, no burndown data); the three bullets below apply where those two reviews are
   missing. Releases and publishing lowrail-profile still need Thomas.
 * **No comments on other people's PRs or issues** (measurements, reviews, suggestions, thanks) **unless Thomas approved
@@ -470,6 +471,12 @@ enter the queue at `built`; an item is `reviewed` only when the floor below appr
   Every Astra brief includes the relevance and currency check of every project the body, issue or comment cites
   ([Pull requests](#pull-requests), "Cite only relevant, current projects"): stars, downloads, last push or release,
   and the order by reach.
+* **Fewer Astra rounds** (Thomas, 2026-11-30): Astra runs once per item, on the head and body that `thermos-sol`
+  (or the Opus detailed pass) has already approved, shortly before opening or pushing. Review rounds before that
+  iterate with `thermos-sol` and `opus`, not Astra. After Astra's pass, a fix of a point Astra raised goes back to
+  Astra as a delta confirm; any other wording or comment-only change needs only `thermos-sol`. Short replies and
+  comments on our own PRs need `thermos-sol` and `opus`, not Astra; issues, comments on others' PRs and replies with
+  new measurements or behaviour claims keep Astra.
 
 Beyond the floor:
 
@@ -499,7 +506,8 @@ exactness work, upstream text, design questions and reviews. A Sonnet thread who
 hands it to Opus. Whatever a Sonnet thread produces for upstream or for a decision (code, records with claims,
 measurements) gets an `opus` review as well, besides the usual passes. Record in the thread's report whether Sonnet's
 result needed corrections; decide after a week. Lead models stay Claude (Thomas, 2026-11-27); OpenAI models review,
-with every thermos-sol and Astra pass as before: there is quota for them, so never skip or thin out a review to save it.
+with every thermos-sol pass and the Astra passes above: there is quota for them, so never skip or thin out a review
+to save it.
 
 ### Exactness checklist
 
