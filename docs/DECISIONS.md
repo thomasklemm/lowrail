@@ -355,7 +355,7 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   there is a reason to close one and report an issue instead, proposed to Thomas. Not covered: ruby/ruby-bench, and a
   fix for our own test that turns others' CI red (2026-11-04).
 * **Gems: at most 2 of our PRs without a maintainer response per repository** (2026-11-04); **ruby/ruby-bench** is
-  exempt (2026-11-05), and so is **Shopify/rubydex**: new PRs may open through the queue (Thomas, 2026-11-30).
+  exempt (2026-11-05), and **Shopify/rubydex** has its own cap: at most 10 of our PRs open (Thomas, 2026-11-30).
 * **Stacked PRs open right away** (2026-11-05) with the stacked sentence; #N's body links back. Once #N merges, rebase
   the stacked PR to its own change. (GitHub's native stacking needs both branches in the base repo.)
 * **Keep open PRs mergeable:** resolve conflicts promptly, keep CI green where the failure is ours (show unrelated
