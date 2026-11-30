@@ -1,6 +1,6 @@
 # Rubydex dead-code census (2026-11-30)
 
-Shopify/rubydex's `dead_code_candidates` run on the 17 Lowrail census apps, to find false positives and gaps that a
+Shopify/rubydex's `dead_code_candidates` run on the 17 Lowrail census apps (all 20 in the follow-up below), to find false positives and gaps that a
 generic rubydex fix removes. Queue items: [RDX1–RDX8](../../bench/upstream/pr-queue/items). Earlier research:
 [rubydex.md](../rubydex.md). The Rails knowledge that does not belong in the rubydex core is sketched in
 [rubydex-rails-addon.md](../rubydex-rails-addon.md).
@@ -88,6 +88,37 @@ are the Todo lead above (`Redis::RedisKeys::*`), 9 look like real dead constants
 runtime). Lobsters' 150 `db/old_migrations` and Lago's 57 `db/clickhouse_migrate` candidates are migrations under
 another path. Constants named only in `class_name: "Foo"` strings (194 "string" hits) and in symbols
 (`has_many :users`, `Jobs.enqueue(:foo)`) are Rails conventions as well.
+
+## Follow-up: all 20 census apps, and RDX7 measured
+
+The first run missed three of `script/census`'s apps: flow (AixleHQ/flow 6a8b5fd), hackatime (74deec4) and thinkroom
+(f7865d0). Same setup and scripts. Raw data:
+[census-2026-11-30-20apps.tar.gz](../../bench/upstream/rubydex_census/census-2026-11-30-20apps.tar.gz) (main on all
+20 apps, fix on the three, RDX7 alone on all 20); [main-vs-rdx7.txt](../../bench/upstream/rubydex_census/main-vs-rdx7.txt).
+Rerunning main reproduces the first run's 13,544 on the 17 apps exactly.
+
+| Build | flow | hackatime | thinkroom | All 20 apps |
+| --- | ---: | ---: | ---: | ---: |
+| main | 1,912 | 351 | 144 | 15,951 |
+| fix (combined + RDX6) | 1,896 | 348 | 144 | |
+| RDX7 alone on main | 1,909 | 351 | 144 | 15,947 |
+
+* **fix**: −20 anonymous `Class.new` and `Module.new` (#1111), −2 read through `self::X` and `self.class::X` in
+  Flow (#1114), +3 `APP_PATH` from the now-indexed `bin/rails` (#1115), as in the first run.
+* **RDX7** removes 4 candidates and adds none, all false positives: Flow's three Shrine uploaders
+  (`include LogoUploader::Attachment(:logo)`) and Lobsters' `FullTextSearch`.
+* **Flow's "other" (388)** is almost all convention the path categories miss: 188 Administrate dashboards, 32 Pundit
+  policies, 33 Temporal activities, about 100 tool classes looked up by `"name".camelize` (`PersonalTools::*`,
+  `InternalTools::*`), provider classes found through a registry (`Trackers::Provider.for`), RuboCop cops named in
+  `.rubocop.yml`, validators named by `validates`. A few unreferenced constants (`TriggerFilter::OPERATORS`) look
+  really dead. Hackatime and thinkroom have 7 "other" in total: `APP_PATH` and Active Record models named only by
+  associations.
+* **Namespaces with live members** (design, not a fix): `module Activities; module AgentCredentials; class X` makes
+  `Activities::AgentCredentials` a candidate even when `X` is used, because the module itself is never named. 1,124
+  of the 15,036 fix-build candidates on the 20 apps have a non-candidate declaration below them, though that count
+  also includes classes whose own constants are used only inside them. Rubydex counts references, not reachability,
+  on purpose (`dead_code_candidates_counts_references_rather_than_reachability`, and the README; counted with [namespaces.rb](../../bench/upstream/rubydex_census/namespaces.rb)), so this belongs
+  in a consumer's filter or the Rails add-on, not in a PR.
 
 ## Issue draft for Thomas (not posted)
 

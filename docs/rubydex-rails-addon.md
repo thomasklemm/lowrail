@@ -42,10 +42,14 @@ module Redis; end
 | `config/recurring.yml`, `config/sidekiq*.yml`, `schedule.rb` | part of jobs | the `class:` values |
 | `class_name: "Foo"`, `through:`/`source:` with inferred classes, `has_many :users` | 194 strings + symbols | the class name Active Record infers |
 | `validates :x, email: true`, Pundit `authorize`, serializers by model name | part of "other" | `EmailValidator`, `PostPolicy`, `PostSerializer` |
-| Discourse `Jobs.enqueue(:foo)`, registries (`register_*`) | app-specific | out of scope for a general add-on; an app can add its own document |
+| Administrate `app/dashboards`, Pundit `app/policies`, `.rubocop.yml` cop names | 188 + 32 + 11 in Flow | every class in those directories, every cop the config names |
+| Discourse `Jobs.enqueue(:foo)`, registries (`register_*`, `"name".camelize`, Temporal activities) | app-specific | out of scope for a general add-on; an app can add its own document |
 
 ## Open questions
 
+* Namespace modules whose members are live (`Activities::AgentCredentials`) are candidates because rubydex counts
+  references, not reachability. A consumer filter that drops a namespace with any non-candidate member fits here,
+  not in the core.
 * Polymorphic constants (`self.class::Result`, 11% of candidates) are not a Rails convention; they need either a
   core heuristic or a per-app allow list. See the census doc.
 * Where it lives: a separate gem using the Ruby API, or a Ruby LSP add-on that already knows the Rails app. Ruby LSP's

@@ -13,8 +13,8 @@ tracker: []
 depends_on: []
 stacked_on:
 alternative_of:
-impact: "constants and methods used inside non-constant mixin arguments (include Searchable[:title], include Rails.application.routes.url_helpers) get references; 34 such sites in the 17 census apps"
-evidence: [bench/upstream/rubydex_census/census-2026-11-30.tar.gz]
+impact: "constants and methods used inside non-constant mixin arguments (include Searchable[:title], include Rails.application.routes.url_helpers) get references; 34 such sites in the 17 census apps; on all 20 census apps RDX7 alone removes 4 dead-code false positives (Flow Shrine uploaders, Lobsters FullTextSearch) and adds none"
+evidence: [bench/upstream/rubydex_census/census-2026-11-30.tar.gz, bench/upstream/rubydex_census/census-2026-11-30-20apps.tar.gz, bench/upstream/rubydex_census/main-vs-rdx7.txt]
 rank: 2
 risky: false
 state: built
