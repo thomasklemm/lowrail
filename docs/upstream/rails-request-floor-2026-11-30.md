@@ -267,8 +267,9 @@ read for overlap.
    `ActionView::Base.default_formats` to an unregistered symbol would no longer get `ArgumentError` on `*/*`
    requests. Next step: a branch and `script/upstream-bench` with A/A in all three modes, then the queue.
 2. **RF2 and RF7** are the largest gate costs (6–7% of a minimal request at `:fatal`, 5% more when logging). Both
-   wait: RF2 for #58957 and RF7 because PM3 was closed. The logging-on numbers here are new evidence that PM3's
-   "too small" judgement was made at `:fatal`. Whether that changes anything is Thomas's call.
+   wait: RF2 for #58957 and RF7 because PM3 was closed. PM3's "too small" judgement was made at `:fatal`; with
+   logging at `:info` RF7 is still a census mean of 0.87%, and the area sits next to #58957. **Thomas decided
+   2026-11-30: PM3 stays closed.**
 3. **RF4b** goes to the Ruby leads (Onigmo), not Rails.
 4. **RF3, RF5, RF6** stay with their open PRs; RF4 needs a Puma-shaped rerun; RF8 is recorded.
 

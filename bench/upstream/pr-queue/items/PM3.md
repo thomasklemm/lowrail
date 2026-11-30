@@ -16,7 +16,7 @@ rank: 13
 risky: false
 state: closed
 pr: 59674
-note: "2026-11-30 (coordinator): not reopened. Logging-on evidence (docs/upstream/rails-request-floor-2026-11-30.md, RF7): log_level_satisfied? is 5% of a minimal request with logging at info but a census mean of 0.87% (0.34% at :fatal), it was closed once already, and the area sits next to linyiru's open #58957; put to Thomas with the recommendation not to reopen now. Earlier: parked idea: #59674 closed 2026-11-05 (Thomas), exact and reviewed but too small to move a whole request; not to be reopened as is. Branch kept"
+note: "2026-11-30 (Thomas): stays closed, decided on the logging-on evidence. 2026-11-30 (coordinator): not reopened. Logging-on evidence (docs/upstream/rails-request-floor-2026-11-30.md, RF7): log_level_satisfied? is 5% of a minimal request with logging at info but a census mean of 0.87% (0.34% at :fatal), it was closed once already, and the area sits next to linyiru's open #58957; put to Thomas with the recommendation not to reopen now. Earlier: parked idea: #59674 closed 2026-11-05 (Thomas), exact and reviewed but too small to move a whole request; not to be reopened as is. Branch kept"
 passes:
   - {reviewer: sol, head: "cec8010a8b", date: 2026-11-05, verdict: changes, open: "first review: disclosure, arity, numbers, links; applied in the body"}
   - {reviewer: skeptic, head: "cec8010a8b", date: 2026-11-05, verdict: approve, open: ""}
