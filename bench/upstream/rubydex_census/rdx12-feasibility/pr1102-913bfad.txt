@@ -1,0 +1,17 @@
+
+thread 'operation::applier::resolution_tests::rdx12_probe::included_constant_beats_top_level' (32115) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+resolve #1 gives a different graph when units are reordered under `Perturbation::Full` (seed 4). Remove the ordering assumption or record it with `order_dependent(Perturbation::Full, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+- default order
++ reordered
++ declaration A::M::X: referenced at file:///a.rb:10:11-10:12
+- declaration X: referenced at file:///a.rb:10:11-10:12
++ reference at file:///a.rb:10:11-10:12: resolved to A::M::X
+--
+
+thread 'resolution::tests::rdx12_probe::included_constant_beats_top_level' (32117) panicked at rubydex/src/test_utils/graph_test.rs:138:13:
+resolve #1 gives a different graph when units are reordered under `Perturbation::Full` (seed 4). Remove the ordering assumption or record it with `order_dependent(Perturbation::Full, OrderDependence::...)` before resolving (see docs/resolution-fixed-point.md).
+- default order
++ reordered
++ declaration A::M::X: referenced at file:///a.rb:10:11-10:12
+- declaration X: referenced at file:///a.rb:10:11-10:12
++ reference at file:///a.rb:10:11-10:12: resolved to A::M::X

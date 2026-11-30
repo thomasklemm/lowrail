@@ -1,0 +1,5 @@
+--- a/rust/rubydex/src/resolution.rs
++++ b/rust/rubydex/src/resolution.rs
+@@ run_resolution
+-            if is_module || chain_incomplete {
++            if is_module && !chain_incomplete {

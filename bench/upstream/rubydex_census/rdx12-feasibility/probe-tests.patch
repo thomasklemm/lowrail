@@ -1,0 +1,54 @@
+diff --git a/rust/rubydex/src/resolution_tests.rs b/rust/rubydex/src/resolution_tests.rs
+index e810aac..a90696d 100644
+--- a/rust/rubydex/src/resolution_tests.rs
++++ b/rust/rubydex/src/resolution_tests.rs
+@@ -6068,3 +6068,49 @@ mod visibility_resolution_tests {
+         assert_declaration_does_not_exist!(context, "Foo::<Foo>");
+     }
+ }
++
++mod rdx12_probe {
++    use super::*;
++
++    #[test]
++    fn included_constant_beats_top_level() {
++        let mut context = graph_test();
++        context.index_uri("file:///a.rb", {
++            r"
++            module A
++              module M
++                X = 25
++              end
++            end
++
++            class C
++              include A::M
++
++              def f = X
++            end
++
++            X = 1000
++            "
++        });
++        context.resolve();
++        assert_constant_reference_to!(context, "A::M::X", "file:///a.rb:10:11-10:12");
++    }
++
++    #[test]
++    fn unknown_include_keeps_object_fallback() {
++        let mut context = graph_test();
++        context.index_uri("file:///a.rb", {
++            r"
++            class C
++              include Missing::M
++
++              def f = X
++            end
++
++            X = 1000
++            "
++        });
++        context.resolve();
++        assert_constant_reference_to!(context, "X", "file:///a.rb:4:11-4:12");
++    }
++}

@@ -1,0 +1,5 @@
+thread 'resolution::tests::rdx12_probe::included_constant_beats_top_level' (28271) panicked at rubydex/src/resolution_tests.rs:6096:9:
+assertion `left == right` failed: Expected reference at `file:///a.rb:10:11-10:12` to be resolved to `A::M::X`, but got `X`
+thread 'operation::applier::resolution_tests::rdx12_probe::included_constant_beats_top_level' (28269) panicked at rubydex/src/operation/../resolution_tests.rs:6096:9:
+assertion `left == right` failed: Expected reference at `file:///a.rb:10:11-10:12` to be resolved to `A::M::X`, but got `X`
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 1157 filtered out; finished in 0.00s

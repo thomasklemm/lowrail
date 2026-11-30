@@ -1,0 +1,10 @@
+thread 'resolution::tests::rdx12_probe::unknown_include_keeps_object_fallback' (29225) panicked at rubydex/src/resolution_tests.rs:6114:9:
+Reference to found at `file:///a.rb:4:11-4:12` is unresolved
+thread 'operation::applier::resolution_tests::rdx12_probe::unknown_include_keeps_object_fallback' (29223) panicked at rubydex/src/operation/../resolution_tests.rs:6114:9:
+Reference to found at `file:///a.rb:4:11-4:12` is unresolved
+thread 'resolution::tests::rdx12_probe::included_constant_beats_top_level' (29224) panicked at rubydex/src/resolution_tests.rs:6096:9:
+Reference to found at `file:///a.rb:10:11-10:12` is unresolved
+thread 'operation::applier::resolution_tests::rdx12_probe::included_constant_beats_top_level' (29222) panicked at rubydex/src/operation/../resolution_tests.rs:6096:9:
+Reference to found at `file:///a.rb:10:11-10:12` is unresolved
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 1157 filtered out; finished in 0.00s
+test result: FAILED. 1080 passed; 81 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s

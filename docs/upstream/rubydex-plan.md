@@ -52,7 +52,7 @@ of both outliers are in [Performance](#performance-release-build-2026-11-30) bel
    | 3 class nested under its superclass in an implicit namespace | 1 | #1087, PR #1088 | wait |
    | 3b a conditional alias (`Minitest = MiniTest unless defined? Minitest`, aasm) sorted before the module turns it into an alias, so `include Minitest::Expectations` on `Object` never resolves (order dependence, see Performance) | 6 + 15,640 of sure's 16,804 unresolved | nothing | issue |
    | 4 compact-only namespace read from two levels deep | 1 | our #1117 | wait for #1102 |
-   | 5 `include A::M` then a bare `X`: rubydex takes top-level `X` before the included module's | 1 | nothing (the #1101 design doc names the mechanism) | issue |
+   | 5 `include A::M` then a bare `X`: rubydex takes top-level `X` before the included module's | 1 | nothing; the fix is #1101's step 3 (quiescence pass), and #1102 adds its `final_pass` | issue, no PR ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)) |
    | 6 constants in mixin call arguments | 3 | our #1118 | waiting |
    | 7 `Target.prepend(self)` in a module body | 2 | nothing | issue question or add-on |
    | 8 `class Col::Create` inside `module DW` (Zeitwerk) | 21 | by design | add-on |
@@ -76,8 +76,8 @@ types, #809; the add-on does it, conditional on a live owner).
 
 No external PR opened since early October has a review, including ours. Thomas, 2026-11-30: don't overwhelm the
 maintainers (DECISIONS). With 7 PRs and one issue open and no response yet, nothing new is posted. Next in line, one
-at a time once a maintainer responds: the alias-order fix (RDX11), then the included-constant fix (RDX12) or its
-issue (approved by thermos-sol and Astra). The alias-order issue will not be posted: it is already reported as #811
+at a time once a maintainer responds: the alias-order fix (RDX11), then the included-constant issue (approved by thermos-sol and Astra; no RDX12 PR: a fix on main
+conflicts with #1101/#1102, [feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)). The alias-order issue will not be posted: it is already reported as #811
 (open, correctness still under consideration), so its filename-dependent repro goes into RDX11's body, and without a
 fix nothing new is posted. Issue 3 (by-name `expr::NAME`) and RDX10 stay held. Nothing comments on #1091, #1101 or #1102 without
 Thomas.
