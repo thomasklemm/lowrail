@@ -74,9 +74,11 @@ types, #809; the add-on does it, conditional on a live owner).
 
 ## Pacing
 
-No external PR opened since early October has a review, including ours. Each new PR spends goodwill, so the order is:
-one crash fix with a two-line repro (RDX9), then issues with minimal repros (3b, 5, dynamic
-reads). Nothing comments on #1091, #1101 or #1102 without Thomas.
+No external PR opened since early October has a review, including ours. Thomas, 2026-11-30: don't overwhelm the
+maintainers (DECISIONS). With 7 PRs and one issue open and no response yet, nothing new is posted. Next in line, one
+at a time once a maintainer responds: the alias-order fix (RDX11) or its issue, then the included-constant fix (RDX12)
+or its issue. Issue 3 (by-name `expr::NAME`) and RDX10 stay held. Nothing comments on #1091, #1101 or #1102 without
+Thomas.
 
 ## Performance (release build, 2026-11-30)
 

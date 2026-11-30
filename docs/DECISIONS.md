@@ -352,6 +352,11 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   items as drafts where the repo has room, every pass on the exact head.
 * **Shopify/rubydex opens ready** (Thomas, 2026-11-30): once both reviewers approve the exact head and body, the
   agent opens it without `--draft`, or marks an existing draft ready with `script/pr-queue ready ID`.
+* **Don't overwhelm the rubydex maintainers** (Thomas, 2026-11-30): the cap of 10 is a ceiling, not a target. While
+  none of our open rubydex PRs or issues has a maintainer response, nothing new is posted there (no PR, no issue);
+  reviewed items wait in the queue as `held` with the reason. After a response, at most one new post at a time, the
+  next only after that one has been answered. Fixes go to our open PRs, and a PR replaces an issue rather than adding
+  to it.
 * **ruby/ruby: none open unless Thomas names the item** (2026-11-04): we have to get better at ruby/ruby PRs first.
   A named item opens once built and reviewed, after "Thomas can explain it first". Named and unopened: ZJIT lead 3
   (ZL3; 2026-11-14). Earlier exceptions are in the archive. Other recorded slots (GC pool-budget fix, Z13's top lead,
