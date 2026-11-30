@@ -38,6 +38,15 @@ module RailsCensus
       ENV.update("RAILS_ENV" => "production", "RACK_ENV" => "production", "LOWRAIL" => "0",
         "SECRET_KEY_BASE_DUMMY" => "1", "SKIP_TELEMETRY" => "1", "RAILS_LOG_LEVEL" => "fatal",
         "APP_VERSION" => "census", "GIT_REVISION" => "census")
+      # CENSUS_LOGGING=generated keeps the app's production logging (level and Active Record logger); logs that go
+      # to STDOUT go to /dev/null, sync as under Puma. Default: :fatal, as in every census round.
+      if generated_logging?
+        ENV.delete("RAILS_LOG_LEVEL")
+        $stdout = STDOUT.dup
+        $stdout.sync = true
+        STDOUT.reopen(File::NULL, "w")
+        STDOUT.sync = true
+      end
       ENV["DATABASE_ADAPTER"] ||= "sqlite"
       require File.expand_path("config/application")
       Rails.application.config.yjit = mode == "yjit"
@@ -61,8 +70,10 @@ module RailsCensus
       end
       raise "wrong YJIT mode" unless RubyVM::YJIT.enabled? == (mode == "yjit")
       raise "wrong ZJIT mode" unless !!(defined?(RubyVM::ZJIT) && RubyVM::ZJIT.enabled?) == (mode == "zjit")
-      Rails.logger.level = :fatal
-      ActiveRecord::Base.logger = nil
+      unless generated_logging?
+        Rails.logger.level = :fatal
+        ActiveRecord::Base.logger = nil
+      end
       # External measurement controls, the same for every app (as in census 4).
       ActiveJob::Base.queue_adapter = :test
       if defined?(ActionMailer)
@@ -92,6 +103,8 @@ module RailsCensus
         raise "prepared_statements is #{actual}, expected #{expected}" unless actual.to_s == expected
       end
     end
+
+    def generated_logging? = ENV["CENSUS_LOGGING"] == "generated"
 
     def reset_side_effects
       super

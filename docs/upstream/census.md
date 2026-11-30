@@ -475,6 +475,12 @@ off or reset per run. `CENSUS_PREPARED_STATEMENTS=false` makes the harness check
 without prepared statements. `CENSUS_DEBUG=1` with `list` prints every exception raised while serving, for apps
 that turn them into a bare 500.
 
+**Logging is at `:fatal`** in every round: `RAILS_LOG_LEVEL=fatal`, `Rails.logger.level = :fatal` and
+`ActiveRecord::Base.logger = nil`. Rankings therefore leave out what logging at `:info` costs (4.7% of a request on
+average on 26 workloads, [rails-request-floor-2026-11-30](rails-request-floor-2026-11-30.md#census-workloads)) and
+overstate other lines' shares by that factor, without changing their order. `CENSUS_LOGGING=generated` keeps the
+app's own production level and Active Record logger, and sends STDOUT to `/dev/null` with `sync` on, as under Puma.
+
 Per workload: 50 warmup operations (`CENSUS_WARMUP`), then three GC-enabled windows of 20 operations (the median is
 the reported value), then 10 traced operations with GC disabled (`CENSUS_REQUESTS`), attributed by file, line and
 class. After every workload has been measured, a **SQL control** runs each workload twice more with an

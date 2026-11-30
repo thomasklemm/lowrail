@@ -250,6 +250,7 @@ module Census
       "RUBYOPT" => nil, "RUBY_YJIT_ENABLE" => "0", "RUBY_ZJIT_ENABLE" => "0", "GEM_HOME" => nil, "GEM_PATH" => nil,
       "CENSUS_RAILS_SHA" => rails.fetch("sha"), "DISABLE_DATABASE_ENVIRONMENT_CHECK" => "1" }
       .merge("CENSUS_RAILS_VERSION" => rails["version"]).merge(conf(app).fetch(:env, {}))
+      .merge(ENV["CENSUS_LOGGING"] == "generated" ? { "RAILS_LOG_LEVEL" => nil } : {})
   end
 
   # The app's census Gemfile with Rails at this commit (and no ruby pin, so the
