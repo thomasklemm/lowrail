@@ -345,13 +345,25 @@ passes:
       Exact local Ruby head remains 5fc1871eec with a clean worktree. Prior source/runtime approval remains
       unchanged; no rebuild, new measurements or runtime test rerun for this text delta. Detailed arithmetic:
       evidence/backtrace-format/thermos-sol/results.txt. No upstream post or Ruby fork push.
+  - reviewer: astra
+    orb: T-01a22d13-d5bd-7682-93b4-e6955125ef27
+    head: "54c940128e690373aebacf56a6db9f02a4e03aba"
+    date: 2026-11-30
+    verdict: changes
+    open: >-
+      Head approve: differs from 5fc1871eec only by the seven-line test/require deletion, C and benchmark blobs
+      identical, test_backtrace passes under both parsers; commit message approve; keeping 5fc1871eec in the table is
+      correct. Body a61474f7 changes: the head still prints full NUL paths where base raises, so 'It builds the same
+      strings as before.' becomes 'The strings are unchanged where formatting already succeeds.' (body bf12fdde).
+      Reply changes: drop 'so it's only about speed', say 'The NUL test and discussion are out of this PR now.'
+      Review: evidence/prism-eval-nul/astra-review.md (Lowrail d2991d64).
 ---
 
 # Append backtrace location strings by length
 
 Since `location_format` switched to `"%"PRIsVALUE`, every backtrace line goes through `ruby__sfvextra`, which converts, encoding-checks and `StringValueCStr`s the file and method name. That made `Kernel#caller` and `Exception#backtrace` slower than in 4.0.
 
-This appends both strings by their length instead, choosing the encoding the same way `ruby__sfvextra` does, so it still doesn't depend on NUL termination. It builds the same strings as before.
+This appends both strings by their length instead, choosing the encoding the same way `ruby__sfvextra` does, so it still doesn't depend on NUL termination. The strings are unchanged where formatting already succeeds.
 
 This makes backtraces faster again. Under Callgrind, one `caller` on a 150-frame stack takes 1.09M instructions on master and 0.85M with this change, and `Exception#backtrace` 1.10M and 0.86M; repeated runs agree within 0.03%.
 

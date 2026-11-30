@@ -5,7 +5,7 @@ kind: fix
 area: "vm_eval.c, pm_eval_make_iseq (eval, instance_eval, class_eval, module_eval and Binding#eval with Prism)"
 reviewer: "nobu (asked on ruby/ruby#20261; added the parse.y check in 6916130566)"
 branch: thomasklemm/prism-eval-nul-file-name
-head: "b15cec1cd3b119ba0e734d1d588fb637d2d2cb7a"
+head: "6ae7310e8368c6e565688311b50221451be9f684"
 base: master
 built_on: "8759a4d5ceb619b5c6af66ec8593d02c653fab84"
 tracker: [ruby/ruby#20261]
@@ -22,7 +22,18 @@ state: in-review
 pr:
 note: "2026-11-30: Thomas named this item for ruby/ruby on 2026-11-30 and allowed it as an exception to the ruby/ruby pace cap, after nobu asked on ruby/ruby#20261 why a NUL file path should be accepted (BT1). Found in the nul-question research: parse.y rejects in yycompile (StringValueCStr since nobu's 6916130566, 2018), Prism's ISeq.compile copies it (610636fd6b), pm_eval_make_iseq never got it. Fix: StringValueCStr on the fstring'd file name in pm_eval_make_iseq, the same call and message as parse.y. Test test_file_name_with_nul (eval and Binding#eval) fails on master under Prism (nothing raised) and passes on the head under both parsers. NUL probe: the head under Prism equals master under parse.y apart from the version line and the parsers' own SyntaxError text."
 ownership: {date: 2026-11-30, checked: ["ruby/ruby#20261 and what references it", "open ruby/ruby PRs naming pm_eval_make_iseq or eval_make_iseq, or matching eval file name, eval filename prism, null byte eval (by hand: script/ownership does not match C functions)", "open ruby/prism PRs on eval with file, path or nul"], hits: ["tracker: ruby/ruby#20261 (open): Append backtrace location strings by length"]}
-passes: []
+passes:
+  - reviewer: astra
+    orb: T-01a22d13-d5bd-7682-93b4-e6955125ef27
+    head: "b15cec1cd3b119ba0e734d1d588fb637d2d2cb7a"
+    date: 2026-11-30
+    verdict: changes
+    open: >-
+      Title/body approve (outgoing body SHA-256 ffc0711ab72c7a22...), commit message approve. Must-fix: under Prism the
+      head reports 'string contains null byte' for eval("1".encode("UTF-16LE"), nil, "a\0b.rb") where parse.y and the
+      parent report 'invalid source encoding' (eval with/without binding, Binding#eval, instance/class/module_eval);
+      check the source encoding first and add a combined-invalid-input regression. Fixed in 6ae7310e83.
+      Review: evidence/prism-eval-nul/astra-review.md (Lowrail d2991d64).
 ---
 
 # Reject a NUL byte in the file name of eval with Prism
