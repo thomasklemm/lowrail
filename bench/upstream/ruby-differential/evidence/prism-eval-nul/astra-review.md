@@ -219,3 +219,76 @@ with `54c940128e` would be less accurate. No new measurement is needed for this 
 Limitations: no full Ruby test-all, hosted Ruby CI, sanitizer, new JIT executable, arm64 run or fresh performance
 cohort. Bounded threads and GC.stress found no crash; that is not a proof of memory safety for every input.
 The one demonstrated PEV1 precedence regression and two BT1 text issues must be resolved before a clean pass.
+
+## Delta confirm on 6ae7310e83, 2026-11-30
+
+Read Lowrail `1164cb45` and independently fetched and rebuilt PEV1
+`6ae7310e8368c6e565688311b50221451be9f684`. Its delta from `b15cec1cd3` is exactly four C lines
+checking source encoding and one test assertion. No source changes were made by this reviewer.
+
+| Artifact | Exact identity | Verdict |
+| --- | --- | --- |
+| PEV1 head | `6ae7310e8368c6e565688311b50221451be9f684` | **changes**: a new omitted-filename error-order difference, below |
+| PEV1 commit message | commit `6ae7310e8368c6e565688311b50221451be9f684` | **approve** |
+| PEV1 body | SHA-256 `ffc0711ab72c7a2207b25fa79d054a1e76f9285cb0433f06b7db9cc1d41b68c5` | **approve**, unchanged |
+| BT1 body | SHA-256 `bf12fdde43d393b7332e6f620439d483db6b85118a91d7126f902debead95d75` | **approve** |
+| Reply draft | SHA-256 `50ec04e6b744413373e1857e8fd4a4f7e5fa06af1e650bb2dfb5ae5287d49a8f` | **approve** as the placeholder draft; final numbered text still needs its promised confirm |
+
+The original three findings are addressed. The explicit NUL filename plus UTF-16LE source now produces
+`ArgumentError: invalid source encoding` under both parsers. The commit's added sentence correctly
+describes source-before-filename validation for this supplied-filename case; the body remains accurate.
+The BT1 body and reply are byte-for-byte the previously reviewed texts with only the requested replacements.
+The bounded successful-output claim matches the retained differential. The reply no longer claims that the
+behavior change was removed. No external-project citations were added. BT1 code and its message are unchanged;
+their earlier approvals and the measured-version-line explanation still apply.
+
+### Remaining must-fix: do not preempt default-filename construction
+
+This public-API example needs neither a hand-edited ISeq nor an explicit NUL character:
+
+```ruby
+eval('eval("1".encode("UTF-16LE"))', nil, 'safe.rb'.encode('UTF-16LE'))
+```
+
+| Build | Prism | parse.y |
+| --- | --- | --- |
+| parent `8759a4d5ce` | `ArgumentError: string contains null byte` | same |
+| first PEV1 `b15cec1cd3` | `ArgumentError: string contains null byte` | same |
+| revised PEV1 `6ae7310e83` | `ArgumentError: invalid source encoding` | `ArgumentError: string contains null byte` |
+
+The outer eval's wide-encoded filename is accepted by both parsers; its zero bytes are not a NUL character.
+The inner Kernel#eval omits its filename. `get_eval_default_path` formats the outer location and raises
+before source parsing in the parent and parse.y. The new unconditional source check is above that call,
+so it raises first only under revised Prism. This is a new delta from the first reviewed head, not a
+pre-existing parser diagnostic difference.
+
+Smallest fix: move the early source-encoding check into the supplied-filename branch, immediately before
+the new `StringValueCStr(fname)`, leaving omitted-filename construction before the existing source check
+in `pm_parse_string`. This preserves the direct-case fix without changing default-path precedence.
+Add the nested example as a regression for the omitted-filename branch. This is a proposed source change,
+not a modified or approved experimental head; the next exact head still needs confirmation.
+
+### Executed delta checks
+
+Commands and outputs are retained in `astra-confirm-6ae7310e-raw.tar.gz`; `confirm-run.sh` and
+`confirm-audit.py` reproduce the checks using this orb's paths. Rebuilt with the same configuration via
+`git checkout --detach 6ae7310e8368c6e565688311b50221451be9f684; make -j2`.
+
+* `make test-all RUN_OPTS='--parser=prism' TESTS='ruby/test_eval.rb ruby/test_backtrace.rb'`, then parse.y:
+  **72 tests / 4,409 assertions**, zero failures/errors/skips on each parser.
+* Revised `test_file_name_with_nul`, copied outside the checkout and run with the direct runner:
+  parent/Prism fails as expected; parent/parse.y and both revised-head parsers pass with **1 test / 8 assertions**.
+* Reran the original 3,505-record adversarial matrix, including threads, coercion/fiber cases and GC.stress,
+  on both revised-head parsers: byte-identical to each parser's first-PEV1 output.
+* Independently executed the coordinator's 686-case matrix with revised-head Prism, revised-head parse.y
+  and parent parse.y: all three outputs byte-identical. The 210 differences against parent Prism involve
+  only NUL filenames. Its nested case uses an ordinary outer filename, so it does not cover the new failure.
+* Reran the separate edge probe: the original explicit-filename source-encoding blocker is fixed; the
+  pre-existing invalid-UTF-8 SyntaxError wording remains the sole parser difference in that probe.
+* Added `confirm-default-path.rb`: **30 cases** covering five outer filename encodings, three inner source
+  encodings, and empty/nonempty inner source. Six build/parser runs show **16 new differences**, only in
+  revised-head Prism. Parent and first PEV1 agree under both parsers, as does revised-head parse.y. The
+  failures combine UTF-16/32 outer filenames with non-ASCII-compatible inner source, exactly as above.
+
+No new performance run, BT1 rebuild, full btest/test-all or hosted Ruby CI claim is made in this delta pass.
+The coordinator's separately running full suites do not replace the demonstrated error-path comparison.
