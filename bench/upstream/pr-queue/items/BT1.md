@@ -366,6 +366,16 @@ passes:
       Delta confirm (Lowrail 65abfe32): body bf12fdde43d393b7332e6f620439d483db6b85118a91d7126f902debead95d75
       approve; reply 50ec04e6 approve as the placeholder draft, the numbered text needs a last confirm. Head and
       commit message approved earlier.
+  - reviewer: thermos-sol
+    orb: T-01a22d13-4dbb-759e-9481-a44b9d2557ab
+    head: "54c940128e690373aebacf56a6db9f02a4e03aba"
+    date: 2026-11-30
+    verdict: approve
+    open: >-
+      No must-fix (Lowrail 65b9a6f5). Head, commit message (SHA-256 b87a0e89) and body bf12fdde approve; related
+      suites 131 tests/4,630 assertions per parser on base and head; 3,335-record real-frame oracle identical where
+      formatting succeeded, NUL errors become output as the revised wording says; keep 5fc1871eec in the table.
+      Reply draft 50ec04e6 approve; the numbered text needs a last confirm.
 ---
 
 # Append backtrace location strings by length

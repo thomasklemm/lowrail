@@ -1,0 +1,5 @@
+btest prism exit=0
+test-all prism exit=2
+btest parse.y exit=0
+test-all parse.y exit=2
+done
