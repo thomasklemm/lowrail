@@ -1,0 +1,714 @@
+289,293c289,293
+< tag attr ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+< tag-str-name attr ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+< tag-open attr ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br id=\"caf\xC3\xA9\">"
+< tag.input attr ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\">"
+< tag.path attr ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" />"
+---
+> tag attr ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+> tag-str-name attr ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+> tag-open attr ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"caf\xC3\xA9\">"
+> tag.input attr ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\">"
+> tag.path attr ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" />"
+297,301c297,301
+< tag attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"x\" title=\"caf\xC3\xA9\" />"
+< tag-str-name attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"x\" title=\"caf\xC3\xA9\" />"
+< tag-open attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br id=\"x\" title=\"caf\xC3\xA9\">"
+< tag.input attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"x\" title=\"caf\xC3\xA9\">"
+< tag.path attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"x\" title=\"caf\xC3\xA9\" />"
+---
+> tag attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"caf\xC3\xA9\" />"
+> tag-str-name attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"caf\xC3\xA9\" />"
+> tag-open attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"x\" title=\"caf\xC3\xA9\">"
+> tag.input attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"caf\xC3\xA9\">"
+> tag.path attr2nd ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"x\" title=\"caf\xC3\xA9\" />"
+305,309c305,309
+< tag data ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input data-k=\"caf\xC3\xA9\" />"
+< tag-str-name data ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input data-k=\"caf\xC3\xA9\" />"
+< tag-open data ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br data-k=\"caf\xC3\xA9\">"
+< tag.input data ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input data-k=\"caf\xC3\xA9\">"
+< tag.path data ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path data-k=\"caf\xC3\xA9\" />"
+---
+> tag data ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"caf\xC3\xA9\" />"
+> tag-str-name data ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"caf\xC3\xA9\" />"
+> tag-open data ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br data-k=\"caf\xC3\xA9\">"
+> tag.input data ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"caf\xC3\xA9\">"
+> tag.path data ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path data-k=\"caf\xC3\xA9\" />"
+313,317c313,317
+< tag aria ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input aria-k=\"caf\xC3\xA9\" />"
+< tag-str-name aria ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input aria-k=\"caf\xC3\xA9\" />"
+< tag-open aria ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br aria-k=\"caf\xC3\xA9\">"
+< tag.input aria ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input aria-k=\"caf\xC3\xA9\">"
+< tag.path aria ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path aria-k=\"caf\xC3\xA9\" />"
+---
+> tag aria ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"caf\xC3\xA9\" />"
+> tag-str-name aria ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"caf\xC3\xA9\" />"
+> tag-open aria ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br aria-k=\"caf\xC3\xA9\">"
+> tag.input aria ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"caf\xC3\xA9\">"
+> tag.path aria ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path aria-k=\"caf\xC3\xA9\" />"
+345,349c345,349
+< tag hidden ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input hidden=\"caf\xC3\xA9\" />"
+< tag-str-name hidden ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input hidden=\"caf\xC3\xA9\" />"
+< tag-open hidden ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br hidden=\"caf\xC3\xA9\">"
+< tag.input hidden ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input hidden=\"caf\xC3\xA9\">"
+< tag.path hidden ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path hidden=\"caf\xC3\xA9\" />"
+---
+> tag hidden ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"caf\xC3\xA9\" />"
+> tag-str-name hidden ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"caf\xC3\xA9\" />"
+> tag-open hidden ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br hidden=\"caf\xC3\xA9\">"
+> tag.input hidden ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"caf\xC3\xA9\">"
+> tag.path hidden ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path hidden=\"caf\xC3\xA9\" />"
+353,357c353,357
+< tag noescape ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+< tag-str-name noescape ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+< tag-open noescape ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br id=\"caf\xC3\xA9\">"
+< tag.input noescape ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\">"
+< tag.path noescape ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" />"
+---
+> tag noescape ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+> tag-str-name noescape ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+> tag-open noescape ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"caf\xC3\xA9\">"
+> tag.input noescape ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\">"
+> tag.path noescape ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" />"
+361,365c361,365
+< tag attr ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+< tag-str-name attr ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+< tag-open attr ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<br id=\"\xFF\">"
+< tag.input attr ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\">"
+< tag.path attr ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" />"
+---
+> tag attr ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+> tag-str-name attr ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+> tag-open attr ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"\xFF\">"
+> tag.input attr ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\">"
+> tag.path attr ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" />"
+369,373c369,373
+< tag attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"x\" title=\"\xFF\" />"
+< tag-str-name attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"x\" title=\"\xFF\" />"
+< tag-open attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<br id=\"x\" title=\"\xFF\">"
+< tag.input attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"x\" title=\"\xFF\">"
+< tag.path attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"x\" title=\"\xFF\" />"
+---
+> tag attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"\xFF\" />"
+> tag-str-name attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"\xFF\" />"
+> tag-open attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"x\" title=\"\xFF\">"
+> tag.input attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"\xFF\">"
+> tag.path attr2nd ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"x\" title=\"\xFF\" />"
+377,381c377,381
+< tag data ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input data-k=\"\xFF\" />"
+< tag-str-name data ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input data-k=\"\xFF\" />"
+< tag-open data ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<br data-k=\"\xFF\">"
+< tag.input data ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input data-k=\"\xFF\">"
+< tag.path data ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path data-k=\"\xFF\" />"
+---
+> tag data ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"\xFF\" />"
+> tag-str-name data ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"\xFF\" />"
+> tag-open data ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br data-k=\"\xFF\">"
+> tag.input data ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"\xFF\">"
+> tag.path data ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path data-k=\"\xFF\" />"
+385,389c385,389
+< tag aria ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input aria-k=\"\xFF\" />"
+< tag-str-name aria ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input aria-k=\"\xFF\" />"
+< tag-open aria ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<br aria-k=\"\xFF\">"
+< tag.input aria ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input aria-k=\"\xFF\">"
+< tag.path aria ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path aria-k=\"\xFF\" />"
+---
+> tag aria ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"\xFF\" />"
+> tag-str-name aria ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"\xFF\" />"
+> tag-open aria ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br aria-k=\"\xFF\">"
+> tag.input aria ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"\xFF\">"
+> tag.path aria ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path aria-k=\"\xFF\" />"
+417,421c417,421
+< tag hidden ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input hidden=\"\xFF\" />"
+< tag-str-name hidden ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input hidden=\"\xFF\" />"
+< tag-open hidden ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<br hidden=\"\xFF\">"
+< tag.input hidden ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input hidden=\"\xFF\">"
+< tag.path hidden ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path hidden=\"\xFF\" />"
+---
+> tag hidden ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"\xFF\" />"
+> tag-str-name hidden ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"\xFF\" />"
+> tag-open hidden ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br hidden=\"\xFF\">"
+> tag.input hidden ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"\xFF\">"
+> tag.path hidden ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path hidden=\"\xFF\" />"
+425,429c425,429
+< tag noescape ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+< tag-str-name noescape ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+< tag-open noescape ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<br id=\"\xFF\">"
+< tag.input noescape ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\">"
+< tag.path noescape ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" />"
+---
+> tag noescape ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+> tag-str-name noescape ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+> tag-open noescape ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"\xFF\">"
+> tag.input noescape ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\">"
+> tag.path noescape ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" />"
+1225,1229c1225,1229
+< tag attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-str-name attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-open attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br id=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.input attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.path attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> tag attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-str-name attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-open attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.input attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.path attr quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" />"
+1233,1237c1233,1237
+< tag attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-str-name attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-open attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.input attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.path attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> tag attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-str-name attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-open attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.input attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.path attr2nd quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"x\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+1241,1245c1241,1245
+< tag data quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input data-k=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-str-name data quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input data-k=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-open data quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br data-k=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.input data quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input data-k=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.path data quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path data-k=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> tag data quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-str-name data quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-open data quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br data-k=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.input data quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input data-k=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.path data quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path data-k=\"&quot;caf\xC3\xA9&lt;\" />"
+1249,1253c1249,1253
+< tag aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input aria-k=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-str-name aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input aria-k=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-open aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br aria-k=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.input aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input aria-k=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.path aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path aria-k=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> tag aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-str-name aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-open aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br aria-k=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.input aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input aria-k=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.path aria quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path aria-k=\"&quot;caf\xC3\xA9&lt;\" />"
+1281,1285c1281,1285
+< tag hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input hidden=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-str-name hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input hidden=\"&quot;caf\xC3\xA9&lt;\" />"
+< tag-open hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br hidden=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.input hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input hidden=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.path hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path hidden=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> tag hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-str-name hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"&quot;caf\xC3\xA9&lt;\" />"
+> tag-open hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br hidden=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.input hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input hidden=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.path hidden quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path hidden=\"&quot;caf\xC3\xA9&lt;\" />"
+1289,1293c1289,1293
+< tag noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9<\" />"
+< tag-str-name noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9<\" />"
+< tag-open noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<br id=\"&quot;caf\xC3\xA9<\">"
+< tag.input noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9<\">"
+< tag.path noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9<\" />"
+---
+> tag noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9<\" />"
+> tag-str-name noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9<\" />"
+> tag-open noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<br id=\"&quot;caf\xC3\xA9<\">"
+> tag.input noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9<\">"
+> tag.path noescape quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9<\" />"
+1385,1387c1385,1387
+< pair tag utf8-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+< pair tag.input utf8-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+< pair tag.path utf8-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag utf8-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+> pair tag.input utf8-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+> pair tag.path utf8-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+1389,1391c1389,1391
+< pair tag utf8-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+< pair tag.input utf8-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+< pair tag.path utf8-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+---
+> pair tag utf8-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+> pair tag.input utf8-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+> pair tag.path utf8-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+1437,1439c1437,1439
+< pair tag utf8-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input utf8-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path utf8-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag utf8-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input utf8-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path utf8-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+1613,1615c1613,1615
+< pair tag ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+< pair tag.input ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+< pair tag.path ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+> pair tag.input ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+> pair tag.path ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+1617,1619c1617,1619
+< pair tag ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+< pair tag.input ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+< pair tag.path ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+---
+> pair tag ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+> pair tag.input ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+> pair tag.path ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+1665,1667c1665,1667
+< pair tag ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+1673,1675c1673,1675
+< pair tag ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+< pair tag.input ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+< pair tag.path ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+---
+> pair tag ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+> pair tag.input ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+> pair tag.path ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+1685,1687c1685,1687
+< pair tag ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+< pair tag.input ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+< pair tag.path ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+---
+> pair tag ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+> pair tag.input ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+> pair tag.path ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+1689,1691c1689,1691
+< pair tag ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"caf\xC3\xA9\" />"
+< pair tag.input ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"caf\xC3\xA9\">"
+< pair tag.path ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"caf\xC3\xA9\" />"
+> pair tag.input ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"caf\xC3\xA9\">"
+> pair tag.path ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"caf\xC3\xA9\" />"
+1693,1695c1693,1695
+< pair tag ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\xFF\" />"
+< pair tag.input ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\xFF\">"
+< pair tag.path ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"\xFF\" />"
+---
+> pair tag ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\xFF\" />"
+> pair tag.input ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\xFF\">"
+> pair tag.path ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"\xFF\" />"
+1697,1699c1697,1699
+< pair tag ascii-bad bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+< pair tag.input ascii-bad bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+< pair tag.path ascii-bad bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+---
+> pair tag ascii-bad bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+> pair tag.input ascii-bad bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+> pair tag.path ascii-bad bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+1705,1707c1705,1707
+< pair tag ascii-bad l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+< pair tag.input ascii-bad l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+< pair tag.path ascii-bad l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+---
+> pair tag ascii-bad l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+> pair tag.input ascii-bad l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+> pair tag.path ascii-bad l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+1721,1723c1721,1723
+< pair tag ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+< pair tag.input ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+< pair tag.path ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+---
+> pair tag ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\" />"
+> pair tag.input ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"ab\">"
+> pair tag.path ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"ab\" />"
+1733,1735c1733,1735
+< pair tag ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\" />"
+< pair tag.input ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\">"
+< pair tag.path ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"\" />"
+---
+> pair tag ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\" />"
+> pair tag.input ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\">"
+> pair tag.path ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"\" />"
+1737,1739c1737,1739
+< pair tag ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\" />"
+< pair tag.input ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\">"
+< pair tag.path ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"\" />"
+---
+> pair tag ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\" />"
+> pair tag.input ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"\">"
+> pair tag.path ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"\" />"
+1741,1743c1741,1743
+< pair tag ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"caf\xC3\xA9\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+1749,1751c1749,1751
+< pair tag ascii-bad2 utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+< pair tag.input ascii-bad2 utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+< pair tag.path ascii-bad2 utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+---
+> pair tag ascii-bad2 utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+> pair tag.input ascii-bad2 utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+> pair tag.path ascii-bad2 utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+1761,1763c1761,1763
+< pair tag ascii-bad2 ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+< pair tag.input ascii-bad2 ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+< pair tag.path ascii-bad2 ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+---
+> pair tag ascii-bad2 ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+> pair tag.input ascii-bad2 ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+> pair tag.path ascii-bad2 ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+1765,1767c1765,1767
+< pair tag ascii-bad2 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"caf\xC3\xA9\" />"
+< pair tag.input ascii-bad2 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"caf\xC3\xA9\">"
+< pair tag.path ascii-bad2 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag ascii-bad2 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"caf\xC3\xA9\" />"
+> pair tag.input ascii-bad2 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"caf\xC3\xA9\">"
+> pair tag.path ascii-bad2 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"caf\xC3\xA9\" />"
+1769,1771c1769,1771
+< pair tag ascii-bad2 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\xFF\" />"
+< pair tag.input ascii-bad2 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\xFF\">"
+< pair tag.path ascii-bad2 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"\xFF\" />"
+---
+> pair tag ascii-bad2 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\xFF\" />"
+> pair tag.input ascii-bad2 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\xFF\">"
+> pair tag.path ascii-bad2 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"\xFF\" />"
+1773,1775c1773,1775
+< pair tag ascii-bad2 bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+< pair tag.input ascii-bad2 bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+< pair tag.path ascii-bad2 bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+---
+> pair tag ascii-bad2 bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+> pair tag.input ascii-bad2 bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+> pair tag.path ascii-bad2 bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+1781,1783c1781,1783
+< pair tag ascii-bad2 l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+< pair tag.input ascii-bad2 l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+< pair tag.path ascii-bad2 l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+---
+> pair tag ascii-bad2 l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+> pair tag.input ascii-bad2 l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+> pair tag.path ascii-bad2 l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+1797,1799c1797,1799
+< pair tag ascii-bad2 eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+< pair tag.input ascii-bad2 eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+< pair tag.path ascii-bad2 eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+---
+> pair tag ascii-bad2 eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\" />"
+> pair tag.input ascii-bad2 eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"ab\">"
+> pair tag.path ascii-bad2 eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"ab\" />"
+1809,1811c1809,1811
+< pair tag ascii-bad2 empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\" />"
+< pair tag.input ascii-bad2 empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\">"
+< pair tag.path ascii-bad2 empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"\" />"
+---
+> pair tag ascii-bad2 empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\" />"
+> pair tag.input ascii-bad2 empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\">"
+> pair tag.path ascii-bad2 empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"\" />"
+1813,1815c1813,1815
+< pair tag ascii-bad2 empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\" />"
+< pair tag.input ascii-bad2 empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\">"
+< pair tag.path ascii-bad2 empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"\" />"
+---
+> pair tag ascii-bad2 empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\" />"
+> pair tag.input ascii-bad2 empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"\">"
+> pair tag.path ascii-bad2 empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"\" />"
+1817,1819c1817,1819
+< pair tag ascii-bad2 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input ascii-bad2 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path ascii-bad2 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag ascii-bad2 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input ascii-bad2 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path ascii-bad2 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\xFF\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+1841,1843c1841,1843
+< pair tag bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+< pair tag.input bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+< pair tag.path bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+> pair tag.input bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+> pair tag.path bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+1845,1847c1845,1847
+< pair tag bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+< pair tag.input bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+< pair tag.path bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+---
+> pair tag bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+> pair tag.input bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+> pair tag.path bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+1893,1895c1893,1895
+< pair tag bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+1993,1995c1993,1995
+< pair tag l1-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+< pair tag.input l1-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+< pair tag.path l1-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag l1-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+> pair tag.input l1-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+> pair tag.path l1-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+1997,1999c1997,1999
+< pair tag l1-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+< pair tag.input l1-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+< pair tag.path l1-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+---
+> pair tag l1-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+> pair tag.input l1-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+> pair tag.path l1-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+2045,2047c2045,2047
+< pair tag l1-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input l1-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path l1-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag l1-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input l1-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path l1-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+2297,2299c2297,2299
+< pair tag eucjp-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+< pair tag.input eucjp-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+< pair tag.path eucjp-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag eucjp-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\" />"
+> pair tag.input eucjp-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"caf\xC3\xA9\">"
+> pair tag.path eucjp-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"caf\xC3\xA9\" />"
+2301,2303c2301,2303
+< pair tag eucjp-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+< pair tag.input eucjp-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+< pair tag.path eucjp-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+---
+> pair tag eucjp-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\" />"
+> pair tag.input eucjp-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"\xFF\">"
+> pair tag.path eucjp-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"\xFF\" />"
+2349,2351c2349,2351
+< pair tag eucjp-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input eucjp-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path eucjp-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag eucjp-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input eucjp-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path eucjp-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"ab\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+2525,2527c2525,2527
+< pair tag empty-ascii ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"\" title=\"caf\xC3\xA9\" />"
+< pair tag.input empty-ascii ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"\" title=\"caf\xC3\xA9\">"
+< pair tag.path empty-ascii ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag empty-ascii ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"caf\xC3\xA9\" />"
+> pair tag.input empty-ascii ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"caf\xC3\xA9\">"
+> pair tag.path empty-ascii ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\" title=\"caf\xC3\xA9\" />"
+2529,2531c2529,2531
+< pair tag empty-ascii ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\" title=\"\xFF\" />"
+< pair tag.input empty-ascii ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\" title=\"\xFF\">"
+< pair tag.path empty-ascii ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\" title=\"\xFF\" />"
+---
+> pair tag empty-ascii ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"\xFF\" />"
+> pair tag.input empty-ascii ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"\xFF\">"
+> pair tag.path empty-ascii ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\" title=\"\xFF\" />"
+2577,2579c2577,2579
+< pair tag empty-ascii quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input empty-ascii quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path empty-ascii quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag empty-ascii quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input empty-ascii quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path empty-ascii quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+2601,2603c2601,2603
+< pair tag empty-bin ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"\" title=\"caf\xC3\xA9\" />"
+< pair tag.input empty-bin ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"\" title=\"caf\xC3\xA9\">"
+< pair tag.path empty-bin ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag empty-bin ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"caf\xC3\xA9\" />"
+> pair tag.input empty-bin ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"caf\xC3\xA9\">"
+> pair tag.path empty-bin ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\" title=\"caf\xC3\xA9\" />"
+2605,2607c2605,2607
+< pair tag empty-bin ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\" title=\"\xFF\" />"
+< pair tag.input empty-bin ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\" title=\"\xFF\">"
+< pair tag.path empty-bin ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"\" title=\"\xFF\" />"
+---
+> pair tag empty-bin ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"\xFF\" />"
+> pair tag.input empty-bin ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"\xFF\">"
+> pair tag.path empty-bin ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\" title=\"\xFF\" />"
+2653,2655c2653,2655
+< pair tag empty-bin quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input empty-bin quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path empty-bin quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag empty-bin quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input empty-bin quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path empty-bin quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+2661,2663c2661,2663
+< pair tag quote-ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+< pair tag.input quote-ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+< pair tag.path quote-ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+---
+> pair tag quote-ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+> pair tag.input quote-ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+> pair tag.path quote-ascii-bad utf8-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+2673,2675c2673,2675
+< pair tag quote-ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+< pair tag.input quote-ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+< pair tag.path quote-ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+---
+> pair tag quote-ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+> pair tag.input quote-ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+> pair tag.path quote-ascii-bad ascii-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+2677,2679c2677,2679
+< pair tag quote-ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"caf\xC3\xA9\" />"
+< pair tag.input quote-ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"caf\xC3\xA9\">"
+< pair tag.path quote-ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"caf\xC3\xA9\" />"
+---
+> pair tag quote-ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"caf\xC3\xA9\" />"
+> pair tag.input quote-ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"caf\xC3\xA9\">"
+> pair tag.path quote-ascii-bad ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"caf\xC3\xA9\" />"
+2681,2683c2681,2683
+< pair tag quote-ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\xFF\" />"
+< pair tag.input quote-ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\xFF\">"
+< pair tag.path quote-ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"\xFF\" />"
+---
+> pair tag quote-ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\xFF\" />"
+> pair tag.input quote-ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\xFF\">"
+> pair tag.path quote-ascii-bad ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"\xFF\" />"
+2685,2687c2685,2687
+< pair tag quote-ascii-bad bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+< pair tag.input quote-ascii-bad bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+< pair tag.path quote-ascii-bad bin-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+---
+> pair tag quote-ascii-bad bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+> pair tag.input quote-ascii-bad bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+> pair tag.path quote-ascii-bad bin-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+2693,2695c2693,2695
+< pair tag quote-ascii-bad l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+< pair tag.input quote-ascii-bad l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+< pair tag.path quote-ascii-bad l1-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+---
+> pair tag quote-ascii-bad l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+> pair tag.input quote-ascii-bad l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+> pair tag.path quote-ascii-bad l1-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+2709,2711c2709,2711
+< pair tag quote-ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+< pair tag.input quote-ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+< pair tag.path quote-ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+---
+> pair tag quote-ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+> pair tag.input quote-ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\">"
+> pair tag.path quote-ascii-bad eucjp-7	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"ab\" />"
+2721,2723c2721,2723
+< pair tag quote-ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\" />"
+< pair tag.input quote-ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\">"
+< pair tag.path quote-ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"\" />"
+---
+> pair tag quote-ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\" />"
+> pair tag.input quote-ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\">"
+> pair tag.path quote-ascii-bad empty-ascii	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"\" />"
+2725,2727c2725,2727
+< pair tag quote-ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\" />"
+< pair tag.input quote-ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\">"
+< pair tag.path quote-ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"\" />"
+---
+> pair tag quote-ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\" />"
+> pair tag.input quote-ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"\">"
+> pair tag.path quote-ascii-bad empty-bin	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"\" />"
+2729,2731c2729,2731
+< pair tag quote-ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+< pair tag.input quote-ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"&quot;caf\xC3\xA9&lt;\">"
+< pair tag.path quote-ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> pair tag quote-ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+> pair tag.input quote-ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" title=\"&quot;caf\xC3\xA9&lt;\">"
+> pair tag.path quote-ascii-bad quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<path id=\"&quot;caf\xC3\xA9&lt;\" title=\"&quot;caf\xC3\xA9&lt;\" />"
+2899,2902c2899,2902
+< name ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+< name-open ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\">"
+< name ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+< name-open ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\">"
+---
+> name ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+> name-open ascii-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\">"
+> name ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+> name-open ascii-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\">"
+2925,2926c2925,2926
+< name ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" />"
+< name-open ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\">"
+---
+> name ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" />"
+> name-open ascii-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\">"
+2938,2941c2938,2941
+< name bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+< name-open bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"caf\xC3\xA9\">"
+< name bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+< name-open bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input id=\"\xFF\">"
+---
+> name bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\" />"
+> name-open bin-7 ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"caf\xC3\xA9\">"
+> name bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\" />"
+> name-open bin-7 ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"\xFF\">"
+2964,2965c2964,2965
+< name bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" />"
+< name-open bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\">"
+---
+> name bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\" />"
+> name-open bin-7 quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input id=\"&quot;caf\xC3\xA9&lt;\">"
+3122c3122
+< text_field_tag value ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input type=\"text\" name=\"q\" id=\"q\" value=\"caf\xC3\xA9\" />"
+---
+> text_field_tag value ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"text\" name=\"q\" id=\"q\" value=\"caf\xC3\xA9\" />"
+3124,3127c3124,3127
+< hidden_field_tag ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input type=\"hidden\" name=\"q\" id=\"q\" value=\"caf\xC3\xA9\" autocomplete=\"off\" />"
+< submit_tag ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input type=\"submit\" name=\"commit\" value=\"caf\xC3\xA9\" data-disable-with=\"caf\xC3\xA9\" />"
+< check_box_tag ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input type=\"checkbox\" name=\"c\" id=\"c\" value=\"caf\xC3\xA9\" />"
+< image_tag alt ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<img alt=\"caf\xC3\xA9\" src=\"/a.png\" />"
+---
+> hidden_field_tag ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"hidden\" name=\"q\" id=\"q\" value=\"caf\xC3\xA9\" autocomplete=\"off\" />"
+> submit_tag ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"submit\" name=\"commit\" value=\"caf\xC3\xA9\" data-disable-with=\"caf\xC3\xA9\" />"
+> check_box_tag ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"checkbox\" name=\"c\" id=\"c\" value=\"caf\xC3\xA9\" />"
+> image_tag alt ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<img alt=\"caf\xC3\xA9\" src=\"/a.png\" />"
+3129,3131c3129,3131
+< tag.img ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<img src=\"/a.png\" alt=\"caf\xC3\xA9\">"
+< tag.meta ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<meta content=\"caf\xC3\xA9\">"
+< text_field_tag value ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input type=\"text\" name=\"q\" id=\"q\" value=\"\xFF\" />"
+---
+> tag.img ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<img src=\"/a.png\" alt=\"caf\xC3\xA9\">"
+> tag.meta ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<meta content=\"caf\xC3\xA9\">"
+> text_field_tag value ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"text\" name=\"q\" id=\"q\" value=\"\xFF\" />"
+3133,3136c3133,3136
+< hidden_field_tag ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input type=\"hidden\" name=\"q\" id=\"q\" value=\"\xFF\" autocomplete=\"off\" />"
+< submit_tag ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input type=\"submit\" name=\"commit\" value=\"\xFF\" data-disable-with=\"\xFF\" />"
+< check_box_tag ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<input type=\"checkbox\" name=\"c\" id=\"c\" value=\"\xFF\" />"
+< image_tag alt ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<img alt=\"\xFF\" src=\"/a.png\" />"
+---
+> hidden_field_tag ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"hidden\" name=\"q\" id=\"q\" value=\"\xFF\" autocomplete=\"off\" />"
+> submit_tag ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"submit\" name=\"commit\" value=\"\xFF\" data-disable-with=\"\xFF\" />"
+> check_box_tag ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"checkbox\" name=\"c\" id=\"c\" value=\"\xFF\" />"
+> image_tag alt ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<img alt=\"\xFF\" src=\"/a.png\" />"
+3138,3139c3138,3139
+< tag.img ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<img src=\"/a.png\" alt=\"\xFF\">"
+< tag.meta ascii-bad2	ActiveSupport::SafeBuffer enc=UTF-8 valid=false frozen=false safe=true "<meta content=\"\xFF\">"
+---
+> tag.img ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<img src=\"/a.png\" alt=\"\xFF\">"
+> tag.meta ascii-bad2	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<meta content=\"\xFF\">"
+3239c3239
+< text_field_tag value quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input type=\"text\" name=\"q\" id=\"q\" value=\"&quot;caf\xC3\xA9&lt;\" />"
+---
+> text_field_tag value quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"text\" name=\"q\" id=\"q\" value=\"&quot;caf\xC3\xA9&lt;\" />"
+3241,3244c3241,3244
+< hidden_field_tag quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input type=\"hidden\" name=\"q\" id=\"q\" value=\"&quot;caf\xC3\xA9&lt;\" autocomplete=\"off\" />"
+< submit_tag quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input type=\"submit\" name=\"commit\" value=\"&quot;caf\xC3\xA9&lt;\" data-disable-with=\"&quot;caf\xC3\xA9&lt;\" />"
+< check_box_tag quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<input type=\"checkbox\" name=\"c\" id=\"c\" value=\"&quot;caf\xC3\xA9&lt;\" />"
+< image_tag alt quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<img alt=\"&quot;caf\xC3\xA9&lt;\" src=\"/a.png\" />"
+---
+> hidden_field_tag quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"hidden\" name=\"q\" id=\"q\" value=\"&quot;caf\xC3\xA9&lt;\" autocomplete=\"off\" />"
+> submit_tag quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"submit\" name=\"commit\" value=\"&quot;caf\xC3\xA9&lt;\" data-disable-with=\"&quot;caf\xC3\xA9&lt;\" />"
+> check_box_tag quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<input type=\"checkbox\" name=\"c\" id=\"c\" value=\"&quot;caf\xC3\xA9&lt;\" />"
+> image_tag alt quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<img alt=\"&quot;caf\xC3\xA9&lt;\" src=\"/a.png\" />"
+3246,3247c3246,3247
+< tag.img quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<img src=\"/a.png\" alt=\"&quot;caf\xC3\xA9&lt;\">"
+< tag.meta quote-ascii-bad	ActiveSupport::SafeBuffer enc=UTF-8 valid=true frozen=false safe=true "<meta content=\"&quot;caf\xC3\xA9&lt;\">"
+---
+> tag.img quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<img src=\"/a.png\" alt=\"&quot;caf\xC3\xA9&lt;\">"
+> tag.meta quote-ascii-bad	ActiveSupport::SafeBuffer enc=US-ASCII valid=false frozen=false safe=true "<meta content=\"&quot;caf\xC3\xA9&lt;\">"
