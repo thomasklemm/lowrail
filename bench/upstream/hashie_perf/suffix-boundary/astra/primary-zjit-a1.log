@@ -1,0 +1,1243 @@
+﻿2026-11-30T07:11:25.0946929Z Current runner version: '2.338.2'
+2026-11-30T07:11:25.0966007Z ##[group]Runner Image Provisioner
+2026-11-30T07:11:25.0966632Z Hosted Compute Agent
+2026-11-30T07:11:25.0966984Z Version: 20261111.635
+2026-11-30T07:11:25.0967357Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T07:11:25.0967842Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T07:11:25.0968385Z Worker ID: {39ff6dcc-f2cb-4e1e-b6c3-137372c219b5}
+2026-11-30T07:11:25.0968870Z Region: northcentralus
+2026-11-30T07:11:25.0969215Z Cloud: Azure
+2026-11-30T07:11:25.0969529Z ##[endgroup]
+2026-11-30T07:11:25.0970377Z ##[group]Operating System
+2026-11-30T07:11:25.0970775Z Ubuntu
+2026-11-30T07:11:25.0971117Z 26.04.1
+2026-11-30T07:11:25.0971434Z LTS
+2026-11-30T07:11:25.0971747Z ##[endgroup]
+2026-11-30T07:11:25.0972114Z ##[group]Runner Image
+2026-11-30T07:11:25.0972708Z Image: ubuntu-26.04
+2026-11-30T07:11:25.0973077Z Version: 20261122.9.1
+2026-11-30T07:11:25.0973806Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T07:11:25.0974696Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T07:11:25.0975298Z ##[endgroup]
+2026-11-30T07:11:25.0976034Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T07:11:25.0977465Z Contents: read
+2026-11-30T07:11:25.0977851Z Metadata: read
+2026-11-30T07:11:25.0978253Z PullRequests: read
+2026-11-30T07:11:25.0978607Z ##[endgroup]
+2026-11-30T07:11:25.0980023Z Secret source: Actions
+2026-11-30T07:11:25.0980571Z Cache mode: write
+2026-11-30T07:11:25.0981272Z Prepare workflow directory
+2026-11-30T07:11:25.1310351Z Prepare all required actions
+2026-11-30T07:11:25.1342783Z Getting action download info
+2026-11-30T07:11:25.3654469Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T07:11:25.4507023Z Download action repository 'ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0' (SHA:f9c4492e86def3e644ab32a0ef185eda5b0c20d0)
+2026-11-30T07:11:25.7402202Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-11-30T07:11:25.8752731Z Uses: sferik/duel-ruby/.github/workflows/duel.yml@3c0c99d95dc2d5620f59e4bb298179422086adf7
+2026-11-30T07:11:25.8755558Z ##[group] Inputs
+2026-11-30T07:11:25.8755855Z   ruby-version: 4.0
+2026-11-30T07:11:25.8756317Z   version-file: false
+2026-11-30T07:11:25.8756582Z   jit: zjit
+2026-11-30T07:11:25.8756830Z   runs-on: ubuntu-latest
+2026-11-30T07:11:25.8757406Z   timeout-minutes: 60
+2026-11-30T07:11:25.8757678Z   working-directory: .
+2026-11-30T07:11:25.8757969Z   gemfile: gemfiles/duel.gemfile
+2026-11-30T07:11:25.8758281Z   submodules: false
+2026-11-30T07:11:25.8758530Z   setup: 
+2026-11-30T07:11:25.8758777Z   setup-after-ruby: 
+2026-11-30T07:11:25.8759043Z   report: ZJIT
+2026-11-30T07:11:25.8759350Z ##[endgroup]
+2026-11-30T07:11:25.8759646Z Complete job name: Duel (ZJIT) / Duel (ZJIT)
+2026-11-30T07:11:25.9294322Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T07:11:25.9294864Z with:
+2026-11-30T07:11:25.9295105Z   fetch-depth: 0
+2026-11-30T07:11:25.9295366Z   persist-credentials: false
+2026-11-30T07:11:25.9295643Z   submodules: false
+2026-11-30T07:11:25.9295905Z   repository: thomasklemm/hashie
+2026-11-30T07:11:25.9298078Z   token: ***
+2026-11-30T07:11:25.9298321Z   ssh-strict: true
+2026-11-30T07:11:25.9298570Z   ssh-user: git
+2026-11-30T07:11:25.9298808Z   clean: true
+2026-11-30T07:11:25.9299059Z   sparse-checkout-cone-mode: true
+2026-11-30T07:11:25.9299350Z   fetch-tags: false
+2026-11-30T07:11:25.9299601Z   show-progress: true
+2026-11-30T07:11:25.9299852Z   lfs: false
+2026-11-30T07:11:25.9300097Z   set-safe-directory: true
+2026-11-30T07:11:25.9300386Z   allow-unsafe-pr-checkout: false
+2026-11-30T07:11:25.9300736Z ##[endgroup]
+2026-11-30T07:11:26.1351845Z Syncing repository: thomasklemm/hashie
+2026-11-30T07:11:26.1353728Z ##[group]Getting Git version info
+2026-11-30T07:11:26.1354707Z Working directory is '/home/runner/work/hashie/hashie'
+2026-11-30T07:11:26.1355543Z [command]/usr/bin/git version
+2026-11-30T07:11:26.1355986Z git version 2.56.1
+2026-11-30T07:11:26.1357355Z ##[endgroup]
+2026-11-30T07:11:26.1362271Z Temporarily overriding HOME='/home/runner/work/_temp/6e09d517-e9ee-484f-8138-9480ddc64489' before making global git config changes
+2026-11-30T07:11:26.1363819Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T07:11:26.1364752Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hashie/hashie
+2026-11-30T07:11:26.1365860Z Deleting the contents of '/home/runner/work/hashie/hashie'
+2026-11-30T07:11:26.1366433Z ##[group]Determining repository object format
+2026-11-30T07:11:26.1366899Z ##[endgroup]
+2026-11-30T07:11:26.1367301Z ##[group]Initializing the repository
+2026-11-30T07:11:26.1367657Z [command]/usr/bin/git init /home/runner/work/hashie/hashie
+2026-11-30T07:11:26.1449348Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T07:11:26.1450571Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T07:11:26.1451615Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T07:11:26.1452355Z hint: call:
+2026-11-30T07:11:26.1452952Z hint:
+2026-11-30T07:11:26.1453512Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T07:11:26.1454180Z hint:
+2026-11-30T07:11:26.1454781Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T07:11:26.1455685Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T07:11:26.1456430Z hint:
+2026-11-30T07:11:26.1456881Z hint: 	git branch -m <name>
+2026-11-30T07:11:26.1457383Z hint:
+2026-11-30T07:11:26.1458026Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T07:11:26.1459140Z Initialized empty Git repository in /home/runner/work/hashie/hashie/.git/
+2026-11-30T07:11:26.1465845Z [command]/usr/bin/git remote add origin https://github.com/thomasklemm/hashie
+2026-11-30T07:11:26.1512277Z ##[endgroup]
+2026-11-30T07:11:26.1513182Z ##[group]Disabling automatic garbage collection
+2026-11-30T07:11:26.1515810Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T07:11:26.1546439Z ##[endgroup]
+2026-11-30T07:11:26.1547320Z ##[group]Setting up auth
+2026-11-30T07:11:26.1547914Z Removing SSH command configuration
+2026-11-30T07:11:26.1550602Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:11:26.1584179Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:11:26.1908782Z Removing HTTP extra header
+2026-11-30T07:11:26.1913306Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:11:26.1941453Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:11:26.2158299Z Removing includeIf entries pointing to credentials config files
+2026-11-30T07:11:26.2163451Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:11:26.2191086Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:11:26.2407617Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T07:11:26.2440775Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hashie/hashie/.git.path /home/runner/work/_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config
+2026-11-30T07:11:26.2466649Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hashie/hashie/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config
+2026-11-30T07:11:26.2502777Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config
+2026-11-30T07:11:26.2528775Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config
+2026-11-30T07:11:26.2553280Z ##[endgroup]
+2026-11-30T07:11:26.2553688Z ##[group]Fetching the repository
+2026-11-30T07:11:26.2558266Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +8cc3c1503f07ef6434ec23d001936646d4addfc9:refs/remotes/pull/50/merge
+2026-11-30T07:11:26.8440493Z From https://github.com/thomasklemm/hashie
+2026-11-30T07:11:26.8441584Z  * [new branch]      1-1-stable                               -> origin/1-1-stable
+2026-11-30T07:11:26.8442259Z  * [new branch]      3-3-stable                               -> origin/3-3-stable
+2026-11-30T07:11:26.8443455Z  * [new branch]      create-github-action                     -> origin/create-github-action
+2026-11-30T07:11:26.8444663Z  * [new branch]      ctest/sb-aa                              -> origin/ctest/sb-aa
+2026-11-30T07:11:26.8445762Z  * [new branch]      ctest/sb-base                            -> origin/ctest/sb-base
+2026-11-30T07:11:26.8446800Z  * [new branch]      master                                   -> origin/master
+2026-11-30T07:11:26.8447692Z  * [new branch]      thomasklemm/danger-comment-empty         -> origin/thomasklemm/danger-comment-empty
+2026-11-30T07:11:26.8448554Z  * [new branch]      thomasklemm/duel-comment-results         -> origin/thomasklemm/duel-comment-results
+2026-11-30T07:11:26.8449462Z  * [new branch]      thomasklemm/duel-interpreter             -> origin/thomasklemm/duel-interpreter
+2026-11-30T07:11:26.8451027Z  * [new branch]      thomasklemm/mash-suffix-boundary         -> origin/thomasklemm/mash-suffix-boundary
+2026-11-30T07:11:26.8452389Z  * [new branch]      thomasklemm/mash-suffix-boundary-675     -> origin/thomasklemm/mash-suffix-boundary-675
+2026-11-30T07:11:26.8453744Z  * [new branch]      thomasklemm/mash-suffix-boundary-676     -> origin/thomasklemm/mash-suffix-boundary-676
+2026-11-30T07:11:26.8455027Z  * [new branch]      thomasklemm/to-hash-read-once            -> origin/thomasklemm/to-hash-read-once
+2026-11-30T07:11:26.8456163Z  * [new tag]         v0.1.0                                   -> v0.1.0
+2026-11-30T07:11:26.8457059Z  * [new tag]         v0.1.2                                   -> v0.1.2
+2026-11-30T07:11:26.8457841Z  * [new tag]         v0.1.3                                   -> v0.1.3
+2026-11-30T07:11:26.8458570Z  * [new tag]         v0.1.4                                   -> v0.1.4
+2026-11-30T07:11:26.8459672Z  * [new tag]         v0.1.5                                   -> v0.1.5
+2026-11-30T07:11:26.8460441Z  * [new tag]         v0.1.6                                   -> v0.1.6
+2026-11-30T07:11:26.8461339Z  * [new tag]         v0.1.8                                   -> v0.1.8
+2026-11-30T07:11:26.8462070Z  * [new tag]         v0.2.0                                   -> v0.2.0
+2026-11-30T07:11:26.8462947Z  * [new tag]         v0.2.1                                   -> v0.2.1
+2026-11-30T07:11:26.8463691Z  * [new tag]         v0.2.2                                   -> v0.2.2
+2026-11-30T07:11:26.8464463Z  * [new tag]         v0.3.0                                   -> v0.3.0
+2026-11-30T07:11:26.8465205Z  * [new tag]         v0.3.1                                   -> v0.3.1
+2026-11-30T07:11:26.8465937Z  * [new tag]         v0.4.0                                   -> v0.4.0
+2026-11-30T07:11:26.8466675Z  * [new tag]         v1.0.0                                   -> v1.0.0
+2026-11-30T07:11:26.8467416Z  * [new tag]         v1.1.0                                   -> v1.1.0
+2026-11-30T07:11:26.8468499Z  * [new tag]         v1.2.0                                   -> v1.2.0
+2026-11-30T07:11:26.8469593Z  * [new tag]         v2.0.0                                   -> v2.0.0
+2026-11-30T07:11:26.8470326Z  * [new tag]         v2.0.1                                   -> v2.0.1
+2026-11-30T07:11:26.8471077Z  * [new tag]         v2.0.2                                   -> v2.0.2
+2026-11-30T07:11:26.8471815Z  * [new tag]         v2.0.3                                   -> v2.0.3
+2026-11-30T07:11:26.8472709Z  * [new tag]         v2.0.4                                   -> v2.0.4
+2026-11-30T07:11:26.8473353Z  * [new tag]         v2.0.5                                   -> v2.0.5
+2026-11-30T07:11:26.8473811Z  * [new tag]         v2.1.0                                   -> v2.1.0
+2026-11-30T07:11:26.8474273Z  * [new tag]         v2.1.1                                   -> v2.1.1
+2026-11-30T07:11:26.8474730Z  * [new tag]         v2.1.2                                   -> v2.1.2
+2026-11-30T07:11:26.8475185Z  * [new tag]         v3.0.0                                   -> v3.0.0
+2026-11-30T07:11:26.8475795Z  * [new tag]         v3.1.0                                   -> v3.1.0
+2026-11-30T07:11:26.8476363Z  * [new tag]         v3.2.0                                   -> v3.2.0
+2026-11-30T07:11:26.8476814Z  * [new tag]         v3.3.0                                   -> v3.3.0
+2026-11-30T07:11:26.8477270Z  * [new tag]         v3.3.1                                   -> v3.3.1
+2026-11-30T07:11:26.8477783Z  * [new tag]         v3.3.2                                   -> v3.3.2
+2026-11-30T07:11:26.8478347Z  * [new tag]         v3.4.0                                   -> v3.4.0
+2026-11-30T07:11:26.8478845Z  * [new tag]         v3.4.1                                   -> v3.4.1
+2026-11-30T07:11:26.8479486Z  * [new tag]         v3.4.2                                   -> v3.4.2
+2026-11-30T07:11:26.8480010Z  * [new tag]         v3.4.3                                   -> v3.4.3
+2026-11-30T07:11:26.8480506Z  * [new tag]         v3.4.4                                   -> v3.4.4
+2026-11-30T07:11:26.8481138Z  * [new tag]         v3.4.5                                   -> v3.4.5
+2026-11-30T07:11:26.8481773Z  * [new tag]         v3.4.6                                   -> v3.4.6
+2026-11-30T07:11:26.8482405Z  * [new tag]         v3.5.0                                   -> v3.5.0
+2026-11-30T07:11:26.8483063Z  * [new tag]         v3.5.1                                   -> v3.5.1
+2026-11-30T07:11:26.8483489Z  * [new tag]         v3.5.2                                   -> v3.5.2
+2026-11-30T07:11:26.8483922Z  * [new tag]         v3.5.3                                   -> v3.5.3
+2026-11-30T07:11:26.8484355Z  * [new tag]         v3.5.4                                   -> v3.5.4
+2026-11-30T07:11:26.8484778Z  * [new tag]         v3.5.5                                   -> v3.5.5
+2026-11-30T07:11:26.8485386Z  * [new tag]         v3.5.6                                   -> v3.5.6
+2026-11-30T07:11:26.8485819Z  * [new tag]         v3.5.7                                   -> v3.5.7
+2026-11-30T07:11:26.8486245Z  * [new tag]         v3.6.0                                   -> v3.6.0
+2026-11-30T07:11:26.8486672Z  * [new tag]         v4.0.0                                   -> v4.0.0
+2026-11-30T07:11:26.8487102Z  * [new tag]         v4.1.0                                   -> v4.1.0
+2026-11-30T07:11:26.8487530Z  * [new tag]         v5.0.0                                   -> v5.0.0
+2026-11-30T07:11:26.8487959Z  * [new tag]         v5.1.0                                   -> v5.1.0
+2026-11-30T07:11:26.8488401Z  * [new tag]         v5.2.0                                   -> v5.2.0
+2026-11-30T07:11:26.8488826Z  * [new tag]         v6.0.0                                   -> v6.0.0
+2026-11-30T07:11:26.8489312Z  * [new ref]         8cc3c1503f07ef6434ec23d001936646d4addfc9 -> pull/50/merge
+2026-11-30T07:11:26.8490634Z ##[endgroup]
+2026-11-30T07:11:26.8491150Z ##[group]Determining the checkout info
+2026-11-30T07:11:26.8491724Z ##[endgroup]
+2026-11-30T07:11:26.8492010Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T07:11:26.9092039Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T07:11:26.9678277Z ##[group]Checking out the ref
+2026-11-30T07:11:26.9681405Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/50/merge
+2026-11-30T07:11:26.9798027Z Note: switching to 'refs/remotes/pull/50/merge'.
+2026-11-30T07:11:26.9798799Z 
+2026-11-30T07:11:26.9799352Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T07:11:26.9800744Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T07:11:26.9802155Z state without impacting any branches by switching back to a branch.
+2026-11-30T07:11:26.9803120Z 
+2026-11-30T07:11:26.9803682Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T07:11:26.9804987Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T07:11:26.9805624Z 
+2026-11-30T07:11:26.9805909Z   git switch -c <new-branch-name>
+2026-11-30T07:11:26.9806339Z 
+2026-11-30T07:11:26.9806633Z Or undo this operation with:
+2026-11-30T07:11:26.9807234Z 
+2026-11-30T07:11:26.9807540Z   git switch -
+2026-11-30T07:11:26.9807943Z 
+2026-11-30T07:11:26.9808512Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T07:11:26.9809259Z 
+2026-11-30T07:11:26.9810114Z HEAD is now at 8cc3c15 Merge 83aa1ae250fe022160782753197f053b39a7139f into 32fdb4f25f98ec1645ff33bec5058093bba2008b
+2026-11-30T07:11:26.9813211Z ##[endgroup]
+2026-11-30T07:11:26.9851750Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T07:11:26.9876200Z 8cc3c1503f07ef6434ec23d001936646d4addfc9
+2026-11-30T07:11:26.9883979Z ##[group]Removing auth
+2026-11-30T07:11:26.9884800Z Removing SSH command configuration
+2026-11-30T07:11:26.9886593Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:11:26.9914313Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:11:27.0132692Z Removing HTTP extra header
+2026-11-30T07:11:27.0134697Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:11:27.0163491Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:11:27.0378198Z Removing includeIf entries pointing to credentials config files
+2026-11-30T07:11:27.0380281Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:11:27.0401895Z includeif.gitdir:/home/runner/work/hashie/hashie/.git.path
+2026-11-30T07:11:27.0404152Z includeif.gitdir:/home/runner/work/hashie/hashie/.git/worktrees/*.path
+2026-11-30T07:11:27.0406543Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T07:11:27.0408176Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T07:11:27.0411600Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hashie/hashie/.git.path
+2026-11-30T07:11:27.0434523Z /home/runner/work/_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config
+2026-11-30T07:11:27.0444999Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hashie/hashie/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d70c7b3b\-8e7b\-407e\-87ad\-7318181e93e4\.config
+2026-11-30T07:11:27.0500061Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hashie/hashie/.git/worktrees/*.path
+2026-11-30T07:11:27.0520567Z /home/runner/work/_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config
+2026-11-30T07:11:27.0534112Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hashie/hashie/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d70c7b3b\-8e7b\-407e\-87ad\-7318181e93e4\.config
+2026-11-30T07:11:27.0564237Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T07:11:27.0584176Z /github/runner_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config
+2026-11-30T07:11:27.0591012Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d70c7b3b\-8e7b\-407e\-87ad\-7318181e93e4\.config
+2026-11-30T07:11:27.0622701Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T07:11:27.0642578Z /github/runner_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config
+2026-11-30T07:11:27.0648203Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d70c7b3b\-8e7b\-407e\-87ad\-7318181e93e4\.config
+2026-11-30T07:11:27.0677432Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:11:27.0894663Z Removing credentials config '/home/runner/work/_temp/git-credentials-d70c7b3b-8e7b-407e-87ad-7318181e93e4.config'
+2026-11-30T07:11:27.0901747Z ##[endgroup]
+2026-11-30T07:11:27.1120351Z ##[group]Run # (In a merge queue, the last pull request queued, which the queue's
+2026-11-30T07:11:27.1121750Z [36;1m# (In a merge queue, the last pull request queued, which the queue's[0m
+2026-11-30T07:11:27.1123117Z [36;1m# branch names: gh-readonly-queue/main/pr-123-<sha>.)[0m
+2026-11-30T07:11:27.1124028Z [36;1mif [ -n "$QUEUED" ]; then[0m
+2026-11-30T07:11:27.1124725Z [36;1m  PR=${QUEUED##*/pr-}[0m
+2026-11-30T07:11:27.1125385Z [36;1m  PR=${PR%%-*}[0m
+2026-11-30T07:11:27.1125969Z [36;1mfi[0m
+2026-11-30T07:11:27.1126489Z [36;1mif [ -n "$PR" ]; then[0m
+2026-11-30T07:11:27.1127488Z [36;1m  labels=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '[.[].name]')[0m
+2026-11-30T07:11:27.1128577Z [36;1melse[0m
+2026-11-30T07:11:27.1129617Z [36;1m  labels=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '[.[0].labels[]?.name]')[0m
+2026-11-30T07:11:27.1130832Z [36;1mfi[0m
+2026-11-30T07:11:27.1131473Z [36;1mecho "labels=$labels" >> "$GITHUB_OUTPUT"[0m
+2026-11-30T07:11:27.1161981Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T07:11:27.1162991Z env:
+2026-11-30T07:11:27.1169172Z   GH_TOKEN: ***
+2026-11-30T07:11:27.1169695Z   PR: 50
+2026-11-30T07:11:27.1170178Z   QUEUED: 
+2026-11-30T07:11:27.1170669Z ##[endgroup]
+2026-11-30T07:11:27.5244137Z ##[group]Run echo "BUNDLE_GEMFILE=$(pwd -W 2> /dev/null || pwd)/$GEMFILE" >> "$GITHUB_ENV"
+2026-11-30T07:11:27.5245597Z [36;1mecho "BUNDLE_GEMFILE=$(pwd -W 2> /dev/null || pwd)/$GEMFILE" >> "$GITHUB_ENV"[0m
+2026-11-30T07:11:27.5274644Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T07:11:27.5275549Z env:
+2026-11-30T07:11:27.5276110Z   GEMFILE: gemfiles/duel.gemfile
+2026-11-30T07:11:27.5276834Z ##[endgroup]
+2026-11-30T07:11:27.5396944Z ##[group]Run case "$JIT" in
+2026-11-30T07:11:27.5397627Z [36;1mcase "$JIT" in[0m
+2026-11-30T07:11:27.5398392Z [36;1m  yjit) echo "RUBY_YJIT_ENABLE=1" >> "$GITHUB_ENV" ;;[0m
+2026-11-30T07:11:27.5399424Z [36;1m  zjit) echo "RUBY_ZJIT_ENABLE=1" >> "$GITHUB_ENV" ;;[0m
+2026-11-30T07:11:27.5400572Z [36;1m  *) echo "::error::jit: $JIT: give none, yjit or zjit" && exit 1 ;;[0m
+2026-11-30T07:11:27.5401540Z [36;1mesac[0m
+2026-11-30T07:11:27.5430048Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T07:11:27.5430943Z env:
+2026-11-30T07:11:27.5431749Z   BUNDLE_GEMFILE: /home/runner/work/hashie/hashie/gemfiles/duel.gemfile
+2026-11-30T07:11:27.5432967Z   JIT: zjit
+2026-11-30T07:11:27.5433482Z ##[endgroup]
+2026-11-30T07:11:27.5584589Z ##[group]Run ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0
+2026-11-30T07:11:27.5585491Z with:
+2026-11-30T07:11:27.5585998Z   working-directory: .
+2026-11-30T07:11:27.5586563Z   ruby-version: 4.0
+2026-11-30T07:11:27.5587242Z   bundler-cache: true
+2026-11-30T07:11:27.5592770Z   token: ***
+2026-11-30T07:11:27.5593259Z env:
+2026-11-30T07:11:27.5593964Z   BUNDLE_GEMFILE: /home/runner/work/hashie/hashie/gemfiles/duel.gemfile
+2026-11-30T07:11:27.5594850Z   RUBY_ZJIT_ENABLE: 1
+2026-11-30T07:11:27.5595390Z ##[endgroup]
+2026-11-30T07:11:27.6498083Z ##[group]Modifying PATH
+2026-11-30T07:11:27.6499277Z Entries added to PATH to use selected Ruby:
+2026-11-30T07:11:27.6500490Z   /opt/hostedtoolcache/Ruby/4.0.10/x64/bin
+2026-11-30T07:11:27.6503220Z ##[endgroup]
+2026-11-30T07:11:27.6504659Z ##[group]Print Ruby version
+2026-11-30T07:11:27.6526024Z [command]/opt/hostedtoolcache/Ruby/4.0.10/x64/bin/ruby --version
+2026-11-30T07:11:27.6741447Z ruby 4.0.10 (2026-11-19 revision a704b7cd95) +ZJIT +PRISM [x86_64-linux]
+2026-11-30T07:11:27.6761815Z Took   0.03 seconds
+2026-11-30T07:11:27.6763978Z ##[endgroup]
+2026-11-30T07:11:27.6765403Z ##[group]Installing Bundler
+2026-11-30T07:11:27.6766635Z Using Bundler shipped with ruby-4.0.10
+2026-11-30T07:11:27.6767969Z Took   0.00 seconds
+2026-11-30T07:11:27.6769463Z ##[endgroup]
+2026-11-30T07:11:27.6773635Z > bundle install
+2026-11-30T07:11:27.6774973Z Setting BUNDLER_VERSION=4 for "bundle config|lock" commands below to ensure Bundler 4 is used
+2026-11-30T07:11:27.6782268Z [command]/opt/hostedtoolcache/Ruby/4.0.10/x64/bin/bundle config set --local path /home/runner/work/hashie/hashie/vendor/bundle
+2026-11-30T07:11:28.2837326Z [command]/opt/hostedtoolcache/Ruby/4.0.10/x64/bin/bundle lock
+2026-11-30T07:11:29.0286847Z Writing lockfile to /home/runner/work/hashie/hashie/gemfiles/duel.gemfile.lock
+2026-11-30T07:11:30.6394758Z Fetching gem metadata from http://rubygems.org/.........
+2026-11-30T07:11:30.8590148Z Resolving dependencies...
+2026-11-30T07:11:31.6017461Z ##[group]Print lockfile
+2026-11-30T07:11:31.6024470Z [command]/usr/bin/cat /home/runner/work/hashie/hashie/gemfiles/duel.gemfile.lock
+2026-11-30T07:11:31.6060796Z PATH
+2026-11-30T07:11:31.6061328Z   remote: ..
+2026-11-30T07:11:31.6061557Z   specs:
+2026-11-30T07:11:31.6061728Z     hashie (6.1.0)
+2026-11-30T07:11:31.6061911Z       logger
+2026-11-30T07:11:31.6062005Z 
+2026-11-30T07:11:31.6062092Z GEM
+2026-11-30T07:11:31.6062280Z   remote: http://rubygems.org/
+2026-11-30T07:11:31.6062593Z   specs:
+2026-11-30T07:11:31.6062758Z     activesupport (5.2.8.1)
+2026-11-30T07:11:31.6062975Z       concurrent-ruby (~> 1.0, >= 1.0.2)
+2026-11-30T07:11:31.6063191Z       i18n (>= 0.7, < 2)
+2026-11-30T07:11:31.6063377Z       minitest (~> 5.1)
+2026-11-30T07:11:31.6063543Z       tzinfo (~> 1.1)
+2026-11-30T07:11:31.6063719Z     addressable (2.10.0)
+2026-11-30T07:11:31.6063904Z       public_suffix (>= 2.0.2, < 8.0)
+2026-11-30T07:11:31.6064112Z     asciidoctor (2.0.26)
+2026-11-30T07:11:31.6064292Z     ast (2.4.3)
+2026-11-30T07:11:31.6064463Z     base64 (0.3.0)
+2026-11-30T07:11:31.6064623Z     bigdecimal (4.1.3)
+2026-11-30T07:11:31.6064796Z     canon (0.3.130)
+2026-11-30T07:11:31.6064962Z       diff-lcs
+2026-11-30T07:11:31.6065118Z       json
+2026-11-30T07:11:31.6065285Z       leptris (~> 1.9.446)
+2026-11-30T07:11:31.6065489Z       moxml (~> 0.6.19)
+2026-11-30T07:11:31.6065711Z       paint
+2026-11-30T07:11:31.6065865Z       rainbow
+2026-11-30T07:11:31.6066025Z       table_tennis
+2026-11-30T07:11:31.6066193Z       thor (~> 1.4)
+2026-11-30T07:11:31.6066359Z       unicode-name
+2026-11-30T07:11:31.6066533Z       yeptris (~> 0.6.86)
+2026-11-30T07:11:31.6066731Z     celluloid (0.16.0)
+2026-11-30T07:11:31.6066918Z       timers (~> 4.0.0)
+2026-11-30T07:11:31.6067087Z     claide (1.1.0)
+2026-11-30T07:11:31.6067264Z     claide-plugins (0.9.2)
+2026-11-30T07:11:31.6067454Z       cork
+2026-11-30T07:11:31.6067602Z       nap
+2026-11-30T07:11:31.6067764Z       open4 (~> 1.3)
+2026-11-30T07:11:31.6067935Z     coderay (1.1.3)
+2026-11-30T07:11:31.6068741Z     colored2 (3.1.2)
+2026-11-30T07:11:31.6068940Z     commonmarker (2.10.1-aarch64-linux)
+2026-11-30T07:11:31.6069196Z     commonmarker (2.10.1-aarch64-linux-musl)
+2026-11-30T07:11:31.6069435Z     commonmarker (2.10.1-arm64-darwin)
+2026-11-30T07:11:31.6069786Z     commonmarker (2.10.1-x86_64-darwin)
+2026-11-30T07:11:31.6070007Z     commonmarker (2.10.1-x86_64-linux)
+2026-11-30T07:11:31.6070234Z     commonmarker (2.10.1-x86_64-linux-musl)
+2026-11-30T07:11:31.6070473Z     concurrent-ruby (1.3.8)
+2026-11-30T07:11:31.6070674Z     cork (0.3.0)
+2026-11-30T07:11:31.6070869Z       colored2 (~> 3.1)
+2026-11-30T07:11:31.6071049Z     csv (3.3.7)
+2026-11-30T07:11:31.6071226Z     danger (9.6.2)
+2026-11-30T07:11:31.6071402Z       base64 (~> 0.2)
+2026-11-30T07:11:31.6071578Z       claide (~> 1.0)
+2026-11-30T07:11:31.6071770Z       claide-plugins (>= 0.9.2)
+2026-11-30T07:11:31.6071995Z       colored2 (>= 3.1, < 5)
+2026-11-30T07:11:31.6072204Z       cork (~> 0.1)
+2026-11-30T07:11:31.6072386Z       faraday (>= 0.9.0, < 3.0)
+2026-11-30T07:11:31.6072784Z       faraday-http-cache (>= 2.0, < 4.0)
+2026-11-30T07:11:31.6073000Z       git (>= 1.13)
+2026-11-30T07:11:31.6073175Z       kramdown (>= 2.5.1, < 3.0)
+2026-11-30T07:11:31.6073403Z       kramdown-parser-gfm (~> 1.0)
+2026-11-30T07:11:31.6073620Z       octokit (>= 4.0)
+2026-11-30T07:11:31.6073804Z       pstore (~> 0.1)
+2026-11-30T07:11:31.6073988Z       terminal-table (>= 1, < 5)
+2026-11-30T07:11:31.6074180Z     danger-changelog (0.10.1)
+2026-11-30T07:11:31.6074398Z       danger-plugin-api (~> 1.0)
+2026-11-30T07:11:31.6074609Z     danger-plugin-api (1.0.0)
+2026-11-30T07:11:31.6074807Z       danger (> 2.0)
+2026-11-30T07:11:31.6074986Z     danger-pr-comment (0.3.0)
+2026-11-30T07:11:31.6075178Z       danger (~> 9)
+2026-11-30T07:11:31.6075343Z     danger-toc (0.3.0)
+2026-11-30T07:11:31.6075519Z       activesupport
+2026-11-30T07:11:31.6075698Z       danger-plugin-api (~> 1.0)
+2026-11-30T07:11:31.6075929Z       diff-lcs (~> 1.5)
+2026-11-30T07:11:31.6076107Z       kramdown
+2026-11-30T07:11:31.6076294Z       kramdown-parser-gfm
+2026-11-30T07:11:31.6076485Z     diff-lcs (1.6.2)
+2026-11-30T07:11:31.6076659Z     duel (0.3.1)
+2026-11-30T07:11:31.6076833Z       fiddle (~> 1.1)
+2026-11-30T07:11:31.6077012Z     erb (6.0.7)
+2026-11-30T07:11:31.6077185Z     faraday (2.15.1)
+2026-11-30T07:11:31.6077374Z       faraday-net_http (>= 2.0, < 3.6)
+2026-11-30T07:11:31.6077583Z       json
+2026-11-30T07:11:31.6077745Z       logger
+2026-11-30T07:11:31.6077981Z     faraday-http-cache (3.0.0)
+2026-11-30T07:11:31.6078185Z       faraday (>= 0.8)
+2026-11-30T07:11:31.6078374Z     faraday-net_http (3.5.0)
+2026-11-30T07:11:31.6078572Z       net-http (~> 0.5)
+2026-11-30T07:11:31.6078763Z     ffi (1.17.4-aarch64-linux-gnu)
+2026-11-30T07:11:31.6078986Z     ffi (1.17.4-aarch64-linux-musl)
+2026-11-30T07:11:31.6079199Z     ffi (1.17.4-arm64-darwin)
+2026-11-30T07:11:31.6079399Z     ffi (1.17.4-x86_64-darwin)
+2026-11-30T07:11:31.6079607Z     ffi (1.17.4-x86_64-linux-gnu)
+2026-11-30T07:11:31.6079822Z     ffi (1.17.4-x86_64-linux-musl)
+2026-11-30T07:11:31.6080046Z     fiddle (1.1.8)
+2026-11-30T07:11:31.6080226Z     formatador (1.2.3)
+2026-11-30T07:11:31.6080411Z       reline
+2026-11-30T07:11:31.6080576Z     git (5.7.1)
+2026-11-30T07:11:31.6080752Z       activesupport (>= 5.0)
+2026-11-30T07:11:31.6080964Z       addressable (~> 2.8)
+2026-11-30T07:11:31.6081167Z       process_executer (~> 4.1)
+2026-11-30T07:11:31.6081372Z       rchardet (~> 1.9)
+2026-11-30T07:11:31.6081556Z     guard (2.6.1)
+2026-11-30T07:11:31.6081733Z       formatador (>= 0.2.4)
+2026-11-30T07:11:31.6081927Z       listen (~> 2.7)
+2026-11-30T07:11:31.6082111Z       lumberjack (~> 1.0)
+2026-11-30T07:11:31.6082307Z       pry (>= 0.9.12)
+2026-11-30T07:11:31.6082594Z       thor (>= 0.18.1)
+2026-11-30T07:11:31.6082774Z     guard-compat (1.2.1)
+2026-11-30T07:11:31.6082966Z     guard-rspec (4.3.1)
+2026-11-30T07:11:31.6083148Z       guard (~> 2.1)
+2026-11-30T07:11:31.6083330Z       rspec (>= 2.14, < 4.0)
+2026-11-30T07:11:31.6083536Z     guard-yield (0.1.0)
+2026-11-30T07:11:31.6083957Z       guard-compat (~> 1.0)
+2026-11-30T07:11:31.6084091Z     hitimes (3.2.0)
+2026-11-30T07:11:31.6084211Z     i18n (1.15.2)
+2026-11-30T07:11:31.6084337Z       concurrent-ruby (~> 1.0)
+2026-11-30T07:11:31.6084476Z     io-console (0.9.5)
+2026-11-30T07:11:31.6084736Z     json (3.2.0)
+2026-11-30T07:11:31.6084865Z     kotoshu (1.0.9-aarch64-linux)
+2026-11-30T07:11:31.6085014Z       leptris (~> 1.9)
+2026-11-30T07:11:31.6085150Z       lutaml-model (~> 0.8)
+2026-11-30T07:11:31.6085279Z       moxml (~> 0.5)
+2026-11-30T07:11:31.6085397Z       rubyzip (>= 2.3, < 4)
+2026-11-30T07:11:31.6085520Z       thor (~> 1.0)
+2026-11-30T07:11:31.6085646Z     kotoshu (1.0.9-arm64-darwin)
+2026-11-30T07:11:31.6085781Z       leptris (~> 1.9)
+2026-11-30T07:11:31.6085903Z       lutaml-model (~> 0.8)
+2026-11-30T07:11:31.6086069Z       moxml (~> 0.5)
+2026-11-30T07:11:31.6086189Z       rubyzip (>= 2.3, < 4)
+2026-11-30T07:11:31.6086319Z       thor (~> 1.0)
+2026-11-30T07:11:31.6086449Z     kotoshu (1.0.9-x86_64-darwin)
+2026-11-30T07:11:31.6086597Z       leptris (~> 1.9)
+2026-11-30T07:11:31.6086715Z       lutaml-model (~> 0.8)
+2026-11-30T07:11:31.6086840Z       moxml (~> 0.5)
+2026-11-30T07:11:31.6086966Z       rubyzip (>= 2.3, < 4)
+2026-11-30T07:11:31.6087100Z       thor (~> 1.0)
+2026-11-30T07:11:31.6087228Z     kotoshu (1.0.9-x86_64-linux)
+2026-11-30T07:11:31.6087387Z       leptris (~> 1.9)
+2026-11-30T07:11:31.6087531Z       lutaml-model (~> 0.8)
+2026-11-30T07:11:31.6087663Z       moxml (~> 0.5)
+2026-11-30T07:11:31.6087795Z       rubyzip (>= 2.3, < 4)
+2026-11-30T07:11:31.6087923Z       thor (~> 1.0)
+2026-11-30T07:11:31.6088048Z     kramdown (2.6.1)
+2026-11-30T07:11:31.6088178Z       rexml (>= 3.4.4)
+2026-11-30T07:11:31.6088311Z     kramdown-parser-gfm (1.1.0)
+2026-11-30T07:11:31.6088455Z       kramdown (~> 2.0)
+2026-11-30T07:11:31.6088588Z     language_server-protocol (3.17.0.6)
+2026-11-30T07:11:31.6088741Z     leptris (1.9.455.0-aarch64-linux)
+2026-11-30T07:11:31.6088883Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6089014Z     leptris (1.9.455.0-aarch64-linux-musl)
+2026-11-30T07:11:31.6089161Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6089279Z     leptris (1.9.455.0-arm64-darwin)
+2026-11-30T07:11:31.6089420Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6089540Z     leptris (1.9.455.0-x86_64-darwin)
+2026-11-30T07:11:31.6089687Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6089808Z     leptris (1.9.455.0-x86_64-linux)
+2026-11-30T07:11:31.6089948Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6090081Z     leptris (1.9.455.0-x86_64-linux-musl)
+2026-11-30T07:11:31.6090231Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6090353Z     lint_roller (1.1.0)
+2026-11-30T07:11:31.6090574Z     liquid (5.14.0)
+2026-11-30T07:11:31.6090743Z       bigdecimal
+2026-11-30T07:11:31.6090917Z       strscan (>= 3.1.1)
+2026-11-30T07:11:31.6091098Z     listen (2.10.1)
+2026-11-30T07:11:31.6091293Z       celluloid (~> 0.16.0)
+2026-11-30T07:11:31.6091526Z       rb-fsevent (>= 0.9.3)
+2026-11-30T07:11:31.6091721Z       rb-inotify (>= 0.9)
+2026-11-30T07:11:31.6091857Z     logger (1.7.0)
+2026-11-30T07:11:31.6091980Z     lumberjack (1.4.2)
+2026-11-30T07:11:31.6092115Z     lutaml-model (0.8.195)
+2026-11-30T07:11:31.6092259Z       base64 (>= 0.1.1)
+2026-11-30T07:11:31.6092386Z       bigdecimal
+2026-11-30T07:11:31.6092681Z       canon
+2026-11-30T07:11:31.6092809Z       concurrent-ruby
+2026-11-30T07:11:31.6092943Z       liquid (>= 4.0, < 6.0)
+2026-11-30T07:11:31.6093074Z       moxml (~> 0.6.23)
+2026-11-30T07:11:31.6093204Z       ostruct
+2026-11-30T07:11:31.6093322Z       parsanol (~> 1.5.0)
+2026-11-30T07:11:31.6093452Z       rubyzip (~> 3.7)
+2026-11-30T07:11:31.6093577Z       thor (~> 1.4)
+2026-11-30T07:11:31.6093695Z     memo_wise (1.13.0)
+2026-11-30T07:11:31.6093821Z     method_source (1.1.0)
+2026-11-30T07:11:31.6093951Z     minitest (5.27.0)
+2026-11-30T07:11:31.6094073Z     moxml (0.6.29)
+2026-11-30T07:11:31.6094246Z     mutex_m (0.3.0)
+2026-11-30T07:11:31.6094431Z     nap (1.2.0)
+2026-11-30T07:11:31.6094614Z     net-http (0.10.0)
+2026-11-30T07:11:31.6094815Z       net-protocol (>= 0.3.0)
+2026-11-30T07:11:31.6095060Z       uri (>= 0.11.1)
+2026-11-30T07:11:31.6095183Z     net-protocol (0.4.0)
+2026-11-30T07:11:31.6095306Z       timeout
+2026-11-30T07:11:31.6095423Z     octokit (10.0.0)
+2026-11-30T07:11:31.6095550Z       faraday (>= 1, < 3)
+2026-11-30T07:11:31.6095757Z       sawyer (~> 0.9)
+2026-11-30T07:11:31.6095876Z     open4 (1.3.4)
+2026-11-30T07:11:31.6095991Z     ostruct (0.6.3)
+2026-11-30T07:11:31.6096157Z     paint (2.3.0)
+2026-11-30T07:11:31.6096335Z     parallel (2.3.0)
+2026-11-30T07:11:31.6096509Z     parsanol (1.5.34-aarch64-linux)
+2026-11-30T07:11:31.6096676Z     parsanol (1.5.34-aarch64-linux-musl)
+2026-11-30T07:11:31.6096846Z     parsanol (1.5.34-arm64-darwin)
+2026-11-30T07:11:31.6097000Z     parsanol (1.5.34-x86_64-darwin)
+2026-11-30T07:11:31.6097165Z     parsanol (1.5.34-x86_64-linux)
+2026-11-30T07:11:31.6097325Z     parsanol (1.5.34-x86_64-linux-musl)
+2026-11-30T07:11:31.6097482Z     parser (3.3.14.0)
+2026-11-30T07:11:31.6097610Z       ast (~> 2.4.1)
+2026-11-30T07:11:31.6097732Z       racc
+2026-11-30T07:11:31.6097861Z     prism (2.1.0-aarch64-linux-gnu)
+2026-11-30T07:11:31.6098015Z     prism (2.1.0-aarch64-linux-musl)
+2026-11-30T07:11:31.6098162Z     prism (2.1.0-arm64-darwin)
+2026-11-30T07:11:31.6098300Z     prism (2.1.0-x86_64-darwin)
+2026-11-30T07:11:31.6098444Z     prism (2.1.0-x86_64-linux-gnu)
+2026-11-30T07:11:31.6098662Z     prism (2.1.0-x86_64-linux-musl)
+2026-11-30T07:11:31.6098854Z     process_executer (4.1.3)
+2026-11-30T07:11:31.6099000Z       track_open_instances (~> 0.1)
+2026-11-30T07:11:31.6099149Z     pry (0.16.1)
+2026-11-30T07:11:31.6099269Z       coderay (~> 1.1)
+2026-11-30T07:11:31.6099392Z       method_source (~> 1.0)
+2026-11-30T07:11:31.6099540Z       reline (>= 0.6.0)
+2026-11-30T07:11:31.6099669Z     pstore (0.3.0)
+2026-11-30T07:11:31.6099799Z     public_suffix (7.1.0)
+2026-11-30T07:11:31.6099931Z     racc (1.8.1)
+2026-11-30T07:11:31.6100049Z     rainbow (3.1.1)
+2026-11-30T07:11:31.6100165Z     rake (13.4.2)
+2026-11-30T07:11:31.6100290Z     rb-fsevent (0.11.2)
+2026-11-30T07:11:31.6100428Z     rb-inotify (0.11.1)
+2026-11-30T07:11:31.6100548Z       ffi (~> 1.0)
+2026-11-30T07:11:31.6100658Z     rbs (4.2.0)
+2026-11-30T07:11:31.6100762Z       logger
+2026-11-30T07:11:31.6100866Z       prism (>= 1.6.0)
+2026-11-30T07:11:31.6100981Z       tsort
+2026-11-30T07:11:31.6101082Z     rchardet (1.10.2)
+2026-11-30T07:11:31.6101191Z     rdoc (8.1.0)
+2026-11-30T07:11:31.6101296Z       erb
+2026-11-30T07:11:31.6101394Z       prism (>= 1.6.0)
+2026-11-30T07:11:31.6101504Z       rbs (>= 4.0.0)
+2026-11-30T07:11:31.6101623Z       tsort
+2026-11-30T07:11:31.6101733Z     regexp_parser (2.13.4)
+2026-11-30T07:11:31.6101854Z     reline (0.7.0)
+2026-11-30T07:11:31.6101965Z       io-console (~> 0.5)
+2026-11-30T07:11:31.6102085Z     rexml (3.4.4)
+2026-11-30T07:11:31.6102191Z     rspec (3.13.2)
+2026-11-30T07:11:31.6102304Z       rspec-core (~> 3.13.0)
+2026-11-30T07:11:31.6102559Z       rspec-expectations (~> 3.13.0)
+2026-11-30T07:11:31.6102728Z       rspec-mocks (~> 3.13.0)
+2026-11-30T07:11:31.6102858Z     rspec-core (3.13.7)
+2026-11-30T07:11:31.6102983Z       rspec-support (~> 3.13.0)
+2026-11-30T07:11:31.6103122Z     rspec-expectations (3.13.6)
+2026-11-30T07:11:31.6103264Z       diff-lcs (>= 1.2.0, < 2.0)
+2026-11-30T07:11:31.6103408Z       rspec-support (~> 3.13.0)
+2026-11-30T07:11:31.6103550Z     rspec-mocks (3.13.9)
+2026-11-30T07:11:31.6103678Z       diff-lcs (>= 1.2.0, < 2.0)
+2026-11-30T07:11:31.6103815Z       rspec-support (~> 3.13.0)
+2026-11-30T07:11:31.6103993Z     rspec-pending_for (0.1.29)
+2026-11-30T07:11:31.6104199Z       rspec-core (~> 3.0)
+2026-11-30T07:11:31.6104332Z       ruby_engine (~> 2.0)
+2026-11-30T07:11:31.6104523Z       ruby_version (~> 1.0)
+2026-11-30T07:11:31.6104729Z     rspec-support (3.13.8)
+2026-11-30T07:11:31.6104953Z     rubocop (1.91.0)
+2026-11-30T07:11:31.6105101Z       json (>= 2.3)
+2026-11-30T07:11:31.6105236Z       language_server-protocol (~> 3.17.0.2)
+2026-11-30T07:11:31.6105393Z       lint_roller (~> 1.1.0)
+2026-11-30T07:11:31.6105523Z       parallel (>= 1.10)
+2026-11-30T07:11:31.6105740Z       parser (>= 3.3.0.2)
+2026-11-30T07:11:31.6105867Z       rainbow (>= 2.2.2, < 4.0)
+2026-11-30T07:11:31.6106002Z       regexp_parser (>= 2.9.3, < 3.0)
+2026-11-30T07:11:31.6106146Z       rubocop-ast (>= 1.49.0, < 2.0)
+2026-11-30T07:11:31.6106361Z       ruby-progressbar (~> 1.7)
+2026-11-30T07:11:31.6106503Z       unicode-display_width (>= 2.4.0, < 4.0)
+2026-11-30T07:11:31.6106656Z     rubocop-ast (1.54.0)
+2026-11-30T07:11:31.6106773Z       ast (~> 2.4)
+2026-11-30T07:11:31.6106890Z       parser (>= 3.3.7.2)
+2026-11-30T07:11:31.6107009Z       prism (>= 1.7)
+2026-11-30T07:11:31.6107126Z       racc
+2026-11-30T07:11:31.6107243Z     rubocop-exception_messages (0.2.0)
+2026-11-30T07:11:31.6107393Z       lint_roller (~> 1.1)
+2026-11-30T07:11:31.6107519Z       rubocop (~> 1.72)
+2026-11-30T07:11:31.6107640Z     rubocop-rake (0.7.1)
+2026-11-30T07:11:31.6107771Z       lint_roller (~> 1.1)
+2026-11-30T07:11:31.6107902Z       rubocop (>= 1.72.1)
+2026-11-30T07:11:31.6108033Z     rubocop-rspec (3.10.2)
+2026-11-30T07:11:31.6108163Z       lint_roller (~> 1.1)
+2026-11-30T07:11:31.6108293Z       regexp_parser (>= 2.0)
+2026-11-30T07:11:31.6108436Z       rubocop (~> 1.86, >= 1.86.2)
+2026-11-30T07:11:31.6108590Z     rubocop-spellcheck (0.2.0)
+2026-11-30T07:11:31.6108808Z       asciidoctor (~> 2.0)
+2026-11-30T07:11:31.6109021Z       commonmarker (~> 2.0)
+2026-11-30T07:11:31.6109251Z       kotoshu (~> 1.0.8)
+2026-11-30T07:11:31.6109459Z       lint_roller (~> 1.1)
+2026-11-30T07:11:31.6109665Z       rdoc (~> 8.1)
+2026-11-30T07:11:31.6109868Z       rubocop (~> 1.72, >= 1.72.1)
+2026-11-30T07:11:31.6110054Z     ruby-gem-release (0.6.0)
+2026-11-30T07:11:31.6110200Z       commonmarker (~> 2.10)
+2026-11-30T07:11:31.6110336Z       rake (>= 13)
+2026-11-30T07:11:31.6110471Z     ruby-progressbar (1.13.0)
+2026-11-30T07:11:31.6110607Z     ruby_engine (2.0.3)
+2026-11-30T07:11:31.6110740Z     ruby_version (1.0.3)
+2026-11-30T07:11:31.6110862Z     rubyzip (3.7.1)
+2026-11-30T07:11:31.6110976Z     sawyer (0.9.3)
+2026-11-30T07:11:31.6111096Z       addressable (>= 2.3.5)
+2026-11-30T07:11:31.6111229Z       faraday (>= 0.17.3, < 3)
+2026-11-30T07:11:31.6111364Z     simplecov (1.3.2)
+2026-11-30T07:11:31.6111491Z     simplecov-lcov (0.9.0)
+2026-11-30T07:11:31.6111617Z     stackprof (0.2.28)
+2026-11-30T07:11:31.6111738Z     strscan (3.1.8)
+2026-11-30T07:11:31.6111855Z     table_tennis (1.0.0)
+2026-11-30T07:11:31.6111972Z       csv (~> 3.3)
+2026-11-30T07:11:31.6112085Z       ffi (~> 1.17)
+2026-11-30T07:11:31.6112206Z       memo_wise (~> 1.13)
+2026-11-30T07:11:31.6112330Z       paint (~> 2.3)
+2026-11-30T07:11:31.6112591Z       unicode-display_width (~> 3.2)
+2026-11-30T07:11:31.6112792Z     terminal-table (4.0.0)
+2026-11-30T07:11:31.6112932Z       unicode-display_width (>= 1.1.1, < 4)
+2026-11-30T07:11:31.6113076Z     thor (1.5.0)
+2026-11-30T07:11:31.6113189Z     thread_safe (0.3.6)
+2026-11-30T07:11:31.6113309Z     timeout (0.6.1)
+2026-11-30T07:11:31.6113418Z     timers (4.0.4)
+2026-11-30T07:11:31.6113527Z       hitimes
+2026-11-30T07:11:31.6113648Z     track_open_instances (0.1.15)
+2026-11-30T07:11:31.6113778Z     tsort (0.2.0)
+2026-11-30T07:11:31.6113884Z     tzinfo (1.2.11)
+2026-11-30T07:11:31.6113996Z       thread_safe (~> 0.1)
+2026-11-30T07:11:31.6114124Z     unicode-display_width (3.3.0)
+2026-11-30T07:11:31.6114266Z       unicode-emoji (~> 4.3)
+2026-11-30T07:11:31.6114395Z     unicode-emoji (4.3.0)
+2026-11-30T07:11:31.6114518Z     unicode-name (1.15.1)
+2026-11-30T07:11:31.6114823Z       unicode-types (~> 1.12)
+2026-11-30T07:11:31.6114955Z     unicode-types (1.12.0)
+2026-11-30T07:11:31.6115072Z     uri (1.1.2)
+2026-11-30T07:11:31.6115181Z     yard (0.9.46)
+2026-11-30T07:11:31.6115300Z     yeptris (0.6.98.0-aarch64-linux)
+2026-11-30T07:11:31.6115434Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6115559Z     yeptris (0.6.98.0-aarch64-linux-musl)
+2026-11-30T07:11:31.6115702Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6115822Z     yeptris (0.6.98.0-arm64-darwin)
+2026-11-30T07:11:31.6115957Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6116078Z     yeptris (0.6.98.0-x86_64-darwin)
+2026-11-30T07:11:31.6116311Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6116427Z     yeptris (0.6.98.0-x86_64-linux)
+2026-11-30T07:11:31.6116625Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6116800Z     yeptris (0.6.98.0-x86_64-linux-musl)
+2026-11-30T07:11:31.6117089Z       ffi (~> 1.15)
+2026-11-30T07:11:31.6117202Z 
+2026-11-30T07:11:31.6117272Z PLATFORMS
+2026-11-30T07:11:31.6117435Z   aarch64-linux
+2026-11-30T07:11:31.6117616Z   aarch64-linux-gnu
+2026-11-30T07:11:31.6117796Z   aarch64-linux-musl
+2026-11-30T07:11:31.6117958Z   arm64-darwin
+2026-11-30T07:11:31.6118064Z   x86_64-darwin
+2026-11-30T07:11:31.6118170Z   x86_64-linux-gnu
+2026-11-30T07:11:31.6118289Z   x86_64-linux-musl
+2026-11-30T07:11:31.6118357Z 
+2026-11-30T07:11:31.6118405Z DEPENDENCIES
+2026-11-30T07:11:31.6118526Z   activesupport (~> 5.x)
+2026-11-30T07:11:31.6118648Z   bundler
+2026-11-30T07:11:31.6118761Z   danger-changelog
+2026-11-30T07:11:31.6118934Z   danger-pr-comment
+2026-11-30T07:11:31.6119126Z   danger-toc
+2026-11-30T07:11:31.6119300Z   duel (= 0.3.1)
+2026-11-30T07:11:31.6119478Z   guard (~> 2.6.1)
+2026-11-30T07:11:31.6119656Z   guard-rspec (~> 4.3.1)
+2026-11-30T07:11:31.6119818Z   guard-yield (~> 0.1.0)
+2026-11-30T07:11:31.6119956Z   hashie!
+2026-11-30T07:11:31.6120065Z   mutex_m
+2026-11-30T07:11:31.6120172Z   pry
+2026-11-30T07:11:31.6120274Z   rake
+2026-11-30T07:11:31.6120378Z   rspec (~> 3)
+2026-11-30T07:11:31.6120503Z   rspec-pending_for (~> 0.1)
+2026-11-30T07:11:31.6120640Z   rubocop (= 1.91.0)
+2026-11-30T07:11:31.6120824Z   rubocop-exception_messages
+2026-11-30T07:11:31.6121026Z   rubocop-rake
+2026-11-30T07:11:31.6121193Z   rubocop-rspec
+2026-11-30T07:11:31.6121373Z   rubocop-spellcheck (~> 0.2)
+2026-11-30T07:11:31.6121580Z   ruby-gem-release (= 0.6.0)
+2026-11-30T07:11:31.6121704Z   simplecov
+2026-11-30T07:11:31.6121813Z   simplecov-lcov
+2026-11-30T07:11:31.6121924Z   stackprof
+2026-11-30T07:11:31.6122031Z   yard (~> 0.9.45)
+2026-11-30T07:11:31.6122104Z 
+2026-11-30T07:11:31.6122146Z CHECKSUMS
+2026-11-30T07:11:31.6122367Z   activesupport (5.2.8.1) sha256=f0498c616e1b243c7b56d67920c389f959c186ad7031569e80335b42e1d22564
+2026-11-30T07:11:31.6122851Z   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
+2026-11-30T07:11:31.6123212Z   asciidoctor (2.0.26) sha256=16e3accf1fc206bbd6335848649d7fd65f31d2daa60d85af13d47a8ee4b071c1
+2026-11-30T07:11:31.6123522Z   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
+2026-11-30T07:11:31.6123824Z   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
+2026-11-30T07:11:31.6124212Z   bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+2026-11-30T07:11:31.6124576Z   canon (0.3.130) sha256=2faf405e2a567b78f480102eb8628d1e8d7a700e85a4155c938b810043372db6
+2026-11-30T07:11:31.6124906Z   celluloid (0.16.0) sha256=63779982ab200d9a67562998f52dcaff685372919faeb3bf53b287783c989d10
+2026-11-30T07:11:31.6125250Z   claide (1.1.0) sha256=6d3c5c089dde904d96aa30e73306d0d4bd444b1accb9b3125ce14a3c0183f82e
+2026-11-30T07:11:31.6125611Z   claide-plugins (0.9.2) sha256=c7ea78bc067ab23bce8515497cdcdcb8f01c86dadfbe13c44644e382922c1c2e
+2026-11-30T07:11:31.6125945Z   coderay (1.1.3) sha256=dc530018a4684512f8f38143cd2a096c9f02a1fc2459edcfe534787a7fc77d4b
+2026-11-30T07:11:31.6126389Z   colored2 (3.1.2) sha256=b13c2bd7eeae2cf7356a62501d398e72fde78780bd26aec6a979578293c28b4a
+2026-11-30T07:11:31.6126943Z   commonmarker (2.10.1-aarch64-linux) sha256=3ab9e7027d2350364bdc541680cc28e21011b2950abf7d08ac29093fa691bdc3
+2026-11-30T07:11:31.6127530Z   commonmarker (2.10.1-aarch64-linux-musl) sha256=98e6d1a03ba708438d804702e3c25f3423bff21a1e9975280eb265d889677dfc
+2026-11-30T07:11:31.6127952Z   commonmarker (2.10.1-arm64-darwin) sha256=f8d9842699c0b2e52d5447ed9cc426bd2803ddaa0460b0a1e1cab9371926c012
+2026-11-30T07:11:31.6128323Z   commonmarker (2.10.1-x86_64-darwin) sha256=22ac1e26059ebf970d6029c9810d5062869b3742c1e827088f38bdb34b75812e
+2026-11-30T07:11:31.6128915Z   commonmarker (2.10.1-x86_64-linux) sha256=4b2c4b9084baca131146c92dde02bcb40ef3d2768a6772648c1970bb51842734
+2026-11-30T07:11:31.6129353Z   commonmarker (2.10.1-x86_64-linux-musl) sha256=afa9e0dc1fef554b7779d815a574d1cb602a9ff9b548dd8be80d66ac69f83866
+2026-11-30T07:11:31.6129836Z   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
+2026-11-30T07:11:31.6130416Z   cork (0.3.0) sha256=a0a0ac50e262f8514d1abe0a14e95e71c98b24e3378690e5d044daf0013ad4bc
+2026-11-30T07:11:31.6130763Z   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
+2026-11-30T07:11:31.6131217Z   danger (9.6.2) sha256=6c5529f23346ca0c5a24d34c6a9d7705c8bd71ab5cf697f931789792031a6685
+2026-11-30T07:11:31.6131707Z   danger-changelog (0.10.1) sha256=e5b00329a6c88f549a1b06959ae8e2654459b1a7ab9cd157cb40dd0112df887a
+2026-11-30T07:11:31.6132275Z   danger-plugin-api (1.0.0) sha256=a0f3f4f2c19fbdfb41db6015fe8ed5eeb2588dc71f2f78d580294c2b10f83bd3
+2026-11-30T07:11:31.6132992Z   danger-pr-comment (0.3.0) sha256=506bda2e1418bd6981655edd087fb5ca64a267ad1152ad6d225d08f91944d079
+2026-11-30T07:11:31.6133499Z   danger-toc (0.3.0) sha256=996477e25f0131a5aa018a83bd12a4d1cee73092d100fd9bfe3847b3f74ddb39
+2026-11-30T07:11:31.6133878Z   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
+2026-11-30T07:11:31.6134209Z   duel (0.3.1) sha256=6a5363b2ce2dd6c2eaaff99740c5b88ef14cb6dadec06ac71a8dd98563e53355
+2026-11-30T07:11:31.6134559Z   erb (6.0.7) sha256=c5ca6dc25b0ef974a44dc8f59fe847577122483b1968a38dec305c60bf91ee92
+2026-11-30T07:11:31.6134940Z   faraday (2.15.1) sha256=8708154deda739c5e86cc42b74960e23e8491fce0eba9e11639a6a34b1ac288f
+2026-11-30T07:11:31.6135367Z   faraday-http-cache (3.0.0) sha256=44e0b5441825b80aa59446fdb0ceb5a1cf83e9f58fc89752b336d87a991c7994
+2026-11-30T07:11:31.6135953Z   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
+2026-11-30T07:11:31.6136348Z   ffi (1.17.4-aarch64-linux-gnu) sha256=b208f06f91ffd8f5e1193da3cae3d2ccfc27fc36fba577baf698d26d91c080df
+2026-11-30T07:11:31.6136765Z   ffi (1.17.4-aarch64-linux-musl) sha256=9286b7a615f2676245283aef0a0a3b475ae3aae2bb5448baace630bb77b91f39
+2026-11-30T07:11:31.6137146Z   ffi (1.17.4-arm64-darwin) sha256=19071aaf1419251b0a46852abf960e77330a3b334d13a4ab51d58b31a937001b
+2026-11-30T07:11:31.6137526Z   ffi (1.17.4-x86_64-darwin) sha256=aa70390523cf3235096cf64962b709b4cfbd5c082a2cb2ae714eb0fe2ccda496
+2026-11-30T07:11:31.6137875Z   ffi (1.17.4-x86_64-linux-gnu) sha256=9d3db14c2eae074b382fa9c083fe95aec6e0a1451da249eab096c34002bc752d
+2026-11-30T07:11:31.6138236Z   ffi (1.17.4-x86_64-linux-musl) sha256=3fdf9888483de005f8ef8d1cf2d3b20d86626af206cbf780f6a6a12439a9c49e
+2026-11-30T07:11:31.6138567Z   fiddle (1.1.8) sha256=7fa8ee3627271497f3add5503acdbc3f40b32f610fc1cf49634f083ef3f32eee
+2026-11-30T07:11:31.6138882Z   formatador (1.2.3) sha256=19fa898133c2c26cdbb5d09f6998c1e137ad9427a046663e55adfe18b950d894
+2026-11-30T07:11:31.6139195Z   git (5.7.1) sha256=fd122920cd611325e8309dd939f2ebb89f5c9d4d83ab423ace04545db136e7f1
+2026-11-30T07:11:31.6139487Z   guard (2.6.1) sha256=dd1947799cc513d25e69d3640aa39ede67e0e429a2099875d640e73a7a726476
+2026-11-30T07:11:31.6139811Z   guard-compat (1.2.1) sha256=3ad21ab0070107f92edfd82610b5cdc2fb8e368851e72362ada9703443d646fe
+2026-11-30T07:11:31.6140147Z   guard-rspec (4.3.1) sha256=fd5aceb4a111538cb3a27bb3c6bbb6b31ccd869233853a08c4df9b52f919c803
+2026-11-30T07:11:31.6140476Z   guard-yield (0.1.0) sha256=1e5621f73634e0392443eda61b626014eb1767ff7eed64a9f58a08c546bf4dbf
+2026-11-30T07:11:31.6140711Z   hashie (6.1.0)
+2026-11-30T07:11:31.6140914Z   hitimes (3.2.0) sha256=949c2b5b60921b648a47a2c373b7b0d01f26c43b588194c9de1f6b73bc7e03e0
+2026-11-30T07:11:31.6141223Z   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
+2026-11-30T07:11:31.6141532Z   io-console (0.9.5) sha256=83dd9bbf4c4680416629245b39cd4212eb5f4d9a4ea91804870c1f6b846414d5
+2026-11-30T07:11:31.6141847Z   json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
+2026-11-30T07:11:31.6142312Z   kotoshu (1.0.9-aarch64-linux) sha256=92e792fab467b9ea2fb9916d64c044d0bff472eb15f543fec94c33eb11dc44b9
+2026-11-30T07:11:31.6142872Z   kotoshu (1.0.9-arm64-darwin) sha256=50a6622f784286fe50816175cd692349f1e0ce81be09f98eb9c9b95a40b96a60
+2026-11-30T07:11:31.6143299Z   kotoshu (1.0.9-x86_64-darwin) sha256=f2126c5334ce3b4cd90dc233a50bc394ff159412f61512b5c32b77659ace368c
+2026-11-30T07:11:31.6143650Z   kotoshu (1.0.9-x86_64-linux) sha256=e1a91c00443ea39f3525b1821a9e4d938e5bc1e2082d5c177c37cb794d0f0a84
+2026-11-30T07:11:31.6143981Z   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
+2026-11-30T07:11:31.6144370Z   kramdown-parser-gfm (1.1.0) sha256=fb39745516427d2988543bf01fc4cf0ab1149476382393e0e9c48592f6581729
+2026-11-30T07:11:31.6144824Z   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
+2026-11-30T07:11:31.6145265Z   leptris (1.9.455.0-aarch64-linux) sha256=29266a0cc06976998b9037709bc12c538d9fe92e99b4efd26de1a6292f20c4b2
+2026-11-30T07:11:31.6145660Z   leptris (1.9.455.0-aarch64-linux-musl) sha256=943bbdf5009051ccfd2bc297a809fc9a378cd986f46a12a50b4bafcd530d274a
+2026-11-30T07:11:31.6146044Z   leptris (1.9.455.0-arm64-darwin) sha256=cab84712f2083db8b93e07ef66a9fd8c92f969531c5ca81059cd8bf8c4554668
+2026-11-30T07:11:31.6146427Z   leptris (1.9.455.0-x86_64-darwin) sha256=c179668fcf59daa25ac3c6d2e1f9f2dffdefc347d60bb1558b32ee96b05fb2a5
+2026-11-30T07:11:31.6146790Z   leptris (1.9.455.0-x86_64-linux) sha256=7f0fc77e4e6e351e9f5e3276fa15be081cc995caef7b42bdf8ee73efb8dea591
+2026-11-30T07:11:31.6147153Z   leptris (1.9.455.0-x86_64-linux-musl) sha256=184522a8aa1136882e288096cbd2a70bf11e106b59fbcee264f244bca30535a8
+2026-11-30T07:11:31.6147496Z   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
+2026-11-30T07:11:31.6147816Z   liquid (5.14.0) sha256=e1020c2b2ee58c7a4d3bfdc7a331537bd27a783353748bff0bf27c6ac0c17065
+2026-11-30T07:11:31.6148128Z   listen (2.10.1) sha256=0fc7366e034515b24713cbc529dddf3d5a53a3ec7aae36553fd106d1978deac6
+2026-11-30T07:11:31.6148437Z   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+2026-11-30T07:11:31.6148764Z   lumberjack (1.4.2) sha256=40de5ae46321380c835031bcc1370f13bba304d29f2b5f5bb152061a5a191b95
+2026-11-30T07:11:31.6149096Z   lutaml-model (0.8.195) sha256=0dd8921c6ae2e3908b688055d6656ff30b9d2edcc4c96e56c5352f0068a4e86f
+2026-11-30T07:11:31.6149417Z   memo_wise (1.13.0) sha256=30220c38c4cef410849bc73553c58664dc2c91c6379e4a1df22aea02358b716b
+2026-11-30T07:11:31.6149752Z   method_source (1.1.0) sha256=181301c9c45b731b4769bc81e8860e72f9161ad7d66dd99103c9ab84f560f5c5
+2026-11-30T07:11:31.6150074Z   minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
+2026-11-30T07:11:31.6150391Z   moxml (0.6.29) sha256=68d688230c5424e12746017d57e3d528ecaafa9f30e283d715c30e4f0bf15032
+2026-11-30T07:11:31.6150702Z   mutex_m (0.3.0) sha256=cfcb04ac16b69c4813777022fdceda24e9f798e48092a2b817eb4c0a782b0751
+2026-11-30T07:11:31.6151012Z   nap (1.2.0) sha256=fdb4fd0de5509edca600b471570d00ce90745c9c06dc7d877efb513401953051
+2026-11-30T07:11:31.6151318Z   net-http (0.10.0) sha256=1a2ff6e37a05724973c43f2bf7bf105f59c36a4cd0a7e9b1c021a0a566987c27
+2026-11-30T07:11:31.6151636Z   net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853
+2026-11-30T07:11:31.6151962Z   octokit (10.0.0) sha256=82e99a539b7637b7e905e6d277bb0c1a4bed56735935cc33db6da7eae49a24e8
+2026-11-30T07:11:31.6152272Z   open4 (1.3.4) sha256=a1df037310624ecc1ea1d81264b11c83e96d0c3c1c6043108d37d396dcd0f4b1
+2026-11-30T07:11:31.6152735Z   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
+2026-11-30T07:11:31.6153032Z   paint (2.3.0) sha256=327d623e4038619d5bd99ae5db07973859cd78400c7f0329eea283cef8e83be5
+2026-11-30T07:11:31.6153359Z   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
+2026-11-30T07:11:31.6153837Z   parsanol (1.5.34-aarch64-linux) sha256=73052bd2fe99f3694498dd4424a01a4f41631aeba4ba9661bcaec83c1760f745
+2026-11-30T07:11:31.6154248Z   parsanol (1.5.34-aarch64-linux-musl) sha256=1472bf318d513781ae0a66e08fcb11ae8a315b6d9b6eb657f6c1d02c2e28010f
+2026-11-30T07:11:31.6154643Z   parsanol (1.5.34-arm64-darwin) sha256=6ec9f3dc8465f0f69854d2993ea95991160c02cd91a933ebdb06a98b7205f87b
+2026-11-30T07:11:31.6155196Z   parsanol (1.5.34-x86_64-darwin) sha256=5d7ba9986ac89683704fc04ad5bb6da376fd72732be2af1635ca65c360e85204
+2026-11-30T07:11:31.6155793Z   parsanol (1.5.34-x86_64-linux) sha256=669a8856ca0c4f580f24bd40b756e9ba63026499195cb277a0aa524356999691
+2026-11-30T07:11:31.6156405Z   parsanol (1.5.34-x86_64-linux-musl) sha256=75e2077acab07875cf41309aecafa73753c0137e6a4cfc9a0efda6041b133c67
+2026-11-30T07:11:31.6156767Z   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
+2026-11-30T07:11:31.6157115Z   prism (2.1.0-aarch64-linux-gnu) sha256=808dddc72def68e1a0463689414c97e0ba211938eddbab05387a4844aa2b3ec2
+2026-11-30T07:11:31.6157501Z   prism (2.1.0-aarch64-linux-musl) sha256=dd1a0732620c1e575dabb07a297a62911fabd72f8e20ce850b522a866f877930
+2026-11-30T07:11:31.6157868Z   prism (2.1.0-arm64-darwin) sha256=2d0c2e3e011cfd89c041940907d3ff3def379d7b0f2ba158d1d42238e8ad8afc
+2026-11-30T07:11:31.6158228Z   prism (2.1.0-x86_64-darwin) sha256=6c645d8e6afc742956c7518220ce5106367727c4d9980ac9ab386d55004ddab4
+2026-11-30T07:11:31.6158592Z   prism (2.1.0-x86_64-linux-gnu) sha256=b2b647afce09551e650b8bb3e2fc91d7d73d392a09534ca307ec0d619c33bfd4
+2026-11-30T07:11:31.6158969Z   prism (2.1.0-x86_64-linux-musl) sha256=249f45981726923e259b927902246219fa25ad10a76f43849c9aee1a3d3ec5b8
+2026-11-30T07:11:31.6159324Z   process_executer (4.1.3) sha256=57f4b179fbb6e947676e179187ea6ec64a35d7125eaa31e2b9a1fe91ff18abf0
+2026-11-30T07:11:31.6159668Z   pry (0.16.1) sha256=d92d82c86e7f2dc34beec6d2892d5cf5ea517eea22eed3ceabb38ee62a98accc
+2026-11-30T07:11:31.6160001Z   pstore (0.3.0) sha256=97888d57cdc8b99b3587dde5e1d01fc5ca4a9124dfeb2afb84e3dd982e78f829
+2026-11-30T07:11:31.6160352Z   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
+2026-11-30T07:11:31.6160697Z   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+2026-11-30T07:11:31.6161013Z   rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
+2026-11-30T07:11:31.6161312Z   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+2026-11-30T07:11:31.6161611Z   rb-fsevent (0.11.2) sha256=43900b972e7301d6570f64b850a5aa67833ee7d87b458ee92805d56b7318aefe
+2026-11-30T07:11:31.6161920Z   rb-inotify (0.11.1) sha256=a0a700441239b0ff18eb65e3866236cd78613d6b9f78fea1f9ac47a85e47be6e
+2026-11-30T07:11:31.6162223Z   rbs (4.2.0) sha256=51f7b886dcc05bc09e10b901daa6a81829f6adc03101d6ca9ea4aac6103e0674
+2026-11-30T07:11:31.6162710Z   rchardet (1.10.2) sha256=e041cb195f464dc10e49ab130f78c8b5956cd9a4f4f6df84e0c183b87c135f33
+2026-11-30T07:11:31.6163027Z   rdoc (8.1.0) sha256=befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a
+2026-11-30T07:11:31.6163340Z   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
+2026-11-30T07:11:31.6163650Z   reline (0.7.0) sha256=5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d
+2026-11-30T07:11:31.6163955Z   rexml (3.4.4) sha256=19e0a2c3425dfbf2d4fc1189747bdb2f849b6c5e74180401b15734bc97b5d142
+2026-11-30T07:11:31.6164254Z   rspec (3.13.2) sha256=206284a08ad798e61f86d7ca3e376718d52c0bc944626b2349266f239f820587
+2026-11-30T07:11:31.6164568Z   rspec-core (3.13.7) sha256=c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
+2026-11-30T07:11:31.6164900Z   rspec-expectations (3.13.6) sha256=bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35
+2026-11-30T07:11:31.6165244Z   rspec-mocks (3.13.9) sha256=ea5c7ff3054a6098ca6039aacef80aec69d5a8a3ef80be8fc88337359b672a30
+2026-11-30T07:11:31.6165577Z   rspec-pending_for (0.1.29) sha256=11f7b21c87f22ac9a7d1e17ee1dbcdc1b43a0717d733efb0862f3deb39c97a7f
+2026-11-30T07:11:31.6166005Z   rspec-support (3.13.8) sha256=e4160030309b7e3e9d9863dfe720a35dfcc577162f5402cd68fc8c5258a0ffd6
+2026-11-30T07:11:31.6166319Z   rubocop (1.91.0) sha256=9c82b7bf391c5d7e3798c5b9996e22a1fe3bd7468e351dfdeb96140c058296d0
+2026-11-30T07:11:31.6166743Z   rubocop-ast (1.54.0) sha256=11f7cadec54e593e905b1bb78f2b28bdd4b8e13b34cb82fe49c876e3dd5008c1
+2026-11-30T07:11:31.6167106Z   rubocop-exception_messages (0.2.0) sha256=67bf465f442ccea99839875f9d43e40303c8751dcd8e42be199b0ccc1cb605dc
+2026-11-30T07:11:31.6167481Z   rubocop-rake (0.7.1) sha256=3797f2b6810c3e9df7376c26d5f44f3475eda59eb1adc38e6f62ecf027cbae4d
+2026-11-30T07:11:31.6167820Z   rubocop-rspec (3.10.2) sha256=0b3e2ecc592cd10ecbf0095bb58d1e357905276e069643523cc19eb7495f65e2
+2026-11-30T07:11:31.6168167Z   rubocop-spellcheck (0.2.0) sha256=01db98c55c29fa7bb78bfcd7877bb8e533e9f7675578294b6d7bae9e6dc28c68
+2026-11-30T07:11:31.6168512Z   ruby-gem-release (0.6.0) sha256=db9ce8d668a807976c9ba00e51eed97688f67713e8f5eab1576e7dbb905480ed
+2026-11-30T07:11:31.6168857Z   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
+2026-11-30T07:11:31.6169201Z   ruby_engine (2.0.3) sha256=ca2ae7def8cfcdc2bfb6a186d36d5d59c8b403245dc0256c3802b767fa278aaa
+2026-11-30T07:11:31.6169526Z   ruby_version (1.0.3) sha256=5930f9950746b7e6c973184398ee364ee7440b170fef7922b9f5cdf317f1ccb5
+2026-11-30T07:11:31.6169857Z   rubyzip (3.7.1) sha256=483aa0f698822a290c0edf2aee6f41bc80870878cb5cd74af03b48d006c85e9e
+2026-11-30T07:11:31.6170323Z   sawyer (0.9.3) sha256=0d0f19298408047037638639fe62f4794483fb04320269169bd41af2bdcf5e41
+2026-11-30T07:11:31.6170827Z   simplecov (1.3.2) sha256=2a22ec1759f1b8db60881a2e038758956fc69ef93ed669be0bde0678de6d0e85
+2026-11-30T07:11:31.6171347Z   simplecov-lcov (0.9.0) sha256=7a77a31e200a595ed4b0249493056efd0c920601f53d2ef135ca34ee796346cd
+2026-11-30T07:11:31.6171695Z   stackprof (0.2.28) sha256=4ec2ace02f386012b40ca20ef80c030ad711831f59511da12e83b34efb0f9a04
+2026-11-30T07:11:31.6172037Z   strscan (3.1.8) sha256=aae2db611a225559f21ffbb71765c9a4e60fd262534a9ea84f4f11c7f32f679e
+2026-11-30T07:11:31.6172391Z   table_tennis (1.0.0) sha256=955f76ca4debd42ee88682af8d4554a74d533c89de4f1581bc37855b15faa956
+2026-11-30T07:11:31.6173014Z   terminal-table (4.0.0) sha256=f504793203f8251b2ea7c7068333053f0beeea26093ec9962e62ea79f94301d2
+2026-11-30T07:11:31.6173351Z   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
+2026-11-30T07:11:31.6173676Z   thread_safe (0.3.6) sha256=9ed7072821b51c57e8d6b7011a8e282e25aeea3a4065eab326e43f66f063b05a
+2026-11-30T07:11:31.6174021Z   timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
+2026-11-30T07:11:31.6174361Z   timers (4.0.4) sha256=3f6fe726999e59776f2c3cd15b43740a5def3e077f83a4d9aa4fa0d0c1e2a4cb
+2026-11-30T07:11:31.6174715Z   track_open_instances (0.1.15) sha256=7f0e48821e6b4c881daaa40fb1583e308937c22a9c84883c150b399c3b5c3029
+2026-11-30T07:11:31.6175072Z   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
+2026-11-30T07:11:31.6175394Z   tzinfo (1.2.11) sha256=6501f6a12175ca0243118b83f7c7c2b7978aaec7a0980550a124d007ad6361b6
+2026-11-30T07:11:31.6175749Z   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
+2026-11-30T07:11:31.6176139Z   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
+2026-11-30T07:11:31.6176727Z   unicode-name (1.15.1) sha256=b8f2e3ca14bc24799f84a4f74d43a3612d02a051700d88bc6ca8e3bd53cda3f6
+2026-11-30T07:11:31.6177235Z   unicode-types (1.12.0) sha256=7e26a4352cecc2a50325a3793df834b732581ca9f25c5e29f46f3378934363f6
+2026-11-30T07:11:31.6177578Z   uri (1.1.2) sha256=89292e98eabbef6248b0a0ed5e7e398e152f83f17560023a6d94a7f492b169fb
+2026-11-30T07:11:31.6177930Z   yard (0.9.46) sha256=9b1ee37b5da942811dc584d8bb2dfd0efca0a72c44be30bf8282c34955902855
+2026-11-30T07:11:31.6178298Z   yeptris (0.6.98.0-aarch64-linux) sha256=e1215dbb53631ea9f508b49064ca98472f5a4515dfef48956c3ecf7cdb17685b
+2026-11-30T07:11:31.6178811Z   yeptris (0.6.98.0-aarch64-linux-musl) sha256=9ff192978a086cab2264f31924f196571f96e6b7b2f08765de7b1d1e8bf1af5a
+2026-11-30T07:11:31.6179222Z   yeptris (0.6.98.0-arm64-darwin) sha256=6191d972e95da33d021c52b43d5f4daec7edb15bdb5044fb04055426ed779543
+2026-11-30T07:11:31.6179705Z   yeptris (0.6.98.0-x86_64-darwin) sha256=2109003b2959135d86cea21576822f369c6de9548313e6b97a7a09b1cf8f5241
+2026-11-30T07:11:31.6180088Z   yeptris (0.6.98.0-x86_64-linux) sha256=925cd4402793d52c4cfba5735acc4db51406ccb71c430aca13175dd1354edfd0
+2026-11-30T07:11:31.6180497Z   yeptris (0.6.98.0-x86_64-linux-musl) sha256=100ae31d0cf7ca97effccec52817b7bd44a812fd577cf15845682fd495d0ca06
+2026-11-30T07:11:31.6180741Z 
+2026-11-30T07:11:31.6180795Z BUNDLED WITH
+2026-11-30T07:11:31.6180920Z   4.0.20
+2026-11-30T07:11:31.6181406Z ##[endgroup]
+2026-11-30T07:11:31.6182073Z Cache key: setup-ruby-bundler-cache-v6-ubuntu-26.04-x64-ruby-4.0.10-wd-/home/runner/work/hashie/hashie-with--without--only--/home/runner/work/hashie/hashie/gemfiles/duel.gemfile.lock-0fd324af5f07e78480c6a8203f29d6d2a10566c1afe9128d490f3edae69bc808
+2026-11-30T07:11:31.7181783Z [command]/opt/hostedtoolcache/Ruby/4.0.10/x64/bin/bundle install --jobs 4
+2026-11-30T07:11:33.1271046Z Fetching gem metadata from http://rubygems.org/........
+2026-11-30T07:11:33.1687275Z Fetching rake 13.4.2
+2026-11-30T07:11:33.2317416Z Installing rake 13.4.2
+2026-11-30T07:11:33.2570771Z Fetching i18n 1.15.2
+2026-11-30T07:11:33.2586347Z Fetching thread_safe 0.3.6
+2026-11-30T07:11:33.2586856Z Fetching concurrent-ruby 1.3.8
+2026-11-30T07:11:33.2587497Z Fetching minitest 5.27.0
+2026-11-30T07:11:33.3015868Z Fetching tzinfo 1.2.11
+2026-11-30T07:11:33.3128845Z Fetching activesupport 5.2.8.1
+2026-11-30T07:11:33.3164527Z Fetching public_suffix 7.1.0
+2026-11-30T07:11:33.3188342Z Fetching addressable 2.10.0
+2026-11-30T07:11:33.3346622Z Fetching asciidoctor 2.0.26
+2026-11-30T07:11:33.3364453Z Fetching ast 2.4.3
+2026-11-30T07:11:33.3382058Z Fetching base64 0.3.0
+2026-11-30T07:11:33.3429155Z Fetching bigdecimal 4.1.3
+2026-11-30T07:11:33.3486641Z Fetching diff-lcs 1.6.2
+2026-11-30T07:11:33.3513431Z Fetching json 3.2.0
+2026-11-30T07:11:33.4421248Z Fetching ffi 1.17.4 (x86_64-linux-gnu)
+2026-11-30T07:11:33.4439596Z Fetching leptris 1.9.455.0 (x86_64-linux)
+2026-11-30T07:11:33.4458004Z Installing bigdecimal 4.1.3 with native extensions
+2026-11-30T07:11:33.4524928Z Installing json 3.2.0 with native extensions
+2026-11-30T07:11:33.4873439Z Fetching moxml 0.6.29
+2026-11-30T07:11:33.6568901Z Fetching paint 2.3.0
+2026-11-30T07:11:33.6616120Z Fetching rainbow 3.1.1
+2026-11-30T07:11:33.6679435Z Fetching csv 3.3.7
+2026-11-30T07:11:33.6997475Z Fetching memo_wise 1.13.0
+2026-11-30T07:11:33.7057862Z Fetching unicode-emoji 4.3.0
+2026-11-30T07:11:33.7120279Z Fetching unicode-display_width 3.3.0
+2026-11-30T07:11:33.7165758Z Fetching table_tennis 1.0.0
+2026-11-30T07:11:33.7350485Z Fetching thor 1.5.0
+2026-11-30T07:11:33.7524001Z Fetching unicode-types 1.12.0
+2026-11-30T07:11:33.7612705Z Fetching unicode-name 1.15.1
+2026-11-30T07:11:33.7857666Z Fetching yeptris 0.6.98.0 (x86_64-linux)
+2026-11-30T07:11:33.8806747Z Fetching canon 0.3.130
+2026-11-30T07:11:33.9034692Z Fetching hitimes 3.2.0
+2026-11-30T07:11:33.9271136Z Fetching timers 4.0.4
+2026-11-30T07:11:33.9335468Z Fetching celluloid 0.16.0
+2026-11-30T07:11:33.9356763Z Fetching claide 1.1.0
+2026-11-30T07:11:33.9388407Z Fetching colored2 3.1.2
+2026-11-30T07:11:33.9416514Z Fetching cork 0.3.0
+2026-11-30T07:11:33.9464620Z Fetching nap 1.2.0
+2026-11-30T07:11:33.9467755Z Fetching open4 1.3.4
+2026-11-30T07:11:33.9517603Z Fetching claide-plugins 0.9.2
+2026-11-30T07:11:33.9519766Z Fetching coderay 1.1.3
+2026-11-30T07:11:33.9551172Z Fetching commonmarker 2.10.1 (x86_64-linux)
+2026-11-30T07:11:33.9575143Z Fetching timeout 0.6.1
+2026-11-30T07:11:33.9602813Z Fetching net-protocol 0.4.0
+2026-11-30T07:11:33.9645070Z Fetching uri 1.1.2
+2026-11-30T07:11:33.9687590Z Fetching net-http 0.10.0
+2026-11-30T07:11:33.9992891Z Fetching faraday-net_http 3.5.0
+2026-11-30T07:11:34.0035005Z Fetching logger 1.7.0
+2026-11-30T07:11:34.0085492Z Fetching faraday 2.15.1
+2026-11-30T07:11:34.0136337Z Fetching faraday-http-cache 3.0.0
+2026-11-30T07:11:34.0190372Z Fetching track_open_instances 0.1.15
+2026-11-30T07:11:34.0231346Z Fetching process_executer 4.1.3
+2026-11-30T07:11:34.0293740Z Fetching rchardet 1.10.2
+2026-11-30T07:11:34.0357966Z Fetching git 5.7.1
+2026-11-30T07:11:34.0510206Z Fetching rexml 3.4.4
+2026-11-30T07:11:34.0573370Z Fetching kramdown 2.6.1
+2026-11-30T07:11:34.0678782Z Fetching kramdown-parser-gfm 1.1.0
+2026-11-30T07:11:34.0713315Z Fetching sawyer 0.9.3
+2026-11-30T07:11:34.0749595Z Fetching octokit 10.0.0
+2026-11-30T07:11:34.0827456Z Fetching pstore 0.3.0
+2026-11-30T07:11:34.0839395Z Fetching terminal-table 4.0.0
+2026-11-30T07:11:34.0883050Z Fetching danger 9.6.2
+2026-11-30T07:11:34.0888222Z Fetching danger-plugin-api 1.0.0
+2026-11-30T07:11:34.1464050Z Fetching danger-changelog 0.10.1
+2026-11-30T07:11:34.1489175Z Fetching danger-pr-comment 0.3.0
+2026-11-30T07:11:34.1517126Z Fetching danger-toc 0.3.0
+2026-11-30T07:11:34.1537380Z Fetching fiddle 1.1.8
+2026-11-30T07:11:34.1562553Z Fetching duel 0.3.1
+2026-11-30T07:11:34.1608913Z Fetching erb 6.0.7
+2026-11-30T07:11:34.1663848Z Installing fiddle 1.1.8 with native extensions
+2026-11-30T07:11:34.1717330Z Installing erb 6.0.7 with native extensions
+2026-11-30T07:11:34.7601003Z Fetching io-console 0.9.5
+2026-11-30T07:11:34.7653577Z Fetching reline 0.7.0
+2026-11-30T07:11:34.7743447Z Installing io-console 0.9.5 with native extensions
+2026-11-30T07:11:38.0944574Z Fetching formatador 1.2.3
+2026-11-30T07:11:38.1193603Z Fetching rb-fsevent 0.11.2
+2026-11-30T07:11:38.1403546Z Fetching rb-inotify 0.11.1
+2026-11-30T07:11:38.1554162Z Fetching listen 2.10.1
+2026-11-30T07:11:38.1823422Z Fetching lumberjack 1.4.2
+2026-11-30T07:11:38.1913625Z Fetching method_source 1.1.0
+2026-11-30T07:11:38.2003481Z Fetching pry 0.16.1
+2026-11-30T07:11:38.2123452Z Fetching guard 2.6.1
+2026-11-30T07:11:38.2303479Z Fetching guard-compat 1.2.1
+2026-11-30T07:11:38.2343917Z Fetching rspec-support 3.13.8
+2026-11-30T07:11:38.2453416Z Fetching rspec-core 3.13.7
+2026-11-30T07:11:38.2841199Z Fetching rspec-expectations 3.13.6
+2026-11-30T07:11:38.2995871Z Fetching rspec-mocks 3.13.9
+2026-11-30T07:11:38.3074971Z Fetching rspec 3.13.2
+2026-11-30T07:11:38.3193481Z Fetching guard-rspec 4.3.1
+2026-11-30T07:11:38.3251429Z Fetching guard-yield 0.1.0
+2026-11-30T07:11:38.3335706Z Fetching strscan 3.1.8
+2026-11-30T07:11:38.3466792Z Fetching liquid 5.14.0
+2026-11-30T07:11:38.3573559Z Installing strscan 3.1.8 with native extensions
+2026-11-30T07:11:39.6814056Z Fetching ostruct 0.6.3
+2026-11-30T07:11:39.6873388Z Fetching parsanol 1.5.34 (x86_64-linux)
+2026-11-30T07:11:40.8263555Z Fetching rubyzip 3.7.1
+2026-11-30T07:11:40.8394038Z Fetching lutaml-model 0.8.195
+2026-11-30T07:11:40.9664995Z Fetching kotoshu 1.0.9 (x86_64-linux)
+2026-11-30T07:11:41.0527572Z Fetching language_server-protocol 3.17.0.6
+2026-11-30T07:11:41.0634616Z Fetching lint_roller 1.1.0
+2026-11-30T07:11:41.0675841Z Fetching mutex_m 0.3.0
+2026-11-30T07:11:41.0717495Z Fetching parallel 2.3.0
+2026-11-30T07:11:41.0754285Z Fetching racc 1.8.1
+2026-11-30T07:11:41.0819474Z Fetching parser 3.3.14.0
+2026-11-30T07:11:41.0958498Z Installing racc 1.8.1 with native extensions
+2026-11-30T07:11:41.1389087Z Fetching prism 2.1.0 (x86_64-linux-gnu)
+2026-11-30T07:11:41.1825074Z Fetching tsort 0.2.0
+2026-11-30T07:11:41.1863699Z Fetching rbs 4.2.0
+2026-11-30T07:11:41.2179408Z Fetching rdoc 8.1.0
+2026-11-30T07:11:41.2470094Z Fetching regexp_parser 2.13.4
+2026-11-30T07:11:41.2535307Z Fetching ruby_engine 2.0.3
+2026-11-30T07:11:41.2570626Z Fetching ruby_version 1.0.3
+2026-11-30T07:11:41.2624526Z Fetching rspec-pending_for 0.1.29
+2026-11-30T07:11:41.2698085Z Fetching rubocop-ast 1.54.0
+2026-11-30T07:11:41.2764536Z Fetching ruby-progressbar 1.13.0
+2026-11-30T07:11:41.2815621Z Fetching rubocop 1.91.0
+2026-11-30T07:11:41.3092799Z Fetching rubocop-exception_messages 0.2.0
+2026-11-30T07:11:41.3154645Z Fetching rubocop-rake 0.7.1
+2026-11-30T07:11:41.3204165Z Fetching rubocop-rspec 3.10.2
+2026-11-30T07:11:41.3280551Z Fetching rubocop-spellcheck 0.2.0
+2026-11-30T07:11:41.3379923Z Fetching ruby-gem-release 0.6.0
+2026-11-30T07:11:41.3450138Z Fetching simplecov 1.3.2
+2026-11-30T07:11:41.3553760Z Fetching simplecov-lcov 0.9.0
+2026-11-30T07:11:41.3587524Z Fetching stackprof 0.2.28
+2026-11-30T07:11:41.3651631Z Fetching yard 0.9.46
+2026-11-30T07:11:41.3863504Z Installing stackprof 0.2.28 with native extensions
+2026-11-30T07:11:41.6463511Z Installing i18n 1.15.2
+2026-11-30T07:11:41.6543427Z Installing thread_safe 0.3.6
+2026-11-30T07:11:41.6643773Z Installing tzinfo 1.2.11
+2026-11-30T07:11:41.6793526Z Installing minitest 5.27.0
+2026-11-30T07:11:41.6873732Z Installing public_suffix 7.1.0
+2026-11-30T07:11:41.6933519Z Installing addressable 2.10.0
+2026-11-30T07:11:41.7023543Z Installing activesupport 5.2.8.1
+2026-11-30T07:11:41.7313724Z Installing concurrent-ruby 1.3.8
+2026-11-30T07:11:41.7583693Z Installing ast 2.4.3
+2026-11-30T07:11:41.7604661Z Installing base64 0.3.0
+2026-11-30T07:11:41.7673460Z Installing diff-lcs 1.6.2
+2026-11-30T07:11:41.7974032Z Installing asciidoctor 2.0.26
+2026-11-30T07:11:41.8173454Z Installing ffi 1.17.4 (x86_64-linux-gnu)
+2026-11-30T07:11:41.8546502Z Installing moxml 0.6.29
+2026-11-30T07:11:41.9653783Z Installing paint 2.3.0
+2026-11-30T07:11:41.9693662Z Installing rainbow 3.1.1
+2026-11-30T07:11:41.9743517Z Installing csv 3.3.7
+2026-11-30T07:11:41.9793842Z Installing memo_wise 1.13.0
+2026-11-30T07:11:41.9819625Z Installing unicode-emoji 4.3.0
+2026-11-30T07:11:41.9983488Z Installing unicode-display_width 3.3.0
+2026-11-30T07:11:42.0103475Z Installing table_tennis 1.0.0
+2026-11-30T07:11:42.0380832Z Installing thor 1.5.0
+2026-11-30T07:11:42.0443463Z Installing unicode-types 1.12.0
+2026-11-30T07:11:42.0550749Z Installing unicode-name 1.15.1
+2026-11-30T07:11:42.0738380Z Installing yeptris 0.6.98.0 (x86_64-linux)
+2026-11-30T07:11:42.1100042Z Installing leptris 1.9.455.0 (x86_64-linux)
+2026-11-30T07:11:42.1784414Z Installing hitimes 3.2.0
+2026-11-30T07:11:42.1816070Z Installing timers 4.0.4
+2026-11-30T07:11:42.1876365Z Installing canon 0.3.130
+2026-11-30T07:11:42.2295562Z Installing celluloid 0.16.0
+2026-11-30T07:11:42.2400429Z Installing colored2 3.1.2
+2026-11-30T07:11:42.2432225Z Installing cork 0.3.0
+2026-11-30T07:11:42.2458891Z Installing claide 1.1.0
+2026-11-30T07:11:42.2517997Z Installing nap 1.2.0
+2026-11-30T07:11:42.2545809Z Installing open4 1.3.4
+2026-11-30T07:11:42.2587802Z Installing claide-plugins 0.9.2
+2026-11-30T07:11:42.2656635Z Installing coderay 1.1.3
+2026-11-30T07:11:42.2787831Z Installing timeout 0.6.1
+2026-11-30T07:11:42.2821719Z Installing net-protocol 0.4.0
+2026-11-30T07:11:42.2853664Z Installing uri 1.1.2
+2026-11-30T07:11:42.2904768Z Installing net-http 0.10.0
+2026-11-30T07:11:42.2979961Z Installing faraday-net_http 3.5.0
+2026-11-30T07:11:42.3011470Z Installing logger 1.7.0
+2026-11-30T07:11:42.3070478Z Installing faraday 2.15.1
+2026-11-30T07:11:42.3188590Z Installing faraday-http-cache 3.0.0
+2026-11-30T07:11:42.3264991Z Installing track_open_instances 0.1.15
+2026-11-30T07:11:42.3312186Z Installing process_executer 4.1.3
+2026-11-30T07:11:42.3428680Z Installing rchardet 1.10.2
+2026-11-30T07:11:42.3573866Z Installing git 5.7.1
+2026-11-30T07:11:42.4037088Z Installing rexml 3.4.4
+2026-11-30T07:11:42.4231257Z Installing kramdown 2.6.1
+2026-11-30T07:11:42.5222567Z Installing kramdown-parser-gfm 1.1.0
+2026-11-30T07:11:42.5319135Z Installing sawyer 0.9.3
+2026-11-30T07:11:42.5555869Z Installing commonmarker 2.10.1 (x86_64-linux)
+2026-11-30T07:11:42.7011214Z Installing octokit 10.0.0
+2026-11-30T07:11:42.7198927Z Installing pstore 0.3.0
+2026-11-30T07:11:42.7247761Z Installing terminal-table 4.0.0
+2026-11-30T07:11:42.7317371Z Installing danger-plugin-api 1.0.0
+2026-11-30T07:11:42.7362170Z Installing danger 9.6.2
+2026-11-30T07:11:42.7616719Z Installing danger-changelog 0.10.1
+2026-11-30T07:11:42.7684272Z Installing danger-pr-comment 0.3.0
+2026-11-30T07:11:42.7727337Z Installing danger-toc 0.3.0
+2026-11-30T07:11:42.7780645Z Installing duel 0.3.1
+2026-11-30T07:11:42.8023472Z Installing reline 0.7.0
+2026-11-30T07:11:42.8097713Z Installing formatador 1.2.3
+2026-11-30T07:11:42.8144004Z Installing rb-fsevent 0.11.2
+2026-11-30T07:11:42.8225084Z Installing rb-inotify 0.11.1
+2026-11-30T07:11:42.8273948Z Installing listen 2.10.1
+2026-11-30T07:11:42.8356433Z Installing lumberjack 1.4.2
+2026-11-30T07:11:42.8454528Z Installing method_source 1.1.0
+2026-11-30T07:11:42.8538396Z Installing pry 0.16.1
+2026-11-30T07:11:42.8841413Z Installing guard 2.6.1
+2026-11-30T07:11:42.8982373Z Installing guard-compat 1.2.1
+2026-11-30T07:11:42.9028784Z Installing rspec-support 3.13.8
+2026-11-30T07:11:42.9130087Z Installing rspec-core 3.13.7
+2026-11-30T07:11:42.9372947Z Installing rspec-expectations 3.13.6
+2026-11-30T07:11:42.9504163Z Installing rspec-mocks 3.13.9
+2026-11-30T07:11:42.9802596Z Installing rspec 3.13.2
+2026-11-30T07:11:42.9854718Z Installing guard-rspec 4.3.1
+2026-11-30T07:11:42.9973640Z Installing guard-yield 0.1.0
+2026-11-30T07:11:43.0140703Z Installing liquid 5.14.0
+2026-11-30T07:11:43.0330325Z Installing ostruct 0.6.3
+2026-11-30T07:11:43.0481251Z Installing rubyzip 3.7.1
+2026-11-30T07:11:43.0789405Z Installing lutaml-model 0.8.195
+2026-11-30T07:11:43.0994913Z Installing kotoshu 1.0.9 (x86_64-linux)
+2026-11-30T07:11:43.1048037Z Installing language_server-protocol 3.17.0.6
+2026-11-30T07:11:43.2672265Z Installing lint_roller 1.1.0
+2026-11-30T07:11:43.2728797Z Installing mutex_m 0.3.0
+2026-11-30T07:11:43.2769167Z Installing parallel 2.3.0
+2026-11-30T07:11:43.4715492Z Installing parsanol 1.5.34 (x86_64-linux)
+2026-11-30T07:11:43.5199826Z Installing parser 3.3.14.0
+2026-11-30T07:11:43.6435232Z Installing prism 2.1.0 (x86_64-linux-gnu)
+2026-11-30T07:11:43.6470018Z Installing tsort 0.2.0
+2026-11-30T07:11:43.6554563Z Installing rdoc 8.1.0
+2026-11-30T07:11:43.7397967Z Installing regexp_parser 2.13.4
+2026-11-30T07:11:43.7678592Z Installing ruby_engine 2.0.3
+2026-11-30T07:11:43.7735665Z Installing ruby_version 1.0.3
+2026-11-30T07:11:43.7791875Z Installing rspec-pending_for 0.1.29
+2026-11-30T07:11:43.7859107Z Installing rubocop-ast 1.54.0
+2026-11-30T07:11:43.8204484Z Installing ruby-progressbar 1.13.0
+2026-11-30T07:11:43.8314829Z Installing rubocop 1.91.0
+2026-11-30T07:11:43.8355956Z Installing rubocop-exception_messages 0.2.0
+2026-11-30T07:11:43.8425061Z Installing rubocop-rake 0.7.1
+2026-11-30T07:11:43.8539991Z Installing rubocop-rspec 3.10.2
+2026-11-30T07:11:43.9080936Z Installing rubocop-spellcheck 0.2.0
+2026-11-30T07:11:43.9326192Z Installing ruby-gem-release 0.6.0
+2026-11-30T07:11:43.9490779Z Installing simplecov 1.3.2
+2026-11-30T07:11:44.0108012Z Installing simplecov-lcov 0.9.0
+2026-11-30T07:11:44.0234909Z Installing yard 0.9.46
+2026-11-30T07:11:44.0966629Z Installing rbs 4.2.0 with native extensions
+2026-11-30T07:11:47.0603705Z Bundle complete! 25 Gemfile dependencies, 120 gems now installed.
+2026-11-30T07:11:47.0604138Z Bundled gems are installed into `./vendor/bundle`
+2026-11-30T07:11:47.0604413Z Post-install message from minitest:
+2026-11-30T07:11:47.0604703Z NOTE: minitest 5 will be the last in the minitest family to support
+2026-11-30T07:11:47.0604989Z       ruby 1.8 to 2.7. If you need to keep using these versions,
+2026-11-30T07:11:47.0605203Z       you need to pin your dependency to minitest with something
+2026-11-30T07:11:47.0605403Z       like "~> 5.0". See History.rdoc to locate compatible
+2026-11-30T07:11:47.0605586Z       versions.
+2026-11-30T07:11:47.0605661Z 
+2026-11-30T07:11:47.0605743Z       Further, minitest 6 will be dropping the following:
+2026-11-30T07:11:47.0605864Z 
+2026-11-30T07:11:47.0605934Z       + MiniTest (it's been Minitest for >10 years)
+2026-11-30T07:11:47.0610662Z       + MiniTest::Unit
+2026-11-30T07:11:47.0610810Z       + MiniTest::Unit::TestCase
+2026-11-30T07:11:47.0610966Z       + assert_send (unless you argue for it well)
+2026-11-30T07:11:47.0611137Z       + assert_equal nil, obj
+2026-11-30T07:11:47.0611318Z       + mocks and stubs: moving minitest/mock.rb to its own gem
+2026-11-30T07:11:47.0620402Z 1 installed gem you directly depend on is looking for funding.
+2026-11-30T07:11:47.0620723Z   Run `bundle fund` for details
+2026-11-30T07:11:47.1177235Z Saving cache
+2026-11-30T07:11:47.1259872Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/hashie/hashie --files-from manifest.txt --use-compress-program zstdmt
+2026-11-30T07:11:48.2044268Z Failed to save: Unable to reserve cache with key setup-ruby-bundler-cache-v6-ubuntu-26.04-x64-ruby-4.0.10-wd-/home/runner/work/hashie/hashie-with--without--only--/home/runner/work/hashie/hashie/gemfiles/duel.gemfile.lock-0fd324af5f07e78480c6a8203f29d6d2a10566c1afe9128d490f3edae69bc808, another job may be creating this cache.
+2026-11-30T07:11:48.2202810Z Took  20.54 seconds
+2026-11-30T07:11:48.2332233Z ##[group]Run bundle exec duel --markdown "$RUNNER_TEMP/duel/duel.md"
+2026-11-30T07:11:48.2332760Z [36;1mbundle exec duel --markdown "$RUNNER_TEMP/duel/duel.md"[0m
+2026-11-30T07:11:48.2362599Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T07:11:48.2362877Z env:
+2026-11-30T07:11:48.2363061Z   BUNDLE_GEMFILE: /home/runner/work/hashie/hashie/gemfiles/duel.gemfile
+2026-11-30T07:11:48.2363256Z   RUBY_ZJIT_ENABLE: 1
+2026-11-30T07:11:48.2363381Z   DUEL_FORCE: 
+2026-11-30T07:11:48.2363491Z   DUEL_LABELS: []
+2026-11-30T07:11:48.2363611Z   GH_TOKEN: 
+2026-11-30T07:11:48.2363719Z ##[endgroup]
+2026-11-30T07:14:51.1504065Z Comparing 45 benchmarks, 1 at a time: baseline /home/runner/work/hashie/.47702 against candidate /home/runner/work/hashie/hashie (slower: a 99.0% interval above 1.02, over 24 worker processes of each version)
+2026-11-30T07:14:51.1504999Z   Dash.new: required properties and defaults         3.9s n=555    cpu 1.000 [0.994, 1.006] same  allocations 3
+2026-11-30T07:14:51.1506746Z   Dash: read and write properties                    3.8s n=1947   cpu 1.021 [1.010, 1.029] same  allocations 0
+2026-11-30T07:14:51.1507374Z   Trash.new: renamed and transformed properties      3.8s n=423    cpu 1.002 [0.994, 1.010] same  allocations 4
+2026-11-30T07:14:51.1507905Z   Dash.new: coerced properties                       3.8s n=356    cpu 1.005 [0.997, 1.011] same  allocations 7
+2026-11-30T07:14:51.1508415Z   Dash.new: String keys with IndifferentAccess       3.9s n=238    cpu 0.997 [0.991, 1.003] same  allocations 32
+2026-11-30T07:14:51.1508924Z   Dash.new: coerced nested Dashes                    3.8s n=152    cpu 1.004 [0.999, 1.009] same  allocations 16
+2026-11-30T07:14:51.1509434Z   Dash#to_h: set properties and defaults             3.8s n=1156   cpu 1.011 [1.005, 1.019] same  allocations 10
+2026-11-30T07:14:51.1509939Z   Dash#merge: two properties                         3.8s n=2042   cpu 1.019 [1.013, 1.024] same  allocations 2
+2026-11-30T07:14:51.1510473Z   Mash: read keys given as Symbols as methods        3.9s n=1397   cpu 0.967 [0.958, 0.977] same  allocations 5
+2026-11-30T07:14:51.1511100Z   KeepOriginalKeys: read Symbol keys as methods      3.8s n=1222   cpu 0.987 [0.973, 0.997] same  allocations 5
+2026-11-30T07:14:51.1511760Z   KeepOriginalKeys: read String keys as methods      3.8s n=771    cpu 0.989 [0.975, 0.996] same  allocations 5
+2026-11-30T07:14:51.1512336Z   PermissiveRespondTo: include in a Mash subclass    3.9s n=112    cpu 1.005 [0.999, 1.009] same  allocations 15
+2026-11-30T07:14:51.1512981Z   Mash.new: a flat Hash                              3.8s n=1270   cpu 1.002 [0.995, 1.009] same  allocations 3
+2026-11-30T07:14:51.1513469Z   PermissiveRespondTo: Mash.new                      3.8s n=747    cpu 0.999 [0.988, 1.011] same  allocations 3
+2026-11-30T07:14:51.1513995Z   PermissiveRespondTo: write a new key as a method   4.0s n=898    cpu 1.008 [0.991, 1.023] same  allocations 3
+2026-11-30T07:14:51.1514562Z   PermissiveRespondTo: overwrite a key as a method   3.7s n=819    cpu 1.009 [0.997, 1.022] same  allocations 3
+2026-11-30T07:14:51.1515155Z   IndifferentAccess: new from a nested JSON response   4.9s n=42     cpu 1.004 [0.990, 1.018] same  allocations 252
+2026-11-30T07:14:51.1515756Z   IndifferentAccess: read String and Symbol keys     3.7s n=1580   cpu 0.980 [0.972, 0.989] same  allocations 0
+2026-11-30T07:14:51.1516340Z   IndifferentAccess: write String and Symbol keys    3.7s n=2464   cpu 0.993 [0.981, 1.005] same  allocations 0
+2026-11-30T07:14:51.1516907Z   SymbolizeKeys: a nested JSON response              4.3s n=93     cpu 0.999 [0.993, 1.007] same  allocations 33
+2026-11-30T07:14:51.1517854Z   StringifyKeys: a nested JSON response              4.7s n=98     cpu 1.011 [1.001, 1.020] same  allocations 57
+2026-11-30T07:14:51.1518424Z   DeepFind and DeepFetch: nested keys                4.5s n=106    cpu 0.982 [0.975, 0.989] same  allocations 105
+2026-11-30T07:14:51.1519302Z   DeepFind: every match in 50 nested JSON responses   4.0s n=4      cpu 0.983 [0.977, 0.989] same  allocations 2060
+2026-11-30T07:14:51.1519864Z   Rash: look up a String by Regexp                   3.8s n=877    cpu 0.994 [0.987, 1.000] same  allocations 7
+2026-11-30T07:14:51.1520408Z   Rash: look up a number by Range                    3.7s n=1234   cpu 0.992 [0.984, 0.999] same  allocations 5
+2026-11-30T07:14:51.1521078Z   IndifferentAccess#merge!: one key into a nested JSON response   3.7s n=1761   cpu 0.993 [0.987, 0.998] same  allocations 2
+2026-11-30T07:14:51.1521761Z   IndifferentAccess#merge: one key into a nested JSON response   3.9s n=1092   cpu 1.006 [1.000, 1.012] same  allocations 4
+2026-11-30T07:14:51.1522403Z   Mash.new: a nested JSON response                   4.2s n=50     cpu 1.003 [0.990, 1.012] same  allocations 25
+2026-11-30T07:14:51.1523037Z   Mash.new: 50 nested JSON responses                 4.1s n=1      cpu 0.999 [0.987, 1.013] same  allocations 1255
+2026-11-30T07:14:51.1523537Z   Mash: read keys as methods                         3.9s n=1068   cpu 0.967 [0.961, 0.974] same  allocations 5
+2026-11-30T07:14:51.1524026Z   Mash: read keys with suffixes                      3.8s n=587    cpu 1.021 [1.015, 1.026] same  allocations 10
+2026-11-30T07:14:51.1524515Z   Mash: read keys with [] and dig                    3.8s n=1581   cpu 0.993 [0.988, 0.998] same  allocations 4
+2026-11-30T07:14:51.1524999Z   Mash: read a missing key as a method               3.8s n=1939   cpu 1.000 [0.994, 1.007] same  allocations 3
+2026-11-30T07:14:51.1525497Z   Mash: write new keys as methods                    4.0s n=1519   cpu 1.012 [1.003, 1.022] same  allocations 3
+2026-11-30T07:14:51.1526042Z   Mash: overwrite a key as a method                  3.8s n=1070   cpu 1.024 [1.019, 1.030] same  allocations 4
+2026-11-30T07:14:51.1526544Z   Mash: write a nested Hash as a method              3.8s n=190    cpu 1.008 [0.999, 1.015] same  allocations 6
+2026-11-30T07:14:51.1527110Z ! Mash: respond_to? a key, a suffix and a missing name   3.8s n=2124   cpu 1.062 [1.051, 1.074] slower  allocations 0
+2026-11-30T07:14:51.1527669Z   Mash#deep_merge: a nested update                   4.6s n=56     cpu 1.000 [0.991, 1.008] same  allocations 31
+2026-11-30T07:14:51.1528164Z   Mash#dup: a nested Mash                            4.2s n=54     cpu 1.003 [0.991, 1.015] same  allocations 24
+2026-11-30T07:14:51.1528646Z   Mash#to_hash: a nested Mash                        3.9s n=118    cpu 1.030 [1.021, 1.039] same  allocations 10
+2026-11-30T07:14:51.1529158Z   Mash#to_hash: 50 nested Mashes                     4.3s n=3      cpu 1.025 [1.017, 1.035] same  allocations 503
+2026-11-30T07:14:51.1529695Z   Mash#to_hash: a nested Mash with Symbol keys       4.2s n=112    cpu 1.024 [1.014, 1.033] same  allocations 10
+2026-11-30T07:14:51.1530227Z   Mash#to_json: a nested Mash                        4.0s n=118    cpu 1.021 [1.011, 1.032] same  allocations 13
+2026-11-30T07:14:51.1530728Z   Mash: fetch, key? and values_at                    3.8s n=1997   cpu 0.973 [0.965, 0.981] same  allocations 4
+2026-11-30T07:14:51.1531229Z   Mash: slice, except and select                     4.3s n=62     cpu 1.003 [0.995, 1.012] same  allocations 16
+2026-11-30T07:14:51.1531540Z 
+2026-11-30T07:14:51.1531941Z Measuring 1 benchmark that looked worse again, in fresh processes, up to 3 times each (4 if what's slower differs, and once more for each too close to call):
+2026-11-30T07:14:58.3803864Z ! Mash: respond_to? a key, a suffix and a missing name   3.7s n=1603   cpu 1.075 [1.066, 1.082] slower  allocations 0
+2026-11-30T07:15:05.6093890Z ! Mash: respond_to? a key, a suffix and a missing name   3.7s n=1599   cpu 1.071 [1.062, 1.081] slower  allocations 0
+2026-11-30T07:15:12.7461779Z ! Mash: respond_to? a key, a suffix and a missing name   3.7s n=1614   cpu 1.068 [1.060, 1.078] slower  allocations 0
+2026-11-30T07:15:14.3963902Z 
+2026-11-30T07:15:14.3964506Z across the board: cpu 1.001 [0.999, 1.005] same (limit 1.0125, 45 benchmarks)
+2026-11-30T07:15:14.3965181Z REGRESSION Mash: respond_to? a key, a suffix and a missing name: worse cpu in every measurement
+2026-11-30T07:15:14.3965698Z   cpu: 513.8ns → 545.4ns an iteration (1.06x)
+2026-11-30T07:15:14.3965959Z   where the extra CPU went (as a share of the baseline's: in each frame itself, and with what it called):
+2026-11-30T07:15:14.3966261Z       +6.9%   +6.7%  Hashie::Mash#_method_suffix
+2026-11-30T07:15:14.3966426Z       +2.8%   +2.8%  Hash#key?
+2026-11-30T07:15:14.3966567Z       +2.1%   +4.5%  Hashie::Mash#key?
+2026-11-30T07:15:14.3966770Z       +0.8%   +6.2%  Method#call
+2026-11-30T07:15:14.3966972Z       +0.7%  +11.9%  Hashie::Mash#respond_to_missing?
+2026-11-30T07:15:14.3967164Z       +0.3%   +0.3%  String#ascii_only?
+2026-11-30T07:15:14.3967414Z       +0.1%   +6.3%  Duel::Harness#iterate
+2026-11-30T07:15:14.3967658Z       -1.3%          in garbage collection, apart from the code
+2026-11-30T07:15:14.3968021Z 45 benchmarks in 206s: 1 regressed, 0 errors, 0 with a timing too close to the limit to settle
+2026-11-30T07:15:14.4241907Z ##[error]Process completed with exit code 1.
+2026-11-30T07:15:14.4306316Z ##[group]Run mkdir -p "$RUNNER_TEMP/duel"
+2026-11-30T07:15:14.4306516Z [36;1mmkdir -p "$RUNNER_TEMP/duel"[0m
+2026-11-30T07:15:14.4306764Z [36;1mprintf 'pr=%s\ncomment=%s\nstatus=%s\n' "$PR" "$COMMENT" "$STATUS" > "$RUNNER_TEMP/duel/comment.env"[0m
+2026-11-30T07:15:14.4333493Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T07:15:14.4333674Z env:
+2026-11-30T07:15:14.4333843Z   BUNDLE_GEMFILE: /home/runner/work/hashie/hashie/gemfiles/duel.gemfile
+2026-11-30T07:15:14.4334042Z   RUBY_ZJIT_ENABLE: 1
+2026-11-30T07:15:14.4334158Z   PR: 50
+2026-11-30T07:15:14.4334264Z   COMMENT: post
+2026-11-30T07:15:14.4334383Z   STATUS: failed
+2026-11-30T07:15:14.4334495Z ##[endgroup]
+2026-11-30T07:15:14.4461432Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-30T07:15:14.4461682Z with:
+2026-11-30T07:15:14.4461804Z   name: duel-report-ZJIT
+2026-11-30T07:15:14.4461943Z   path: /home/runner/work/_temp/duel/
+2026-11-30T07:15:14.4462093Z   if-no-files-found: ignore
+2026-11-30T07:15:14.4462225Z   retention-days: 1
+2026-11-30T07:15:14.4462343Z   compression-level: 6
+2026-11-30T07:15:14.4462645Z   overwrite: false
+2026-11-30T07:15:14.4462809Z   include-hidden-files: false
+2026-11-30T07:15:14.4462942Z   archive: true
+2026-11-30T07:15:14.4463053Z env:
+2026-11-30T07:15:14.4463218Z   BUNDLE_GEMFILE: /home/runner/work/hashie/hashie/gemfiles/duel.gemfile
+2026-11-30T07:15:14.4463412Z   RUBY_ZJIT_ENABLE: 1
+2026-11-30T07:15:14.4463530Z ##[endgroup]
+2026-11-30T07:15:14.5437940Z With the provided path, there will be 2 files uploaded
+2026-11-30T07:15:14.5440803Z Artifact name is valid!
+2026-11-30T07:15:14.5441047Z Root directory input is valid!
+2026-11-30T07:15:14.8043107Z Uploading artifact: duel-report-ZJIT.zip
+2026-11-30T07:15:14.8062932Z Beginning upload of artifact content to blob storage
+2026-11-30T07:15:14.9461718Z Uploaded bytes 1906
+2026-11-30T07:15:14.9792412Z Finished uploading artifact content to blob storage!
+2026-11-30T07:15:14.9792917Z SHA256 digest of uploaded artifact is 82a6083022b145ff19be938560253c0caeec90618260466852095bd06acafb53
+2026-11-30T07:15:14.9793268Z Finalizing artifact upload
+2026-11-30T07:15:15.3766763Z Artifact duel-report-ZJIT successfully finalized. Artifact ID 15355161338
+2026-11-30T07:15:15.3767340Z Artifact duel-report-ZJIT has been successfully uploaded! Final size is 1906 bytes. Artifact ID is 15355161338
+2026-11-30T07:15:15.3770211Z Artifact download URL: https://github.com/thomasklemm/hashie/actions/runs/46371763347/artifacts/15355161338
+2026-11-30T07:15:15.3932801Z Post job cleanup.
+2026-11-30T07:15:15.4509667Z [command]/usr/bin/git version
+2026-11-30T07:15:15.4542249Z git version 2.56.1
+2026-11-30T07:15:15.4563746Z Temporarily overriding HOME='/home/runner/work/_temp/7b0fddfb-b784-48d9-a989-1f8a5567fcd3' before making global git config changes
+2026-11-30T07:15:15.4564407Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T07:15:15.4567584Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hashie/hashie
+2026-11-30T07:15:15.4598233Z Removing SSH command configuration
+2026-11-30T07:15:15.4602092Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:15:15.4631607Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:15:15.4856133Z Removing HTTP extra header
+2026-11-30T07:15:15.4860584Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:15:15.4891034Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:15:15.5107421Z Removing includeIf entries pointing to credentials config files
+2026-11-30T07:15:15.5112713Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:15:15.5141769Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:15:15.5483327Z Evaluate and set job outputs
+2026-11-30T07:15:15.5487605Z Set output 'comment'
+2026-11-30T07:15:15.5488592Z Set output 'status'
+2026-11-30T07:15:15.5489262Z Cleaning up orphan processes

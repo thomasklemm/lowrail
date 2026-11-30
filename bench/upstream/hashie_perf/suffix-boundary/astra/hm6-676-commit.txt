@@ -1,0 +1,21 @@
+tree fa017350c264b5a48c5cfc301c94533fb3d1713c
+parent 32fdb4f25f98ec1645ff33bec5058093bba2008b
+author Thomas Klemm <github@tklemm.eu> 1796022605 +0000
+committer Thomas Klemm <github@tklemm.eu> 1796022607 +0000
+gpgsig -----BEGIN SSH SIGNATURE-----
+ U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgnj59+AONTp7nKTKq9g73acun7O
+ bbrMVqT7PV17XNu14AAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5
+ AAAAQFX/KnSECzA2sZ1ZAs45DpQA+6YrjOSFxus56VnCvjRkZniqo0SOApWUdYqfutIbKD
+ i45H6GoEOAGb2r/x3vcwE=
+ -----END SSH SIGNATURE-----
+
+Fix Mash reading a suffix from the last byte of a character
+
+Since #671 a method name's suffix is found from its last byte. In
+Shift_JIS, Big5 and GBK the second byte of a character can be 0x5F, the
+byte of "_", so a name ending in such a character was read as a key
+with the "_" suffix: respond_to? answered true, and calling it returned
+that key's value.
+
+A name that is not ASCII is now also checked with end_with?, which
+respects the character boundary.
