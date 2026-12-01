@@ -29,6 +29,36 @@ index 39b8195bc5..bd824f4644 100644
  
              RUBY_ASSERT(RB_TYPE_P(cc->klass, T_CLASS) || RB_TYPE_P(cc->klass, T_ICLASS));
              RUBY_ASSERT(IMEMO_TYPE_P((VALUE)cc->cme_, imemo_ment));
+diff --git a/test/ruby/test_module.rb b/test/ruby/test_module.rb
+index adf02204e4..23b0fe0c8a 100644
+--- a/test/ruby/test_module.rb
++++ b/test/ruby/test_module.rb
+@@ -2089,6 +2089,25 @@ def foo
+     end
+   end
+ 
++  def test_protected_method_called_from_different_caller_classes
++    caller = Module.new do
++      def call_protected(other) = [other.secret, other.value]
++    end
++    owner = Class.new do
++      include caller
++      def initialize = @value = :value
++      protected def secret = :secret
++      protected attr_reader :value
++    end
++    allowed = [owner.new, Class.new(owner).new, Class.new(owner).new]
++    denied = Class.new { include caller }.new
++    receiver = owner.new
++    6.times do |i|
++      assert_equal([:secret, :value], allowed[i % 3].call_protected(receiver))
++      assert_raise(NoMethodError) { denied.call_protected(receiver) }
++    end
++  end
++
+   def test_uninitialized_toplevel_constant
+     bug3123 = '[ruby-dev:40951]'
+     e = assert_raise(NameError) {eval("Bug3123", TOPLEVEL_BINDING)}
 diff --git a/vm_callinfo.h b/vm_callinfo.h
 index 5145304519..00e5178fd2 100644
 --- a/vm_callinfo.h
@@ -83,10 +113,10 @@ index 5145304519..00e5178fd2 100644
          return;
      }
 diff --git a/vm_insnhelper.c b/vm_insnhelper.c
-index e7b753cb04..8027ee820f 100644
+index e7b753cb04..e1afedb8b2 100644
 --- a/vm_insnhelper.c
 +++ b/vm_insnhelper.c
-@@ -5186,6 +5186,56 @@ vm_defined_class_for_protected_call(const rb_callable_method_entry_t *me)
+@@ -5186,6 +5186,57 @@ vm_defined_class_for_protected_call(const rb_callable_method_entry_t *me)
      return NIL_P(refined_class) ? defined_class : refined_class;
  }
  
@@ -106,6 +136,7 @@ index e7b753cb04..8027ee820f 100644
 +    pcc->cc.aux_.v = cc_on_stack->aux_.v;
 +    pcc->call = cc_on_stack->call_;
 +    pcc->caller_klass = caller_klass;
++    RB_OBJ_WRITTEN(cc, Qundef, caller_klass);
 +    // Pairs with the acquire load in vm_call_protected.
 +    rbimpl_atomic_ptr_store((volatile void **)&cc->call_, (void *)(uintptr_t)vm_call_protected, RBIMPL_ATOMIC_RELEASE);
 +}
@@ -143,7 +174,7 @@ index e7b753cb04..8027ee820f 100644
  static inline VALUE
  vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_calling_info *calling)
  {
-@@ -5213,16 +5263,32 @@ vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_ca
+@@ -5213,16 +5264,31 @@ vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_ca
            case METHOD_VISI_PROTECTED:
              if (!(vm_ci_flag(ci) & (VM_CALL_OPT_SEND | VM_CALL_FCALL))) {
                  VALUE defined_class = vm_defined_class_for_protected_call(vm_cc_cme(cc));
@@ -159,16 +190,15 @@ index e7b753cb04..8027ee820f 100644
                      return vm_call_method_missing(ec, cfp, calling);
                  }
 +                FL_SET_RAW((VALUE)&cc_on_stack, VM_CALLCACHE_PROTECTED_PASSED);
-+                if (FL_TEST_RAW((VALUE)cc, VM_CALLCACHE_PROTECTED) && vm_cc_markable(cc) &&
-+                    FL_TEST_RAW((VALUE)cc, VM_CALLCACHE_PROTECTED_HIT)) {
-+                    /* Another caller class used this cache since the last miss: keep it, and replace it only if it misses again. */
-+                    *(VALUE *)&cc->flags &= ~VM_CALLCACHE_PROTECTED_HIT;
-+                    FL_UNSET_RAW((VALUE)&cc_on_stack, VM_CALLCACHE_PROTECTED_HIT);
-+                    return vm_call_method_each_type(ec, cfp, calling);
-+                }
-+                else if (FL_TEST_RAW((VALUE)cc, VM_CALLCACHE_PROTECTED) && vm_cc_markable(cc)) {
-+                    VALUE caller_klass = rb_class_of(cfp->self);
++                FL_UNSET_RAW((VALUE)&cc_on_stack, VM_CALLCACHE_PROTECTED_HIT);
++                if (FL_TEST_RAW((VALUE)cc, VM_CALLCACHE_PROTECTED) && vm_cc_markable(cc)) {
 +                    *(vm_call_handler *)&cc_on_stack.call_ = vm_call_general;
++                    if (FL_TEST_RAW((VALUE)cc, VM_CALLCACHE_PROTECTED_HIT)) {
++                        /* Another caller class used this cache since the last miss: keep it, and replace it only if it misses again. */
++                        *(VALUE *)&cc->flags &= ~VM_CALLCACHE_PROTECTED_HIT;
++                        return vm_call_method_each_type(ec, cfp, calling);
++                    }
++                    VALUE caller_klass = rb_class_of(cfp->self);
 +                    VALUE val = vm_call_method_each_type(ec, cfp, calling);
 +                    vm_cc_protected_set(cc, caller_klass, &cc_on_stack);
 +                    return val;

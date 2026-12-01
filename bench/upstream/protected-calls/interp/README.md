@@ -30,3 +30,10 @@ core/module, core/kernel, core/basicobject: 6,491 examples, 0 failures.
 proto2 also passes the probe in all three modes and ractor.rb. Its commit adds
 `test_protected_method_called_from_different_caller_classes` (test/ruby/test_module.rb); with the caller-class guard
 in `vm_call_protected` replaced by `if (1)` the test fails ("NoMethodError expected but nothing was raised").
+
+**Head 4876416b0e** (after the opus review): adds the write barrier on the weak `caller_klass` store. Without it a
+minor GC freed a young caller class while an old call cache still named it, and an unrelated class reusing the slot
+passed the check ([gc_reuse.rb](gc_reuse.rb), the reviewer's repro: ba1e6a0290 3/3 `:secret`, master and 4876416b0e
+3/3 NoMethodError). [fixed-4876416b0e.tsv](fixed-4876416b0e.tsv): master twice (A/A) and the fixed build, all shapes
+and the slowest inputs, plus YJIT and ZJIT on the fixed build. Probe identical in all three modes, ractor.rb
+identical, targeted test-all 1,225 tests 0 failures, btest 2,150 PASS.
