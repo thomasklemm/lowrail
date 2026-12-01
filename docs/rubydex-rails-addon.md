@@ -154,3 +154,8 @@ ruby-lsp-rails 830e797, spoom 88c3169):
   not in the core.
 * Polymorphic constants (`self.class::Result`) are not a Rails convention; they need either a core heuristic or a
   per-app allow list. See the census doc.
+
+## Decision (2026-12-01)
+
+Thomas: the add-on stays internal to Lowrail as the rubydex measuring instrument. No gem release and no offer to
+Shopify for now; revisit once the rubydex maintainers have responded to the open PRs.
