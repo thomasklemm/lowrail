@@ -2,17 +2,19 @@
 
 Record for [docs/upstream/protected-calls-2026-12-01.md](../../../../docs/upstream/protected-calls-2026-12-01.md).
 ruby/ruby master `fb69fe293b` (2026-12-01), release build with YJIT and ZJIT ([build.sh](build.sh)),
-unpatched as `master`, with [proto.patch](proto.patch) as `proto`. Measured on a 2-core a1 orb with Valgrind 3.24
+unpatched as `master`, with [proto.patch](proto.patch) as `proto`, and with [proto2.patch](proto2.patch) (proto plus a
+second-chance bit for alternating caller classes; the candidate, queue item PCC1 at `ba1e6a0290`) as `proto2`. Measured on a 2-core a1 orb with Valgrind 3.24
 (Callgrind Ir only; no timing here).
 
 * [micro.rb](micro.rb): one method runs a `while` loop of N sends with an explicit receiver; shapes are an iseq
   method, an `attr_reader` (alias) and an alias of `Hash#[]` in a Hash subclass (OO1's `_get`), each public and
   protected. Ir per call = (Ir at 40,000 − Ir at 20,000 calls) / 40,000 minus the empty loop.
-  [ir.txt](ir.txt) master, [pir.txt](pir.txt) proto, raw totals. Function attribution per call:
+  [ir.txt](ir.txt) master, [pir.txt](pir.txt) proto, [p2ir.txt](p2ir.txt) proto2, raw totals. Function attribution per call:
   [attribution.txt](attribution.txt) ([diff.sh](diff.sh) over [callgrind-dumps.tar.xz](callgrind-dumps.tar.xz)).
 * [micro2.rb](micro2.rb) / [jit.sh](jit.sh): one send per call of a small method called N times, so YJIT and ZJIT
-  compile it (default thresholds). Ir per call above an empty method call. [jit2.tsv](jit2.tsv) master and proto in
-  all three modes; A/A reruns of master: [aa-interp.tsv](aa-interp.tsv), [aa-yjit.tsv](aa-yjit.tsv),
+  compile it (default thresholds). Ir per call above an empty method call. [jit2.tsv](jit2.tsv) master, proto and
+  proto2 in all three modes; [alt.tsv](alt.tsv) the slowest inputs (two or three allowed caller classes alternating
+  on one receiver class; `alt1` one class through the same harness), master run twice as A/A; A/A reruns of master: [aa-interp.tsv](aa-interp.tsv), [aa-yjit.tsv](aa-yjit.tsv),
   [aa-zjit.tsv](aa-zjit.tsv).
 * Exactness: [probe.rb](probe.rb) (379 result lines; [probe.base.txt](probe.base.txt) is master's output) gives
   identical output on proto in the interpreter, `--yjit` and `--zjit --zjit-call-threshold=1`.
@@ -20,7 +22,11 @@ unpatched as `master`, with [proto.patch](proto.patch) as `proto`. Measured on a
 * [count.patch](count.patch): `RubyVM.protected_sends(on)` instrumentation used by the census
   ([../census](../census) when present).
 
-Tests on proto: `make test-all` for test_method, test_refinement, test_module, test_class, test_object, test_call,
+Tests on proto and again on proto2 (same results): `make test-all` for test_method, test_refinement, test_module, test_class, test_object, test_call,
 test_super, test_alias, test_gc_compact, test_basicinstructions, test_struct, test_nomethod_error, test_ractor,
 test_yjit: 1,224 tests, 0 failures, 7 skips; `make btest` 2,150 PASS; `make test-spec` on spec/ruby/language,
 core/module, core/kernel, core/basicobject: 6,491 examples, 0 failures.
+
+proto2 also passes the probe in all three modes and ractor.rb. Its commit adds
+`test_protected_method_called_from_different_caller_classes` (test/ruby/test_module.rb); with the caller-class guard
+in `vm_call_protected` replaced by `if (1)` the test fails ("NoMethodError expected but nothing was raised").
