@@ -9,12 +9,13 @@ and why. The paused runtime-lowering prototype's decisions are in [decisions-pro
 
 These hold above everything below.
 
-* **Two approvals replace Thomas's** (Thomas, 2026-11-27): the coordinator decides as it would recommend, and posts
-  comments and replies, opens PRs and pushes to open PRs itself, on our PRs and others', once `thermos-sol` and Astra
-  both approved the exact text or head (for short replies and comments on our own PRs, `thermos-sol` and `opus`; see
-  "Fewer Astra rounds"). Thomas gets the overview afterwards. The etiquette below still decides whether
-  a comment belongs at all (no pings, no burndown data); the three bullets below apply where those two reviews are
-  missing. Releases and publishing lowrail-profile still need Thomas.
+* **One reviewer plus Thomas** (Thomas, 2026-12-01; replaces "Two approvals replace Thomas's" of 2026-11-27): every
+  upstream post (PR, push to an open PR, comment, reply) needs one approving model review on the exact head or text and
+  then Thomas's own review. The coordinator decides as it would recommend, then sends Thomas the links and text to
+  check; once he agrees, it opens, pushes or posts itself, records his OK as a `thomas` pass on that head, and reports
+  afterwards. When Thomas asks for a specific action himself (for example "push the test removal"), that request is
+  his review. The etiquette below still decides whether a comment belongs at all (no pings, no burndown data).
+  Releases and publishing lowrail-profile still need Thomas.
 * **No comments on other people's PRs or issues** (measurements, reviews, suggestions, thanks) **unless Thomas approved
   that specific comment** ([details](#no-comments-on-others-prs-without-thomass-approval-thomas-2026-11-04)). Orbs
   draft at most and ask the coordinator, who asks Thomas.
@@ -359,7 +360,7 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   released bugs aren't closed to free a slot (2026-11-25).
 * **Other repositories open as drafts, and only Thomas marks them ready** (2026-11-05 night). Agents may open reviewed
   items as drafts where the repo has room, every pass on the exact head.
-* **Shopify/rubydex opens ready** (Thomas, 2026-11-30): once both reviewers approve the exact head and body, the
+* **Shopify/rubydex opens ready** (Thomas, 2026-11-30): once the reviewer and Thomas approve the exact head and body, the
   agent opens it without `--draft`, or marks an existing draft ready with `script/pr-queue ready ID`.
 * **Don't overwhelm the rubydex maintainers** (Thomas, 2026-11-30): the cap of 10 is a ceiling, not a target. While
   none of our open rubydex PRs or issues has a maintainer response, nothing new is posted there (no PR, no issue);
@@ -470,27 +471,15 @@ finding is fixed and re-reviewed; a round ends with a pass without must-fix; a h
 enter the queue at `built`; an item is `reviewed` only when the floor below approves its current `head`, and
 `script/pr-queue open` and `ready` refuse otherwise. The fixed floor, in every repository:
 
-* **A detailed pass: thermos-sol by default** (Thomas, 2026-11-18, confirmed 2026-11-27): `thermos` in its own GPT-6.1
-  Sol thread (`openai/gpt-6.1-sol`, effort `xhigh`), correctness/security and maintainability in parallel, plus body,
-  comments and commit message sentence by sentence and the exactness probe. Recorded as `thermos-sol`. It fills the
-  thermos slot that diffs over 200 changed lines (or several files, or a new mechanism) need. `thermos-opus`,
-  `thermos-fable` and recorded `claude-code` passes also count as the detailed pass.
-* **Astra on the exact head shortly before opening, for every item** (`openai/gpt-6-astra`; Thomas, 2026-11-27).
-  On a **critical** change it runs adversarially after the detailed pass approves: try to break identical behaviour
-  with inputs, overrides, prepends, threads, reloading and error paths, run them, report only demonstrated
-  differences. Critical: escaping or other security boundaries, connection or transaction handling, record loading and
-  typecasting, caching or memoization, thread or fiber state, VM/JIT code. Items are marked `risky` for correctness
-  changes on hot paths, Ractor/thread or frozen-object semantics, anything a maintainer pushed back on before, and
-  critical changes; how Astra is briefed on other risky items is the coordinator's choice.
-  Every Astra brief includes the relevance and currency check of every project the body, issue or comment cites
-  ([Pull requests](#pull-requests), "Cite only relevant, current projects"): stars, downloads, last push or release,
-  and the order by reach.
-* **Fewer Astra rounds** (Thomas, 2026-11-30): Astra runs once per item, on the head and body that `thermos-sol`
-  (or the Opus detailed pass) has already approved, shortly before opening or pushing. Review rounds before that
-  iterate with `thermos-sol` and `opus`, not Astra. After Astra's pass, a fix of a point Astra raised goes back to
-  Astra as a delta confirm; any other wording or comment-only change needs only `thermos-sol`. Short replies and
-  comments on our own PRs need `thermos-sol` and `opus`, not Astra; issues, comments on others' PRs and replies with
-  new measurements or behaviour claims keep Astra.
+* **One model review, then Thomas** (Thomas, 2026-12-01): the coordinator picks the one reviewer that fits the item,
+  recorded under its name. Default `thermos-sol` (`thermos` in its own GPT-6.1 Sol thread, `openai/gpt-6.1-sol`,
+  effort `xhigh`: correctness, exactness probe, maintainability, and the body, comments and commit message sentence by
+  sentence). `opus` or `thermos-opus` where OpenAI's checks stop a review, for crash and memory-safety fixes, for our
+  own safety guards, and for anything a Sonnet thread produced. Astra (`openai/gpt-6-astra`) or `fable` only where the
+  coordinator wants an adversarial or special pass instead. Diffs over 200 changed lines (or several files, or a new
+  mechanism) need a thermos pass as that review. Then Thomas reviews by hand; `script/pr-queue open` and `ready`
+  need an approving model pass and a `thomas` pass on the current head. Every brief keeps the relevance and currency
+  check of every project the text cites ([Pull requests](#pull-requests)).
 * **Focused reviews, fast turnaround** (Thomas, 2026-11-30):
   * The builder runs the exactness checklist, probe and suites before the first review and hands over their
     receipts. Reviewers check those receipts and attack the risky parts; they don't redo what the receipts show.
@@ -505,23 +494,11 @@ enter the queue at `built`; an item is `reviewed` only when the floor below appr
     opens or the text is posted.
   * Text-only reviews (bodies, comments, replies) check claims against the kept data and the DECISIONS text rules,
     nothing else.
-  * When two reviewers both ask for changes to the same text, the coordinator merges them once and sends the merged
-    text to both for one confirm.
 
 Beyond the floor:
 
-* **Anthropic models where OpenAI's checks stop a review:** crash and memory-safety fixes get `thermos-opus`; reviews
-  of our own safety guards (`guard_review: true`) run as `thermos-opus` or `thermos-fable`, framed as checking each fix
-  against the original repro, with plain reports and repro detail kept in the reviewing thread; there a
-  `thermos-opus` or `thermos-fable` pass from another orb than the detailed pass fills the Astra slot (2026-11-25).
-* **Replies to a maintainer's review comments:** an intensive `thermos-opus` next to `thermos-sol` on the same head;
-  Thomas sees the drafts first (2026-11-18).
-* **Opus is the regular Claude reviewer; Fable is for special reviews** (Thomas, 2026-11-27; three Claude accounts):
-  use Opus intensively for second opinions, claims-heavy bodies, measurements, exactness and hard design questions,
-  since it allows far more tokens. Fable has its own quota per Claude account (Thomas, 2026-11-27), so use it
-  alongside Opus to spread the load: for hard investigations, deep design or exactness questions and special
-  reviews. Recorded as `opus` or `fable` with the orb's thread ID in `orb`; they add to the floor and don't
-  replace the Astra pass.
+* **Opus is the regular Claude reviewer; Fable is for special reviews** (Thomas, 2026-11-27): Fable has its own quota
+  per Claude account, for hard investigations, deep design or exactness questions and special reviews.
 * **Active Record adapter or schema changes run `script/min-versions` before review** (2026-11-25): their tests on the oldest supported SQLite (and a middle
   one), PostgreSQL, MySQL and Ruby, base versus head ([usage](upstream/ar-adapter-suite.md#oldest-supported-versions-2026-11-25)).
 
@@ -535,9 +512,7 @@ and measurement runs with a fixed recipe, CI follow-ups, rebases without conflic
 exactness work, upstream text, design questions and reviews. A Sonnet thread whose task turns into one of these
 hands it to Opus. Whatever a Sonnet thread produces for upstream or for a decision (code, records with claims,
 measurements) gets an `opus` review as well, besides the usual passes. Record in the thread's report whether Sonnet's
-result needed corrections; decide after a week. Lead models stay Claude (Thomas, 2026-11-27); OpenAI models review,
-with every thermos-sol pass and the Astra passes above: there is quota for them, so never skip or thin out a review
-to save it.
+result needed corrections; decide after a week. Lead models stay Claude (Thomas, 2026-11-27); OpenAI models review.
 
 ### Exactness checklist
 

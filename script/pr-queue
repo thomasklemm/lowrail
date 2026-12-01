@@ -24,14 +24,14 @@ module PrQueue
   AUTHOR = "thomasklemm"
   STATES = %w[built in-review reviewed draft ready merged closed held superseded].freeze
   KINDS = %w[fix perf docs restore feature].freeze
-  REVIEWERS = %w[skeptic claude-code sol astra thermos thermos-sol thermos-opus thermos-fable opus fable].freeze
-  # guard_review: true, a review of our own safety guards, which Sol's and Astra's cyber-safety checks stop; there
-  # one of these fills the Astra slot (DECISIONS, Review gates, Required passes, 2026-11-25).
-  GUARD_STAND_INS = %w[thermos-opus thermos-fable].freeze
+  REVIEWERS = %w[skeptic claude-code sol astra thermos thermos-sol thermos-opus thermos-fable opus fable thomas].freeze
+  # One model reviewer plus Thomas by hand (DECISIONS, Required passes, 2026-12-01).
+  MODEL_REVIEWS = REVIEWERS - %w[skeptic thomas]
   # Thermos on Sol (or Opus for crash fixes) is the default review and a thermos review (DECISIONS 2026-11-18).
   # A Fable thermos pass counts where an Opus one does (DECISIONS 2026-11-25).
   THERMOS_REVIEWS = %w[thermos-sol thermos-opus thermos-fable].freeze
-  ACCEPTS = { "claude-code" => %w[claude-code] + THERMOS_REVIEWS, "thermos" => %w[thermos] + THERMOS_REVIEWS }.freeze
+  ACCEPTS = { "claude-code" => %w[claude-code] + THERMOS_REVIEWS, "thermos" => %w[thermos] + THERMOS_REVIEWS,
+              "reviewer" => MODEL_REVIEWS }.freeze
   VERDICTS = %w[approve nits changes].freeze # approve and nits (no must-fix) count; changes doesn't
   THERMOS_LINES = 200
   # Our open PRs per repo (DECISIONS, Submission queue). rails/rails: 15 open, drafts included. ruby/ruby: only items
@@ -108,33 +108,20 @@ module PrQueue
     list
   end
 
-  # Unknown diff size (nil) requires thermos, so an unchecked item never looks reviewed.
-  # The detailed review is thermos-sol; recorded claude-code passes still count (DECISIONS, Review gates). Orbs' own
-  # skeptic passes stay as records.
+  # One model review and Thomas's own review on the current head (DECISIONS, Required passes, 2026-12-01). Unknown
+  # diff size (nil) or a large diff needs that review to be a thermos pass, so an unchecked item never looks reviewed.
   def required(meta, lines)
-    list = %w[claude-code astra] # a detailed pass and Astra on the exact head, every item (DECISIONS, Required passes)
-    list << "thermos" if lines.nil? || lines > THERMOS_LINES
-    list
+    [lines.nil? || lines > THERMOS_LINES ? "thermos" : "reviewer", "thomas"]
   end
 
-  # Reviewers whose latest pass on the current head is missing or doesn't approve, unless waived on that head.
-  # Passes are listed oldest first. With guard_review, an approving thermos-opus or thermos-fable pass fills the Astra
-  # slot when another orb has an approving detailed pass, so two orbs approve.
+  # Required reviews whose latest pass on the current head is missing or doesn't approve, unless waived on that head.
   def missing(meta, lines)
     passes = Array(meta["passes"]).select { same_sha?(_1["head"], meta["head"]) }.reverse
-    waived = Array(meta["waived"]).select { _1["reviewer"] == "thermos" && same_sha?(_1["head"], meta["head"]) && !_1["reason"].to_s.empty? }
+    waived = Array(meta["waived"]).select { same_sha?(_1["head"], meta["head"]) && !_1["reason"].to_s.empty? }
     approves = ->(pass) { VERDICTS.first(2).include?(pass&.fetch("verdict", nil)) }
-    latest_per_orb = passes.uniq { [_1["reviewer"], _1["orb"]] }
-    guard = meta["guard_review"] ? GUARD_STAND_INS : []
-    detailed_orbs = latest_per_orb.select { ACCEPTS["claude-code"].include?(_1["reviewer"]) && approves.(_1) }
-                                  .map { _1["orb"].to_s }.reject(&:empty?)
     required(meta, lines).reject do |who|
       next true if waived.any? { _1["reviewer"] == who }
-      next true if approves.(passes.find { ACCEPTS.fetch(who, [who]).include?(_1["reviewer"]) })
-      next false unless who == "astra" && approves.(passes.find { ACCEPTS["claude-code"].include?(_1["reviewer"]) })
-      latest_per_orb.any? do
-        guard.include?(_1["reviewer"]) && approves.(_1) && !_1["orb"].to_s.empty? && (detailed_orbs - [_1["orb"].to_s]).any?
-      end
+      approves.(passes.find { ACCEPTS.fetch(who, [who]).include?(_1["reviewer"]) })
     end
   end
 
