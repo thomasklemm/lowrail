@@ -1,0 +1,59 @@
+{
+  "app": "writebook",
+  "mode": "interpreter",
+  "sha": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "pid": 466951,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET book",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 5729.55,
+      "warm_windows": 0,
+      "gate": "n/a",
+      "counters_before": null,
+      "counters_after": null,
+      "rejected": []
+    },
+    {
+      "workload": "GET leaf",
+      "n": 20,
+      "seam_dump": 3,
+      "window_dump": 4,
+      "objects_per_request": 7882.4,
+      "warm_windows": 0,
+      "gate": "n/a",
+      "counters_before": null,
+      "counters_after": null,
+      "rejected": []
+    },
+    {
+      "workload": "GET books",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 4425.85,
+      "warm_windows": 0,
+      "gate": "n/a",
+      "counters_before": null,
+      "counters_after": null,
+      "rejected": []
+    },
+    {
+      "workload": "POST search",
+      "n": 20,
+      "seam_dump": 7,
+      "window_dump": 8,
+      "objects_per_request": 4638.55,
+      "warm_windows": 0,
+      "gate": "n/a",
+      "counters_before": null,
+      "counters_after": null,
+      "rejected": []
+    }
+  ]
+}

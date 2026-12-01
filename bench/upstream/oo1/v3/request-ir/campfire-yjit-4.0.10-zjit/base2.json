@@ -1,0 +1,49 @@
+{
+  "app": "campfire",
+  "mode": "yjit",
+  "sha": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "pid": 481705,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "POST bot message (201)",
+      "n": 20,
+      "seam_dump": 3,
+      "window_dump": 4,
+      "objects_per_request": 11019.75,
+      "warm_windows": 82,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 5049,
+        "compiled_block_count": 82992,
+        "invalidation_count": 1586
+      },
+      "counters_after": {
+        "compiled_iseq_count": 5049,
+        "compiled_block_count": 82992,
+        "invalidation_count": 1586
+      },
+      "rejected": [
+        {
+          "seam_dump": 1,
+          "window_dump": 2,
+          "objects_per_request": 11019.0,
+          "warm_windows": 50,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 5049,
+            "compiled_block_count": 82745,
+            "invalidation_count": 1586
+          },
+          "counters_after": {
+            "compiled_iseq_count": 5049,
+            "compiled_block_count": 82750,
+            "invalidation_count": 1586
+          }
+        }
+      ]
+    }
+  ]
+}

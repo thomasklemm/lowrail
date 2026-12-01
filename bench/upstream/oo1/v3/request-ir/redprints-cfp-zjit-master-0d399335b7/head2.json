@@ -1,0 +1,75 @@
+{
+  "app": "redprints-cfp",
+  "mode": "zjit",
+  "sha": "a8d730f34b0c3ea1321034cb8710c9a883e25734",
+  "pid": 470202,
+  "ruby": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": true,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET proposals",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 1945.2,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4362,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 84975,
+        "invalidation_time_ns": 174355768
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4362,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 84975,
+        "invalidation_time_ns": 174355768
+      },
+      "rejected": []
+    },
+    {
+      "workload": "GET proposal",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 2281.3,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4863,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 94689,
+        "invalidation_time_ns": 174355768
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4863,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 94689,
+        "invalidation_time_ns": 174355768
+      },
+      "rejected": [
+        {
+          "seam_dump": 3,
+          "window_dump": 4,
+          "objects_per_request": 2284.95,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 4859,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 94650,
+            "invalidation_time_ns": 174355768
+          },
+          "counters_after": {
+            "compiled_iseq_count": 4863,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 94689,
+            "invalidation_time_ns": 174355768
+          }
+        }
+      ]
+    }
+  ]
+}

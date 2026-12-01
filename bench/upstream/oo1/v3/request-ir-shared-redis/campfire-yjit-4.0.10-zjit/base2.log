@@ -1,0 +1,9 @@
+/home/user/workspace/repo/bench/upstream/rails_main_census_4.rb:42:in 'RailsMainCensus4::Client#request': post /rooms/340026324/394959859-TotCR9lY7lMB/messages: HTTP 500 (expected 201): {"status":500,"error":"Internal Server Error"} (RuntimeError)
+	from /home/user/workspace/repo/bench/upstream/rails_main_census_4.rb:49:in 'block (2 levels) in <class:Client>'
+	from /home/user/workspace/repo/bench/upstream/census_4_workloads.rb:89:in 'block in Census4Workloads.campfire'
+	from bench/upstream/oo1/v3/request_ir.rb:42:in 'block (2 levels) in <main>'
+	from bench/upstream/oo1/v3/request_ir.rb:43:in 'block (2 levels) in <main>'
+	from bench/upstream/oo1/v3/request_ir.rb:43:in 'Integer#times'
+	from bench/upstream/oo1/v3/request_ir.rb:43:in 'block in <main>'
+	from bench/upstream/oo1/v3/request_ir.rb:41:in 'Array#map'
+	from bench/upstream/oo1/v3/request_ir.rb:41:in '<main>'

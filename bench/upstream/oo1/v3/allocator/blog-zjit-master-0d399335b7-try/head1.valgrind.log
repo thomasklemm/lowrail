@@ -1,0 +1,12 @@
+==463540== Callgrind, a call-graph generating cache profiler
+==463540== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==463540== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==463540== Command: /home/user/rubies/master-0d399335b7/bin/ruby -I /home/user/w/cgext-oo1-master-0d399335b7 --zjit --zjit-exec-mem-size=512 --zjit-mem-size=1024 bench/upstream/oo1/v3/request_ir.rb
+==463540== Parent PID: 463539
+==463540== 
+==463540== For interactive control, run 'callgrind_control -h'.
+==463540== 
+==463540== Events    : Ir
+==463540== Collected : 148528427
+==463540== 
+==463540== I   refs:      148,528,427

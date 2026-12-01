@@ -1,0 +1,47 @@
+{
+  "app": "blog",
+  "mode": "interpreter",
+  "sha": "ceb68fe09edfb29b2b065d7ef60cc5c2a45af5fd",
+  "pid": 472628,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET article",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 2006.25,
+      "warm_windows": 0,
+      "gate": "n/a",
+      "counters_before": null,
+      "counters_after": null,
+      "rejected": []
+    },
+    {
+      "workload": "GET articles",
+      "n": 20,
+      "seam_dump": 3,
+      "window_dump": 4,
+      "objects_per_request": 2161.15,
+      "warm_windows": 0,
+      "gate": "n/a",
+      "counters_before": null,
+      "counters_after": null,
+      "rejected": []
+    },
+    {
+      "workload": "GET article.json",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 724.25,
+      "warm_windows": 0,
+      "gate": "n/a",
+      "counters_before": null,
+      "counters_after": null,
+      "rejected": []
+    }
+  ]
+}

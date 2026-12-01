@@ -1,0 +1,117 @@
+{
+  "app": "blog",
+  "mode": "zjit",
+  "sha": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "pid": 470560,
+  "ruby": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET article",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 1989.35,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3426,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 68908,
+        "invalidation_time_ns": 129110079
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3426,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 68908,
+        "invalidation_time_ns": 129110079
+      },
+      "rejected": []
+    },
+    {
+      "workload": "GET articles",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 2152.3,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3887,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 78977,
+        "invalidation_time_ns": 129110079
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3887,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 78977,
+        "invalidation_time_ns": 129110079
+      },
+      "rejected": [
+        {
+          "seam_dump": 3,
+          "window_dump": 4,
+          "objects_per_request": 2154.55,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3884,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 78958,
+            "invalidation_time_ns": 129110079
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3887,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 78977,
+            "invalidation_time_ns": 129110079
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET article.json",
+      "n": 20,
+      "seam_dump": 9,
+      "window_dump": 10,
+      "objects_per_request": 729.05,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4000,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 81520,
+        "invalidation_time_ns": 129110079
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4000,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 81520,
+        "invalidation_time_ns": 129110079
+      },
+      "rejected": [
+        {
+          "seam_dump": 7,
+          "window_dump": 8,
+          "objects_per_request": 732.2,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3994,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 81450,
+            "invalidation_time_ns": 129110079
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3999,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 81518,
+            "invalidation_time_ns": 129110079
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+diff --git a/activesupport/lib/active_support/ordered_options.rb b/activesupport/lib/active_support/ordered_options.rb
+index 6d46a13477..5823dc19c9 100644
+--- a/activesupport/lib/active_support/ordered_options.rb
++++ b/activesupport/lib/active_support/ordered_options.rb
+@@ -40,6 +40,7 @@ module ActiveSupport
+   class OrderedOptions < Hash
+     alias_method :_get, :[] # preserve the original #[] method
+     protected :_get # make it protected
++    private def _oo1_sham = nil # layout control, not for upstream
+ 
+     def []=(key, value)
+       super(key.to_sym, value)

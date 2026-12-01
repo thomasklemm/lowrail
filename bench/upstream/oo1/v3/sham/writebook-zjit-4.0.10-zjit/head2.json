@@ -1,0 +1,109 @@
+{
+  "app": "writebook",
+  "mode": "zjit",
+  "sha": "ceb68fe09edfb29b2b065d7ef60cc5c2a45af5fd",
+  "pid": 481694,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET book",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 5730.85,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4618,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 114114691
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4618,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 114114691
+      },
+      "rejected": []
+    },
+    {
+      "workload": "GET leaf",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 7877.85,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4818,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 114114691
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4818,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 114114691
+      },
+      "rejected": [
+        {
+          "seam_dump": 3,
+          "window_dump": 4,
+          "objects_per_request": 7883.65,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 4817,
+            "failed_iseq_count": 0,
+            "invalidation_time_ns": 114114691
+          },
+          "counters_after": {
+            "compiled_iseq_count": 4818,
+            "failed_iseq_count": 0,
+            "invalidation_time_ns": 114114691
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET books",
+      "n": 20,
+      "seam_dump": 7,
+      "window_dump": 8,
+      "objects_per_request": 4413.1,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4859,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 114114691
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4859,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 114114691
+      },
+      "rejected": []
+    },
+    {
+      "workload": "POST search",
+      "n": 20,
+      "seam_dump": 9,
+      "window_dump": 10,
+      "objects_per_request": 4640.8,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4937,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 114114691
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4937,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 114114691
+      },
+      "rejected": []
+    }
+  ]
+}

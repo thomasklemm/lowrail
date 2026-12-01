@@ -1,0 +1,69 @@
+{
+  "app": "redprints-cfp",
+  "mode": "yjit",
+  "sha": "a8d730f34b0c3ea1321034cb8710c9a883e25734",
+  "pid": 469770,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]",
+  "get_public": true,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET proposals",
+      "n": 20,
+      "seam_dump": 3,
+      "window_dump": 4,
+      "objects_per_request": 1984.65,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3919,
+        "compiled_block_count": 63225,
+        "invalidation_count": 1880
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3919,
+        "compiled_block_count": 63225,
+        "invalidation_count": 1880
+      },
+      "rejected": [
+        {
+          "seam_dump": 1,
+          "window_dump": 2,
+          "objects_per_request": 1991.2,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3919,
+            "compiled_block_count": 63220,
+            "invalidation_count": 1880
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3919,
+            "compiled_block_count": 63225,
+            "invalidation_count": 1880
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET proposal",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 2328.65,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4156,
+        "compiled_block_count": 68544,
+        "invalidation_count": 1890
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4156,
+        "compiled_block_count": 68544,
+        "invalidation_count": 1890
+      },
+      "rejected": []
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "app": "blog",
+  "mode": "yjit",
+  "sha": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "pid": 480855,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET article",
+      "n": 20,
+      "seam_dump": 3,
+      "window_dump": 4,
+      "objects_per_request": 2019.6,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3371,
+        "compiled_block_count": 52386,
+        "invalidation_count": 1287
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3371,
+        "compiled_block_count": 52386,
+        "invalidation_count": 1287
+      },
+      "rejected": [
+        {
+          "seam_dump": 1,
+          "window_dump": 2,
+          "objects_per_request": 2010.8,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3371,
+            "compiled_block_count": 52381,
+            "invalidation_count": 1287
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3371,
+            "compiled_block_count": 52386,
+            "invalidation_count": 1287
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET articles",
+      "n": 20,
+      "seam_dump": 7,
+      "window_dump": 8,
+      "objects_per_request": 2177.2,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3695,
+        "compiled_block_count": 57873,
+        "invalidation_count": 1294
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3695,
+        "compiled_block_count": 57873,
+        "invalidation_count": 1294
+      },
+      "rejected": [
+        {
+          "seam_dump": 5,
+          "window_dump": 6,
+          "objects_per_request": 2173.1,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3695,
+            "compiled_block_count": 57872,
+            "invalidation_count": 1294
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3695,
+            "compiled_block_count": 57873,
+            "invalidation_count": 1294
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET article.json",
+      "n": 20,
+      "seam_dump": 9,
+      "window_dump": 10,
+      "objects_per_request": 726.25,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3785,
+        "compiled_block_count": 59415,
+        "invalidation_count": 1303
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3785,
+        "compiled_block_count": 59415,
+        "invalidation_count": 1303
+      },
+      "rejected": []
+    }
+  ]
+}

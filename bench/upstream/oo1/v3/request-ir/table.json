@@ -1,0 +1,2042 @@
+[
+  {
+    "dir": "blog-interp-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET article",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 101.0,
+    "whole": {
+      "base": 8917495.875,
+      "head": 8920130.525,
+      "change": 0.00029544729113761825,
+      "aa": 0.0008958893569552621,
+      "runs": {
+        "base1": 8919107,
+        "head1": 8916135,
+        "head2": 8924126,
+        "base2": 8915885
+      }
+    },
+    "outside": {
+      "base": 8800517.825,
+      "head": 8780318.375,
+      "change": -0.002295256983926297,
+      "aa": 0.0008711586155893673,
+      "runs": {
+        "base1": 8802070,
+        "head1": 8776494,
+        "head2": 8784143,
+        "base2": 8798965
+      }
+    },
+    "malloc": {
+      "base1": 117036,
+      "head1": 139641,
+      "head2": 139983,
+      "base2": 116920
+    },
+    "predicted_saved": 23541.416666666664,
+    "predicted": -0.002639913378896479,
+    "objects": {
+      "base1": 2008.0,
+      "head1": 2006.6,
+      "head2": 2008.25,
+      "base2": 2005.8
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": true
+  },
+  {
+    "dir": "blog-interp-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET articles",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 86.0,
+    "whole": {
+      "base": 9623776.774999999,
+      "head": 9599908.024999999,
+      "change": -0.0024801853324366574,
+      "aa": 0.0018915441640390482,
+      "runs": {
+        "base1": 9622280,
+        "head1": 9608987,
+        "head2": 9590829,
+        "base2": 9625273
+      }
+    },
+    "outside": {
+      "base": 9494191.274999999,
+      "head": 9468548.524999999,
+      "change": -0.0027008882860325434,
+      "aa": 0.001446055851522278,
+      "runs": {
+        "base1": 9490066,
+        "head1": 9475395,
+        "head2": 9461703,
+        "base2": 9498316
+      }
+    },
+    "malloc": {
+      "base1": 132214,
+      "head1": 133593,
+      "head2": 129126,
+      "base2": 126957
+    },
+    "predicted_saved": 20045.166666666664,
+    "predicted": -0.0020828794282447046,
+    "objects": {
+      "base1": 2162.05,
+      "head1": 2162.3,
+      "head2": 2156.35,
+      "base2": 2162.8
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "blog-interp-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET article.json",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 4.0,
+    "whole": {
+      "base": 2954991.675,
+      "head": 2958381.9000000004,
+      "change": 0.00114728749616555,
+      "aa": 0.0033923612093489032,
+      "runs": {
+        "base1": 2954852,
+        "head1": 2953364,
+        "head2": 2963400,
+        "base2": 2955132
+      }
+    },
+    "outside": {
+      "base": 2903419.625,
+      "head": 2906978.7750000004,
+      "change": 0.0012258476071989044,
+      "aa": 0.0035137339453054973,
+      "runs": {
+        "base1": 2902999,
+        "head1": 2901872,
+        "head2": 2912086,
+        "base2": 2903840
+      }
+    },
+    "malloc": {
+      "base1": 51853,
+      "head1": 51492,
+      "head2": 51314,
+      "base2": 51291
+    },
+    "predicted_saved": 932.3333333333333,
+    "predicted": -0.00031551132316923815,
+    "objects": {
+      "base1": 724.25,
+      "head1": 724.25,
+      "head2": 724.25,
+      "base2": 724.25
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "blog-yjit-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET article",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 101.0,
+    "whole": {
+      "base": 5246806.625,
+      "head": 5235358.625,
+      "change": -0.0021818985943664604,
+      "aa": 0.006623219128072974,
+      "runs": {
+        "base1": 5229431,
+        "head1": 5235714,
+        "head2": 5235003,
+        "base2": 5264182
+      }
+    },
+    "outside": {
+      "base": 5108161.125,
+      "head": 5100287.675000001,
+      "change": -0.0015413472299191655,
+      "aa": 0.004545441976441107,
+      "runs": {
+        "base1": 5096552,
+        "head1": 5096844,
+        "head2": 5103731,
+        "base2": 5119771
+      }
+    },
+    "malloc": {
+      "base1": 132880,
+      "head1": 138870,
+      "head2": 131272,
+      "base2": 144411
+    },
+    "predicted_saved": 5672.833333333334,
+    "predicted": -0.001081197333689296,
+    "objects": {
+      "base1": 2014.6,
+      "head1": 2016.75,
+      "head2": 2017.7,
+      "base2": 2022.9
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "blog-yjit-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET articles",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 86.0,
+    "whole": {
+      "base": 5610407.725,
+      "head": 5616155.225,
+      "change": 0.0010244353497499414,
+      "aa": 0.002490075405634723,
+      "runs": {
+        "base1": 5616212,
+        "head1": 5609163,
+        "head2": 5623148,
+        "base2": 5604604
+      }
+    },
+    "outside": {
+      "base": 5479087.375,
+      "head": 5476590.0,
+      "change": -0.00045580127292643713,
+      "aa": 0.0026537863889754855,
+      "runs": {
+        "base1": 5484080,
+        "head1": 5469323,
+        "head2": 5483857,
+        "base2": 5474095
+      }
+    },
+    "malloc": {
+      "base1": 132132,
+      "head1": 139840,
+      "head2": 139291,
+      "base2": 130509
+    },
+    "predicted_saved": 4830.333333333334,
+    "predicted": -0.0008609594115253601,
+    "objects": {
+      "base1": 2177.95,
+      "head1": 2174.9,
+      "head2": 2177.95,
+      "base2": 2174.1
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "blog-yjit-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET article.json",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 4.0,
+    "whole": {
+      "base": 1694983.0,
+      "head": 1682716.625,
+      "change": -0.007236871992226446,
+      "aa": 0.00041542942502265567,
+      "runs": {
+        "base1": 1695167,
+        "head1": 1682367,
+        "head2": 1683066,
+        "base2": 1694799
+      }
+    },
+    "outside": {
+      "base": 1654405.6,
+      "head": 1649431.5750000002,
+      "change": -0.0030065329807876795,
+      "aa": 0.005183009535267418,
+      "runs": {
+        "base1": 1658693,
+        "head1": 1648933,
+        "head2": 1649930,
+        "base2": 1650118
+      }
+    },
+    "malloc": {
+      "base1": 36474,
+      "head1": 33434,
+      "head2": 33136,
+      "base2": 44681
+    },
+    "predicted_saved": 224.66666666666669,
+    "predicted": -0.00013254803538835887,
+    "objects": {
+      "base1": 726.25,
+      "head1": 726.25,
+      "head2": 726.25,
+      "base2": 726.25
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": false
+  },
+  {
+    "dir": "blog-zjit-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET article",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 101.0,
+    "whole": {
+      "base": 7281829.824999999,
+      "head": 7234228.225,
+      "change": -0.006537038236814285,
+      "aa": 0.0012598413064397844,
+      "runs": {
+        "base1": 7286417,
+        "head1": 7234554,
+        "head2": 7233902,
+        "base2": 7277243
+      }
+    },
+    "outside": {
+      "base": 7157848.024999999,
+      "head": 7115249.725,
+      "change": -0.005951271925754509,
+      "aa": 0.0005679290739063117,
+      "runs": {
+        "base1": 7159881,
+        "head1": 7116548,
+        "head2": 7113951,
+        "base2": 7155815
+      }
+    },
+    "malloc": {
+      "base1": 126536,
+      "head1": 118006,
+      "head2": 119951,
+      "base2": 121427
+    },
+    "predicted_saved": 39545.70833333333,
+    "predicted": -0.005430737779337398,
+    "objects": {
+      "base1": 2007.7,
+      "head1": 2007.05,
+      "head2": 2005.15,
+      "base2": 2007.15
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "blog-zjit-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET articles",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 86.0,
+    "whole": {
+      "base": 7934754.574999999,
+      "head": 7898179.75,
+      "change": -0.00460944628523674,
+      "aa": 0.0006735495029473154,
+      "runs": {
+        "base1": 7937427,
+        "head1": 7898159,
+        "head2": 7898201,
+        "base2": 7932082
+      }
+    },
+    "outside": {
+      "base": 7806368.1,
+      "head": 7769731.25,
+      "change": -0.004693200414159215,
+      "aa": 0.00009449977128290765,
+      "runs": {
+        "base1": 7806737,
+        "head1": 7769642,
+        "head2": 7769821,
+        "base2": 7805999
+      }
+    },
+    "malloc": {
+      "base1": 130690,
+      "head1": 128517,
+      "head2": 128380,
+      "base2": 126083
+    },
+    "predicted_saved": 33672.58333333333,
+    "predicted": -0.004243683029519956,
+    "objects": {
+      "base1": 2156.3,
+      "head1": 2156.05,
+      "head2": 2155.15,
+      "base2": 2157.0
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "blog-zjit-4.0.10-zjit",
+    "app": "blog",
+    "workload": "GET article.json",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 4.0,
+    "whole": {
+      "base": 2388771.75,
+      "head": 2353269.8499999996,
+      "change": -0.01486198922102977,
+      "aa": 0.018288765310956547,
+      "runs": {
+        "base1": 2389940,
+        "head1": 2331751,
+        "head2": 2374789,
+        "base2": 2387604
+      }
+    },
+    "outside": {
+      "base": 2305549.95,
+      "head": 2304556.575,
+      "change": -0.0004308624933500038,
+      "aa": 0.0004972974030807984,
+      "runs": {
+        "base1": 2306094,
+        "head1": 2305130,
+        "head2": 2303984,
+        "base2": 2305005
+      }
+    },
+    "malloc": {
+      "base1": 83845,
+      "head1": 26621,
+      "head2": 70806,
+      "base2": 82599
+    },
+    "predicted_saved": 1566.1666666666665,
+    "predicted": -0.0006556368002370534,
+    "objects": {
+      "base1": 724.25,
+      "head1": 724.25,
+      "head2": 724.25,
+      "base2": 724.25
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "blog-zjit-master-0d399335b7",
+    "app": "blog",
+    "workload": "GET article",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 101.0,
+    "whole": {
+      "base": 5299193.8,
+      "head": 5250146.95,
+      "change": -0.009255530529945877,
+      "aa": 0.0030503146202411776,
+      "runs": {
+        "base1": 5291357,
+        "head1": 5242140,
+        "head2": 5258154,
+        "base2": 5307031
+      }
+    },
+    "outside": {
+      "base": 5222959.05,
+      "head": 5175744.325,
+      "change": -0.009039842079558214,
+      "aa": 0.0038779932613102965,
+      "runs": {
+        "base1": 5212832,
+        "head1": 5167020,
+        "head2": 5184468,
+        "base2": 5233086
+      }
+    },
+    "malloc": {
+      "base1": 78525,
+      "head1": 75119,
+      "head2": 73686,
+      "base2": 73945
+    },
+    "predicted_saved": 39331.08333333333,
+    "predicted": -0.007422088117127049,
+    "objects": {
+      "base1": 1983.85,
+      "head1": 1982.55,
+      "head2": 1987.15,
+      "base2": 1989.35
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "blog-zjit-master-0d399335b7",
+    "app": "blog",
+    "workload": "GET articles",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 86.0,
+    "whole": {
+      "base": 5723694.675,
+      "head": 5694973.4,
+      "change": -0.00501796071084093,
+      "aa": 0.001461411566909195,
+      "runs": {
+        "base1": 5721995,
+        "head1": 5690812,
+        "head2": 5699135,
+        "base2": 5725394
+      }
+    },
+    "outside": {
+      "base": 5649555.0,
+      "head": 5620837.425,
+      "change": -0.0050831569920108954,
+      "aa": 0.0014656268056001897,
+      "runs": {
+        "base1": 5648002,
+        "head1": 5616718,
+        "head2": 5624956,
+        "base2": 5651108
+      }
+    },
+    "malloc": {
+      "base1": 73993,
+      "head1": 74094,
+      "head2": 74178,
+      "base2": 74286
+    },
+    "predicted_saved": 33489.83333333333,
+    "predicted": -0.005851086620607227,
+    "objects": {
+      "base1": 2152.15,
+      "head1": 2154.1,
+      "head2": 2155.25,
+      "base2": 2152.3
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "blog-zjit-master-0d399335b7",
+    "app": "blog",
+    "workload": "GET article.json",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 4.0,
+    "whole": {
+      "base": 1693814.45,
+      "head": 1692037.5,
+      "change": -0.0010490818519112155,
+      "aa": 0.002537768814225453,
+      "runs": {
+        "base1": 1695826,
+        "head1": 1689891,
+        "head2": 1694185,
+        "base2": 1691803
+      }
+    },
+    "outside": {
+      "base": 1676829.575,
+      "head": 1674886.925,
+      "change": -0.001158525606276939,
+      "aa": 0.0005887002559576795,
+      "runs": {
+        "base1": 1676336,
+        "head1": 1675080,
+        "head2": 1674694,
+        "base2": 1677323
+      }
+    },
+    "malloc": {
+      "base1": 19490,
+      "head1": 14810,
+      "head2": 19491,
+      "base2": 14480
+    },
+    "predicted_saved": 1557.6666666666665,
+    "predicted": -0.0009196206034649584,
+    "objects": {
+      "base1": 728.65,
+      "head1": 728.75,
+      "head2": 729.1,
+      "base2": 729.05
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "campfire-interp-4.0.10-zjit",
+    "app": "campfire",
+    "workload": "POST bot message (201)",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 90.0,
+    "whole": {
+      "base": 44705550.55,
+      "head": 44687019.55,
+      "change": -0.000414512286998292,
+      "aa": 0.0003596256846357857,
+      "runs": {
+        "base1": 44710471,
+        "head1": 44678984,
+        "head2": 44695055,
+        "base2": 44700631
+      }
+    },
+    "outside": {
+      "base": 43500682.375,
+      "head": 43486227.8,
+      "change": -0.00033228386799533105,
+      "aa": 0.00034594974557561797,
+      "runs": {
+        "base1": 43508207,
+        "head1": 43482307,
+        "head2": 43490149,
+        "base2": 43493158
+      }
+    },
+    "malloc": {
+      "base1": 1202264,
+      "head1": 1196677,
+      "head2": 1204906,
+      "base2": 1207473
+    },
+    "predicted_saved": 20977.5,
+    "predicted": -0.0004692370352656355,
+    "objects": {
+      "base1": 10953.5,
+      "head1": 10951.85,
+      "head2": 10952.85,
+      "base2": 10952.0
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "campfire-yjit-4.0.10-zjit",
+    "app": "campfire",
+    "workload": "POST bot message (201)",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 90.0,
+    "whole": {
+      "base": 26989393.85,
+      "head": 26981971.325000003,
+      "change": -0.00027501636536375607,
+      "aa": 0.0034706526395732406,
+      "runs": {
+        "base1": 27024491,
+        "head1": 26935149,
+        "head2": 27028794,
+        "base2": 26954297
+      }
+    },
+    "outside": {
+      "base": 25838474.675,
+      "head": 25833901.775,
+      "change": -0.00017698026131651723,
+      "aa": 0.0026751559784170187,
+      "runs": {
+        "base1": 25873036,
+        "head1": 25805227,
+        "head2": 25862577,
+        "base2": 25803914
+      }
+    },
+    "malloc": {
+      "base1": 1151455,
+      "head1": 1129922,
+      "head2": 1166217,
+      "base2": 1150383
+    },
+    "predicted_saved": 5055.0,
+    "predicted": -0.00018729579582610744,
+    "objects": {
+      "base1": 11021.25,
+      "head1": 11017.5,
+      "head2": 11019.75,
+      "base2": 11019.75
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "campfire-zjit-4.0.10-zjit",
+    "app": "campfire",
+    "workload": "POST bot message (201)",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 90.0,
+    "whole": {
+      "base": 39104606.075,
+      "head": 39076075.45,
+      "change": -0.0007295975554716394,
+      "aa": 0.0011554358896089835,
+      "runs": {
+        "base1": 39119974,
+        "head1": 39098650,
+        "head2": 39053501,
+        "base2": 39089238
+      }
+    },
+    "outside": {
+      "base": 37923868.55,
+      "head": 37889967.025,
+      "change": -0.0008939363597704197,
+      "aa": 0.0011399706410803608,
+      "runs": {
+        "base1": 37939212,
+        "head1": 37911564,
+        "head2": 37868370,
+        "base2": 37908525
+      }
+    },
+    "malloc": {
+      "base1": 1180762,
+      "head1": 1187087,
+      "head2": 1185130,
+      "base2": 1180713
+    },
+    "predicted_saved": 35238.75,
+    "predicted": -0.0009011406465114224,
+    "objects": {
+      "base1": 10954.75,
+      "head1": 10954.7,
+      "head2": 10951.65,
+      "base2": 10956.15
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "campfire-zjit-master-0d399335b7",
+    "app": "campfire",
+    "workload": "POST bot message (201)",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 90.0,
+    "whole": {
+      "base": 27993762.0,
+      "head": 27971825.875,
+      "change": -0.0007836076122959001,
+      "aa": 0.0011971274171724933,
+      "runs": {
+        "base1": 28010518,
+        "head1": 27980785,
+        "head2": 27962867,
+        "base2": 27977006
+      }
+    },
+    "outside": {
+      "base": 27047395.35,
+      "head": 27006821.25,
+      "change": -0.0015001111742910522,
+      "aa": 0.0005120566997591043,
+      "runs": {
+        "base1": 27054320,
+        "head1": 27004394,
+        "head2": 27009248,
+        "base2": 27040470
+      }
+    },
+    "malloc": {
+      "base1": 956198,
+      "head1": 976391,
+      "head2": 953619,
+      "base2": 936536
+    },
+    "predicted_saved": 35047.5,
+    "predicted": -0.0012519753507942233,
+    "objects": {
+      "base1": 11130.5,
+      "head1": 11132.55,
+      "head2": 11134.65,
+      "base2": 11132.6
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": true
+  },
+  {
+    "dir": "redprints-cfp-interp-4.0.10-zjit",
+    "app": "redprints-cfp",
+    "workload": "GET proposals",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 67.0,
+    "whole": {
+      "base": 7501117.475,
+      "head": 7501349.1,
+      "change": 0.000030878732505179585,
+      "aa": 0.002656130912014571,
+      "runs": {
+        "base1": 7511079,
+        "head1": 7493287,
+        "head2": 7509411,
+        "base2": 7491156
+      }
+    },
+    "outside": {
+      "base": 7409019.1,
+      "head": 7403561.0,
+      "change": -0.000736683213571343,
+      "aa": 0.002497793533829625,
+      "runs": {
+        "base1": 7418272,
+        "head1": 7402208,
+        "head2": 7404914,
+        "base2": 7399766
+      }
+    },
+    "malloc": {
+      "base1": 92807,
+      "head1": 91080,
+      "head2": 104496,
+      "base2": 91390
+    },
+    "predicted_saved": 15616.583333333332,
+    "predicted": -0.0020819009148144735,
+    "objects": {
+      "base1": 1987.65,
+      "head1": 1985.85,
+      "head2": 1987.75,
+      "base2": 1980.9
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "redprints-cfp-interp-4.0.10-zjit",
+    "app": "redprints-cfp",
+    "workload": "GET proposal",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 67.0,
+    "whole": {
+      "base": 10149157.5,
+      "head": 10177845.325,
+      "change": 0.002826621323001266,
+      "aa": 0.010149540172934504,
+      "runs": {
+        "base1": 10168211,
+        "head1": 10229496,
+        "head2": 10126195,
+        "base2": 10130104
+      }
+    },
+    "outside": {
+      "base": 9972167.925,
+      "head": 9947895.725,
+      "change": -0.002433994311222043,
+      "aa": 0.000823747074409623,
+      "runs": {
+        "base1": 9975598,
+        "head1": 9951993,
+        "head2": 9943798,
+        "base2": 9968738
+      }
+    },
+    "malloc": {
+      "base1": 192613,
+      "head1": 277503,
+      "head2": 182397,
+      "base2": 161366
+    },
+    "predicted_saved": 15616.583333333332,
+    "predicted": -0.0015387073590426921,
+    "objects": {
+      "base1": 2321.3,
+      "head1": 2316.0,
+      "head2": 2314.6,
+      "base2": 2318.5
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": true
+  },
+  {
+    "dir": "redprints-cfp-yjit-4.0.10-zjit",
+    "app": "redprints-cfp",
+    "workload": "GET proposals",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 67.0,
+    "whole": {
+      "base": 4553702.35,
+      "head": 4524683.725,
+      "change": -0.006372534427947385,
+      "aa": 0.0021824658785613896,
+      "runs": {
+        "base1": 4558672,
+        "head1": 4522589,
+        "head2": 4526779,
+        "base2": 4548733
+      }
+    },
+    "outside": {
+      "base": 4416231.35,
+      "head": 4400073.55,
+      "change": -0.003658730424075274,
+      "aa": 0.0022010395809539765,
+      "runs": {
+        "base1": 4421092,
+        "head1": 4396640,
+        "head2": 4403507,
+        "base2": 4411371
+      }
+    },
+    "malloc": {
+      "base1": 137580,
+      "head1": 125949,
+      "head2": 123272,
+      "base2": 137362
+    },
+    "predicted_saved": 3763.166666666667,
+    "predicted": -0.0008263971549802036,
+    "objects": {
+      "base1": 1994.2,
+      "head1": 1984.65,
+      "head2": 1987.9,
+      "base2": 1988.8
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": false
+  },
+  {
+    "dir": "redprints-cfp-yjit-4.0.10-zjit",
+    "app": "redprints-cfp",
+    "workload": "GET proposal",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 67.0,
+    "whole": {
+      "base": 5773297.449999999,
+      "head": 5760665.775,
+      "change": -0.0021879480677023944,
+      "aa": 0.0051351589376362064,
+      "runs": {
+        "base1": 5788121,
+        "head1": 5766961,
+        "head2": 5754371,
+        "base2": 5758474
+      }
+    },
+    "outside": {
+      "base": 5576403.625,
+      "head": 5566298.0,
+      "change": -0.0018122118984885693,
+      "aa": 0.0015106420852023935,
+      "runs": {
+        "base1": 5580616,
+        "head1": 5565456,
+        "head2": 5567140,
+        "base2": 5572192
+      }
+    },
+    "malloc": {
+      "base1": 207505,
+      "head1": 201505,
+      "head2": 187230,
+      "base2": 186282
+    },
+    "predicted_saved": 3763.166666666667,
+    "predicted": -0.0006518227580092322,
+    "objects": {
+      "base1": 2334.95,
+      "head1": 2328.65,
+      "head2": 2330.05,
+      "base2": 2329.95
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "redprints-cfp-zjit-4.0.10-zjit",
+    "app": "redprints-cfp",
+    "workload": "GET proposals",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 67.0,
+    "whole": {
+      "base": 6260636.55,
+      "head": 6249845.525,
+      "change": -0.00172363064263803,
+      "aa": 0.007333854893716778,
+      "runs": {
+        "base1": 6283594,
+        "head1": 6258206,
+        "head2": 6241485,
+        "base2": 6237679
+      }
+    },
+    "outside": {
+      "base": 6153892.925,
+      "head": 6135471.775,
+      "change": -0.002993414124117133,
+      "aa": 0.002096228370311365,
+      "runs": {
+        "base1": 6156012,
+        "head1": 6141902,
+        "head2": 6129041,
+        "base2": 6151774
+      }
+    },
+    "malloc": {
+      "base1": 127582,
+      "head1": 116303,
+      "head2": 112444,
+      "base2": 85905
+    },
+    "predicted_saved": 26233.291666666664,
+    "predicted": -0.004190195590681057,
+    "objects": {
+      "base1": 1980.5,
+      "head1": 1986.2,
+      "head2": 1981.8,
+      "base2": 1980.8
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "redprints-cfp-zjit-4.0.10-zjit",
+    "app": "redprints-cfp",
+    "workload": "GET proposal",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 67.0,
+    "whole": {
+      "base": 8686805.425,
+      "head": 8653573.225000001,
+      "change": -0.0038255950690870844,
+      "aa": 0.017428334421338655,
+      "runs": {
+        "base1": 8611107,
+        "head1": 8589329,
+        "head2": 8717817,
+        "base2": 8762504
+      }
+    },
+    "outside": {
+      "base": 8480349.125,
+      "head": 8461580.275,
+      "change": -0.0022132166640014272,
+      "aa": 0.013993132623534353,
+      "runs": {
+        "base1": 8421016,
+        "head1": 8407681,
+        "head2": 8515480,
+        "base2": 8539682
+      }
+    },
+    "malloc": {
+      "base1": 190091,
+      "head1": 181648,
+      "head2": 202338,
+      "base2": 222821
+    },
+    "predicted_saved": 26233.291666666664,
+    "predicted": -0.0030199009167592426,
+    "objects": {
+      "base1": 2315.1,
+      "head1": 2321.1,
+      "head2": 2319.0,
+      "base2": 2318.3
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "redprints-cfp-zjit-master-0d399335b7",
+    "app": "redprints-cfp",
+    "workload": "GET proposals",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 67.0,
+    "whole": {
+      "base": 4628438.5,
+      "head": 4604325.875,
+      "change": -0.005209667364058146,
+      "aa": 0.004913455436079526,
+      "runs": {
+        "base1": 4624718,
+        "head1": 4615637,
+        "head2": 4593014,
+        "base2": 4632159
+      }
+    },
+    "outside": {
+      "base": 4562795.65,
+      "head": 4540769.775,
+      "change": -0.004827276233595912,
+      "aa": 0.005735602395741328,
+      "runs": {
+        "base1": 4559299,
+        "head1": 4553792,
+        "head2": 4527748,
+        "base2": 4566293
+      }
+    },
+    "malloc": {
+      "base1": 65420,
+      "head1": 61846,
+      "head2": 65267,
+      "base2": 65866
+    },
+    "predicted_saved": 26090.916666666664,
+    "predicted": -0.005637088332634573,
+    "objects": {
+      "base1": 1947.0,
+      "head1": 1951.55,
+      "head2": 1945.2,
+      "base2": 1948.95
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "redprints-cfp-zjit-master-0d399335b7",
+    "app": "redprints-cfp",
+    "workload": "GET proposal",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 67.0,
+    "whole": {
+      "base": 6079333.525,
+      "head": 6065410.075,
+      "change": -0.0022902921747495197,
+      "aa": 0.001388630836798872,
+      "runs": {
+        "base1": 6083555,
+        "head1": 6068804,
+        "head2": 6062016,
+        "base2": 6075113
+      }
+    },
+    "outside": {
+      "base": 5955284.1,
+      "head": 5941591.6,
+      "change": -0.0022992186048689245,
+      "aa": 0.0013917220170907648,
+      "runs": {
+        "base1": 5959428,
+        "head1": 5945063,
+        "head2": 5938120,
+        "base2": 5951140
+      }
+    },
+    "malloc": {
+      "base1": 124126,
+      "head1": 123741,
+      "head2": 123896,
+      "base2": 123973
+    },
+    "predicted_saved": 26090.916666666664,
+    "predicted": -0.004291739638789873,
+    "objects": {
+      "base1": 2280.1,
+      "head1": 2281.15,
+      "head2": 2281.3,
+      "base2": 2276.0
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "writebook-interp-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET book",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 368.0,
+    "whole": {
+      "base": 29476652.975,
+      "head": 29378116.85,
+      "change": -0.0033428532433302793,
+      "aa": 0.0007710390327992195,
+      "runs": {
+        "base1": 29465289,
+        "head1": 29383827,
+        "head2": 29372407,
+        "base2": 29488017
+      }
+    },
+    "outside": {
+      "base": 29059167.0,
+      "head": 28971365.525,
+      "change": -0.0030214725356718652,
+      "aa": 0.0005582575715263965,
+      "runs": {
+        "base1": 29051056,
+        "head1": 28977434,
+        "head2": 28965298,
+        "base2": 29067278
+      }
+    },
+    "malloc": {
+      "base1": 414233,
+      "head1": 406393,
+      "head2": 407110,
+      "base2": 420739
+    },
+    "predicted_saved": 85774.66666666666,
+    "predicted": -0.002909918800462679,
+    "objects": {
+      "base1": 5722.75,
+      "head1": 5728.95,
+      "head2": 5726.05,
+      "base2": 5727.45
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-interp-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET leaf",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 348.0,
+    "whole": {
+      "base": 40558236.375,
+      "head": 40472386.65,
+      "change": -0.0021167026151294177,
+      "aa": 0.00038967309085045026,
+      "runs": {
+        "base1": 40562070,
+        "head1": 40480272,
+        "head2": 40464501,
+        "base2": 40554403
+      }
+    },
+    "outside": {
+      "base": 39922228.55,
+      "head": 39833452.875,
+      "change": -0.002223715414303884,
+      "aa": 0.00035184622442801475,
+      "runs": {
+        "base1": 39922658,
+        "head1": 39840461,
+        "head2": 39826445,
+        "base2": 39921799
+      }
+    },
+    "malloc": {
+      "base1": 639412,
+      "head1": 639812,
+      "head2": 638056,
+      "base2": 632604
+    },
+    "predicted_saved": 81113.0,
+    "predicted": -0.001999914376207883,
+    "objects": {
+      "base1": 7878.1,
+      "head1": 7879.6,
+      "head2": 7878.5,
+      "base2": 7875.9
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-interp-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET books",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 274.0,
+    "whole": {
+      "base": 18782324.174999997,
+      "head": 18726996.25,
+      "change": -0.0029457443330490607,
+      "aa": 0.0009177272119998827,
+      "runs": {
+        "base1": 18773706,
+        "head1": 18722771,
+        "head2": 18731221,
+        "base2": 18790943
+      }
+    },
+    "outside": {
+      "base": 18490979.35,
+      "head": 18432386.675,
+      "change": -0.003168716696446916,
+      "aa": 0.0007492193754464792,
+      "runs": {
+        "base1": 18484052,
+        "head1": 18429794,
+        "head2": 18434979,
+        "base2": 18497906
+      }
+    },
+    "malloc": {
+      "base1": 289653,
+      "head1": 292977,
+      "head2": 296242,
+      "base2": 293036
+    },
+    "predicted_saved": 63864.83333333333,
+    "predicted": -0.0034002625414345632,
+    "objects": {
+      "base1": 4414.5,
+      "head1": 4417.85,
+      "head2": 4422.0,
+      "base2": 4418.4
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-interp-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "POST search",
+    "mode": "interpreter",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 270.0,
+    "whole": {
+      "base": 19877161.925,
+      "head": 19810454.575000003,
+      "change": -0.003355979603712811,
+      "aa": 0.000612675493913601,
+      "runs": {
+        "base1": 19883251,
+        "head1": 19809672,
+        "head2": 19811237,
+        "base2": 19871073
+      }
+    },
+    "outside": {
+      "base": 19521660.725,
+      "head": 19451495.525000002,
+      "change": -0.003594222898779531,
+      "aa": 0.000579861014872826,
+      "runs": {
+        "base1": 19527321,
+        "head1": 19449155,
+        "head2": 19453836,
+        "base2": 19516001
+      }
+    },
+    "malloc": {
+      "base1": 355930,
+      "head1": 360517,
+      "head2": 357401,
+      "base2": 355072
+    },
+    "predicted_saved": 62932.49999999999,
+    "predicted": -0.003166070701514396,
+    "objects": {
+      "base1": 4641.25,
+      "head1": 4637.0,
+      "head2": 4639.35,
+      "base2": 4636.4
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-yjit-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET book",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 368.0,
+    "whole": {
+      "base": 18640082.025,
+      "head": 18612448.95,
+      "change": -0.0014824545816342072,
+      "aa": 0.0005520442445586415,
+      "runs": {
+        "base1": 18645227,
+        "head1": 18614339,
+        "head2": 18610559,
+        "base2": 18634937
+      }
+    },
+    "outside": {
+      "base": 18203135.45,
+      "head": 18169291.674999997,
+      "change": -0.0018592277738614937,
+      "aa": 0.00040043650831609787,
+      "runs": {
+        "base1": 18206780,
+        "head1": 18168938,
+        "head2": 18169645,
+        "base2": 18199491
+      }
+    },
+    "malloc": {
+      "base1": 438447,
+      "head1": 445401,
+      "head2": 440914,
+      "base2": 435446
+    },
+    "predicted_saved": 20669.333333333336,
+    "predicted": -0.0011088649344789209,
+    "objects": {
+      "base1": 5764.1,
+      "head1": 5759.25,
+      "head2": 5760.2,
+      "base2": 5761.85
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-yjit-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET leaf",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 348.0,
+    "whole": {
+      "base": 22993894.925,
+      "head": 22959819.25,
+      "change": -0.0014819444513922697,
+      "aa": 0.0008725460676263817,
+      "runs": {
+        "base1": 22998703,
+        "head1": 22969836,
+        "head2": 22949803,
+        "base2": 22989087
+      }
+    },
+    "outside": {
+      "base": 22348811.325000003,
+      "head": 22321171.325,
+      "change": -0.0012367548142967477,
+      "aa": 0.0006511912328741163,
+      "runs": {
+        "base1": 22356088,
+        "head1": 22326384,
+        "head2": 22315959,
+        "base2": 22341535
+      }
+    },
+    "malloc": {
+      "base1": 642615,
+      "head1": 643452,
+      "head2": 633844,
+      "base2": 647552
+    },
+    "predicted_saved": 19546.0,
+    "predicted": -0.0008500517230227362,
+    "objects": {
+      "base1": 7944.85,
+      "head1": 7942.5,
+      "head2": 7939.1,
+      "base2": 7940.75
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "writebook-yjit-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET books",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 274.0,
+    "whole": {
+      "base": 12037719.575,
+      "head": 12021751.975,
+      "change": -0.0013264638622385583,
+      "aa": 0.0017033914892425654,
+      "runs": {
+        "base1": 12032341,
+        "head1": 12031991,
+        "head2": 12011513,
+        "base2": 12043098
+      }
+    },
+    "outside": {
+      "base": 11728944.774999999,
+      "head": 11710777.575,
+      "change": -0.0015489202437649618,
+      "aa": 0.0002848700676479841,
+      "runs": {
+        "base1": 11730417,
+        "head1": 11709110,
+        "head2": 11712446,
+        "base2": 11727473
+      }
+    },
+    "malloc": {
+      "base1": 301925,
+      "head1": 322881,
+      "head2": 299068,
+      "base2": 315625
+    },
+    "predicted_saved": 15389.666666666668,
+    "predicted": -0.0012784536614915013,
+    "objects": {
+      "base1": 4435.4,
+      "head1": 4434.1,
+      "head2": 4433.6,
+      "base2": 4433.15
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-yjit-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "POST search",
+    "mode": "yjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 270.0,
+    "whole": {
+      "base": 12612298.75,
+      "head": 12604675.25,
+      "change": -0.000604449684479591,
+      "aa": 0.001989817230713659,
+      "runs": {
+        "base1": 12622000,
+        "head1": 12617216,
+        "head2": 12592135,
+        "base2": 12602597
+      }
+    },
+    "outside": {
+      "base": 12240750.625,
+      "head": 12214198.85,
+      "change": -0.0021691296402830407,
+      "aa": 0.0011535771320395239,
+      "runs": {
+        "base1": 12247811,
+        "head1": 12213725,
+        "head2": 12214673,
+        "base2": 12233690
+      }
+    },
+    "malloc": {
+      "base1": 374189,
+      "head1": 403491,
+      "head2": 377462,
+      "base2": 368907
+    },
+    "predicted_saved": 15165.000000000002,
+    "predicted": -0.0012023977785968639,
+    "objects": {
+      "base1": 4662.3,
+      "head1": 4656.1,
+      "head2": 4656.0,
+      "base2": 4656.8
+    },
+    "flat": true,
+    "claim": false,
+    "claim_outside": false
+  },
+  {
+    "dir": "writebook-zjit-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET book",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 368.0,
+    "whole": {
+      "base": 25242035.35,
+      "head": 25080344.525,
+      "change": -0.0064056175644331415,
+      "aa": 0.0006511094767347797,
+      "runs": {
+        "base1": 25243338,
+        "head1": 25088510,
+        "head2": 25072180,
+        "base2": 25240732
+      }
+    },
+    "outside": {
+      "base": 24799374.825,
+      "head": 24639020.55,
+      "change": -0.006466061186282235,
+      "aa": 0.0002875899110491798,
+      "runs": {
+        "base1": 24795809,
+        "head1": 24640928,
+        "head2": 24637113,
+        "base2": 24802941
+      }
+    },
+    "malloc": {
+      "base1": 447529,
+      "head1": 447582,
+      "head2": 435066,
+      "base2": 437792
+    },
+    "predicted_saved": 144087.3333333333,
+    "predicted": -0.005708229599374732,
+    "objects": {
+      "base1": 5727.6,
+      "head1": 5726.85,
+      "head2": 5725.3,
+      "base2": 5733.65
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-zjit-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET leaf",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 348.0,
+    "whole": {
+      "base": 34494592.275,
+      "head": 34357738.575,
+      "change": -0.003967395785083094,
+      "aa": 0.0004375743849838846,
+      "runs": {
+        "base1": 34502139,
+        "head1": 34359884,
+        "head2": 34355593,
+        "base2": 34487045
+      }
+    },
+    "outside": {
+      "base": 33835276.4,
+      "head": 33704755.099999994,
+      "change": -0.003857550872556348,
+      "aa": 0.00010028586614421687,
+      "runs": {
+        "base1": 33836973,
+        "head1": 33705172,
+        "head2": 33704338,
+        "base2": 33833580
+      }
+    },
+    "malloc": {
+      "base1": 665166,
+      "head1": 654712,
+      "head2": 651255,
+      "base2": 653466
+    },
+    "predicted_saved": 136256.5,
+    "predicted": -0.0039500829264403885,
+    "objects": {
+      "base1": 7878.8,
+      "head1": 7883.8,
+      "head2": 7884.25,
+      "base2": 7880.3
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-zjit-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "GET books",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 274.0,
+    "whole": {
+      "base": 16001161.65,
+      "head": 15903949.85,
+      "change": -0.006075296414495002,
+      "aa": 0.0011077122454583193,
+      "runs": {
+        "base1": 16002175,
+        "head1": 15895141,
+        "head2": 15912758,
+        "base2": 16000148
+      }
+    },
+    "outside": {
+      "base": 15694863.625,
+      "head": 15584769.725,
+      "change": -0.007014645213268,
+      "aa": 0.00027807597266247066,
+      "runs": {
+        "base1": 15693434,
+        "head1": 15582603,
+        "head2": 15586937,
+        "base2": 15696293
+      }
+    },
+    "malloc": {
+      "base1": 308741,
+      "head1": 312539,
+      "head2": 325822,
+      "base2": 303855
+    },
+    "predicted_saved": 107282.41666666666,
+    "predicted": -0.006704664262089163,
+    "objects": {
+      "base1": 4420.55,
+      "head1": 4419.05,
+      "head2": 4421.05,
+      "base2": 4421.2
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-zjit-4.0.10-zjit",
+    "app": "writebook",
+    "workload": "POST search",
+    "mode": "zjit",
+    "ruby": "4.0.10-zjit",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 270.0,
+    "whole": {
+      "base": 16979126.425,
+      "head": 16870730.325,
+      "change": -0.006384079915937257,
+      "aa": 0.0006366203355218412,
+      "runs": {
+        "base1": 16981458,
+        "head1": 16876100,
+        "head2": 16865360,
+        "base2": 16976795
+      }
+    },
+    "outside": {
+      "base": 16629536.05,
+      "head": 16517312.099999998,
+      "change": -0.0067484714944890944,
+      "aa": 0.000621899007405668,
+      "runs": {
+        "base1": 16630383,
+        "head1": 16522448,
+        "head2": 16512176,
+        "base2": 16628689
+      }
+    },
+    "malloc": {
+      "base1": 351074,
+      "head1": 353652,
+      "head2": 353184,
+      "base2": 348106
+    },
+    "predicted_saved": 105716.24999999999,
+    "predicted": -0.006226247885423822,
+    "objects": {
+      "base1": 4639.5,
+      "head1": 4639.35,
+      "head2": 4636.95,
+      "base2": 4640.45
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-zjit-master-0d399335b7",
+    "app": "writebook",
+    "workload": "GET book",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 368.0,
+    "whole": {
+      "base": 19492658.9,
+      "head": 19364535.15,
+      "change": -0.006572923204437697,
+      "aa": 0.0008986737799384891,
+      "runs": {
+        "base1": 19493375,
+        "head1": 19373236,
+        "head2": 19355834,
+        "base2": 19491943
+      }
+    },
+    "outside": {
+      "base": 19195879.075000003,
+      "head": 19064268.375,
+      "change": -0.0068561955139323505,
+      "aa": 0.0009178138733584094,
+      "runs": {
+        "base1": 19202132,
+        "head1": 19073017,
+        "head2": 19055520,
+        "base2": 19189626
+      }
+    },
+    "malloc": {
+      "base1": 291243,
+      "head1": 300219,
+      "head2": 300314,
+      "base2": 302317
+    },
+    "predicted_saved": 143305.3333333333,
+    "predicted": -0.007351759145251002,
+    "objects": {
+      "base1": 5717.7,
+      "head1": 5721.15,
+      "head2": 5719.6,
+      "base2": 5716.85
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-zjit-master-0d399335b7",
+    "app": "writebook",
+    "workload": "GET leaf",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 348.0,
+    "whole": {
+      "base": 25056010.85,
+      "head": 24940869.6,
+      "change": -0.004595354411733865,
+      "aa": 0.0009178308682548903,
+      "runs": {
+        "base1": 25053275,
+        "head1": 24952315,
+        "head2": 24929424,
+        "base2": 25058746
+      }
+    },
+    "outside": {
+      "base": 24566038.175,
+      "head": 24442184.85,
+      "change": -0.00504164831617171,
+      "aa": 0.0011388057234170909,
+      "runs": {
+        "base1": 24568257,
+        "head1": 24456102,
+        "head2": 24428267,
+        "base2": 24563820
+      }
+    },
+    "malloc": {
+      "base1": 485019,
+      "head1": 496213,
+      "head2": 501156,
+      "base2": 494927
+    },
+    "predicted_saved": 135517.0,
+    "predicted": -0.005408562472744938,
+    "objects": {
+      "base1": 7857.6,
+      "head1": 7862.4,
+      "head2": 7858.8,
+      "base2": 7860.45
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-zjit-master-0d399335b7",
+    "app": "writebook",
+    "workload": "GET books",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 274.0,
+    "whole": {
+      "base": 12315330.625,
+      "head": 12211745.55,
+      "change": -0.008411067323659371,
+      "aa": 0.0006658489527964671,
+      "runs": {
+        "base1": 12319431,
+        "head1": 12211929,
+        "head2": 12211562,
+        "base2": 12311231
+      }
+    },
+    "outside": {
+      "base": 12147919.350000001,
+      "head": 12037126.15,
+      "change": -0.009120343723717728,
+      "aa": 0.0017984396644845095,
+      "runs": {
+        "base1": 12158843,
+        "head1": 12037636,
+        "head2": 12036616,
+        "base2": 12136996
+      }
+    },
+    "malloc": {
+      "base1": 160588,
+      "head1": 174292,
+      "head2": 174946,
+      "base2": 174235
+    },
+    "predicted_saved": 106700.16666666666,
+    "predicted": -0.008664011541035396,
+    "objects": {
+      "base1": 4428.55,
+      "head1": 4424.0,
+      "head2": 4424.9,
+      "base2": 4424.85
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  },
+  {
+    "dir": "writebook-zjit-master-0d399335b7",
+    "app": "writebook",
+    "workload": "POST search",
+    "mode": "zjit",
+    "ruby": "master-0d399335b7",
+    "head": "a8d730f34b",
+    "sham": false,
+    "calls": 270.0,
+    "whole": {
+      "base": 13049498.85,
+      "head": 12953972.825,
+      "change": -0.007320283031405528,
+      "aa": 0.001491957677746433,
+      "runs": {
+        "base1": 13039764,
+        "head1": 12948873,
+        "head2": 12959073,
+        "base2": 13059234
+      }
+    },
+    "outside": {
+      "base": 12816626.05,
+      "head": 12714822.475000001,
+      "change": -0.007943086940575883,
+      "aa": 0.0007769711310891803,
+      "runs": {
+        "base1": 12813942,
+        "head1": 12709883,
+        "head2": 12719762,
+        "base2": 12819310
+      }
+    },
+    "malloc": {
+      "base1": 225822,
+      "head1": 238990,
+      "head2": 239311,
+      "base2": 239924
+    },
+    "predicted_saved": 105142.49999999999,
+    "predicted": -0.008057205966955581,
+    "objects": {
+      "base1": 4649.7,
+      "head1": 4647.7,
+      "head2": 4652.4,
+      "base2": 4650.95
+    },
+    "flat": true,
+    "claim": true,
+    "claim_outside": true
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "app": "redprints-cfp",
+  "mode": "yjit",
+  "sha": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "pid": 466968,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET proposals",
+      "n": 20,
+      "seam_dump": 3,
+      "window_dump": 4,
+      "objects_per_request": 1994.2,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3883,
+        "compiled_block_count": 62287,
+        "invalidation_count": 1689
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3883,
+        "compiled_block_count": 62287,
+        "invalidation_count": 1689
+      },
+      "rejected": [
+        {
+          "seam_dump": 1,
+          "window_dump": 2,
+          "objects_per_request": 1989.05,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3883,
+            "compiled_block_count": 62282,
+            "invalidation_count": 1689
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3883,
+            "compiled_block_count": 62287,
+            "invalidation_count": 1689
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET proposal",
+      "n": 20,
+      "seam_dump": 7,
+      "window_dump": 8,
+      "objects_per_request": 2334.95,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4121,
+        "compiled_block_count": 67641,
+        "invalidation_count": 1699
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4121,
+        "compiled_block_count": 67641,
+        "invalidation_count": 1699
+      },
+      "rejected": [
+        {
+          "seam_dump": 5,
+          "window_dump": 6,
+          "objects_per_request": 2337.85,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 4120,
+            "compiled_block_count": 67632,
+            "invalidation_count": 1699
+          },
+          "counters_after": {
+            "compiled_iseq_count": 4121,
+            "compiled_block_count": 67641,
+            "invalidation_count": 1699
+          }
+        }
+      ]
+    }
+  ]
+}

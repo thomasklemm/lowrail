@@ -1,0 +1,89 @@
+{
+  "app": "blog",
+  "mode": "zjit",
+  "sha": "ceb68fe09edfb29b2b065d7ef60cc5c2a45af5fd",
+  "pid": 480049,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET article",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 2004.65,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3441,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 115549761
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3441,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 115549761
+      },
+      "rejected": []
+    },
+    {
+      "workload": "GET articles",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 2155.95,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3733,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 115549761
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3733,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 115549761
+      },
+      "rejected": [
+        {
+          "seam_dump": 3,
+          "window_dump": 4,
+          "objects_per_request": 2161.0,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3731,
+            "failed_iseq_count": 0,
+            "invalidation_time_ns": 115549761
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3733,
+            "failed_iseq_count": 0,
+            "invalidation_time_ns": 115549761
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET article.json",
+      "n": 20,
+      "seam_dump": 7,
+      "window_dump": 8,
+      "objects_per_request": 724.25,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3818,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 115549761
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3818,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 115549761
+      },
+      "rejected": []
+    }
+  ]
+}

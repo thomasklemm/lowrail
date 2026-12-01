@@ -1,0 +1,159 @@
+{
+  "app": "writebook",
+  "mode": "zjit",
+  "sha": "a8d730f34b0c3ea1321034cb8710c9a883e25734",
+  "pid": 471097,
+  "ruby": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": true,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET book",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 7981.15,
+      "warm_windows": 26,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 5646,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 110474,
+        "invalidation_time_ns": 147680901
+      },
+      "counters_after": {
+        "compiled_iseq_count": 5646,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 110474,
+        "invalidation_time_ns": 147680901
+      },
+      "rejected": []
+    },
+    {
+      "workload": "GET leaf",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 7860.85,
+      "warm_windows": 24,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 5980,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 118679,
+        "invalidation_time_ns": 147680901
+      },
+      "counters_after": {
+        "compiled_iseq_count": 5980,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 118679,
+        "invalidation_time_ns": 147680901
+      },
+      "rejected": [
+        {
+          "seam_dump": 3,
+          "window_dump": 4,
+          "objects_per_request": 7860.1,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 5978,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 118662,
+            "invalidation_time_ns": 147680901
+          },
+          "counters_after": {
+            "compiled_iseq_count": 5979,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 118666,
+            "invalidation_time_ns": 147680901
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET books",
+      "n": 20,
+      "seam_dump": 9,
+      "window_dump": 10,
+      "objects_per_request": 4472.0,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 6175,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 124011,
+        "invalidation_time_ns": 147680901
+      },
+      "counters_after": {
+        "compiled_iseq_count": 6175,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 124011,
+        "invalidation_time_ns": 147680901
+      },
+      "rejected": [
+        {
+          "seam_dump": 7,
+          "window_dump": 8,
+          "objects_per_request": 4747.55,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 6169,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 123876,
+            "invalidation_time_ns": 147680901
+          },
+          "counters_after": {
+            "compiled_iseq_count": 6174,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 124009,
+            "invalidation_time_ns": 147680901
+          }
+        }
+      ]
+    },
+    {
+      "workload": "POST search",
+      "n": 20,
+      "seam_dump": 13,
+      "window_dump": 14,
+      "objects_per_request": 4651.9,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 6321,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 128195,
+        "invalidation_time_ns": 147680901
+      },
+      "counters_after": {
+        "compiled_iseq_count": 6321,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 128195,
+        "invalidation_time_ns": 147680901
+      },
+      "rejected": [
+        {
+          "seam_dump": 11,
+          "window_dump": 12,
+          "objects_per_request": 4654.05,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 6319,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 128169,
+            "invalidation_time_ns": 147680901
+          },
+          "counters_after": {
+            "compiled_iseq_count": 6321,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 128195,
+            "invalidation_time_ns": 147680901
+          }
+        }
+      ]
+    }
+  ]
+}

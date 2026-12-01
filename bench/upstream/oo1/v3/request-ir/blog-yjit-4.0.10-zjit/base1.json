@@ -1,0 +1,106 @@
+{
+  "app": "blog",
+  "mode": "yjit",
+  "sha": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "pid": 466933,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET article",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 2014.6,
+      "warm_windows": 26,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3374,
+        "compiled_block_count": 52380,
+        "invalidation_count": 1290
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3374,
+        "compiled_block_count": 52380,
+        "invalidation_count": 1290
+      },
+      "rejected": [
+        {
+          "seam_dump": 1,
+          "window_dump": 2,
+          "objects_per_request": 2017.4,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3374,
+            "compiled_block_count": 52374,
+            "invalidation_count": 1290
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3374,
+            "compiled_block_count": 52379,
+            "invalidation_count": 1290
+          }
+        },
+        {
+          "seam_dump": 3,
+          "window_dump": 4,
+          "objects_per_request": 2020.85,
+          "warm_windows": 23,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 3374,
+            "compiled_block_count": 52379,
+            "invalidation_count": 1290
+          },
+          "counters_after": {
+            "compiled_iseq_count": 3374,
+            "compiled_block_count": 52380,
+            "invalidation_count": 1290
+          }
+        }
+      ]
+    },
+    {
+      "workload": "GET articles",
+      "n": 20,
+      "seam_dump": 7,
+      "window_dump": 8,
+      "objects_per_request": 2177.95,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3698,
+        "compiled_block_count": 57875,
+        "invalidation_count": 1297
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3698,
+        "compiled_block_count": 57875,
+        "invalidation_count": 1297
+      },
+      "rejected": []
+    },
+    {
+      "workload": "GET article.json",
+      "n": 20,
+      "seam_dump": 9,
+      "window_dump": 10,
+      "objects_per_request": 726.25,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 3788,
+        "compiled_block_count": 59426,
+        "invalidation_count": 1306
+      },
+      "counters_after": {
+        "compiled_iseq_count": 3788,
+        "compiled_block_count": 59426,
+        "invalidation_count": 1306
+      },
+      "rejected": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "app": "blog",
+  "mode": "zjit",
+  "sha": "a8d730f34b0c3ea1321034cb8710c9a883e25734",
+  "pid": 466382,
+  "ruby": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": true,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET article.json",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 728.75,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 2758,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 55113,
+        "invalidation_time_ns": 125300937
+      },
+      "counters_after": {
+        "compiled_iseq_count": 2758,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 55113,
+        "invalidation_time_ns": 125300937
+      },
+      "rejected": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "app": "campfire",
+  "mode": "zjit",
+  "sha": "a8d730f34b0c3ea1321034cb8710c9a883e25734",
+  "pid": 477420,
+  "ruby": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": true,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "POST bot message (201)",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 11132.55,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 5951,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 116901,
+        "invalidation_time_ns": 220365725
+      },
+      "counters_after": {
+        "compiled_iseq_count": 5951,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 116901,
+        "invalidation_time_ns": 220365725
+      },
+      "rejected": []
+    }
+  ]
+}

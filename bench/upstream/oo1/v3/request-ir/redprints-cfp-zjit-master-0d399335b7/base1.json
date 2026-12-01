@@ -1,0 +1,94 @@
+{
+  "app": "redprints-cfp",
+  "mode": "zjit",
+  "sha": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "pid": 466961,
+  "ruby": "ruby 4.1.0dev (2026-11-27T16:40:23Z HEAD 0d399335b7) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET proposals",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 1947.0,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4399,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 85634,
+        "invalidation_time_ns": 184655065
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4399,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 85634,
+        "invalidation_time_ns": 184655065
+      },
+      "rejected": []
+    },
+    {
+      "workload": "GET proposal",
+      "n": 20,
+      "seam_dump": 7,
+      "window_dump": 8,
+      "objects_per_request": 2280.1,
+      "warm_windows": 26,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4904,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 95392,
+        "invalidation_time_ns": 184655065
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4904,
+        "failed_iseq_count": 0,
+        "compiled_side_exit_count": 95392,
+        "invalidation_time_ns": 184655065
+      },
+      "rejected": [
+        {
+          "seam_dump": 3,
+          "window_dump": 4,
+          "objects_per_request": 2282.85,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 4899,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 95344,
+            "invalidation_time_ns": 184655065
+          },
+          "counters_after": {
+            "compiled_iseq_count": 4900,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 95348,
+            "invalidation_time_ns": 184655065
+          }
+        },
+        {
+          "seam_dump": 5,
+          "window_dump": 6,
+          "objects_per_request": 2284.7,
+          "warm_windows": 23,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 4900,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 95348,
+            "invalidation_time_ns": 184655065
+          },
+          "counters_after": {
+            "compiled_iseq_count": 4904,
+            "failed_iseq_count": 0,
+            "compiled_side_exit_count": 95392,
+            "invalidation_time_ns": 184655065
+          }
+        }
+      ]
+    }
+  ]
+}

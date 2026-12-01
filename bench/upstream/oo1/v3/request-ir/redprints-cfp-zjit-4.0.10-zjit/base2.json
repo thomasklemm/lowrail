@@ -1,0 +1,69 @@
+{
+  "app": "redprints-cfp",
+  "mode": "zjit",
+  "sha": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "pid": 470776,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +ZJIT +PRISM [x86_64-linux]",
+  "get_public": false,
+  "logging": "generated",
+  "results": [
+    {
+      "workload": "GET proposals",
+      "n": 20,
+      "seam_dump": 1,
+      "window_dump": 2,
+      "objects_per_request": 1980.8,
+      "warm_windows": 20,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4233,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 152742952
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4233,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 152742952
+      },
+      "rejected": []
+    },
+    {
+      "workload": "GET proposal",
+      "n": 20,
+      "seam_dump": 5,
+      "window_dump": 6,
+      "objects_per_request": 2318.3,
+      "warm_windows": 23,
+      "gate": "pass",
+      "counters_before": {
+        "compiled_iseq_count": 4410,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 152742952
+      },
+      "counters_after": {
+        "compiled_iseq_count": 4410,
+        "failed_iseq_count": 0,
+        "invalidation_time_ns": 152742952
+      },
+      "rejected": [
+        {
+          "seam_dump": 3,
+          "window_dump": 4,
+          "objects_per_request": 2316.7,
+          "warm_windows": 20,
+          "gate": "fail",
+          "counters_before": {
+            "compiled_iseq_count": 4409,
+            "failed_iseq_count": 0,
+            "invalidation_time_ns": 152742952
+          },
+          "counters_after": {
+            "compiled_iseq_count": 4410,
+            "failed_iseq_count": 0,
+            "invalidation_time_ns": 152742952
+          }
+        }
+      ]
+    }
+  ]
+}
