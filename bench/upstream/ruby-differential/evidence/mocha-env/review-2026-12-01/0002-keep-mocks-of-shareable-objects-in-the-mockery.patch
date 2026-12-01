@@ -1,0 +1,128 @@
+From 288f24aa1fa253b5dd633510502f7315eb5c8c04 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Tue, 1 Dec 2026 14:06:44 +0000
+Subject: [PATCH] Keep mocks of shareable objects in the Mockery
+
+Store them in the current Mockery instead of a constant on ObjectMethods,
+so they are cleared with the Mockery's other mocks on teardown, and build
+them in one place.
+
+Only non-module objects take this path: classes and modules are shareable
+too, but they still allow instance variables, so they keep using @mocha.
+The new unit test uses a frozen shareable object, which can't hold @mocha.
+---
+ lib/mocha/mockery.rb             | 15 +++++++++++++++
+ lib/mocha/object_methods.rb      | 12 +++---------
+ test/unit/object_methods_test.rb | 11 +++++++++++
+ 3 files changed, 29 insertions(+), 9 deletions(-)
+
+diff --git a/lib/mocha/mockery.rb b/lib/mocha/mockery.rb
+index 859a45ef..68c9de7f 100644
+--- a/lib/mocha/mockery.rb
++++ b/lib/mocha/mockery.rb
+@@ -83,6 +83,16 @@ module Mocha
+       add_mock(Mock.new(self, @assertion_counter, ImpersonatingName.new(object), ObjectReceiver.new(object)))
+     end
+ 
++    def mock_impersonating_shareable(object, instantiate: true)
++      return shareable_mocks[object] unless instantiate
++
++      shareable_mocks[object] ||= mock_impersonating(object)
++    end
++
++    def reset_mock_impersonating_shareable(object)
++      shareable_mocks.delete(object)
++    end
++
+     def mock_impersonating_any_instance_of(klass)
+       add_mock(Mock.new(self, @assertion_counter, ImpersonatingAnyInstanceName.new(klass), AnyInstanceReceiver.new(klass)))
+     end
+@@ -173,6 +183,10 @@ module Mocha
+       expectations.select(&:verified?)
+     end
+ 
++    def shareable_mocks
++      @shareable_mocks ||= {}.compare_by_identity
++    end
++
+     def add_mock(mock)
+       mocks << mock
+       mock
+@@ -187,6 +201,7 @@ module Mocha
+       @stubba = nil
+       @mocks = nil
+       @state_machines = nil
++      @shareable_mocks = nil
+     end
+   end
+ end
+diff --git a/lib/mocha/object_methods.rb b/lib/mocha/object_methods.rb
+index 6ed5be5b..ef369e24 100644
+--- a/lib/mocha/object_methods.rb
++++ b/lib/mocha/object_methods.rb
+@@ -20,15 +20,10 @@ module Mocha
+       alias_method :_method, :method
+     end
+ 
+-    # @private
+-    SHAREABLE_MOCKS = {}.compare_by_identity
+-
+     # @private
+     def mocha(instantiate: true)
+-      if mocha_shareable? && instantiate
+-        SHAREABLE_MOCKS[self] ||= Mocha::Mockery.instance.mock_impersonating(self)
+-      elsif mocha_shareable?
+-        SHAREABLE_MOCKS[self]
++      if mocha_shareable?
++        Mocha::Mockery.instance.mock_impersonating_shareable(self, instantiate: instantiate)
+       elsif instantiate
+         @mocha ||= Mocha::Mockery.instance.mock_impersonating(self)
+       else
+@@ -39,14 +34,13 @@ module Mocha
+     # @private
+     def reset_mocha
+       if mocha_shareable?
+-        SHAREABLE_MOCKS.delete(self)
++        Mocha::Mockery.instance.reset_mock_impersonating_shareable(self)
+       else
+         @mocha = nil
+       end
+     end
+ 
+     # @private
+-    # Classes and modules can still have instance variables when shareable.
+     def mocha_shareable?
+       !(Module === self) && defined?(Ractor) && Ractor.shareable?(self)
+     end
+diff --git a/test/unit/object_methods_test.rb b/test/unit/object_methods_test.rb
+index c3a8576d..feb5b492 100644
+--- a/test/unit/object_methods_test.rb
++++ b/test/unit/object_methods_test.rb
+@@ -1,6 +1,7 @@
+ # frozen_string_literal: true
+ 
+ require File.expand_path('../../test_helper', __FILE__)
++require 'mocha/ruby_version'
+ require 'mocha/object_methods'
+ require 'mocha/mockery'
+ require 'mocha/mock'
+@@ -46,6 +47,16 @@ class ObjectMethodsTest < Mocha::TestCase
+     assert_nil @object.reset_mocha
+   end
+ 
++  if Mocha::RUBY_V30_PLUS
++    def test_should_build_and_reset_mocha_for_frozen_shareable_object
++      object = Ractor.make_shareable(Object.new.extend(Mocha::ObjectMethods))
++      mocha = object.mocha
++      assert_same mocha, object.mocha(instantiate: false)
++      object.reset_mocha
++      assert_nil object.mocha(instantiate: false)
++    end
++  end
++
+   def test_should_use_stubba_instance_method_for_object
+     assert_equal Mocha::InstanceMethod, @object.stubba_method
+   end
+-- 
+2.55.0
+

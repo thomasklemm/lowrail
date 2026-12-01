@@ -6,7 +6,7 @@ kind: fix
 area: lib/mocha/object_methods.rb (ObjectMethods#mocha, #reset_mocha)
 reviewer: floehopper
 branch: thomasklemm/stub-shareable-env
-head: "a3134958dc38c52d9c498a09d9bcd269184ee1dd"
+head: "288f24aa1fa253b5dd633510502f7315eb5c8c04"
 base: main
 built_on: "99da677165"
 tracker: []
@@ -30,7 +30,7 @@ passes:
   - {reviewer: thermos-sol, orb: T-01a21cf2-b2b4-7269-8728-97b2f75358db, head: "a3134958dc38c52d9c498a09d9bcd269184ee1dd", date: 2026-11-27, verdict: approve, open: "None. Independently git-am applied final tree 2f051289ea90da14cc4cb7dab06aea82f8dc3230. Explicit create/read branches, one necessary why-comment and release-version link labels close all findings; body/message/comments rechecked. Final-head reruns on fresh v4.0.9 and master f3e180b5eb: rake test 457 unit/448 acceptance, all 128 isolated files and both integration suites pass on both pins; actual rake lint inspects 235 files clean. All 29 final commands pass; lifecycle/identity records match the independently validated earlier outcomes on both pins and no-Ractor Ruby 2.7.8. Probe inspect race fixed by waiting for Ractor termination before the original snapshot; original anomalous log retained and all affected probes rerun. No supported-teardown mock leak or introduced correctness/security defect found. Existing overlapping nested-Mockery failure and documented thread-safety boundary remain unchanged. Report, commands, limits and raw evidence: bench/upstream/ruby-differential/evidence/mocha-env/thermos-sol-2026-11-27.tar.gz."}
   - {reviewer: opus, orb: T-01a19978-214a-7547-8319-0117b72a0dc7, head: "a3134958dc38c52d9c498a09d9bcd269184ee1dd", date: 2026-12-01, verdict: changes, open: "reply to floehopper (no Ractors needed): passes on both backed by ruby409-mocha-repro.log; posted https://github.com/freerange/mocha/pull/809#issuecomment-7308944410"}
   - {reviewer: thomas, head: "a3134958dc38c52d9c498a09d9bcd269184ee1dd", date: 2026-12-01, verdict: approve, open: "reply posted"}
----
+  - {reviewer: opus, orb: T-01a19978-214a-7547-8319-0117b72a0dc7, head: "288f24aa1fa253b5dd633510502f7315eb5c8c04", date: 2026-12-01, verdict: nits, open: "floehopper review 6132336328: mocks of shareable objects moved into the Mockery, one mock_impersonating call per path, comment moved to the commit message plus a frozen-shareable unit test (fails on main with FrozenError). Nits adopted: dead assertion dropped, commit sentence shortened. Accepted: nested Mockeries no longer see an outer ENV stub (only mocha own acceptance tests nest). rake test green on 4.0.7 and master afadaed84c, rubocop clean"}\n  - {reviewer: thomas, head: "288f24aa1fa253b5dd633510502f7315eb5c8c04", date: 2026-12-01, verdict: approve, open: "asked to improve per the maintainer review; pushed"}\n---
 
 # Keep mocks of shareable objects such as ENV out of instance variables
 
