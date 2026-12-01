@@ -1,0 +1,93 @@
+diff --git a/vm.c b/vm.c
+index 9b5404655c..2a3893caa1 100644
+--- a/vm.c
++++ b/vm.c
+@@ -4814,6 +4814,7 @@ Init_VM(void)
+     rb_undef_alloc_func(rb_cRubyVM);
+     rb_undef_method(CLASS_OF(rb_cRubyVM), "new");
+     rb_define_singleton_method(rb_cRubyVM, "stat", vm_stat, -1);
++    rb_define_singleton_method(rb_cRubyVM, "protected_sends", vm_protected_sends, 1);
+     rb_define_singleton_method(rb_cRubyVM, "keep_script_lines", vm_keep_script_lines, 0);
+     rb_define_singleton_method(rb_cRubyVM, "keep_script_lines=", vm_keep_script_lines_set, 1);
+ 
+diff --git a/vm_insnhelper.c b/vm_insnhelper.c
+index e7b753cb04..77c8decbf0 100644
+--- a/vm_insnhelper.c
++++ b/vm_insnhelper.c
+@@ -5186,6 +5186,65 @@ vm_defined_class_for_protected_call(const rb_callable_method_entry_t *me)
+     return NIL_P(refined_class) ? defined_class : refined_class;
+ }
+ 
++/* Lowrail instrumentation: count protected sends with an explicit receiver per call site. */
++struct protected_send_site {
++    const VALUE *pc;
++    VALUE path, label, callee;
++    int line, def_type;
++    long ok, denied;
++};
++static struct protected_send_site *protected_send_sites;
++static long protected_send_nsites, protected_send_capa;
++static st_table *protected_send_index;
++static int protected_send_counting;
++
++static void
++protected_send_count(const rb_control_frame_t *cfp, const rb_callable_method_entry_t *cme, int ok)
++{
++    if (!protected_send_counting) return;
++    st_data_t idx;
++    if (!protected_send_index) protected_send_index = st_init_numtable();
++    if (!st_lookup(protected_send_index, (st_data_t)cfp->pc, &idx)) {
++        if (protected_send_nsites == protected_send_capa) {
++            protected_send_capa = protected_send_capa ? protected_send_capa * 2 : 256;
++            REALLOC_N(protected_send_sites, struct protected_send_site, protected_send_capa);
++        }
++        struct protected_send_site *s = &protected_send_sites[protected_send_nsites];
++        s->pc = cfp->pc;
++        s->path = rb_str_new_frozen(rb_iseq_path(cfp->iseq));
++        rb_gc_register_mark_object(s->path);
++        s->label = rb_str_new_frozen(ISEQ_BODY(cfp->iseq)->location.label);
++        rb_gc_register_mark_object(s->label);
++        VALUE owner = cme->owner;
++        VALUE oname = rb_mod_name(owner);
++        s->callee = rb_sprintf("%"PRIsVALUE"#%"PRIsVALUE, NIL_P(oname) ? rb_inspect(owner) : oname, rb_id2str(cme->called_id));
++        rb_gc_register_mark_object(s->callee);
++        s->line = rb_vm_get_sourceline(cfp);
++        s->def_type = cme->def->type;
++        s->ok = s->denied = 0;
++        idx = protected_send_nsites++;
++        st_insert(protected_send_index, (st_data_t)cfp->pc, idx);
++    }
++    if (ok) protected_send_sites[idx].ok++;
++    else protected_send_sites[idx].denied++;
++}
++
++/* RubyVM.protected_sends(on) -> [[path, line, label, callee, def_type, ok, denied], ...]; resets the counts */
++static VALUE
++vm_protected_sends(VALUE self, VALUE on)
++{
++    VALUE ary = rb_ary_new();
++    for (long i = 0; i < protected_send_nsites; i++) {
++        struct protected_send_site *s = &protected_send_sites[i];
++        if (s->ok == 0 && s->denied == 0) continue;
++        rb_ary_push(ary, rb_ary_new_from_args(7, s->path, INT2FIX(s->line), s->label, s->callee,
++                                              INT2FIX(s->def_type), LONG2NUM(s->ok), LONG2NUM(s->denied)));
++        s->ok = s->denied = 0;
++    }
++    protected_send_counting = RTEST(on);
++    return ary;
++}
++
+ static inline VALUE
+ vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_calling_info *calling)
+ {
+@@ -5213,7 +5272,9 @@ vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_ca
+           case METHOD_VISI_PROTECTED:
+             if (!(vm_ci_flag(ci) & (VM_CALL_OPT_SEND | VM_CALL_FCALL))) {
+                 VALUE defined_class = vm_defined_class_for_protected_call(vm_cc_cme(cc));
+-                if (!rb_obj_is_kind_of(cfp->self, defined_class)) {
++                int protected_ok = RTEST(rb_obj_is_kind_of(cfp->self, defined_class));
++                protected_send_count(cfp, vm_cc_cme(cc), protected_ok);
++                if (!protected_ok) {
+                     vm_cc_method_missing_reason_set(cc, MISSING_PROTECTED);
+                     return vm_call_method_missing(ec, cfp, calling);
+                 }

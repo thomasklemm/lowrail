@@ -1,0 +1,144 @@
+== get_prot base
+  208.0 vm_exec_core
+   90.0 vm_call_cfunc_with_frame_
+   72.0 {
+   68.0 }
+   56.0 vm_call_method
+   47.0 vm_call_cfunc_other
+   44.0 rb_obj_is_kind_of
+   41.0 vm_call_method_each_type
+   41.0 rb_hash_aref
+   36.0 CALLER_SETUP_ARG
+   29.0 ar_find_entry_hint
+   28.0 ADD_PC(INSN_ATTR(width));
+   27.0 INC_SP(INSN_ATTR(sp_inc));
+   24.0 any_hash
+   19.0 vm_call_cfunc
+   17.0 return (obj == RUBY_Qfalse) || RB_IMMEDIATE_P(obj);
+   16.0 val = *(vm_get_ep(GET_EP() level) - idx);
+   12.0 if (LIKELY(((VALUE)ci) & 0x01)) {
+   11.0 switch (cme->def->type) {
+   11.0 const struct rb_callinfo *ci = calling->cd->ci;
+   10.0 lindex_t idx = (lindex_t)GET_OPERAND(1);
+    8.0 if (UNLIKELY(RUBY_VM_INTERRUPTED_ANY(ec))) {
+    8.0 if (FIXNUM_2_P(recv obj) &&
+== get_prot proto
+  206.0 vm_exec_core
+   90.0 vm_call_cfunc_with_frame_
+   47.0 vm_call_protected
+   41.0 rb_hash_aref
+   31.0 }
+   29.0 ar_find_entry_hint
+   28.0 any_hash
+   28.0 ADD_PC(INSN_ATTR(width));
+   27.0 INC_SP(INSN_ATTR(sp_inc));
+   26.0 {
+   16.0 val = *(vm_get_ep(GET_EP() level) - idx);
+   12.0 return (obj == RUBY_Qfalse) || RB_IMMEDIATE_P(obj);
+   10.0 lindex_t idx = (lindex_t)GET_OPERAND(1);
+    8.0 vm_call_cfunc_with_frame
+    8.0 if (UNLIKELY(RUBY_VM_INTERRUPTED_ANY(ec))) {
+    8.0 if (FIXNUM_2_P(recv obj) &&
+    8.0 TOPN(0) = val;
+    7.0 struct rb_calling_info calling = {
+    7.0 matches = ~((((matches & AR_HINT_NORMALIZE_MASK) + AR_HINT_NORMALIZE_MASK) | matches) | AR_HINT_NORMALIZE_MASK);
+    6.0 val = (*cfunc->invoker)(recv argc argv cfunc->func);
+    6.0 unsigned index = AR_HINT_FIND_FIRST_ZERO_BYTE(matches);
+    6.0 struct rb_callcache cc_on_stack = *cc;
+    6.0 rb_vm_check_ints
+== iseq_prot base
+  240.0 vm_exec_core
+   87.0 vm_call_iseq_setup
+   75.0 vm_callee_setup_arg
+   63.0 }
+   63.0 {
+   56.0 vm_call_method
+   49.0 vm_call_method_each_type
+   36.0 CALLER_SETUP_ARG
+   31.0 ADD_PC(INSN_ATTR(width));
+   27.0 vm_base_ptr
+   27.0 INC_SP(INSN_ATTR(sp_inc));
+   26.0 rb_obj_is_kind_of
+   16.0 val = *(vm_get_ep(GET_EP() level) - idx);
+   16.0 if (LIKELY(((VALUE)ci) & 0x01)) {
+   12.0 rb_vm_check_ints
+   11.0 switch (cme->def->type) {
+   10.0 lindex_t idx = (lindex_t)GET_OPERAND(1);
+   10.0 const struct rb_callinfo *ci = calling->cd->ci;
+   10.0 JIT_EXEC(ec val);
+    9.0 return (unsigned int)((((VALUE)ci) >> CI_EMBED_FLAG_SHFT) & CI_EMBED_FLAG_MASK);
+    9.0 const int opt_pc = vm_callee_setup_arg(ec calling iseq cfp->sp - calling->argc param_size local_size);
+    8.0 return (obj == RUBY_Qfalse) || RB_IMMEDIATE_P(obj);
+    8.0 if (UNLIKELY(RUBY_VM_INTERRUPTED_ANY(ec))) {
+== iseq_prot proto
+  239.0 vm_exec_core
+   47.0 vm_call_protected
+   37.0 vm_call_iseq_setup_normal_0start_0params_0locals
+   31.0 ADD_PC(INSN_ATTR(width));
+   27.0 vm_base_ptr
+   27.0 INC_SP(INSN_ATTR(sp_inc));
+   16.0 val = *(vm_get_ep(GET_EP() level) - idx);
+   13.0 }
+   12.0 rb_vm_check_ints
+   11.0 JIT_EXEC(ec val);
+   10.0 lindex_t idx = (lindex_t)GET_OPERAND(1);
+    8.0 return (obj == RUBY_Qfalse) || RB_IMMEDIATE_P(obj);
+    8.0 if (UNLIKELY(RUBY_VM_INTERRUPTED_ANY(ec))) {
+    8.0 if (FIXNUM_2_P(recv obj) &&
+    8.0 VALUE val = TOPN(0);
+    8.0 TOPN(0) = val;
+    7.0 struct rb_calling_info calling = {
+    7.0 *cfp = (const struct rb_control_frame_struct) {
+    6.0 struct rb_callcache cc_on_stack = *cc;
+    6.0 if (UNLIKELY(cc_on_stack.aux_.v != cc->aux_.v || cc_on_stack.call_ != pcc->call)) {
+    6.0 VALUE recv = TOPN(1);
+    6.0 VALUE *bp = prev_cfp->sp + ISEQ_BODY(CFP_ISEQ(cfp))->local_table_size + VM_ENV_DATA_SIZE;
+    5.0 {
+== ivar_prot base
+  199.0 vm_exec_core
+   75.0 vm_call_ivar
+   65.0 vm_call_method_each_type
+   57.0 {
+   56.0 vm_call_method
+   55.0 }
+   38.0 rb_shape_get_iv_index_with_hint
+   36.0 CALLER_SETUP_ARG
+   27.0 rb_shape_find_ivar
+   26.0 rb_obj_is_kind_of
+   26.0 ADD_PC(INSN_ATTR(width));
+   24.0 INC_SP(INSN_ATTR(sp_inc));
+   16.0 val = *(vm_get_ep(GET_EP() level) - idx);
+   12.0 return (obj == RUBY_Qfalse) || RB_IMMEDIATE_P(obj);
+   11.0 switch (cme->def->type) {
+   11.0 VM_CALL_METHOD_ATTR(v
+   10.0 lindex_t idx = (lindex_t)GET_OPERAND(1);
+    9.0 if (LIKELY(((VALUE)ci) & 0x01)) {
+    8.0 if (FIXNUM_2_P(recv obj) &&
+    7.0 switch (METHOD_ENTRY_VISI(vm_cc_cme(cc))) {
+    7.0 struct rb_calling_info calling = {
+    7.0 return &rb_shape_tree.shape_list[offset];
+    7.0 if (rb_shape_get_iv_index_with_hint(shape_id id &cache.index &cache.shape_offset)) {
+== ivar_prot proto
+  197.0 vm_exec_core
+   55.0 vm_call_ivar
+   47.0 vm_call_protected
+   26.0 ADD_PC(INSN_ATTR(width));
+   24.0 INC_SP(INSN_ATTR(sp_inc));
+   18.0 }
+   16.0 val = *(vm_get_ep(GET_EP() level) - idx);
+   12.0 return (obj == RUBY_Qfalse) || RB_IMMEDIATE_P(obj);
+   10.0 lindex_t idx = (lindex_t)GET_OPERAND(1);
+    9.0 {
+    8.0 if (FIXNUM_2_P(recv obj) &&
+    7.0 struct rb_calling_info calling = {
+    7.0 TOPN(0) = val;
+    6.0 struct rb_callcache cc_on_stack = *cc;
+    6.0 rb_vm_check_ints
+    6.0 if (UNLIKELY(cc_on_stack.aux_.v != cc->aux_.v || cc_on_stack.call_ != pcc->call)) {
+    6.0 const struct rb_callcache *cc = calling->cc;
+    6.0 VALUE recv = TOPN(1);
+    5.0 val = vm_cc_call(cc)(ec GET_CFP() &calling);
+    5.0 VALUE recv = TOPN(argc);
+    4.0 return z == 1;
+    4.0 return RBOOL((SIGNED_VALUE)recv < (SIGNED_VALUE)obj);
+    4.0 obj->flags |= flags;
