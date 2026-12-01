@@ -84,3 +84,34 @@ nobody consumes (fragment events at the default config, request events at `:warn
 H2 costs no objects anywhere but keeps about three quarters of the gain and adds about 0.5% instructions to an
 unlogged request in the interpreter (the index walk), and its two-pass walk is the harder code to read. Both go to
 the full run; L is on the preview branch (`thomasklemm/rf2-preview`) since it improves on 0e133c23c1 on every row.
+
+## Uniform shape U and the preview stack (2026-12-01)
+
+The coordinator asked for the uniform variant: every non-debug handler builds its payload through
+`emit_event_lazily`. `emit_event` itself cannot become the lazy entry point without breaking it or keeping its
+cost: it is documented with `**kwargs`, and any `**kwargs` parameter allocates on every call.
+
+* **U** ([shape-U-087a3fa4de.diff](../shape-U-087a3fa4de.diff)): L plus the 27 remaining non-debug handlers
+  (Active Job 13, Action Controller 6 and the CSRF helper, Active Storage 6, Action Dispatch 1, Rails 1). Against
+  main: 8 files, +418/−324, most of it handler bodies indented by one level. Debug-only handlers (Action View
+  renders, Active Record `sql`, Active Storage `service_exist`/`url`/`mirror`, Action Mailer, unpermitted
+  parameters) keep `emit_debug_event`; `silenced?` skips them before they run.
+* **Preview stack** on `thomasklemm/rf2-preview`, head `ce073be9bc`: (1) `a6906a432f` extract
+  `consuming_subscribers`/`emit_to`, no behaviour change; (2) `05b74be967` `notify_lazily`, `emit_event_lazily`,
+  recipients Array on demand, test; (3) `3211454c16` the three Action Controller handlers (tree = L); (4)
+  `ce073be9bc` every other non-debug handler (tree = U). Each commit passes the event reporter, structured event
+  and Action Pack log subscriber tests; the head passes the full Action Pack suite (4,552 runs).
+
+Active Job, [rf2_job_info.rb](../rf2_job_info.rb) / [rf2_job_warn.rb](../rf2_job_warn.rb): one enqueue and one
+execute of a serialized job, as a worker runs it, logger at `:info` or `:warn`. Ruby 4.0.9 interpreter, Callgrind
+per operation over 500 after 1,000 warm-up, main twice as A/A, main against U ([job-runs.tar.xz](job-runs.tar.xz)):
+
+| | `:info` Ir | A/A | `:info` objects | `:warn` Ir | A/A | `:warn` objects |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| enqueue | 112,853 → 111,374 (−1.3%) | 0.04% | 66 → 65 | 89,034 → 82,338 (−7.5%) | 0.03% | 59 → 53 |
+| execute | 308,461 → 305,196 (−1.1%) | 0.24% | 166 → 164 | 260,651 → 245,556 (−5.8%) | 0.23% | 152 → 138 |
+
+At `:info` the job events are consumed, so U saves only the Hash of `emit_event`'s keyword splat per event; at
+`:warn` nobody consumes them and the payloads (job class name, adapter name, ISO 8601 timestamp, arguments) are no
+longer built. L leaves Active Job unchanged (same objects as main). One behaviour boundary U adds: an exception
+raised while building an unconsumed payload no longer happens, since the payload isn't built.
