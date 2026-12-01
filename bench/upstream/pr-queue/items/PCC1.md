@@ -18,7 +18,7 @@ risky: true
 state: held
 pr:
 evidence: ["bench/upstream/protected-calls/interp/README.md", "docs/upstream/protected-calls-2026-12-01.md"]
-note: "2026-12-01: research candidate from the protected-calls study, not opened. ruby/ruby needs Thomas to name the item and retell it (DECISIONS, Submission queue) and a ruby-bench effect for a new mechanism (Readability gate L2). Reviews: thermos-sol and opus on ba1e6a0290."
+note: "2026-12-01 (reviewers): thermos-sol (GPT-6.1 Sol, thread T-01a2307c-4ddf-7783-8764-e3630e90308b) stopped on OpenAI's cyber-safety check before reviewing; per DECISIONS (Anthropic models where OpenAI's checks stop a review) the detailed pass runs as thermos-opus (T-01a2307e-ec12-75a4-80cd-371fde75b41e), briefed as a plain correctness and maintainability review against master; an opus review runs alongside (T-01a2307c-e26b-721d-a428-592dc16a0eb3). Stays held either way. 2026-12-01: research candidate from the protected-calls study, not opened. ruby/ruby needs Thomas to name the item and retell it (DECISIONS, Submission queue) and a ruby-bench effect for a new mechanism (Readability gate L2). Reviews: thermos-sol and opus on ba1e6a0290."
 ownership: {date: 2026-12-01, checked: ["Shopify/ruby#1109 and what references it"], hits: ["tracker: Shopify/ruby#1109 (open): ZJIT: Support protected methods"]}
 passes: []
 ---
