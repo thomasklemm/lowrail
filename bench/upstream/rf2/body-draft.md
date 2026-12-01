@@ -1,3 +1,4 @@
+<!-- Draft only, never reviewed: RF2 paused by Thomas on 2026-12-01. -->
 Walk the event reporter's subscribers once per structured event
 
 Structured event handlers that skip unused payloads call `emitting?` first, and `notify` then scans the subscribers again: every filter, and `consumes?` until one consumes. A request logged at `:info` does this for both of its request events. The other handlers build their payload even when nobody consumes it, so with the logger at `:warn` every Active Job event builds one for nothing.
