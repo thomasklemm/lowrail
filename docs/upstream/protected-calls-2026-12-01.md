@@ -7,7 +7,8 @@ Can every `protected` call with an explicit receiver (`other.secret`) get cheape
 * **The hypothesis holds.** On Ruby master a protected send costs 233–293 Ir more than a public one without a JIT. The protected check (`rb_obj_is_kind_of`) is about 44 of that. The rest is the missed call-cache fast path: `vm_call_method` runs every protected call on a stack copy of the call cache, so the fast path set up for it is thrown away, and `vm_call_cacheable()` refuses the argument-setup fast paths for protected methods anyway.
 * **Census:** 105,355 protected sends with an explicit receiver in 64 workloads of census 14's 7 apps on Rails main (plus CodeTriage on 4.0.10), 0 denied. Mean per request: CASA 398, Writebook 285, Hackatime 194, CodeTriage 134, PingCRM 78, Redprints 61, Blog 50, react-starter-kit 43. `OrderedOptions#_get` (OO1's site) is 48% of them, `WhereClause#predicates` 24%. Every call site and receiver class saw exactly one caller class.
 * **Interpreter fix, PCC1** (held queue item, [`a3a8cd32b5`](https://github.com/thomasklemm/ruby/commit/a3a8cd32b5625c5a4bdf867e6dd222ef95adfb0a) on our fork, about 100 lines): a protected method's call cache keeps its fast path and remembers the class of the last caller `self` that passed. Per call without a JIT: OO1's `_get` 499 → 327 Ir, iseq method 457 → 228, `attr_reader` 378 → 174, `attr_writer` 490 → 243; master ZJIT's protected fallback falls by about 40% too. Only input slower than master: a protected zsuper, +3%. Approved by thermos-opus and opus after three rounds (they found a GC slot-reuse bug, a Ruby::Box exactness gap and an `attr_writer` slowdown, all fixed).
-* **Whole requests barely move.** With the first prototype, whole-request Callgrind is within about ±0.25% without a JIT, inside or near A/A; under master ZJIT −0.1% to −0.4% (Writebook −0.38%, A/A 0.04%; Blog −1.0%, A/A 1–3%). YJIT unchanged.
+* **Whole requests barely move.** PCC1's whole-request Callgrind is −0.26% to +0.21% without a JIT and −0.10% to −0.32% under master ZJIT on five apps (Blog −1.73%, Hackatime −1.78%, where PCC1's own A/A is 1.1% and 2.9%); master's A/A is ≤ 0.30%. YJIT unchanged. In wall time (benchmark-driver, A/A within ±4%) PCC1 makes protected calls 27–39% faster without a JIT and 29–46% under ZJIT.
+* **New correctness lead:** `zjit-headline9` raises `TypeError` (no implicit conversion of Array into Hash) at CASA's casa_case.rb:206 under ZJIT, 10 times, where master ZJIT raises it 0 times. Not minimized; nothing filed.
 * **ZJIT:** k0kubun's `zjit-headline9` compiles protected sends at the cost of public ones (our closed ruby/ruby#19483 as `4cd6ebded9`, plus his `6b111be2d6`); ruby/ruby master still falls back on all of them, and Shopify/ruby#1109 is open and unassigned. What remains after headline9 is protected `ALIAS`/`REFINED` entries, sends ZJIT leaves dynamic for other reasons, and every Ruby without a JIT: the interpreter path PCC1 covers.
 * **Recommendation:** keep PCC1 held. It is exact and large per call, but no app request moves outside A/A without a JIT, and a new VM mechanism needs a ruby-bench effect. Thomas decides whether to pursue it (next step: railsbench and lobsters with A/A). On the ZJIT side nothing is to build: the fix sits in k0kubun's headline branches. OO1 stays as it is.
 
@@ -104,7 +105,21 @@ Steady Ir per request, census 14z's Callgrind lanes, first prototype (`proto`) a
 | redprints-cfp | +0.02% (0.39; 0.07) | −0.19% (1.2; 0.91) | −0.46% |
 | Writebook | −0.03% (0.01; 0.01) | −0.38% (0.04; 0.03) | +0.04% |
 
-Hackatime's +0.24% is code layout (`vm_exec_core` grew by 880 bytes in that build; 80 in PCC1's). No cell reaches 1% outside its A/A, so no wall cohort ran. PCC1's own cells (v3) and benchmark-driver tables follow in [request/](../../bench/upstream/protected-calls/request/README.md) and [percall/](../../bench/upstream/protected-calls/percall/README.md); PCC1 sits 16–26 Ir per send above `proto` for a single caller class, which changes none of these conclusions.
+Hackatime's +0.24% is code layout (`vm_exec_core` grew by 880 bytes in that build; 80 in PCC1's). No cell reaches 1% outside its A/A, so no wall cohort ran. PCC1 (`a3a8cd32b5`) against master, same lanes, without glibc allocator internals, A/A (master; PCC1) in parentheses ([request/](../../bench/upstream/protected-calls/request/README.md)):
+
+| App | no JIT | master ZJIT |
+| --- | --- | --- |
+| Blog | −0.20% (0.78; 0.31) | −1.73% (0.30; 1.10) |
+| CASA | −0.12% (0.00; 0.02) | −0.15% (0.26; 0.23) |
+| Hackatime | +0.21% (0.04; 0.61) | −1.78% (0.16; 2.93) |
+| PingCRM | −0.13% (0.25; 0.01) | −0.10% (0.00; 0.07) |
+| react-starter-kit | +0.15% (0.29; 0.14) | −0.18% (0.23; 0.14) |
+| redprints-cfp | −0.09% (0.00; 0.17) | −0.32% (0.18; 0.06) |
+| Writebook | −0.26% (0.01; 0.02) | −0.24% (0.03; 0.17) |
+
+Hackatime's ZJIT twins for PCC1 are retries after Valgrind 3.19 crashed in its decoder; their A/A is wide. Raw PingCRM without the allocator exclusion is +0.81% (malloc_consolidate, unlink_chunk).
+
+**Wall time** (benchmark-driver, [vm_call_protected.yml](../../bench/upstream/protected-calls/vm_call_protected.yml), a1.xxlarge, CPU 2 pinned, `--repeat-count 10`, master-vs-master A/A within ±4%; [percall/](../../bench/upstream/protected-calls/percall/README.md)): PCC1 against master, protected iseq / `attr_reader` / cfunc alias +34% / +39% / +27% i/s without a JIT and +46% / +39% / +29% under ZJIT; two alternating callers +8.4% / +13.4%; public controls −4.3% to +7.6%. The first prototype made the public controls 7–19% slower in wall time with no Ir change, most likely code layout (its `vm_exec_core` grew by 880 bytes, PCC1's by 80); PCC1 doesn't show it.
 
 ### Memory and exactness
 
@@ -122,7 +137,7 @@ Probes, identical to master in the interpreter, `--yjit` and `--zjit`: ours ([pr
 
 **Master.** `zjit/src/hir.rs` leaves every protected send without FCALL dynamic (`SendNotOptimizedNeedPermission`). The dynamic send runs the interpreter's protected path plus the fallback, so it costs more than the interpreter: protected iseq 573 Ir against 30 public. Census 14's ZJIT pass: `send_fallback_send_not_optimized_need_permission` 1,310 per op summed over 7 apps ([reasons.tsv](../../bench/upstream/census14z/data/reasons.tsv)).
 
-**k0kubun's headline branches.** `zjit-headline8` (`58ce40c2ca`) carries `1ddd4e91a8` "ZJIT: Guard protected sends with the runtime caller self" (our closed ruby/ruby#19483); `zjit-headline9` (`e87bbd8780`, 99 commits on master) carries it as `4cd6ebded9` plus `6b111be2d6` "ZJIT: Guard protected sends in inlined frames with the frame's self". The guard is `IsA(self, defined_class)`, which folds when the type of `self` is known. Neither is on master, no ruby/ruby PR carries them, and Shopify/ruby#1109 is open, unassigned, no comments (2026-12-01). On h9 protected sends cost what public ones do (iseq 24 vs 1, `attr_reader` 28 vs 26, `_get` 158 vs 155; rotating callers no extra). h9 is 8–17% fewer Ir per request than master ZJIT on six apps (all its changes, not only this one); its CASA cells failed with an HTTP 500 under ZJIT that master doesn't show, a debug rerun is pending.
+**k0kubun's headline branches.** `zjit-headline8` (`58ce40c2ca`) carries `1ddd4e91a8` "ZJIT: Guard protected sends with the runtime caller self" (our closed ruby/ruby#19483); `zjit-headline9` (`e87bbd8780`, 99 commits on master) carries it as `4cd6ebded9` plus `6b111be2d6` "ZJIT: Guard protected sends in inlined frames with the frame's self". The guard is `IsA(self, defined_class)`, which folds when the type of `self` is known. Neither is on master, no ruby/ruby PR carries them, and Shopify/ruby#1109 is open, unassigned, no comments (2026-12-01). On h9 protected sends cost what public ones do (iseq 24 vs 1, `attr_reader` 28 vs 26, `_get` 158 vs 155; rotating callers no extra). h9 is 8–17% fewer Ir per request than master ZJIT on six apps (all its changes, not only this one); its CASA cells failed with an HTTP 500: under h9 ZJIT `PATCH casa case` raises `TypeError: no implicit conversion of Array into Hash` at app/models/casa_case.rb:206 (`update!(args)` inside `transaction`, `CasaCase#update_cleaning_contact_types`) 10 times, master ZJIT 0 times ([h9-casa-debug.tar.xz](../../bench/upstream/protected-calls/request/h9-casa-debug.tar.xz)). That is an interpreter/JIT divergence on k0kubun's branch, unrelated to protected sends; not minimized, nothing filed (an issue needs Thomas).
 
 **What remains after headline9:** protected entries of type `VM_METHOD_TYPE_ALIAS` (an `alias` of an included module's method) and `REFINED` stay dynamic; sends ZJIT leaves dynamic for other reasons (polymorphic, megamorphic, splats, block arguments) take the interpreter path; and every Ruby without a JIT. PCC1 covers all three. The two changes don't overlap and would be two ruby/ruby PRs (one concern per PR).
 
@@ -133,9 +148,10 @@ Probes, identical to master in the interpreter, `--yjit` and `--zjit`: ours ([pr
 * **PCC1: held, parked unless Thomas wants it.** It is exact (two approving reviews on `a3a8cd32b5`, large probes, full suites), L2, and halves the interpreter's cost per protected call, but whole requests stay inside A/A without a JIT and ruby/ruby needs a ruby-bench effect for a new VM mechanism. If Thomas wants to pursue it: railsbench and lobsters with A/A on PCC1, then he names the item.
 * **ZJIT:** nothing to build; the guard is in k0kubun's headline branches. If it hasn't reached master before 4.1, that is the item to ask about, not a new PR.
 * **Rails:** no new per-site changes. OO1 keeps its own per-call case on 4.0.x.
+* **h9 CASA divergence:** worth minimizing and bisecting on `zjit-headline9` before 4.1; reporting it upstream needs Thomas.
 
 ## Data
 
 * [bench/upstream/protected-calls/interp/](../../bench/upstream/protected-calls/interp/README.md): micros, Callgrind totals and dumps, attribution, probes (ours and the reviewers'), GC and Ractor repros, patches, per-head TSVs.
-* [bench/upstream/protected-calls/](../../bench/upstream/protected-calls/README.md): `census/` (counts per workload and site, raw), `request/` (whole-request Callgrind), `percall/` (jit2 with h9; benchmark-driver pending), `tests/`.
+* [bench/upstream/protected-calls/](../../bench/upstream/protected-calls/README.md): `census/` (counts per workload and site, raw), `request/` (whole-request Callgrind), `percall/` (jit2 with h9, benchmark-driver), `tests/`.
 * Queue item [PCC1](../../bench/upstream/pr-queue/items/PCC1.md).
