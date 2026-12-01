@@ -1,0 +1,221 @@
+diff --git a/gc.c b/gc.c
+index d09fbce821..222b716b1e 100644
+--- a/gc.c
++++ b/gc.c
+@@ -1564,6 +1564,12 @@ rb_gc_handle_weak_references(void *objspace, VALUE obj)
+                  !gc_weak_reference_alive_p(objspace, (VALUE)cc->cme_))) {
+                 vm_cc_invalidate(cc);
+             }
++            if (cc->klass != Qundef && vm_cc_protected_p(cc)) {
++                struct rb_callcache_protected *pcc = (struct rb_callcache_protected *)cc;
++                if (!gc_weak_reference_alive_p(objspace, pcc->caller_klass)) {
++                    pcc->caller_klass = 0;
++                }
++            }
+             break;
+           }
+           case imemo_subclasses: {
+diff --git a/imemo.c b/imemo.c
+index 39b8195bc5..a70d4e4f8f 100644
+--- a/imemo.c
++++ b/imemo.c
+@@ -436,6 +436,9 @@ rb_imemo_mark_and_move(const struct rb_gc_mark_ctx *ctx, VALUE obj, bool referen
+         else if (reference_updating) {
+             rb_gc_update_moved_ctx(ctx, (VALUE *)&cc->klass);
+             rb_gc_update_moved_ptr_ctx(ctx, (struct rb_callable_method_entry_struct **)&cc->cme_);
++            if (vm_cc_protected_p(cc)) {
++                rb_gc_update_moved_ctx(ctx, &((struct rb_callcache_protected *)cc)->caller_klass);
++            }
+ 
+             RUBY_ASSERT(RB_TYPE_P(cc->klass, T_CLASS) || RB_TYPE_P(cc->klass, T_ICLASS));
+             RUBY_ASSERT(IMEMO_TYPE_P((VALUE)cc->cme_, imemo_ment));
+diff --git a/test/ruby/test_module.rb b/test/ruby/test_module.rb
+index adf02204e4..81eeb54e75 100644
+--- a/test/ruby/test_module.rb
++++ b/test/ruby/test_module.rb
+@@ -2089,6 +2089,25 @@ def foo
+     end
+   end
+ 
++  def test_protected_method_called_from_different_caller_classes
++    mod = Module.new do
++      def call_protected(other) = [other.secret, other.value]
++    end
++    owner = Class.new do
++      include mod
++      def initialize = @value = :value
++      protected def secret = :secret
++      protected attr_reader :value
++    end
++    allowed = [owner.new, Class.new(owner).new, Class.new(owner).new]
++    denied = Class.new { include mod }.new
++    receiver = owner.new
++    6.times do |i|
++      assert_equal([:secret, :value], allowed[i % 3].call_protected(receiver))
++      assert_raise(NoMethodError) { denied.call_protected(receiver) }
++    end
++  end
++
+   def test_uninitialized_toplevel_constant
+     bug3123 = '[ruby-dev:40951]'
+     e = assert_raise(NameError) {eval("Bug3123", TOPLEVEL_BINDING)}
+diff --git a/vm_callinfo.h b/vm_callinfo.h
+index 5145304519..f09de590ce 100644
+--- a/vm_callinfo.h
++++ b/vm_callinfo.h
+@@ -9,6 +9,7 @@
+  */
+ 
+ #include "debug_counter.h"
++#include "internal/box.h"
+ #include "internal/class.h"
+ #include "shape.h"
+ 
+@@ -319,6 +320,16 @@ struct rb_callcache {
+ #define VM_CALLCACHE_UNMARKABLE IMEMO_FL_USER4
+ #define VM_CALLCACHE_ON_STACK   IMEMO_FL_USER5
+ #define VM_CALLCACHE_INVALID_SUPER IMEMO_FL_USER6
++#define VM_CALLCACHE_PROTECTED  FL_USER12
++/* On a stack copy that passed the protected check, so it may set up a fast path */
++#define VM_CALLCACHE_PROTECTED_PASSED FL_USER13
++
++/* call_ is vm_call_protected, which checks the caller before running call */
++struct rb_callcache_protected {
++    struct rb_callcache cc;
++    VALUE caller_klass; // Weak. A class that passed keeps passing: ancestors only grow.
++    vm_call_handler call;
++};
+ 
+ enum vm_cc_type {
+     cc_type_normal, // chained from ccs
+@@ -352,7 +363,16 @@ vm_cc_new(VALUE klass,
+           enum vm_cc_type type)
+ {
+     cc_check_class(klass);
+-    struct rb_callcache *cc = SHAREABLE_IMEMO_NEW(struct rb_callcache, imemo_callcache, klass);
++    struct rb_callcache *cc;
++    if (type == cc_type_normal && METHOD_ENTRY_VISI(cme) == METHOD_VISI_PROTECTED && !rb_box_available()) {
++        cc = (struct rb_callcache *)rb_imemo_new(imemo_callcache, klass, sizeof(struct rb_callcache_protected), true);
++        ((struct rb_callcache_protected *)cc)->caller_klass = 0;
++        ((struct rb_callcache_protected *)cc)->call = NULL;
++        *(VALUE *)&cc->flags |= VM_CALLCACHE_PROTECTED;
++    }
++    else {
++        cc = SHAREABLE_IMEMO_NEW(struct rb_callcache, imemo_callcache, klass);
++    }
+     rb_gc_declare_weak_references((VALUE)cc);
+ 
+     *((struct rb_callable_method_entry_struct **)&cc->cme_) = (struct rb_callable_method_entry_struct *)cme;
+@@ -398,6 +418,12 @@ vm_cc_refinement_p(const struct rb_callcache *cc)
+     return (cc->flags & VM_CALLCACHE_REFINEMENT) != 0;
+ }
+ 
++static inline bool
++vm_cc_protected_p(const struct rb_callcache *cc)
++{
++    return (cc->flags & VM_CALLCACHE_PROTECTED) != 0;
++}
++
+ #define VM_CC_ON_STACK(clazz, call, aux, cme) \
+     (struct rb_callcache) {                   \
+         .flags = T_IMEMO |                    \
+@@ -548,7 +574,7 @@ static inline void
+ vm_cc_attr_index_set(const struct rb_callcache *cc, uint64_t packed_cache)
+ {
+     uint64_t *attr_value = (uint64_t *)&cc->aux_.attr.value;
+-    if (!vm_cc_markable(cc)) {
++    if (!vm_cc_markable(cc) && !(cc->flags & VM_CALLCACHE_PROTECTED_PASSED)) {
+         *attr_value = IVAR_CACHE_INIT;
+         return;
+     }
+diff --git a/vm_insnhelper.c b/vm_insnhelper.c
+index e7b753cb04..46ff1d59d7 100644
+--- a/vm_insnhelper.c
++++ b/vm_insnhelper.c
+@@ -5080,7 +5080,7 @@ vm_call_method_each_type(rb_execution_context_t *ec, rb_control_frame_t *cfp, st
+ 
+         const unsigned int aset_mask = (VM_CALL_ARGS_SPLAT | VM_CALL_KW_SPLAT | VM_CALL_KWARG | VM_CALL_FORWARDING);
+ 
+-        if (vm_cc_markable(cc)) {
++        if (vm_cc_markable(cc) || (cc->flags & VM_CALLCACHE_PROTECTED_PASSED)) {
+             vm_cc_attr_index_set(cc, IVAR_CACHE_INIT);
+             VM_CALL_METHOD_ATTR(v,
+                                 vm_call_attrset_direct(ec, cfp, cc, calling->recv),
+@@ -5186,6 +5186,50 @@ vm_defined_class_for_protected_call(const rb_callable_method_entry_t *me)
+     return NIL_P(refined_class) ? defined_class : refined_class;
+ }
+ 
++static VALUE vm_call_protected(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_calling_info *calling);
++
++static VALUE
++vm_call_protected_on_stack(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_calling_info *calling, vm_call_handler call)
++{
++    const struct rb_callcache *cc = calling->cc;
++    struct rb_callcache_protected *pcc = (struct rb_callcache_protected *)cc;
++    struct rb_callcache cc_on_stack = *cc;
++    FL_SET_RAW((VALUE)&cc_on_stack, VM_CALLCACHE_UNMARKABLE | VM_CALLCACHE_PROTECTED_PASSED);
++    FL_UNSET_RAW((VALUE)&cc_on_stack, VM_CALLCACHE_PROTECTED);
++    *(vm_call_handler *)&cc_on_stack.call_ = call;
++    calling->cc = &cc_on_stack;
++    VALUE val = call(ec, cfp, calling);
++    if (UNLIKELY(cc_on_stack.call_ != call || cc_on_stack.aux_.v != cc->aux_.v) && vm_cc_valid(cc)) {
++        // So that enabling TracePoint resets call_ in clear_attr_cc and clear_bf_cc.
++        *(VALUE *)&cc->flags |= cc_on_stack.flags & (VM_CALLCACHE_IVAR | VM_CALLCACHE_BF);
++        pcc->cc.aux_.v = cc_on_stack.aux_.v;
++        pcc->call = cc_on_stack.call_;
++        // Pairs with the acquire load in vm_call_protected.
++        rbimpl_atomic_ptr_store((volatile void **)&cc->call_, (void *)(uintptr_t)vm_call_protected, RBIMPL_ATOMIC_RELEASE);
++    }
++    return val;
++}
++
++static VALUE
++vm_call_protected(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_calling_info *calling)
++{
++    const struct rb_callcache *cc = calling->cc;
++    struct rb_callcache_protected *pcc = (struct rb_callcache_protected *)cc;
++    // Pairs with the release store in vm_call_protected_on_stack so call is visible.
++    vm_call_handler call = (vm_call_handler)(uintptr_t)rbimpl_atomic_ptr_load((void **)&cc->call_, RBIMPL_ATOMIC_ACQUIRE);
++    if (UNLIKELY(call != vm_call_protected)) {
++        return call(ec, cfp, calling);
++    }
++    VALUE caller_klass = rb_class_of(cfp->self);
++    if (caller_klass != pcc->caller_klass) {
++        if (!rb_obj_is_kind_of(cfp->self, vm_defined_class_for_protected_call(vm_cc_cme(cc)))) {
++            return vm_call_method_missing_body(ec, cfp, calling, calling->cd->ci, MISSING_PROTECTED);
++        }
++        RB_OBJ_WRITE((VALUE)cc, &pcc->caller_klass, caller_klass);
++    }
++    return vm_call_protected_on_stack(ec, cfp, calling, pcc->call);
++}
++
+ static inline VALUE
+ vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_calling_info *calling)
+ {
+@@ -5214,8 +5258,10 @@ vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_ca
+             if (!(vm_ci_flag(ci) & (VM_CALL_OPT_SEND | VM_CALL_FCALL))) {
+                 VALUE defined_class = vm_defined_class_for_protected_call(vm_cc_cme(cc));
+                 if (!rb_obj_is_kind_of(cfp->self, defined_class)) {
+-                    vm_cc_method_missing_reason_set(cc, MISSING_PROTECTED);
+-                    return vm_call_method_missing(ec, cfp, calling);
++                    return vm_call_method_missing_body(ec, cfp, calling, ci, MISSING_PROTECTED);
++                }
++                else if (vm_cc_protected_p(cc)) {
++                    return vm_call_protected_on_stack(ec, cfp, calling, vm_call_method_each_type);
+                 }
+                 else {
+                     /* caching method info to dummy cc */
+diff --git a/vm_insnhelper.h b/vm_insnhelper.h
+index 2d83fb5897..7345872851 100644
+--- a/vm_insnhelper.h
++++ b/vm_insnhelper.h
+@@ -267,7 +267,8 @@ static inline bool
+ vm_call_cacheable(const struct rb_callinfo *ci, const struct rb_callcache *cc)
+ {
+     return !(vm_ci_flag(ci) & VM_CALL_FORWARDING) && ((vm_ci_flag(ci) & VM_CALL_FCALL) ||
+-        METHOD_ENTRY_VISI(vm_cc_cme(cc)) != METHOD_VISI_PROTECTED);
++        METHOD_ENTRY_VISI(vm_cc_cme(cc)) != METHOD_VISI_PROTECTED ||
++        (cc->flags & VM_CALLCACHE_PROTECTED_PASSED));
+ }
+ /* If this returns true, an optimized function returned by `vm_call_iseq_setup_func`
+    can be used as a fastpath. */

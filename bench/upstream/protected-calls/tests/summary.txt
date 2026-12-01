@@ -1,0 +1,41 @@
+master btest exit 0 57s
+proto btest exit 0 57s
+master test-spec exit 2 12s
+proto test-spec exit 2 12s
+proto test-all exit 2 98s
+master test-all exit 2 102s
+proto test-yjit exit 0 9s
+proto test-zjit exit 2 3s
+proto zjit-test exit 2 0s
+proto TESTSDONE
+master test-yjit exit 0 9s
+master test-zjit exit 2 3s
+master zjit-test exit 2 0s
+master TESTSDONE
+master zjit-check exit 2 20s
+proto zjit-check exit 2 20s
+proto zjit-check(disasm) exit 2
+master zjit-check(disasm) exit 0
+master test-all-zjit exit 2 155s
+proto test-all-zjit exit 2 204s
+master btest-zjit exit 0 57s
+proto btest-zjit exit 0 57s
+master test-spec-zjit exit 2 129s
+proto test-spec-zjit exit 2 130s
+master test-all-yjit exit 2 98s
+master btest-yjit exit 0 53s
+master TESTS2DONE
+proto test-all-yjit exit 2 106s
+proto btest-yjit exit 0 50s
+proto TESTS2DONE
+proto2 btest exit 0 57s
+proto2 test-spec exit 2 9s
+proto2 test-all exit 2 78s
+proto2 test-yjit exit 0 9s
+proto2 zjit-check2 exit 2 7s
+proto2 test-all-zjit exit 2 150s
+proto2 btest-zjit exit 0 55s
+proto2 test-spec-zjit exit 2 121s
+proto2 test-all-yjit exit 2 103s
+proto2 btest-yjit exit 0 54s
+proto2 TESTS3DONE

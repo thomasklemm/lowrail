@@ -1,0 +1,884 @@
+{
+  "blog": {
+    "h9-zjit-a": {
+      "steady": 4200968.55,
+      "noalloc": 4014270.05,
+      "total": 4534457.15,
+      "gate": "fail",
+      "ops": 20
+    },
+    "h9-zjit-b": {
+      "steady": 4211482.45,
+      "noalloc": 4073899.95,
+      "total": 4211677.45,
+      "gate": "fail",
+      "ops": 20
+    },
+    "master-interpreter-a": {
+      "steady": 8785227.75,
+      "noalloc": 8521573.4,
+      "total": 8785227.75,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "master-yjit-a": {
+      "steady": 4544679.6,
+      "noalloc": 4436268.149999999,
+      "total": 4610015.8,
+      "gate": "fail",
+      "ops": 20
+    },
+    "master-zjit-a": {
+      "steady": 4842745.55,
+      "noalloc": 4626825.2,
+      "total": 5176416.95,
+      "gate": "fail",
+      "ops": 20
+    },
+    "master-interpreter-b": {
+      "steady": 8577545.1,
+      "noalloc": 8455661.049999999,
+      "total": 8577545.1,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "master-yjit-b": {
+      "steady": 4489267.0,
+      "noalloc": 4371407.65,
+      "total": 4648517.9,
+      "gate": "fail",
+      "ops": 20
+    },
+    "master-zjit-b": {
+      "steady": 4892112.95,
+      "noalloc": 4640806.2,
+      "total": 5239401.05,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto-interpreter-a": {
+      "steady": 8715327.1,
+      "noalloc": 8533961.6,
+      "total": 8715327.1,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "proto-yjit-a": {
+      "steady": 4521176.15,
+      "noalloc": 4406523.0,
+      "total": 4661679.4,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto-zjit-a": {
+      "steady": 4762751.45,
+      "noalloc": 4596777.600000001,
+      "total": 4765592.05,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto-interpreter-b": {
+      "steady": 8538444.4,
+      "noalloc": 8417820.15,
+      "total": 8538444.4,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "proto-yjit-b": {
+      "steady": 4523505.35,
+      "noalloc": 4420482.85,
+      "total": 4571100.9,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto-zjit-b": {
+      "steady": 4923166.15,
+      "noalloc": 4575130.550000001,
+      "total": 4924258.85,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto2-interpreter-a": {
+      "steady": 8830525.8,
+      "noalloc": 8557713.65,
+      "total": 8830525.8,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "proto2-zjit-a": {
+      "steady": 4747665.0,
+      "noalloc": 4580785.6,
+      "total": 4747707.05,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto2-interpreter-b": {
+      "steady": 8583688.4,
+      "noalloc": 8391470.8,
+      "total": 8583688.4,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "proto2-zjit-b": {
+      "steady": 4721772.25,
+      "noalloc": 4586599.1,
+      "total": 4721901.35,
+      "gate": "fail",
+      "ops": 20
+    }
+  },
+  "hackatime": {
+    "h9-zjit-a": {
+      "steady": 17195211.041666668,
+      "noalloc": 16889389.041666668,
+      "total": 17763450.416666668,
+      "gate": "fail",
+      "ops": 24
+    },
+    "h9-zjit-b": {
+      "steady": 17266023.458333332,
+      "noalloc": 16987433.75,
+      "total": 17544116.458333332,
+      "gate": "fail",
+      "ops": 24
+    },
+    "master-interpreter-a": {
+      "steady": 31981310.833333332,
+      "noalloc": 31764918.208333332,
+      "total": 31981371.5,
+      "gate": "n/a",
+      "ops": 24
+    },
+    "master-yjit-a": {
+      "steady": 18423491.25,
+      "noalloc": 18244500.708333332,
+      "total": 18455805.083333332,
+      "gate": "fail",
+      "ops": 24
+    },
+    "master-zjit-a": {
+      "steady": 20427759.375,
+      "noalloc": 20141553.291666668,
+      "total": 20686353.666666668,
+      "gate": "fail",
+      "ops": 24
+    },
+    "master-interpreter-b": {
+      "steady": 31955028.916666668,
+      "noalloc": 31751249.458333336,
+      "total": 31955089.583333332,
+      "gate": "n/a",
+      "ops": 24
+    },
+    "master-yjit-b": {
+      "steady": 18331537.958333332,
+      "noalloc": 18153520.708333332,
+      "total": 18361281.958333332,
+      "gate": "fail",
+      "ops": 24
+    },
+    "master-zjit-b": {
+      "steady": 20396151.208333332,
+      "noalloc": 20172934.333333332,
+      "total": 20398948.5,
+      "gate": "fail",
+      "ops": 24
+    },
+    "proto-interpreter-a": {
+      "steady": 32017322.375,
+      "noalloc": 31832765.583333332,
+      "total": 32017383.041666668,
+      "gate": "n/a",
+      "ops": 24
+    },
+    "proto-yjit-a": {
+      "steady": 18336323.666666668,
+      "noalloc": 18159856.166666668,
+      "total": 18365975.583333332,
+      "gate": "fail",
+      "ops": 24
+    },
+    "proto-zjit-a": {
+      "steady": 20392267.458333332,
+      "noalloc": 20129512.25,
+      "total": 20493999.208333332,
+      "gate": "fail",
+      "ops": 24
+    },
+    "proto-interpreter-b": {
+      "steady": 32032865.125,
+      "noalloc": 31838711.875,
+      "total": 32032925.791666668,
+      "gate": "n/a",
+      "ops": 24
+    },
+    "proto-yjit-b": {
+      "steady": 18314054.125,
+      "noalloc": 18138781.708333332,
+      "total": 18345301.333333332,
+      "gate": "fail",
+      "ops": 24
+    },
+    "proto-zjit-b": {
+      "steady": 20413108.25,
+      "noalloc": 20148531.083333332,
+      "total": 20582856.083333332,
+      "gate": "fail",
+      "ops": 24
+    },
+    "proto2-interpreter-a": {
+      "steady": 32018883.791666668,
+      "noalloc": 31801327.0,
+      "total": 32018944.458333332,
+      "gate": "n/a",
+      "ops": 24
+    },
+    "proto2-zjit-a": {
+      "steady": 20387464.333333332,
+      "noalloc": 20167797.708333332,
+      "total": 20390187.125,
+      "gate": "fail",
+      "ops": 24
+    },
+    "proto2-interpreter-b": {
+      "steady": 31959315.541666668,
+      "noalloc": 31767095.791666668,
+      "total": 31959376.208333332,
+      "gate": "n/a",
+      "ops": 24
+    },
+    "proto2-zjit-b": {
+      "steady": 20462199.291666668,
+      "noalloc": 20213862.833333336,
+      "total": 20508272.541666668,
+      "gate": "fail",
+      "ops": 24
+    }
+  },
+  "pingcrm": {
+    "h9-zjit-a": {
+      "steady": 6185974.25,
+      "noalloc": 5999166.5625,
+      "total": 6186491.875,
+      "gate": "fail",
+      "ops": 16
+    },
+    "h9-zjit-b": {
+      "steady": 6218775.3125,
+      "noalloc": 6033720.75,
+      "total": 6219292.9375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-interpreter-a": {
+      "steady": 12096186.8125,
+      "noalloc": 11677349.0625,
+      "total": 12096186.8125,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "master-yjit-a": {
+      "steady": 6714174.25,
+      "noalloc": 6563509.125,
+      "total": 6880056.625,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-zjit-a": {
+      "steady": 7416839.6875,
+      "noalloc": 6886383.25,
+      "total": 7417542.375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-interpreter-b": {
+      "steady": 12095193.9375,
+      "noalloc": 11648589.1875,
+      "total": 12095193.9375,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "master-yjit-b": {
+      "steady": 6732718.3125,
+      "noalloc": 6582813.5625,
+      "total": 6871999.4375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-zjit-b": {
+      "steady": 7415608.0625,
+      "noalloc": 6886072.1875,
+      "total": 7415719.75,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-interpreter-a": {
+      "steady": 12212441.5,
+      "noalloc": 11668775.625,
+      "total": 12212441.5,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto-yjit-a": {
+      "steady": 6736057.5,
+      "noalloc": 6540813.125,
+      "total": 6891040.0625,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-zjit-a": {
+      "steady": 7393160.9375,
+      "noalloc": 6862261.5,
+      "total": 7393863.625,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-interpreter-b": {
+      "steady": 12219059.8125,
+      "noalloc": 11652642.875,
+      "total": 12219059.8125,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto-yjit-b": {
+      "steady": 6781852.1875,
+      "noalloc": 6592539.9375,
+      "total": 6923361.9375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-zjit-b": {
+      "steady": 7411208.5625,
+      "noalloc": 6881378.75,
+      "total": 7411911.25,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto2-interpreter-a": {
+      "steady": 12203415.8125,
+      "noalloc": 11646222.25,
+      "total": 12203415.8125,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto2-zjit-a": {
+      "steady": 7397122.25,
+      "noalloc": 6864603.25,
+      "total": 7397824.9375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto2-interpreter-b": {
+      "steady": 12228716.375,
+      "noalloc": 11659129.125,
+      "total": 12228716.375,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto2-zjit-b": {
+      "steady": 7405275.375,
+      "noalloc": 6873810.1875,
+      "total": 7405978.0625,
+      "gate": "fail",
+      "ops": 16
+    }
+  },
+  "react-starter-kit": {
+    "h9-zjit-a": {
+      "steady": 4166740.3125,
+      "noalloc": 4040183.625,
+      "total": 4166915.9375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "h9-zjit-b": {
+      "steady": 4199729.1875,
+      "noalloc": 4043505.6875,
+      "total": 4199904.8125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-interpreter-a": {
+      "steady": 7407073.6875,
+      "noalloc": 6778089.4375,
+      "total": 7407073.6875,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "master-yjit-a": {
+      "steady": 4421903.75,
+      "noalloc": 4226704.625,
+      "total": 4619562.8125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-zjit-a": {
+      "steady": 4728802.0625,
+      "noalloc": 4407921.125,
+      "total": 4728859.9375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-interpreter-b": {
+      "steady": 7103840.875,
+      "noalloc": 6758771.5625,
+      "total": 7103840.875,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "master-yjit-b": {
+      "steady": 4434234.6875,
+      "noalloc": 4244258.875,
+      "total": 4616672.9375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-zjit-b": {
+      "steady": 4697656.4375,
+      "noalloc": 4397910.0625,
+      "total": 4697714.3125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-interpreter-a": {
+      "steady": 7111457.25,
+      "noalloc": 6767614.125,
+      "total": 7111457.25,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto-yjit-a": {
+      "steady": 4446672.9375,
+      "noalloc": 4256031.8125,
+      "total": 4634336.75,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-zjit-a": {
+      "steady": 4687276.0,
+      "noalloc": 4383863.0625,
+      "total": 4687333.875,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-interpreter-b": {
+      "steady": 7128527.0625,
+      "noalloc": 6783794.75,
+      "total": 7128527.0625,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto-yjit-b": {
+      "steady": 4439982.5,
+      "noalloc": 4248403.8125,
+      "total": 4626334.375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-zjit-b": {
+      "steady": 4716218.8125,
+      "noalloc": 4412086.4375,
+      "total": 4716218.8125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto2-interpreter-a": {
+      "steady": 7117387.8125,
+      "noalloc": 6773288.375,
+      "total": 7117387.8125,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto2-zjit-a": {
+      "steady": 4553036.875,
+      "noalloc": 4390917.3125,
+      "total": 4553094.75,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto2-interpreter-b": {
+      "steady": 7114726.375,
+      "noalloc": 6771859.1875,
+      "total": 7114726.375,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto2-zjit-b": {
+      "steady": 4707868.6875,
+      "noalloc": 4395425.125,
+      "total": 4707926.5625,
+      "gate": "fail",
+      "ops": 16
+    }
+  },
+  "redprints-cfp": {
+    "h9-zjit-a": {
+      "steady": 4554793.4375,
+      "noalloc": 4350539.9375,
+      "total": 4557979.3125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "h9-zjit-b": {
+      "steady": 4436056.875,
+      "noalloc": 4347307.5625,
+      "total": 4436232.5,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-interpreter-a": {
+      "steady": 8321279.75,
+      "noalloc": 8211869.75,
+      "total": 8321279.75,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "master-yjit-a": {
+      "steady": 4737782.5,
+      "noalloc": 4625412.375,
+      "total": 4793244.375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-zjit-a": {
+      "steady": 5121667.25,
+      "noalloc": 4904803.0625,
+      "total": 5143909.75,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-interpreter-b": {
+      "steady": 8353459.0625,
+      "noalloc": 8211951.9375,
+      "total": 8353459.0625,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "master-yjit-b": {
+      "steady": 4742370.25,
+      "noalloc": 4610992.75,
+      "total": 4796772.8125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-zjit-b": {
+      "steady": 5061481.625,
+      "noalloc": 4895887.375,
+      "total": 5061539.5,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-interpreter-a": {
+      "steady": 8355221.0625,
+      "noalloc": 8213741.625,
+      "total": 8355221.0625,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto-yjit-a": {
+      "steady": 4731149.3125,
+      "noalloc": 4583873.875,
+      "total": 4818115.125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-zjit-a": {
+      "steady": 5104942.9375,
+      "noalloc": 4894183.4375,
+      "total": 5105000.8125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-interpreter-b": {
+      "steady": 8360691.3125,
+      "noalloc": 8213023.0625,
+      "total": 8360691.3125,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto-yjit-b": {
+      "steady": 4745675.5,
+      "noalloc": 4609938.4375,
+      "total": 4803776.25,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-zjit-b": {
+      "steady": 5058873.5,
+      "noalloc": 4888246.4375,
+      "total": 5058931.375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto2-interpreter-a": {
+      "steady": 8334071.0625,
+      "noalloc": 8198655.125,
+      "total": 8334071.0625,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto2-zjit-a": {
+      "steady": 5075947.1875,
+      "noalloc": 4876292.1875,
+      "total": 5076005.0625,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto2-interpreter-b": {
+      "steady": 8368510.1875,
+      "noalloc": 8217850.3125,
+      "total": 8368510.1875,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto2-zjit-b": {
+      "steady": 5053956.75,
+      "noalloc": 4891908.5,
+      "total": 5054014.625,
+      "gate": "fail",
+      "ops": 16
+    }
+  },
+  "writebook": {
+    "h9-zjit-a": {
+      "steady": 69941303.625,
+      "noalloc": 68191676.125,
+      "total": 70877650.0625,
+      "gate": "fail",
+      "ops": 16
+    },
+    "h9-zjit-b": {
+      "steady": 69976407.75,
+      "noalloc": 68372318.5,
+      "total": 70106898.6875,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-interpreter-a": {
+      "steady": 142297175.1875,
+      "noalloc": 140748130.5,
+      "total": 142298766.0625,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "master-yjit-a": {
+      "steady": 75131227.375,
+      "noalloc": 73559784.0625,
+      "total": 75219393.4375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-zjit-a": {
+      "steady": 84040238.0,
+      "noalloc": 82268264.4375,
+      "total": 84897147.1875,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-interpreter-b": {
+      "steady": 142278680.25,
+      "noalloc": 140737893.4375,
+      "total": 142280271.125,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "master-yjit-b": {
+      "steady": 75108329.0,
+      "noalloc": 73533453.6875,
+      "total": 75194577.4375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "master-zjit-b": {
+      "steady": 84009425.4375,
+      "noalloc": 82240899.75,
+      "total": 84869810.25,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-interpreter-a": {
+      "steady": 142278763.3125,
+      "noalloc": 140705338.125,
+      "total": 142280354.1875,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto-yjit-a": {
+      "steady": 75056471.6875,
+      "noalloc": 73543384.4375,
+      "total": 75161587.5,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-zjit-a": {
+      "steady": 83738561.5625,
+      "noalloc": 81932323.5625,
+      "total": 84638260.8125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-interpreter-b": {
+      "steady": 142296119.9375,
+      "noalloc": 140705821.5625,
+      "total": 142297710.8125,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto-yjit-b": {
+      "steady": 75193820.0,
+      "noalloc": 73615761.5,
+      "total": 75277355.6875,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto-zjit-b": {
+      "steady": 83716937.5625,
+      "noalloc": 81945355.6875,
+      "total": 84577841.3125,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto2-interpreter-a": {
+      "steady": 141934336.875,
+      "noalloc": 140358944.5,
+      "total": 141935927.75,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto2-zjit-a": {
+      "steady": 83742943.6875,
+      "noalloc": 81975263.1875,
+      "total": 84602968.4375,
+      "gate": "fail",
+      "ops": 16
+    },
+    "proto2-interpreter-b": {
+      "steady": 141994977.6875,
+      "noalloc": 140405980.375,
+      "total": 141996568.5625,
+      "gate": "n/a",
+      "ops": 16
+    },
+    "proto2-zjit-b": {
+      "steady": 83726746.1875,
+      "noalloc": 81951508.8125,
+      "total": 84582746.8125,
+      "gate": "fail",
+      "ops": 16
+    }
+  },
+  "casa": {
+    "master-interpreter-a": {
+      "steady": 124902845.95,
+      "noalloc": 124544861.85000001,
+      "total": 124902865.45,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "master-yjit-a": {
+      "steady": 93655898.9,
+      "noalloc": 93169690.65,
+      "total": 94268909.95,
+      "gate": "fail",
+      "ops": 20
+    },
+    "master-zjit-a": {
+      "steady": 98320406.0,
+      "noalloc": 97444506.1,
+      "total": 100587718.7,
+      "gate": "fail",
+      "ops": 20
+    },
+    "master-interpreter-b": {
+      "steady": 124902854.05,
+      "noalloc": 124547085.7,
+      "total": 124902873.55,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "master-yjit-b": {
+      "steady": 93683531.4,
+      "noalloc": 93203576.55000001,
+      "total": 94289012.8,
+      "gate": "fail",
+      "ops": 20
+    },
+    "master-zjit-b": {
+      "steady": 98310941.15,
+      "noalloc": 97696748.85000001,
+      "total": 99453014.6,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto-interpreter-a": {
+      "steady": 124946558.25,
+      "noalloc": 124590097.75,
+      "total": 124946577.75,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "proto-yjit-a": {
+      "steady": 93674071.65,
+      "noalloc": 93182397.10000001,
+      "total": 94285533.1,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto-zjit-a": {
+      "steady": 98201700.45,
+      "noalloc": 97410244.25,
+      "total": 100123542.95,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto-interpreter-b": {
+      "steady": 124970337.55,
+      "noalloc": 124598555.14999999,
+      "total": 124970357.05,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "proto-yjit-b": {
+      "steady": 93646222.85,
+      "noalloc": 93186768.3,
+      "total": 94199741.4,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto-zjit-b": {
+      "steady": 98156842.6,
+      "noalloc": 97519552.39999999,
+      "total": 99460970.85,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto2-interpreter-a": {
+      "steady": 124771989.4,
+      "noalloc": 124390899.60000001,
+      "total": 124772008.9,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "proto2-zjit-a": {
+      "steady": 98218449.45,
+      "noalloc": 97342660.0,
+      "total": 100474039.85,
+      "gate": "fail",
+      "ops": 20
+    },
+    "proto2-interpreter-b": {
+      "steady": 124773195.65,
+      "noalloc": 124392591.30000001,
+      "total": 124773215.15,
+      "gate": "n/a",
+      "ops": 20
+    },
+    "proto2-zjit-b": {
+      "steady": 98169862.25,
+      "noalloc": 97533502.45,
+      "total": 99472719.65,
+      "gate": "fail",
+      "ops": 20
+    }
+  }
+}

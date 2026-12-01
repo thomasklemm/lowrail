@@ -1,0 +1,213 @@
+diff --git a/vm.c b/vm.c
+index 9b54046..f96d166 100644
+--- a/vm.c
++++ b/vm.c
+@@ -4814,6 +4814,8 @@ Init_VM(void)
+     rb_undef_alloc_func(rb_cRubyVM);
+     rb_undef_method(CLASS_OF(rb_cRubyVM), "new");
+     rb_define_singleton_method(rb_cRubyVM, "stat", vm_stat, -1);
++    rb_define_singleton_method(rb_cRubyVM, "protected_sends", vm_protected_sends, 1);
++    rb_define_singleton_method(rb_cRubyVM, "protected_caches", vm_protected_caches, 0);
+     rb_define_singleton_method(rb_cRubyVM, "keep_script_lines", vm_keep_script_lines, 0);
+     rb_define_singleton_method(rb_cRubyVM, "keep_script_lines=", vm_keep_script_lines_set, 1);
+ 
+diff --git a/vm_insnhelper.c b/vm_insnhelper.c
+index e7b753c..f26ea84 100644
+--- a/vm_insnhelper.c
++++ b/vm_insnhelper.c
+@@ -5186,6 +5186,184 @@ vm_defined_class_for_protected_call(const rb_callable_method_entry_t *me)
+     return NIL_P(refined_class) ? defined_class : refined_class;
+ }
+ 
++/* Lowrail instrumentation: count protected sends with an explicit receiver per call site. */
++struct protected_send_site {
++    const VALUE *pc;
++    VALUE path, label, callee;
++    int line, def_type;
++    long ok, denied;
++    st_table *callers; /* receiver class -> set of caller self classes (exact, singleton included) */
++};
++
++/* Per shared call cache (the cc object a protected send uses): a replay of the prototypes' caller-class guard.
++   proto remembers one caller class and replaces it on every miss; proto2 sets a hit bit on a hit (and on a
++   replacement) and on a miss with the bit set clears it and keeps the class, otherwise replaces it. */
++struct protected_cache_sim {
++    const void *cc;
++    VALUE recv_klass, callee;
++    const void *cme;
++    VALUE k1, k2; int hit2;
++    long calls, miss1, miss2;
++    st_table *callers;
++};
++static struct protected_cache_sim *protected_caches;
++static long protected_ncaches, protected_caches_capa;
++static st_table *protected_cache_index;
++
++static void
++protected_class_seen(st_table **set, VALUE klass)
++{
++    if (!*set) *set = st_init_numtable();
++    if (!st_is_member(*set, (st_data_t)klass)) {
++        rb_gc_register_mark_object(klass); /* instrumentation: pin, so an address is never reused */
++        st_insert(*set, (st_data_t)klass, 1);
++    }
++}
++
++static void
++protected_cache_count(const void *cc, const rb_callable_method_entry_t *cme, VALUE recv_klass, VALUE caller_klass, VALUE callee)
++{
++    st_data_t idx;
++    if (!protected_cache_index) protected_cache_index = st_init_numtable();
++    if (!st_lookup(protected_cache_index, (st_data_t)cc, &idx) ||
++        protected_caches[idx].cme != cme || protected_caches[idx].recv_klass != recv_klass) {
++        if (!st_lookup(protected_cache_index, (st_data_t)cc, &idx)) {
++            if (protected_ncaches == protected_caches_capa) {
++                protected_caches_capa = protected_caches_capa ? protected_caches_capa * 2 : 256;
++                REALLOC_N(protected_caches, struct protected_cache_sim, protected_caches_capa);
++            }
++            idx = protected_ncaches++;
++            st_insert(protected_cache_index, (st_data_t)cc, idx);
++        }
++        else {
++            /* the address now holds another cache: start a new entry */
++            if (protected_ncaches == protected_caches_capa) {
++                protected_caches_capa *= 2;
++                REALLOC_N(protected_caches, struct protected_cache_sim, protected_caches_capa);
++            }
++            idx = protected_ncaches++;
++            st_insert(protected_cache_index, (st_data_t)cc, idx);
++        }
++        struct protected_cache_sim *c = &protected_caches[idx];
++        c->cc = cc; c->cme = cme; c->recv_klass = recv_klass; c->callee = callee;
++        rb_gc_register_mark_object(recv_klass);
++        c->k1 = c->k2 = 0; c->hit2 = 0; c->calls = c->miss1 = c->miss2 = 0; c->callers = NULL;
++    }
++    struct protected_cache_sim *c = &protected_caches[idx];
++    c->calls++;
++    protected_class_seen(&c->callers, caller_klass);
++    if (c->k1 != caller_klass) { c->miss1++; c->k1 = caller_klass; }
++    if (c->k2 == caller_klass) c->hit2 = 1;
++    else {
++        c->miss2++;
++        if (c->hit2) c->hit2 = 0;
++        else { c->k2 = caller_klass; c->hit2 = 1; }
++    }
++}
++static struct protected_send_site *protected_send_sites;
++static long protected_send_nsites, protected_send_capa;
++static st_table *protected_send_index;
++static int protected_send_counting;
++
++static void
++protected_send_count(const rb_control_frame_t *cfp, const rb_callable_method_entry_t *cme, int ok,
++                     const void *cc, VALUE recv)
++{
++    if (!protected_send_counting) return;
++    st_data_t idx;
++    if (!protected_send_index) protected_send_index = st_init_numtable();
++    if (!st_lookup(protected_send_index, (st_data_t)cfp->pc, &idx)) {
++        if (protected_send_nsites == protected_send_capa) {
++            protected_send_capa = protected_send_capa ? protected_send_capa * 2 : 256;
++            REALLOC_N(protected_send_sites, struct protected_send_site, protected_send_capa);
++        }
++        struct protected_send_site *s = &protected_send_sites[protected_send_nsites];
++        s->pc = cfp->pc;
++        s->path = rb_str_new_frozen(rb_iseq_path(CFP_ISEQ(cfp)));
++        rb_gc_register_mark_object(s->path);
++        s->label = rb_str_new_frozen(ISEQ_BODY(CFP_ISEQ(cfp))->location.label);
++        rb_gc_register_mark_object(s->label);
++        VALUE owner = cme->owner;
++        VALUE oname = rb_mod_name(owner);
++        s->callee = rb_sprintf("%"PRIsVALUE"#%"PRIsVALUE, NIL_P(oname) ? rb_inspect(owner) : oname, rb_id2str(cme->called_id));
++        rb_gc_register_mark_object(s->callee);
++        s->line = rb_vm_get_sourceline(cfp);
++        s->def_type = cme->def->type;
++        s->ok = s->denied = 0;
++        s->callers = NULL;
++        idx = protected_send_nsites++;
++        st_insert(protected_send_index, (st_data_t)cfp->pc, idx);
++    }
++    struct protected_send_site *s = &protected_send_sites[idx];
++    if (ok) s->ok++;
++    else s->denied++;
++    if (!ok) return;
++    VALUE recv_klass = rb_class_of(recv), caller_klass = rb_class_of(cfp->self);
++    if (!s->callers) s->callers = st_init_numtable();
++    st_data_t set;
++    if (!st_lookup(s->callers, (st_data_t)recv_klass, &set)) {
++        rb_gc_register_mark_object(recv_klass);
++        set = (st_data_t)st_init_numtable();
++        st_insert(s->callers, (st_data_t)recv_klass, set);
++    }
++    st_table *t = (st_table *)set;
++    protected_class_seen(&t, caller_klass);
++    protected_cache_count(cc, cme, recv_klass, caller_klass, s->callee);
++}
++
++static VALUE
++protected_class_name(VALUE klass)
++{
++    if (RCLASS_SINGLETON_P(klass)) return rb_str_new_cstr("#<singleton>");
++    VALUE n = rb_mod_name(klass);
++    return NIL_P(n) ? rb_inspect(klass) : n;
++}
++
++static int
++protected_callers_i(st_data_t recv_klass, st_data_t set, st_data_t ary)
++{
++    rb_ary_push((VALUE)ary, rb_ary_new_from_args(2, protected_class_name((VALUE)recv_klass), LONG2NUM(((st_table *)set)->num_entries)));
++    st_free_table((st_table *)set);
++    return ST_DELETE;
++}
++
++/* RubyVM.protected_caches -> [[receiver class, callee, calls, distinct caller classes, proto misses, proto2 misses], ...]
++   per shared call cache since the last call; resets the counts (the replayed guard state stays). */
++static VALUE
++vm_protected_caches(VALUE self)
++{
++    VALUE ary = rb_ary_new();
++    for (long i = 0; i < protected_ncaches; i++) {
++        struct protected_cache_sim *c = &protected_caches[i];
++        if (c->calls == 0) continue;
++        rb_ary_push(ary, rb_ary_new_from_args(6, protected_class_name(c->recv_klass), c->callee, LONG2NUM(c->calls),
++                                              LONG2NUM(c->callers ? (long)c->callers->num_entries : 0),
++                                              LONG2NUM(c->miss1), LONG2NUM(c->miss2)));
++        c->calls = c->miss1 = c->miss2 = 0;
++        if (c->callers) st_clear(c->callers);
++    }
++    return ary;
++}
++
++/* RubyVM.protected_sends(on) -> [[path, line, label, callee, def_type, ok, denied, [[receiver class, distinct caller classes], ...]], ...];
++   resets the counts */
++static VALUE
++vm_protected_sends(VALUE self, VALUE on)
++{
++    VALUE ary = rb_ary_new();
++    for (long i = 0; i < protected_send_nsites; i++) {
++        struct protected_send_site *s = &protected_send_sites[i];
++        if (s->ok == 0 && s->denied == 0) continue;
++        VALUE callers = rb_ary_new();
++        if (s->callers) st_foreach(s->callers, protected_callers_i, (st_data_t)callers);
++        rb_ary_push(ary, rb_ary_new_from_args(8, s->path, INT2FIX(s->line), s->label, s->callee,
++                                              INT2FIX(s->def_type), LONG2NUM(s->ok), LONG2NUM(s->denied), callers));
++        s->ok = s->denied = 0;
++    }
++    protected_send_counting = RTEST(on);
++    return ary;
++}
++
+ static inline VALUE
+ vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_calling_info *calling)
+ {
+@@ -5213,7 +5391,9 @@ vm_call_method(rb_execution_context_t *ec, rb_control_frame_t *cfp, struct rb_ca
+           case METHOD_VISI_PROTECTED:
+             if (!(vm_ci_flag(ci) & (VM_CALL_OPT_SEND | VM_CALL_FCALL))) {
+                 VALUE defined_class = vm_defined_class_for_protected_call(vm_cc_cme(cc));
+-                if (!rb_obj_is_kind_of(cfp->self, defined_class)) {
++                int protected_ok = RTEST(rb_obj_is_kind_of(cfp->self, defined_class));
++                protected_send_count(cfp, vm_cc_cme(cc), protected_ok, cc, calling->recv);
++                if (!protected_ok) {
+                     vm_cc_method_missing_reason_set(cc, MISSING_PROTECTED);
+                     return vm_call_method_missing(ec, cfp, calling);
+                 }

@@ -1,0 +1,39 @@
+prelude: |
+  class Pt
+    def initialize = (@x = 1)
+    def iseq_pub = 1
+    def iseq_prot = 1
+    protected :iseq_prot
+    attr_reader :x
+    alias_method :ivar_pub, :x
+    alias_method :ivar_prot, :x
+    protected :ivar_prot
+    def call_iseq_pub(o) = o.iseq_pub
+    def call_iseq_prot(o) = o.iseq_prot
+    def call_ivar_pub(o) = o.ivar_pub
+    def call_ivar_prot(o) = o.ivar_prot
+  end
+  class Hsh < Hash
+    alias_method :get_pub, :[]
+    alias_method :get_prot, :[]
+    protected :get_prot
+    def call_get_pub(o) = o.get_pub(:a)
+    def call_get_prot(o) = o.get_prot(:a)
+  end
+  class HA < Hsh; end
+  class HB < Hsh; end
+  ha = HA.new
+  hb = HB.new
+  pt = Pt.new
+  h = Hsh.new
+  h[:a] = 1
+benchmark:
+  vm_call_iseq_public: pt.call_iseq_pub(pt)
+  vm_call_iseq_protected: pt.call_iseq_prot(pt)
+  vm_call_attr_reader_public: pt.call_ivar_pub(pt)
+  vm_call_attr_reader_protected: pt.call_ivar_prot(pt)
+  vm_call_cfunc_public: h.call_get_pub(h)
+  vm_call_cfunc_protected: h.call_get_prot(h)
+  vm_call_cfunc_public_two_callers: ha.call_get_pub(h); hb.call_get_pub(h)
+  vm_call_cfunc_protected_two_callers: ha.call_get_prot(h); hb.call_get_prot(h)
+loop_count: 30000000
