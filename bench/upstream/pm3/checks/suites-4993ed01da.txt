@@ -1,0 +1,12 @@
+PM3 4993ed01da on main 8b77cc819b, Ruby 4.0.9 (4.0.10 not installed in this orb; correctness only), 2026-12-01
+
+== activesupport test/event_reporter_test.rb test/event_reporter/*_test.rb
+78 runs, 153 assertions, 0 failures, 0 errors, 0 skips
+== actionpack test/controller/log_subscriber_test.rb
+41 runs, 125 assertions, 0 failures, 0 errors, 0 skips
+
+== probe/nil_probe.rb (logger returns info, then nil)
+head info->nil consumes: true
+head info->nil emit: :handled
+main info->nil consumes: "NoMethodError: undefined method 'info?' for nil"
+main info->nil emit: "NoMethodError: undefined method 'info?' for nil"
