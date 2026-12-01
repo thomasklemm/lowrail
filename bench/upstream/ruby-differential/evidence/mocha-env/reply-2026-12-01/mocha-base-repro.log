@@ -1,0 +1,32 @@
+/home/user/workspace/repo/.amp/in/orb-backup/mo1/mocha-base/lib/mocha/object_methods.rb:20: warning: the fallback to Object for alias of 'method' in module 'Mocha::ObjectMethods' is deprecated and will be removed in Ruby 4.3
+Run options: --seed 9694
+
+# Running:
+
+E
+
+Finished in 0.000574s, 1741.5535 runs/s, 0.0000 assertions/s.
+
+  1) Error:
+EnvStubTest#test_stub_env:
+Ractor::IsolationError: can't modify instance variables of a shareable Object
+    lib/mocha/object_methods.rb:26:in 'Mocha::ObjectMethods#mocha'
+    lib/mocha/object_methods.rb:146:in 'block in Mocha::ObjectMethods#stubs'
+    lib/mocha/argument_iterator.rb:13:in 'Mocha::ArgumentIterator#each'
+    lib/mocha/object_methods.rb:142:in 'Mocha::ObjectMethods#stubs'
+    /home/user/workspace/repo/bench/upstream/ruby-differential/repros/mocha_env_stub_test.rb:6:in 'EnvStubTest#test_stub_env'
+
+Error:
+EnvStubTest#test_stub_env:
+Ractor::IsolationError: can't modify instance variables of a shareable Object
+    lib/mocha/object_methods.rb:26:in 'Mocha::ObjectMethods#mocha'
+    lib/mocha/stubbed_method.rb:34:in 'Mocha::StubbedMethod#mock'
+    lib/mocha/stubbed_method.rb:27:in 'Mocha::StubbedMethod#unstub'
+    lib/mocha/central.rb:36:in 'Mocha::Central#unstub'
+    lib/mocha/central.rb:42:in 'Mocha::Central#unstub_all'
+    lib/mocha/mockery.rb:111:in 'Mocha::Mockery#teardown'
+    lib/mocha/mockery.rb:64:in 'Mocha::Mockery.teardown'
+    lib/mocha/hooks.rb:46:in 'Mocha::Hooks#mocha_teardown'
+    lib/mocha/integration/minitest/adapter.rb:51:in 'Mocha::Integration::Minitest::Adapter#after_teardown'
+
+1 runs, 0 assertions, 0 failures, 1 errors, 0 skips
