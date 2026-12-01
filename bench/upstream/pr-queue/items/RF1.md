@@ -33,11 +33,13 @@ passes:
   - {reviewer: thermos-sol, orb: T-01a22e31-5b50-779f-bf45-498a5838d1b5, head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d", date: 2026-12-01, verdict: approve, open: "final body and receipts at b246b319: gated micro +56.75%, A/A 0.30%, all 15 windows flat; body lines match raw; no remaining must-fixes or nits"}
   - {reviewer: opus, orb: T-01a23045-51ec-7141-bcdf-11dbf2f83678, head: "6f19837d40b94bcd50b1f6d306bc6910982cb768", date: 2026-12-01, verdict: approve, open: "test delta and reply: keep the assertion, drop the subprocess test; mutants rerun identical; M4 fails only the kept assertion in the full actionview suite; nits not applied: trailing blank line in commit message (not shown on GitHub, would change the reviewed SHA), optional reply wording"}
   - {reviewer: thermos-sol, orb: T-01a23045-4789-7398-9490-cad7d34be0f3, head: "6f19837d40b94bcd50b1f6d306bc6910982cb768", date: 2026-12-01, verdict: approve, open: "test delta and reply approved; mutant matrix with old, candidate and original tests reproduced; template suite 2986 runs green; cold-load probes equal on main and head; nit not applied: reply could drop 'only test' (opus verified the claim for actionview)"}
+  - {reviewer: opus, orb: T-01a19978-214a-7547-8319-0117b72a0dc7, head: "6f19837d40b94bcd50b1f6d306bc6910982cb768", date: 2026-12-01, verdict: changes, open: "body only, its replacement text posted verbatim: client sentence (curl, Net::HTTP, fetch() send */* by default, accept-clients) and minimal-action wording adopted verbatim from its changes; dropped about 5.6 µs (conflicts with the 1.8 µs micro)"}
+  - {reviewer: thomas, head: "6f19837d40b94bcd50b1f6d306bc6910982cb768", date: 2026-12-01, verdict: approve, open: "asked to weaken the client sentence and push after one review"}
 ---
 
 # Validate only the requested formats when expanding */*
 
-`LookupContext#formats=` expands `*/*` to the default formats and then validates every value. With Rails' normal defaults, this checks all 36 registered MIME symbols before rendering. This applies when the negotiated formats include `*/*`, including curl requests and browser requests with the 8.2 `strict_accept_header` default.
+`LookupContext#formats=` expands `*/*` to the default formats and then validates every value. With Rails' normal defaults, this checks all 36 registered MIME symbols before rendering. This applies when the negotiated formats include `*/*`, as for clients that send `Accept: */*` by default (curl, `Net::HTTP`, `fetch()`) and for browser requests with the 8.2 `strict_accept_header` default.
 
 Validate the caller's formats before adding the defaults. Action Dispatch keeps its own default list in sync with the MIME registry. As with `nil` and `[]`, expanding `*/*` now uses custom defaults without validating them; explicit formats are still checked, with the same error message.
 
@@ -65,7 +67,7 @@ main:         formats = ["*/*"]    195.428k (± 6.7%) i/s    (5.12 μs/i)
 this change:  formats = ["*/*"]    305.878k (± 6.3%) i/s    (3.27 μs/i)
 ```
 
-A whole request to an API action with `Accept: */*` takes 1.9% less time with ZJIT on Ruby master and 2.3% fewer instructions with YJIT on Ruby 4.0.10.
+A whole request with `Accept: */*` to a minimal API action (a small JSON hash, no database) takes 1.9% less time with ZJIT on Ruby master and 2.3% fewer instructions with YJIT on Ruby 4.0.10. The saving is a fixed cost per request, so it is a smaller share for actions that do more work.
 
 ## For Thomas
 
