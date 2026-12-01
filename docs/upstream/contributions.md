@@ -205,7 +205,6 @@ something:
 | [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | — | 2026-11-30 | 1 d | mergeable | maintainers | no human response (Copilot review approved); queue item [THR167](../../bench/upstream/pr-queue/items/THR167.md) added 2026-12-01 (after-the-fact reviews, description corrected) |
 | [rails/rails#60071](https://github.com/rails/rails/pull/60071) | EM1 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
 | [rails/rails#60072](https://github.com/rails/rails/pull/60072) | RF1 | 2026-12-01 | 0 d | mergeable | skipkayhil | his test question (05:23 UTC) answered 06:31 UTC; subprocess test removed |
-| [rails/rails#60073](https://github.com/rails/rails/pull/60073) | PM3 | 2026-12-01 | 0 d | mergeable | maintainers | no response; replaces closed #59674 |
 
 ### Issues (2026-12-01)
 
@@ -654,6 +653,7 @@ These performance-related PRs were opened before the October 19–22 census.
 - **Closed unmerged by matthewd on 2026-11-06 09:05 UTC (draft):** [rails/rails#59663](https://github.com/rails/rails/pull/59663) (ZM1, [app suites](app-suites.md#zammad)), `build_bind_attribute` accepts a column name again, deprecated (unreleased change from #58479). Head `0db82ad5cc`. His comment: "We don't deprecate internal APIs. That's what internal means."
 - **Closed by the author on 2026-11-05 (draft, Thomas's decision):** [rails/rails#59672](https://github.com/rails/rails/pull/59672) (E2c), the schema readers read each SQLite index from its own schema. Head `6c80a5583b`. Too narrow; parked as a held idea to cut maintainer noise.
 - **Closed by the author on 2026-11-05 (draft, Thomas's decision):** [rails/rails#59673](https://github.com/rails/rails/pull/59673) (PM1), QueryIntent keeps its background session and mutex together. Head `68c907bbeb`. Low impact until Ruby 4.1; revisit after its release with a per-request GC measurement.
+- **Closed by fatkodima on 2026-12-01:** [rails/rails#60073](https://github.com/rails/rails/pull/60073) (PM3, the reopened #59674 with logging on: −1.0% Ir per generated API request), "This will not make a difference in real world apps." Thomas leaves it closed.
 - **Closed by the author on 2026-11-05 (draft, Thomas's decision):** [rails/rails#59674](https://github.com/rails/rails/pull/59674) (PM3), `EventReporter::LogSubscriber#emit` and `#consumes?` read the logger once. Head `793a635e4b`. Too small to move a request; parked as an idea.
 - **Closed by the author on 2026-11-05 (draft, Thomas's decision):** [rails/rails#59677](https://github.com/rails/rails/pull/59677) (CB2), around callbacks keep their arguments in the call tuple. Head `ced306c8a8`. Too small to move a request; parked as an idea.
 - **Closed by the author on 2026-11-05 10:51 UTC:** [rubycdp/ferrum#697](https://github.com/rubycdp/ferrum/pull/697), a Chrome check that no `browser_ui` target stays attached in the contexts spec (the red spec on #696). Head `adcf1efe9e`. Closed with "Closing, since 532aec960b fixed this on main." after the maintainer's own fix; #696 stays open, rebased.
