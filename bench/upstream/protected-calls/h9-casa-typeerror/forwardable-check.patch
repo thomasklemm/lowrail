@@ -1,0 +1,16 @@
+diff --git a/zjit/src/hir.rs b/zjit/src/hir.rs
+index 6bec42be45..5263e82061 100644
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@ -5944,6 +5944,11 @@ impl Function {
+                             let super_iseq = unsafe { get_def_iseq_ptr((*super_cme).def) };
+                             // TODO: pass Option<blockiseq> to build_send_direct_args when we start specializing `super { ... }`.
+                             let keyword_args: Vec<InsnId>;
++                            if static_kw_splat.is_some() && unsafe { super_iseq.params() }.flags.forwardable() != 0 {
++                                self.push_insn_id(block, insn_id);
++                                self.set_dynamic_send_reason(insn_id, SuperComplexArgsPass);
++                                continue;
++                            }
+                             let caller_args = if let Some(pairs) = &static_kw_splat {
+                                 // Replace the Hash with its values, passed as explicit keywords.
+                                 keyword_args = args[..args.len() - 1].iter().copied().chain(pairs.iter().map(|&(_, value)| value)).collect();

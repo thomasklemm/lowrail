@@ -1,0 +1,26 @@
+  v22:StaticSymbol[:k] = Const Value(VALUE(0x95c10c))
+  PatchPoint NoSingletonClass(P@0x7f9fac10c900)
+  PatchPoint MethodRedefined(P@0x7f9fac10c900, m@0xc301, cme:0x7f9faa0e1a18)
+  v41:ObjectSubclass[class_exact:P] = GuardType v18, ObjectSubclass[class_exact:P] recompile
+  v70:Fixnum[0] = Const Value(0)
+  PushInlineFrame :m, v41 (0x7f9fac0976a0), num_args=2
+  v57:StaticSymbol[:k] = Const Value(VALUE(0x95c10c))
+  v60:HashExact = NewHash v57: v22
+  PatchPoint NoEPEscape(m)
+  PatchPoint MethodRedefined(Q@0x7f9fac10c7c0, m@0xc301, cme:0x7f9faa0e19a0)
+  v77:CPtr = GetEP 0
+  v78:RubyValue = LoadField v77, :VM_ENV_DATA_INDEX_ME_CREF@-0x10
+  v79:CallableMethodEntry[VALUE(0x7f9faa0e1a18)] = Const Value(VALUE(0x7f9faa0e1a18))
+  v80:CBool = IsBitEqual v78, v79
+  CondBranch v80, bb8(), bb7()
+bb7():
+  v82:RubyValue = CCall v41, :rb_vm_lep_method_entry@0x55c99123b970, v78
+  v83:CallableMethodEntry[VALUE(0x7f9faa0e1a18)] = GuardBitEquals v82, Value(VALUE(0x7f9faa0e1a18))
+  Jump bb8()
+bb8():
+  v85:RubyValue = LoadField v77, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  v86:FalseClass = GuardBitEquals v85, Value(false) recompile
+  v88:BasicObject = SendDirect v41, 0x0, :m (0x7f9fac097640), v20, v22
+  PatchPoint NoEPEscape(m)
+  PopInlineFrame
+  PatchPoint NoEPEscape(block in <main>)

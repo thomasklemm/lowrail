@@ -1,0 +1,43 @@
+running '/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/bisect_test.sh'
+a37c2dbf1b ok
+Bisecting: 49 revisions left to test after this (roughly 6 steps)
+[6b87d9bfe320a7aea71c04940160a5ce6b717945] ZJIT: Inline the block of Array.new(size) { |index| ... }
+running '/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/bisect_test.sh'
+6b87d9bfe3 ok
+Bisecting: 24 revisions left to test after this (roughly 5 steps)
+[2aa67290a90d18b240b60a4cb1dd52fbcdc52d89] ZJIT: Reuse GetEP within a block to share loads of parent locals
+running '/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/bisect_test.sh'
+2aa67290a9 ok
+Bisecting: 12 revisions left to test after this (roughly 4 steps)
+[8e1070400c92e6c53d0df0fb2a70ba861e89758a] ZJIT: Remove PatchPoints that every path to them has checked already
+running '/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/bisect_test.sh'
+8e1070400c ok
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[bdfb8cd67f1cdaaed0bda9f999d9be91aeed05da] ZJIT: Skip loading the JITFrame to find the svar LEP
+running '/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/bisect_test.sh'
+bdfb8cd67f ok
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[716332397d5ea499874f3099d811f3b903c5e74f] ZJIT: Specialize super with keyword arguments to ISEQ methods
+running '/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/bisect_test.sh'
+716332397d ok
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[a18f7a825871c54e07d0f9536f1a36fc5d65b726] ZJIT: Pass braceless Hash literals to positional parameters directly
+running '/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/bisect_test.sh'
+a18f7a8258 ok
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[c95320d3facbcd732cec3643acabf2025c0d1f58] ZJIT: Specialize zsuper from methods with keyword parameters
+running '/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/bisect_test.sh'
+c95320d3fa /home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/zsuper_forward.rb:1:in 'Q#m': no implicit conversion of Symbol into Hash (TypeError)
+c95320d3facbcd732cec3643acabf2025c0d1f58 is the first 'bad' commit
+commit c95320d3facbcd732cec3643acabf2025c0d1f58
+Author: Takashi Kokubun <takashikkbn@gmail.com>
+Date:   Sat Nov 21 01:20:06 2026 -0800
+
+    ZJIT: Specialize zsuper from methods with keyword parameters
+
+ zjit/src/codegen_tests.rs |  36 ++++++++++++++++
+ zjit/src/hir.rs           | 105 ++++++++++++++++++++++++++++++++--------------
+ zjit/src/hir/opt_tests.rs |  65 ++++++++++++++++++++++++++++
+ 3 files changed, 175 insertions(+), 31 deletions(-)
+bisect found first 'bad' commit
+BISECTDONE

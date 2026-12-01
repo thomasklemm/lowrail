@@ -1,0 +1,20 @@
+# bad: [e87bbd8780eef4ab50e5ffa0ccecfbce3b2c03de] ZJIT: Inline Kernel#instance_of? with a constant class
+# good: [fb69fe293b0aeba0dc8f86a5b2ceb153ac4e5173] Fix missing write barrier in Thread::Queue#initialize
+git bisect start 'e87bbd8780eef4ab50e5ffa0ccecfbce3b2c03de' 'fb69fe293b0aeba0dc8f86a5b2ceb153ac4e5173'
+# good: [a37c2dbf1ba23a63cd7327ce35bf2faf41457e2a] [ruby/prism] Fix undefined behavior in pm_parser_init
+git bisect good a37c2dbf1ba23a63cd7327ce35bf2faf41457e2a
+# good: [6b87d9bfe320a7aea71c04940160a5ce6b717945] ZJIT: Inline the block of Array.new(size) { |index| ... }
+git bisect good 6b87d9bfe320a7aea71c04940160a5ce6b717945
+# good: [2aa67290a90d18b240b60a4cb1dd52fbcdc52d89] ZJIT: Reuse GetEP within a block to share loads of parent locals
+git bisect good 2aa67290a90d18b240b60a4cb1dd52fbcdc52d89
+# good: [8e1070400c92e6c53d0df0fb2a70ba861e89758a] ZJIT: Remove PatchPoints that every path to them has checked already
+git bisect good 8e1070400c92e6c53d0df0fb2a70ba861e89758a
+# good: [bdfb8cd67f1cdaaed0bda9f999d9be91aeed05da] ZJIT: Skip loading the JITFrame to find the svar LEP
+git bisect good bdfb8cd67f1cdaaed0bda9f999d9be91aeed05da
+# good: [716332397d5ea499874f3099d811f3b903c5e74f] ZJIT: Specialize super with keyword arguments to ISEQ methods
+git bisect good 716332397d5ea499874f3099d811f3b903c5e74f
+# good: [a18f7a825871c54e07d0f9536f1a36fc5d65b726] ZJIT: Pass braceless Hash literals to positional parameters directly
+git bisect good a18f7a825871c54e07d0f9536f1a36fc5d65b726
+# bad: [c95320d3facbcd732cec3643acabf2025c0d1f58] ZJIT: Specialize zsuper from methods with keyword parameters
+git bisect bad c95320d3facbcd732cec3643acabf2025c0d1f58
+# first 'bad' commit: [c95320d3facbcd732cec3643acabf2025c0d1f58] ZJIT: Specialize zsuper from methods with keyword parameters

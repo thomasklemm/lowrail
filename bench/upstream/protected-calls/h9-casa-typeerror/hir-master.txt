@@ -1,0 +1,13 @@
+  v22:StaticSymbol[:k] = Const Value(VALUE(0x95c10c))
+  PatchPoint NoSingletonClass(P@0x7fbbc243faa0)
+  PatchPoint MethodRedefined(P@0x7fbbc243faa0, m@0xc1e1, cme:0x7fbbc0421958)
+  v41:ObjectSubclass[class_exact:P] = GuardType v18, ObjectSubclass[class_exact:P] recompile
+  v70:Fixnum[0] = Const Value(0)
+  PushInlineFrame :m, v41 (0x7fbbc23d7620), num_args=2
+  v57:StaticSymbol[:k] = Const Value(VALUE(0x95c10c))
+  v60:HashExact = NewHash v57: v22
+  PatchPoint NoEPEscape(m)
+  v64:BasicObject = InvokeSuper v41, 0x0, v20, v60 # SendFallbackReason: super: complex argument passing to `super` call
+  PatchPoint NoEPEscape(m)
+  PopInlineFrame
+  PatchPoint NoEPEscape(block in <main>)

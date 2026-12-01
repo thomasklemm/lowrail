@@ -14,4 +14,6 @@ Xeon(R) Processor @ 2.60GHz. Builds: [build/](build/) (release, `--enable-yjit -
 | per call | [percall/](percall/README.md) | protected − public: master +235…292 Ir, proto +43…48, proto2 v3 +60…64; proto2 v3 beats master on alternating callers; benchmark-driver proto2 v3: protected shapes +27…39% (interp), +29…46% (ZJIT), public controls within ~A/A; proto slows public controls 7–19% in wall time |
 | correctness | [tests/](tests/README.md) | same results on master, proto and proto2 in every suite; differential probe identical in all modes |
 
+[h9-casa-typeerror/](h9-casa-typeerror/README.md): the h9 CASA divergence minimized to a 5-line zsuper-into-`(...)` script and bisected to `c95320d3fa` ("ZJIT: Specialize zsuper from methods with keyword parameters"); not related to protected calls.
+
 [probe/](probe/): `probe.rb` output per Ruby and mode (v1/v2 proto2 outputs, also identical, not kept).
