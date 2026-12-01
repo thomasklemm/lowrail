@@ -1,0 +1,16 @@
+### base 1891564 bytes
+panic: probe
+
+goroutine 1 [running]:
+main.boom(...)
+	probe/main.go:3
+main.main()
+	probe/main.go:6 +0x25
+### head 1216672 bytes
+panic: probe
+
+goroutine 1 [running]:
+main.boom(...)
+	probe/main.go:3
+main.main()
+	probe/main.go:6 +0x25

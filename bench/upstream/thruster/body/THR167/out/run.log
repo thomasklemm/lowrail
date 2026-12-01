@@ -1,0 +1,290 @@
+date: 2026-12-01T07:17:53Z
+go version go1.27.4 linux/amd64
+linux
+amd64
+local
+base: 549ad5877a94ee61d367dd09fbd996ce44b1dbe3
+head: 19760cb82a8fc8973fe0606f7cf2da6fd560ed64
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Processor @ 2.60GHz
+diff --git a/Makefile b/Makefile
+index fb0b6d3..453d941 100644
+--- a/Makefile
++++ b/Makefile
+@@ -9,7 +9,7 @@ build:
+ dist:
+ 	@for platform in $(PLATFORMS); do \
+ 		for arch in $(ARCHITECTURES); do \
+-			GOOS=$$platform GOARCH=$$arch CGO_ENABLED=0 go build -trimpath -o dist/thrust-$$platform-$$arch ./cmd/...; \
++			GOOS=$$platform GOARCH=$$arch CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o dist/thrust-$$platform-$$arch ./cmd/...; \
+ 		done \
+ 	done
+ 
+Preparing worktree (detached HEAD 549ad58)
+Preparing worktree (detached HEAD 19760cb)
+== sizes: make dist twice per side, each run with an empty GOCACHE
+go: downloading github.com/klauspost/compress v1.20.4
+go: downloading golang.org/x/crypto v0.59.0
+go: downloading golang.org/x/net v0.62.0
+go: downloading golang.org/x/text v0.44.0
+side  run  binary               bytes     sha256                                                            gzip9_bytes
+base  1    thrust-darwin-amd64  14088800  b9815ee0a5f192202136cb6ddbfd117dc7aa9a18c94e0e800c29cfa47a901f7b  7777780
+base  1    thrust-darwin-arm64  13208034  210c184413b4e9c4951a315f24674bc0865993e2b33bdec62c35d642cb68c7d4  7250259
+base  1    thrust-linux-amd64   13803451  f47c0a7621d05e049459b54b9438792e1b038f2b50029661dcca17c8fd7ff99f  7595577
+base  1    thrust-linux-arm64   12857169  1924d1c8f8dec17bd464fd8c3d642fe3386f2869a26f07bafa549d11d4f9b368  6919285
+base  2    thrust-darwin-amd64  14088800  b9815ee0a5f192202136cb6ddbfd117dc7aa9a18c94e0e800c29cfa47a901f7b  7777780
+base  2    thrust-darwin-arm64  13208034  210c184413b4e9c4951a315f24674bc0865993e2b33bdec62c35d642cb68c7d4  7250259
+base  2    thrust-linux-amd64   13803451  f47c0a7621d05e049459b54b9438792e1b038f2b50029661dcca17c8fd7ff99f  7595577
+base  2    thrust-linux-arm64   12857169  1924d1c8f8dec17bd464fd8c3d642fe3386f2869a26f07bafa549d11d4f9b368  6919285
+head  1    thrust-darwin-amd64  9625664   afaf847214596647a7bb63720b858885359c1daa51980b516588363c95177142  3903117
+head  1    thrust-darwin-arm64  8953330   00d4fa62f83fe6aaf8bd7fac39a0590bc8d6a844981d239357a751312ede8105  3578886
+head  1    thrust-linux-amd64   9433248   a8ff19151f0b6cd9518d6e3bf6b288bb00a89566254585712c83043447b3f3e9  3848713
+head  1    thrust-linux-arm64   8781984   e8587130cc3373342073bc9408bbb98e136afd2d2572c80880d9cae3778bd14c  3454525
+head  2    thrust-darwin-amd64  9625664   afaf847214596647a7bb63720b858885359c1daa51980b516588363c95177142  3903117
+head  2    thrust-darwin-arm64  8953330   00d4fa62f83fe6aaf8bd7fac39a0590bc8d6a844981d239357a751312ede8105  3578886
+head  2    thrust-linux-amd64   9433248   a8ff19151f0b6cd9518d6e3bf6b288bb00a89566254585712c83043447b3f3e9  3848713
+head  2    thrust-linux-arm64   8781984   e8587130cc3373342073bc9408bbb98e136afd2d2572c80880d9cae3778bd14c  3454525
+== file(1) and ELF sections, linux-amd64, run 1
+base-1/thrust-linux-amd64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=HQqbgPru7ZRdatWC1g4R/3KailFGaSUFzDm33wyFL/diula958et8fC4drfBRz/XevlOmIUUlbJNkrdt5o9, BuildID[sha1]=ccfda5dc8f05dcd6bf3a121e9a2d72c77464a42f, with debug_info, not stripped
+.note.go.buildid NOTE
+.gopclntab PROGBITS
+.go.buildinfo PROGBITS
+.debug_abbrev PROGBITS
+.debug_line PROGBITS
+.debug_frame PROGBITS
+.debug_gdb_scripts PROGBITS
+.debug_info PROGBITS
+.debug_loclists PROGBITS
+.debug_rnglists PROGBITS
+.debug_addr PROGBITS
+.symtab SYMTAB
+.strtab STRTAB
+head-1/thrust-linux-amd64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=n0kjmKGqbsra2u02z4bI/tGsnzPxunz9ibU3gIC21/diula958et8fC4drfBRz/992ygsz5GuLNXfKsbybW, BuildID[sha1]=6983887f96eff5d7d63505585b997607456c4f6c, stripped
+.note.go.buildid NOTE
+.gopclntab PROGBITS
+.go.buildinfo PROGBITS
+head-1/thrust-darwin-amd64: Mach-O 64-bit x86_64 executable, flags:<|DYLDLINK|PIE>
+head-1/thrust-darwin-arm64: Mach-O 64-bit arm64 executable, flags:<|DYLDLINK|PIE>
+head-1/thrust-linux-amd64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=n0kjmKGqbsra2u02z4bI/tGsnzPxunz9ibU3gIC21/diula958et8fC4drfBRz/992ygsz5GuLNXfKsbybW, BuildID[sha1]=6983887f96eff5d7d63505585b997607456c4f6c, stripped
+head-1/thrust-linux-arm64: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=pkQY_95QB7ayB-R7lh0e/UhZozN3-YvQEgjZlkcTd/O4pv9tTMgQJ8RbS4wnx5/P-6PgLGmFoAyd41xXGVG, BuildID[sha1]=6f620937054626195b65a4c35b4b13556ec02aff, stripped
+== size summary (run 1; bytes, MiB = bytes/1048576 as the PR body rounds them, MB = bytes/1e6)
+binary               base_bytes  head_bytes  change_pct  base_MiB  head_MiB  base_MB  head_MB  gzip_change_pct
+thrust-darwin-amd64  14088800    9625664     -31.68      13.4      9.2       14.1     9.6      -49.8
+thrust-darwin-arm64  13208034    8953330     -32.21      12.6      8.5       13.2     9.0      -50.6
+thrust-linux-amd64   13803451    9433248     -31.66      13.2      9.0       13.8     9.4      -49.3
+thrust-linux-arm64   12857169    8781984     -31.70      12.3      8.4       12.9     8.8      -50.1
+== go version -m on all four head binaries and base linux-amd64
+### head thrust-darwin-amd64
+/home/user/workspace/repo/.amp/in/orb-backup/thr/work/keep/head-1/thrust-darwin-amd64: go1.27.4
+	path	github.com/basecamp/thruster/cmd/thrust
+	mod	github.com/basecamp/thruster	v0.1.29-0.20261130215743-19760cb82a8f	
+	dep	github.com/klauspost/compress	v1.20.4	h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+	dep	golang.org/x/net	v0.62.0	h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+	dep	golang.org/x/text	v0.44.0	h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+1d0
+< /home/user/workspace/repo/.amp/in/orb-backup/thr/work/keep/base-1/thrust-linux-amd64: go1.27.4
+3c2
+< 	mod	github.com/basecamp/thruster	v0.1.29-0.20261119093208-549ad5877a94	
+---
+> 	mod	github.com/basecamp/thruster	v0.1.29-0.20261130215743-19760cb82a8f	
+16,17c15,16
+< 	build	vcs.revision=549ad5877a94ee61d367dd09fbd996ce44b1dbe3
+< 	build	vcs.time=2026-11-19T09:32:08Z
+---
+> 	build	vcs.revision=19760cb82a8fc8973fe0606f7cf2da6fd560ed64
+> 	build	vcs.time=2026-11-30T21:57:43Z
+== smoke: run the linux-amd64 binary without arguments
+### base
+ERROR: missing upstream command
+exit=1
+### head
+ERROR: missing upstream command
+exit=1
+== govulncheck on the built binaries (binary mode; needs network for the vulnerability database)
+### base
+go: downloading golang.org/x/vuln v1.9.0
+go: downloading golang.org/x/telemetry v0.0.0-20261111153349-cdaf7e97dd7b
+go: downloading golang.org/x/mod v0.43.0
+go: downloading golang.org/x/tools v0.52.0
+go: downloading golang.org/x/sync v0.25.0
+No vulnerabilities found.
+### head
+No vulnerabilities found.
+== govulncheck positive control: a program using golang.org/x/net v0.17.0 (http2 server, GO-2023-2102), built with and without -s -w
+### base 8546215 bytes
+Vulnerability #1: GO-2026-6617
+  More info: https://pkg.go.dev/vuln/GO-2026-6617
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #2: GO-2026-6612
+  More info: https://pkg.go.dev/vuln/GO-2026-6612
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #3: GO-2026-6611
+  More info: https://pkg.go.dev/vuln/GO-2026-6611
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #4: GO-2026-6603
+  More info: https://pkg.go.dev/vuln/GO-2026-6603
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #5: GO-2024-2687
+  More info: https://pkg.go.dev/vuln/GO-2024-2687
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.23.0
+### head 5804295 bytes
+Vulnerability #1: GO-2026-6866
+  More info: https://pkg.go.dev/vuln/GO-2026-6866
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.62.0
+Vulnerability #2: GO-2026-6860
+  More info: https://pkg.go.dev/vuln/GO-2026-6860
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.62.0
+Vulnerability #3: GO-2026-6629
+  More info: https://pkg.go.dev/vuln/GO-2026-6629
+    Found in: golang.org/x/text@v0.13.0
+    Fixed in: golang.org/x/text@v0.41.0
+Vulnerability #4: GO-2026-6617
+  More info: https://pkg.go.dev/vuln/GO-2026-6617
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #5: GO-2026-6612
+  More info: https://pkg.go.dev/vuln/GO-2026-6612
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #6: GO-2026-6611
+  More info: https://pkg.go.dev/vuln/GO-2026-6611
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #7: GO-2026-6610
+  More info: https://pkg.go.dev/vuln/GO-2026-6610
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #8: GO-2026-6603
+  More info: https://pkg.go.dev/vuln/GO-2026-6603
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.60.0
+Vulnerability #9: GO-2026-5970
+  More info: https://pkg.go.dev/vuln/GO-2026-5970
+    Found in: golang.org/x/text@v0.13.0
+    Fixed in: golang.org/x/text@v0.39.0
+Vulnerability #10: GO-2026-5942
+  More info: https://pkg.go.dev/vuln/GO-2026-5942
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.56.0
+Vulnerability #11: GO-2026-5030
+  More info: https://pkg.go.dev/vuln/GO-2026-5030
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.55.0
+Vulnerability #12: GO-2026-5029
+  More info: https://pkg.go.dev/vuln/GO-2026-5029
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.55.0
+Vulnerability #13: GO-2026-5028
+  More info: https://pkg.go.dev/vuln/GO-2026-5028
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.55.0
+Vulnerability #14: GO-2026-5027
+  More info: https://pkg.go.dev/vuln/GO-2026-5027
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.55.0
+Vulnerability #15: GO-2026-5026
+  More info: https://pkg.go.dev/vuln/GO-2026-5026
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.57.0
+Vulnerability #16: GO-2026-5025
+  More info: https://pkg.go.dev/vuln/GO-2026-5025
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.55.0
+Vulnerability #17: GO-2026-4918
+  More info: https://pkg.go.dev/vuln/GO-2026-4918
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.53.0
+Vulnerability #18: GO-2026-4441
+  More info: https://pkg.go.dev/vuln/GO-2026-4441
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.45.0
+Vulnerability #19: GO-2026-4440
+  More info: https://pkg.go.dev/vuln/GO-2026-4440
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.45.0
+Vulnerability #20: GO-2025-3595
+  More info: https://pkg.go.dev/vuln/GO-2025-3595
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.38.0
+Vulnerability #21: GO-2025-3503
+  More info: https://pkg.go.dev/vuln/GO-2025-3503
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.36.0
+Vulnerability #22: GO-2024-3333
+  More info: https://pkg.go.dev/vuln/GO-2024-3333
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.33.0
+Vulnerability #23: GO-2024-2687
+  More info: https://pkg.go.dev/vuln/GO-2024-2687
+    Found in: golang.org/x/net@v0.17.0
+    Fixed in: golang.org/x/net@v0.23.0
+== panic trace: thrust itself, panic added as the first line of internal.NewConfig, built by make dist
+79:func NewConfig() (*Config, error) {
+80-	panic("probe")
+### base
+panic: probe
+
+goroutine 1 [running]:
+github.com/basecamp/thruster/internal.NewConfig(...)
+	github.com/basecamp/thruster/internal/config.go:80
+main.main()
+	github.com/basecamp/thruster/cmd/thrust/main.go:16 +0x25
+exit=2
+panic build size 6392920
+79:func NewConfig() (*Config, error) {
+80-	panic("probe")
+### head
+panic: probe
+
+goroutine 1 [running]:
+github.com/basecamp/thruster/internal.NewConfig(...)
+	github.com/basecamp/thruster/internal/config.go:80
+main.main()
+	github.com/basecamp/thruster/cmd/thrust/main.go:16 +0x25
+exit=2
+panic build size 4292768
+panic traces identical
+== panic trace: the probe program from the PR body, built with the Makefile's flags
+### base 1891564 bytes
+panic: probe
+
+goroutine 1 [running]:
+main.boom(...)
+	probe/main.go:3
+main.main()
+	probe/main.go:6 +0x25
+### head 1216672 bytes
+panic: probe
+
+goroutine 1 [running]:
+main.boom(...)
+	probe/main.go:3
+main.main()
+	probe/main.go:6 +0x25
+== make test, base and head
+go test ./...
+?   	github.com/basecamp/thruster/cmd/thrust	[no test files]
+ok  	github.com/basecamp/thruster/internal	0.535s
+exit=0
+go test ./...
+?   	github.com/basecamp/thruster/cmd/thrust	[no test files]
+ok  	github.com/basecamp/thruster/internal	0.539s
+exit=0
+== make build unchanged: same diff for bin/
+go build -o bin/ ./cmd/...
+dee808f618b3c8d933313d9937b9256b11a9794cf411ba84554d238b349756ab  bin/thrust
+go build -o bin/ ./cmd/...
+a5aaac267719ad9a71d3c789663084b9bf8db87ccd0c2db1f9c30944ff9391ac  bin/thrust
+done

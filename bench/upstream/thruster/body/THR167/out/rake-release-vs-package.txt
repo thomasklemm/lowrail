@@ -1,0 +1,60 @@
+ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x86_64-linux]
+== CONTRIBUTING.md, Publishing a release
+## Publishing a release
+
+In order to ship the platform-specific binary inside a gem, we actually build
+multiple gems, one for each platform. The `rake release` task will build all the
+necessary gems.
+
+The comlete steps for releasing a new version are:
+
+- Update the version & changelog:
+  - [ ] update `lib/thruster/version.rb`
+  - [ ] update `CHANGELOG.md`
+  - [ ] commit and create a git tag (prefix the version with `v`, e.g. `v0.1.0`)
+
+- Build the native gems:
+  - [ ] `rake clobber` (to clean up any old packages)
+  - [ ] `rake package`
+
+- Push gems:
+== rake -P (prerequisites; indented lines are what the task depends on)
+rake build
+rake build:checksum
+    build
+rake build:native
+rake clean
+rake clobber
+    clean
+    clobber_package
+rake clobber_package
+--
+rake gem
+    pkg/thruster-0.1.28.gem
+    build:native
+    pkg/thruster-0.1.28-arm64-darwin.gem
+    pkg/thruster-0.1.28-x86_64-darwin.gem
+    pkg/thruster-0.1.28-x86_64-linux.gem
+--
+rake package
+    gem
+rake pkg
+rake pkg/thruster-0.1.28
+    MIT-LICENSE
+    README.md
+--
+rake release
+    build
+    release:guard_clean
+    release:source_control_push
+    release:rubygem_push
+rake release:guard_clean
+== rake -n release / package (dry run, which commands would run)
+** Execute (dry run) build
+** Execute (dry run) release:guard_clean
+** Execute (dry run) release:source_control_push
+** Execute (dry run) release:rubygem_push
+** Execute (dry run) release
+-- package:
+** Execute (dry run) build:native
+** Execute (dry run) gem

@@ -1,0 +1,9 @@
+panic: probe
+
+goroutine 1 [running]:
+github.com/basecamp/thruster/internal.NewConfig(...)
+	github.com/basecamp/thruster/internal/config.go:80
+main.main()
+	github.com/basecamp/thruster/cmd/thrust/main.go:16 +0x25
+exit=2
+panic build size 4292768

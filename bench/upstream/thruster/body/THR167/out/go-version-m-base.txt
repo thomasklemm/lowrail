@@ -1,0 +1,19 @@
+### base thrust-linux-amd64
+/home/user/workspace/repo/.amp/in/orb-backup/thr/work/keep/base-1/thrust-linux-amd64: go1.27.4
+	path	github.com/basecamp/thruster/cmd/thrust
+	mod	github.com/basecamp/thruster	v0.1.29-0.20261119093208-549ad5877a94	
+	dep	github.com/klauspost/compress	v1.20.4	h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+	dep	golang.org/x/net	v0.62.0	h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+	dep	golang.org/x/text	v0.44.0	h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=549ad5877a94ee61d367dd09fbd996ce44b1dbe3
+	build	vcs.time=2026-11-19T09:32:08Z
+	build	vcs.modified=false

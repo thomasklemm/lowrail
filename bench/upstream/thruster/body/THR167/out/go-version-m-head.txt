@@ -1,0 +1,76 @@
+### head thrust-darwin-amd64
+/home/user/workspace/repo/.amp/in/orb-backup/thr/work/keep/head-1/thrust-darwin-amd64: go1.27.4
+	path	github.com/basecamp/thruster/cmd/thrust
+	mod	github.com/basecamp/thruster	v0.1.29-0.20261130215743-19760cb82a8f	
+	dep	github.com/klauspost/compress	v1.20.4	h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+	dep	golang.org/x/net	v0.62.0	h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+	dep	golang.org/x/text	v0.44.0	h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=darwin
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=19760cb82a8fc8973fe0606f7cf2da6fd560ed64
+	build	vcs.time=2026-11-30T21:57:43Z
+	build	vcs.modified=false
+### head thrust-darwin-arm64
+/home/user/workspace/repo/.amp/in/orb-backup/thr/work/keep/head-1/thrust-darwin-arm64: go1.27.4
+	path	github.com/basecamp/thruster/cmd/thrust
+	mod	github.com/basecamp/thruster	v0.1.29-0.20261130215743-19760cb82a8f	
+	dep	github.com/klauspost/compress	v1.20.4	h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+	dep	golang.org/x/net	v0.62.0	h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+	dep	golang.org/x/text	v0.44.0	h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=19760cb82a8fc8973fe0606f7cf2da6fd560ed64
+	build	vcs.time=2026-11-30T21:57:43Z
+	build	vcs.modified=false
+### head thrust-linux-amd64
+/home/user/workspace/repo/.amp/in/orb-backup/thr/work/keep/head-1/thrust-linux-amd64: go1.27.4
+	path	github.com/basecamp/thruster/cmd/thrust
+	mod	github.com/basecamp/thruster	v0.1.29-0.20261130215743-19760cb82a8f	
+	dep	github.com/klauspost/compress	v1.20.4	h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+	dep	golang.org/x/net	v0.62.0	h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+	dep	golang.org/x/text	v0.44.0	h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=19760cb82a8fc8973fe0606f7cf2da6fd560ed64
+	build	vcs.time=2026-11-30T21:57:43Z
+	build	vcs.modified=false
+### head thrust-linux-arm64
+/home/user/workspace/repo/.amp/in/orb-backup/thr/work/keep/head-1/thrust-linux-arm64: go1.27.4
+	path	github.com/basecamp/thruster/cmd/thrust
+	mod	github.com/basecamp/thruster	v0.1.29-0.20261130215743-19760cb82a8f	
+	dep	github.com/klauspost/compress	v1.20.4	h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+	dep	golang.org/x/net	v0.62.0	h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+	dep	golang.org/x/text	v0.44.0	h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=linux
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=19760cb82a8fc8973fe0606f7cf2da6fd560ed64
+	build	vcs.time=2026-11-30T21:57:43Z
+	build	vcs.modified=false
