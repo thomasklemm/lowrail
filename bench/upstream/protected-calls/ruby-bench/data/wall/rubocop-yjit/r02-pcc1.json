@@ -1,0 +1,687 @@
+{
+  "kind": "wall",
+  "ruby": "ruby 4.1.0dev (2026-12-01T08:04:27Z HEAD a3a8cd32b5) +YJIT +PRISM [x86_64-linux]",
+  "warmup": 60,
+  "itrs": 50,
+  "gc_heap_init": "33554432",
+  "cg_nogc": false,
+  "warmup_times": [
+    1.2604610020007385,
+    0.2553760760001751,
+    0.17459769600009167,
+    0.1538879089994225,
+    0.12340435399983107,
+    0.13476548699964042,
+    0.1780644200007373,
+    0.2593647839994446,
+    0.11276453699974809,
+    0.13525928800027032,
+    0.10893030100032774,
+    0.10489430300003733,
+    0.10122433500055195,
+    0.10872195499996451,
+    0.1961364560002039,
+    0.11684109799989528,
+    0.109966746000282,
+    0.11031379799987917,
+    0.11422829700040893,
+    0.10943501399924571,
+    0.12001212399991346,
+    0.14380206199984968,
+    0.12102391899952636,
+    0.1240849949999756,
+    0.13194056399970577,
+    0.11258497600010742,
+    0.11774682499981282,
+    0.11347158000080526,
+    0.13183745100013766,
+    0.1888550160001614,
+    0.10769910799990612,
+    0.12654452600054356,
+    0.10988269300014508,
+    0.10502460099996824,
+    0.10701159600012033,
+    0.1034577709997393,
+    0.12357716599944979,
+    0.12537707699993916,
+    0.11543995600004564,
+    0.12796852999963448,
+    0.1121399889998429,
+    0.11146275199917,
+    0.10886777800078562,
+    0.11746956600018166,
+    0.13242587000058847,
+    0.123014054000123,
+    0.11445967100007692,
+    0.11705349900057627,
+    0.12197824499980925,
+    0.13185738999982277,
+    0.14012233399989782,
+    0.12413188300070033,
+    0.13669145400035632,
+    0.13022949399965,
+    0.11741182300011133,
+    0.1102762470000016,
+    0.1099506910004493,
+    0.10947058800047671,
+    0.10789537500022561,
+    0.10832664800000202
+  ],
+  "warm_jit": [
+    {
+      "yjit_compiled_iseqs": 647,
+      "yjit_compiled_blocks": 10295,
+      "yjit_invalidations": 326
+    },
+    {
+      "yjit_compiled_iseqs": 2344,
+      "yjit_compiled_blocks": 46741,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 2544,
+      "yjit_compiled_blocks": 51097,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 2667,
+      "yjit_compiled_blocks": 53082,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 2762,
+      "yjit_compiled_blocks": 54522,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 2780,
+      "yjit_compiled_blocks": 54832,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 2829,
+      "yjit_compiled_blocks": 55575,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 2836,
+      "yjit_compiled_blocks": 55818,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3165,
+      "yjit_compiled_blocks": 60045,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3165,
+      "yjit_compiled_blocks": 60077,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3218,
+      "yjit_compiled_blocks": 60931,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3218,
+      "yjit_compiled_blocks": 60973,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3218,
+      "yjit_compiled_blocks": 60975,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3218,
+      "yjit_compiled_blocks": 60975,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3218,
+      "yjit_compiled_blocks": 60975,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3267,
+      "yjit_compiled_blocks": 61755,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61834,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61834,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61834,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61849,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61849,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61853,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61853,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61853,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61853,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61853,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61853,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61853,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3269,
+      "yjit_compiled_blocks": 61853,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3273,
+      "yjit_compiled_blocks": 61878,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63815,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    },
+    {
+      "yjit_compiled_iseqs": 3415,
+      "yjit_compiled_blocks": 63817,
+      "yjit_invalidations": 369
+    }
+  ],
+  "times": [
+    0.1167071189993294,
+    0.11887235599988344,
+    0.10556736299986369,
+    0.11691613199946005,
+    0.11083650799992029,
+    0.10754357199948572,
+    0.11060911900040082,
+    0.10499283599983755,
+    0.11236366700086364,
+    0.1236207749998357,
+    0.11386640500040812,
+    0.1179601060002824,
+    0.1141594000000623,
+    0.11999217299944576,
+    0.11671518099956302,
+    0.13045934900037537,
+    0.1339917510003943,
+    0.1418962489997284,
+    0.13201809400015918,
+    0.11844797499998094,
+    0.11624211100024695,
+    0.1513753599992924,
+    0.10590353000043251,
+    0.10337387100025808,
+    0.10248882300038531,
+    0.11339738199967542,
+    0.15508114200019918,
+    0.13863097300054505,
+    0.11643743700005871,
+    0.11018551899996964,
+    0.10597909199987043,
+    0.11119785600021714,
+    0.11252624799999467,
+    0.12672048800050106,
+    0.13908993200038822,
+    0.11680665699987003,
+    0.13108201900013228,
+    0.11110815600022761,
+    0.1090828420001344,
+    0.1091491170000154,
+    0.1029445839994878,
+    0.10725101099978929,
+    0.11866123900017556,
+    0.1015869949997068,
+    0.10327811200022552,
+    0.09905205099948944,
+    0.10285565499998484,
+    0.1108021939999162,
+    0.1091335840001193,
+    0.11268961999940075
+  ],
+  "jit_deltas": [
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 14,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    },
+    {
+      "yjit_compiled_iseqs": 0,
+      "yjit_compiled_blocks": 0,
+      "yjit_invalidations": 0
+    }
+  ],
+  "gc_count": 6,
+  "jit_after": {
+    "yjit_compiled_iseqs": 3417,
+    "yjit_compiled_blocks": 63845,
+    "yjit_invalidations": 369
+  }
+}

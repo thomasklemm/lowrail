@@ -1,0 +1,16 @@
+activerecord          10.0 per itr  denied 0  warm itr 0.318s  ActiveRecord::Relation::WhereClause#predicates 10
+chunky-png             0.0 per itr  denied 0  warm itr 0.817s  
+erubi-rails            0.0 per itr  denied 0  warm itr 1.439s  
+hexapdf                0.0 per itr  denied 0  warm itr 2.910s  
+liquid-c            4700.0 per itr  denied 0  warm itr 0.082s  Liquid::Condition#child_relation 4700
+liquid-compile         0.0 per itr  denied 0  warm itr 0.056s  
+liquid-il              0.0 per itr  denied 0  warm itr 0.461s  
+liquid-render       4700.0 per itr  denied 0  warm itr 0.177s  Liquid::Condition#child_relation 4700
+lobsters           16803.0 per itr  denied 0  warm itr 1.165s  ActiveSupport::OrderedOptions#_get 9543; ActiveRecord::Relation::WhereClause#predicates 2368; ActionDispatch::Routing::UrlFor#optimize_routes_generation? 2134
+mail                   0.0 per itr  denied 0  warm itr 0.138s  
+psych-load             0.0 per itr  denied 0  warm itr 2.311s  
+railsbench         54836.0 per itr  denied 0  warm itr 2.743s  ActiveSupport::OrderedOptions#_get 41805; ActionDispatch::Routing::UrlFor#optimize_routes_generation? 9057; Gem::Version#sort_key 3974
+rubocop             5365.0 per itr  denied 0  warm itr 0.204s  RuboCop::AST::Descendence#visit_descendants 2592; RuboCop::AST::Node#parent= 2122; Parser::Source::TreeRewriter::Action#place_in_hierarchy 162
+ruby-lsp               6.0 per itr  denied 0  warm itr 0.195s  Gem::Version#sort_key 6
+sequel                 0.0 per itr  denied 0  warm itr 0.069s  
+shipit             30469.0 per itr  denied 0  warm itr 2.010s  ActiveRecord::Relation::WhereClause#predicates 24086; ActiveSupport::OrderedOptions#_get 5190; ActiveRecord::PredicateBuilder#table= 881

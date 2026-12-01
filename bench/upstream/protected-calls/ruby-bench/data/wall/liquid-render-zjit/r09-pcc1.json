@@ -1,0 +1,537 @@
+{
+  "kind": "wall",
+  "ruby": "ruby 4.1.0dev (2026-12-01T08:04:27Z HEAD a3a8cd32b5) +ZJIT +PRISM [x86_64-linux]",
+  "warmup": 35,
+  "itrs": 50,
+  "gc_heap_init": "33554432",
+  "cg_nogc": false,
+  "warmup_times": [
+    0.23997706999944057,
+    0.0950590820002617,
+    0.1070478120000189,
+    0.1266227500000241,
+    0.09392422899964004,
+    0.0908333200004563,
+    0.11921500100015692,
+    0.09294258299996727,
+    0.0830004210001789,
+    0.0841290240005037,
+    0.1336621880000166,
+    0.12167981499987945,
+    0.08708568400015793,
+    0.0855161039999075,
+    0.10935910500029422,
+    0.08664938899983099,
+    0.09007013000064035,
+    0.10062743699927523,
+    0.0947288009992917,
+    0.08777886799998669,
+    0.08554984100010188,
+    0.1023252479999428,
+    0.09797875799995381,
+    0.08596621800006687,
+    0.09130215000004682,
+    0.11182553499929782,
+    0.09014342000045872,
+    0.08529244400051539,
+    0.10612942299940187,
+    0.08904791099939757,
+    0.08732186899942462,
+    0.10087933399972826,
+    0.10881795000022976,
+    0.08866415899956337,
+    0.08584866999990481
+  ],
+  "warm_jit": [
+    {
+      "zjit_compiled_iseqs": 337,
+      "zjit_side_exits": 6592,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 505,
+      "zjit_side_exits": 10161,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 506,
+      "zjit_side_exits": 10175,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 507,
+      "zjit_side_exits": 10180,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 508,
+      "zjit_side_exits": 10194,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 508,
+      "zjit_side_exits": 10194,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 511,
+      "zjit_side_exits": 10231,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 513,
+      "zjit_side_exits": 10270,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 513,
+      "zjit_side_exits": 10270,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 513,
+      "zjit_side_exits": 10270,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 513,
+      "zjit_side_exits": 10270,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 513,
+      "zjit_side_exits": 10270,
+      "zjit_invalidation_ns": 557391
+    },
+    {
+      "zjit_compiled_iseqs": 513,
+      "zjit_side_exits": 10270,
+      "zjit_invalidation_ns": 557391
+    }
+  ],
+  "times": [
+    0.08369243200013443,
+    0.11982240700035618,
+    0.09878410500004975,
+    0.08237662400006229,
+    0.08317373599948041,
+    0.11197298400020372,
+    0.08516301500003465,
+    0.0915415010003926,
+    0.10372765499960224,
+    0.0893690869997954,
+    0.08331439499943372,
+    0.08157377099996665,
+    0.09939552400010143,
+    0.09956520800005819,
+    0.08475619099954201,
+    0.08228561299983994,
+    0.11527034300070227,
+    0.08954793900011282,
+    0.08413457799997559,
+    0.09572992700032046,
+    0.12482031400031701,
+    0.08377705599923502,
+    0.09400972599996749,
+    0.10148880199994892,
+    0.08937801499996567,
+    0.08490956199966604,
+    0.08908083099959185,
+    0.11595983400002297,
+    0.08568325499982166,
+    0.0870968150002227,
+    0.10683151600005658,
+    0.1155598209998061,
+    0.08286963099999411,
+    0.08466027200029203,
+    0.09328163800000766,
+    0.09320475200001965,
+    0.08297502400000667,
+    0.08107430700056284,
+    0.09711902800063399,
+    0.09062004899988096,
+    0.0811594619999596,
+    0.08088637499986362,
+    0.10506256900043809,
+    0.08193440000013652,
+    0.08110236099946633,
+    0.09247096700073598,
+    0.10437189000003855,
+    0.08123213799990481,
+    0.08109657200020592,
+    0.0946488749996206
+  ],
+  "jit_deltas": [
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    },
+    {
+      "zjit_compiled_iseqs": 0,
+      "zjit_side_exits": 0,
+      "zjit_invalidation_ns": 0
+    }
+  ],
+  "gc_count": 14,
+  "jit_after": {
+    "zjit_compiled_iseqs": 515,
+    "zjit_side_exits": 10318,
+    "zjit_invalidation_ns": 557391
+  }
+}

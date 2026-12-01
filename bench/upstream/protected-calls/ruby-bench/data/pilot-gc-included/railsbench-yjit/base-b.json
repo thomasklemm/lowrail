@@ -1,0 +1,33 @@
+{
+  "kind": "cg",
+  "ruby": "ruby 4.1.0dev (2026-12-01T05:06:20Z HEAD fb69fe293b) +YJIT +PRISM [x86_64-linux]",
+  "warmup": 10,
+  "itrs": 3,
+  "gc_heap_init": "33554432",
+  "warmup_times": [
+    19.732642643999952,
+    14.761533059999692,
+    16.368666871000187,
+    14.696822510999937,
+    14.44144990299992,
+    13.932672519999869,
+    13.653804990000026,
+    13.204797401000178,
+    12.345471670999814,
+    13.094714834000115
+  ],
+  "gc_segments": 166,
+  "gc_count": 4,
+  "jit_delta": {
+    "yjit_compiled_iseqs": 7,
+    "yjit_compiled_blocks": 88,
+    "yjit_code_bytes": 9760,
+    "yjit_invalidations": 0
+  },
+  "jit_after": {
+    "yjit_compiled_iseqs": 2721,
+    "yjit_compiled_blocks": 39879,
+    "yjit_code_bytes": 3500894,
+    "yjit_invalidations": 723
+  }
+}

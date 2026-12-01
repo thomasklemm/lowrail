@@ -10,6 +10,7 @@ Can every `protected` call with an explicit receiver (`other.secret`) get cheape
 * **Whole requests barely move.** PCC1's whole-request Callgrind is −0.26% to +0.21% without a JIT and −0.10% to −0.32% under master ZJIT on five apps (Blog −1.73%, Hackatime −1.78%, where PCC1's own A/A is 1.1% and 2.9%); master's A/A is ≤ 0.30%. YJIT unchanged. In wall time (benchmark-driver, A/A within ±4%) PCC1 makes protected calls 27–39% faster without a JIT and 29–46% under ZJIT.
 * **New correctness lead:** `zjit-headline9` raises `TypeError` (no implicit conversion of Array into Hash) at CASA's casa_case.rb:206 under ZJIT, 10 times, where master ZJIT raises it 0 times. Not minimized; nothing filed.
 * **ZJIT:** k0kubun's `zjit-headline9` compiles protected sends at the cost of public ones (our closed ruby/ruby#19483 as `4cd6ebded9`, plus his `6b111be2d6`); ruby/ruby master still falls back on all of them, and Shopify/ruby#1109 is open and unassigned. What remains after headline9 is protected `ALIAS`/`REFINED` entries, sends ZJIT leaves dynamic for other reasons, and every Ruby without a JIT: the interpreter path PCC1 covers.
+* **ruby-bench** ([ruby-bench/](../../bench/upstream/protected-calls/ruby-bench/README.md)): no wall-time effect on railsbench, lobsters, shipit, rubocop or the liquid benchmarks in any mode (gated cells inside A/A, about ±3% resolution). Callgrind Ir per iteration falls 0.10–0.27% without a JIT and 0.19–0.28% under ZJIT where protected sends are dense, outside the Ir A/A; YJIT unchanged.
 * **Recommendation:** keep PCC1 held. It is exact and large per call, but no app request moves outside A/A without a JIT, and a new VM mechanism needs a ruby-bench effect. Thomas decides whether to pursue it (next step: railsbench and lobsters with A/A). On the ZJIT side nothing is to build: the fix sits in k0kubun's headline branches. OO1 stays as it is.
 
 ## Pins and method
@@ -145,7 +146,7 @@ Probes, identical to master in the interpreter, `--yjit` and `--zjit`: ours ([pr
 
 ## Recommendation
 
-* **PCC1: held, parked unless Thomas wants it.** It is exact (two approving reviews on `a3a8cd32b5`, large probes, full suites), L2, and halves the interpreter's cost per protected call, but whole requests stay inside A/A without a JIT and ruby/ruby needs a ruby-bench effect for a new VM mechanism. If Thomas wants to pursue it: railsbench and lobsters with A/A on PCC1, then he names the item.
+* **PCC1: held, parked unless Thomas wants it.** It is exact (two approving reviews on `a3a8cd32b5`, large probes, full suites), L2, and halves the interpreter's cost per protected call, but whole requests stay inside A/A without a JIT and ruby/ruby needs a ruby-bench effect for a new VM mechanism. ruby-bench (railsbench, lobsters and four more, with A/A) shows no wall-time effect and 0.1–0.3% fewer Ir; if Thomas still wants it, he names the item.
 * **ZJIT:** nothing to build; the guard is in k0kubun's headline branches. If it hasn't reached master before 4.1, that is the item to ask about, not a new PR.
 * **Rails:** no new per-site changes. OO1 keeps its own per-call case on 4.0.x.
 * **h9 CASA divergence:** minimized and bisected (above); a note to k0kubun needs Thomas.

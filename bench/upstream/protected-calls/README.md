@@ -13,6 +13,7 @@ Xeon(R) Processor @ 2.60GHz. Builds: [build/](build/) (release, `--enable-yjit -
 | whole-request Ir | [request/](request/README.md) | proto moves requests by < 0.4% (interpreter and ZJIT, allocator noise out); YJIT unchanged; h9 ZJIT 11–17% below master ZJIT; h9 ZJIT diverges on CASA (`TypeError` at `casa_case.rb:206`) |
 | per call | [percall/](percall/README.md) | protected − public: master +235…292 Ir, proto +43…48, proto2 v3 +60…64; proto2 v3 beats master on alternating callers; benchmark-driver proto2 v3: protected shapes +27…39% (interp), +29…46% (ZJIT), public controls within ~A/A; proto slows public controls 7–19% in wall time |
 | correctness | [tests/](tests/README.md) | same results on master, proto and proto2 in every suite; differential probe identical in all modes |
+| ruby-bench (PCC1) | [ruby-bench/](ruby-bench/README.md) | wall time doesn't move (gated cells inside A/A, about ±3% resolution); Callgrind −0.10…−0.27% Ir/itr without a JIT and −0.19…−0.28% under ZJIT on railsbench, lobsters, shipit and the liquid benchmarks, outside the Ir A/A; YJIT unchanged |
 
 [h9-casa-typeerror/](h9-casa-typeerror/README.md): the h9 CASA divergence minimized to a 5-line zsuper-into-`(...)` script and bisected to `c95320d3fa` ("ZJIT: Specialize zsuper from methods with keyword parameters"); not related to protected calls.
 

@@ -1,0 +1,159 @@
+{
+  "kind": "count",
+  "ruby": "ruby 4.1.0dev (2026-12-01T05:06:20Z HEAD fb69fe293b) +PRISM [x86_64-linux]",
+  "warmup": 3,
+  "itrs": 3,
+  "gc_heap_init": "33554432",
+  "warmup_times": [
+    1.5236271059998217,
+    1.3124262309997903,
+    1.1646618750000926
+  ],
+  "sites": [
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/4.1.0+7/ipaddr.rb",
+      "line": 217,
+      "label": "include?",
+      "callee": "IPAddr#begin_addr",
+      "def_type": 0,
+      "ok": 5472,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/relation/where_clause.rb",
+      "line": 29,
+      "label": "merge",
+      "callee": "ActiveRecord::Relation::WhereClause#predicates",
+      "def_type": 3,
+      "ok": 2868,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/relation/where_clause.rb",
+      "line": 15,
+      "label": "+",
+      "callee": "ActiveRecord::Relation::WhereClause#predicates",
+      "def_type": 3,
+      "ok": 4236,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/relation/calculations.rb",
+      "line": 319,
+      "label": "pluck",
+      "callee": "ActiveRecord::QueryMethods#arel_columns",
+      "def_type": 0,
+      "ok": 594,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/relation/predicate_builder.rb",
+      "line": 77,
+      "label": "with",
+      "callee": "ActiveRecord::PredicateBuilder#table=",
+      "def_type": 2,
+      "ok": 576,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/relation/query_methods.rb",
+      "line": 1093,
+      "label": "rewhere",
+      "callee": "ActiveRecord::QueryMethods#build_where_clause",
+      "def_type": 0,
+      "ok": 186,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/relation/batches.rb",
+      "line": 441,
+      "label": "block in batch_on_unloaded_relation",
+      "callee": "ActiveRecord::Relation#load_records",
+      "def_type": 0,
+      "ok": 186,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activesupport-8.1.4.1/lib/active_support/ordered_options.rb",
+      "line": 94,
+      "label": "block in initialize",
+      "callee": "ActiveSupport::OrderedOptions#_get",
+      "def_type": 1,
+      "ok": 28629,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/actionview-8.1.4.1/lib/action_view/routing_url_for.rb",
+      "line": 136,
+      "label": "optimize_routes_generation?",
+      "callee": "ActionDispatch::Routing::UrlFor#optimize_routes_generation?",
+      "def_type": 0,
+      "ok": 6402,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/relation/calculations.rb",
+      "line": 494,
+      "label": "execute_simple_calculation",
+      "callee": "ActiveRecord::Calculations#aggregate_column",
+      "def_type": 0,
+      "ok": 378,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/4.1.0+7/rubygems/version.rb",
+      "line": 369,
+      "label": "<=>",
+      "callee": "Gem::Version#sort_key",
+      "def_type": 3,
+      "ok": 342,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/4.1.0+7/rubygems/version.rb",
+      "line": 370,
+      "label": "<=>",
+      "callee": "Gem::Version#sort_key",
+      "def_type": 3,
+      "ok": 342,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/relation/predicate_builder.rb",
+      "line": 101,
+      "label": "block in expand_from_hash",
+      "callee": "ActiveRecord::PredicateBuilder#expand_from_hash",
+      "def_type": 0,
+      "ok": 162,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/associations/join_dependency.rb",
+      "line": 97,
+      "label": "block in join_constraints",
+      "callee": "ActiveRecord::Associations::JoinDependency#join_root",
+      "def_type": 3,
+      "ok": 12,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/associations/join_dependency.rb",
+      "line": 98,
+      "label": "block in join_constraints",
+      "callee": "ActiveRecord::Associations::JoinDependency#join_root",
+      "def_type": 3,
+      "ok": 12,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/activerecord-8.1.4.1/lib/active_record/associations/join_dependency.rb",
+      "line": 98,
+      "label": "block in join_constraints",
+      "callee": "ActiveRecord::Associations::JoinDependency#join_type",
+      "def_type": 3,
+      "ok": 12,
+      "denied": 0
+    }
+  ],
+  "per_itr": 16803.0
+}

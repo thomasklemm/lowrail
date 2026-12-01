@@ -1,0 +1,141 @@
+{
+  "kind": "count",
+  "ruby": "ruby 4.1.0dev (2026-12-01T05:06:20Z HEAD fb69fe293b) +PRISM [x86_64-linux]",
+  "warmup": 3,
+  "itrs": 3,
+  "gc_heap_init": "33554432",
+  "warmup_times": [
+    0.32097674699980416,
+    0.2175961460002327,
+    0.2037917750003544
+  ],
+  "sites": [
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/rubocop-ast-1.46.0/lib/rubocop/ast/node.rb",
+      "line": 160,
+      "label": "block in initialize",
+      "callee": "RuboCop::AST::Node#parent=",
+      "def_type": 0,
+      "ok": 6366,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/map/send.rb",
+      "line": 25,
+      "label": "block in with_operator",
+      "callee": "Parser::Source::Map::Send#update_operator",
+      "def_type": 0,
+      "ok": 204,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/map.rb",
+      "line": 133,
+      "label": "block in with_expression",
+      "callee": "Parser::Source::Map#update_expression",
+      "def_type": 0,
+      "ok": 324,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/map/variable.rb",
+      "line": 20,
+      "label": "block in with_operator",
+      "callee": "Parser::Source::Map::Variable#update_operator",
+      "def_type": 0,
+      "ok": 96,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/map/constant.rb",
+      "line": 21,
+      "label": "block in with_operator",
+      "callee": "Parser::Source::Map::Constant#update_operator",
+      "def_type": 0,
+      "ok": 24,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/tree_rewriter.rb",
+      "line": 143,
+      "label": "merge!",
+      "callee": "Parser::Source::TreeRewriter#action_root",
+      "def_type": 3,
+      "ok": 207,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/tree_rewriter/action.rb",
+      "line": 222,
+      "label": "merge",
+      "callee": "Parser::Source::TreeRewriter::Action#children",
+      "def_type": 3,
+      "ok": 267,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/tree_rewriter/action.rb",
+      "line": 222,
+      "label": "merge",
+      "callee": "Parser::Source::TreeRewriter::Action#combine_children",
+      "def_type": 0,
+      "ok": 267,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/tree_rewriter/action.rb",
+      "line": 132,
+      "label": "block in combine_children",
+      "callee": "Parser::Source::TreeRewriter::Action#place_in_hierarchy",
+      "def_type": 0,
+      "ok": 486,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/rubocop-ast-1.46.0/lib/rubocop/ast/node/mixin/descendence.rb",
+      "line": 112,
+      "label": "block in visit_descendants",
+      "callee": "RuboCop::AST::Descendence#visit_descendants",
+      "def_type": 0,
+      "ok": 7776,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/tree_rewriter/action.rb",
+      "line": 118,
+      "label": "place_in_hierarchy",
+      "callee": "Parser::Source::TreeRewriter::Action#do_combine",
+      "def_type": 0,
+      "ok": 63,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/tree_rewriter/action.rb",
+      "line": 120,
+      "label": "place_in_hierarchy",
+      "callee": "Parser::Source::TreeRewriter::Action#with",
+      "def_type": 0,
+      "ok": 9,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/tree_rewriter/action.rb",
+      "line": 121,
+      "label": "place_in_hierarchy",
+      "callee": "Parser::Source::TreeRewriter::Action#children",
+      "def_type": 3,
+      "ok": 3,
+      "denied": 0
+    },
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/gems/parser-3.3.9.0/lib/parser/source/tree_rewriter/action.rb",
+      "line": 121,
+      "label": "place_in_hierarchy",
+      "callee": "Parser::Source::TreeRewriter::Action#combine_children",
+      "def_type": 0,
+      "ok": 3,
+      "denied": 0
+    }
+  ],
+  "per_itr": 5365.0
+}

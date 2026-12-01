@@ -1,0 +1,6 @@
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+-- create_table(:posts, {force: true})
+   -> 0.0041s
+-- create_table(:comments, {force: true})
+   -> 0.0004s

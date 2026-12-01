@@ -1,0 +1,177 @@
+==204210== Callgrind, a call-graph generating cache profiler
+==204210== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==204210== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==204210== Command: ruby --zjit -I /home/user/w/cgext-pcc1 /home/user/w/rbc/cg-lobsters-zjit-pcc1-c-pcc1/benchmarks/lobsters/benchmark.rb
+==204210== Parent PID: 204185
+==204210== 
+==204210== For interactive control, run 'callgrind_control -h'.
+--204210-- VALGRIND INTERNAL ERROR: Valgrind received a signal 11 (SIGSEGV) - exiting
+--204210-- si_code=2;  Faulting address: 0x37BCB000;  sp: 0x1002da3500
+
+valgrind: the 'impossible' happened:
+   Killed by fatal signal
+
+host stacktrace:
+==204210==    at 0x58176E59: dis_ESC_NONE.constprop.0 (guest_amd64_toIR.c:524)
+==204210==    by 0x5819C87F: disInstr_AMD64_WRK (guest_amd64_toIR.c:32509)
+==204210==    by 0x5819D145: disInstr_AMD64 (guest_amd64_toIR.c:32677)
+==204210==    by 0x5812B4C6: disassemble_basic_block_till_stop.constprop.0 (guest_generic_bb_to_IR.c:956)
+==204210==    by 0x5812BCA0: bb_to_IR (guest_generic_bb_to_IR.c:1365)
+==204210==    by 0x5810FA3F: LibVEX_FrontEnd (main_main.c:583)
+==204210==    by 0x581103AC: LibVEX_Translate (main_main.c:1235)
+==204210==    by 0x580A01B7: vgPlain_translate (m_translate.c:1831)
+==204210==    by 0x58072050: vgPlain_scheduler (scheduler.c:1141)
+==204210==    by 0x580C831C: run_a_thread_NORETURN (syswrap-linux.c:101)
+
+sched status:
+  running_tid=1
+
+Thread 1: status = VgTs_Runnable (lwpid 204210)
+==204210==    at 0x37BCAFEF: ???
+==204210==    by 0x37BBE705: ???
+==204210==    by 0x37BBE191: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x3B19F7: vm_exec_core (insns.def:865)
+==204210==    by 0x39C1B9: rb_vm_exec (vm.c:2959)
+==204210==    by 0x3B4DA3: rb_vm_invokesuper (vm_insnhelper.c:6587)
+==204210==    by 0x37A80CD5: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3B4833: rb_vm_sendforward (vm_insnhelper.c:6550)
+==204210==    by 0x37A80BC9: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3B4DA3: rb_vm_invokesuper (vm_insnhelper.c:6587)
+==204210==    by 0x37A8027F: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3B4B13: rb_vm_invokesuperforward (vm_insnhelper.c:6607)
+==204210==    by 0x379D99A1: ???
+==204210==    by 0x37B6D5A9: ???
+==204210==    by 0x37A6FB4D: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3B4DA3: rb_vm_invokesuper (vm_insnhelper.c:6587)
+==204210==    by 0x37A6F8DD: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3B4DA3: rb_vm_invokesuper (vm_insnhelper.c:6587)
+==204210==    by 0x37711D23: ???
+==204210==    by 0x375E131A: ???
+==204210==    by 0x37A63E2B: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3B4DA3: rb_vm_invokesuper (vm_insnhelper.c:6587)
+==204210==    by 0x37A621AC: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3B4DA3: rb_vm_invokesuper (vm_insnhelper.c:6587)
+==204210==    by 0x37A61CD9: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x37A5F7CC: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3B4B13: rb_vm_invokesuperforward (vm_insnhelper.c:6607)
+==204210==    by 0x37A5E821: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x3ADA17: vm_exec_core (insns.def:915)
+==204210==    by 0x39C1B9: rb_vm_exec (vm.c:2959)
+==204210==    by 0x37A52027: ???
+==204210==    by 0x37A4F1C4: ???
+==204210==    by 0x37A4E09D: ???
+==204210==    by 0x37A4C394: ???
+==204210==    by 0x37A4B452: ???
+==204210==    by 0x37A497F5: ???
+==204210==    by 0x37A48DD7: ???
+==204210==    by 0x37A483F7: ???
+==204210==    by 0x37A47921: ???
+==204210==    by 0x379FBAFE: ???
+==204210==    by 0x37976700: ???
+==204210==    by 0x378CFF95: ???
+==204210==    by 0x37B6D896: ???
+==204210==    by 0x37A4529A: ???
+==204210==    by 0x37A44BCA: ???
+==204210==    by 0x37A44971: ???
+==204210==    by 0x37A43B8A: ???
+==204210==    by 0x37A4235A: ???
+==204210==    by 0x37A41495: ???
+==204210==    by 0x37A3FA9D: ???
+==204210==    by 0x37A3F020: ???
+==204210==    by 0x37A3DC41: ???
+==204210==    by 0x37A3D08A: ???
+==204210==    by 0x37A37255: ???
+==204210==    by 0x37A35A1A: ???
+==204210==    by 0x37A352F1: ???
+==204210==    by 0x37A34AAC: ???
+==204210==    by 0x37A327F9: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x37AE75D4: ???
+==204210==    by 0x37AE6DF8: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3A111A: rb_yield_values2 (vm.c:2006)
+==204210==    by 0x6E8913: each_with_index_i (enum.c:3015)
+==204210==    by 0x389B07: rb_vm_yield_with_cfunc (vm_insnhelper.c:5503)
+==204210==    by 0x37225E74: ???
+==204210==    by 0x37220018: ???
+==204210==    by 0x39C19B: rb_vm_exec (vm.c:622)
+==204210==    by 0x3A2E44: vm_call0_cc (vm_eval.c:103)
+==204210==    by 0x3A50E3: iterate_method (vm_eval.c:921)
+==204210==    by 0x3932BE: rb_iterate0 (vm_eval.c:1524)
+==204210==    by 0x3936F1: rb_block_call (vm_eval.c:1556)
+==204210==    by 0x6E9373: enum_each_with_index (enum.c:3051)
+==204210==    by 0x389C50: vm_call_cfunc_with_frame_ (vm_insnhelper.c:3957)
+==204210==    by 0x3AE131: vm_exec_core (vm_insnhelper.c:6510)
+==204210==    by 0x39C1B9: rb_vm_exec (vm.c:2959)
+==204210==    by 0x3746961E: ???
+==204210==    by 0x37220018: ???
+client stack range: [0x1FFEFED000 0x1FFF000FFF] client SP: 0x1FFEFFBC68
+valgrind stack range: [0x1002CA4000 0x1002DA3FFF] top usage: 18024 of 1048576
+
+Thread 2: status = VgTs_WaitSys syscall 232 (lwpid 204212)
+==204210==    at 0x242ED72E: __syscall_cancel_arch (syscall_cancel.S:56)
+==204210==    by 0x242E2387: __internal_syscall_cancel (cancellation.c:49)
+==204210==    by 0x242E23CC: __syscall_cancel (cancellation.c:75)
+==204210==    by 0x24363A2C: epoll_wait (epoll_wait.c:30)
+==204210==    by 0x339731: timer_thread_func (thread_sched_mn.c:1653)
+==204210==    by 0x242E58BA: start_thread (pthread_create.c:448)
+==204210==    by 0x243635AF: clone (clone.S:100)
+client stack range: [0x353D2000 0x35BD0FFF] client SP: 0x35BD0C08
+valgrind stack range: [0x1005E75000 0x1005F74FFF] top usage: 3480 of 1048576
+
+Thread 3: status = VgTs_WaitSys syscall 202 (lwpid 204333)
+==204210==    at 0x242ED72E: __syscall_cancel_arch (syscall_cancel.S:56)
+==204210==    by 0x242E2387: __internal_syscall_cancel (cancellation.c:49)
+==204210==    by 0x242E29AB: __futex_abstimed_wait_common (futex-internal.c:57)
+==204210==    by 0x242E505C: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:426)
+==204210==    by 0x339EE7: thread_sched_wait_running_turn (thread_pthread.c:259)
+==204210==    by 0x33A837: thread_sched_to_waiting_until_wakeup (thread_sched.c:1122)
+==204210==    by 0x340D05: sleep_hrtime_until.constprop.0.isra.0 (thread_sched.c:2616)
+==204210==    by 0x25C089: rb_f_sleep (process.c:4931)
+==204210==    by 0x389C50: vm_call_cfunc_with_frame_ (vm_insnhelper.c:3957)
+==204210==    by 0x3AD905: vm_exec_core (vm_insnhelper.c:6510)
+==204210==    by 0x39C1B9: rb_vm_exec (vm.c:2959)
+==204210==    by 0x3A028D: rb_vm_invoke_proc (vm.c:2106)
+==204210==    by 0x33DDEA: thread_do_start_proc (thread.c:664)
+==204210==    by 0x33F3C7: thread_start_func_2 (thread.c:682)
+==204210==    by 0x340519: nt_start (thread_sched.c:1985)
+==204210==    by 0x242E58BA: start_thread (pthread_create.c:448)
+==204210==    by 0x243635AF: clone (clone.S:100)
+client stack range: [0x3CF2A000 0x3D028FFF] client SP: 0x3D028538
+valgrind stack range: [0x1005F79000 0x1006078FFF] top usage: 5504 of 1048576
+
+
+Note: see also the FAQ in the source distribution.
+It contains workarounds to several common problems.
+In particular, if Valgrind aborted or crashed after
+identifying problems in your program, there's a good chance
+that fixing those problems will prevent Valgrind aborting or
+crashing, especially if it happened in m_mallocfree.c.
+
+If that doesn't help, please report this bug to: www.valgrind.org
+
+In the bug report, send all the above text, the valgrind
+version, and what OS and version you are using.  Thanks.
+

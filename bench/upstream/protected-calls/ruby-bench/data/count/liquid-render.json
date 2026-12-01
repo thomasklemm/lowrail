@@ -1,0 +1,24 @@
+{
+  "kind": "count",
+  "ruby": "ruby 4.1.0dev (2026-12-01T05:06:20Z HEAD fb69fe293b) +PRISM [x86_64-linux]",
+  "warmup": 3,
+  "itrs": 3,
+  "gc_heap_init": "33554432",
+  "warmup_times": [
+    0.18974256000001333,
+    0.17067824000014298,
+    0.177440248000039
+  ],
+  "sites": [
+    {
+      "path": "/home/user/w/rb-count/lib/ruby/gems/4.1.0+7/bundler/gems/liquid-4d4a565e98c1/lib/liquid/condition.rb",
+      "line": 70,
+      "label": "block in evaluate",
+      "callee": "Liquid::Condition#child_relation",
+      "def_type": 3,
+      "ok": 14100,
+      "denied": 0
+    }
+  ],
+  "per_itr": 4700.0
+}

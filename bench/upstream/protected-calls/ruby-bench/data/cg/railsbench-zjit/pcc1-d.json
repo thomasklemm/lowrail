@@ -1,0 +1,149 @@
+{
+  "kind": "cg",
+  "ruby": "ruby 4.1.0dev (2026-12-01T08:04:27Z HEAD a3a8cd32b5) +ZJIT +PRISM [x86_64-linux]",
+  "warmup": 20,
+  "itrs": 3,
+  "gc_heap_init": "33554432",
+  "cg_nogc": true,
+  "warmup_times": [
+    21.667570216999593,
+    13.373876100000416,
+    15.04300551200049,
+    15.096149431999947,
+    14.469033032999505,
+    11.219820407000043,
+    11.55478670499997,
+    11.237231012999473,
+    10.93253396,
+    13.52921602800052,
+    13.732992434000153,
+    14.326248136999311,
+    12.548449054999764,
+    13.323959264000223,
+    12.477545130999715,
+    14.775872526000057,
+    11.909398133999275,
+    12.22320653099996,
+    12.556594233000396,
+    13.070637204000377
+  ],
+  "warm_jit": [
+    {
+      "zjit_compiled_iseqs": 1187,
+      "zjit_side_exits": 23904,
+      "zjit_invalidation_ns": 64131782
+    },
+    {
+      "zjit_compiled_iseqs": 2504,
+      "zjit_side_exits": 48627,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2510,
+      "zjit_side_exits": 48725,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2549,
+      "zjit_side_exits": 49432,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2549,
+      "zjit_side_exits": 49432,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2551,
+      "zjit_side_exits": 49443,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2551,
+      "zjit_side_exits": 49443,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2555,
+      "zjit_side_exits": 49496,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2555,
+      "zjit_side_exits": 49496,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2555,
+      "zjit_side_exits": 49496,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2555,
+      "zjit_side_exits": 49496,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2555,
+      "zjit_side_exits": 49496,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2555,
+      "zjit_side_exits": 49496,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2555,
+      "zjit_side_exits": 49496,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2555,
+      "zjit_side_exits": 49496,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2556,
+      "zjit_side_exits": 49501,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2556,
+      "zjit_side_exits": 49501,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2560,
+      "zjit_side_exits": 49595,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2560,
+      "zjit_side_exits": 49595,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2560,
+      "zjit_side_exits": 49595,
+      "zjit_invalidation_ns": 66623690
+    },
+    {
+      "zjit_compiled_iseqs": 2560,
+      "zjit_side_exits": 49595,
+      "zjit_invalidation_ns": 66623690
+    }
+  ],
+  "gc_segments": 157,
+  "gc_count": 4,
+  "jit_delta": {
+    "zjit_compiled_iseqs": 7,
+    "zjit_side_exits": 48,
+    "zjit_invalidation_ns": 0
+  },
+  "jit_after": {
+    "zjit_compiled_iseqs": 2567,
+    "zjit_side_exits": 49643,
+    "zjit_invalidation_ns": 67399109
+  }
+}
