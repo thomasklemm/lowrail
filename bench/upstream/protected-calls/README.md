@@ -10,8 +10,8 @@ Xeon(R) Processor @ 2.60GHz. Builds: [build/](build/) (release, `--enable-yjit -
 | part | README | short result |
 | --- | --- | --- |
 | census | [census/](census/README.md) | 43–398 protected sends per request per app, 0 denied; `OrderedOptions#_get` 48%, `WhereClause#predicates` 24%; every (site, receiver class) sees exactly one caller class |
-| whole-request Ir | [request/](request/README.md) | proto moves requests by < 0.4% (interpreter and ZJIT, allocator noise out); YJIT unchanged; h9 ZJIT 11–17% below master ZJIT |
-| per call | [percall/](percall/README.md) | protected − public: master +235…292 Ir, proto +43…48, proto2 v3 +60…64; proto2 v3 beats master on alternating callers |
+| whole-request Ir | [request/](request/README.md) | proto moves requests by < 0.4% (interpreter and ZJIT, allocator noise out); YJIT unchanged; h9 ZJIT 11–17% below master ZJIT; h9 ZJIT diverges on CASA (`TypeError` at `casa_case.rb:206`) |
+| per call | [percall/](percall/README.md) | protected − public: master +235…292 Ir, proto +43…48, proto2 v3 +60…64; proto2 v3 beats master on alternating callers; benchmark-driver proto2 v3: protected shapes +27…39% (interp), +29…46% (ZJIT), public controls within ~A/A; proto slows public controls 7–19% in wall time |
 | correctness | [tests/](tests/README.md) | same results on master, proto and proto2 in every suite; differential probe identical in all modes |
 
 [probe/](probe/): `probe.rb` output per Ruby and mode (v1/v2 proto2 outputs, also identical, not kept).

@@ -66,4 +66,39 @@ protected, plus two caller classes alternating on one receiver class (`*_two_cal
 benchmark` prints it): master vs proto, master vs proto2 v3 and the A/A master vs master, interpreter and `--zjit`,
 on an otherwise idle orb. Raw output: [bd/](bd/).
 
-pending
+Interpreter, M i/s (each pair its own master run; ratio = second / master):
+
+| benchmark | A/A master / master2 | ratio | master / proto | **proto/master** | master / proto2 v3 | **proto2/master** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| iseq_public | 47.387 / 46.688 | -1.5% | 45.328 / 41.971 | **-7.4%** | 45.624 / 43.682 | **-4.3%** |
+| iseq_protected | 31.615 / 31.247 | -1.2% | 30.637 / 34.839 | **+13.7%** | 29.471 / 39.511 | **+34.1%** |
+| attr_reader_public | 68.617 / 69.406 | +1.1% | 67.97 / 58.739 | **-13.6%** | 66.669 / 68.65 | **+3.0%** |
+| attr_reader_protected | 39.654 / 39.973 | +0.8% | 40.16 / 48.767 | **+21.4%** | 40.293 / 56.114 | **+39.3%** |
+| cfunc_public | 45.35 / 46.501 | +2.5% | 44.357 / 40.238 | **-9.3%** | 45.677 / 46.634 | **+2.1%** |
+| cfunc_protected | 32.122 / 32.746 | +1.9% | 31.619 / 36.511 | **+15.5%** | 32.265 / 40.925 | **+26.8%** |
+| cfunc_public_two_callers | 24.034 / 23.337 | -2.9% | 23.512 / 20.605 | **-12.4%** | 23.454 / 23.898 | **+1.9%** |
+| cfunc_protected_two_callers | 16.18 / 16.014 | -1.0% | 15.846 / 13.344 | **-15.8%** | 16.346 / 17.72 | **+8.4%** |
+
+`--zjit`, M i/s (each pair its own master run; ratio = second / master):
+
+| benchmark | A/A master / master2 | ratio | master / proto | **proto/master** | master / proto2 v3 | **proto2/master** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| iseq_public | 100.834 / 104.02 | +3.2% | 97.264 / 90.744 | **-6.7%** | 107.589 / 109.175 | **+1.5%** |
+| iseq_protected | 27.737 / 27.094 | -2.3% | 28.833 / 38.804 | **+34.6%** | 28.424 / 41.536 | **+46.1%** |
+| attr_reader_public | 90.452 / 90.331 | -0.1% | 106.664 / 85.989 | **-19.4%** | 105.539 / 113.52 | **+7.6%** |
+| attr_reader_protected | 34.61 / 34.481 | -0.4% | 37.457 / 52.185 | **+39.3%** | 37.861 / 52.628 | **+39.0%** |
+| cfunc_public | 63.917 / 66.433 | +3.9% | 70.945 / 64.327 | **-9.3%** | 68.877 / 72.102 | **+4.7%** |
+| cfunc_protected | 32.332 / 32.728 | +1.2% | 30.871 / 38.523 | **+24.8%** | 32.004 / 41.191 | **+28.7%** |
+| cfunc_public_two_callers | 35.314 / 34.796 | -1.5% | 34.972 / 33.078 | **-5.4%** | 36.166 / 34.539 | **-4.5%** |
+| cfunc_protected_two_callers | 15.862 / 16.132 | +1.7% | 15.757 / 14.239 | **-9.6%** | 15.98 / 18.124 | **+13.4%** |
+
+* A/A: within ±3.9% on every row (interpreter ±2.9%).
+* **proto2 v3** speeds every protected shape: interpreter +27% to +39%, ZJIT +29% to +46%; the two-caller row +8.4% /
+  +13.4%. Its public controls are inside or near the A/A (−4.3% to +7.6%).
+* **proto makes the public controls 7–19% slower** in wall time (interpreter iseq −7.4%, attr_reader −13.6%, cfunc
+  −9.3%; ZJIT −6.7%, −19.4%, −9.3%), outside the A/A, and its two-caller row is slower than master (−15.8% / −9.6%).
+  Callgrind shows no Ir change on the public shapes (165–267 Ir on all builds), so this is not more instructions:
+  proto’s `vm_exec_core` is 880 bytes larger than master’s (proto2 v3: 48 bytes larger), the likeliest cause
+  being code layout or branch behaviour in the interpreter loop. Not investigated further; proto2 v3 does not show it.
+* Wall time on one pinned core with a single run per pair; read each ratio as ± its row’s A/A.
+

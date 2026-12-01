@@ -1,0 +1,22 @@
+master: ruby 4.1.0dev (2026-12-01T05:06:20Z HEAD fb69fe293b) +PRISM [x86_64-linux]
+proto: ruby 4.1.0dev (2026-12-01T05:06:20Z HEAD fb69fe293b) +PRISM [x86_64-linux]
+# Iteration per second (i/s)
+
+|                                     |  master|   proto|
+|:------------------------------------|-------:|-------:|
+|vm_call_iseq_public                  | 45.328M| 41.971M|
+|                                     |   1.08x|       -|
+|vm_call_iseq_protected               | 30.637M| 34.839M|
+|                                     |       -|   1.14x|
+|vm_call_attr_reader_public           | 67.970M| 58.739M|
+|                                     |   1.16x|       -|
+|vm_call_attr_reader_protected        | 40.160M| 48.767M|
+|                                     |       -|   1.21x|
+|vm_call_cfunc_public                 | 44.357M| 40.238M|
+|                                     |   1.10x|       -|
+|vm_call_cfunc_protected              | 31.619M| 36.511M|
+|                                     |       -|   1.15x|
+|vm_call_cfunc_public_two_callers     | 23.512M| 20.605M|
+|                                     |   1.14x|       -|
+|vm_call_cfunc_protected_two_callers  | 15.846M| 13.344M|
+|                                     |   1.19x|       -|
