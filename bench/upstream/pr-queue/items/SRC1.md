@@ -7,6 +7,7 @@ area: Slack::Messages::Message (lib/slack/messages/message.rb), gemspec hashie d
 reviewer: dblock
 branch: thomasklemm/message-disable-warnings
 head: "3aee57d90cab06f8b3c95dfdf82fe7d7de23f833"
+merged_head: "3aee57d90cab06f8b3c95dfdf82fe7d7de23f833"
 base: master
 built_on: "0f1757ebd8"
 tracker: []

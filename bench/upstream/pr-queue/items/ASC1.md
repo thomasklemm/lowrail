@@ -6,6 +6,7 @@ area: Active Record, associations, connection lookup
 reviewer:
 branch: thomasklemm/association-load-one-connection-lookup
 head: "ed1b28c5b94530e1c8b06d14dfca0ee93d5c07ba"
+merged_head: "ed1b28c5b94530e1c8b06d14dfca0ee93d5c07ba"
 base: main
 built_on: "2e299253f9"
 introduced_by:

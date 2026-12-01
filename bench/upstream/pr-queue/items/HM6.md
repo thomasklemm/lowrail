@@ -7,6 +7,7 @@ area: Mash method name suffixes (Mash#_method_name_and_suffix, Mash#_method_suff
 reviewer: dblock
 branch: thomasklemm/mash-suffix-boundary
 head: "23d9a8e7cfc025bbaa2c70e5bacb4000770bf144"
+merged_head: "23d9a8e7cfc025bbaa2c70e5bacb4000770bf144"
 base: master
 built_on: "32fdb4f25f"
 introduced_by: 671

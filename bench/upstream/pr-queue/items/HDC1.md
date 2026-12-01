@@ -7,6 +7,7 @@ area: CI, Danger's pull request comment (.github/workflows/danger-comment.yml, C
 reviewer: dblock
 branch: thomasklemm/danger-comment-empty
 head: "fc32b9576053983142d5b91d48687599efd7442d"
+merged_head: "fc32b9576053983142d5b91d48687599efd7442d"
 base: master
 built_on: "18fe7859f4"
 tracker: [hashie/hashie#662]

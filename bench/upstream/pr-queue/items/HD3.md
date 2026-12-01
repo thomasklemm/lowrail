@@ -7,6 +7,7 @@ area: CI, Duel's pull request comment (.duel.rb, CHANGELOG.md)
 reviewer: dblock
 branch: thomasklemm/duel-comment-results
 head: "34cba22f9dd4722c64614f1d0b27b1632a6da206"
+merged_head: "34cba22f9dd4722c64614f1d0b27b1632a6da206"
 base: master
 built_on: "f608fb1"
 tracker: [hashie/hashie#662]

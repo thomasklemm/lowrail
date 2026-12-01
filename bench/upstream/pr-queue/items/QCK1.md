@@ -6,6 +6,7 @@ area: Active Record, query cache
 reviewer:
 branch: thomasklemm/query-cache-key-hash-once
 head: "40e4c9db8fcb00afc252ab554ebaa778efd51180"
+merged_head: "40e4c9db8fcb00afc252ab554ebaa778efd51180"
 base: main
 built_on: "2e299253f9"
 introduced_by:

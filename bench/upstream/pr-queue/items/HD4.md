@@ -7,6 +7,7 @@ area: CI, the Perf workflow's Duel jobs (.github/workflows/perf.yml, CONTRIBUTIN
 reviewer: dblock
 branch: thomasklemm/duel-interpreter
 head: "9ce4e8752319ff495670d7e68292fbdfa396d852"
+merged_head: "9ce4e8752319ff495670d7e68292fbdfa396d852"
 base: master
 built_on: "18fe7859f4"
 tracker: [hashie/hashie#660]

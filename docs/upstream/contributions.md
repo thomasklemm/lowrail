@@ -21,11 +21,222 @@ relate to Lowrail, plus the older Campfire work below. Roundhouse compiler work
 and a review of another author's Mail PR are listed separately. Closed
 superseded PRs are omitted except for the notes under [Closed](#closed).
 
-[Counts](#counts-2026-11-27) · [Merged](#merged) · [Closed](#closed) · [Open](#open) · [Campfire maintenance](#campfire-maintenance) ·
+[Counts](#counts-2026-12-01) · [Issues](#issues-2026-12-01) · [Merged](#merged) · [Closed](#closed) · [Open](#open) · [Campfire maintenance](#campfire-maintenance) ·
 [Reviews](#reviews) · [Roundhouse](#roundhouse) ·
 [Investigated, not submitted](#investigated-not-submitted)
 
+## Counts (2026-12-01)
+
+Every pull request and issue by `thomasklemm` created on or after 2026-10-19, read on 2026-12-01 at 06:50 UTC through
+GraphQL search, then each one read in full: state, merge and close events, commits and force-pushes with their
+authors, comments, reviews and review threads, and CI on the head and on the base branch. Mergeability and CI of
+the open PRs were read again at 06:57 UTC. The raw data and the scripts that read it are in
+[bench/upstream/inventory/2026-12-01](../../bench/upstream/inventory/2026-12-01/README.md). Every number in this section comes from
+`inventory.json` there.
+
+```
+author:thomasklemm is:pr created:>=2026-10-19 -user:thomasklemm -org:argos-ri      305 PRs
+author:thomasklemm is:issue created:>=2026-10-19 -user:thomasklemm -org:argos-ri    22 issues
+```
+
+The rules of [Counts (2026-11-27)](#counts-2026-11-27) still apply. roundhouse-rb/roundhouse is left out (44 PRs: 37
+merged, 7 closed). aws/aws-sdk-ruby#3041 and croaky/recipient_interceptor#8 were created before 2026-10-19 and do not
+appear. Merged means GitHub's `mergedAt`, so ankane/blind_index#62 counts as closed.
+
+**Since 2026-10-19: 261 PRs in 45 repositories. 152 merged, 55 open, 0 drafts, 54 closed.** The 2026-11-28 read had
+243, 142, 48, 0 and 53. 22 issues: 12 open, 10 closed.
+
+| Repository | Opened | Merged | Open | Draft | Closed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| rails/rails | 123 | 93 | 4 | 0 | 26 |
+| ruby/ruby | 47 | 17 | 11 | 0 | 19 |
+| ruby/ruby-bench | 12 | 5 | 5 | 0 | 2 |
+| hashie/hashie | 9 | 9 | 0 | 0 | 0 |
+| Shopify/rubydex | 8 | 0 | 7 | 0 | 1 |
+| inertiajs/inertia-rails | 7 | 6 | 1 | 0 | 0 |
+| rmosolgo/graphql-ruby | 4 | 3 | 1 | 0 | 0 |
+| ruby-i18n/i18n | 4 | 0 | 4 | 0 | 0 |
+| sparklemotion/sqlite3-ruby | 4 | 2 | 2 | 0 | 0 |
+| rubocop/rubocop-performance | 3 | 0 | 3 | 0 | 0 |
+| activerecord-hackery/ransack | 2 | 2 | 0 | 0 | 0 |
+| basecamp/once-campfire | 2 | 0 | 1 | 0 | 1 |
+| rack/rack | 2 | 0 | 2 | 0 | 0 |
+| rubycdp/ferrum | 2 | 1 | 0 | 0 | 1 |
+| tzinfo/tzinfo | 2 | 0 | 2 | 0 | 0 |
+| ankane/blind_index | 1 | 0 | 0 | 0 | 1 |
+| basecamp/thruster | 1 | 0 | 1 | 0 | 0 |
+| cabo/cbor-ruby | 1 | 0 | 0 | 0 | 1 |
+| caxlsx/caxlsx | 1 | 1 | 0 | 0 | 0 |
+| ClosureTree/with_advisory_lock | 1 | 0 | 1 | 0 | 0 |
+| coorasse/cancancan | 1 | 0 | 1 | 0 | 0 |
+| discourse/discourse | 1 | 0 | 1 | 0 | 0 |
+| freerange/mocha | 1 | 0 | 1 | 0 | 0 |
+| getlago/lago-expression | 1 | 0 | 1 | 0 | 0 |
+| IAPark/tiktoken_ruby | 1 | 0 | 0 | 0 | 1 |
+| MiniProfiler/rack-mini-profiler | 1 | 1 | 0 | 0 | 0 |
+| mperham/connection_pool | 1 | 1 | 0 | 0 | 0 |
+| pond/scimitar | 1 | 0 | 0 | 0 | 1 |
+| PostHog/posthog-ruby | 1 | 1 | 0 | 0 | 0 |
+| rails/importmap-rails | 1 | 0 | 1 | 0 | 0 |
+| rails/propshaft | 1 | 0 | 1 | 0 | 0 |
+| rails/solid_cable | 1 | 1 | 0 | 0 | 0 |
+| rubocop/rubocop-rails | 1 | 1 | 0 | 0 | 0 |
+| ruby/bigdecimal | 1 | 1 | 0 | 0 | 0 |
+| ruby/date | 1 | 1 | 0 | 0 | 0 |
+| ruby/prism | 1 | 1 | 0 | 0 | 0 |
+| ruby/uri | 1 | 0 | 1 | 0 | 0 |
+| rubycdp/cuprite | 1 | 1 | 0 | 0 | 0 |
+| sferik/duel-ruby | 1 | 1 | 0 | 0 | 0 |
+| Shopify/tapioca | 1 | 0 | 1 | 0 | 0 |
+| skryukov/rails_vite | 1 | 1 | 0 | 0 | 0 |
+| slack-ruby/slack-ruby-client | 1 | 1 | 0 | 0 | 0 |
+| sparklemotion/nokogiri | 1 | 0 | 1 | 0 | 0 |
+| trailblazer/cells-rails | 1 | 0 | 1 | 0 | 0 |
+| whomwah/rqrcode_core | 1 | 1 | 0 | 0 | 0 |
+| **45 repositories** | **261** | **152** | **55** | **0** | **54** |
+
+**Changes since the 2026-11-27 list** ([data/contributions-2026-11-27.tsv](data/contributions-2026-11-27.tsv)):
+
+* Merged: rails/rails#60024 (ASC1), #60043 (QCK1); hashie/hashie#660 (HD2), #661 (HM2), #662 (HM5), #663 (HD3), #664
+  (HDC1), #668 (HD4), #674 (HM6); rails/solid_cable#105 (SCB1); slack-ruby/slack-ruby-client#620 (SRC1);
+  sferik/duel-ruby#9 (DUEL2); PostHog/posthog-ruby#395 (PHR1, 2026-11-30 12:41 UTC by marandaneto);
+  MiniProfiler/rack-mini-profiler#670 (RMP670, **2026-12-01 06:28 UTC by nateberkopec**, 28 days after opening; he
+  merged master into the branch first and did not change our commit).
+* Closed: Shopify/rubydex#1114 (RDX4), closed by us 2026-11-30 with Thomas's approval.
+* Opened and still open: ruby/uri#276 (UR1), ruby/ruby#20266 (SHK1), #20267 (URF1), #20302 (PEV1), Shopify/rubydex
+  #1111–#1113, #1115, #1116, #1118, #1119 (RDX1–3, 5, 8, 7, 9), rails/rails#60071 (EM1), #60072 (RF1), #60073 (PM3)
+  and basecamp/thruster#167. **thruster#167 has no queue item and was not recorded anywhere in Lowrail before this
+  read.** It was opened 2026-11-30 21:57 UTC, and Copilot's review approves it.
+* Ledger fixes: the watcher's commits of this morning had already moved rack-mini-profiler#670 to [Merged](#merged)
+  and added the four new open PRs under [Open](#open). This read added the merge facts to #670 and corrected
+  thruster#167, which the watcher had tagged RBW1 (that item is ruby/ruby-bench#575). rubydex#1114 got a
+  [Closed](#closed) entry, and blind_index#62 is listed under Closed too. The 22 issues are listed below; 10 of them
+  had no entry here.
+* Queue: BI1 is `closed` (it was `merged`), as on GitHub; RMP670 (set `merged` by the watcher) gained its merge note. The item for
+  rails/rails#59630 (R1) gained its closing reason. 14 merged items gained `merged_head`: ASC1, DUEL2, HD2, HD3, HD4,
+  HDC1, HM2, HM5, HM6, PHR1, QCK1, RMP670, SCB1 and SRC1. Every other item with a PR matches GitHub's state.
+  CF320, CF345, CF346, CF347 and CF352 are open Campfire PRs from before 2026-10-19, outside these counts.
+
+**How the merged PRs landed:** 133 of 152 landed as our head, or as our head plus a merge of the base branch. 19 have
+someone else's commit or force-push, and all of them merged before 2026-11-28. The
+[merged audit](merged-audit.md#2026-11-27-what-landed-against-our-last-reviewed-heads) covers all 19, and
+blind_index#62 too. It deliberately did not re-review skryukov's eleven commits on inertia-rails#436. No PR merged after
+the audit was changed by a maintainer (`landed` in `inventory.json`).
+
+**Red CI:** on the open heads, six PRs have a failing check: ruby/ruby#19492, #20169, rack/rack#2557,
+freerange/mocha#809, trailblazer/cells-rails#75 and discourse/discourse#45658 (cancelled). None of these failures
+comes from our change:
+
+* rack#2557 and mocha#809 fail the same jobs on their base branch.
+* The Windows 11-arm jobs on #19492 failed inside a run that concluded `success`.
+* #20169 timed out in `TestIO#test_copy_stream_socket6` on Windows.
+* cells-rails fails from dependency drift on a master with no CI run since 2024 (checked from the logs 2026-11-20).
+
+**Conflicts:** ruby/ruby#19912 (ZS1) conflicts with master in `zjit.c` and `zjit/src/cruby_bindings.inc.rs`. These
+are code files, not CHANGELOG, so `script/pr-queue rebase` doesn't apply. The other 54 open PRs merge cleanly.
+
+**Comments waiting on us:** none. On every open PR, our reply comes after the last human comment, review or inline
+thread. The latest replies are to skipkayhil on rails/rails#60072 (05:23 UTC question, 06:31 UTC answer) and to
+jeremyevans on rack/rack#2557 (done in e348e55). On merged and closed PRs and on issues, nothing still asks us for
+something:
+
+* dblock's two suggestions on hashie#662 became hashie#663 and #664.
+* scarroll32's ping request on rails#59671 was answered (Ransack 6.1.3 released).
+* XrXr's note on Shopify/ruby#1131 points to his Redmine Bug #22562 and asks nothing.
+
+### Open upstream (2026-12-01, 06:57 UTC)
+
+55 open PRs, all ready, none a draft. Age in days since opening. "Waits on" names the maintainer who last acted, or
+"us".
+
+| PR | Item | Opened | Age | Merge | Waits on | Status |
+| --- | --- | --- | ---: | --- | --- | --- |
+| [Shopify/tapioca#2748](https://github.com/Shopify/tapioca/pull/2748) | TAP2748 | 2026-10-20 | 42 d | mergeable | maintainers | no response; tapioca merged others since (last 2026-11-26) |
+| [rails/importmap-rails#336](https://github.com/rails/importmap-rails/pull/336) | IMP336 | 2026-10-22 | 40 d | mergeable | maintainers | no response; no merge in the repo since 2026-10-09 |
+| [rubocop/rubocop-performance#550](https://github.com/rubocop/rubocop-performance/pull/550) | RCP550 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 (another author) merged 2026-11-08 |
+| [ruby/ruby#19487](https://github.com/ruby/ruby/pull/19487) | RUBY19487 | 2026-10-22 | 40 d | mergeable | k0kubun | approved 2026-10-22, not merged |
+| [ruby/ruby#19492](https://github.com/ruby/ruby/pull/19492) | RUBY19492 | 2026-10-22 | 40 d | mergeable | k0kubun | approved 2026-10-22, not merged; the red Windows 11-arm jobs may fail (their run concluded success), not from this change |
+| [rubocop/rubocop-performance#551](https://github.com/rubocop/rubocop-performance/pull/551) | RCP551 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 merged 2026-11-08 |
+| [tzinfo/tzinfo#171](https://github.com/tzinfo/tzinfo/pull/171) | TZ2 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #170 (same file, another author) merged 2026-11-16, ours still merges |
+| [rubocop/rubocop-performance#552](https://github.com/rubocop/rubocop-performance/pull/552) | RCP552 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 merged 2026-11-08 |
+| [basecamp/once-campfire#417](https://github.com/basecamp/once-campfire/pull/417) | CF417 | 2026-10-26 | 36 d | mergeable | maintainers | no response; stacked on #346 (pre-Lowrail, open) |
+| [ruby/ruby#19659](https://github.com/ruby/ruby/pull/19659) | RUBY19659 | 2026-11-02 | 29 d | mergeable | XrXr | his 2026-11-24 changes request answered with the redesign 2026-11-25; the request still shows |
+| [rails/rails#59565](https://github.com/rails/rails/pull/59565) | PR59565 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
+| [ruby-i18n/i18n#763](https://github.com/ruby-i18n/i18n/pull/763) | I18N763 | 2026-11-03 | 28 d | mergeable | maintainers | no response; no merge in the repo since 2026-10-24 |
+| [ruby-i18n/i18n#764](https://github.com/ruby-i18n/i18n/pull/764) | I18N764 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
+| [ruby-i18n/i18n#765](https://github.com/ruby-i18n/i18n/pull/765) | I18N765 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
+| [getlago/lago-expression#91](https://github.com/getlago/lago-expression/pull/91) | LAGO91 | 2026-11-03 | 28 d | mergeable | maintainers | no response; last merge in the repo 2026-11-02 |
+| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | 2026-11-03 | 28 d | mergeable | k0kubun | his lobsters question (2026-11-25) answered the same day |
+| [ruby-i18n/i18n#766](https://github.com/ruby-i18n/i18n/pull/766) | I18N766 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
+| [rails/propshaft#289](https://github.com/rails/propshaft/pull/289) | PSH289 | 2026-11-03 | 28 d | mergeable | maintainers | no response; #290 (another author) merged 2026-11-13 |
+| [rack/rack#2550](https://github.com/rack/rack/pull/2550) | RACK2550 | 2026-11-04 | 27 d | mergeable | jeremyevans | approved 2026-11-04, not merged |
+| [sparklemotion/nokogiri#3759](https://github.com/sparklemotion/nokogiri/pull/3759) | NOKO3759 | 2026-11-04 | 27 d | mergeable | flavorjones | "I'll review today or tomorrow" (2026-11-05) |
+| [discourse/discourse#45658](https://github.com/discourse/discourse/pull/45658) | DS1 | 2026-11-05 | 26 d | mergeable | maintainers | no response; the one non-green job was cancelled |
+| [trailblazer/cells-rails#75](https://github.com/trailblazer/cells-rails/pull/75) | CELLS75 | 2026-11-05 | 26 d | mergeable | apotonick | his question answered 2026-11-05; red jobs are dependency drift on a master untested since 2024; leave open (Thomas, 2026-11-20) |
+| [ClosureTree/with_advisory_lock#150](https://github.com/ClosureTree/with_advisory_lock/pull/150) | WAL150 | 2026-11-05 | 26 d | mergeable | maintainers | no response; no merge in the repo since 2026-08-05 |
+| [ruby/ruby-bench#569](https://github.com/ruby/ruby-bench/pull/569) | RB569 | 2026-11-05 | 26 d | mergeable | maintainers | no response; k0kubun merged #582 2026-11-25 |
+| [ruby/ruby-bench#570](https://github.com/ruby/ruby-bench/pull/570) | RB570 | 2026-11-05 | 26 d | mergeable | maintainers | no response |
+| [ruby/ruby-bench#571](https://github.com/ruby/ruby-bench/pull/571) | RB571 | 2026-11-05 | 26 d | mergeable | maintainers | no response |
+| [tzinfo/tzinfo#175](https://github.com/tzinfo/tzinfo/pull/175) | TZ1 | 2026-11-05 | 26 d | mergeable | maintainers | no response |
+| [sparklemotion/sqlite3-ruby#769](https://github.com/sparklemotion/sqlite3-ruby/pull/769) | DRV1 | 2026-11-06 | 25 d | mergeable | flavorjones | "Thanks, I'll review!" (2026-11-13) |
+| [sparklemotion/sqlite3-ruby#770](https://github.com/sparklemotion/sqlite3-ruby/pull/770) | DRV2 | 2026-11-06 | 25 d | mergeable | flavorjones | "Thanks, I'll review!" (2026-11-12) |
+| [ruby/ruby-bench#574](https://github.com/ruby/ruby-bench/pull/574) | RB-PV | 2026-11-06 | 25 d | mergeable | maintainers | no response |
+| [ruby/ruby-bench#575](https://github.com/ruby/ruby-bench/pull/575) | RBW1 | 2026-11-06 | 25 d | mergeable | maintainers | no response |
+| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | 2026-11-15 | 16 d | conflicting | us | **conflicts with master** in `zjit.c` and `zjit/src/cruby_bindings.inc.rs` (code, not CHANGELOG); approved by k0kubun 2026-11-25, XrXr's 2026-11-24 changes request still shows |
+| [rack/rack#2557](https://github.com/rack/rack/pull/2557) | RK3 | 2026-11-18 | 13 d | mergeable | jeremyevans | his 2026-11-30 inline request (`Rack.private_constant :Unescape`) done in e348e55 the same day; the red jobs fail the same way on rack main |
+| [rmosolgo/graphql-ruby#5908](https://github.com/rmosolgo/graphql-ruby/pull/5908) | GQ1 | 2026-11-18 | 13 d | mergeable | maintainers | no response; #5909 (another author) merged 2026-11-23 |
+| [ruby/ruby#20169](https://github.com/ruby/ruby/pull/20169) | ZSV1 | 2026-11-25 | 6 d | mergeable | maintainers | the one red job (Windows `TestIO#test_copy_stream_socket6` timeout) is not from this change |
+| [coorasse/cancancan#941](https://github.com/coorasse/cancancan/pull/941) | CC1 | 2026-11-25 | 6 d | mergeable | maintainers | no response |
+| [ruby/ruby#20208](https://github.com/ruby/ruby/pull/20208) | TN1 | 2026-11-26 | 5 d | mergeable | maintainers | no response |
+| [inertiajs/inertia-rails#449](https://github.com/inertiajs/inertia-rails/pull/449) | INRP1 | 2026-11-26 | 5 d | mergeable | maintainers | no response; CI green |
+| [freerange/mocha#809](https://github.com/freerange/mocha/pull/809) | MO1 | 2026-11-27 | 4 d | mergeable | maintainers | no response; the red JRuby job is red on mocha's main too |
+| [ruby/ruby#20261](https://github.com/ruby/ruby/pull/20261) | BT1 | 2026-11-27 | 4 d | mergeable | nobu | his NUL question (2026-11-30) answered the same day |
+| [ruby/uri#276](https://github.com/ruby/uri/pull/276) | UR1 | 2026-11-27 | 4 d | mergeable | maintainers | no response |
+| [ruby/ruby#20266](https://github.com/ruby/ruby/pull/20266) | SHK1 | 2026-11-27 | 4 d | mergeable | kddnewton | no response |
+| [ruby/ruby#20267](https://github.com/ruby/ruby/pull/20267) | URF1 | 2026-11-27 | 4 d | mergeable | shugo | no response |
+| [Shopify/rubydex#1111](https://github.com/Shopify/rubydex/pull/1111) | RDX1 | 2026-11-30 | 1 d | mergeable | maintainers | no response; nothing new goes to rubydex until one is answered (DECISIONS) |
+| [Shopify/rubydex#1112](https://github.com/Shopify/rubydex/pull/1112) | RDX2 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
+| [Shopify/rubydex#1113](https://github.com/Shopify/rubydex/pull/1113) | RDX3 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
+| [Shopify/rubydex#1115](https://github.com/Shopify/rubydex/pull/1115) | RDX5 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
+| [Shopify/rubydex#1116](https://github.com/Shopify/rubydex/pull/1116) | RDX8 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
+| [Shopify/rubydex#1118](https://github.com/Shopify/rubydex/pull/1118) | RDX7 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
+| [ruby/ruby#20302](https://github.com/ruby/ruby/pull/20302) | PEV1 | 2026-11-30 | 1 d | mergeable | maintainers | no response (cap exception) |
+| [Shopify/rubydex#1119](https://github.com/Shopify/rubydex/pull/1119) | RDX9 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
+| [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | — | 2026-11-30 | 1 d | mergeable | maintainers | no human response (Copilot review approved); **no queue item or Lowrail record** |
+| [rails/rails#60071](https://github.com/rails/rails/pull/60071) | EM1 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
+| [rails/rails#60072](https://github.com/rails/rails/pull/60072) | RF1 | 2026-12-01 | 0 d | mergeable | skipkayhil | his test question (05:23 UTC) answered 06:31 UTC; subprocess test removed |
+| [rails/rails#60073](https://github.com/rails/rails/pull/60073) | PM3 | 2026-12-01 | 0 d | mergeable | maintainers | no response; replaces closed #59674 |
+
+### Issues (2026-12-01)
+
+| Issue | Opened | State |
+| --- | --- | --- |
+| [skryukov/rails_vite#56](https://github.com/skryukov/rails_vite/issues/56) | 2026-10-20 | closed 2026-11-03 by thomasklemm |
+| [ruby/prism#4297](https://github.com/ruby/prism/issues/4297) | 2026-10-21 | closed 2026-10-22 by kddnewton (ruby/prism#4298) |
+| [Shopify/ruby#1095](https://github.com/Shopify/ruby/issues/1095) | 2026-11-03 | open |
+| [Shopify/ruby#1099](https://github.com/Shopify/ruby/issues/1099) | 2026-11-03 | closed 2026-11-03 by thomasklemm |
+| [ruby/rubygems#10017](https://github.com/ruby/rubygems/issues/10017) | 2026-11-03 | closed 2026-11-10 by hsbt (ruby/rubygems#10047) |
+| [Shopify/ruby#1100](https://github.com/Shopify/ruby/issues/1100) | 2026-11-03 | closed 2026-11-05 by k0kubun |
+| [Shopify/ruby#1101](https://github.com/Shopify/ruby/issues/1101) | 2026-11-03 | open |
+| [rubycdp/ferrum#695](https://github.com/rubycdp/ferrum/issues/695) | 2026-11-03 | closed 2026-11-07 by route (rubycdp/ferrum#696) |
+| [rubycdp/cuprite#359](https://github.com/rubycdp/cuprite/issues/359) | 2026-11-03 | closed 2026-11-08 by route (rubycdp/cuprite#360) |
+| [rails/rails#59622](https://github.com/rails/rails/issues/59622) | 2026-11-04 | open |
+| [ruby/net-http#362](https://github.com/ruby/net-http/issues/362) | 2026-11-04 | closed 2026-11-10 by hsbt (ruby/rubygems#10026) |
+| [ruby/strscan#223](https://github.com/ruby/strscan/issues/223) | 2026-11-04 | open |
+| [scenic-views/scenic#466](https://github.com/scenic-views/scenic/issues/466) | 2026-11-04 | open |
+| [roidrage/lograge#407](https://github.com/roidrage/lograge/issues/407) | 2026-11-04 | closed 2026-11-14 by johnnagro |
+| [shioyama/mobility#692](https://github.com/shioyama/mobility/issues/692) | 2026-11-05 | open |
+| [chaadow/active_record-acts_as#61](https://github.com/chaadow/active_record-acts_as/issues/61) | 2026-11-05 | open |
+| [ClosureTree/with_advisory_lock#149](https://github.com/ClosureTree/with_advisory_lock/issues/149) | 2026-11-05 | open |
+| [marcoroth/herb#2892](https://github.com/marcoroth/herb/issues/2892) | 2026-11-06 | open |
+| [Shopify/ruby#1128](https://github.com/Shopify/ruby/issues/1128) | 2026-11-15 | closed 2026-11-25 by k0kubun (ruby/ruby#19976) |
+| [Shopify/ruby#1131](https://github.com/Shopify/ruby/issues/1131) | 2026-11-17 | open |
+| [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | open |
+| [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | open |
+
 ## Counts (2026-11-27)
+
+Superseded by [Counts (2026-12-01)](#counts-2026-12-01); kept as it was.
 
 Every pull request by `thomasklemm` outside `argos-ri/argos` and his own repositories, read on 2026-11-27 at 19:11 UTC
 through GraphQL search (641 PRs, paginated; [Lowrail-era list](data/contributions-2026-11-27.tsv)):
@@ -121,6 +332,8 @@ aws/aws-sdk-ruby#3041 and croaky/recipient_interceptor#8. ruby/rubygems#10017 is
 
 ### Open upstream (2026-11-27, 19:11 UTC)
 
+Superseded by [Open upstream (2026-12-01)](#open-upstream-2026-12-01-0657-utc); kept as it was.
+
 43 open PRs, all ready, none a draft (hashie/hashie#659 merged 19:28 UTC); each PR's head matches its queue item. Every open PR now waits on its
 maintainers: none waits on a step of ours or Thomas's, and no maintainer comment or review thread is unanswered
 (GraphQL `reviewThreads`, 19:15 UTC). "Waits on" names the maintainer who last acted (approved, asked or promised a
@@ -204,7 +417,7 @@ means GitHub's `merged_at`; ankane/blind_index#62 counts as closed although its 
 All entries in this section are **merged; rechecked on 2026-11-02**.
 The merge links use GitHub's `mergeCommit`, not the contributor's pre-merge commit.
 
-- [MiniProfiler/rack-mini-profiler#670](https://github.com/MiniProfiler/rack-mini-profiler/pull/670), the `render_template`/`render_partial` subscribers return before `shorten_identifier` when the request is not measured — one render event 33.9k → 25.4k instructions, 18 → 7 objects; 0.43% → 0.32% of request CPU and 339 → 9 objects per request in 5 apps. More lenient on one input: an anonymous renderable (`identifier: nil`) raises only while profiling. From the [gem request census](gem-request-census.md#r1-rack-mini-profiler-skips-its-render-subscribers-when-the-request-is-not-measured) (bet G1, R1). Sol approve on both rubrics, L0. Head `03a1eaa`. Opened 2026-11-03. **Merged 2026-12-01 06:28 UTC** by nateberkopec after he merged master into the branch (his merge commit `d384fa5f52` is the final head; [9a8d40bc18](https://github.com/MiniProfiler/rack-mini-profiler/commit/9a8d40bc1817e2d51e55af54355acd48996c52a2)); no comments or reviews.
+- [MiniProfiler/rack-mini-profiler#670](https://github.com/MiniProfiler/rack-mini-profiler/pull/670), the `render_template`/`render_partial` subscribers return before `shorten_identifier` when the request is not measured — one render event 33.9k → 25.4k instructions, 18 → 7 objects; 0.43% → 0.32% of request CPU and 339 → 9 objects per request in 5 apps. More lenient on one input: an anonymous renderable (`identifier: nil`) raises only while profiling. From the [gem request census](gem-request-census.md#r1-rack-mini-profiler-skips-its-render-subscribers-when-the-request-is-not-measured) (bet G1, R1). Sol approve on both rubrics, L0. Head `03a1eaa`. Opened 2026-11-03. **Merged 2026-12-01 06:28 UTC** by nateberkopec after he merged master into the branch (his merge commit `d384fa5f52` is the final head; [9a8d40bc18](https://github.com/MiniProfiler/rack-mini-profiler/commit/9a8d40bc1817e2d51e55af54355acd48996c52a2)); no comments or reviews. **Merged 2026-12-01 06:28 UTC** by nateberkopec, after he merged master into the branch (`d384fa5f52`); our commit `03a1eaae2c` unchanged, no comments.
 - [rails/rails#60043](https://github.com/rails/rails/pull/60043) (QCK1), hash query cache keys with binds once per lookup: the LRU deletes and reinserts the key on a hit and deletes before inserting on a miss, so `[sql, binds]` was hashed twice; the key is now a small Struct that computes its hash once. Callgrind per query on 4.0.10, e.g. `Post.find(id)` hit 244,646 to 236,628, `where(id: ids)` with 20 ids hit 1,313,922 to 1,196,484; thread CPU time 4.4% to 16.6% lower with YJIT, 4.1% to 19.6% with ZJIT on master ([item](../../bench/upstream/pr-queue/items/QCK1.md)). Opened ready, opened 2026-11-28 12:06 UTC, head `40e4c9db8f`, maintainer edits allowed; CI pending, no comments yet. **Merged 2026-11-30 14:51 UTC** by rafaelfranca, head unchanged ([5555bd7588](https://github.com/rails/rails/commit/5555bd7588cf493b6cbe90a88a8ade6d3e6bd5c8)); no comments or reviews.
 - [PostHog/posthog-ruby#395](https://github.com/PostHog/posthog-ruby/pull/395) (PHR1, OSS profile sweep 1), posthog-rails's `TracingHeaders.extract_header` skips env keys that can't match a tracing header: a request without PostHog tracing headers allocates 276 objects fewer in `RequestContext` (369 → 93 with a Rails 8.1 app's 73 env keys), −39.1% instructions without JIT and −51.1% with YJIT; Dawarich's request specs 341.8 → 28.9 objects per request on that line ([evidence](../../bench/upstream/oss_profile_sweep_1/body/PHR1), [item](../../bench/upstream/pr-queue/items/PHR1.md)). Opened ready, opened 2026-11-26 12:18 UTC, head `0404d1413a`; no maintainer response yet. marandaneto approved 2026-11-30 12:33 UTC: "The code looks good; no qualifying findings. Verdict: correct. Thank you for your contribution!" **Merged 2026-11-30 12:41 UTC** by marandaneto, head unchanged ([833051fd0d](https://github.com/PostHog/posthog-ruby/commit/833051fd0dbcf283d6cc22f46d25637dbf5d6c0e)).
 - [hashie/hashie#674](https://github.com/hashie/hashie/pull/674) (HM6), fix `Mash` reading a `_` suffix from the last byte of a character (the suffix split from the last byte of a multibyte name, as in Shift_JIS). Opened ready 2026-11-30 08:38 UTC, head `23d9a8e7cf`; Duel Interpreter, YJIT and ZJIT all passed. dblock 2026-11-30 13:11 UTC ([comment](https://github.com/hashie/hashie/pull/674#issuecomment-7279484303)): "Thanks for spotting this! It's pretty crazy that `mash.得` and `mash.得点` work as plain method calls in a Shift_JIS source file." **Merged 2026-11-30 13:09 UTC** by dblock, head unchanged ([f83759df34](https://github.com/hashie/hashie/commit/f83759df345ae318c9f8cb9d93922cdfdc02c82a)).
@@ -407,6 +620,8 @@ These performance-related PRs were opened before the October 19–22 census.
 
 ## Closed
 
+- [Shopify/rubydex#1114](https://github.com/Shopify/rubydex/pull/1114) (RDX4), resolve `self::X` and `self.class::X` constant paths. Opened 2026-11-30 09:10 UTC outside the queue. **Closed by us 2026-11-30 12:29 UTC** with Thomas's approval and one neutral line: resolving `self::X` statically isn't sound for subclasses, and #1091 covers the direct class-body case.
+- [ankane/blind_index#62](https://github.com/ankane/blind_index/pull/62) (BI1) counts as closed. GitHub closed it 2026-11-05 22:54 UTC, when ankane pushed `ac61e54cf4` with our code change. The entry is under [Merged](#gems) because the change landed.
 - [rails/rails#60005](https://github.com/rails/rails/pull/60005) (UG82D), upgrade-guide note that models can't define a `default_order` scope: since #39525 (unreleased) every model delegates the new `default_order` query method, so `scope :default_order` raises `ArgumentError` at class load and a model's own `def self.default_order` is shadowed on relations. Docs only ([evidence](../../bench/upstream/rails_main_hotlines/ug82d), [item](../../bench/upstream/pr-queue/items/UG82D.md)). **Ready**, opened 2026-11-27 12:01 UTC, head `084c57649f`; thermos-sol and Astra approve. **Converted to draft by Thomas 2026-11-27 13:24 UTC.** **Closed unmerged 2026-11-27 15:59 UTC by rafaelfranca**, after he opened #60019 ("Rename `default_order` to `fallback_order`", commit `71812a394b` references #60005), which he merged at 15:59 UTC; #60019 makes the rename we had offered, so the guide note is no longer needed.
 - [rails/rails#60017](https://github.com/rails/rails/pull/60017) (TSP1), keep `timestamp_attributes_for_create` and `_for_update` private. Opened ready 2026-11-27, head `25d4cf4f23`. **Closed unmerged 2026-11-27 15:33 UTC by rafaelfranca** ([comment](https://github.com/rails/rails/pull/60017#issuecomment-7222200509): the methods were private, so gems and apps that override them can make their override public).
 - [ruby/ruby-bench#579](https://github.com/ruby/ruby-bench/pull/579) (RBCG1): the Callgrind profile's summary line matches its totals; follow-up to Max Bernstein's #576, body references ruby/ruby#19851. **Closed** (was ready), opened 2026-11-14 18:11 UTC, head `d1ab8607b7`, maintainer edits allowed. **2026-11-18 22:36 UTC:** tekknolagi suggested `zero_stats` instead of start/stop (leave it on, zero right before `block.call`), and said he is working on a PR that measures Callgrind instructions per iteration instead of time. **2026-11-19:** his draft #581 does exactly that (zero before each iteration, dump after it); in that order each dump's summary is within a few Ir of its totals (checked with Valgrind; corrected 2026-11-27, first recorded as equal), so #581 covers its purpose but not exactly. Only the exit dump's summary still wraps without a zero after stop. Thomas reacted with a thumbs-up to tekknolagi's comment; #579 stays open without a further comment. **Closed 2026-11-27 13:32 UTC** with one line ([comment](https://github.com/ruby/ruby-bench/pull/579#issuecomment-7219600645)): "Closing in favor of #581, which zeroes before each iteration and dumps before stopping." Decision (coordinator under the two-approvals rule, reversing the 11-19 keep-open): no zero_stats commit, since zero before each block is #581's mechanism and conflicts with it in merge-tree. #581 is the maintainer's superseding design, not an exact equivalent: its per-iteration dumps' summary is a few Ir off totals (-2/-18 on fib, up to about 3.4k with early YJIT, -69..+988 with threads), its exit dump wraps, and --separate-threads=yes fails; its JSON counts read totals and are right. thermos-sol nits and Astra approve the exact line; raw data in bench/upstream/rbcg1/.
@@ -992,7 +1207,7 @@ Measurements are the PRs' own, from their original dates.
 - [rails/rails#60071](https://github.com/rails/rails/pull/60071) (EM1), skip the model's keys when falling back to generic error messages: every validation message without a model-scoped translation stops repeating the model's lookups; `errors.full_messages` −10.2% Callgrind instructions on 4.0.10, −9.5% with YJIT, 19 fewer objects per message ([item](../../bench/upstream/pr-queue/items/EM1.md)). **Ready**, opened 2026-11-30 22:16 UTC, head `d120739c72`; CI success, no comments yet.
 - [rails/rails#60072](https://github.com/rails/rails/pull/60072) (RF1), validate only the requested formats when expanding `*/*`: `LookupContext#formats=` expanded `*/*` to all 36 registered MIME symbols and validated each, 3.5% of a minimal JSON request interpreted and 4.5% with YJIT/ZJIT ([item](../../bench/upstream/pr-queue/items/RF1.md)). **Ready**, opened 2026-12-01 00:26 UTC, head `6f19837d40`; CI success. skipkayhil 2026-12-01 05:23 UTC: "I think the change makes sense but I'm not sure why either test change is included"; answered by Thomas 06:31 UTC (subprocess test removed, extra assertion kept).
 - [rails/rails#60073](https://github.com/rails/rails/pull/60073) (PM3), read the logger once in `EventReporter::LogSubscriber#emit` and `#consumes?`: 1.0% fewer Callgrind instructions on a minimal API request (interpreter), 0.5% with YJIT, 0.4% with ZJIT ([item](../../bench/upstream/pr-queue/items/PM3.md)). **Ready**, opened 2026-12-01 00:26 UTC, head `117167e849`; CI success, no comments yet.
-- [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) (RBW1), strip symbol tables from release binaries ([item](../../bench/upstream/pr-queue/items/RBW1.md)). **Ready**, opened 2026-11-30 21:57 UTC, head `19760cb82a`, maintainer edits allowed; copilot-pull-request-reviewer[bot] approved 21:59 UTC; CI pending.
+- [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167), strip symbol tables from release binaries: `-ldflags="-s -w"` in `make dist`; the body says the binaries shrink by about 31% (13.2 → 9.0 MB for linux-amd64). **Opened outside the queue:** no item, no recorded passes and no evidence path in Lowrail, so the body's numbers are not backed here (2026-12-01 inventory; RBW1 is ruby/ruby-bench#575). **Ready**, opened 2026-11-30 21:57 UTC, head `19760cb82a`, maintainer edits allowed; copilot-pull-request-reviewer[bot] approved 21:59 UTC; CI pending.
 - [ruby/ruby#20266](https://github.com/ruby/ruby/pull/20266) (SHK1), fix shareable constant hash literals with keys after `**` in prism: with prism, `X = { **h, a: 1 }` under `shareable_constant_value` `literal`, `experimental_everything` or `experimental_copy` raises NoMethodError for `core#hash_merge_ptr` (3.4, 4.0) or `core#hash_merge_bang_ptr` (master), since 391b6746cd; two lines in `prism_compile.c` ([draft and evidence](../upstream-drafts/ruby-bug-shareable-kwsplat.md), [item](../../bench/upstream/pr-queue/items/SHK1.md)). **Ready**, opened 2026-11-27, head `2bda3f18fa`, maintainer edits allowed; no Redmine ticket, repro in the body (Thomas). thermos-sol and Astra approved head and body.
 - [ruby/ruby#20267](https://github.com/ruby/ruby/pull/20267) (URF1), continue the method search after an unused module refinement: an unused refinement of a method absent from an included module hides the inherited method from `send`, `respond_to?`, `method`, `method_defined?`, `alias_method`, `undef_method` and C calls, so an unused refinement of `Kernel#==` makes `obj != 1` raise in the interpreter and YJIT on 3.4, 4.0 and master (ZJIT on master prints `true`) ([draft and evidence](../upstream-drafts/ruby-bug-kernel-eq-refinement.md), [item](../../bench/upstream/pr-queue/items/URF1.md)). **Ready**, opened 2026-11-27, head `151bebd34d`, maintainer edits allowed; no Redmine ticket, repro in the body (Thomas). thermos-sol and Astra approved head and body (thermos-sol found an active-undef regression on an earlier head, fixed).
 - [ruby/uri#276](https://github.com/ruby/uri/pull/276) (UR1), decode www-form components with cgi/escape: `URI.decode_www_form_component` runs `gsub` with a regexp and a hash table over every `+` and `%XX`; `CGI.unescape` does the same in one pass in C (Rack query strings and cookies, Rails query parameters and form fields call it). Per call on 4.0.10, 509k to 3.72M i/s depending on input; 2 or 3 objects instead of 4 to 8 ([item](../../bench/upstream/pr-queue/items/UR1.md)). **Ready**, opened 2026-11-27 20:56 UTC, head `e2d2e21a57` (reworked by Thomas 2026-11-27 23:45 UTC; first head `c43954f`), maintainer edits allowed; no comments yet.

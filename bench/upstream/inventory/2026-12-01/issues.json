@@ -1,0 +1,652 @@
+[
+ {
+  "id": "I_kwDOML-q9M8AAAABjyG0Jg",
+  "repository": {
+   "nameWithOwner": "Shopify/rubydex"
+  },
+  "number": 1117,
+  "title": "Constant read stays unresolved inside a deeper compact namespace",
+  "url": "https://github.com/Shopify/rubydex/issues/1117",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-30T12:29:44Z",
+  "updatedAt": "2026-11-30T12:29:44Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDODJfnJ88AAAABijOnyQ",
+  "repository": {
+   "nameWithOwner": "Shopify/ruby"
+  },
+  "number": 1133,
+  "title": "ZJIT: zsuper from a method with keyword parameters into a `(...)` method passes the wrong arguments",
+  "url": "https://github.com/Shopify/ruby/issues/1133",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-25T20:57:27Z",
+  "updatedAt": "2026-11-25T20:57:27Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDODJfnJ88AAAABf9BRqQ",
+  "repository": {
+   "nameWithOwner": "Shopify/ruby"
+  },
+  "number": 1131,
+  "title": "YJIT: `super` in a block rebound with `instance_exec` skips the receiver check",
+  "url": "https://github.com/Shopify/ruby/issues/1131",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-17T07:03:52Z",
+  "updatedAt": "2026-11-17T17:27:11Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 1,
+   "nodes": [
+    {
+     "author": {
+      "login": "XrXr"
+     },
+     "createdAt": "2026-11-17T17:27:11Z",
+     "url": "https://github.com/Shopify/ruby/issues/1131#issuecomment-6955666524",
+     "body": "Thank you. It seems that `self` type-check for `super` is not tight enough. I found a bug studying it [Bug #22562: Type confusion SEGV: Using `super`, `instance_exec`, and `bind_call`, it is possible to run Array#first on an instance of Integer - Ruby - Ruby Issue Tracking System](https://bugs.ruby-lang.org/issues/22562)."
+    }
+   ]
+  }
+ },
+ {
+  "id": "I_kwDODJfnJ88AAAABffU7Dg",
+  "repository": {
+   "nameWithOwner": "Shopify/ruby"
+  },
+  "number": 1128,
+  "title": "ZJIT: `super` in a refined method also calls another refinement of the same method",
+  "url": "https://github.com/Shopify/ruby/issues/1128",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-11-15T19:06:24Z",
+  "updatedAt": "2026-11-25T02:24:27Z",
+  "closedAt": "2026-11-25T02:24:27Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "k0kubun"
+     },
+     "createdAt": "2026-11-25T02:24:28Z",
+     "stateReason": "COMPLETED",
+     "closer": {
+      "__typename": "PullRequest",
+      "url": "https://github.com/ruby/ruby/pull/19976"
+     }
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOMB1U3s8AAAABdJ8jYg",
+  "repository": {
+   "nameWithOwner": "marcoroth/herb"
+  },
+  "number": 2892,
+  "title": "Engine: whitespace-only line kept next to a comment tag where Erubi trims it",
+  "url": "https://github.com/marcoroth/herb/issues/2892",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-06T22:12:13Z",
+  "updatedAt": "2026-11-30T23:57:40Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOAHWyaM8AAAABczR5Vw",
+  "repository": {
+   "nameWithOwner": "ClosureTree/with_advisory_lock"
+  },
+  "number": 149,
+  "title": "Transaction-level try locks are not held on Rails main",
+  "url": "https://github.com/ClosureTree/with_advisory_lock/issues/149",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-05T16:59:32Z",
+  "updatedAt": "2026-11-05T16:59:32Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOBQRJh88AAAABcq64Dw",
+  "repository": {
+   "nameWithOwner": "chaadow/active_record-acts_as"
+  },
+  "number": 61,
+  "title": "Rails main: gem fails to load, and `where` skips the `where!` override",
+  "url": "https://github.com/chaadow/active_record-acts_as/issues/61",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-05T07:46:58Z",
+  "updatedAt": "2026-11-05T07:46:58Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOBO90Uc8AAAABcq623w",
+  "repository": {
+   "nameWithOwner": "shioyama/mobility"
+  },
+  "number": 692,
+  "title": "Rails main: `where` skips the `where!` override in the query plugin",
+  "url": "https://github.com/shioyama/mobility/issues/692",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-05T07:46:57Z",
+  "updatedAt": "2026-11-05T07:46:57Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOADgesM8AAAABcgwGdA",
+  "repository": {
+   "nameWithOwner": "roidrage/lograge"
+  },
+  "number": 407,
+  "title": "Rails main: Rails' request log lines are no longer removed",
+  "url": "https://github.com/roidrage/lograge/issues/407",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-11-04T17:56:48Z",
+  "updatedAt": "2026-11-14T21:32:13Z",
+  "closedAt": "2026-11-14T21:32:13Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "johnnagro"
+     },
+     "createdAt": "2026-11-14T21:32:13Z",
+     "stateReason": "COMPLETED",
+     "closer": {
+      "__typename": "Commit",
+      "oid": "a0721ae5a398936d65d164db4005d81649f75955",
+      "url": "https://github.com/roidrage/lograge/commit/a0721ae5a398936d65d164db4005d81649f75955"
+     }
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 1,
+   "nodes": [
+    {
+     "author": {
+      "login": "johnnagro"
+     },
+     "createdAt": "2026-11-05T01:18:18Z",
+     "url": "https://github.com/roidrage/lograge/issues/407#issuecomment-6646924639",
+     "body": "thanks for the detailed report @thomasklemm - i'll take a look"
+    }
+   ]
+  }
+ },
+ {
+  "id": "I_kwDOASY-2s8AAAABcgwFvQ",
+  "repository": {
+   "nameWithOwner": "scenic-views/scenic"
+  },
+  "number": 466,
+  "title": "Reverting view migrations fails on Rails main: CommandRecorder#record now takes args and kwargs",
+  "url": "https://github.com/scenic-views/scenic/issues/466",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-04T17:56:47Z",
+  "updatedAt": "2026-11-04T17:56:47Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOBSvtHs8AAAABcf9QLg",
+  "repository": {
+   "nameWithOwner": "ruby/strscan"
+  },
+  "number": 223,
+  "title": "StringScanner#skip returns nil inside an invalid character in non-UTF-8 strings (was an exception in 3.1.6)",
+  "url": "https://github.com/ruby/strscan/issues/223",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-04T17:04:52Z",
+  "updatedAt": "2026-11-04T17:04:52Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDODlEtw88AAAABcf9PKw",
+  "repository": {
+   "nameWithOwner": "ruby/net-http"
+  },
+  "number": 362,
+  "title": "Default net-http 0.10.0 fails every response read next to a locked net-protocol 0.2.2",
+  "url": "https://github.com/ruby/net-http/issues/362",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-11-04T17:04:51Z",
+  "updatedAt": "2026-11-10T22:08:42Z",
+  "closedAt": "2026-11-10T22:08:42Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "hsbt"
+     },
+     "createdAt": "2026-11-10T22:08:43Z",
+     "stateReason": "COMPLETED",
+     "closer": {
+      "__typename": "PullRequest",
+      "url": "https://github.com/ruby/rubygems/pull/10026"
+     }
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 1,
+   "nodes": [
+    {
+     "author": {
+      "login": "rhenium"
+     },
+     "createdAt": "2026-11-05T18:04:00Z",
+     "url": "https://github.com/ruby/net-http/issues/362#issuecomment-6665422836",
+     "body": "https://github.com/ruby/net-http/pull/325 added a dependency on net-protocol >= 0.3.0.\n\nDowngrading a gem below the default gem version shipped with a given Ruby version can't be guaranteed to work in general, so I don't think net-http should try to work around this.\n\nThat said, it seems to me that `bundle install` could at least warn about this.\n\nBTW, default gems are a transitional mechanism and will eventually be converted to bundled gems (= normal gems). If your application uses net-http, it should declare a dependency on it in the `Gemfile` even today."
+    }
+   ]
+  }
+ },
+ {
+  "id": "I_kwDNIULPAAAAAXHisTE",
+  "repository": {
+   "nameWithOwner": "rails/rails"
+  },
+  "number": 59622,
+  "title": "Relation find ignores an overridden self.primary_key on main",
+  "url": "https://github.com/rails/rails/issues/59622",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-04T15:18:13Z",
+  "updatedAt": "2026-11-04T15:18:13Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOCGxIys8AAAABcRmddQ",
+  "repository": {
+   "nameWithOwner": "rubycdp/cuprite"
+  },
+  "number": 359,
+  "title": "Click on a node detached mid-click raises JavaScriptError instead of ObsoleteNode",
+  "url": "https://github.com/rubycdp/cuprite/issues/359",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-11-03T22:41:24Z",
+  "updatedAt": "2026-11-08T07:06:24Z",
+  "closedAt": "2026-11-08T07:06:24Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "route"
+     },
+     "createdAt": "2026-11-08T07:06:24Z",
+     "stateReason": "COMPLETED",
+     "closer": {
+      "__typename": "PullRequest",
+      "url": "https://github.com/rubycdp/cuprite/pull/360"
+     }
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOC9LoPM8AAAABcRAd_g",
+  "repository": {
+   "nameWithOwner": "rubycdp/ferrum"
+  },
+  "number": 695,
+  "title": "Node#find_position fallback ignores CSS transforms (offsetWidth/Height instead of rect size)",
+  "url": "https://github.com/rubycdp/ferrum/issues/695",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-11-03T21:56:00Z",
+  "updatedAt": "2026-11-07T07:50:41Z",
+  "closedAt": "2026-11-07T07:50:41Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "route"
+     },
+     "createdAt": "2026-11-07T07:50:42Z",
+     "stateReason": "COMPLETED",
+     "closer": {
+      "__typename": "PullRequest",
+      "url": "https://github.com/rubycdp/ferrum/pull/696"
+     }
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDODJfnJ88AAAABcLbDBg",
+  "repository": {
+   "nameWithOwner": "Shopify/ruby"
+  },
+  "number": 1101,
+  "title": "YJIT/ZJIT: Hash.new skips a call-site refinement of Hash#initialize",
+  "url": "https://github.com/Shopify/ruby/issues/1101",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-03T15:43:34Z",
+  "updatedAt": "2026-11-03T22:03:45Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDODJfnJ88AAAABcLApkA",
+  "repository": {
+   "nameWithOwner": "Shopify/ruby"
+  },
+  "number": 1100,
+  "title": "ZJIT: `super` in a method that received a block side-exits on every call",
+  "url": "https://github.com/Shopify/ruby/issues/1100",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-11-03T15:19:37Z",
+  "updatedAt": "2026-11-05T01:51:14Z",
+  "closedAt": "2026-11-05T01:51:14Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "k0kubun"
+     },
+     "createdAt": "2026-11-05T01:51:15Z",
+     "stateReason": "COMPLETED",
+     "closer": {
+      "__typename": "Commit",
+      "oid": "8b9dc082e7c28bc464aa3f61b88585751accee76",
+      "url": "https://github.com/ruby/ruby/commit/8b9dc082e7c28bc464aa3f61b88585751accee76"
+     }
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 2,
+   "nodes": [
+    {
+     "author": {
+      "login": "thomasklemm"
+     },
+     "createdAt": "2026-11-03T15:22:45Z",
+     "url": "https://github.com/Shopify/ruby/issues/1100#issuecomment-6607731445",
+     "body": "@k0kubun is this covered by your super work, or is it free to take?\n\nOn master the guard is [`recompile: None`](https://github.com/ruby/ruby/blob/9aa089824003b9fde7ff2de6953d282def364edb/zjit/src/hir.rs#L5647-L5653). On your `zjit-lobsters7` branch the same block-handler guard [has `recompile: Some(Recompile)`](https://github.com/k0kubun/ruby/blob/896164e413b571ef9fdfa0a60c8322963e1bf8eb/zjit/src/hir.rs#L6719-L6730), together with the method-entry guard just above it, so I suspect it belongs to the super rows 45/46 of #1039.\n\nIf it's free, the small version is giving the guard a recompile; passing the frame's block handler through to the super callee would specialize it fully.\n"
+    },
+    {
+     "author": {
+      "login": "k0kubun"
+     },
+     "createdAt": "2026-11-03T17:42:00Z",
+     "url": "https://github.com/Shopify/ruby/issues/1100#issuecomment-6611201953",
+     "body": "It's free to take. Unless there's a particular issue (about one specific problem, not like these burndown issues) that has an assignee or an active PR, feel free to work on any of the ideas."
+    }
+   ]
+  }
+ },
+ {
+  "id": "I_kwDOAAlets8AAAABcKrEfA",
+  "repository": {
+   "nameWithOwner": "ruby/rubygems"
+  },
+  "number": 10017,
+  "title": "Bundler 4.0.x fails on Ruby 4.1 when .bundle/config is \"---\"",
+  "url": "https://github.com/ruby/rubygems/issues/10017",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-11-03T15:00:25Z",
+  "updatedAt": "2026-11-10T10:52:38Z",
+  "closedAt": "2026-11-10T10:52:38Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "hsbt"
+     },
+     "createdAt": "2026-11-10T10:52:38Z",
+     "stateReason": "COMPLETED",
+     "closer": {
+      "__typename": "PullRequest",
+      "url": "https://github.com/ruby/rubygems/pull/10047"
+     }
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDODJfnJ88AAAABcFv5Pg",
+  "repository": {
+   "nameWithOwner": "Shopify/ruby"
+  },
+  "number": 1099,
+  "title": "ZJIT: Polymorphic fallbacks on Rails are mostly lost profiles and per-class receivers (data from 9 apps + ruby-bench)",
+  "url": "https://github.com/Shopify/ruby/issues/1099",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-11-03T09:44:17Z",
+  "updatedAt": "2026-11-03T20:51:41Z",
+  "closedAt": "2026-11-03T20:51:41Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "thomasklemm"
+     },
+     "createdAt": "2026-11-03T20:51:41Z",
+     "stateReason": "COMPLETED",
+     "closer": null
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 1,
+   "nodes": [
+    {
+     "author": {
+      "login": "thomasklemm"
+     },
+     "createdAt": "2026-11-03T20:51:40Z",
+     "url": "https://github.com/Shopify/ruby/issues/1099#issuecomment-6615134399",
+     "body": "Closing this; it overlaps with #995 and doesn't ask for one specific change."
+    }
+   ]
+  }
+ },
+ {
+  "id": "I_kwDODJfnJ88AAAABcAl-Hg",
+  "repository": {
+   "nameWithOwner": "Shopify/ruby"
+  },
+  "number": 1095,
+  "title": "ZJIT: Rest parameter copies a caller-built splat array that the interpreter reuses",
+  "url": "https://github.com/Shopify/ruby/issues/1095",
+  "state": "OPEN",
+  "stateReason": null,
+  "createdAt": "2026-11-03T01:51:29Z",
+  "updatedAt": "2026-11-03T01:54:47Z",
+  "closedAt": null,
+  "timelineItems": {
+   "nodes": []
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDOIBm6JM8AAAABY5JoLQ",
+  "repository": {
+   "nameWithOwner": "ruby/prism"
+  },
+  "number": 4297,
+  "title": "Rust Version naming: consider CRuby4_0 alongside CRuby3_5",
+  "url": "https://github.com/ruby/prism/issues/4297",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-10-21T17:39:24Z",
+  "updatedAt": "2026-10-22T14:37:30Z",
+  "closedAt": "2026-10-22T14:37:30Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "kddnewton"
+     },
+     "createdAt": "2026-10-22T14:37:30Z",
+     "stateReason": "COMPLETED",
+     "closer": {
+      "__typename": "PullRequest",
+      "url": "https://github.com/ruby/prism/pull/4298"
+     }
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 0,
+   "nodes": []
+  }
+ },
+ {
+  "id": "I_kwDORgxVLs8AAAABYdivcg",
+  "repository": {
+   "nameWithOwner": "skryukov/rails_vite"
+  },
+  "number": 56,
+  "title": "Cache manifest digest outside local environments",
+  "url": "https://github.com/skryukov/rails_vite/issues/56",
+  "state": "CLOSED",
+  "stateReason": "COMPLETED",
+  "createdAt": "2026-10-20T05:39:01Z",
+  "updatedAt": "2026-11-03T20:51:44Z",
+  "closedAt": "2026-11-03T20:51:44Z",
+  "timelineItems": {
+   "nodes": [
+    {
+     "__typename": "ClosedEvent",
+     "actor": {
+      "login": "thomasklemm"
+     },
+     "createdAt": "2026-11-03T20:51:44Z",
+     "stateReason": "COMPLETED",
+     "closer": null
+    }
+   ]
+  },
+  "comments": {
+   "totalCount": 1,
+   "nodes": [
+    {
+     "author": {
+      "login": "thomasklemm"
+     },
+     "createdAt": "2026-11-03T20:51:43Z",
+     "url": "https://github.com/skryukov/rails_vite/issues/56#issuecomment-6615135199",
+     "body": "Closing in favor of #57, which proposes the same change."
+    }
+   ]
+  }
+ }
+]

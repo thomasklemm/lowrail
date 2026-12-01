@@ -1,0 +1,25 @@
+{
+ "source": "docs/upstream/merged-audit.md, section 2026-11-27 (what landed against our last reviewed heads); PRs merged after that audit were checked from prs.json: none has a commit or force-push by anyone else, so each landed as our head",
+ "notes": {
+  "rails/rails#60020": "amended by rafaelfranca (L3); audited, exact, saving kept",
+  "rails/rails#60013": "amended by rafaelfranca (AM4): assertions moved into Active Job; audited, exact",
+  "rails/rails#59810": "amended by rafaelfranca (MB1): early-return split into two predicates; audited, exact",
+  "rails/rails#59804": "amended by rafaelfranca (K6): sanitize_to_id moved into a local; audited, exact",
+  "rails/rails#59611": "rebased by rafaelfranca; dropped a hunk main already had; audited",
+  "rails/rails#59617": "rebased by rafaelfranca, no change of content; audited",
+  "rails/rails#59668": "rebased by rafaelfranca, no change of content; audited",
+  "rails/rails#59851": "rebased by rafaelfranca, no change of content; audited",
+  "rails/rails#59986": "rebased by rafaelfranca, no change of content; audited",
+  "rails/rails#59634": "kamipo added a commit (where!/having! wrappers); audited",
+  "ruby/ruby#19660": "byroot force-pushed a cleanup; audited",
+  "rubocop/rubocop-rails#1670": "koic squashed our two commits into one, identical; audited",
+  "caxlsx/caxlsx#550": "kiskoza rebased onto a RuboCop fix, identical; audited",
+  "inertiajs/inertia-rails#435": "skryukov refactored (shared sensitive_pair?, shorter docs); audited, exact",
+  "inertiajs/inertia-rails#436": "skryukov added eleven commits reworking prop resolution; his code, not re-reviewed by us",
+  "inertiajs/inertia-rails#437": "skryukov rebased after #442 merged (CHANGELOG position only); audited",
+  "inertiajs/inertia-rails#441": "skryukov merged master into the branch; audited, landed as our head",
+  "sparklemotion/sqlite3-ruby#758": "flavorjones added an allocation test and the CHANGELOG entry; audited",
+  "skryukov/rails_vite#57": "skryukov added the CHANGELOG entry; audited",
+  "ankane/blind_index#62": "closed unmerged; ankane landed our code verbatim as ac61e54cf4 without our tests; audited"
+ }
+}

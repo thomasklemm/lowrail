@@ -1,0 +1,5407 @@
+{
+ "ClosureTree/with_advisory_lock:master": {
+  "oid": "58718b42d78cb2a0d5460da261986687d5a852f8",
+  "committedDate": "2026-08-05T17:21:55Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "release-please",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ClosureTree/with_advisory_lock/actions/runs/31029677368/job/92386895141"
+     }
+    ]
+   }
+  }
+ },
+ "Shopify/rubydex:main": {
+  "oid": "0e26767116ea552ee4a95d7c2cb7ff0c1eb38388",
+  "committedDate": "2026-11-30T18:59:36Z",
+  "statusCheckRollup": {
+   "state": "FAILURE",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (actions)",
+      "conclusion": "FAILURE",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490322957/job/142100885956"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "lint",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100878122"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323657/job/142100878610"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "indexing_top_gems",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323640/job/142100877983"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "memleak (memory)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323630/job/142100877434"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (c-cpp)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490322957/job/142100886512"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "memleak (leak)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323630/job/142100878118"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490322957/job/142100886709"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "memleak (thread)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323630/job/142100877937"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (rust)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490322957/job/142100886740"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.3 on ubuntu-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100878927"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "deploy",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323657/job/142101712582"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.4 on ubuntu-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100879071"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 4.0 on ubuntu-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100879007"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.3 on macos-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100878909"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.4 on macos-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100878963"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 4.0 on macos-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100878787"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.3 on windows-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100878819"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.4 on windows-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100879005"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 4.0 on windows-latest",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/rubydex/actions/runs/46490323619/job/142100879021"
+     }
+    ]
+   }
+  }
+ },
+ "Shopify/tapioca:main": {
+  "oid": "622d4eb3bed329ce36a2208833926e4caf9fa9c6",
+  "committedDate": "2026-11-30T15:57:08Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Linters",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979813699"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.3 - Rails 8.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814397"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.3 - Rails current",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814390"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.3 - Rails main",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814488"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.4 - Rails 8.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814405"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.4 - Rails current",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814463"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.4 - Rails main",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814827"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 4.0 - Rails 8.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814111"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 4.0 - Rails current",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814572"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 4.0 - Rails main",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814586"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby head - Rails 8.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814361"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby head - Rails current",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814554"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby head - Rails main",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141979814501"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Build (matrix)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/Shopify/tapioca/actions/runs/46456215811/job/141999944190"
+     }
+    ]
+   }
+  }
+ },
+ "basecamp/once-campfire:main": {
+  "oid": "945c22f141795e910e2822d386a94c5686bf7bdc",
+  "committedDate": "2026-11-20T15:00:00Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Build and push image (amd64)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852406/job/136365728764"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "scan",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852474/job/136365728851"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (actions)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758851388/job/136365734848"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (actions)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44919028190/job/136890778531"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (actions)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/46159780050/job/141024304658"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Build and push image (arm64)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852406/job/136365729333"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (javascript-typescript)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758851388/job/136365734202"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (javascript-typescript)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44919028190/job/136890778418"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (javascript-typescript)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/46159780050/job/141024304712"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758851388/job/136365733719"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44919028190/job/136890778570"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/46159780050/job/141024304496"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Create multi-arch manifest and sign",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852406/job/136366603085"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "lint",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852474/job/136365729336"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Herb check",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852474/job/136365729332"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "GitHub Actions audit",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852474/job/136365729192"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852474/job/136365729218"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test_system",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/once-campfire/actions/runs/44758852474/job/136365729437"
+     }
+    ]
+   }
+  }
+ },
+ "basecamp/thruster:main": {
+  "oid": "549ad5877a94ee61d367dd09fbd996ce44b1dbe3",
+  "committedDate": "2026-11-19T09:32:08Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (actions)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/44497309123/job/135467698671"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (actions)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/44638821016/job/135964237900"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (actions)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/46057599143/job/140703786225"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "GitHub Actions audit",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/44497310229/job/135467692352"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (go)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/44497309123/job/135467698810"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (go)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/44638821016/job/135964237761"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (go)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/46057599143/job/140703786129"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/44497309123/job/135467698055"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/44638821016/job/135964237468"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/46057599143/job/140703785836"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/basecamp/thruster/actions/runs/44497310229/job/135467692695"
+     }
+    ]
+   }
+  }
+ },
+ "coorasse/cancancan:main": {
+  "oid": "021b13cf762ba95784bf00a467c0ce86120fdf12",
+  "committedDate": "2026-11-17T10:16:09Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Test (2.7, gemfiles/activerecord_5.2.2.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293697"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (2.7, gemfiles/activerecord_5.2.2.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494425"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (2.7, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293938"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (2.7, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494471"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (2.7, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293602"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (2.7, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494501"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.0, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293658"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.0, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494473"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.0, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293601"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.0, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494447"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.0, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970294043"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.0, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494988"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.0, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293750"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.0, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494524"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293779"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494457"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293889"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494594"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970294115"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494516"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293591"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494406"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_7.2.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293583"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.1, gemfiles/activerecord_7.2.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494623"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293858"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494708"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293663"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494624"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293816"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494445"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293907"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494527"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_7.2.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293972"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_7.2.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494530"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_8.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293728"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_8.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494873"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_8.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293705"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.2, gemfiles/activerecord_8.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494716"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293629"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_6.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494935"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293757"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_6.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494772"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293857"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494853"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293686"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494725"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_7.2.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293997"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_7.2.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494800"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_8.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293903"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_8.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494566"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_8.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970294137"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_8.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494706"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_main.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970294056"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.3, gemfiles/activerecord_main.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494818"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970294032"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_7.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494691"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970294086"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_7.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494902"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_7.2.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970294044"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_7.2.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494637"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_8.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293956"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_8.0.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494899"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_8.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293934"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_8.1.0.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494733"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_main.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293814"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test (3.4, gemfiles/activerecord_main.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970494502"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Lint",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063258984/job/133970293196"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Lint",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/coorasse/cancancan/actions/runs/44063316872/job/133970493908"
+     }
+    ]
+   }
+  }
+ },
+ "discourse/discourse:main": {
+  "oid": "c3704ac3509c3e077f265f7e700faf6066e25f77",
+  "committedDate": "2026-12-01T04:23:24Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "submit",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387384/job/142396458909"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "run",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387432/job/142396458965"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "run",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387395/job/142396458856"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "publish-assets",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387463/job/142396458652"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "core backend",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458230"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "core frontend",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458728"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "core system",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458716"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "plugins backend",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458835"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "plugins frontend",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458628"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "plugins (core) system",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458662"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "plugins (chat) system",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458585"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "plugins (official) system",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458588"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "themes frontend",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458760"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "themes system",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142396458645"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "JS deprecation report",
+      "conclusion": "SKIPPED",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142399656948"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "merge",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/discourse/discourse/actions/runs/46575387366/job/142399654044"
+     }
+    ]
+   }
+  }
+ },
+ "freerange/mocha:main": {
+  "oid": "99da677165a5ef21cc5ad21da733e82fc6aa2636",
+  "committedDate": "2026-09-22T08:32:52Z",
+  "statusCheckRollup": {
+   "state": "FAILURE",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/freerange/mocha/actions/runs/35705442631/job/106673118061"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "report-build-status",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/freerange/mocha/actions/runs/35705442631/job/106673260507"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "deploy",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/freerange/mocha/actions/runs/35705442631/job/106673260508"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-jruby:latest-Gemfile",
+      "state": "FAILURE",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/dbe2f77f-5b1c-48cc-af0d-6bff666140ec"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: Gemfile.minitest.latest",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/99f5b27a-7c03-49f1-92b0-d7b0137caf0e"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: Gemfile.test-unit.latest",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/fdc174ac-8b57-4e73-81bc-a81a2cfc80d1"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:2.2-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/e935267f-5cd6-46bc-816f-b5fb66736eef"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:2.3-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/01045c7c-9f47-4c79-991c-1b323cc6f37c"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:2.4-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/c4ed3a39-7407-4f43-8eaa-ffe5ffd03479"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:2.5-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/0a40d928-c9af-45e1-87bc-ad4ab1bb19f6"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:2.6-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/a2d4b054-5203-4694-8a82-e7f2266902e7"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:2.7-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/140ff8e6-6a3c-4722-bc3c-5aa44e3731c0"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:3.0-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/214ec541-6bcb-4e57-903c-567837fe54b1"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:3.1-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/c873e937-5f2d-401b-b227-7173f662146f"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:3.2-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/998e44a5-3221-4056-a0f0-5cdee203bb9d"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:3.3-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/edbb2840-9e3f-4ea0-af3b-ac75d7785b71"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:3.4-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/0c90c5a9-1afe-47cd-a1e9-a1cad0c03397"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:4.0-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/573943ea-e4d9-4bd3-af60-61a0f972d66d"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: build-ruby:latest-Gemfile",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/bfc23b74-95ff-4411-b473-318160e4295b"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "ci/circleci: lint",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.circleci.com/workflow/ee9b76bf-d160-4fcf-b210-58c391c57a82/job/c9430ba9-06a2-4eee-ba53-4d5f469b6895"
+     }
+    ]
+   }
+  }
+ },
+ "getlago/lago-expression:main": {
+  "oid": "0b4fe839f71db9c7d3a93c843dd406dd0eba7aa7",
+  "committedDate": "2026-11-02T08:47:40Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Lockfile is valid and in sync",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/getlago/lago-expression/actions/runs/41415654920/job/125178736122"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/getlago/lago-expression/actions/runs/41415654770/job/125178735861"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/getlago/lago-expression/actions/runs/41415654822/job/125178735772"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "wasm bundle builds and is non-empty",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/getlago/lago-expression/actions/runs/41415654920/job/125178735867"
+     }
+    ]
+   }
+  }
+ },
+ "inertiajs/inertia-rails:master": {
+  "oid": "5102d8dba738493c51575162666288e6b38057aa",
+  "committedDate": "2026-11-26T08:57:25Z",
+  "statusCheckRollup": {
+   "state": "FAILURE",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "push",
+      "conclusion": "FAILURE",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577031/job/139798156403"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Check Documentation Formatting",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577012/job/139798156214"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Linter",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798155976"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Build Documentation",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577012/job/139798156794"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test against Ruby 3.0 / Rails 6.1",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798155518"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test against Ruby 3.1 / Rails 7.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798156282"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test against Ruby 3.2 / Rails 7.1",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798155899"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test against Ruby 3.3 / Rails 7.2",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798155954"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test against Ruby 3.4 / Rails 8.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798155990"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test against Ruby 3.4 / Rails 8.1",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798155987"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test against Ruby 4.0 / Rails 8.1",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798155887"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Test against Ruby 4.0 / Rails main",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/inertiajs/inertia-rails/actions/runs/45787577004/job/139798155977"
+     }
+    ]
+   }
+  }
+ },
+ "rack/rack:main": {
+  "oid": "2e175f4a6911ed64446e31c2758780a0e279949f",
+  "committedDate": "2026-11-30T17:07:10Z",
+  "statusCheckRollup": {
+   "state": "FAILURE",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 3.3)",
+      "conclusion": "FAILURE",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673249/job/142027819028"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generate",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673174/job/142027818971"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 2.7)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027818449"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 3.4)",
+      "conclusion": "FAILURE",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673249/job/142027819144"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 3.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027817836"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 3.1)",
+      "conclusion": "FAILURE",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027818055"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 4.0)",
+      "conclusion": "FAILURE",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673249/job/142027818360"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 3.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027817405"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027818192"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027818311"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027818042"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, ruby-head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027817824"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, jruby-head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027818861"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu-latest, truffleruby-head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027818039"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos-latest, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673045/job/142027817890"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "deploy",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rack/rack/actions/runs/46469673174/job/142029411937"
+     }
+    ]
+   }
+  }
+ },
+ "rails/importmap-rails:main": {
+  "oid": "f255e55482d9173d8f64db3bfa4317b64445eeb4",
+  "committedDate": "2026-10-09T18:02:38Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.1, Rails 6.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678613"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.1, Rails 7.0, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678416"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.1, Rails 7.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678444"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.1, Rails 7.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678619"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.1, Rails 7.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678640"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.1, Rails 7.2, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678169"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.1, Rails 7.2, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678332"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 6.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678471"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 7.0, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678645"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 7.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678505"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 7.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678506"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 7.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678537"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 7.2, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678694"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 7.2, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678538"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 8.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678551"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.2, Rails 8.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678709"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 6.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678568"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 7.0, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678502"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 7.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678542"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 7.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678927"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 7.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678501"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 7.2, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678592"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 7.2, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678477"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 8.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678519"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails 8.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678549"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3, Rails main, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678684"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 6.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678647"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 7.0, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678752"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 7.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678535"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 7.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678584"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 7.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678622"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 7.2, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678490"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 7.2, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678548"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 8.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678729"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails 8.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678602"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4, Rails main, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678668"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails 7.0, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678509"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails 7.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678495"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails 7.1, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678782"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails 7.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678657"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails 7.2, sprockets)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678504"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails 7.2, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678877"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails 8.0, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678615"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails 8.1, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678682"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0, Rails main, propshaft)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/importmap-rails/actions/runs/37970530142/job/113955678639"
+     }
+    ]
+   }
+  }
+ },
+ "rails/propshaft:main": {
+  "oid": "d5083ece1220dde351908c21970d43087abed2f6",
+  "committedDate": "2026-11-13T14:10:25Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3) (Rails 7.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582694"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3) (Rails 7.1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582552"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3) (Rails 7.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582665"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3) (Rails 8.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582377"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.3) (Rails 8.1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582695"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4) (Rails 7.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582639"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4) (Rails 7.1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582443"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4) (Rails 7.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582647"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4) (Rails 8.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582388"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 3.4) (Rails 8.1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582173"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0) (Rails 7.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582550"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0) (Rails 7.1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935583044"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0) (Rails 7.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582927"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0) (Rails 8.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582919"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Tests (Ruby 4.0) (Rails 8.1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935582556"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "rubocop",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/propshaft/actions/runs/43440218535/job/131935581963"
+     }
+    ]
+   }
+  }
+ },
+ "rails/rails:main": {
+  "oid": "eeab6b0037676b31eac6bb7dc4c74f29ca339033",
+  "committedDate": "2026-11-30T21:56:50Z",
+  "statusCheckRollup": {
+   "state": "FAILURE",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Devcontainer smoke test",
+      "conclusion": "FAILURE",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/rails/actions/runs/46522018367/job/142213013176"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "rails-new-docker",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rails/rails/actions/runs/46522018436/job/142213014261"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "buildkite/docs-preview",
+      "state": "FAILURE",
+      "targetUrl": "https://buildkite.com/rails/docs-preview/builds/26766"
+     },
+     {
+      "__typename": "StatusContext",
+      "context": "buildkite/rails",
+      "state": "FAILURE",
+      "targetUrl": "https://buildkite.com/rails/rails/builds/137569"
+     }
+    ]
+   }
+  }
+ },
+ "rmosolgo/graphql-ruby:master": {
+  "oid": "b9148d4a0fd3e2af04adbca233aa631b56506f93",
+  "committedDate": "2026-11-23T20:33:02Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Publish Website",
+      "conclusion": "SKIPPED",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529100/job/137993759690"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Run benchmarks and store results",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529366/job/137993756573"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "lint",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757545"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "actionlint",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529266/job/137993755342"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sorbet_consumer",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993756760"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "zizmor",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529266/job/137993756156"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Publish API Docs",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529100/job/137993757020"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "system_tests",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757478"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (Gemfile, head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757226"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (Gemfile, 2.7)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757338"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (gemfiles/rails_8.0.gemfile, 3.3, 1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757274"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (gemfiles/rails_8.1.gemfile, 4, 1, 1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757056"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (gemfiles/rails_master.gemfile, 3.4, 1, 1, 1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757325"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "javascript_test",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757460"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "postgres_test (gemfiles/rails_master.gemfile, 3.3, 1)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757566"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "postgres_test (gemfiles/rails_7.2_postgresql.gemfile, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757205"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "mongodb_test (gemfiles/mongoid_9.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757420"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "mongodb_test (gemfiles/mongoid_8.gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rmosolgo/graphql-ruby/actions/runs/45260529350/job/137993757278"
+     }
+    ]
+   }
+  }
+ },
+ "rubocop/rubocop-performance:master": {
+  "oid": "22a6f2175b4d564fdb3a3d0840e7cdb604e18092",
+  "committedDate": "2026-11-08T06:32:07Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 2.7",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458859"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458844"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.1",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458936"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.2",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458985"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.3",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458769"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 3.4",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458966"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby 4.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458910"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Ruby head",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458916"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "JRuby",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458830"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Prism",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458872"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Check documentation syntax",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458631"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Check the oldest supported RuboCop version",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/rubocop/rubocop-performance/actions/runs/42455150763/job/128652458839"
+     }
+    ]
+   }
+  }
+ },
+ "ruby-i18n/i18n:master": {
+  "oid": "a0a416e570fd4998993bde1b5533d0a038bebaf7",
+  "committedDate": "2026-10-24T19:58:23Z",
+  "statusCheckRollup": {
+   "state": "FAILURE",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "build (head, Gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541407"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (head, gemfiles/Gemfile.rails-7.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541191"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (head, gemfiles/Gemfile.rails-7.1.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541549"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (head, gemfiles/Gemfile.rails-7.2.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541409"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (head, gemfiles/Gemfile.rails-8.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541457"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (head, gemfiles/Gemfile.rails-main)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541359"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4, Gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541384"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4, gemfiles/Gemfile.rails-7.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541411"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4, gemfiles/Gemfile.rails-7.1.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541374"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4, gemfiles/Gemfile.rails-7.2.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541471"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4, gemfiles/Gemfile.rails-8.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541404"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4, gemfiles/Gemfile.rails-main)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541366"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.3, Gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541439"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.3, gemfiles/Gemfile.rails-7.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541423"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.3, gemfiles/Gemfile.rails-7.1.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541427"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.3, gemfiles/Gemfile.rails-7.2.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541428"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.3, gemfiles/Gemfile.rails-8.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541382"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.3, gemfiles/Gemfile.rails-main)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541481"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.2, Gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541421"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.2, gemfiles/Gemfile.rails-7.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541437"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.2, gemfiles/Gemfile.rails-7.1.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541462"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.2, gemfiles/Gemfile.rails-7.2.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541418"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.2, gemfiles/Gemfile.rails-8.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541483"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.1, Gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541434"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.1, gemfiles/Gemfile.rails-7.0.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541461"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.1, gemfiles/Gemfile.rails-7.1.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541501"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.1, gemfiles/Gemfile.rails-7.2.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541451"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (jruby, Gemfile)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541398"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (jruby, gemfiles/Gemfile.rails-7.1.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541496"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (jruby, gemfiles/Gemfile.rails-7.2.x)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541420"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4, Gemfile, --enable-frozen-string-literal --debug-frozen-string-literal)",
+      "conclusion": "FAILURE",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby-i18n/i18n/actions/runs/40127692096/job/120972541575"
+     }
+    ]
+   }
+  }
+ },
+ "ruby/ruby:master": {
+  "oid": "c522cdc865b64c275f8755f9b13f96ebd5a17faa",
+  "committedDate": "2026-12-01T06:49:20Z",
+  "statusCheckRollup": {
+   "state": "PENDING",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "check (default, macos-26)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431684/job/142456608078"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --enable-yjit, --yjit, true)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431699/job/142456608333"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --zjit-call-threshold=1, -T --zjit-call-threshold=1, --enable-zjit=dev)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431740/job/142456607793"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, macos-26)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456607300"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test-annocheck",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431647/job/142456607311"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "BASERUBY (ruby-3.1)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431672/job/142456608061"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "omnibus compilations, source",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431513/job/142456606625"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (aarch64-linux-gnu host on x86_64-linux-gnu)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431792/job/142456607710"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431591/job/142456607225"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431605/job/142456607128"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "MinGW (UCRT64)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431661/job/142456607089"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Miscellaneous checks",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431566/job/142456606585"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, SHSTK)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431795/job/142456607861"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, cppflags=-DVM_CHECK_MODE)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608458"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "wsl",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431730/job/142456607027"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Update default gems list",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593432028/job/142456608671"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (O2, -O2, -O2)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431770/job/142456608021"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2022 (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607905"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cargo clippy",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456607986"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431757/job/142456608293"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "tarball",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593432261/job/142456609509"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "zizmor",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431528/job/142456607825"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Post-push hooks",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431558/job/142456606312"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cargo test",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431719/job/142456607771"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --enable-yjit=dev, --yjit-call-threshold=1 --yjit-verify-ctx --yjit-code-gc, -T --yj...",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431699/job/142456607865"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --zjit-disable-hir-opt --zjit-call-threshold=1, -T --zjit-disable-hir-opt -T --zjit-...",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431740/job/142456607646"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, macos-15, --with-gcc=gcc-14)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456607169"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "BASERUBY (ruby-3.2)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431672/job/142456608073"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (x86_64-linux-gnu host on aarch64-linux-gnu)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431792/job/142456607268"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "MinGW (CLANGARM64)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431661/job/142456607524"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "check (default, ubuntu-latest)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431684/job/142456608365"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, i686)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608681"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2022 (test-bundled-gems)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607864"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundler-parallel)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431757/job/142456607692"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "check (mmtk, release, macos-26)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431684/job/142456608233"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (zjit-check, --enable-yjit=dev --enable-zjit, 1.85.0)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431740/job/142456607695"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, macos-26, --with-jemalloc --with-opt-dir=$(brew --prefix jemalloc))",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456607221"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "BASERUBY (ruby-3.3)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431672/job/142456607497"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --disable-yjit)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608554"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2025-vs2026 (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456608131"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundled-gems)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431757/job/142456608106"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (ruby, combo build test, --enable-yjit --enable-zjit)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431740/job/142456607702"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (zjit-test-build, macos-26, --enable-zjit=dev --with-gmp)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456606913"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "check (mmtk, release, ubuntu-latest)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431684/job/142456608328"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --enable-shared --enable-load-relative)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608549"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2025-vs2026 GNU make (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607694"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundler-parallel, macos-26)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456607279"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundler-parallel, 50)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608638"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2025-vs2026 (test-bundled-gems)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607633"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundled-gems, macos-26)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456607236"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundled-gems)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608614"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2025-vs2026 x86 (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607556"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, macos-15)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456607389"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, ubuntu-24.04, capi)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608464"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2025-vs2026 YJIT (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607951"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, ubuntu-24.04, CC=clang-18 cflags=-fsanitize=address cppflags=-DUSE_MN_THREADS=0, 60)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608474"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2025-vs2026 YJIT GNU make clang-cl mimalloc (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607952"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, macos-15-intel)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456607292"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, xcode-27)",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431567/job/142456607293"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, ubuntu-26.04-arm)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608670"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 11-arm (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456608027"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 11-arm YJIT (check)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607883"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "ruby-bench (--zjit-call-threshold=2, --warmup=1 --bench=1 --excludes=shipit, --enable-zjit=dev_no...",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431740/job/142456607310"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (cpp)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431528/job/142456607666"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make-ibm (check, ubuntu-24.04-ppc64le)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608051"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2022 (VS2017 toolset)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607316"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cargo test --doc",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456607733"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cargo clippy",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431719/job/142456607533"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "ruby-bench (--zjit-inline-threshold=0 --zjit-call-threshold=2, --warmup=1 --bench=1 --excludes=sh...",
+      "conclusion": null,
+      "status": "QUEUED",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431740/job/142456607704"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431528/job/142456607270"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make-ibm (check, ubuntu-24.04-s390x)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608426"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Windows 2022 (VS2019 toolset)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431685/job/142456607852"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "ruby-bench (--warmup=1 --bench=1 --excludes=shipit)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431834/job/142456608538"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (yjit-bindgen, To fix: use patch in logs, --with-gcc=clang-14 --enable-yjit=dev --enable-zji...",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431719/job/142456607934"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --zjit-disable-hir-opt --zjit-call-threshold=1, -T --zjit-disable-hir-opt -T --zjit-...",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608224"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, RUSTC='rustc +1.58.0', 1.58.0)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431719/job/142456607797"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --zjit-call-threshold=1, -T --zjit-call-threshold=1, --enable-zjit=dev)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608398"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --enable-yjit=dev)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431719/job/142456607890"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (btest, --zjit-call-threshold=2, --enable-zjit=dev)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608384"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --enable-yjit=dev, --yjit-call-threshold=1 --yjit-verify-ctx --yjit-code-gc, -T --yj...",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431719/job/142456607875"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-spec, -T --zjit-call-threshold=2 --repeat 2, --enable-zjit=dev)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608323"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundled-gems, --enable-yjit=dev)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431719/job/142456607944"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundled-gems, --enable-zjit=dev, --zjit-call-threshold=1)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608132"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (check, --zjit-inline-threshold=0 --zjit-call-threshold=1, -T --zjit-inline-threshold=0 -T -...",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608180"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (btest, --zjit-inline-threshold=0 --zjit-call-threshold=2, --enable-zjit=dev)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608352"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (test-bundled-gems, --enable-zjit=dev, --zjit-inline-threshold=0 --zjit-call-threshold=1)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608202"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (zjit-check, --enable-yjit --enable-zjit=dev, 1.85.0)",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608516"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "make (zjit-bindgen, To fix: use patch in logs, --enable-zjit=dev --enable-yjit --with-gcc=clang-1...",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456608060"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "ruby-bench (--zjit-call-threshold=2, --warmup=1 --bench=1 --excludes=shipit, --enable-zjit=dev_no...",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456607960"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "ruby-bench (--zjit-inline-threshold=0 --zjit-call-threshold=2, --warmup=1 --bench=1 --excludes=sh...",
+      "conclusion": null,
+      "status": "IN_PROGRESS",
+      "detailsUrl": "https://github.com/ruby/ruby/actions/runs/46593431715/job/142456607980"
+     }
+    ]
+   }
+  }
+ },
+ "ruby/ruby-bench:main": {
+  "oid": "43d41e22d7fa42e15d07b44e8c78c44960a3feac",
+  "committedDate": "2026-11-25T22:28:16Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "test (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625472"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625195"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (truffleruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625190"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-default (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625094"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-default (head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625282"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-default (truffleruby, --excludes=knucleotide,lobsters,ruby-lsp,shipit)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625218"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-ractor (head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553624904"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-ractor-only (head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625127"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-graph",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625259"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-run-once",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625304"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test-windows (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625428"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test-windows (head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625392"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-default-windows (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625198"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "benchmark-default-windows (head)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139553625439"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "all-tests",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/ruby-bench/actions/runs/45713502222/job/139570541904"
+     }
+    ]
+   }
+  }
+ },
+ "ruby/uri:master": {
+  "oid": "48cda77031e343d35213c36fe164b2a46ffbefa7",
+  "committedDate": "2026-11-27T05:00:43Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "ruby-versions / Generate Ruby versions",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140321993290"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226501/job/140321992544"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Sync ruby",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226391/job/140321992496"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (2.5 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037486"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "deploy",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226501/job/140322093882"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (2.6 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037437"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (2.6 / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037448"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (2.7 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037463"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (2.7 / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037516"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.0 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037443"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.0 / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037488"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.1 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037541"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.1 / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037467"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.2 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037429"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.2 / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037380"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.3 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037444"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.3 / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037415"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037526"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (3.4 / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037492"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (4.0 / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037476"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (4.0 / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322039795"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (head / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037427"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (head / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037425"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (jruby / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037423"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (jruby / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037543"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (jruby-head / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037610"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (jruby-head / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037474"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (truffleruby / ubuntu-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037509"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build (truffleruby / macos-latest)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/ruby/uri/actions/runs/45943226640/job/140322037551"
+     }
+    ]
+   }
+  }
+ },
+ "sparklemotion/nokogiri:main": {
+  "oid": "9a1b4b6fb547f9aa6d57081d2e215eabc95dcf79",
+  "committedDate": "2026-11-30T17:55:41Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (actions)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478701099/job/142059805271"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "rubocop",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142059792096"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-loofah",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791666"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "Analyze (ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478701099/job/142059805795"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-rails-html-sanitizer",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791174"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-sanitize",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791639"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-signer",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791628"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-viewpoint",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791685"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-xmlmini",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791771"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-creek",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791623"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-ruby-saml",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791767"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-mechanize",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791483"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "downstream-stimulus_reflex",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700665/job/142059791804"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "GitHub Actions audit",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142059791559"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "basic (ubuntu, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060197765"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "gumbo (ubuntu)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060197829"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "gumbo (windows)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060197887"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "gumbo (macos)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060197737"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "css parser",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060758874"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "ruby_versions",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060758841"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "rcd_image_version",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759020"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "musl (enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759237"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "musl (disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759045"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "libxmlruby (enable, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060758788"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "darwin-nix (enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060758910"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "darwin-nix (disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060758953"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby (jruby-10.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060758728"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "truffleruby (--disable-system-libraries --disable-static)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759193"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "truffleruby (--disable-system-libraries --enable-static)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759311"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "truffleruby (--enable-system-libraries)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759085"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "bsd (enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759397"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "bsd (disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759411"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "memory_suite (disable, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759033"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "memcheck (disable, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060759121"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "linux (enable, 3.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822305"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "linux (enable, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822312"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "linux (enable, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822591"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "linux (enable, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822407"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "linux (disable, 3.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822282"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "linux (disable, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822323"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "linux (disable, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822359"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "linux (disable, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822279"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (enable, 3.2, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822629"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (enable, 3.2, macos-15)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822590"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (enable, 3.3, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822620"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (enable, 3.3, macos-15)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822562"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (enable, 3.4, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822563"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (enable, 3.4, macos-15)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822740"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (enable, 4.0, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822699"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (enable, 4.0, macos-15)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822761"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (disable, 3.2, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822630"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (disable, 3.2, macos-15)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822715"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (disable, 3.3, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822999"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (disable, 3.3, macos-15)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822571"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (disable, 3.4, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822565"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (disable, 3.4, macos-15)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822701"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (disable, 4.0, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822778"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "osx (disable, 4.0, macos-15)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822650"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (enable, 3.2, windows-2022)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822458"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (enable, 3.3, windows-2022)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822452"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (enable, 3.4, windows-2022)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822516"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (enable, 4.0, windows-2022)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822539"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (disable, 3.2, windows-2022)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822481"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (disable, 3.3, windows-2022)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822600"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (disable, 3.4, windows-2022)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822419"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (disable, 4.0, windows-2022)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822478"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (enable, 3.4, windows-11-arm)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822361"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "windows (disable, 3.4, windows-11-arm)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142060822467"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-package",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035197"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (aarch64-linux-gnu)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035660"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (aarch64-linux-musl)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035472"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (arm-linux-gnu)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035448"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (arm-linux-musl)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035412"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (arm64-darwin)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035583"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (aarch64-mingw-ucrt)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035526"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (x64-mingw-ucrt)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035505"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (x86_64-darwin)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035602"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (x86_64-linux-gnu)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035533"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "cruby-package (x86_64-linux-musl)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035607"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-package",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061035168"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "musl-valgrind (disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061823289"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "libxmlruby-valgrind (disable, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142061488379"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (enable, 3.2, ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197489"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (enable, 3.3, ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197459"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (enable, 3.4, ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197449"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (enable, 4.0, ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197491"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (disable, 3.2, ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197572"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (disable, 3.3, ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197371"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (disable, 3.4, ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197512"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (disable, 4.0, ruby)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197440"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind (disable, 3.4, default)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064197433"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-linux-install (enable, 3.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535430"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-linux-install (enable, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535502"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-linux-install (enable, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535361"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-linux-install (enable, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535464"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-linux-install (disable, 3.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535487"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-linux-install (disable, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535423"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-linux-install (disable, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535600"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-linux-install (disable, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535496"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "generic-darwin-install (enable, 3.2, macos-15-intel)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/nokogiri/actions/runs/46478700816/job/142064535926"
+     }
+    ]
+   }
+  }
+ },
+ "sparklemotion/sqlite3-ruby:main": {
+  "oid": "e2e9b996736d1457e8f480af853823caeb602ff5",
+  "committedDate": "2026-11-30T16:21:27Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "activerecord",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953047/job/141996697036"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "ruby_versions",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141996699228"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "rubocop",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141996699366"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "basic",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141996908054"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, 3.2, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560519"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, 3.2, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560513"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, 3.3, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560759"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, 3.3, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560668"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, 3.4, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561141"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, 3.4, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560736"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, 4.0, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561030"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, 4.0, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560767"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos, 3.2, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560941"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos, 3.2, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560906"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos, 3.3, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561055"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos, 3.3, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560813"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos, 3.4, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561063"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos, 3.4, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561132"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos, 4.0, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560925"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (macos, 4.0, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560809"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, 3.2, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560787"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, 3.2, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560930"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, 3.3, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560865"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, 3.3, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561228"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, 3.4, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561202"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, 3.4, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561230"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, 4.0, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561271"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, 4.0, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561115"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (ubuntu, truffleruby, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560944"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, ucrt, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997561400"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test (windows, mswin, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560928"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "fedora:40",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997559579"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "FreeBSD",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997559177"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (ubuntu, 3.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560055"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (ubuntu, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560494"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (ubuntu, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560074"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (ubuntu, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560274"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (macos, 3.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560093"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (macos, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560043"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (macos, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560154"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (macos, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560096"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (windows, 3.2)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560056"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (windows, 3.3)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560183"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (windows, 3.4)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560060"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (windows, 4.0)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560025"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (windows, ucrt)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560178"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "sqlcipher (windows, mswin)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997560153"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "valgrind",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997559231"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / Setup for native gem build",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997559823"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build source",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997559731"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (aarch64-linux-gnu)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719112"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (aarch64-linux-musl)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719559"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (arm-linux-gnu)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719021"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (arm-linux-musl)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997718942"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (arm64-darwin)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719019"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (x64-mingw-ucrt)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719122"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (x86-linux-gnu)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719222"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (x86-linux-musl)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719325"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (x86_64-darwin)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719191"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (x86_64-linux-gnu)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719050"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "build_gems / build native (x86_64-linux-musl)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/141997719318"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (ubuntu, 3.2, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002014894"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (ubuntu, 3.2, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002014960"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (ubuntu, 3.3, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002014964"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (ubuntu, 3.3, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015089"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (ubuntu, 3.4, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015300"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (ubuntu, 3.4, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015211"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (ubuntu, 4.0, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015388"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (ubuntu, 4.0, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015034"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (macos, 3.2, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015005"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (macos, 3.2, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002014933"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (macos, 3.3, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015143"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (macos, 3.3, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015134"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (macos, 3.4, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002014988"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (macos, 3.4, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015438"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (macos, 4.0, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015149"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (macos, 4.0, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015248"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (windows, 3.2, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015260"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (windows, 3.2, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015095"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (windows, 3.3, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015462"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (windows, 3.3, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015521"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (windows, 3.4, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015708"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (windows, 3.4, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015281"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (windows, 4.0, enable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015113"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "test source (windows, 4.0, disable)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002017385"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "aarch64-linux-gnu 3.2",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015758"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "aarch64-linux-gnu 3.3",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015416"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "aarch64-linux-gnu 3.4",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015335"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "aarch64-linux-gnu 4.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015225"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "aarch64-linux-musl 3.2",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015642"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "aarch64-linux-musl 3.3",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015485"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "aarch64-linux-musl 3.4",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002016221"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "aarch64-linux-musl 4.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002016139"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "arm-linux-gnu 3.2",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015235"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "arm-linux-gnu 3.3",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015355"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "arm-linux-gnu 3.4",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002016014"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "arm-linux-gnu 4.0",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015418"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "arm-linux-musl 3.2",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002016252"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "arm-linux-musl 3.3",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002016401"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "arm-linux-musl 3.4",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/sparklemotion/sqlite3-ruby/actions/runs/46460953087/job/142002015504"
+     }
+    ]
+   }
+  }
+ },
+ "trailblazer/cells-rails:master": {
+  "oid": "77ff22ae8f94472cf477672ca2f0c86757d627d8",
+  "committedDate": "2024-11-13T10:34:42Z",
+  "statusCheckRollup": null
+ },
+ "tzinfo/tzinfo:master": {
+  "oid": "88aaf7a318502cc286ad79d0c3acd3caff7a193a",
+  "committedDate": "2026-11-23T20:29:30Z",
+  "statusCheckRollup": {
+   "state": "SUCCESS",
+   "contexts": {
+    "nodes": [
+     {
+      "__typename": "CheckRun",
+      "name": "2.3 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446735"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.3 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178650"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.4 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446642"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.4 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178454"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.5 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446068"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.5 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178512"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.6 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446534"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.6 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178859"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.7 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446995"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.7 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178775"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.0 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446697"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.0 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178319"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.1 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446537"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.1 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178026"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.2 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446698"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.2 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178285"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.3 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446720"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.3 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178400"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.4 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446949"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.4 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178665"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "4.0 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446499"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "4.0 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178322"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.1 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446696"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.1 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178425"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.2 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446536"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.2 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178443"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.3 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446603"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.3 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178395"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.4 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446692"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.4 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178526"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-10.0 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446502"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-10.0 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178704"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-10.1 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446645"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-10.1 on ubuntu-24.04",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178538"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.3 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446985"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.3 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178334"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.4 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446622"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.4 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178669"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.5 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446778"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.5 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178475"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.6 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446660"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.6 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178441"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.7 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446694"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "2.7 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178804"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.0 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446562"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.0 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178712"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.1 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446738"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.1 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178716"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.2 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446792"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.2 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178513"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.3 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446570"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.3 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178673"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.4 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446876"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "3.4 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178627"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "4.0 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446803"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "4.0 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178866"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.1 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446614"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.1 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178808"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.2 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446542"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.2 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178942"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.3 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446672"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.3 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178849"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.4 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446853"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-9.4 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178656"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-10.0 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446750"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-10.0 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178744"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-10.1 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000447173"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-10.1 on windows-2022",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005179415"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "head on ubuntu-24.04 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446845"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "head on ubuntu-24.04 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178956"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-head on ubuntu-24.04 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446765"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-head on ubuntu-24.04 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178863"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "head on windows-2022 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446756"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "head on windows-2022 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178869"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-head on windows-2022 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446868"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "jruby-head on windows-2022 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005178479"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "truffleruby-40 on ubuntu-24.04 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45262431801/job/138000446815"
+     },
+     {
+      "__typename": "CheckRun",
+      "name": "truffleruby-40 on ubuntu-24.04 (experimental)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED",
+      "detailsUrl": "https://github.com/tzinfo/tzinfo/actions/runs/45263779800/job/138005180075"
+     }
+    ]
+   }
+  }
+ }
+}

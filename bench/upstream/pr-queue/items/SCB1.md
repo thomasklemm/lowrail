@@ -7,6 +7,7 @@ area: Listener#listen (the poll loop)
 reviewer: npezza93
 branch: thomasklemm/listener-without-query-cache
 head: "2cb1842043643d85ddee68aa48d02fd219305d56"
+merged_head: "2cb1842043643d85ddee68aa48d02fd219305d56"
 base: main
 built_on: "40dd29ffdc"
 depends_on: []

@@ -7,6 +7,7 @@ area: posthog-rails, TracingHeaders.extract_header
 reviewer: dustinbyrne
 branch: thomasklemm/tracing-headers-allocations
 head: "0404d1413a91c432c1bff2649de453ca86e0e085"
+merged_head: "0404d1413a91c432c1bff2649de453ca86e0e085"
 base: main
 built_on: "27fbf08b5a"
 introduced_by: 144

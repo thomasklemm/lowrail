@@ -7,6 +7,7 @@ area: Hashie::Hash#to_hash (Mash#to_hash, Mash#to_json)
 reviewer: dblock
 branch: thomasklemm/to-hash-read-once
 head: "6b6f67b39c4f839154209f4d94ceadb416f82ddb"
+merged_head: "6b6f67b39c4f839154209f4d94ceadb416f82ddb"
 base: master
 built_on: "277e88e"
 tracker: []

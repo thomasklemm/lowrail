@@ -7,6 +7,7 @@ area: Mash#_method_name_and_suffix (method_missing, DefineAccessors, StrictKeyAc
 reviewer: dblock
 branch: thomasklemm/suffix-name
 head: "1af7ad9a203fef81be51abb46869eabf6db5d34e"
+merged_head: "1af7ad9a203fef81be51abb46869eabf6db5d34e"
 base: master
 built_on: "9e313f3"
 tracker: []

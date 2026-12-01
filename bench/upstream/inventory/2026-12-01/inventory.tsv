@@ -1,0 +1,328 @@
+type	repo	number	status	created_at	merged_at	merged_by	closed_at	closed_by	landed	mergeable	ci_failing_only_here	ci_failing_on_base_too	queue_item	queue_state	excluded	title	waiting_on_us
+issue	chaadow/active_record-acts_as	61	open	2026-11-05T07:46:58Z											False	Rails main: gem fails to load, and `where` skips the `where!` override	0
+issue	ClosureTree/with_advisory_lock	149	open	2026-11-05T16:59:32Z											False	Transaction-level try locks are not held on Rails main	0
+issue	marcoroth/herb	2892	open	2026-11-06T22:12:13Z											False	Engine: whitespace-only line kept next to a comment tag where Erubi trims it	0
+issue	rails/rails	59622	open	2026-11-04T15:18:13Z											False	Relation find ignores an overridden self.primary_key on main	0
+issue	roidrage/lograge	407	closed	2026-11-04T17:56:48Z			2026-11-14T21:32:13Z	johnnagro							False	Rails main: Rails' request log lines are no longer removed	1
+issue	ruby/net-http	362	closed	2026-11-04T17:04:51Z			2026-11-10T22:08:42Z	hsbt							False	Default net-http 0.10.0 fails every response read next to a locked net-protocol 0.2.2	1
+issue	ruby/prism	4297	closed	2026-10-21T17:39:24Z			2026-10-22T14:37:30Z	kddnewton							False	Rust Version naming: consider CRuby4_0 alongside CRuby3_5	0
+issue	ruby/rubygems	10017	closed	2026-11-03T15:00:25Z			2026-11-10T10:52:38Z	hsbt							False	Bundler 4.0.x fails on Ruby 4.1 when .bundle/config is "---"	0
+issue	ruby/strscan	223	open	2026-11-04T17:04:52Z											False	StringScanner#skip returns nil inside an invalid character in non-UTF-8 strings (was an exception in 3.1.6)	0
+issue	rubycdp/cuprite	359	closed	2026-11-03T22:41:24Z			2026-11-08T07:06:24Z	route							False	Click on a node detached mid-click raises JavaScriptError instead of ObsoleteNode	0
+issue	rubycdp/ferrum	695	closed	2026-11-03T21:56:00Z			2026-11-07T07:50:41Z	route							False	Node#find_position fallback ignores CSS transforms (offsetWidth/Height instead of rect size)	0
+issue	scenic-views/scenic	466	open	2026-11-04T17:56:47Z											False	Reverting view migrations fails on Rails main: CommandRecorder#record now takes args and kwargs	0
+issue	shioyama/mobility	692	open	2026-11-05T07:46:57Z											False	Rails main: `where` skips the `where!` override in the query plugin	0
+issue	Shopify/ruby	1095	open	2026-11-03T01:51:29Z											False	ZJIT: Rest parameter copies a caller-built splat array that the interpreter reuses	0
+issue	Shopify/ruby	1099	closed	2026-11-03T09:44:17Z			2026-11-03T20:51:41Z	thomasklemm							False	ZJIT: Polymorphic fallbacks on Rails are mostly lost profiles and per-class receivers (data from 9 apps + ruby-bench)	0
+issue	Shopify/ruby	1100	closed	2026-11-03T15:19:37Z			2026-11-05T01:51:14Z	k0kubun							False	ZJIT: `super` in a method that received a block side-exits on every call	1
+issue	Shopify/ruby	1101	open	2026-11-03T15:43:34Z											False	YJIT/ZJIT: Hash.new skips a call-site refinement of Hash#initialize	0
+issue	Shopify/ruby	1128	closed	2026-11-15T19:06:24Z			2026-11-25T02:24:27Z	k0kubun							False	ZJIT: `super` in a refined method also calls another refinement of the same method	0
+issue	Shopify/ruby	1131	open	2026-11-17T07:03:52Z											False	YJIT: `super` in a block rebound with `instance_exec` skips the receiver check	1
+issue	Shopify/ruby	1133	open	2026-11-25T20:57:27Z											False	ZJIT: zsuper from a method with keyword parameters into a `(...)` method passes the wrong arguments	0
+issue	Shopify/rubydex	1117	open	2026-11-30T12:29:44Z											False	Constant read stays unresolved inside a deeper compact namespace	0
+issue	skryukov/rails_vite	56	closed	2026-10-20T05:39:01Z			2026-11-03T20:51:44Z	thomasklemm							False	Cache manifest digest outside local environments	0
+pr	activerecord-hackery/ransack	1792	merged	2026-11-04T16:18:34Z	2026-11-05T21:52:23Z	scarroll32			as our head						False	Require active_support before its core extensions	0
+pr	activerecord-hackery/ransack	1795	merged	2026-11-05T22:31:33Z	2026-11-08T13:11:37Z	scarroll32			as our head				RA1	merged	False	Build correlated subqueries with the model's Arel table	2
+pr	ankane/blind_index	62	closed	2026-11-05T22:31:21Z			2026-11-05T22:54:04Z	ankane	closed unmerged; ankane landed our code verbatim as ac61e54cf4 without our tests; audited				BI1	merged	False	Avoid memoizing on frozen Active Record table metadata	1
+pr	basecamp/once-campfire	374	closed	2026-10-20T11:03:39Z			2026-11-18T14:22:02Z	thomasklemm					CF374	closed	False	Parse the CSP importmap base URL once per request	0
+pr	basecamp/once-campfire	417	open	2026-10-26T15:52:34Z						MERGEABLE			CF417	ready	False	Retry interrupted jobs that are safe to run again	0
+pr	basecamp/thruster	167	open	2026-11-30T21:57:58Z						MERGEABLE					False	Strip symbol tables from release binaries	0
+pr	cabo/cbor-ruby	43	closed	2026-11-03T15:01:30Z			2026-11-03T15:32:21Z	thomasklemm							False	Use TypedData for Buffer, Packer and Unpacker	0
+pr	caxlsx/caxlsx	550	merged	2026-10-22T21:02:31Z	2026-11-03T17:55:11Z	kiskoza			kiskoza rebased onto a RuboCop fix, identical; audited						False	Avoid string allocation when inferring Integer cell types	1
+pr	ClosureTree/with_advisory_lock	150	open	2026-11-05T17:16:54Z						MERGEABLE			WAL150	ready	False	fix: hold transaction-level try locks until the transaction ends on Rails 8.2+	0
+pr	coorasse/cancancan	941	open	2026-11-25T23:05:20Z						MERGEABLE			CC1	ready	False	Allocate less when a rule is defined	0
+pr	discourse/discourse	45658	open	2026-11-05T11:11:18Z						MERGEABLE			DS1	ready	False	FIX: Scope Category#category_channels to the category's channels	0
+pr	freerange/mocha	809	open	2026-11-27T12:48:59Z						MERGEABLE		ci/circleci: build-jruby:latest-Gemfile	MO1	ready	False	Keep mocks of shareable objects such as ENV out of instance variables	0
+pr	getlago/lago-expression	91	open	2026-11-03T15:06:02Z						MERGEABLE			LAGO91	ready	False	fix(ruby): allow building on Ruby 4.1	0
+pr	hashie/hashie	656	merged	2026-11-26T00:29:31Z	2026-11-26T12:47:44Z	dblock			as our head				HM1	merged	False	Write new Mash keys without allocating in respond_to_missing?	1
+pr	hashie/hashie	659	merged	2026-11-26T12:42:18Z	2026-11-27T19:28:03Z	dblock			as our head				HD1	merged	False	Add Duel performance regression guards	0
+pr	hashie/hashie	660	merged	2026-11-27T19:44:19Z	2026-11-27T21:35:15Z	dblock			as our head				HD2	merged	False	Run Duel under ZJIT next to YJIT	0
+pr	hashie/hashie	661	merged	2026-11-27T20:36:31Z	2026-11-27T21:34:36Z	dblock			as our head				HM2	merged	False	Read suffixed Mash method names without copying the Symbol	0
+pr	hashie/hashie	662	merged	2026-11-28T12:04:39Z	2026-11-28T13:12:38Z	michaelherold			as our head				HM5	merged	False	Read each value once in Hashie::Hash#to_hash	2
+pr	hashie/hashie	663	merged	2026-11-29T07:45:27Z	2026-11-29T12:11:56Z	dblock			as our head				HD3	merged	False	Comment with Duel's report on passing runs too	0
+pr	hashie/hashie	664	merged	2026-11-29T07:52:02Z	2026-11-29T12:57:45Z	dblock			as our head				HDC1	merged	False	Don't create comments for empty Danger reports	1
+pr	hashie/hashie	668	merged	2026-11-29T12:59:50Z	2026-11-29T13:04:25Z	dblock			as our head				HD4	merged	False	Run Duel with the interpreter too	0
+pr	hashie/hashie	674	merged	2026-11-30T08:38:31Z	2026-11-30T13:09:09Z	dblock			as our head				HM6	merged	False	Fix Mash reading a `_` suffix from the last byte of a character	1
+pr	IAPark/tiktoken_ruby	132	closed	2026-11-03T15:02:21Z			2026-11-03T15:18:22Z	gjtorikian							False	Bump magnus from 0.8.2 to 0.8.4	1
+pr	inertiajs/inertia-rails	435	merged	2026-10-20T13:15:52Z	2026-11-17T10:48:20Z	skryukov			skryukov refactored (shared sensitive_pair?, shorter docs); audited, exact				INR435	merged	False	Apply DevTools URL redaction to fragment parameters	0
+pr	inertiajs/inertia-rails	436	merged	2026-10-20T13:15:53Z	2026-11-20T19:35:18Z	skryukov			skryukov added eleven commits reworking prop resolution; his code, not re-reviewed by us				INR436	merged	False	Resolve nested serializers returned by prop types	0
+pr	inertiajs/inertia-rails	437	merged	2026-10-20T13:47:55Z	2026-11-18T09:07:51Z	skryukov			skryukov rebased after #442 merged (CHANGELOG position only); audited				INR437	merged	False	Reduce configuration binding and plain-data prop scan overhead	0
+pr	inertiajs/inertia-rails	441	merged	2026-11-03T03:41:13Z	2026-11-17T10:44:40Z	skryukov			skryukov merged master into the branch; audited, landed as our head				INR441	merged	False	Read Inertia headers by env key in the renderer	0
+pr	inertiajs/inertia-rails	442	merged	2026-11-03T03:59:51Z	2026-11-18T08:59:00Z	skryukov			as our head				INR442	merged	False	Treat plain prop values as data in the props resolver	0
+pr	inertiajs/inertia-rails	444	merged	2026-11-17T10:01:27Z	2026-11-17T10:12:32Z	skryukov			as our head				INRV1	merged	False	Ignore the Vary values Rails adds itself in the specs	1
+pr	inertiajs/inertia-rails	449	open	2026-11-26T14:38:57Z						MERGEABLE			INRP1	ready	False	Ask prop types for their flags without `try`	0
+pr	MiniProfiler/rack-mini-profiler	670	merged	2026-11-03T19:31:42Z	2026-12-01T06:28:49Z	nateberkopec			as our head				RMP670	ready	False	Skip render subscribers when the request is not being measured	0
+pr	mperham/connection_pool	225	merged	2026-11-03T08:57:33Z	2026-11-03T17:56:35Z	mperham			as our head						False	Reuse frozen interrupt masks in ConnectionPool#with	1
+pr	pond/scimitar	172	closed	2026-11-05T22:31:28Z			2026-11-27T11:58:23Z	thomasklemm					SC1	superseded	False	Register the SCIM parser through the parameter parser writer	0
+pr	PostHog/posthog-ruby	395	merged	2026-11-26T12:18:44Z	2026-11-30T12:41:55Z	marandaneto			as our head				PHR1	merged	False	perf(rails): skip env keys that can't match a tracing header	1
+pr	rack/rack	2550	open	2026-11-04T10:00:35Z						MERGEABLE			RACK2550	ready	False	Escape a single cookie value without wrapping it in an Array	0
+pr	rack/rack	2557	open	2026-11-18T06:20:10Z						MERGEABLE		test (ubuntu-latest, 3.3), test (ubuntu-latest, 3.4), test (ubuntu-latest, 4.0)	RK3	ready	False	Decode and escape form components with cgi/escape	0
+pr	rails/importmap-rails	336	open	2026-10-22T17:31:20Z						MERGEABLE			IMP336	ready	False	Cache the modulepreload tags of an entry point and build them with fewer objects	0
+pr	rails/propshaft	289	open	2026-11-03T19:31:40Z						MERGEABLE			PSH289	ready	False	Compute logical paths without Pathname#relative_path_from	0
+pr	rails/rails	59235	merged	2026-10-21T11:44:26Z	2026-10-21T12:33:51Z	amatsuda			as our head						False	Skip empty group mapping when building notification handles	0
+pr	rails/rails	59236	merged	2026-10-21T11:44:29Z	2026-10-21T12:46:29Z	amatsuda			as our head						False	Avoid pair allocations when resolving CurrentAttributes defaults	3
+pr	rails/rails	59244	merged	2026-10-21T16:20:51Z	2026-10-21T16:46:28Z	amatsuda			as our head						False	Avoid copying nested Symbol attribute keys	0
+pr	rails/rails	59252	merged	2026-10-21T18:39:15Z	2026-10-21T19:45:41Z	amatsuda			as our head						False	Avoid pair arrays when generating error translations	0
+pr	rails/rails	59270	merged	2026-10-22T10:02:25Z	2026-10-22T15:33:36Z	amatsuda			as our head						False	Reuse delegated type helper method names instead of rebuilding them per call	0
+pr	rails/rails	59274	merged	2026-10-22T17:35:52Z	2026-10-22T20:35:57Z	amatsuda			as our head						False	Reuse the unique sources array in asset tag helpers	0
+pr	rails/rails	59278	merged	2026-10-22T20:25:32Z	2026-10-22T21:49:47Z	amatsuda			as our head						False	Reuse PostgreSQL result fields when casting	0
+pr	rails/rails	59316	merged	2026-10-23T10:48:36Z	2026-10-24T02:34:22Z	amatsuda			as our head						False	Reduce allocations when building HTTP URLs	1
+pr	rails/rails	59329	merged	2026-10-23T22:30:40Z	2026-10-24T02:42:03Z	amatsuda			as our head						False	Reduce allocations when filtering route parameters	0
+pr	rails/rails	59533	merged	2026-11-02T15:45:51Z	2026-11-02T16:14:27Z	amatsuda			as our head						False	Build WhereClause#ast predicates in one pass	0
+pr	rails/rails	59534	merged	2026-11-02T15:45:53Z	2026-11-02T19:15:55Z	amatsuda			as our head						False	Map Arel project and order arguments in place	0
+pr	rails/rails	59535	merged	2026-11-02T17:09:04Z	2026-11-02T18:26:52Z	amatsuda			as our head						False	Avoid a rest Array in HashWithIndifferentAccess#fetch	0
+pr	rails/rails	59536	merged	2026-11-02T17:11:17Z	2026-11-02T18:35:23Z	amatsuda			as our head						False	Share an empty warnings Array when a query has none	0
+pr	rails/rails	59537	merged	2026-11-02T17:11:20Z	2026-11-02T18:42:16Z	amatsuda			as our head						False	Take tag_string options before the optional content	0
+pr	rails/rails	59538	merged	2026-11-02T17:11:22Z	2026-11-02T18:55:52Z	amatsuda			as our head						False	Pass frozen empty defaults when loading a relation	0
+pr	rails/rails	59539	merged	2026-11-02T17:11:24Z	2026-11-02T19:06:51Z	amatsuda			as our head						False	Use drop instead of an endless Range for the join chain tail	0
+pr	rails/rails	59541	merged	2026-11-02T18:50:10Z	2026-11-02T19:28:15Z	amatsuda			as our head						False	Skip unneeded Arrays when merging into an empty WhereClause	0
+pr	rails/rails	59542	merged	2026-11-02T18:50:13Z	2026-11-02T19:32:01Z	amatsuda			as our head						False	Skip finalizing intents on checkin when none are pending	0
+pr	rails/rails	59543	merged	2026-11-02T18:50:17Z	2026-11-02T19:46:36Z	amatsuda			as our head						False	Avoid copying relation values in except and only	0
+pr	rails/rails	59544	merged	2026-11-02T18:50:20Z	2026-11-02T19:50:13Z	amatsuda			as our head						False	Only extract Ranges in ArrayHandler when there are any	0
+pr	rails/rails	59551	merged	2026-11-02T23:23:37Z	2026-11-03T02:28:52Z	amatsuda			as our head						False	Skip `extending!` in `Relation#merge` when there are no extensions	0
+pr	rails/rails	59552	merged	2026-11-02T23:23:39Z	2026-11-03T02:43:34Z	amatsuda			as our head						False	Use the scopes as constraints of a direct association reflection	0
+pr	rails/rails	59553	merged	2026-11-02T23:23:41Z	2026-11-03T01:56:24Z	amatsuda			as our head						False	Return a frozen empty Array from `default_extensions`	0
+pr	rails/rails	59554	merged	2026-11-03T00:33:37Z	2026-11-03T02:25:36Z	amatsuda			as our head						False	Don't build bang method names when merging relation values	0
+pr	rails/rails	59555	merged	2026-11-03T00:54:46Z	2026-11-03T02:37:01Z	amatsuda			as our head						False	Index what `each` yields in Enumerable#index_with again	0
+pr	rails/rails	59556	merged	2026-11-03T01:04:24Z	2026-11-03T03:29:32Z	amatsuda			as our head						False	Read the other relation's values without a copy when merging	0
+pr	rails/rails	59557	closed	2026-11-03T01:10:51Z			2026-11-05T17:56:29Z	byroot							False	Build `Array#index_with` without pair arrays on Ruby 4.1	0
+pr	rails/rails	59558	merged	2026-11-03T01:34:57Z	2026-11-03T04:27:07Z	amatsuda			as our head						False	Avoid scratch Arrays when casting PostgreSQL results	0
+pr	rails/rails	59560	merged	2026-11-03T02:04:22Z	2026-11-03T04:38:59Z	amatsuda			as our head						False	Reuse type map cache keys for PostgreSQL result columns	0
+pr	rails/rails	59561	merged	2026-11-03T02:07:26Z	2026-11-03T04:54:04Z	amatsuda			as our head						False	Don't build the key String on every thread_mattr_accessor call	0
+pr	rails/rails	59562	merged	2026-11-03T02:18:41Z	2026-11-03T15:24:58Z	amatsuda			as our head						False	Don't slice the event name on every ActiveSupport::Subscriber#call	0
+pr	rails/rails	59563	merged	2026-11-03T03:41:10Z	2026-11-03T08:49:31Z	amatsuda			as our head						False	Serialize Active Job Hash arguments without pair Arrays	0
+pr	rails/rails	59564	closed	2026-11-03T03:43:13Z			2026-11-10T22:40:28Z	thomasklemm					PR59564	closed	False	Build the preloader's working Arrays in place	0
+pr	rails/rails	59565	open	2026-11-03T03:55:53Z						MERGEABLE			PR59565	ready	False	Hint at casts when PostgreSQL rejects a bind parameter after a type name or IS	0
+pr	rails/rails	59568	merged	2026-11-03T07:45:06Z	2026-11-03T08:58:28Z	amatsuda			as our head						False	Read attribute_types once when loading records	0
+pr	rails/rails	59569	merged	2026-11-03T07:45:10Z	2026-11-26T22:31:00Z	rafaelfranca			as our head						False	Build the association alias tracker only for through chains	0
+pr	rails/rails	59570	merged	2026-11-03T07:45:13Z	2026-11-05T09:34:25Z	byroot			as our head						False	Escape unsafe OutputBuffer appends without the super dispatch	0
+pr	rails/rails	59571	merged	2026-11-03T07:58:56Z	2026-11-03T13:59:13Z	amatsuda			as our head						False	Define parameterless scope methods for lambda bodies without parameters	0
+pr	rails/rails	59574	merged	2026-11-03T10:08:00Z	2026-11-25T16:22:55Z	rafaelfranca			as our head				PR59574	merged	False	Deprecate a positional table name in Arel::Table.new	0
+pr	rails/rails	59576	merged	2026-11-03T10:57:04Z	2026-11-03T14:19:34Z	amatsuda			as our head						False	Compile a single-predicate where clause without a nodes Array	0
+pr	rails/rails	59577	closed	2026-11-03T11:57:49Z			2026-11-04T09:32:42Z	thomasklemm							False	Collect order column references without intermediate arrays	0
+pr	rails/rails	59583	merged	2026-11-03T17:19:28Z	2026-11-04T00:25:37Z	amatsuda			as our head						False	Read the through foreign key without wrapping it in an Array	0
+pr	rails/rails	59584	merged	2026-11-03T17:35:36Z	2026-11-05T01:41:19Z	amatsuda			as our head						False	Skip the HTML entity gsub! in JSON::Coder output with nothing to escape	2
+pr	rails/rails	59585	merged	2026-11-03T17:35:39Z	2026-11-04T01:04:49Z	amatsuda			as our head						False	Freeze TimeZoneConverter and EnumType when what they wrap is frozen	0
+pr	rails/rails	59596	merged	2026-11-04T06:13:12Z	2026-11-04T07:33:14Z	amatsuda			as our head						False	Freeze a cached statement's SQL once instead of copying it per execution	0
+pr	rails/rails	59597	merged	2026-11-04T06:13:15Z	2026-11-04T07:37:34Z	amatsuda			as our head						False	Build `allow_browser`'s named version sets once	0
+pr	rails/rails	59598	merged	2026-11-04T06:16:27Z	2026-11-04T07:43:32Z	amatsuda			as our head						False	Anchor URI_REGEXP once instead of per alternative	0
+pr	rails/rails	59603	merged	2026-11-04T11:20:56Z	2026-11-04T13:14:47Z	amatsuda			as our head						False	Check for String tag attribute values first	0
+pr	rails/rails	59605	merged	2026-11-04T12:12:26Z	2026-11-04T13:29:02Z	amatsuda			as our head						False	Look up the SQLite3 type map once per result	0
+pr	rails/rails	59606	merged	2026-11-04T12:25:12Z	2026-11-04T13:49:27Z	amatsuda			as our head						False	Restore three ActionView::Template handler methods removed in #57874	1
+pr	rails/rails	59607	merged	2026-11-04T12:31:38Z	2026-11-04T13:57:13Z	amatsuda			as our head						False	Resolve attribute aliases with a fetch default instead of a block	0
+pr	rails/rails	59608	merged	2026-11-04T12:36:52Z	2026-11-04T14:09:22Z	amatsuda			as our head						False	Skip the format union in prepend_formats when the format already leads	0
+pr	rails/rails	59609	closed	2026-11-04T12:42:09Z			2026-11-16T02:19:47Z	kamipo					PR59609	closed	False	Cast grouped keys of columns unknown to the schema from the result	0
+pr	rails/rails	59611	merged	2026-11-04T13:24:33Z	2026-11-26T21:50:52Z	rafaelfranca			rebased by rafaelfranca; dropped a hunk main already had; audited						False	Declare Prism dependencies in Action View and Railties	0
+pr	rails/rails	59613	merged	2026-11-04T13:34:39Z	2026-11-04T14:16:35Z	amatsuda			as our head						False	Build notification handle groups with each instead of Hash#map	0
+pr	rails/rails	59614	merged	2026-11-04T13:34:41Z	2026-11-04T15:42:56Z	amatsuda			as our head						False	Iterate Hash#extract! keys with each instead of each_with_object	0
+pr	rails/rails	59615	merged	2026-11-04T13:38:21Z	2026-11-04T14:31:29Z	amatsuda			as our head						False	Read the blob filename's extension once when choosing a variant format	0
+pr	rails/rails	59616	merged	2026-11-04T13:53:12Z	2026-11-04T14:58:25Z	amatsuda			as our head						False	Read the update timestamp only when it is written	0
+pr	rails/rails	59617	merged	2026-11-04T14:01:05Z	2026-11-26T23:15:39Z	rafaelfranca			rebased by rafaelfranca, no change of content; audited				PR59617	merged	False	Keep the UTC offset in Time#change for times with a zone object	0
+pr	rails/rails	59618	merged	2026-11-04T14:11:07Z	2026-11-04T15:41:03Z	amatsuda			as our head						False	Append the default star projection without a rest Array	0
+pr	rails/rails	59619	merged	2026-11-04T14:28:55Z	2026-11-04T15:50:06Z	amatsuda			as our head						False	Join adjacent literals when building a route's path format	0
+pr	rails/rails	59620	merged	2026-11-04T14:38:15Z	2026-11-04T15:57:48Z	amatsuda			as our head						False	Don't build a Set of renderers on every render	0
+pr	rails/rails	59621	closed	2026-11-04T14:53:58Z			2026-11-16T02:19:49Z	kamipo					PR59621	closed	False	Cast plucked columns unknown to the schema from the result	0
+pr	rails/rails	59623	closed	2026-11-04T15:46:10Z			2026-11-04T16:09:56Z	skipkayhil							False	Require ActiveSupport::WeakSet where DescendantsTracker uses it	0
+pr	rails/rails	59624	merged	2026-11-04T15:46:34Z	2026-11-04T16:21:38Z	amatsuda			as our head						False	Load author addresses with authors in FieldOrderedValuesTest	0
+pr	rails/rails	59625	merged	2026-11-04T15:50:43Z	2026-11-04T16:30:42Z	amatsuda			as our head						False	Generate URLs for empty arguments with default URL options as before	0
+pr	rails/rails	59626	merged	2026-11-04T15:50:47Z	2026-11-04T16:36:57Z	amatsuda			as our head						False	Skip nested values that serialize to an empty query in to_query	0
+pr	rails/rails	59627	merged	2026-11-04T16:13:07Z	2026-11-26T21:49:48Z	rafaelfranca			as our head						False	Restore ActiveModel::SecurePassword::MAX_PASSWORD_LENGTH_ALLOWED	0
+pr	rails/rails	59628	closed	2026-11-04T16:29:50Z			2026-11-10T21:44:12Z	thomasklemm					E3	closed	False	Deprecate ActiveSupport::LogSubscriber.colorize_logging	0
+pr	rails/rails	59629	merged	2026-11-04T16:34:11Z	2026-11-09T11:14:41Z	kamipo			as our head						False	Restore ActionView::LookupContext#find_template	1
+pr	rails/rails	59630	closed	2026-11-04T16:38:58Z			2026-11-06T10:11:35Z	thomasklemm					R1	closed	False	Restore RemoteIp::GetIp#filter_proxies as deprecated	0
+pr	rails/rails	59634	merged	2026-11-05T01:53:46Z	2026-11-05T03:25:10Z	kamipo			kamipo added a commit (where!/having! wrappers); audited				AR-4	merged	False	Accept bind values in `where!` and `having!` again	0
+pr	rails/rails	59637	closed	2026-11-05T03:53:55Z			2026-11-05T06:39:10Z	yahonda					D1	closed	False	Avoid MemCacheStore bulk-write timeouts with older Dalli	0
+pr	rails/rails	59640	merged	2026-11-05T06:53:31Z	2026-11-05T08:20:51Z	amatsuda			as our head				SU1	merged	False	Allow anonymous subclasses of cache stores with LocalCache	1
+pr	rails/rails	59642	merged	2026-11-05T08:23:31Z	2026-11-13T04:55:30Z	skipkayhil			as our head				CW1	merged	False	Group bound SQL literals in `WhereClause` like other SQL literals	0
+pr	rails/rails	59644	closed	2026-11-05T09:53:59Z			2026-11-18T22:57:13Z	thomasklemm					CW2	closed	False	Call a custom resolver's _find_all again	0
+pr	rails/rails	59659	closed	2026-11-05T17:56:12Z			2026-11-05T18:05:07Z	thomasklemm							False	Remove the implementation comment above Array#index_with	0
+pr	rails/rails	59660	closed	2026-11-05T18:27:14Z			2026-11-06T18:31:32Z	thomasklemm					OP3	closed	False	Restore the private `validation_context=` writer	0
+pr	rails/rails	59661	merged	2026-11-05T18:47:46Z	2026-11-26T22:32:16Z	rafaelfranca			as our head				OP1	merged	False	Allow registering parameter parsers in place during boot	0
+pr	rails/rails	59662	merged	2026-11-05T18:47:51Z	2026-11-27T15:27:50Z	rafaelfranca			as our head				OP8	merged	False	Don't freeze serialized column defaults	0
+pr	rails/rails	59663	closed	2026-11-05T18:47:56Z			2026-11-06T09:05:17Z	matthewd					ZM1	closed	False	Accept a column name in build_bind_attribute again, deprecated	0
+pr	rails/rails	59667	closed	2026-11-05T20:10:29Z			2026-11-09T14:02:03Z	seanpdoyle					DC1	closed	False	Keep token_tag and method_tag where FormTagHelper can reach them	1
+pr	rails/rails	59668	merged	2026-11-05T20:10:33Z	2026-11-26T23:10:26Z	rafaelfranca			rebased by rafaelfranca, no change of content; audited				E2b	merged	False	Let a temporary SQLite table or view hide a permanent one in the schema readers	0
+pr	rails/rails	59671	merged	2026-11-05T21:53:42Z	2026-11-27T15:57:50Z	rafaelfranca			as our head				E2	merged	False	Find SQLite tables by any ASCII case of their name in the schema readers	2
+pr	rails/rails	59672	closed	2026-11-05T21:53:54Z			2026-11-05T23:02:12Z	thomasklemm					E2c	closed	False	Read each SQLite index from its own schema in the schema readers	0
+pr	rails/rails	59673	closed	2026-11-05T21:53:58Z			2026-11-05T23:00:20Z	thomasklemm					PM1	closed	False	Keep QueryIntent's background session and mutex together	1
+pr	rails/rails	59674	closed	2026-11-05T21:54:01Z			2026-11-05T23:01:10Z	thomasklemm							False	Read the logger once in EventReporter::LogSubscriber#emit and #consumes?	0
+pr	rails/rails	59675	closed	2026-11-05T22:24:54Z			2026-11-26T22:28:54Z	rafaelfranca					UG82	closed	False	Note in the upgrade guide that link_to and button_to moved to NavigationHelper	2
+pr	rails/rails	59676	merged	2026-11-05T22:24:59Z	2026-11-07T11:01:53Z	matthewd			as our head				E4	merged	False	Fix Active Support test loading with older minitest	1
+pr	rails/rails	59677	closed	2026-11-05T22:47:08Z			2026-11-05T23:01:12Z	thomasklemm					CB2	closed	False	Keep around callback arguments in the call tuple	0
+pr	rails/rails	59734	closed	2026-11-10T21:05:58Z			2026-11-25T19:46:02Z	thomasklemm					UG82H	closed	False	Note in the upgrade guide that HTML elements must close in the branch that opens them	0
+pr	rails/rails	59735	merged	2026-11-10T21:06:02Z	2026-11-26T21:51:01Z	rafaelfranca			as our head				UG82P	merged	False	Note in the upgrade guide that PostgreSQL 18.4+ fixture loading acquires more locks	0
+pr	rails/rails	59800	merged	2026-11-14T14:58:11Z	2026-11-26T21:53:09Z	rafaelfranca			as our head				K1	merged	False	Avoid rebuilding attribute names in `LazyIndexedAttributeSet#keys`	0
+pr	rails/rails	59803	closed	2026-11-14T19:25:12Z			2026-11-15T14:19:03Z	skipkayhil					VB1	closed	False	Pass block literals instead of Symbol blocks in `LazyIndexedAttributeSet`	1
+pr	rails/rails	59804	merged	2026-11-14T19:36:01Z	2026-11-26T22:16:50Z	rafaelfranca			amended by rafaelfranca (K6): sanitize_to_id moved into a local; audited, exact				K6	merged	False	Allocate less per field in `text_field_tag` and `tag`	0
+pr	rails/rails	59808	closed	2026-11-14T22:58:37Z			2026-11-14T23:54:20Z	fatkodima					AB1	closed	False	Keep allow_browser's verdict per user agent for named version sets	1
+pr	rails/rails	59809	merged	2026-11-15T00:36:19Z	2026-11-15T16:49:56Z	fatkodima			as our head				QL1	merged	False	Spell out "query" and "queries" in the request log line	0
+pr	rails/rails	59810	merged	2026-11-15T02:34:15Z	2026-11-26T23:02:44Z	rafaelfranca			amended by rafaelfranca (MB1): early-return split into two predicates; audited, exact				MB1	merged	False	Skip merging a blank relation into a relation without conditions	0
+pr	rails/rails	59811	closed	2026-11-15T04:23:39Z			2026-11-15T14:20:03Z	skipkayhil					TE2	closed	False	Compare tag attribute types with `==` in `tag_options`	1
+pr	rails/rails	59812	merged	2026-11-15T15:02:20Z	2026-11-26T22:09:33Z	rafaelfranca			as our head				FLK1	merged	False	Compare Server-Timing durations with the events they come from	0
+pr	rails/rails	59817	merged	2026-11-16T07:24:22Z	2026-11-26T22:12:24Z	rafaelfranca			as our head				FLK1b	merged	False	Unpin the main pool the Ractor proxy pinned	0
+pr	rails/rails	59824	merged	2026-11-16T22:55:03Z	2026-11-26T22:33:54Z	rafaelfranca			as our head				FB1	merged	False	Skip copying form field names that need no changes	0
+pr	rails/rails	59832	merged	2026-11-17T07:57:11Z	2026-11-26T22:40:22Z	rafaelfranca			as our head				AM1	merged	False	Return no messages for an attribute when a model has no errors	0
+pr	rails/rails	59851	merged	2026-11-18T06:20:29Z	2026-11-26T22:59:44Z	rafaelfranca			rebased by rafaelfranca, no change of content; audited				A1	merged	False	Don't compare owner conditions when joining an association without a scope	0
+pr	rails/rails	59976	merged	2026-11-25T13:17:00Z	2026-11-26T22:50:35Z	rafaelfranca			as our head				IX1	merged	False	Keep adapter-specific index readers on every `IndexDefinition`	0
+pr	rails/rails	59983	merged	2026-11-25T19:47:27Z	2026-11-26T16:02:21Z	rafaelfranca			as our head				LR1	merged	False	Look up an existing connection lease without the registry mutex	0
+pr	rails/rails	59984	merged	2026-11-25T22:23:08Z	2026-11-26T22:06:25Z	rafaelfranca			as our head				UG82K	merged	False	Note in the upgrade guide that Sidekiq 8.0.3 or later is required	0
+pr	rails/rails	59985	merged	2026-11-25T22:27:27Z	2026-11-26T22:07:11Z	rafaelfranca			as our head				UG82S	merged	False	Note in the upgrade guide that Rack::Sendfile is omitted when x_sendfile_header is unset	0
+pr	rails/rails	59986	merged	2026-11-25T22:27:30Z	2026-11-26T22:38:11Z	rafaelfranca			rebased by rafaelfranca, no change of content; audited				UG82M	merged	False	Note in the upgrade guide that Action Mailer no longer loads Active Job	0
+pr	rails/rails	59987	merged	2026-11-26T00:19:11Z	2026-11-26T22:28:18Z	rafaelfranca			as our head				AM3	merged	False	Stop setting the Action Mailer delivery job in `load_defaults`	0
+pr	rails/rails	60005	closed	2026-11-27T12:01:46Z			2026-11-27T15:59:35Z	rafaelfranca					UG82D	closed	False	Note in the upgrade guide that models can't define a `default_order` scope	0
+pr	rails/rails	60006	merged	2026-11-27T12:28:38Z	2026-11-27T15:59:10Z	rafaelfranca			as our head				ATF1	merged	False	Let Attachment.from_node pick attachables the bulk lookup didn't locate	0
+pr	rails/rails	60007	merged	2026-11-27T12:28:41Z	2026-11-27T15:34:13Z	rafaelfranca			as our head				SP1	merged	False	Note in the upgrade guide that default_url_options is frozen by default	0
+pr	rails/rails	60008	merged	2026-11-27T12:50:13Z	2026-11-27T15:07:14Z	rafaelfranca			as our head				SQ37	merged	False	Bump the minimum supported SQLite version to 3.37.0	0
+pr	rails/rails	60013	merged	2026-11-27T13:05:00Z	2026-11-27T15:26:56Z	rafaelfranca			amended by rafaelfranca (AM4): assertions moved into Active Job; audited, exact				AM4	merged	False	Let the Action Mailer test helper load without Active Job	0
+pr	rails/rails	60016	closed	2026-11-27T13:23:03Z			2026-11-27T13:32:36Z	thomasklemm					L6	closed	False	Look up indexes inline in LazyIndexedAttributeSet#[] and #keys	0
+pr	rails/rails	60017	closed	2026-11-27T15:09:01Z			2026-11-27T15:33:23Z	rafaelfranca					TSP1	closed	False	Keep `timestamp_attributes_for_create` and `_for_update` private	1
+pr	rails/rails	60020	merged	2026-11-27T16:49:16Z	2026-11-27T17:21:59Z	rafaelfranca			amended by rafaelfranca (L3); audited, exact, saving kept				L3	merged	False	Build attribute Hashes without copying the lazy row	0
+pr	rails/rails	60024	merged	2026-11-27T21:38:26Z	2026-11-28T14:30:12Z	kamipo			as our head				ASC1	merged	False	Reuse the connection for cached association statements	0
+pr	rails/rails	60043	merged	2026-11-28T12:06:49Z	2026-11-30T14:51:09Z	rafaelfranca			as our head				QCK1	merged	False	Hash query cache keys with binds once per lookup	0
+pr	rails/rails	60071	open	2026-11-30T22:16:40Z						MERGEABLE			EM1	ready	False	Skip the model's keys when falling back to generic error messages	0
+pr	rails/rails	60072	open	2026-12-01T00:26:15Z						MERGEABLE			RF1	ready	False	Validate only the requested formats when expanding */*	0
+pr	rails/rails	60073	open	2026-12-01T00:26:20Z						MERGEABLE			PM3	ready	False	Read the logger once in EventReporter::LogSubscriber#emit and #consumes?	0
+pr	rails/solid_cable	105	merged	2026-11-27T22:18:19Z	2026-11-28T15:35:35Z	npezza93			as our head				SCB1	merged	False	Poll for messages without the query cache	0
+pr	rmosolgo/graphql-ruby	5877	merged	2026-11-05T13:46:37Z	2026-11-05T15:54:11Z	rmosolgo			as our head						False	Fix graphql-c_parser compilation on Windows (MinGW)	1
+pr	rmosolgo/graphql-ruby	5880	merged	2026-11-05T18:00:33Z	2026-11-05T20:39:10Z	rmosolgo			as our head						False	Skip comments in the Ruby lexer without `loop`	2
+pr	rmosolgo/graphql-ruby	5881	merged	2026-11-05T18:00:44Z	2026-11-05T20:42:02Z	rmosolgo			as our head						False	Match byte order marks with their own rule in the C lexer	2
+pr	rmosolgo/graphql-ruby	5908	open	2026-11-18T20:31:11Z						MERGEABLE			GQ1	ready	False	Cache Warden type and field lookups by name	0
+pr	roundhouse-rb/roundhouse	1067	merged	2026-10-19T10:51:55Z	2026-10-19T11:14:54Z	thomasklemm			changed by others, not audited						True	Extract #856 typed-update attrs policy from params	0
+pr	roundhouse-rb/roundhouse	1068	merged	2026-10-19T10:54:39Z	2026-10-19T13:51:33Z	thomasklemm			changed by others, not audited						True	Move fresh_when and stale? onto the conditional_get reopen	0
+pr	roundhouse-rb/roundhouse	1069	merged	2026-10-19T10:55:31Z	2026-10-19T16:44:56Z	thomasklemm			as our head						True	Share alias copies and extract table-prefix scanners (#823)	0
+pr	roundhouse-rb/roundhouse	1070	merged	2026-10-19T11:13:03Z	2026-10-20T01:00:39Z	thomasklemm			changed by others, not audited						True	Hoist a traced instance Object#extend onto one .new	0
+pr	roundhouse-rb/roundhouse	1071	merged	2026-10-19T11:19:27Z	2026-10-19T23:51:09Z	thomasklemm			changed by others, not audited						True	Run Campfire's room counter through ActiveRecord database tasks	0
+pr	roundhouse-rb/roundhouse	1072	merged	2026-10-19T11:27:50Z	2026-10-19T12:38:19Z	thomasklemm			changed by others, not audited						True	Decide a has_many :through join once	0
+pr	roundhouse-rb/roundhouse	1073	merged	2026-10-19T11:32:29Z	2026-10-19T13:04:37Z	thomasklemm			changed by others, not audited						True	Avoid cloning the full App for Data.define factory emission	0
+pr	roundhouse-rb/roundhouse	1074	merged	2026-10-19T11:49:48Z	2026-10-19T17:10:35Z	thomasklemm			changed by others, not audited						True	Lower the untyped ratchets onto the measured residual	0
+pr	roundhouse-rb/roundhouse	1076	merged	2026-10-19T11:55:45Z	2026-10-19T20:04:16Z	thomasklemm			changed by others, not audited						True	Type a stored lambda's parameters from its .call sites	0
+pr	roundhouse-rb/roundhouse	1077	merged	2026-10-19T11:59:20Z	2026-10-19T15:15:17Z	thomasklemm			changed by others, not audited						True	Wire validates options the lowerer already emits	0
+pr	roundhouse-rb/roundhouse	1078	merged	2026-10-19T12:39:57Z	2026-10-19T20:32:06Z	thomasklemm			changed by others, not audited						True	Meta PR: lowering gaps from a large Rails app	0
+pr	roundhouse-rb/roundhouse	1079	merged	2026-10-19T12:47:07Z	2026-10-19T14:40:06Z	thomasklemm			changed by others, not audited						True	Meta PR: Inertia Rails patterns	0
+pr	roundhouse-rb/roundhouse	1088	merged	2026-10-19T15:49:13Z	2026-10-19T16:57:52Z	thomasklemm			changed by others, not audited						True	Compile BuildTarget on wasm	0
+pr	roundhouse-rb/roundhouse	1093	merged	2026-10-19T16:23:01Z	2026-10-20T01:05:59Z	thomasklemm			changed by others, not audited						True	Meta PR: framework constants the Ruby runtime was missing	0
+pr	roundhouse-rb/roundhouse	1097	merged	2026-10-19T17:45:41Z	2026-10-19T19:01:16Z	thomasklemm			changed by others, not audited						True	Borrow class-side macro methods and copy only included modules	0
+pr	roundhouse-rb/roundhouse	1103	closed	2026-10-19T19:42:59Z			2026-10-20T03:52:53Z	thomasklemm							True	Spinel: call computed Inertia props; do not hide share bug #9662	0
+pr	roundhouse-rb/roundhouse	1106	merged	2026-10-19T20:34:08Z	2026-10-19T21:13:33Z	thomasklemm			changed by others, not audited						True	Serve baked Tailwind at the Propshaft digest on JRuby	0
+pr	roundhouse-rb/roundhouse	1112	closed	2026-10-19T23:14:23Z			2026-10-19T23:40:09Z	thomasklemm							True	Honor a relative concern's reload override	0
+pr	roundhouse-rb/roundhouse	1113	merged	2026-10-19T23:14:25Z	2026-10-20T00:12:12Z	thomasklemm			changed by others, not audited						True	Fix main-unit reds: relative reload + class-body constant	0
+pr	roundhouse-rb/roundhouse	1115	merged	2026-10-20T03:52:44Z	2026-10-20T04:16:44Z	thomasklemm			changed by others, not audited						True	Spinel lane: honest shapes Spinel can compile	0
+pr	roundhouse-rb/roundhouse	1116	merged	2026-10-20T04:18:51Z	2026-10-20T06:18:12Z	thomasklemm			changed by others, not audited						True	html_escape answers a fresh String when the input is already safe	0
+pr	roundhouse-rb/roundhouse	1117	closed	2026-10-20T05:04:11Z			2026-10-20T05:17:21Z	thomasklemm							True	CI: reuse roundhouse-debug-bin on Campfire Spinel jobs	0
+pr	roundhouse-rb/roundhouse	1118	closed	2026-10-20T05:09:35Z			2026-10-20T05:17:22Z	thomasklemm							True	CI: compile spinel_toolchain once, shard execution only	0
+pr	roundhouse-rb/roundhouse	1119	closed	2026-10-20T05:11:31Z			2026-10-20T05:17:24Z	thomasklemm							True	CI: path-own Spinel on main; Full keeps the broad suite	0
+pr	roundhouse-rb/roundhouse	1120	merged	2026-10-20T05:16:57Z	2026-10-20T07:48:52Z	thomasklemm			changed by others, not audited						True	CI: Spinel optimization meta (reuse bin, compile-once, path-own main)	0
+pr	roundhouse-rb/roundhouse	1121	merged	2026-10-20T05:30:44Z	2026-10-20T06:07:55Z	thomasklemm			changed by others, not audited						True	Schedule Full validation about every three hours	0
+pr	roundhouse-rb/roundhouse	1131	merged	2026-10-20T07:55:38Z	2026-10-20T08:50:12Z	thomasklemm			changed by others, not audited						True	CI: drop advisory campfire-latest tip job	0
+pr	roundhouse-rb/roundhouse	1132	merged	2026-10-20T08:12:03Z	2026-10-20T09:43:23Z	thomasklemm			changed by others, not audited						True	Crystal: stamp Hash return onto empty `{}` tails	0
+pr	roundhouse-rb/roundhouse	1136	merged	2026-10-20T09:24:51Z	2026-10-20T09:57:27Z	thomasklemm			changed by others, not audited						True	Spinel: pin Tep::Response#headers as Hash[String, String]	1
+pr	roundhouse-rb/roundhouse	1138	merged	2026-10-20T10:25:49Z	2026-10-20T11:02:33Z	thomasklemm			changed by others, not audited						True	CI: rename SPINEL11→SPINEL; demote smoke/sidekiq; skip missing docker.tgz	0
+pr	roundhouse-rb/roundhouse	1194	merged	2026-10-21T16:39:09Z	2026-10-22T06:48:21Z	thomasklemm			changed by others, not audited						True	Bump ruby-prism to 2.0.0 and rubydex to v0.4.2	0
+pr	roundhouse-rb/roundhouse	1206	merged	2026-10-22T06:53:08Z	2026-10-22T08:19:16Z	thomasklemm			changed by others, not audited						True	Use Prism 2 line_offsets, sharper recovery diagnostics, StringQuery audit	0
+pr	roundhouse-rb/roundhouse	1212	merged	2026-10-22T08:45:52Z	2026-10-22T09:04:23Z	thomasklemm			changed by others, not audited						True	Escape control characters in Prism recovery previews	0
+pr	roundhouse-rb/roundhouse	1231	merged	2026-10-22T19:47:28Z	2026-10-27T07:42:05Z	thomasklemm			as our head						True	Test ownership of emitted truncate results	0
+pr	roundhouse-rb/roundhouse	1233	merged	2026-10-22T20:38:17Z	2026-10-27T07:42:38Z	thomasklemm			as our head						True	Respect app helper return types in ActionView analysis	0
+pr	roundhouse-rb/roundhouse	1275	merged	2026-10-23T12:46:43Z	2026-10-23T13:29:56Z	thomasklemm			changed by others, not audited						True	lower: association-build temps skip a leading underscore	0
+pr	roundhouse-rb/roundhouse	1296	closed	2026-10-23T19:12:07Z			2026-10-23T20:34:17Z	thomasklemm							True	swift: narrow association-build owner temp annotate (vs tip's broad IUO copy)	0
+pr	roundhouse-rb/roundhouse	1438	merged	2026-10-27T08:28:51Z	2026-10-27T09:16:28Z	thomasklemm			as our head						True	ingest: Mentions word index stays single-map when serial	0
+pr	roundhouse-rb/roundhouse	1442	merged	2026-10-27T09:22:53Z	2026-10-27T11:28:38Z	thomasklemm			changed by others, not audited						True	ingest: refuse unsafe file-level constant hoists	0
+pr	roundhouse-rb/roundhouse	1443	merged	2026-10-27T09:29:35Z	2026-10-27T10:21:30Z	thomasklemm			changed by others, not audited						True	lower: warn on eager find under an aggregate on untyped subclasses	0
+pr	roundhouse-rb/roundhouse	1444	merged	2026-10-27T10:32:30Z	2026-10-27T11:54:51Z	thomasklemm			changed by others, not audited						True	lower: quiet non-loading in_batches; keep where.find.count warned	0
+pr	roundhouse-rb/roundhouse	1451	merged	2026-10-27T13:17:24Z	2026-10-27T14:14:06Z	thomasklemm			changed by others, not audited						True	ingest: use crate::det hash maps in file_constant_hoist	0
+pr	roundhouse-rb/roundhouse	1758	merged	2026-11-03T11:44:50Z	2026-11-03T12:18:53Z	thomasklemm			changed by others, not audited						True	Make roundhouse-rb/roundhouse the sole canonical home	0
+pr	roundhouse-rb/roundhouse	1765	closed	2026-11-03T18:49:40Z			2026-11-03T18:50:34Z	thomasklemm							True	Keep json_render_escape off Rails.application on strict targets	0
+pr	rubocop/rubocop-performance	550	open	2026-10-22T19:45:55Z						MERGEABLE			RCP550	ready	False	Mark Performance/ChainArrayAllocation as unsafe and document ownership	0
+pr	rubocop/rubocop-performance	551	open	2026-10-22T20:12:19Z						MERGEABLE			RCP551	ready	False	[Fix #471] Preserve RedundantStringChars autocorrection boundaries	0
+pr	rubocop/rubocop-performance	552	open	2026-10-22T20:32:04Z						MERGEABLE			RCP552	ready	False	Clarify Performance/Casecmp Unicode and ASCII safety	0
+pr	rubocop/rubocop-rails	1670	merged	2026-10-22T20:41:50Z	2026-11-21T09:07:39Z	koic			koic squashed our two commits into one, identical; audited				RCR1670	merged	False	Fix Rails/SelectMap false positives across record materialization	0
+pr	ruby-i18n/i18n	763	open	2026-11-03T09:38:41Z						MERGEABLE			I18N763	ready	False	Skip the String comparison when a fallback hits the requested locale	0
+pr	ruby-i18n/i18n	764	open	2026-11-03T10:18:49Z						MERGEABLE			I18N764	ready	False	Avoid wrapping scalar defaults in an Array in Fallbacks#extract_non_symbol_default!	0
+pr	ruby-i18n/i18n	765	open	2026-11-03T11:17:45Z						MERGEABLE			I18N765	ready	False	Build the fallback options without a keyword Hash	0
+pr	ruby-i18n/i18n	766	open	2026-11-03T18:29:39Z						MERGEABLE			I18N766	ready	False	Check for Fiber storage once in I18n.config	0
+pr	ruby/bigdecimal	562	merged	2026-10-23T10:03:44Z	2026-11-19T16:56:46Z	tompng			as our head				BD562	merged	False	Reuse the frozen zero when converting Integer 0 to BigDecimal	0
+pr	ruby/date	199	merged	2026-11-04T17:11:14Z	2026-11-17T02:16:36Z	jeremyevans			as our head				DATE199	merged	False	Return nil from Date#<=> for a NaN	0
+pr	ruby/prism	4298	merged	2026-10-21T18:17:30Z	2026-10-22T14:37:28Z	kddnewton			as our head						False	Add CRuby4_0 to Rust version options	0
+pr	ruby/ruby	19478	closed	2026-10-22T11:46:18Z			2026-10-23T00:17:51Z	thomasklemm							False	ZJIT: Support direct sends with empty keyword rest	0
+pr	ruby/ruby	19483	closed	2026-10-22T17:36:29Z			2026-11-04T11:50:43Z	thomasklemm							False	ZJIT: Guard protected sends with the runtime caller self	0
+pr	ruby/ruby	19484	merged	2026-10-22T17:53:51Z	2026-11-03T01:08:02Z	XrXr			as our head						False	ZJIT: Allow Proc block arguments for explicit block parameters	1
+pr	ruby/ruby	19485	merged	2026-10-22T19:14:44Z	2026-10-29T21:47:34Z	XrXr			as our head						False	ZJIT: Avoid accumulating send counters during specialization	0
+pr	ruby/ruby	19487	open	2026-10-22T19:49:58Z						MERGEABLE			RUBY19487	ready	False	YJIT: Compile super calls on Class and Module receivers	0
+pr	ruby/ruby	19488	closed	2026-10-22T19:50:32Z			2026-10-26T17:59:48Z	thomasklemm							False	ZJIT: Support direct sends with literal keyword rest	0
+pr	ruby/ruby	19492	open	2026-10-22T20:05:06Z						MERGEABLE	Windows 11-arm (check), Windows 11-arm YJIT (check)		RUBY19492	ready	False	YJIT: Count dynamic sends before dispatch	0
+pr	ruby/ruby	19538	merged	2026-10-26T17:59:35Z	2026-10-29T20:53:38Z	XrXr			as our head						False	ZJIT: Exit with the original send's stack on stack overflow	1
+pr	ruby/ruby	19554	merged	2026-10-27T11:39:25Z	2026-10-29T20:52:27Z	XrXr			as our head						False	YJIT: Fall back for explicit keywords in IFUNC block calls	1
+pr	ruby/ruby	19555	closed	2026-10-27T11:39:27Z			2026-10-30T10:14:37Z	thomasklemm							False	ZJIT: Recompile once when a PatchPoint invalidates the final version	0
+pr	ruby/ruby	19558	closed	2026-10-27T14:12:56Z			2026-11-04T09:43:24Z	thomasklemm							False	ZJIT: Reprofile shape-polymorphic send misses	0
+pr	ruby/ruby	19586	merged	2026-10-28T18:12:27Z	2026-10-29T20:49:53Z	XrXr			as our head						False	ZJIT: Guard lookup entries when resolving aliases	1
+pr	ruby/ruby	19619	merged	2026-10-30T08:22:39Z	2026-10-30T16:11:26Z	k0kubun			as our head						False	[4.0] YJIT: Fall back for explicit keywords in IFUNC block calls	1
+pr	ruby/ruby	19620	merged	2026-10-30T08:22:42Z	2026-11-06T13:16:54Z	nagachika			as our head						False	[3.4] YJIT: Fall back for explicit keywords in IFUNC block calls	0
+pr	ruby/ruby	19625	closed	2026-10-30T14:29:06Z			2026-11-02T14:56:48Z	thomasklemm							False	ZJIT: Add a Ruby fast path for Integer#step with a block	0
+pr	ruby/ruby	19648	merged	2026-11-02T16:42:22Z	2026-11-06T00:24:12Z	XrXr			as our head						False	YJIT: Check singleton attached-object identity in C	1
+pr	ruby/ruby	19655	closed	2026-11-02T22:40:27Z			2026-11-04T11:50:47Z	thomasklemm							False	ZJIT: Pass a frozen empty array to empty anonymous rest	0
+pr	ruby/ruby	19659	open	2026-11-02T23:53:33Z						MERGEABLE			RUBY19659	ready	False	ZJIT: Drop surplus args when yielding to simple ISEQ blocks	0
+pr	ruby/ruby	19660	merged	2026-11-03T00:05:33Z	2026-11-03T16:41:27Z	byroot			byroot force-pushed a cleanup; audited						False	Don't ignore redefinition of Hash.new	0
+pr	ruby/ruby	19661	closed	2026-11-03T00:48:13Z			2026-11-04T08:47:19Z	thomasklemm							False	Keep the opt_new fast path for subclasses of Hash	1
+pr	ruby/ruby	19662	closed	2026-11-03T00:48:15Z			2026-11-03T21:21:47Z	thomasklemm							False	ZJIT: Specialize Hash.new in opt_new	0
+pr	ruby/ruby	19663	closed	2026-11-03T00:48:18Z			2026-11-04T09:43:13Z	thomasklemm							False	YJIT: Specialize Hash.new in opt_new	0
+pr	ruby/ruby	19664	closed	2026-11-03T00:54:48Z			2026-11-04T09:43:16Z	thomasklemm							False	YJIT: Don't dup a splat array before slicing it for a rest parameter	0
+pr	ruby/ruby	19665	closed	2026-11-03T01:10:53Z			2026-11-04T09:43:21Z	thomasklemm							False	YJIT: Interpolate Integers and Modules without calling to_s	0
+pr	ruby/ruby	19666	closed	2026-11-03T01:21:37Z			2026-11-04T09:43:19Z	thomasklemm							False	YJIT: Don't dup a splat array the rest parameter can own	0
+pr	ruby/ruby	19667	closed	2026-11-03T01:50:34Z			2026-11-03T02:46:39Z	thomasklemm							False	Keep the opt_new fast path for subclasses of String and Array	0
+pr	ruby/ruby	19670	closed	2026-11-03T04:42:05Z			2026-11-10T22:38:58Z	thomasklemm							False	Allocate one hash for keyword splats after dynamic keywords	0
+pr	ruby/ruby	19671	closed	2026-11-03T05:02:47Z			2026-11-03T17:29:13Z	tekknolagi							False	YJIT: Specialize sendforward when the caller passed no arguments	1
+pr	ruby/ruby	19678	merged	2026-11-03T15:46:12Z	2026-11-05T01:31:26Z	k0kubun			as our head						False	ZJIT: Interpolate Integers and Modules without calling to_s	0
+pr	ruby/ruby	19680	merged	2026-11-03T16:26:27Z	2026-11-19T18:00:53Z	k0kubun			as our head				ZWB1	merged	False	ZJIT: Cache iseq_may_write_block_code() on the ISEQ payload	1
+pr	ruby/ruby	19681	open	2026-11-03T16:26:30Z						MERGEABLE			RUBY19681	ready	False	ZJIT: Find caller-saved survivors without scanning every interval per CCall	0
+pr	ruby/ruby	19682	merged	2026-11-03T19:07:09Z	2026-11-05T01:51:13Z	k0kubun			as our head						False	ZJIT: Don't side-exit on every super from a method that got a block	1
+pr	ruby/ruby	19685	closed	2026-11-03T20:16:18Z			2026-11-04T11:50:50Z	thomasklemm							False	ZJIT: Mark each JITFrame ISEQ once per GC	1
+pr	ruby/ruby	19699	merged	2026-11-04T06:20:23Z	2026-11-05T00:07:40Z	XrXr			as our head						False	ZJIT: Snapshot after both runs in test_send_proc_block_arg_to_block_param_callee	0
+pr	ruby/ruby	19899	closed	2026-11-14T20:41:58Z			2026-11-15T23:34:39Z	thomasklemm					F1	closed	False	Return same-object ar_table hits without calling ar_equal	0
+pr	ruby/ruby	19909	merged	2026-11-15T18:22:12Z	2026-11-16T17:20:12Z	tekknolagi			as our head				ZNE1	merged	False	ZJIT: Specialize polymorphic opt_neq	0
+pr	ruby/ruby	19912	open	2026-11-15T22:27:58Z						CONFLICTING			ZS1	ready	False	ZJIT: Send Symbol block arguments directly	0
+pr	ruby/ruby	19919	closed	2026-11-16T10:11:55Z			2026-11-17T02:55:58Z	hsbt					BX1	closed	False	Set up Bundler before command-line -r libraries again	1
+pr	ruby/ruby	19976	merged	2026-11-18T09:30:22Z	2026-11-25T02:24:25Z	k0kubun			as our head				ZRS1	merged	False	ZJIT: Don't specialize super from a refined method	1
+pr	ruby/ruby	19982	merged	2026-11-18T13:46:09Z	2026-11-25T03:00:18Z	k0kubun			as our head				OTS1	merged	False	ZJIT: Recompile when an objtostring String guard fails	0
+pr	ruby/ruby	20169	open	2026-11-25T12:29:48Z						MERGEABLE	windows / Windows 2025-vs2026 (check)		ZSV1	ready	False	ZJIT: Profile the real class for setinstancevariable	0
+pr	ruby/ruby	20172	merged	2026-11-25T12:43:31Z	2026-11-26T13:29:27Z	nobu			as our head				TN2	merged	False	Fix Time.new with a zone object that converts to "UTC"	0
+pr	ruby/ruby	20208	open	2026-11-26T14:36:01Z						MERGEABLE			TN1	ready	False	[Bug #21301] Normalize month-mday in Time.new before every zone path	0
+pr	ruby/ruby	20261	open	2026-11-27T17:12:31Z						MERGEABLE			BT1	ready	False	Append backtrace location strings by length	0
+pr	ruby/ruby	20266	open	2026-11-27T22:00:37Z						MERGEABLE			SHK1	ready	False	Fix shareable constant hash literals with keys after `**` in prism	0
+pr	ruby/ruby	20267	open	2026-11-27T22:00:46Z						MERGEABLE			URF1	ready	False	Continue the method search after an unused module refinement in resolve_refined_method	0
+pr	ruby/ruby	20302	open	2026-11-30T16:13:33Z						MERGEABLE			PEV1	ready	False	Reject a NUL byte in the file name of eval with Prism	0
+pr	ruby/ruby-bench	564	merged	2026-11-04T07:01:45Z	2026-11-05T00:48:25Z	k0kubun			as our head						False	Keep the lobsters and shipit caches in memory	1
+pr	ruby/ruby-bench	565	merged	2026-11-05T08:05:33Z	2026-11-05T18:53:04Z	k0kubun			as our head						False	Run ANALYZE on the lobsters in-memory database	0
+pr	ruby/ruby-bench	566	merged	2026-11-05T09:13:47Z	2026-11-05T18:50:25Z	k0kubun			as our head						False	Bump nokogiri to 1.19.7 in shipit	1
+pr	ruby/ruby-bench	567	merged	2026-11-05T10:01:48Z	2026-11-05T18:48:55Z	k0kubun			as our head						False	Bump Rails to 8.1.4.1	0
+pr	ruby/ruby-bench	568	merged	2026-11-05T12:09:57Z	2026-11-05T18:49:35Z	k0kubun			as our head						False	Stop excluding benchmarks from the Windows CI job	0
+pr	ruby/ruby-bench	569	open	2026-11-05T19:46:48Z						MERGEABLE			RB569	ready	False	Record the marking time of each minor and major GC in harness-gc	0
+pr	ruby/ruby-bench	570	open	2026-11-05T19:46:51Z						MERGEABLE			RB570	ready	False	Print GC harness averages without truncating them	0
+pr	ruby/ruby-bench	571	open	2026-11-05T19:53:21Z						MERGEABLE			RB571	ready	False	Run lobsters with a fixed clock	0
+pr	ruby/ruby-bench	572	closed	2026-11-05T19:55:46Z			2026-11-18T06:34:28Z	thomasklemm					RB572	closed	False	Run lobsters with a fixed clock next to its fixture	0
+pr	ruby/ruby-bench	574	open	2026-11-06T17:27:50Z						MERGEABLE			RB-PV	ready	False	Test significance across processes with --runs	0
+pr	ruby/ruby-bench	575	open	2026-11-06T21:14:31Z						MERGEABLE			RBW1	ready	False	Add a blog benchmark that writes	0
+pr	ruby/ruby-bench	579	closed	2026-11-14T18:11:30Z			2026-11-27T13:32:04Z	thomasklemm					RBCG1	closed	False	Make the Callgrind profile's summary line match its totals	0
+pr	ruby/uri	276	open	2026-11-27T20:56:08Z						MERGEABLE			UR1	ready	False	Decode URI components with cgi/escape	0
+pr	rubycdp/cuprite	360	merged	2026-11-03T23:11:42Z	2026-11-08T07:06:23Z	route			as our head						False	Raise ObsoleteNode when a node is detached before the click hit test	1
+pr	rubycdp/ferrum	696	merged	2026-11-04T09:10:14Z	2026-11-07T07:50:40Z	route			as our head						False	fix(node): click the center of a transformed node's bounding rect when content quads fail	1
+pr	rubycdp/ferrum	697	closed	2026-11-04T09:53:35Z			2026-11-05T10:51:01Z	thomasklemm							False	test(contexts): check in Chrome that no browser_ui target stays attached	0
+pr	sferik/duel-ruby	9	merged	2026-11-27T13:04:32Z	2026-11-29T16:06:38Z	sferik			as our head				DUEL2	merged	False	Read the Linux counter with read(2), not pread(2)	1
+pr	Shopify/rubydex	1111	open	2026-11-30T09:10:13Z						MERGEABLE			RDX1	ready	False	Exclude anonymous namespaces from dead code candidates	0
+pr	Shopify/rubydex	1112	open	2026-11-30T09:10:15Z						MERGEABLE			RDX2	ready	False	Index arguments of the call shorthand foo.(arg)	0
+pr	Shopify/rubydex	1113	open	2026-11-30T09:10:18Z						MERGEABLE			RDX3	ready	False	Reference mixin arguments outside a class or module body	0
+pr	Shopify/rubydex	1114	closed	2026-11-30T09:10:20Z			2026-11-30T12:29:36Z	thomasklemm					RDX4	closed	False	Resolve constant paths through self and self.class	0
+pr	Shopify/rubydex	1115	open	2026-11-30T09:10:23Z						MERGEABLE			RDX5	ready	False	Index explicitly passed files without a Ruby extension	0
+pr	Shopify/rubydex	1116	open	2026-11-30T11:49:30Z						MERGEABLE			RDX8	ready	False	Point superclass and mixin references at the constant's name	0
+pr	Shopify/rubydex	1118	open	2026-11-30T12:48:46Z						MERGEABLE			RDX7	ready	False	Index the expressions in dynamic mixin arguments	0
+pr	Shopify/rubydex	1119	open	2026-11-30T18:40:00Z						MERGEABLE			RDX9	ready	False	Detach every reference sharing a name when unresolving dependents	0
+pr	Shopify/tapioca	2748	open	2026-10-20T11:42:19Z						MERGEABLE			TAP2748	ready	False	Avoid loading unused ActiveSupport::Configurable during reflection	0
+pr	skryukov/rails_vite	57	merged	2026-10-20T05:39:11Z	2026-11-12T20:40:15Z	skryukov			skryukov added the CHANGELOG entry; audited						False	Memoize manifest digest outside local environments	0
+pr	slack-ruby/slack-ruby-client	620	merged	2026-11-29T11:31:00Z	2026-11-29T12:09:19Z	dblock			as our head				SRC1	merged	False	Fix Hashie 6 key conflict warnings for Slack::Messages::Message	0
+pr	sparklemotion/nokogiri	3759	open	2026-11-04T10:00:40Z						MERGEABLE			NOKO3759	ready	False	Call `children` once in `DocumentFragment#css`	1
+pr	sparklemotion/sqlite3-ruby	758	merged	2026-10-22T18:01:02Z	2026-10-26T17:08:19Z	flavorjones			flavorjones added an allocation test and the CHANGELOG entry; audited						False	Avoid allocating a row array when a statement is done	1
+pr	sparklemotion/sqlite3-ruby	769	open	2026-11-06T00:36:08Z						MERGEABLE			DRV1	ready	False	Avoid a redundant String when binding UTF-8 text	1
+pr	sparklemotion/sqlite3-ruby	770	open	2026-11-06T01:09:06Z						MERGEABLE			DRV2	ready	False	Fill multi-column statement rows at their known size	1
+pr	sparklemotion/sqlite3-ruby	773	merged	2026-11-06T12:47:28Z	2026-11-12T16:00:35Z	flavorjones			as our head				DRV6	merged	False	Fix three CI failures on main	1
+pr	trailblazer/cells-rails	75	open	2026-11-05T13:46:34Z						MERGEABLE	test (2.5, gemfiles/6.0.gemfile), test (2.6, gemfiles/6.0.gemfile), test (2.7, gemfiles/6.0.gemfile), test (3.0, gemfiles/6.0.gemfile), test (3.0, gemfiles/7.1.gemfile), test (3.1, gemfiles/7.1.gemfile), test (3.1, gemfiles/7.2.gemfile), test (3.2, gemfiles/7.1.gemfile), test (3.2, gemfiles/7.2.gemfile), test (3.2, gemfiles/8.0.gemfile), test (3.3, gemfiles/7.1.gemfile), test (3.3, gemfiles/7.2.gemfile), test (3.3, gemfiles/8.0.gemfile), test (head, gemfiles/7.1.gemfile), test (head, gemfiles/7.2.gemfile), test (head, gemfiles/8.0.gemfile)		CELLS75	ready	False	Include NavigationHelper in cells on Rails 8.2	0
+pr	tzinfo/tzinfo	171	open	2026-10-22T20:28:23Z						MERGEABLE			TZ2	ready	False	Decode signed 64-bit zoneinfo transition times directly	0
+pr	tzinfo/tzinfo	175	open	2026-11-05T22:17:26Z						MERGEABLE			TZ1	ready	False	Return early from TimezoneTransition#== for the same object	0
+pr	whomwah/rqrcode_core	57	merged	2026-11-25T22:38:32Z	2026-11-26T13:34:02Z	whomwah			as our head				RQ1	merged	False	Skip the Bignum mask in rszf when it cannot change the result	1

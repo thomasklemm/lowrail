@@ -7,6 +7,7 @@ area: Native::Linux#read (lib/duel/native.rb), its fake in test/native_test.rb
 reviewer: sferik
 branch: pread-perf-fd
 head: "90bf2a51884219cc29c59331cfc5afc9aa97fe9f"
+merged_head: "90bf2a51884219cc29c59331cfc5afc9aa97fe9f"
 base: main
 built_on: "a09111e"
 tracker: []

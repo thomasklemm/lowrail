@@ -7,6 +7,7 @@ area: CI, Duel under ZJIT next to YJIT (.github/workflows/perf.yml, CONTRIBUTING
 reviewer: dblock
 branch: thomasklemm/duel-zjit
 head: "62f869ab2978b84d1356ab29bf70737189289041"
+merged_head: "62f869ab2978b84d1356ab29bf70737189289041"
 base: master
 built_on: "9e313f3"
 tracker: []
