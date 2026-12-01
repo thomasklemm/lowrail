@@ -271,7 +271,11 @@ read for overlap.
    logging at `:info` RF7 is still a census mean of 0.87%, and the area sits next to #58957. **Thomas decided
    2026-11-30: PM3 stays closed.**
 3. **RF4b** goes to the Ruby leads (Onigmo), not Rails.
-4. **RF3, RF5, RF6** stay with their open PRs; RF4 needs a Puma-shaped rerun; RF8 is recorded.
+4. **RF3, RF5, RF6** stay with their open PRs; RF8 is recorded.
+5. **RF4 and RF4b dropped** (2026-12-01): upper bounds under Puma and in the census with logging on stay inside
+   the ZJIT and census A/A, and neither has an exact fix in the shared helper
+   ([rf4_params](../../bench/upstream/rf4_params/README.md#decision-2026-12-01-both-leads-dropped-no-queue-item)).
+   RF4b stays a Ruby lead (Onigmo literal alternation), recorded only.
 
 Not leads: the middleware stack, executor hooks and Notifications are each 8–23% of the floor, but spread over many
 small methods with no single avoidable step found in this pass. Census 14's clusters (`env_config merge`,

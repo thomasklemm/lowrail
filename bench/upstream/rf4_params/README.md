@@ -156,3 +156,30 @@ Each request calls the filter once. Jobs and mailers call it 0 times.
   rf4nopost +0.79%) did not reproduce in the clean run, so it is archived and not used.
 * The interpreter Puma cohort's first ~10 rounds overlapped the aborted JIT smoke runs on other cores.
 * YJIT is not JIT-flat (see above); it is comparison only.
+
+## Decision (2026-12-01): both leads dropped, no queue item
+
+Both upper bounds are the most a Rails change could save; a real fix would save less. Neither moves a request under
+ZJIT outside its A/A, and neither has an exact fix in the shared helper, so neither becomes a queue item.
+
+* **RF4b, `ParameterFilter` with the generated `/i` list: dropped as a Rails candidate, kept as a Ruby lead.**
+  The per-key memo saves 1–8% Ir per request in every mode, but request time moves only in the interpreter
+  (Puma −1.25% [−2.80, −0.09], overlapping its A/A [−1.70, +1.50]); under ZJIT −0.20% [−2.08, +0.77] is inside the
+  A/A, and the census with logging on gives −0.25% median. The memo is also not something Rails should ship as
+  is: parameter keys come from the client, so an unbounded per-key Hash grows without limit, and a bounded cache
+  would be an L2 change for an effect only measurable in the interpreter. No cheaper exact matcher exists in
+  Rails: Onigmo's `/i` folds Unicode case (`/ssn/i` matches `"ßN"`, `/passw/i` matches `"PAſSW"`), so lowercasing
+  the key or factoring the alternation changes results. The cost is Onigmo's: one `match?` of `controller`
+  against the 12 literals runs 10,287 instructions, 7,581 without `/i`, 5,534 without the six literals that
+  contain `s` or `k`, and 1,149 for one literal (`regexp-ir.tsv`). Onigmo skips start positions no branch can
+  begin at, then tries the branches one by one at each remaining position. **Ruby lead (Onigmo, literal
+  alternation search), recorded only; no ruby/ruby PR or ticket without Thomas.** Related, fixed upstream: Ruby
+  Bug #21824 (the 4.0 `/s/i` and `/k/i` prefix regression).
+* **RF4, `Request#POST` on bodyless GETs: dropped.** The upper bound saves 3 objects and 1–2% Ir per request,
+  but the census with logging on is inside its A/A (median +0.02%) and ZJIT Puma is inside its A/A (+0.96%
+  [−1.30, +1.86]); interpreter Puma −0.89% [−2.41, −0.14] overlaps its A/A. The bodyless case is also not cheap to
+  recognise exactly: `post_probe.rb` shows the shortcut (no media type, zero length) returns `{}` where base
+  returns `{"a" => "1"}` for a POST with a body and neither `Content-Type` nor `Content-Length`, which Rack's
+  `form_data?` treats as a form. An exact check would copy Rack's form detection into Rails, against the
+  shared-helper rule. The in-process `--wall` −2.4% to −2.9% (interpreter) is larger than the Ir predicts and
+  stays unexplained; it is not used.
