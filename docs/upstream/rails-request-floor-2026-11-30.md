@@ -276,6 +276,10 @@ read for overlap.
    the ZJIT and census A/A, and neither has an exact fix in the shared helper
    ([rf4_params](../../bench/upstream/rf4_params/README.md#decision-2026-12-01-both-leads-dropped-no-queue-item)).
    RF4b stays a Ruby lead (Onigmo literal alternation), recorded only.
+6. **RF2 dropped** (2026-12-01): one walk per logged event works (−4.2% instructions on a logged `GET /ok`,
+   interpreter) but needs the payload built inside `notify`, so every unconsumed event costs 3 objects more:
+   fragment cache events at the default config and requests at `:warn` and above
+   ([rf2](../../bench/upstream/rf2/README.md), queue item [RF2](../../bench/upstream/pr-queue/items/RF2.md)).
 
 Not leads: the middleware stack, executor hooks and Notifications are each 8–23% of the floor, but spread over many
 small methods with no single avoidable step found in this pass. Census 14's clusters (`env_config merge`,
