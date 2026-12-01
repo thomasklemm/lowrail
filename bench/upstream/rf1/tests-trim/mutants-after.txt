@@ -1,0 +1,21 @@
+== head
+29 runs, 65 assertions, 0 failures, 0 errors, 0 skips
+== main
+29 runs, 65 assertions, 0 failures, 0 errors, 0 skips
+== M1-defaults-read-after-validate
+29 runs, 65 assertions, 0 failures, 0 errors, 0 skips
+== M2-validate-before-uniq
+  1) Failure:
+LookupContextTest#test_raises_on_invalid_format_assignment [test/template/lookup_context_test.rb:80]:
+--- expected
+29 runs, 65 assertions, 1 failures, 0 errors, 0 skips
+== M3-no-uniq-after-concat
+  1) Failure:
+LookupContextTest#test_handles_explicitly_defined_*/*_formats_fallback_to_:js [test/template/lookup_context_test.rb:61]:
+--- expected
+29 runs, 65 assertions, 1 failures, 0 errors, 0 skips
+== M4-skip-validation-with-star
+  1) Failure:
+LookupContextTest#test_raises_on_invalid_format_assignment [test/template/lookup_context_test.rb:76]:
+ArgumentError expected but nothing was raised.
+29 runs, 64 assertions, 1 failures, 0 errors, 0 skips
