@@ -121,6 +121,10 @@ lead. Each bet's doc is the source of truth for its state.
   check `git log --format='%(trailers:only)' base..HEAD` is empty before every fork or upstream push (2026-11-05).
   Rewrites drop the signature: sync with `script/git-signed pull --rebase origin main`; `script/pr-queue rebase`
   signs itself. Upstream: one commit per fix on a freshly fetched base.
+* **Fork previews stay invisible upstream.** A preview PR in one of our forks (titles, bodies, commit messages,
+  comments) writes upstream references as plain text, such as `rails/rails 60073` in backticks, never `#60073`,
+  `owner/repo#N`, an issue or PR URL, or an `@`-mention: GitHub shows any of these on the upstream thread, and an
+  edit does not remove the cross-reference (2026-12-01).
 
 ### Orbs only, not Thomas's Mac (Thomas, 2026-11-17)
 
