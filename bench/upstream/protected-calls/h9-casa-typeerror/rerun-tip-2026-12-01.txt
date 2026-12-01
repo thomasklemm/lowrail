@@ -1,0 +1,29 @@
+# rerun 2026-12-01T09:36:06Z, k0kubun/ruby zjit-headline9 tip e87bbd8780eef4ab50e5ffa0ccecfbce3b2c03de (git fetch at rerun time) and master fb69fe293b
+== h9-e87bbd8780 zsuper_forward.rb interp
+ok
+== h9-e87bbd8780 zsuper_forward.rb --zjit --zjit-call-threshold=2
+	from /home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/zsuper_forward.rb:4:in '<main>'
+== h9-e87bbd8780 repro.rb interp
+ok
+== h9-e87bbd8780 repro.rb --zjit --zjit-call-threshold=2
+	from /home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/repro.rb:28:in '<main>'
+== master-fb69fe293b zsuper_forward.rb interp
+ok
+== master-fb69fe293b zsuper_forward.rb --zjit --zjit-call-threshold=2
+ok
+== master-fb69fe293b repro.rb interp
+ok
+== master-fb69fe293b repro.rb --zjit --zjit-call-threshold=2
+ok
+== h9 zsuper_forward.rb zjit=2 (error line)
+/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/zsuper_forward.rb:1:in 'Q#m': no implicit conversion of Symbol into Hash (TypeError)
+== h9 repro.rb zjit=2 (error line)
+/home/user/workspace/repo/bench/upstream/protected-calls/h9-casa-typeerror/repro.rb:10:in 'QueryCache#insert': no implicit conversion of String into Hash (TypeError)
+== h9+forwardable-check zsuper_forward.rb zjit=2
+ok
+== h9+forwardable-check zsuper_forward.rb zjit=3
+ok
+== h9+forwardable-check repro.rb zjit=2
+ok
+== h9+forwardable-check repro.rb zjit=3
+ok
