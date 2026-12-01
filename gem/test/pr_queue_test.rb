@@ -12,67 +12,39 @@ class PrQueueTest < Minitest::Test
   def pass(reviewer, head, verdict = "approve") = { "reviewer" => reviewer, "head" => head, "verdict" => verdict }
 
   def test_only_approving_passes_on_the_current_head_count
-    old = [pass("claude-code", "aaaaaaaaaa"), pass("astra", "aaaaaaaaaa")]
-    assert_equal %w[claude-code astra], PrQueue.missing(item(old), 40)
+    old = [pass("thermos-sol", "aaaaaaaaaa"), pass("thomas", "aaaaaaaaaa")]
+    assert_equal %w[reviewer thomas], PrQueue.missing(item(old), 40)
 
-    current = [pass("claude-code", "bbbbbbbbbb4f1c"), pass("astra", "bbbbbbb", "nits")]
+    current = [pass("opus", "bbbbbbbbbb4f1c"), pass("thomas", "bbbbbbb", "nits")]
     assert_empty PrQueue.missing(item(old + current), 40)
 
-    assert_equal %w[claude-code], PrQueue.missing(item(old + current + [pass("claude-code", "bbbbbbbbbb", "changes")]), 40)
-    assert_equal %w[astra], PrQueue.missing(item(current.first(1) + [pass("astra", "aaaaaaaaaa")], risky: true), 40)
+    assert_equal %w[reviewer], PrQueue.missing(item(old + current + [pass("opus", "bbbbbbbbbb", "changes")]), 40)
   end
 
-  def test_astra_is_required_on_every_item
-    assert_equal %w[astra], PrQueue.missing(item([pass("claude-code", "bbbbbbbbbb")]), 40)
-    assert_equal %w[astra], PrQueue.missing(item([pass("thermos-sol", "bbbbbbbbbb"), pass("sol", "bbbbbbbbbb")]), 40)
+  def test_thomas_is_required_on_every_item_and_a_skeptic_pass_is_not_a_review
+    assert_equal %w[thomas], PrQueue.missing(item([pass("thermos-sol", "bbbbbbbbbb")]), 40)
+    assert_equal %w[reviewer], PrQueue.missing(item([pass("skeptic", "bbbbbbbbbb"), pass("thomas", "bbbbbbbbbb")]), 40)
+    assert_equal %w[reviewer], PrQueue.missing(item([pass("thomas", "bbbbbbbbbb")]), 40)
   end
 
-  def test_a_skeptic_pass_does_not_stand_in_for_the_claude_code_review
-    assert_equal %w[claude-code], PrQueue.missing(item([pass("skeptic", "bbbbbbbbbb"), pass("astra", "bbbbbbbbbb")]), 40)
-  end
-
-  def test_thermos_is_required_above_200_lines_or_when_the_size_is_unknown
-    passes = [pass("claude-code", "bbbbbbbbbb"), pass("astra", "bbbbbbbbbb")]
+  def test_a_thermos_review_is_required_above_200_lines_or_when_the_size_is_unknown
+    thomas = pass("thomas", "bbbbbbbbbb")
+    passes = [pass("opus", "bbbbbbbbbb"), thomas]
     assert_empty PrQueue.missing(item(passes), 200)
     assert_equal %w[thermos], PrQueue.missing(item(passes), 201)
     assert_equal %w[thermos], PrQueue.missing(item(passes), nil)
-  end
-
-  def test_a_thermos_sol_opus_or_fable_pass_is_the_review_and_the_thermos_pass
-    astra = pass("astra", "bbbbbbbbbb")
     %w[thermos-sol thermos-opus thermos-fable].each do |who|
-      assert_empty PrQueue.missing(item([pass(who, "bbbbbbbbbb"), astra]), 201)
-      assert_equal %w[claude-code thermos], PrQueue.missing(item([pass(who, "bbbbbbbbbb", "changes"), astra]), 201)
+      assert_empty PrQueue.missing(item([pass(who, "bbbbbbbbbb"), thomas]), 201)
+      assert_equal %w[thermos], PrQueue.missing(item([pass(who, "bbbbbbbbbb", "changes"), thomas]), 201)
     end
   end
 
-  def test_only_a_guard_review_lets_a_claude_thermos_pass_from_another_orb_fill_the_astra_slot
-    claude = pass("claude-code", "bbbbbbbbbb").merge("orb" => "T-a")
-    thermos_opus = pass("thermos-opus", "bbbbbbbbbb").merge("orb" => "T-b")
-    risky = ->(passes) { PrQueue.missing(item(passes, risky: true), 40) }
-    guard = ->(passes) { PrQueue.missing(item(passes, risky: true).merge("guard_review" => true), 40) }
-
-    assert_equal %w[astra], risky.([claude, pass("opus", "bbbbbbbbbb").merge("orb" => "T-b")])
-    assert_equal %w[astra], risky.([claude, pass("fable", "bbbbbbbbbb").merge("orb" => "T-c")])
-    assert_equal %w[astra], risky.([claude, thermos_opus])
-    assert_empty risky.([claude.except("orb"), pass("astra", "bbbbbbbbbb")])
-
-    assert_empty guard.([claude, thermos_opus])
-    assert_empty guard.([claude, pass("thermos-fable", "bbbbbbbbbb").merge("orb" => "T-b")])
-    assert_equal %w[astra], guard.([claude, thermos_opus.merge("orb" => "T-a")])
-    assert_equal %w[claude-code astra], guard.([claude, thermos_opus.merge("verdict" => "changes")])
-    assert_equal %w[astra], guard.([claude, pass("thermos-sol", "bbbbbbbbbb").merge("orb" => "T-b")])
-    assert_empty guard.([thermos_opus.merge("orb" => "T-a"), thermos_opus])
-    assert_equal %w[astra], guard.([thermos_opus])
-  end
-
-  def test_a_thermos_waiver_counts_only_on_the_current_head_with_a_reason
-    passes = [pass("claude-code", "bbbbbbbbbb"), pass("astra", "bbbbbbbbbb")]
+  def test_a_waiver_counts_only_on_the_current_head_with_a_reason
+    passes = [pass("opus", "bbbbbbbbbb"), pass("thomas", "bbbbbbbbbb")]
     waiver = { "reviewer" => "thermos", "head" => "bbbbbbb", "by" => "coordinator", "reason" => "own commit is small" }
     assert_empty PrQueue.missing(item(passes).merge("waived" => [waiver]), 216)
     assert_equal %w[thermos], PrQueue.missing(item(passes).merge("waived" => [waiver.merge("head" => "aaaaaaaaaa")]), 216)
     assert_equal %w[thermos], PrQueue.missing(item(passes).merge("waived" => [waiver.merge("reason" => "")]), 216)
-    assert_equal %w[astra], PrQueue.missing(item(passes.first(1), risky: true).merge("waived" => [waiver.merge("reviewer" => "astra")]), 40)
   end
 
   def test_diff_facts_name_the_conflicting_files_and_the_base_commits_on_the_pr_files
