@@ -1,0 +1,939 @@
+diff --git a/actionpack/lib/action_controller/structured_event_subscriber.rb b/actionpack/lib/action_controller/structured_event_subscriber.rb
+index 1a263aab3b..9f1d5fb1db 100644
+--- a/actionpack/lib/action_controller/structured_event_subscriber.rb
++++ b/actionpack/lib/action_controller/structured_event_subscriber.rb
+@@ -7,87 +7,99 @@ class StructuredEventSubscriber < ActiveSupport::StructuredEventSubscriber # :no
+     class_attribute :_rescue_from_event_backtrace, instance_accessor: false, default: nil # :nodoc:
+ 
+     def start_processing(event)
+-      return unless emitting?("action_controller.request_started")
+-
+-      payload = event.payload
+-      params = {}
+-      payload[:params].each_pair do |k, v|
+-        params[k] = v unless INTERNAL_PARAMS.include?(k)
++      emit_event_lazily("action_controller.request_started") do
++        payload = event.payload
++        params = {}
++        payload[:params].each_pair do |k, v|
++          params[k] = v unless INTERNAL_PARAMS.include?(k)
++        end
++        format = payload[:format]
++        format = format.name.upcase if format.is_a?(Symbol)
++        format = "*/*" if format.nil?
++
++        {
++          controller: payload[:controller],
++          action: payload[:action],
++          format:,
++          params:,
++        }
+       end
+-      format = payload[:format]
+-      format = format.name.upcase if format.is_a?(Symbol)
+-      format = "*/*" if format.nil?
+-
+-      emit_event("action_controller.request_started",
+-        controller: payload[:controller],
+-        action: payload[:action],
+-        format:,
+-        params:,
+-      )
+     end
+ 
+     def process_action(event)
+-      return unless emitting?("action_controller.request_completed")
+-
+-      payload = event.payload
+-      status = payload[:status]
+-
+-      if status.nil? && (exception_class_name = payload[:exception]&.first)
+-        status = ActionDispatch::ExceptionWrapper.status_code_for_exception(exception_class_name)
++      emit_event_lazily("action_controller.request_completed") do
++        payload = event.payload
++        status = payload[:status]
++
++        if status.nil? && (exception_class_name = payload[:exception]&.first)
++          status = ActionDispatch::ExceptionWrapper.status_code_for_exception(exception_class_name)
++        end
++
++        {
++          controller: payload[:controller],
++          action: payload[:action],
++          status: status,
++          **additions_for(payload),
++          duration_ms: event.duration.round(2),
++          gc_time_ms: event.gc_time.round(1),
++        }.compact
+       end
+-
+-      emit_event("action_controller.request_completed", {
+-        controller: payload[:controller],
+-        action: payload[:action],
+-        status: status,
+-        **additions_for(payload),
+-        duration_ms: event.duration.round(2),
+-        gc_time_ms: event.gc_time.round(1),
+-      }.compact)
+     end
+ 
+     def halted_callback(event)
+-      emit_event("action_controller.callback_halted", filter: event.payload[:filter])
++      emit_event_lazily("action_controller.callback_halted") do
++        { filter: event.payload[:filter] }
++      end
+     end
+ 
+     def rescue_from_callback(event)
+-      exception = event.payload[:exception]
+-
+-      if self.class._rescue_from_event_backtrace == :array
+-        exception_backtrace = exception.backtrace
+-      else
+-        exception_backtrace = exception.backtrace&.first
+-        exception_backtrace = exception_backtrace&.delete_prefix("#{Rails.root}/") if defined?(Rails.root) && Rails.root
++      emit_event_lazily("action_controller.rescue_from_handled") do
++        exception = event.payload[:exception]
++
++        if self.class._rescue_from_event_backtrace == :array
++          exception_backtrace = exception.backtrace
++        else
++          exception_backtrace = exception.backtrace&.first
++          exception_backtrace = exception_backtrace&.delete_prefix("#{Rails.root}/") if defined?(Rails.root) && Rails.root
++        end
++
++        {
++          exception_class: exception.class.name,
++          exception_message: exception.message,
++          exception_backtrace:,
++        }
+       end
+-
+-      emit_event("action_controller.rescue_from_handled",
+-        exception_class: exception.class.name,
+-        exception_message: exception.message,
+-        exception_backtrace:
+-      )
+     end
+ 
+     def send_file(event)
+-      emit_event("action_controller.file_sent", path: event.payload[:path], duration_ms: event.duration.round(1))
++      emit_event_lazily("action_controller.file_sent") do
++        { path: event.payload[:path], duration_ms: event.duration.round(1) }
++      end
+     end
+ 
+     def redirect_to(event)
+-      emit_event("action_controller.redirected", location: event.payload[:location])
++      emit_event_lazily("action_controller.redirected") do
++        { location: event.payload[:location] }
++      end
+     end
+ 
+     def send_data(event)
+-      emit_event("action_controller.data_sent", filename: event.payload[:filename], duration_ms: event.duration.round(1))
++      emit_event_lazily("action_controller.data_sent") do
++        { filename: event.payload[:filename], duration_ms: event.duration.round(1) }
++      end
+     end
+ 
+     def open_redirect(event)
+-      payload = event.payload
+-
+-      emit_event("action_controller.open_redirect",
+-        location: payload[:location],
+-        request_method: payload[:request]&.method,
+-        request_path: payload[:request]&.path,
+-        stacktrace: payload[:stack_trace],
+-      )
++      emit_event_lazily("action_controller.open_redirect") do
++        payload = event.payload
++
++        {
++          location: payload[:location],
++          request_method: payload[:request]&.method,
++          request_path: payload[:request]&.path,
++          stacktrace: payload[:stack_trace],
++        }
++      end
+     end
+ 
+     def unpermitted_parameters(event)
+@@ -114,11 +126,14 @@ def csrf_javascript_blocked(event)
+     end
+ 
+     private def emit_csrf_event(name, payload)
+-      emit_event name,
+-        controller: payload[:controller],
+-        action: payload[:action],
+-        sec_fetch_site: payload[:sec_fetch_site],
+-        message: payload[:message]
++      emit_event_lazily(name) do
++        {
++          controller: payload[:controller],
++          action: payload[:action],
++          sec_fetch_site: payload[:sec_fetch_site],
++          message: payload[:message],
++        }
++      end
+     end
+ 
+     def write_fragment(event)
+@@ -139,15 +154,13 @@ def expire_fragment(event)
+ 
+     private
+       def fragment_cache(method_name, event)
+-        return unless emitting?("action_controller.fragment_cache")
+-
+-        key = ActiveSupport::Cache.expand_cache_key(event.payload[:key] || event.payload[:path])
+-
+-        emit_event("action_controller.fragment_cache",
+-          method: "#{method_name}",
+-          key: key,
+-          duration_ms: event.duration.round(1)
+-        )
++        emit_event_lazily("action_controller.fragment_cache") do
++          {
++            method: "#{method_name}",
++            key: ActiveSupport::Cache.expand_cache_key(event.payload[:key] || event.payload[:path]),
++            duration_ms: event.duration.round(1)
++          }
++        end
+       end
+ 
+       def additions_for(payload)
+diff --git a/actionpack/lib/action_dispatch/structured_event_subscriber.rb b/actionpack/lib/action_dispatch/structured_event_subscriber.rb
+index 6cb3ccea2f..e3044d37cf 100644
+--- a/actionpack/lib/action_dispatch/structured_event_subscriber.rb
++++ b/actionpack/lib/action_dispatch/structured_event_subscriber.rb
+@@ -3,16 +3,18 @@
+ module ActionDispatch
+   class StructuredEventSubscriber < ActiveSupport::StructuredEventSubscriber # :nodoc:
+     def redirect(event)
+-      payload = event.payload
+-      status = payload[:status]
++      emit_event_lazily("action_dispatch.redirect") do
++        payload = event.payload
++        status = payload[:status]
+ 
+-      emit_event("action_dispatch.redirect", {
+-        location: payload[:location],
+-        status: status,
+-        status_name: Rack::Utils::HTTP_STATUS_CODES[status],
+-        duration_ms: event.duration.round(2),
+-        source_location: payload[:source_location]
+-      })
++        {
++          location: payload[:location],
++          status: status,
++          status_name: Rack::Utils::HTTP_STATUS_CODES[status],
++          duration_ms: event.duration.round(2),
++          source_location: payload[:source_location]
++        }
++      end
+     end
+   end
+ end
+diff --git a/activejob/lib/active_job/structured_event_subscriber.rb b/activejob/lib/active_job/structured_event_subscriber.rb
+index 4f5d8b763f..97cdf4c79d 100644
+--- a/activejob/lib/active_job/structured_event_subscriber.rb
++++ b/activejob/lib/active_job/structured_event_subscriber.rb
+@@ -5,216 +5,242 @@
+ module ActiveJob
+   class StructuredEventSubscriber < ActiveSupport::StructuredEventSubscriber # :nodoc:
+     def enqueue(event)
+-      job = event.payload[:job]
+-      adapter = event.payload[:adapter]
+-      exception = event.payload[:exception_object] || job.enqueue_error
+-      payload = {
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        queue: job.queue_name,
+-        adapter: ActiveJob.adapter_name(adapter),
+-        aborted: event.payload[:aborted],
+-      }
+-
+-      if exception
+-        payload[:exception_class] = exception.class.name
+-        payload[:exception_message] = exception.message
++      emit_event_lazily("active_job.enqueued") do
++        job = event.payload[:job]
++        adapter = event.payload[:adapter]
++        exception = event.payload[:exception_object] || job.enqueue_error
++        payload = {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          queue: job.queue_name,
++          adapter: ActiveJob.adapter_name(adapter),
++          aborted: event.payload[:aborted],
++        }
++
++        if exception
++          payload[:exception_class] = exception.class.name
++          payload[:exception_message] = exception.message
++        end
++
++        if job.class.log_arguments?
++          payload[:arguments] = job.arguments
++        end
++
++        payload
+       end
+-
+-      if job.class.log_arguments?
+-        payload[:arguments] = job.arguments
+-      end
+-
+-      emit_event("active_job.enqueued", payload)
+     end
+ 
+     def enqueue_at(event)
+-      job = event.payload[:job]
+-      adapter = event.payload[:adapter]
+-      exception = event.payload[:exception_object] || job.enqueue_error
+-      payload = {
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        queue: job.queue_name,
+-        scheduled_at: job.scheduled_at,
+-        adapter: ActiveJob.adapter_name(adapter),
+-        aborted: event.payload[:aborted],
+-      }
+-
+-      if exception
+-        payload[:exception_class] = exception.class.name
+-        payload[:exception_message] = exception.message
+-      end
+-
+-      if job.class.log_arguments?
+-        payload[:arguments] = job.arguments
++      emit_event_lazily("active_job.enqueued_at") do
++        job = event.payload[:job]
++        adapter = event.payload[:adapter]
++        exception = event.payload[:exception_object] || job.enqueue_error
++        payload = {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          queue: job.queue_name,
++          scheduled_at: job.scheduled_at,
++          adapter: ActiveJob.adapter_name(adapter),
++          aborted: event.payload[:aborted],
++        }
++
++        if exception
++          payload[:exception_class] = exception.class.name
++          payload[:exception_message] = exception.message
++        end
++
++        if job.class.log_arguments?
++          payload[:arguments] = job.arguments
++        end
++
++        payload
+       end
+-
+-      emit_event("active_job.enqueued_at", payload)
+     end
+ 
+     def enqueue_all(event)
+-      jobs = event.payload[:jobs]
+-      adapter = event.payload[:adapter]
+-      enqueued_count = event.payload[:enqueued_count].to_i
+-      failed_count = jobs.size - enqueued_count
+-
+-      emit_event("active_job.bulk_enqueued",
+-        adapter: ActiveJob.adapter_name(adapter),
+-        job_count: jobs.size,
+-        enqueued_count: enqueued_count,
+-        failed_enqueue_count: failed_count,
+-        enqueued_classes: jobs.filter_map do |job|
+-          job.class.name if jobs.count == enqueued_count || job.successfully_enqueued?
+-        end.tally
+-      )
++      emit_event_lazily("active_job.bulk_enqueued") do
++        jobs = event.payload[:jobs]
++        adapter = event.payload[:adapter]
++        enqueued_count = event.payload[:enqueued_count].to_i
++        failed_count = jobs.size - enqueued_count
++
++        {
++          adapter: ActiveJob.adapter_name(adapter),
++          job_count: jobs.size,
++          enqueued_count: enqueued_count,
++          failed_enqueue_count: failed_count,
++          enqueued_classes: jobs.filter_map do |job|
++            job.class.name if jobs.count == enqueued_count || job.successfully_enqueued?
++          end.tally,
++        }
++      end
+     end
+ 
+     def perform_start(event)
+-      job = event.payload[:job]
+-      adapter = event.payload[:adapter]
+-      payload = {
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        queue: job.queue_name,
+-        adapter: ActiveJob.adapter_name(adapter),
+-        enqueued_at: job.enqueued_at&.getutc&.iso8601(9),
+-      }
+-      if job.class.log_arguments?
+-        payload[:arguments] = job.arguments
++      emit_event_lazily("active_job.started") do
++        job = event.payload[:job]
++        adapter = event.payload[:adapter]
++        payload = {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          queue: job.queue_name,
++          adapter: ActiveJob.adapter_name(adapter),
++          enqueued_at: job.enqueued_at&.getutc&.iso8601(9),
++        }
++        if job.class.log_arguments?
++          payload[:arguments] = job.arguments
++        end
++        payload
+       end
+-      emit_event("active_job.started", payload)
+     end
+ 
+     def perform(event)
+-      job = event.payload[:job]
+-      exception = event.payload[:exception_object]
+-      adapter = event.payload[:adapter]
+-      payload = {
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        queue: job.queue_name,
+-        adapter: ActiveJob.adapter_name(adapter),
+-        aborted: event.payload[:aborted],
+-        duration: event.duration.round(2),
+-      }
+-
+-      if exception
+-        payload[:exception_class] = exception.class.name
+-        payload[:exception_message] = exception.message
+-        payload[:exception_backtrace] = exception.backtrace
++      emit_event_lazily("active_job.completed") do
++        job = event.payload[:job]
++        exception = event.payload[:exception_object]
++        adapter = event.payload[:adapter]
++        payload = {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          queue: job.queue_name,
++          adapter: ActiveJob.adapter_name(adapter),
++          aborted: event.payload[:aborted],
++          duration: event.duration.round(2),
++        }
++
++        if exception
++          payload[:exception_class] = exception.class.name
++          payload[:exception_message] = exception.message
++          payload[:exception_backtrace] = exception.backtrace
++        end
++
++        payload
+       end
+-
+-      emit_event("active_job.completed", payload)
+     end
+ 
+     def enqueue_retry(event)
+-      job = event.payload[:job]
+-      exception = event.payload[:error]
+-      wait = event.payload[:wait]
+-
+-      emit_event("active_job.retry_scheduled",
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        executions: job.executions,
+-        wait_seconds: wait.to_i,
+-        exception_class: exception&.class&.name,
+-        exception_message: exception&.message
+-      )
++      emit_event_lazily("active_job.retry_scheduled") do
++        job = event.payload[:job]
++        exception = event.payload[:error]
++        wait = event.payload[:wait]
++
++        {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          executions: job.executions,
++          wait_seconds: wait.to_i,
++          exception_class: exception&.class&.name,
++          exception_message: exception&.message,
++        }
++      end
+     end
+ 
+     def retry_stopped(event)
+-      job = event.payload[:job]
+-      exception = event.payload[:error]
+-
+-      emit_event("active_job.retry_stopped",
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        executions: job.executions,
+-        exception_class: exception.class.name,
+-        exception_message: exception.message
+-      )
++      emit_event_lazily("active_job.retry_stopped") do
++        job = event.payload[:job]
++        exception = event.payload[:error]
++
++        {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          executions: job.executions,
++          exception_class: exception.class.name,
++          exception_message: exception.message,
++        }
++      end
+     end
+ 
+     def discard(event)
+-      job = event.payload[:job]
+-      exception = event.payload[:error]
+-
+-      emit_event("active_job.discarded",
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        exception_class: exception.class.name,
+-        exception_message: exception.message
+-      )
++      emit_event_lazily("active_job.discarded") do
++        job = event.payload[:job]
++        exception = event.payload[:error]
++
++        {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          exception_class: exception.class.name,
++          exception_message: exception.message,
++        }
++      end
+     end
+ 
+     def interrupt(event)
+-      job = event.payload[:job]
+-      description = event.payload[:description]
+-      reason = event.payload[:reason]
+-
+-      emit_event("active_job.interrupt",
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        description: description,
+-        reason: reason,
+-      )
++      emit_event_lazily("active_job.interrupt") do
++        job = event.payload[:job]
++        description = event.payload[:description]
++        reason = event.payload[:reason]
++
++        {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          description: description,
++          reason: reason,
++        }
++      end
+     end
+ 
+     def resume(event)
+-      job = event.payload[:job]
+-      description = event.payload[:description]
+-
+-      emit_event("active_job.resume",
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        description: description,
+-      )
++      emit_event_lazily("active_job.resume") do
++        job = event.payload[:job]
++        description = event.payload[:description]
++
++        {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          description: description,
++        }
++      end
+     end
+ 
+     def step_skipped(event)
+-      job = event.payload[:job]
+-      step = event.payload[:step]
+-
+-      emit_event("active_job.step_skipped",
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        step: step.name,
+-      )
++      emit_event_lazily("active_job.step_skipped") do
++        job = event.payload[:job]
++        step = event.payload[:step]
++
++        {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          step: step.name,
++        }
++      end
+     end
+ 
+     def step_started(event)
+-      job = event.payload[:job]
+-      step = event.payload[:step]
+-
+-      emit_event("active_job.step_started",
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        step: step.name,
+-        cursor: step.cursor,
+-        resumed: step.resumed?,
+-      )
++      emit_event_lazily("active_job.step_started") do
++        job = event.payload[:job]
++        step = event.payload[:step]
++
++        {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          step: step.name,
++          cursor: step.cursor,
++          resumed: step.resumed?,
++        }
++      end
+     end
+ 
+     def step(event)
+-      job = event.payload[:job]
+-      step = event.payload[:step]
+-      exception = event.payload[:exception_object]
+-      payload = {
+-        job_class: job.class.name,
+-        job_id: job.job_id,
+-        step: step.name,
+-        cursor: step.cursor,
+-        interrupted: event.payload[:interrupted],
+-        duration: event.duration.round(2),
+-      }
+-
+-      if exception
+-        payload[:exception_class] = exception.class.name
+-        payload[:exception_message] = exception.message
++      emit_event_lazily("active_job.step") do
++        job = event.payload[:job]
++        step = event.payload[:step]
++        exception = event.payload[:exception_object]
++        payload = {
++          job_class: job.class.name,
++          job_id: job.job_id,
++          step: step.name,
++          cursor: step.cursor,
++          interrupted: event.payload[:interrupted],
++          duration: event.duration.round(2),
++        }
++
++        if exception
++          payload[:exception_class] = exception.class.name
++          payload[:exception_message] = exception.message
++        end
++
++        payload
+       end
+-
+-      emit_event("active_job.step", payload)
+     end
+   end
+ end
+diff --git a/activestorage/lib/active_storage/structured_event_subscriber.rb b/activestorage/lib/active_storage/structured_event_subscriber.rb
+index 361734d75c..df1e4551c3 100644
+--- a/activestorage/lib/active_storage/structured_event_subscriber.rb
++++ b/activestorage/lib/active_storage/structured_event_subscriber.rb
+@@ -5,46 +5,58 @@
+ module ActiveStorage
+   class StructuredEventSubscriber < ActiveSupport::StructuredEventSubscriber # :nodoc:
+     def service_upload(event)
+-      emit_event("active_storage.service_upload",
+-        key: event.payload[:key],
+-        checksum: event.payload[:checksum],
+-        duration_ms: event.duration.round(2),
+-      )
++      emit_event_lazily("active_storage.service_upload") do
++        {
++          key: event.payload[:key],
++          checksum: event.payload[:checksum],
++          duration_ms: event.duration.round(2),
++        }
++      end
+     end
+ 
+     def service_download(event)
+-      emit_event("active_storage.service_download",
+-        key: event.payload[:key],
+-        duration_ms: event.duration.round(2),
+-      )
++      emit_event_lazily("active_storage.service_download") do
++        {
++          key: event.payload[:key],
++          duration_ms: event.duration.round(2),
++        }
++      end
+     end
+ 
+     def service_streaming_download(event)
+-      emit_event("active_storage.service_streaming_download",
+-        key: event.payload[:key],
+-        duration_ms: event.duration.round(2),
+-      )
++      emit_event_lazily("active_storage.service_streaming_download") do
++        {
++          key: event.payload[:key],
++          duration_ms: event.duration.round(2),
++        }
++      end
+     end
+ 
+     def preview(event)
+-      emit_event("active_storage.preview",
+-        key: event.payload[:key],
+-        duration_ms: event.duration.round(2),
+-      )
++      emit_event_lazily("active_storage.preview") do
++        {
++          key: event.payload[:key],
++          duration_ms: event.duration.round(2),
++        }
++      end
+     end
+ 
+     def service_delete(event)
+-      emit_event("active_storage.service_delete",
+-        key: event.payload[:key],
+-        duration_ms: event.duration.round(2),
+-      )
++      emit_event_lazily("active_storage.service_delete") do
++        {
++          key: event.payload[:key],
++          duration_ms: event.duration.round(2),
++        }
++      end
+     end
+ 
+     def service_delete_prefixed(event)
+-      emit_event("active_storage.service_delete_prefixed",
+-        prefix: event.payload[:prefix],
+-        duration_ms: event.duration.round(2),
+-      )
++      emit_event_lazily("active_storage.service_delete_prefixed") do
++        {
++          prefix: event.payload[:prefix],
++          duration_ms: event.duration.round(2),
++        }
++      end
+     end
+ 
+     def service_exist(event)
+diff --git a/activesupport/lib/active_support/event_reporter.rb b/activesupport/lib/active_support/event_reporter.rb
+index 79586b057d..574e05dd22 100644
+--- a/activesupport/lib/active_support/event_reporter.rb
++++ b/activesupport/lib/active_support/event_reporter.rb
+@@ -442,57 +442,23 @@ def emitting?(name)
+     # * `:kwargs` - Additional payload data when using string/symbol event names.
+     def notify(name_or_object, payload = nil, caller_depth: 1, filter_payload: true, **kwargs)
+       name = resolve_name(name_or_object)
+-      event = { name: name }
+-
+-      subscribers = []
+-      consumed = false
+-      @subscribers.each do |subscriber_entry|
+-        filter = subscriber_entry[:filter]
+-        if !filter || filter.call(event)
+-          subscriber = subscriber_entry[:subscriber]
+-          subscribers << subscriber
+-          consumed ||= subscriber_consumes?(subscriber, name)
+-        end
+-      end
+ 
+       # Don't build the event when every subscriber would discard it anyway
+       # (e.g. log subscribers whose logger level silences this event).
+-      return unless consumed
++      subscribers = consuming_subscribers(name) or return
+ 
+       payload = resolve_payload(name_or_object, payload, filter_payload, kwargs)
++      emit_to(subscribers, name, payload, caller_depth + 1)
++    end
+ 
+-      event = {
+-        name: name,
+-        payload: payload,
+-        tags: TagStack.tags,
+-        context: context_store.context,
+-        timestamp: Process.clock_gettime(Process::CLOCK_REALTIME, :nanosecond),
+-      }
+-
+-      caller_location = caller_locations(caller_depth, 1)&.first
+-
+-      if caller_location
+-        source_location = {
+-          filepath: caller_location.path,
+-          lineno: caller_location.lineno,
+-          label: caller_location.label,
+-        }.freeze
+-        event[:source_location] = source_location
+-      end
+-
+-      event.freeze
+-
+-      subscribers.each do |subscriber|
+-        subscriber.emit(event)
+-      rescue => subscriber_error
+-        if raise_on_error?
+-          raise
+-        else
+-          ActiveSupport.error_reporter.report(subscriber_error, handled: true)
+-        end
+-      end
++    # Like #notify, but the block builds the payload, and is only called when
++    # some subscriber consumes the event.
++    def notify_lazily(name, caller_depth, filter_payload) # :nodoc:
++      name = resolve_name(name)
++      subscribers = consuming_subscribers(name) or return
+ 
+-      nil
++      payload = resolve_payload(name, yield, filter_payload, {})
++      emit_to(subscribers, name, payload, caller_depth + 1)
+     end
+ 
+     # Temporarily enables debug mode for the duration of the block.
+@@ -666,6 +632,60 @@ def subscriber_consumes?(subscriber, name)
+         true
+       end
+ 
++      # The subscribers whose filter accepts the event, or nil when none of
++      # them would consume it.
++      def consuming_subscribers(name)
++        event = { name: name }
++        subscribers = nil
++        consumed = false
++
++        @subscribers.each do |subscriber_entry|
++          filter = subscriber_entry[:filter]
++          next if filter && !filter.call(event)
++
++          subscriber = subscriber_entry[:subscriber]
++          (subscribers ||= []) << subscriber
++          consumed ||= subscriber_consumes?(subscriber, name)
++        end
++
++        subscribers if consumed
++      end
++
++      def emit_to(subscribers, name, payload, caller_depth)
++        event = {
++          name: name,
++          payload: payload,
++          tags: TagStack.tags,
++          context: context_store.context,
++          timestamp: Process.clock_gettime(Process::CLOCK_REALTIME, :nanosecond),
++        }
++
++        caller_location = caller_locations(caller_depth, 1)&.first
++
++        if caller_location
++          source_location = {
++            filepath: caller_location.path,
++            lineno: caller_location.lineno,
++            label: caller_location.label,
++          }.freeze
++          event[:source_location] = source_location
++        end
++
++        event.freeze
++
++        subscribers.each do |subscriber|
++          subscriber.emit(event)
++        rescue => subscriber_error
++          if raise_on_error?
++            raise
++          else
++            ActiveSupport.error_reporter.report(subscriber_error, handled: true)
++          end
++        end
++
++        nil
++      end
++
+       def filter_parameters
+         self.class.filter_parameters || ActiveSupport.filter_parameters
+       end
+diff --git a/activesupport/lib/active_support/structured_event_subscriber.rb b/activesupport/lib/active_support/structured_event_subscriber.rb
+index b757704239..2dc04cef7e 100644
+--- a/activesupport/lib/active_support/structured_event_subscriber.rb
++++ b/activesupport/lib/active_support/structured_event_subscriber.rb
+@@ -101,6 +101,15 @@ def call(event)
+     end
+ 
+     private
++      # Like #emit_event, but the block builds the payload, and is only called
++      # when some event reporter subscriber consumes the event. Takes no
++      # keyword splat, which would allocate a Hash for every event.
++      def emit_event_lazily(name, caller_depth: 1, &)
++        ActiveSupport.event_reporter.notify_lazily(name, caller_depth + 1, false, &)
++      rescue => e
++        handle_event_error(name, e)
++      end
++
+       def handle_event_error(name, error)
+         ActiveSupport.error_reporter.report(error, source: name)
+       end
+diff --git a/activesupport/test/event_reporter_test.rb b/activesupport/test/event_reporter_test.rb
+index 4835d39c8f..6e9e4f774a 100644
+--- a/activesupport/test/event_reporter_test.rb
++++ b/activesupport/test/event_reporter_test.rb
+@@ -79,6 +79,16 @@ def consumes?(name)
+       assert_empty silenced.events
+     end
+ 
++    test "notify_lazily builds the payload only when a subscriber consumes the event" do
++      calls = 0
++      EventReporter.new(SilencedSubscriber.new, raise_on_error: true).notify_lazily("some.event", 1, true) { calls += 1; { id: 1 } }
++      assert_equal 0, calls
++
++      @reporter.notify_lazily("some.event", 1, true) { calls += 1; { "id" => 1 } }
++      assert_equal 1, calls
++      assert_equal({ id: 1 }, @subscriber.events.last[:payload])
++    end
++
+     test "notify emits to every matching subscriber when at least one consumes the event" do
+       silenced = SilencedSubscriber.new
+       reporter = EventReporter.new(silenced, @subscriber, raise_on_error: true)
+diff --git a/railties/lib/rails/structured_event_subscriber.rb b/railties/lib/rails/structured_event_subscriber.rb
+index 9b62ed6e6e..98ac880a99 100644
+--- a/railties/lib/rails/structured_event_subscriber.rb
++++ b/railties/lib/rails/structured_event_subscriber.rb
+@@ -5,12 +5,14 @@
+ module Rails
+   class StructuredEventSubscriber < ActiveSupport::StructuredEventSubscriber # :nodoc:
+     def deprecation(event)
+-      emit_event("rails.deprecation",
+-        message: event.payload[:message],
+-        callstack: event.payload[:callstack],
+-        gem_name: event.payload[:gem_name],
+-        deprecation_horizon: event.payload[:deprecation_horizon],
+-      )
++      emit_event_lazily("rails.deprecation") do
++        {
++          message: event.payload[:message],
++          callstack: event.payload[:callstack],
++          gem_name: event.payload[:gem_name],
++          deprecation_horizon: event.payload[:deprecation_horizon],
++        }
++      end
+     end
+   end
+ end
