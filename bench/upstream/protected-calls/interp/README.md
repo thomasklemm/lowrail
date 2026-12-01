@@ -37,3 +37,11 @@ passed the check ([gc_reuse.rb](gc_reuse.rb), the reviewer's repro: ba1e6a0290 3
 3/3 NoMethodError). [fixed-4876416b0e.tsv](fixed-4876416b0e.tsv): master twice (A/A) and the fixed build, all shapes
 and the slowest inputs, plus YJIT and ZJIT on the fixed build. Probe identical in all three modes, ractor.rb
 identical, targeted test-all 1,225 tests 0 failures, btest 2,150 PASS.
+
+**Head a3a8cd32b5** (after thermos-opus): the miss path runs only the kind_of check and updates the remembered caller
+class with `RB_OBJ_WRITE`; nothing is kept under Ruby::Box; protected `attr_writer` keeps its fast path.
+[a3a8cd32b5.tsv](a3a8cd32b5.tsv): master, candidate, master (A/A) in the interpreter and ZJIT, every shape including
+`aset_*` (attr_writer) and the alternating-caller shapes; every protected shape is at or below master (three rotating
+callers 791 → 711 interpreted, 650 → 572 ZJIT). The reviewers' scripts are in [review-probes/](review-probes/)
+(probe2.rb, box.rb with `RUBY_BOX=1`, gc_reuse3.rb): identical to master. Targeted test-all with test_box and
+test_settracefunc 1,416 tests 0 failures, btest PASS, ruby/spec 6,491 examples 0 failures.

@@ -8,6 +8,12 @@ class Pt
   alias_method :ivar_pub, :x
   alias_method :ivar_prot, :x
   protected :ivar_prot
+  attr_writer :w
+  alias_method :aset_pub=, :w=
+  alias_method :aset_prot=, :w=
+  protected :aset_prot=
+  def s_aset_pub(o) = (o.aset_pub = 1)
+  def s_aset_prot(o) = (o.aset_prot = 1)
   def s_empty(o) = o
   def s_iseq_pub(o) = o.iseq_pub
   def s_iseq_prot(o) = o.iseq_prot
@@ -33,6 +39,8 @@ h3 = [HA.new, HB.new, HC.new]
 m = :"s_#{shape}"
 body = case m
   when :s_empty then ->(k) { i = 0; while i < k; r.s_empty(r); i += 1; end }
+  when :s_aset_pub then ->(k) { i = 0; while i < k; r.s_aset_pub(r); i += 1; end }
+  when :s_aset_prot then ->(k) { i = 0; while i < k; r.s_aset_prot(r); i += 1; end }
   when :s_iseq_pub then ->(k) { i = 0; while i < k; r.s_iseq_pub(r); i += 1; end }
   when :s_iseq_prot then ->(k) { i = 0; while i < k; r.s_iseq_prot(r); i += 1; end }
   when :s_ivar_pub then ->(k) { i = 0; while i < k; r.s_ivar_pub(r); i += 1; end }
