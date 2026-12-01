@@ -1,0 +1,21 @@
+{
+  "rounds": 20,
+  "windows": 30,
+  "requests": 400,
+  "flags": "--zjit",
+  "server_core": 6,
+  "client_core": 8,
+  "warm": 20000,
+  "paths": "/items/42,/items/42?page=2&per_page=20",
+  "out": "/home/user/workspace/repo/bench/upstream/rf4_params/puma-zjit",
+  "ruby": "/home/user/rubies/master-0d399335b7/bin/ruby",
+  "app": "/home/user/w/rf4/floorapp",
+  "variants": "rails,rails-pfmemo,rails-nopost",
+  "labels": [
+    "rails",
+    "rails-pfmemo",
+    "rails-nopost",
+    "rails#2"
+  ],
+  "argv": []
+}

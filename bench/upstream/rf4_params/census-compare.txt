@@ -1,0 +1,20 @@
+== rf4base2 vs rf4base
+blog-interpreter               workloads 10 median  +0.01% min  -0.14% max  +0.10%
+react-starter-kit-interpreter  workloads  8 median  +0.02% min  -0.81% max  +0.16%
+redprints-cfp-interpreter      workloads  8 median  +0.13% min  -0.17% max  +0.31%
+ALL interpreter workloads  26 median  +0.02% |d| p90  0.31% lower by >= 1%:   0 higher by >= 1%:   0
+== rf4tail vs rf4base
+blog-interpreter               workloads 10 median  +0.06% min  -0.15% max  +0.37%
+react-starter-kit-interpreter  workloads  8 median  +0.05% min  -0.77% max  +0.24%
+redprints-cfp-interpreter      workloads  8 median  +0.14% min  -0.23% max  +2.15%
+ALL interpreter workloads  26 median  +0.06% |d| p90  0.37% lower by >= 1%:   0 higher by >= 1%:   1
+== rf4memo vs rf4base
+blog-interpreter               workloads 10 median  -0.26% min  -0.59% max  +0.03%
+react-starter-kit-interpreter  workloads  8 median  -0.15% min  -0.92% max  -0.01%
+redprints-cfp-interpreter      workloads  8 median  -0.06% min  -0.72% max  +2.15%
+ALL interpreter workloads  26 median  -0.25% |d| p90  0.72% lower by >= 1%:   0 higher by >= 1%:   1
+== rf4nopost vs rf4base
+blog-interpreter               workloads 10 median  +0.03% min  -0.30% max  +0.22%
+react-starter-kit-interpreter  workloads  8 median  -0.06% min  -0.25% max  +0.42%
+redprints-cfp-interpreter      workloads  8 median  +0.04% min  -1.40% max  +2.23%
+ALL interpreter workloads  26 median  +0.02% |d| p90  0.46% lower by >= 1%:   1 higher by >= 1%:   1

@@ -47,7 +47,8 @@ control = {
 }.freeze
 rails = Rails.application
 app = ->(env) { (c = control[env["PATH_INFO"]]) ? c.call : rails.call(env) }
-server = Puma::Server.new(app, nil, min_threads: 1, max_threads: 1)
+# Puma closes a keep-alive connection after max_keep_alive (999) requests; the client keeps one for the process.
+server = Puma::Server.new(app, nil, min_threads: 1, max_threads: 1, max_keep_alive: Float::INFINITY)
 server.add_tcp_listener("127.0.0.1", 0)
 server.run
 File.write(ENV.fetch("RF4_PORT_FILE"), JSON.generate(port: server.connected_ports.first, pid: Process.pid,

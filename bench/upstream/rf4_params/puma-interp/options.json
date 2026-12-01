@@ -1,0 +1,21 @@
+{
+  "rounds": 20,
+  "windows": 30,
+  "requests": 400,
+  "flags": "",
+  "server_core": 2,
+  "client_core": 4,
+  "warm": 4000,
+  "paths": "/items/42,/items/42?page=2&per_page=20",
+  "out": "/home/user/workspace/repo/bench/upstream/rf4_params/puma-interp",
+  "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+  "app": "/home/user/w/rf4/floorapp",
+  "variants": "rails,rails-pfmemo,rails-nopost",
+  "labels": [
+    "rails",
+    "rails-pfmemo",
+    "rails-nopost",
+    "rails#2"
+  ],
+  "argv": []
+}

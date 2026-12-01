@@ -79,6 +79,8 @@ def run_process(opt, app, variant, label, round, out, paths)
   client = Client.new(info.fetch("port"))
   bodies = paths.to_h { |p| [p, client.get(p)] }
   opt[:warm].times { |i| client.get(paths[i % paths.size]) }
+  # The control paths run once per window; past a JIT's call threshold they compiled inside timed windows.
+  100.times { client.get("/__begin"); client.get("/__end") }
   warm = []
   if opt[:flags].match?(/jit/)
     flat = 0

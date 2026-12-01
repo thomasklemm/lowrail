@@ -22,6 +22,13 @@ for v in pfmemo nopost; do
   git -C "$w/rails-$v" -c user.name="Thomas Klemm" -c user.email=github@tklemm.eu commit -qam "Upper bound: $v"
   git -C "$w/rails-$v" rev-parse HEAD > "$w/rails-$v.sha"
 done
+# For script/census: Bundler clones a git source in full, which the blob-less clone cannot serve.
+if [ ! -d "$w/rails-census.git" ]; then
+  git init -q --bare "$w/rails-census.git"
+  git -C "$w/rails-census.git" fetch -q --depth 1 https://github.com/rails/rails "$RAILS_SHA"
+  git -C "$w/rails-census.git" update-ref refs/heads/base "$RAILS_SHA"
+fi
+for v in pfmemo nopost; do git -C "$w/rails" push -q -f "$w/rails-census.git" "$(cat "$w/rails-$v.sha"):refs/heads/$v"; done
 mkdir -p "$w/gen" && cd "$w/gen"
 printf 'source "https://rubygems.org"\ngem "rails", path: "%s"\n' "$w/rails" > Gemfile
 mise exec ruby@4.0.10 -- bundle install --quiet
