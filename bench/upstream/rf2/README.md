@@ -1,11 +1,15 @@
-# RF2: one subscriber walk per logged structured event (2026-12-01): dropped
+# RF2: one subscriber walk per logged structured event (2026-12-01)
+
+**Reopened for weighing** (coordinator, 2026-12-01): shapes without the extra objects are in
+[shapes-triage](shapes-triage/README.md); the full run (4.0.10 and ZJIT Callgrind, census with logging as generated
+and at `:fatal`, ZJIT wall) measures L and H2 against main. The drop below was the first decision, on 0e133c23c1.
 
 Lead from [the request floor](../../../docs/upstream/rails-request-floor-2026-11-30.md#candidates): on a logged
 event, Action Controller's structured event handlers call `EventReporter#emitting?`, which walks the subscribers
 (every filter proc, `consumes?` until one consumes), and `EventReporter#notify` then walks them again. Queue item
 [RF2](../pr-queue/items/RF2.md), state `held`.
 
-## Decision: dropped, parked idea
+## First decision on 0e133c23c1: dropped, parked idea (superseded by the weighing above)
 
 The one-walk change works and is exact for every caller the framework has, and it removes about 4% of the
 instructions of a minimal logged request (Ruby 4.0.9: −4.2% interpreter, −3.8% YJIT, A/A ≤ 0.12%). But to walk once, the payload

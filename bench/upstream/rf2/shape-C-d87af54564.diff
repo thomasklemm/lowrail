@@ -1,0 +1,281 @@
+diff --git a/actionpack/lib/action_controller/structured_event_subscriber.rb b/actionpack/lib/action_controller/structured_event_subscriber.rb
+index 1a263aab3b..e0302d4848 100644
+--- a/actionpack/lib/action_controller/structured_event_subscriber.rb
++++ b/actionpack/lib/action_controller/structured_event_subscriber.rb
+@@ -7,43 +7,43 @@ class StructuredEventSubscriber < ActiveSupport::StructuredEventSubscriber # :no
+     class_attribute :_rescue_from_event_backtrace, instance_accessor: false, default: nil # :nodoc:
+ 
+     def start_processing(event)
+-      return unless emitting?("action_controller.request_started")
+-
+-      payload = event.payload
+-      params = {}
+-      payload[:params].each_pair do |k, v|
+-        params[k] = v unless INTERNAL_PARAMS.include?(k)
++      emit_event_lazily("action_controller.request_started") do
++        payload = event.payload
++        params = {}
++        payload[:params].each_pair do |k, v|
++          params[k] = v unless INTERNAL_PARAMS.include?(k)
++        end
++        format = payload[:format]
++        format = format.name.upcase if format.is_a?(Symbol)
++        format = "*/*" if format.nil?
++
++        {
++          controller: payload[:controller],
++          action: payload[:action],
++          format:,
++          params:,
++        }
+       end
+-      format = payload[:format]
+-      format = format.name.upcase if format.is_a?(Symbol)
+-      format = "*/*" if format.nil?
+-
+-      emit_event("action_controller.request_started",
+-        controller: payload[:controller],
+-        action: payload[:action],
+-        format:,
+-        params:,
+-      )
+     end
+ 
+     def process_action(event)
+-      return unless emitting?("action_controller.request_completed")
+-
+-      payload = event.payload
+-      status = payload[:status]
+-
+-      if status.nil? && (exception_class_name = payload[:exception]&.first)
+-        status = ActionDispatch::ExceptionWrapper.status_code_for_exception(exception_class_name)
++      emit_event_lazily("action_controller.request_completed") do
++        payload = event.payload
++        status = payload[:status]
++
++        if status.nil? && (exception_class_name = payload[:exception]&.first)
++          status = ActionDispatch::ExceptionWrapper.status_code_for_exception(exception_class_name)
++        end
++
++        {
++          controller: payload[:controller],
++          action: payload[:action],
++          status: status,
++          **additions_for(payload),
++          duration_ms: event.duration.round(2),
++          gc_time_ms: event.gc_time.round(1),
++        }.compact
+       end
+-
+-      emit_event("action_controller.request_completed", {
+-        controller: payload[:controller],
+-        action: payload[:action],
+-        status: status,
+-        **additions_for(payload),
+-        duration_ms: event.duration.round(2),
+-        gc_time_ms: event.gc_time.round(1),
+-      }.compact)
+     end
+ 
+     def halted_callback(event)
+@@ -139,15 +139,13 @@ def expire_fragment(event)
+ 
+     private
+       def fragment_cache(method_name, event)
+-        return unless emitting?("action_controller.fragment_cache")
+-
+-        key = ActiveSupport::Cache.expand_cache_key(event.payload[:key] || event.payload[:path])
+-
+-        emit_event("action_controller.fragment_cache",
+-          method: "#{method_name}",
+-          key: key,
+-          duration_ms: event.duration.round(1)
+-        )
++        emit_event_lazily("action_controller.fragment_cache") do
++          {
++            method: "#{method_name}",
++            key: ActiveSupport::Cache.expand_cache_key(event.payload[:key] || event.payload[:path]),
++            duration_ms: event.duration.round(1)
++          }
++        end
+       end
+ 
+       def additions_for(payload)
+diff --git a/activesupport/lib/active_support/event_reporter.rb b/activesupport/lib/active_support/event_reporter.rb
+index 79586b057d..3f41fa474e 100644
+--- a/activesupport/lib/active_support/event_reporter.rb
++++ b/activesupport/lib/active_support/event_reporter.rb
+@@ -442,57 +442,29 @@ def emitting?(name)
+     # * `:kwargs` - Additional payload data when using string/symbol event names.
+     def notify(name_or_object, payload = nil, caller_depth: 1, filter_payload: true, **kwargs)
+       name = resolve_name(name_or_object)
+-      event = { name: name }
+-
+-      subscribers = []
+-      consumed = false
+-      @subscribers.each do |subscriber_entry|
+-        filter = subscriber_entry[:filter]
+-        if !filter || filter.call(event)
+-          subscriber = subscriber_entry[:subscriber]
+-          subscribers << subscriber
+-          consumed ||= subscriber_consumes?(subscriber, name)
+-        end
+-      end
+ 
+       # Don't build the event when every subscriber would discard it anyway
+       # (e.g. log subscribers whose logger level silences this event).
+-      return unless consumed
++      subscribers = consuming_subscribers(name) or return
+ 
+       payload = resolve_payload(name_or_object, payload, filter_payload, kwargs)
++      emit_to(subscribers, name, payload, caller_depth + 1)
++    end
+ 
+-      event = {
+-        name: name,
+-        payload: payload,
+-        tags: TagStack.tags,
+-        context: context_store.context,
+-        timestamp: Process.clock_gettime(Process::CLOCK_REALTIME, :nanosecond),
+-      }
+-
+-      caller_location = caller_locations(caller_depth, 1)&.first
+-
+-      if caller_location
+-        source_location = {
+-          filepath: caller_location.path,
+-          lineno: caller_location.lineno,
+-          label: caller_location.label,
+-        }.freeze
+-        event[:source_location] = source_location
+-      end
+-
+-      event.freeze
++    # Like #notify, but the block builds the payload, and is only called when
++    # some subscriber consumes the event.
++    def notify_lazily(name, caller_depth, filter_payload) # :nodoc:
++      name = resolve_name(name)
++      return unless emitting?(name)
+ 
+-      subscribers.each do |subscriber|
+-        subscriber.emit(event)
+-      rescue => subscriber_error
+-        if raise_on_error?
+-          raise
+-        else
+-          ActiveSupport.error_reporter.report(subscriber_error, handled: true)
+-        end
++      event = { name: name }
++      subscribers = @subscribers.filter_map do |subscriber_entry|
++        filter = subscriber_entry[:filter]
++        subscriber_entry[:subscriber] if !filter || filter.call(event)
+       end
+ 
+-      nil
++      payload = resolve_payload(name, yield, filter_payload, {})
++      emit_to(subscribers, name, payload, caller_depth + 1)
+     end
+ 
+     # Temporarily enables debug mode for the duration of the block.
+@@ -666,6 +638,60 @@ def subscriber_consumes?(subscriber, name)
+         true
+       end
+ 
++      # The subscribers whose filter accepts the event, or nil when none of
++      # them would consume it.
++      def consuming_subscribers(name)
++        event = { name: name }
++        subscribers = nil
++        consumed = false
++
++        @subscribers.each do |subscriber_entry|
++          filter = subscriber_entry[:filter]
++          next if filter && !filter.call(event)
++
++          subscriber = subscriber_entry[:subscriber]
++          (subscribers ||= []) << subscriber
++          consumed ||= subscriber_consumes?(subscriber, name)
++        end
++
++        subscribers if consumed
++      end
++
++      def emit_to(subscribers, name, payload, caller_depth)
++        event = {
++          name: name,
++          payload: payload,
++          tags: TagStack.tags,
++          context: context_store.context,
++          timestamp: Process.clock_gettime(Process::CLOCK_REALTIME, :nanosecond),
++        }
++
++        caller_location = caller_locations(caller_depth, 1)&.first
++
++        if caller_location
++          source_location = {
++            filepath: caller_location.path,
++            lineno: caller_location.lineno,
++            label: caller_location.label,
++          }.freeze
++          event[:source_location] = source_location
++        end
++
++        event.freeze
++
++        subscribers.each do |subscriber|
++          subscriber.emit(event)
++        rescue => subscriber_error
++          if raise_on_error?
++            raise
++          else
++            ActiveSupport.error_reporter.report(subscriber_error, handled: true)
++          end
++        end
++
++        nil
++      end
++
+       def filter_parameters
+         self.class.filter_parameters || ActiveSupport.filter_parameters
+       end
+diff --git a/activesupport/lib/active_support/structured_event_subscriber.rb b/activesupport/lib/active_support/structured_event_subscriber.rb
+index b757704239..2dc04cef7e 100644
+--- a/activesupport/lib/active_support/structured_event_subscriber.rb
++++ b/activesupport/lib/active_support/structured_event_subscriber.rb
+@@ -101,6 +101,15 @@ def call(event)
+     end
+ 
+     private
++      # Like #emit_event, but the block builds the payload, and is only called
++      # when some event reporter subscriber consumes the event. Takes no
++      # keyword splat, which would allocate a Hash for every event.
++      def emit_event_lazily(name, caller_depth: 1, &)
++        ActiveSupport.event_reporter.notify_lazily(name, caller_depth + 1, false, &)
++      rescue => e
++        handle_event_error(name, e)
++      end
++
+       def handle_event_error(name, error)
+         ActiveSupport.error_reporter.report(error, source: name)
+       end
+diff --git a/activesupport/test/event_reporter_test.rb b/activesupport/test/event_reporter_test.rb
+index 4835d39c8f..6e9e4f774a 100644
+--- a/activesupport/test/event_reporter_test.rb
++++ b/activesupport/test/event_reporter_test.rb
+@@ -79,6 +79,16 @@ def consumes?(name)
+       assert_empty silenced.events
+     end
+ 
++    test "notify_lazily builds the payload only when a subscriber consumes the event" do
++      calls = 0
++      EventReporter.new(SilencedSubscriber.new, raise_on_error: true).notify_lazily("some.event", 1, true) { calls += 1; { id: 1 } }
++      assert_equal 0, calls
++
++      @reporter.notify_lazily("some.event", 1, true) { calls += 1; { "id" => 1 } }
++      assert_equal 1, calls
++      assert_equal({ id: 1 }, @subscriber.events.last[:payload])
++    end
++
+     test "notify emits to every matching subscriber when at least one consumes the event" do
+       silenced = SilencedSubscriber.new
+       reporter = EventReporter.new(silenced, @subscriber, raise_on_error: true)
