@@ -1,0 +1,6 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]
+Warming up --------------------------------------
+       GET /items/42   246.000 i/100ms
+Calculating -------------------------------------
+       GET /items/42      2.393k (± 7.5%) i/s  (417.97 μs/i) -     12.054k in   5.038210s
+jit GET /items/42	compiled_iseq_count=1377>1377 compiled_block_count=20831>20831 invalidation_count=360>360

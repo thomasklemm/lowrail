@@ -1,0 +1,330 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/pm3/pm3_body.rb",
+  "at": "2026-11-30T23:10:12Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-main",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "8b77cc819b9cae8474619b499094fe1fe0df9460",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/user/w/rails-pm3",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "117167e8498c3fedc3f579685ed316f983dc87a4",
+      "dirty": false
+    }
+  },
+  "objects": {},
+  "instructions": {},
+  "ips": {
+    "GET /items/42": {
+      "base": 2462.5,
+      "base1": 2468.0,
+      "base2": 2457.0,
+      "candidate": 2504.0,
+      "change": 0.01685279187817268,
+      "aa": 0.004467005076142132,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "r1 base",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20816,
+                20816
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r1 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20911,
+                20911
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r1 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20822,
+                20822
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r2 base",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20880,
+                20880
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r2 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20797,
+                20797
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r2 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20842,
+                20842
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r3 base",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20885,
+                20885
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r3 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20831,
+                20831
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r3 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20831,
+                20831
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r4 base",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20859,
+                20859
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r4 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20835,
+                20835
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r4 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20871,
+                20871
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r5 base",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20852,
+                20852
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r5 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20889,
+                20889
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          },
+          {
+            "window": "r5 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                1377,
+                1377
+              ],
+              "compiled_block_count": [
+                20843,
+                20843
+              ],
+              "invalidation_count": [
+                360,
+                360
+              ]
+            }
+          }
+        ]
+      },
+      "rounds": {
+        "base": [
+          2467.0,
+          2437.0,
+          2330.0,
+          2432.0,
+          2468.0
+        ],
+        "candidate": [
+          2504.0,
+          2345.0,
+          2393.0,
+          2461.0,
+          2478.0
+        ],
+        "base2": [
+          2378.0,
+          2218.0,
+          2457.0,
+          2360.0,
+          2402.0
+        ]
+      }
+    }
+  },
+  "wall": {}
+}

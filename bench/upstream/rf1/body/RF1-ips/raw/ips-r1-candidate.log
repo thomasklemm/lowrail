@@ -1,0 +1,12 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]
+Warming up --------------------------------------
+             GET /items/42, Accept: */*   275.000 i/100ms
+GET /items/42, Accept: application/json   273.000 i/100ms
+        LookupContext#formats = ["*/*"]    25.096k i/100ms
+Calculating -------------------------------------
+             GET /items/42, Accept: */*      2.669k (± 6.5%) i/s  (374.73 μs/i) -     13.475k in   5.049483s
+jit GET /items/42, Accept: */*	compiled_iseq_count=1320>1320 compiled_block_count=20190>20190 invalidation_count=359>359
+GET /items/42, Accept: application/json      2.609k (± 9.5%) i/s  (383.30 μs/i) -     13.104k in   5.022767s
+jit GET /items/42, Accept: application/json	compiled_iseq_count=1324>1324 compiled_block_count=20215>20215 invalidation_count=359>359
+        LookupContext#formats = ["*/*"]    258.958k (±13.9%) i/s    (3.86 μs/i) -      1.305M in   5.039406s
+jit LookupContext#formats = ["*/*"]	compiled_iseq_count=1324>1324 compiled_block_count=20217>20217 invalidation_count=359>359

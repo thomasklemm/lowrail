@@ -19,7 +19,7 @@ rank: 3
 risky: false
 state: built
 pr:
-note: "2026-11-30: built on main 8b77cc819b. Accepted boundary: when an app's custom default_formats contains a value absent from the current MIME registry, wildcard expansion uses it without validation, as nil and [] already do. This includes a valid custom subset made stale by later unregistration. Action Dispatch refreshes its registry-backed defaults only while default_formats still points to its tracked Array; it deliberately preserves custom lists. Array subclasses may observe an additional uniq! on the internal dup when */* is present; the caller's Array remains untouched. Head history: 50b186a64f (first build), f8620b2eaf (opus message), af2ad81e4c (validate_formats lists each invalid value once, since validation now runs before uniq!), bb3ef0c04e (thermos-sol: defaults read before validating, so lazy loading installs the MIME validator; isolated-process test), b7c28a0972 (thermos-sol's duplicate control measured bb3ef0c04e at +40.5% instructions for formats = [:html, :json] * 4, interpreter: requested formats are de-duplicated before validating again, as on main, and again after appending defaults; template.rb back to main)."
+note: "Timing (a1-size orb, 16 vCPU Intel Xeon @ 2.60GHz, core 2, nothing else running): body script rf1_ips.rb best of 5, main 242.9k / 250.3k (A/A 3%), branch 453.3k i/s (body/RF1-ips-body); ZJIT --wall 30 rounds GET */* −1.9% [−2.8, −1.2], A/A −0.5% [−1.4, +0.4], JIT-flat (body/RF1-wall-zjit); upstream-bench YJIT benchmark-ips on the whole request read −1.5% i/s with A/A 0.74% and the unchanged JSON control −0.9%: at 2.8k i/s ± 6.5% treated as ips noise, no YJIT time claim either way (body/RF1-ips). 2026-11-30: built on main 8b77cc819b. Accepted boundary: when an app's custom default_formats contains a value absent from the current MIME registry, wildcard expansion uses it without validation, as nil and [] already do. This includes a valid custom subset made stale by later unregistration. Action Dispatch refreshes its registry-backed defaults only while default_formats still points to its tracked Array; it deliberately preserves custom lists. Array subclasses may observe an additional uniq! on the internal dup when */* is present; the caller's Array remains untouched. Head history: 50b186a64f (first build), f8620b2eaf (opus message), af2ad81e4c (validate_formats lists each invalid value once, since validation now runs before uniq!), bb3ef0c04e (thermos-sol: defaults read before validating, so lazy loading installs the MIME validator; isolated-process test), b7c28a0972 (thermos-sol's duplicate control measured bb3ef0c04e at +40.5% instructions for formats = [:html, :json] * 4, interpreter: requested formats are de-duplicated before validating again, as on main, and again after appending defaults; template.rb back to main)."
 ownership: {date: 2026-11-30, checked: ["open PRs cross-referencing #35661","open PRs naming formats= that change actionview/lib/action_view/lookup_context.rb"], hits: ["names formats=, changes its file (22 open PRs name it): rails/rails#39476 (PR, open, tenderlove): Remove HTML fallback for JS requests"]}
 passes:
   - {reviewer: opus, orb: T-01a22e31-63e3-770e-a77e-5225b77ec4fe, head: "50b186a64fe3c7696ace01295a88708da1b9635b", date: 2026-11-30, verdict: changes, open: "code approved; commit message, body paragraphs 1-2 and impact replaced with its text verbatim (browsers pay it under strict_accept_header); amended to f8620b2eaf, same tree"}
@@ -28,6 +28,7 @@ passes:
   - {reviewer: opus, orb: T-01a22e31-63e3-770e-a77e-5225b77ec4fe, head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d", date: 2026-11-30, verdict: approve, open: "delta since 50b186a64f: uniq(uniq(a) + d) == uniq(a + d), error message as main, side-effect order of main restored; own edge differential identical to the approved 50b186a output; nit not applied (new test could drop locale:, variants:, handlers:)"}
   - {reviewer: thermos-sol, orb: T-01a22e31-5b50-779f-bf45-498a5838d1b5, head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d", date: 2026-11-30, verdict: approve, open: "code and unchanged body/commit text approved; template.rb equals main and tests equal bb3ef0c byte for byte; receipts checked (lazy 36/36, focused as bb3ef0c, probe 45 + 4 tracing, mutants, suites); performance gate and BENCH_TABLE pending the new-head runs"}
   - {reviewer: opus, orb: T-01a22e31-63e3-770e-a77e-5225b77ec4fe, head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d", date: 2026-11-30, verdict: changes, open: "BENCH_TABLE numbers confirmed; must-fix adopted verbatim: 'objects unchanged' cut (browser Accept +1 object from the pre-validation uniq!); record fixes: floor range −2.4% to −3.3%, A/A bound only for request rows, +1 object in note, provenance lines name the Rails trees"}
+  - {reviewer: astra, orb: T-01a22ea3-468f-7525-8c2b-e94e6a0cd208, head: "b7c28a0972fae82dc9b2cad791f10a413ed03c0d", date: 2026-11-30, verdict: approve, open: "3,702 result groups matched incl. lazy-load readers and 20 reloads; nonblocking boundaries: unsynchronized MIME registry mutation during assignment, Array subclasses redefining concat/all?; no universal subclass/concurrency equivalence claim; benchmark section with thermos-sol; receipts bench/upstream/rf1/astra"}
 ---
 
 # Validate only the requested formats when expanding */*
@@ -36,15 +37,31 @@ passes:
 
 Validate the caller's formats before adding the defaults. Action Dispatch keeps its own default list in sync with the MIME registry. As with `nil` and `[]`, expanding `*/*` now uses custom defaults without validating them; explicit formats are still checked, with the same error message.
 
-Callgrind instructions per call for an API action rendering JSON, Ruby 4.0.10 with YJIT:
+```ruby
+require "bundler/inline"
+gemfile do
+  source "https://rubygems.org"
+  gem "rails", path: ENV.fetch("RAILS")
+  gem "benchmark-ips"
+end
+require "action_controller"
+require "action_view"
+ActionView::Base
 
-| | main | this change |
-|---|---:|---:|
-| `GET /items/42`, `Accept: */*` | 989,374 | 966,276 (−2.3%) |
-| `GET /items/42`, `Accept: application/json` | 958,520 | 957,859 |
-| `lookup_context.formats = ["*/*"]` | 38,112 | 15,956 (−58%) |
+lookup_context = ActionView::LookupContext.new([])
+Benchmark.ips do |x|
+  x.report('formats = ["*/*"]') { lookup_context.formats = ["*/*"] }
+end
+```
 
-The same request with `Accept: */*` takes 1.9% fewer instructions without JIT, and 2.5% fewer with ZJIT on Ruby master.
+Ruby 4.0.10 with YJIT, best of 5:
+
+```
+main:         formats = ["*/*"]    250.313k (± 4.4%) i/s    (3.99 μs/i)
+this change:  formats = ["*/*"]    453.322k (± 6.1%) i/s    (2.21 μs/i)
+```
+
+A whole request to an API action with `Accept: */*` takes 1.9% less time with ZJIT on Ruby master and 2.3% fewer instructions with YJIT on Ruby 4.0.10.
 
 ## For Thomas
 

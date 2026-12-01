@@ -17,9 +17,10 @@ rank: 13
 risky: false
 state: built
 pr: 59674
-note: "Boundary (thermos-sol): one logger lookup instead of two, so a getter returning a different object (override or framework logger reassigned in between) and getter side effects on the skipped call differ. 2026-11-30 (Thomas via coordinator): reopen with better metrics; this replaces the earlier 'stays closed'. Rebased on main 8b77cc819b as 5e9d73deca: one test conflict with 632d2f4100 (log conditions), both tests kept; the lib change applies unchanged. Scope kept: the rest of the logged-request gate path is owned by open PRs (Rails::Rack::Logger and BroadcastLogger dispatch, the Started line), deliberate (event_methods' Ractor-local store) or unreachable from framework requests (ActiveSupport::LogSubscriber#silenced?); the EventReporter#emitting? double gate (RF2) is now unowned but needs a gate/notify redesign, its own item. Nothing from #58957 is used. Earlier: 2026-11-30 (Thomas): stays closed, decided on the logging-on evidence. 2026-11-30 (coordinator): not reopened. Logging-on evidence (docs/upstream/rails-request-floor-2026-11-30.md, RF7): log_level_satisfied? is 5% of a minimal request with logging at info but a census mean of 0.87% (0.34% at :fatal), it was closed once already, and the area sits next to linyiru's open #58957; put to Thomas with the recommendation not to reopen now. Earlier: parked idea: #59674 closed 2026-11-05 (Thomas), exact and reviewed but too small to move a whole request; not to be reopened as is. Branch kept"
+note: "Timing (16 vCPU Intel Xeon @ 2.60GHz, core 2, nothing else running): body script pm3_ips.rb best of 5, consumes? 1.581M (A/A 1.570M/1.581M) → 1.739M, emitting? 941.9k/933.5k → 1.005M (body/PM3-ips-body); upstream-bench YJIT ips whole request +1.7% i/s, A/A 0.45% (body/PM3-ips); ZJIT --wall 30 rounds: GET /ok +0.2% [−1.1, +1.8] JIT-flat, inside noise; /items/42 and the gate calls not JIT-flat, no claim (body/PM3-wall-zjit). The request-level claim is instructions only. Boundary (thermos-sol): one logger lookup instead of two, so a getter returning a different object (override or framework logger reassigned in between) and getter side effects on the skipped call differ. 2026-11-30 (Thomas via coordinator): reopen with better metrics; this replaces the earlier 'stays closed'. Rebased on main 8b77cc819b as 5e9d73deca: one test conflict with 632d2f4100 (log conditions), both tests kept; the lib change applies unchanged. Scope kept: the rest of the logged-request gate path is owned by open PRs (Rails::Rack::Logger and BroadcastLogger dispatch, the Started line), deliberate (event_methods' Ractor-local store) or unreachable from framework requests (ActiveSupport::LogSubscriber#silenced?); the EventReporter#emitting? double gate (RF2) is now unowned but needs a gate/notify redesign, its own item. Nothing from #58957 is used. Earlier: 2026-11-30 (Thomas): stays closed, decided on the logging-on evidence. 2026-11-30 (coordinator): not reopened. Logging-on evidence (docs/upstream/rails-request-floor-2026-11-30.md, RF7): log_level_satisfied? is 5% of a minimal request with logging at info but a census mean of 0.87% (0.34% at :fatal), it was closed once already, and the area sits next to linyiru's open #58957; put to Thomas with the recommendation not to reopen now. Earlier: parked idea: #59674 closed 2026-11-05 (Thomas), exact and reviewed but too small to move a whole request; not to be reopened as is. Branch kept"
 ownership: {date: 2026-11-30, checked: ["open PRs naming emit, consumes?, log_level_satisfied? that change activesupport/lib/active_support/event_reporter/log_subscriber.rb"], hits: ["names emit, changes its file (49 open PRs name it): rails/rails#59717 (PR, open, sampokuokkanen): Skip capturing source_location for subscribers that don't read it"]}
 passes:
+  - {reviewer: astra, orb: T-01a22ea3-3d5b-7209-9600-b96c24ac36fa, head: "117167e8498c3fedc3f579685ed316f983dc87a4", date: 2026-11-30, verdict: approve, open: "498-case differential, 12 differences all inside the omitted-lookup boundary (thread/reloader replacement, second-getter side effects); rafaelfranca criterion PASS; only Rails cited; 12 instruction cells recomputed; benchmark-ips/--wall replacement not covered (thermos-sol); receipts bench/upstream/pm3/astra"}
   - {reviewer: thermos-sol, orb: T-01a22e5c-d484-73d7-9038-c21c4a0f5706, head: "117167e8498c3fedc3f579685ed316f983dc87a4", date: 2026-11-30, verdict: changes, open: "benchmark delta: emitting? YJIT main 12,700 (adopted, same as opus); census beyond-A/A count corrected to 13 decreases + 1 increase (redprints-cfp GET home +1.35%; it was −1.88% in the discarded first pair), impact replaced verbatim; both approved without another round; raw-data verifier matched all cells, 48 JIT windows flat, 104 census logs"}
   - {reviewer: opus, orb: T-01a22e5c-de1a-7541-86bf-74b452c24114, head: "117167e8498c3fedc3f579685ed316f983dc87a4", date: 2026-11-30, verdict: changes, open: "tests, commit message and body prose approved; must-fix adopted verbatim: emitting? YJIT main cell 12,709 -> 12,700 (mean of both base runs); other cells, heading and ZJIT sentence confirmed; nit: per call vs per request"}
   - {reviewer: thermos-sol, orb: T-01a22e5c-d484-73d7-9038-c21c4a0f5706, head: "117167e8498c3fedc3f579685ed316f983dc87a4", date: 2026-11-30, verdict: approve, open: "code, tests, commit message and body paragraphs 1-2 approved; rafaelfranca criterion PASS by construction; own 45-case probe: 10 differences (8 condition-driven reassignment, 2 same-object getter side effects) inside the omitted-lookup boundary; boundary includes skipped getter side effects, not only different returned objects; BENCH_TABLE pending; optional wording nits not applied"}
@@ -41,16 +42,40 @@ passes:
 
 This passes the logger they already have to `log_level_satisfied?`, so the level check uses the logger from the nil check even if `logger` would return a different one on a second call, such as when the framework's logger is reassigned in between.
 
-Callgrind instructions per call in a new `rails new --api` app in production, with logging as generated, Ruby 4.0.10, objects unchanged:
+```ruby
+require "bundler/inline"
+gemfile do
+  source "https://rubygems.org"
+  gem "rails", path: ENV.fetch("RAILS")
+  gem "benchmark-ips"
+end
+require "action_controller/railtie"
 
-| | main | this change |
-|---|---:|---:|
-| `GET /items/42` (JSON), no JIT | 1,247,048 | 1,234,851 (−1.0%) |
-| `GET /items/42` (JSON), YJIT | 718,423 | 714,887 (−0.5%) |
-| `ActionController::LogSubscriber#consumes?`, YJIT | 7,797 | 7,239 (−7.2%) |
-| `EventReporter#emitting?`, YJIT | 12,700 | 12,136 (−4.4%) |
+class App < Rails::Application
+  config.load_defaults 8.1
+  config.eager_load = true
+  config.logger = ActiveSupport::Logger.new(File::NULL)
+  config.secret_key_base = "x" * 64
+end
+App.initialize!
 
-With ZJIT on Ruby master the request takes 0.4% fewer instructions.
+subscriber = ActiveSupport.event_reporter.subscribers.map { it[:subscriber] }.grep(ActionController::LogSubscriber).first
+Benchmark.ips do |x|
+  x.report("consumes?") { subscriber.consumes?("action_controller.request_completed") }
+  x.report("emitting?") { ActiveSupport.event_reporter.emitting?("action_controller.request_completed") }
+end
+```
+
+Ruby 4.0.10 with YJIT, best of 5:
+
+```
+main:         consumes?      1.581M (± 4.2%) i/s  (632.54 ns/i)
+              emitting?    941.921k (± 3.4%) i/s    (1.06 μs/i)
+this change:  consumes?      1.739M (± 2.9%) i/s  (575.21 ns/i)
+              emitting?      1.005M (± 4.8%) i/s  (995.08 ns/i)
+```
+
+In a new `rails new --api` app in production, with logging as generated, a JSON request takes 1.0% fewer instructions without JIT and 0.5% fewer with YJIT.
 
 ## For Thomas
 
