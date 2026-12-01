@@ -97,6 +97,7 @@ lead. Each bet's doc is the source of truth for its state.
 | R6 | relation delegators `...`, `default_scope` owner checks | [rails-r6-leads](upstream/rails-r6-leads.md) |
 | E2 | the 13 census configurations that fail on Ruby master install, via gem fixes | [gems-on-master](upstream/gems-on-master.md) |
 | P-TEST, P-DRV | framework share of whole app suites; database driver result path (planned) | [test-overhead](upstream/test-overhead.md) · [round 2](upstream/test-overhead-2.md) |
+| TD1 | real requests divided by time under ZJIT (Lobsters, Mastodon, Discourse): every frame over 1%, off-CPU and GVL wait under multi-threaded Puma | [request-time-division](upstream/request-time-division.md) |
 | FLK1 | rails/rails CI flakiness: exact fixes in one PR, one commit per cause | [rails-ci-flakiness](upstream/rails-ci-flakiness.md) |
 | done | Z2/Z11, Z13, Z1-2, Z (gap 3), P-MAP, QB1, DEF8, VM1 | [differential](upstream/zjit-app-differential.md) · [gap](upstream/zjit-yjit-gap.md) · [gap 2](upstream/zjit-gap-census-2.md) · [gap 3](upstream/zjit-gap-census-3.md) · [p-map](upstream/p-map.md) · [query-building](upstream/query-building.md) · [defaults](upstream/rails8-defaults.md) · [vm-share](upstream/vm-share.md) |
 
@@ -420,6 +421,12 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   interval excludes 0 (on E2's micro such a cohort resolved about 3–4%). Timed windows read no files and create no
   finalizable objects: GC-time finalization can make JIT code exit and lead to YJIT
   interpreter-entry compilation once the entry threshold is reached.
+* **Does it matter, before building** (Thomas, 2026-12-01, after PM3 and PCC1: large per-call wins, whole requests in
+  noise): an
+  item states, before any code, its saving per call (µs or Ir) and its estimated share of a realistic request in a
+  census app with database, views and rendering, from an existing profile or a time-division estimate. A small share
+  parks the item until something changes (Method R); the coordinator decides. A body's whole-request number says what
+  the measured action does (for example "a minimal JSON action, no database").
 
 ### Benchmark tables in the project's own format (Thomas, 2026-11-14)
 
