@@ -1,0 +1,9 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]
+Warming up --------------------------------------
+           consumes?   124.194k i/100ms
+           emitting?    83.968k i/100ms
+Calculating -------------------------------------
+           consumes?      1.433M (± 7.2%) i/s  (697.65 ns/i) -      7.203M in   5.025376s
+jit consumes?	compiled_iseq_count=822>822 compiled_block_count=14177>14177 invalidation_count=351>351
+           emitting?    858.024k (± 4.9%) i/s    (1.17 μs/i) -      4.366M in   5.088826s
+jit emitting?	compiled_iseq_count=826>826 compiled_block_count=14202>14202 invalidation_count=351>351

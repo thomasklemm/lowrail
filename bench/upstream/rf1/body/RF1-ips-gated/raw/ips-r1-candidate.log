@@ -1,0 +1,6 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [x86_64-linux]
+Warming up --------------------------------------
+   formats = ["*/*"]    26.589k i/100ms
+Calculating -------------------------------------
+   formats = ["*/*"]    268.109k (± 9.1%) i/s    (3.73 μs/i) -      1.356M in   5.057784s
+jit formats = ["*/*"]	compiled_iseq_count=452>452 compiled_block_count=7526>7526 invalidation_count=215>215
