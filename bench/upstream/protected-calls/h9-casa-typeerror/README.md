@@ -84,3 +84,7 @@ The port shows the same: `v132:HashExact = NewHash v129: v22`, then `SendDirect 
 forwardable. It makes the minimal script, its variants and `repro.rb` pass. It only confirms the mechanism, and it is
 not a proposed fix: no ZJIT test suite was run with it, and whether non-forwardable zsuper targets stay specialized
 wasn't checked.
+
+## Posted
+
+2026-12-01, Thomas approved: [comment-draft.md](comment-draft.md) as a commit comment on k0kubun/ruby c95320d3fa, https://github.com/k0kubun/ruby/commit/c95320d3facbcd732cec3643acabf2025c0d1f58#commitcomment-212637036 (review: thermos-sol T-01a230f9-8e84-73ee-a624-29b1c54d0664, ready with fixes, all applied).
