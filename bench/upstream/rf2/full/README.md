@@ -160,6 +160,11 @@ The YJIT cohort failed the JIT-flat gate: one YJIT block compiled inside a timed
 rule it is no claim although both intervals exclude 0 and the A/A passes. A rerun with a longer warm-up
 (`--warmup 3000`) would likely make it flat; not run here.
 
+The YJIT cohort was rerun with `--warmup 3000`, logging as generated and at `:fatal`
+([wall-yjit-w3000](wall-yjit-w3000/README.md)): generated −3.5% and −3.2%, `:fatal` −0.4% and −0.6% with intervals
+containing 0, and again not JIT-flat (a block compiles in a timed window in 14–21 of 90 processes on both sides), so
+no claim.
+
 ## Not done, or done differently
 
 * **U on the floor app**: not run (same code as L there, per the coordinator).
