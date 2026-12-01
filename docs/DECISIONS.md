@@ -473,7 +473,7 @@ enter the queue at `built`; an item is `reviewed` only when the floor below appr
 
 * **One model review, then Thomas** (Thomas, 2026-12-01): the coordinator picks the one reviewer that fits the item,
   recorded under its name. Default `thermos-sol` (`thermos` in its own GPT-6.1 Sol thread, `openai/gpt-6.1-sol`,
-  effort `xhigh`: correctness, exactness probe, maintainability, and the body, comments and commit message sentence by
+  effort `high`: correctness, exactness probe, maintainability, and the body, comments and commit message sentence by
   sentence). `opus` or `thermos-opus` where OpenAI's checks stop a review, for crash and memory-safety fixes, for our
   own safety guards, and for anything a Sonnet thread produced. Astra (`openai/gpt-6-astra`) or `fable` only where the
   coordinator wants an adversarial or special pass instead. Diffs over 200 changed lines (or several files, or a new
@@ -502,7 +502,7 @@ Beyond the floor:
 * **Active Record adapter or schema changes run `script/min-versions` before review** (2026-11-25): their tests on the oldest supported SQLite (and a middle
   one), PostgreSQL, MySQL and Ruby, base versus head ([usage](upstream/ar-adapter-suite.md#oldest-supported-versions-2026-11-25)).
 
-Models (Thomas, 2026-11-17 to 11-25): Sol is GPT-6.1 Sol, not 6.2, always `xhigh`; Astra is GPT-6 Astra. Build and
+Models (Thomas, 2026-11-17 to 11-25): Sol is GPT-6.1 Sol, not 6.2, at `high` (Thomas, 2026-12-01; was `xhigh`); Astra is GPT-6 Astra. Build and
 review threads run as plain Opus 5.5 (`anthropic/claude-opus-5-5`), not Claude Code external agents (same model on the
 linked subscription), at `high` for reviews, exactness work and hard builds, `medium` for record updates, reruns and
 small follow-ups. Fable is `anthropic/claude-fable-5-2`, with its own quota: hard investigations and special reviews.
