@@ -1,0 +1,16 @@
+Make OrderedOptions#_get public
+
+InheritableOptions' default proc reads a missing key from its parent with
+@parent._get(k). Because _get was protected, each of these calls checked
+that the caller is an OrderedOptions first, which is about a third of
+the cost of the call without a JIT.
+
+Controller and view config can fall through three or four levels on an
+inherited read. Pages that render forms or build asset paths make many
+such reads, mostly of the CSRF settings, asset_host and relative_url_root.
+
+Reads through [], dig, fetch and the accessors return the same values.
+External calls to _get now reach Hash#[] instead of reading the :_get
+key through method_missing. Visibility introspection reports _get as
+public rather than protected. _get is marked :nodoc:, so the API docs
+no longer list it.
