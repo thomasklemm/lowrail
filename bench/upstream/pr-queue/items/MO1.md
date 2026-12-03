@@ -31,7 +31,7 @@ passes:
   - {reviewer: opus, orb: T-01a19978-214a-7547-8319-0117b72a0dc7, head: "a3134958dc38c52d9c498a09d9bcd269184ee1dd", date: 2026-12-01, verdict: changes, open: "reply to floehopper (no Ractors needed): passes on both backed by ruby409-mocha-repro.log; posted https://github.com/freerange/mocha/pull/809#issuecomment-7308944410"}
   - {reviewer: thomas, head: "a3134958dc38c52d9c498a09d9bcd269184ee1dd", date: 2026-12-01, verdict: approve, open: "reply posted"}
   - {reviewer: opus, orb: T-01a19978-214a-7547-8319-0117b72a0dc7, head: "288f24aa1fa253b5dd633510502f7315eb5c8c04", date: 2026-12-01, verdict: nits, open: "floehopper review 6132336328: mocks of shareable objects moved into the Mockery, one mock_impersonating call per path, comment moved to the commit message plus a frozen-shareable unit test (fails on main with FrozenError). Nits adopted: dead assertion dropped, commit sentence shortened. Accepted: nested Mockeries no longer see an outer ENV stub (only mocha own acceptance tests nest). rake test green on 4.0.7 and master afadaed84c, rubocop clean"}
-  - {reviewer: thomas, head: "288f24aa1fa253b5dd633510502f7315eb5c8c04", date: 2026-12-01, verdict: approve, open: "asked to improve per the maintainer review; pushed"}
+  - {reviewer: thomas, head: "288f24aa1fa253b5dd633510502f7315eb5c8c04", date: 2026-12-01, verdict: approve, open: "asked to improve per the maintainer review; pushed. 2026-12-03 approved the reply, posted https://github.com/freerange/mocha/pull/809#issuecomment-7380528922"}
 ---
 
 # Keep mocks of shareable objects such as ENV out of instance variables
