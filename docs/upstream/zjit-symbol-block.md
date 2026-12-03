@@ -2159,3 +2159,7 @@ Thomas's OK. The token has the `workflow` scope, so master's workflow changes do
 > Rebased onto master. Thanks for the repro and the fix: b0e9e5e982 applies your change, so `non_root_box_created()`
 > is also true whenever `Ruby::Box` is enabled, and adds your example to `test_zjit_cli.rb`, where it fails without
 > the change.
+
+**Pushed and replied (2026-12-03, Thomas OK).** `b0e9e5e982` force-pushed with `--no-verify` and a lease on
+`7b03404bd7`; the PR head is `b0e9e5e982`, mergeable (state blocked on reviews/CI). The reply above was posted
+unchanged: [issuecomment-7380554790](https://github.com/ruby/ruby/pull/19912#issuecomment-7380554790).
