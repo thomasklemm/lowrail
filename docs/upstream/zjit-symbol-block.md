@@ -2100,3 +2100,62 @@ is already approved):
 
 > No, it grows to 160 bytes: `IseqPayload` had no padding left after its `bool`s and the `Option<bool>`, so the new
 > `bool` adds a word. I'll pack it with the other flags so the payload stays at 152 bytes.
+
+## Round 6: rebase and k0kubun's `RUBY_BOX=1` bug (2026-12-03)
+
+k0kubun ([issuecomment-7363087961](https://github.com/ruby/ruby/pull/19912#issuecomment-7363087961)) asked for a
+rebase (the PR conflicted with master) and reported that with `RUBY_BOX=1`, `class Symbol; def to_proc = proc { |x|
+x + 10 }; end` plus `1.times { |j| result = [j].map(&:succ) }` in a loop gives `[1]` under ZJIT with the PR instead of
+`[10]`. Cause (his): master now inlines the block into `Integer#times`, builtin code in the root box, so the
+compile-time `Symbol#to_proc` lookup sees the root box's basic method while the send runs in the main box;
+`non_root_box_created()` only became true in `rb_zjit_invalidate_root_box`, which returns early before ZJIT is
+enabled, and the main box is created before `rb_zjit_init`.
+
+**Head `b0e9e5e98250226197c2efd25d04b896341ffaef`** on master `99572cefa2`, orb
+T-01a23ac0-3d97-7336-96c9-c89800510ab7. Not pushed; the PR branch is still `7b03404bd7`.
+
+* `6170e8d7a4` ZJIT (Rafael author, Thomas co-author and committer, author date kept). Conflicts were adjacent lines
+  only: master changed `rb_vm_once_done_value` to take `VALUE once_storage` (zjit.c, bindings) and replaced the IC
+  offset constants with `IVAR_CACHE_INIT` (cruby.rs). range-diff shows only that context.
+* `3ca7ea1ec8` tests (Thomas), range-diff `=`.
+* `b0e9e5e982` fix (Thomas, no trailers, +26 −1): his suggestion verbatim. `non_root_box_created()` also returns
+  `rb_zjit_box_enabled_p()`, a new zjit.c wrapper of `rb_box_available()`; bindgen allowlist entry and regenerated
+  binding (bindgen needs `rustfmt`); CLI test `test_send_symbol_block_arg_in_main_box_with_redefined_to_proc`
+  (his program, 4 iterations, threshold 2, one profile). The test needs the `while` loop; `4.times { 1.times … }`
+  does not trigger the bug.
+
+**Evidence** (dev builds `--enable-zjit=dev`, 2-vCPU orb; files in
+[round6](../../bench/upstream/zs1/round6/), bundle `zs1-6.bundle` sha256
+`ba714f3ae8143cd8dc9e9e5a8715c46ba1ed28e5249bfe820e97852f71af5553`):
+
+* Repro before the fix (`prefix-matrix.txt`): `[1]` with `RUBY_BOX=1 --zjit` at default, threshold 1 and 2; `[10]`
+  in the interpreter and without `RUBY_BOX`. After the fix (`repro-matrix-final.txt`): master and head `[10]` in all
+  24 runs (no env and `RUBY_BOX=1`; interpreter, default, thresholds 1, 2, 5, 30).
+* The new test fails without the invariants.rs change (`["[1]"]` expected `["[10]"]`) and passes with it.
+* `make zjit-test` 2085/2086, 15 skipped; the failure is `test_profile_frames_during_direct_jit_to_jit_entry`
+  (SIGABRT), which also aborts in master's full run (2067/2068) and passes alone on both.
+* `test_zjit_cli.rb` 35 tests, 7908 assertions, 0 failures. btest `--zjit-call-threshold=1` and `=2` 2150/2150 each.
+  `RUBY_BOX=1` btest threshold 1: 3/2144 fail on head and master alike (test_ractor.rb:2272, test_yjit.rb:527,
+  test_yjit.rb:4921).
+* railsbench (ruby-bench `43d41e2`, Rails 8.1.4.1, dev builds, 10+5 iterations, `--zjit-stats`; master, master again,
+  head; `stats_diff.rb`): `send_block_arg_not_nil` 1,830,880 → 1,650,795, `one_or_more_complex_arg_pass` 1,600,998 →
+  1,448,079, `rb_vm_send` 3,550,760 → 3,217,756; master A/A identical on these counters, `compiled_iseq_count` 2,748
+  on all three. The reduction holds (about 10% of each counter, as on `7b03404bd7`). Counts, not time.
+
+**Review.** Opus subagent on `7cf7168a21`: approve with nits. `ruby_box_enabled` is set by `Init_enable_box` before
+`rb_zjit_init` and never changes, so boxes created before `RubyVM::ZJIT.enable` are covered; without `RUBY_BOX` no box
+can exist, so the compile-time lookups run in the send's box. On master `assume_root_box` has no caller, so only the
+PR's branch changes behaviour. The `RootBoxOnly` patch point can no longer fire; kept, since it states the dependency.
+Nit taken: import `rb_zjit_box_enabled_p` in the existing `use crate::cruby` line (amended to `b0e9e5e982`); nit not
+taken: the doc comment, which stays true. Confirm on `b0e9e5e982`: approve.
+
+**Push.** The fork pre-push hook refuses the rebased `6170e8d7a4` (Rafael is its author and the new SHA is on no
+remote), as the hook is meant to for foreign commits it hasn't seen; pushing needs `--no-verify` for that reason, with
+Thomas's OK. The token has the `workflow` scope, so master's workflow changes don't block it. Push with a lease on
+`7b03404bd7`.
+
+**Reply draft** (on the PR, after the push):
+
+> Rebased onto master. Thanks for the repro and the fix: b0e9e5e982 applies your change, so `non_root_box_created()`
+> is also true whenever `Ruby::Box` is enabled, and adds your example to `test_zjit_cli.rb`, where it fails without
+> the change.

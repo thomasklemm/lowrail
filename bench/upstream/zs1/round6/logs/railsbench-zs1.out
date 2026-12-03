@@ -1,0 +1,25 @@
+ruby 4.1.0dev (2026-12-03T07:37:39Z zs1 b0e9e5e982) +ZJIT dev +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+Command: ruby bin/rails db:migrate db:seed
+Using 100 posts in the database
+itr:   time
+ #1: 4325ms
+ #2: 2832ms
+ #3: 2900ms
+ #4: 2742ms
+ #5: 2797ms
+ #6: 2780ms
+ #7: 2865ms
+ #8: 2736ms
+ #9: 2740ms
+#10: 2700ms
+#11: 2816ms
+#12: 2791ms
+#13: 2718ms
+#14: 2700ms
+#15: 2741ms
+RSS: 124.7MiB
+RSS sampled (n=5): median 124.4MiB ± 0.1MiB (MAD), range [124.4, 124.6]MiB
+Writing file /home/user/src/ruby-bench/data/results-ruby-4.1.0-2026-12-03-074555.json
+Average of last 5, non-warmup iters: 2753ms

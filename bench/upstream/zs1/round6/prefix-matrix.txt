@@ -1,0 +1,10 @@
+# Rebased head 3ca7ea1ec8 before the fix, ~/build/zs1/miniruby (dev ZJIT), k0kubun_repro.rb, 2026-12-03 07:20 UTC.
+# Columns: env, options, output.
+                                                 [10]
+             --zjit                              [10]
+             --zjit --zjit-call-threshold=1      [10]
+             --zjit --zjit-call-threshold=2      [10]
+RUBY_BOX=1                                       [10]
+RUBY_BOX=1   --zjit                              [1]
+RUBY_BOX=1   --zjit --zjit-call-threshold=1      [1]
+RUBY_BOX=1   --zjit --zjit-call-threshold=2      [1]
