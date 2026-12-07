@@ -98,7 +98,7 @@ Known reds that are not ours (don't report):
 ## Current watch (2026-11-27)
 
 Ours, open (watch CI, comments, state):
-- rails/rails: #59565. (#60071 merged 2026-12-03, removed.) (#60043 merged 2026-11-30, removed.) (#60024 merged 2026-11-28, removed.) (#60020 merged 2026-11-27, removed.)
+- rails/rails: #59565, #59611 (merged 2026-11-26, watched for replies to kares's question issuecomment-7484607924, 2026-12-07 14:09 UTC; Thomas decides on a reply). (#60071 merged 2026-12-03, removed.) (#60043 merged 2026-11-30, removed.) (#60024 merged 2026-11-28, removed.) (#60020 merged 2026-11-27, removed.)
 - rails/solid_cable#105 (SCB1) merged 2026-11-28 15:35 UTC, removed.
 - hashie/hashie#668 (HD4) merged 2026-11-29 13:04 UTC, removed; sferik's #666/#667 merged 14:05 UTC, so no CHANGELOG rebase is pending. No hashie PR of ours is open now: watch the hashie thread T-01a21e85-395a-745d-91c1-87edf5e6c7a1 for new ones and add them to `watch.txt`. dblock opened hashie#671 (his, not ours) and asked us to review it; not watched.
 - hashie/hashie#674 (HM6) merged 2026-11-30 13:09 UTC, removed.
