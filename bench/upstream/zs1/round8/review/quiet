@@ -1,0 +1,80 @@
+***ZJIT: Printing ZJIT statistics on exit***
+Top-1 not inlined C methods (100.0% of total 5):
+  Kernel#proc: 5 (100.0%)
+Top-6 calls to C functions from JIT code (100.0% of total 33):
+    rb_jit_ary_push: 6 (18.2%)
+    ary_sized_alloc: 6 (18.2%)
+  rb_vm_invokeblock: 6 (18.2%)
+    rb_vm_env_write: 5 (15.2%)
+         rb_vm_send: 5 (15.2%)
+        Kernel#proc: 5 (15.2%)
+Top-4 most called JIT functions (100.0% of total 21):
+      map@<internal:array>:284: 6 (28.6%)
+  times@<internal:numeric>:257: 5 (23.8%)
+                to_proc@eval:2: 5 (23.8%)
+       block in to_proc@eval:2: 5 (23.8%)
+Top-2 send fallback reasons (100.0% of total 11):
+  invokeblock_not_specialized: 6 (54.5%)
+       send_block_arg_not_nil: 5 (45.5%)
+                             send_count: 65
+                     dynamic_send_count: 11 (16.9%)
+                   optimized_send_count: 54 (83.1%)
+              iseq_optimized_send_count:  0 ( 0.0%)
+      inline_cfunc_optimized_send_count: 44 (67.7%)
+       inline_iseq_optimized_send_count:  0 ( 0.0%)
+                    inline_method_count:  0 ( 0.0%)
+      inline_block_optimized_send_count:  5 ( 7.7%)
+                     inline_block_count:  1 ( 1.5%)
+               empty_inline_frame_count:  0 ( 0.0%)
+non_variadic_cfunc_optimized_send_count:  5 ( 7.7%)
+    variadic_cfunc_optimized_send_count:  0 ( 0.0%)
+                 caller_splat_optimized:  0 ( 0.0%)
+dynamic_setivar_count:                                               0
+dynamic_getivar_count:                                               0
+dynamic_definedivar_count:                                           0
+compiled_iseq_count:                                                 4
+compiled_side_exit_count:                                           44
+failed_iseq_count:                                                   0
+compile_time:                                                      2ms
+compile_side_exit_time:                                            0ms
+compile_side_exit_time_ratio:                                     3.8%
+compile_hir_time:                                                  1ms
+compile_hir_build_time:                                            0ms
+compile_hir_strength_reduce_time:                                  0ms
+compile_hir_inline_methods_time:                                   0ms
+compile_hir_remove_trivial_block_params_time:                      0ms
+compile_hir_optimize_load_store_time:                              0ms
+compile_hir_canonicalize_time:                                     0ms
+compile_hir_fold_constants_time:                                   0ms
+compile_hir_clean_cfg_time:                                        0ms
+compile_hir_remove_redundant_patch_points_time:                    0ms
+compile_hir_remove_duplicate_check_interrupts_time:                0ms
+compile_hir_eliminate_empty_inline_frames_time:                    0ms
+compile_hir_eliminate_dead_code_time:                              0ms
+compile_lir_time:                                                  1ms
+profile_time:                                                      0ms
+gc_time:                                                           0ms
+invalidation_time:                                                 0ms
+vm_write_jit_frame_count:                                           33
+vm_write_sp_count:                                                  33
+vm_write_stack_count:                                               11
+vm_write_to_parent_iseq_local_count:                                 5
+guard_type_count:                                                   20
+guard_type_exit_ratio:                                            0.0%
+guard_shape_count:                                                   0
+load_field_count:                                                   26
+store_field_count:                                                  36
+throw_count:                                                         0
+side_exit_size_bytes:                                            2,124
+side_exit_size_ratio:                                            25.9%
+jit_frame_heap_bytes:                                                0
+jit_frame_region_bytes:                                          4,096
+code_region_bytes:                                               8,192
+zjit_alloc_bytes:                                               21,710
+total_mem_bytes:                                                33,998
+total_native_stack_bytes:                                            0
+side_exit_count:                                                     0
+total_insn_count:                                                  533
+vm_insn_count:                                                     199
+zjit_insn_count:                                                   334
+ratio_in_zjit:                                                   62.7%

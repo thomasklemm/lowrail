@@ -2205,3 +2205,27 @@ on master `9e975b0304` too). Left out of this PR.
 1,448,079, `rb_vm_send` 3,550,760 → 3,217,756, master A/A identical; counts, not time.
 
 **Reviews:** thermos-opus nits, opus-b (Sol fallback) nits, no must-fix; details in ZS1.md passes.
+
+## Round 8: RootBoxOnly seeded at ZJIT init (2026-12-08, not pushed)
+
+Reviewers' alternative for tekknolagi's "We should already have `RootBoxOnly`" (r4831384073), tried at Thomas's
+request as local commit `497eb3b5ed` on the pushed head `ec69d23a97` (+28 −27). `rb_zjit_box_enabled_p` and its
+binding are gone. `Invariants::new()` starts with `non_root_box_created` set when `ruby_box_enabled` is (read through
+bindgen), because the main box exists before ZJIT starts and `rb_zjit_invalidate_root_box()` returns early while ZJIT
+is off. `gen_guards_for_symbol_block_arg` takes the patch point through the existing, previously unused
+`assume_root_box()`. The main-box CLI test also runs with `--zjit-disable` and `RubyVM::ZJIT.enable` at run time.
+
+**Evidence** ([round8](../../bench/upstream/zs1/round8/)):
+* `matrix.sh` covers k0kubun's repro plus three late-enable variants (box before enable, no explicit box, redefinition
+  after enable), at default and thresholds 1, 2, 5 and 30, with and without `RUBY_BOX=1`. Every run matches the
+  interpreter. Without `RUBY_BOX`, two late-enable probes raise inside `RubyVM::ZJIT.enable` itself, which runs
+  `&:sym` hooks after `Symbol#to_proc` was redefined; master does the same.
+* With the seeding removed, `RUBY_BOX=1` gives `[1]` at boot and on late enable, and the main-box CLI test fails.
+* zjit-test 2114/2114 (the SIGPROF test passed this run), test_zjit_cli 35 tests and 7911 assertions with no
+  failures, btest at thresholds 1 and 2 2155/2155 each. `RUBY_BOX=1` btest at threshold 1 fails 3 of 2149, the same
+  three as master (test_ractor.rb:2272, test_yjit.rb:527, and test_yjit.rb:4939, which was line 4921 before the
+  merge).
+
+**Review:** thermos-opus approves. The seed is exact: boxes can only exist when `ruby_box_enabled` was set at boot, so
+`non_root_box_created` equals it from ZJIT start. A side effect is that the run-time `RootBoxOnly` invalidation can
+no longer find a patch point to invalidate.

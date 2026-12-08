@@ -1,0 +1,42 @@
+X=1        repro                                                     [10]
+X=1        repro                  --zjit                             [10]
+X=1        repro                  --zjit --zjit-call-threshold=1     [10]
+X=1        repro                  --zjit --zjit-call-threshold=2     [10]
+X=1        repro                  --zjit --zjit-call-threshold=5     [10]
+X=1        repro                  --zjit --zjit-call-threshold=30    [10]
+X=1        late_enable_repro.rb   --zjit-disable                     	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_repro.rb:6:in '<main>'
+X=1        late_enable_repro.rb   --zjit-disable --zjit-call-threshold=1 	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_repro.rb:6:in '<main>'
+X=1        late_enable_repro.rb   --zjit-disable --zjit-call-threshold=2 	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_repro.rb:6:in '<main>'
+X=1        late_enable_repro.rb   --zjit-disable --zjit-call-threshold=5 	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_repro.rb:6:in '<main>'
+X=1        late_enable_repro.rb   --zjit-disable --zjit-call-threshold=30 	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_repro.rb:6:in '<main>'
+X=1        late_enable_nobox.rb   --zjit-disable                     	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_nobox.rb:5:in '<main>'
+X=1        late_enable_nobox.rb   --zjit-disable --zjit-call-threshold=1 	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_nobox.rb:5:in '<main>'
+X=1        late_enable_nobox.rb   --zjit-disable --zjit-call-threshold=2 	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_nobox.rb:5:in '<main>'
+X=1        late_enable_nobox.rb   --zjit-disable --zjit-call-threshold=5 	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_nobox.rb:5:in '<main>'
+X=1        late_enable_nobox.rb   --zjit-disable --zjit-call-threshold=30 	from /home/user/workspace/repo/.amp/in/orb-backup/zs1/r8/late_enable_nobox.rb:5:in '<main>'
+X=1        late_enable_redef_after.rb --zjit-disable                     [10]
+X=1        late_enable_redef_after.rb --zjit-disable --zjit-call-threshold=1 [10]
+X=1        late_enable_redef_after.rb --zjit-disable --zjit-call-threshold=2 [10]
+X=1        late_enable_redef_after.rb --zjit-disable --zjit-call-threshold=5 [10]
+X=1        late_enable_redef_after.rb --zjit-disable --zjit-call-threshold=30 [10]
+RUBY_BOX=1 repro                                                     [10]
+RUBY_BOX=1 repro                  --zjit                             [1]
+RUBY_BOX=1 repro                  --zjit --zjit-call-threshold=1     [1]
+RUBY_BOX=1 repro                  --zjit --zjit-call-threshold=2     [1]
+RUBY_BOX=1 repro                  --zjit --zjit-call-threshold=5     [1]
+RUBY_BOX=1 repro                  --zjit --zjit-call-threshold=30    [1]
+RUBY_BOX=1 late_enable_repro.rb   --zjit-disable                     [1]
+RUBY_BOX=1 late_enable_repro.rb   --zjit-disable --zjit-call-threshold=1 [1]
+RUBY_BOX=1 late_enable_repro.rb   --zjit-disable --zjit-call-threshold=2 [1]
+RUBY_BOX=1 late_enable_repro.rb   --zjit-disable --zjit-call-threshold=5 [1]
+RUBY_BOX=1 late_enable_repro.rb   --zjit-disable --zjit-call-threshold=30 [1]
+RUBY_BOX=1 late_enable_nobox.rb   --zjit-disable                     [1]
+RUBY_BOX=1 late_enable_nobox.rb   --zjit-disable --zjit-call-threshold=1 [1]
+RUBY_BOX=1 late_enable_nobox.rb   --zjit-disable --zjit-call-threshold=2 [1]
+RUBY_BOX=1 late_enable_nobox.rb   --zjit-disable --zjit-call-threshold=5 [1]
+RUBY_BOX=1 late_enable_nobox.rb   --zjit-disable --zjit-call-threshold=30 [1]
+RUBY_BOX=1 late_enable_redef_after.rb --zjit-disable                     [1]
+RUBY_BOX=1 late_enable_redef_after.rb --zjit-disable --zjit-call-threshold=1 [1]
+RUBY_BOX=1 late_enable_redef_after.rb --zjit-disable --zjit-call-threshold=2 [1]
+RUBY_BOX=1 late_enable_redef_after.rb --zjit-disable --zjit-call-threshold=5 [1]
+RUBY_BOX=1 late_enable_redef_after.rb --zjit-disable --zjit-call-threshold=30 [1]
