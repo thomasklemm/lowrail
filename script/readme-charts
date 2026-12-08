@@ -1,0 +1,85 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Rewrites the contributions block in README.md (between the contributions:start/end markers) from GitHub: every PR by
+# thomasklemm created since Lowrail started, with the same search and exclusions as the ledger's counts
+# (docs/upstream/contributions.md). GitHub renders the Mermaid charts and the table itself.
+#
+#   script/readme-charts   (needs an authenticated `gh`)
+require "json"
+require "open3"
+require "date"
+
+SEARCH = "author:thomasklemm is:pr created:>=2026-10-19 -user:thomasklemm -org:argos-ri"
+EXCLUDED = ["roundhouse-rb/roundhouse"].freeze # the ledger leaves it out (Counts, 2026-11-27)
+START = Date.new(2026, 10, 19)
+README = File.expand_path("../README.md", __dir__)
+MARKERS = /(<!-- contributions:start[^>]*-->\n).*?(<!-- contributions:end -->)/m
+
+query = <<~GRAPHQL
+  query($q: String!, $endCursor: String) {
+    search(query: $q, type: ISSUE, first: 100, after: $endCursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes { ... on PullRequest { url repository { nameWithOwner } state merged mergedAt } }
+    }
+  }
+GRAPHQL
+# Paged search results drop a few PRs at random, so read three times and keep every PR seen.
+nodes = 3.times.flat_map do
+  out, err, status = Open3.capture3("gh", "api", "graphql", "--paginate", "-f", "q=#{SEARCH}", "-f", "query=#{query}",
+                                    "--jq", ".data.search.nodes[]")
+  abort err unless status.success?
+  out.lines.map { JSON.parse(_1) }
+end
+prs = nodes.uniq { _1["url"] }.reject { EXCLUDED.include?(_1.dig("repository", "nameWithOwner")) }
+
+state = ->(pr) { pr["merged"] ? :merged : pr["state"] == "OPEN" ? :open : :closed }
+count = ->(list) { Hash.new(0).tap { |h| list.each { h[state.(_1)] += 1 } } }
+totals = count.(prs)
+by_repo = prs.group_by { _1.dig("repository", "nameWithOwner") }.transform_values(&count)
+             .sort_by { |repo, c| [-c[:merged], -c.values.sum, repo] }
+top, rest = by_repo.first(8), by_repo.drop(8)
+
+today = Date.today
+merges = prs.filter_map { Date.parse(_1["mergedAt"]) if _1["merged"] }
+weeks = START.step(today, 7).to_a
+weeks << today if today - weeks.last > 3
+cumulative = weeks.map { |d| merges.count { _1 <= d } }
+
+row = ->(name, c) { "| #{name} | #{c[:merged]} | #{c[:open]} | #{c[:closed]} | #{c.values.sum} |" }
+rest_total = Hash.new(0).tap { |h| rest.each { |_, c| c.each { h[_1] += _2 } } }
+
+block = <<~MD
+  **#{totals[:merged]} merged** of #{prs.size} pull requests in #{by_repo.size} repositories, #{totals[:open]} open,
+  #{totals[:closed]} closed (every PR created since #{START}, counted #{today}).
+
+  ```mermaid
+  %%{init: {"themeVariables": {"pie1": "#2da44e", "pie2": "#218bff", "pie3": "#8c959f", "pieStrokeColor": "#ffffff", "pieSectionTextColor": "#ffffff", "pieOpacity": "1"}}}%%
+  pie showData
+    title Upstream pull requests by state
+    "Merged" : #{totals[:merged]}
+    "Open" : #{totals[:open]}
+    "Closed" : #{totals[:closed]}
+  ```
+
+  ```mermaid
+  %%{init: {"themeVariables": {"xyChart": {"backgroundColor": "transparent", "plotColorPalette": "#2da44e"}}}}%%
+  xychart-beta
+    title "Merged pull requests, cumulative"
+    x-axis [#{weeks.map { %("#{_1.strftime('%-d %b')}") }.join(', ')}]
+    y-axis "Merged" 0 --> #{(merges.size / 50.0).ceil * 50}
+    line [#{cumulative.join(', ')}]
+  ```
+
+  | Repository | Merged | Open | Closed | Total |
+  | --- | ---: | ---: | ---: | ---: |
+  #{top.map { |repo, c| row.("[#{repo}](https://github.com/#{repo}/pulls?q=is%3Apr+author%3Athomasklemm)", c) }.join("\n")}
+  #{row.("#{rest.size} more repositories", rest_total)}
+  | **All** | **#{totals[:merged]}** | **#{totals[:open]}** | **#{totals[:closed]}** | **#{prs.size}** |
+MD
+
+readme = File.read(README)
+abort "#{README}: contributions markers not found" unless readme.match?(MARKERS)
+File.write(README, readme.sub(MARKERS) { "#{$1}#{block}#{$2}" })
+puts "README.md: #{prs.size} PRs, #{totals[:merged]} merged, #{totals[:open]} open, #{totals[:closed]} closed, " \
+     "#{by_repo.size} repositories"
