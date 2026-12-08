@@ -1,0 +1,77 @@
+From 1c05e75caa8e6f0d15bad84b283af875b2cfd2cf Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Tue, 8 Dec 2026 09:31:11 +0000
+Subject: [PATCH 3/3] ZJIT: Reuse gen_block_handler_opnd for C calls with a
+ block
+
+Also reword the comment on seeding the main box.
+---
+ zjit/src/codegen.rs    | 24 ++----------------------
+ zjit/src/invariants.rs |  2 +-
+ 2 files changed, 3 insertions(+), 23 deletions(-)
+
+diff --git a/zjit/src/codegen.rs b/zjit/src/codegen.rs
+index 7813c55a13..ba7bba6730 100644
+--- a/zjit/src/codegen.rs
++++ b/zjit/src/codegen.rs
+@@ -1134,16 +1134,7 @@ fn gen_ccall_with_frame(
+     asm.mov(Opnd::mem(64, NATIVE_BASE_PTR, jit.base_ptr_slot_native_base_ptr_offset()), SP);
+     asm.stack_map(stack_map, jit_frame, state.depth);
+ 
+-    let block_handler_specval = if let Some(BlockHandler::BlockIseq(block_iseq)) = block {
+-        // Change cfp->block_code in the current frame. See vm_caller_setup_arg_block().
+-        // VM_CFP_TO_CAPTURED_BLOCK then turns &cfp->self into a block handler.
+-        // rb_captured_block->code.iseq aliases with cfp->block_code.
+-        asm.store(Opnd::mem(64, CFP, RUBY_OFFSET_CFP_BLOCK_CODE), VALUE::from(block_iseq).into());
+-        let cfp_self_addr = asm.lea(Opnd::mem(64, CFP, RUBY_OFFSET_CFP_SELF));
+-        asm.or(cfp_self_addr, Opnd::Imm(1))
+-    } else {
+-        block_arg_symbol(jit, block).unwrap_or_else(|| VM_BLOCK_HANDLER_NONE.into())
+-    };
++    let block_handler_specval = block.map_or(VM_BLOCK_HANDLER_NONE.into(), |bh| gen_block_handler_opnd(asm, lower_block_handler(jit, bh)));
+ 
+     gen_push_frame(asm, args_with_recv_len, state, ControlFrame {
+         recv,
+@@ -1200,13 +1191,6 @@ fn gen_block_handler_specval(asm: &mut Assembler, blockiseq: IseqPtr) -> lir::Op
+     asm.or(cfp_self_addr, Opnd::Imm(1))
+ }
+ 
+-fn block_arg_symbol(jit: &JITState, block: Option<BlockHandler>) -> Option<lir::Opnd> {
+-    match block {
+-        Some(BlockHandler::BlockArgSymbol(symbol)) => Some(jit.get_opnd(symbol)),
+-        _ => None,
+-    }
+-}
+-
+ fn lower_block_handler(jit: &JITState, bh: BlockHandler) -> lir::BlockHandler {
+     match bh {
+         BlockHandler::BlockIseq(blockiseq) => lir::BlockHandler::Iseq(blockiseq),
+@@ -1260,11 +1244,7 @@ fn gen_ccall_variadic(
+     asm.mov(Opnd::mem(64, NATIVE_BASE_PTR, jit.base_ptr_slot_native_base_ptr_offset()), SP);
+     asm.stack_map(stack_map, jit_frame, state.depth);
+ 
+-    let block_handler_specval = if let Some(BlockHandler::BlockIseq(blockiseq)) = block {
+-        gen_block_handler_specval(asm, blockiseq)
+-    } else {
+-        block_arg_symbol(jit, block).unwrap_or_else(|| VM_BLOCK_HANDLER_NONE.into())
+-    };
++    let block_handler_specval = block.map_or(VM_BLOCK_HANDLER_NONE.into(), |bh| gen_block_handler_opnd(asm, lower_block_handler(jit, bh)));
+ 
+     gen_push_frame(asm, args_with_recv_len, state, ControlFrame {
+         recv,
+diff --git a/zjit/src/invariants.rs b/zjit/src/invariants.rs
+index 508111b0c7..69103e7a85 100644
+--- a/zjit/src/invariants.rs
++++ b/zjit/src/invariants.rs
+@@ -114,7 +114,7 @@ pub struct Invariants {
+ 
+ impl Invariants {
+     pub fn new() -> Self {
+-        // With Ruby::Box enabled, the main box exists before ZJIT starts, so rb_zjit_invalidate_root_box() never runs for it
++        // Main-box creation predates ZJIT enabling, so its invalidation callback records nothing.
+         Self { non_root_box_created: unsafe { ruby_box_enabled }, ..Self::default() }
+     }
+ 
+-- 
+2.55.0
+

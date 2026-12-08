@@ -1,0 +1,51 @@
+From 16c635ad215ecba464e4a54344da10a4980c3db2 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Tue, 8 Dec 2026 09:31:11 +0000
+Subject: [PATCH 2/3] Return the live entry after clearing the method cache
+
+Re-adding a method with its own definition reuses the entry. Clearing
+the method cache for a class with subclasses can then replace that
+entry with a clone, so look it up again instead of returning the
+obsolete one, which alias_method would otherwise update.
+---
+ test/ruby/test_alias.rb | 10 ++++++++++
+ vm_method.c             |  2 ++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/test/ruby/test_alias.rb b/test/ruby/test_alias.rb
+index 1f65ca555c..44649930d8 100644
+--- a/test/ruby/test_alias.rb
++++ b/test/ruby/test_alias.rb
+@@ -315,6 +315,16 @@ def foo = 1
+     2.times { assert_equal(1, call.(o)) }
+   end
+ 
++  def test_alias_basic_method_onto_itself
++    assert_separately([], "#{<<~"begin;"}\n#{<<~'end;'}")
++    begin;
++      50.times { Object == Object }
++      Module.class_eval { alias_method :==, :equal? }
++      assert_nil(Object.method(:==).super_method)
++      assert_nil(Module.instance_method(:==).super_method)
++    end;
++  end
++
+   def test_alias_memory_leak
+     assert_no_memory_leak([], "#{<<~"begin;"}", "#{<<~'end;'}", rss: true)
+     begin;
+diff --git a/vm_method.c b/vm_method.c
+index aeb7c345f3..092403bacf 100644
+--- a/vm_method.c
++++ b/vm_method.c
+@@ -1594,6 +1594,8 @@ rb_method_entry_make(VALUE klass, ID mid, VALUE defined_class, rb_method_visibil
+             METHOD_ENTRY_FLAGS_SET(old_me, visi, FALSE);
+             if (visi_changed || basic_cleared) {
+                 rb_clear_method_cache(klass, mid);
++                /* Clearing the cache can replace the entry with a clone */
++                if (rb_id_table_lookup(mtbl, mid, &data)) old_me = (rb_method_entry_t *)data;
+             }
+             return old_me;
+         }
+-- 
+2.55.0
+
