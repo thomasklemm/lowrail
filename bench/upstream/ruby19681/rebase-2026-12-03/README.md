@@ -10,3 +10,9 @@ Thomas asked to resolve the conflicts, then (same day) to only prepare: he revie
 - Checks on a dev build of ca0d69adec: `make zjit-test` 2073/2073 (both tests pass), btest with
   `--zjit-call-threshold=1` 2150/2150, test_zjit_cli.rb 33 tests 0 failures.
 - To push after Thomas's OK: `git push --force-with-lease=thomasklemm/zjit-caller-saved-regs-stopgap:5df7fefa50a617f5727704e82df7942de80af3f5 fork ca0d69adec:thomasklemm/zjit-caller-saved-regs-stopgap`. Code only, no comment (Thomas comments himself).
+
+## Pushed 2026-12-08
+
+Thomas asked to update and push, no comment. Rebased again onto master e8415313f5 without conflicts as 691cf3d3c4
+(changed lines identical to ca0d69adec), pushed with a lease on 5df7fefa50. Checks: zjit-test 2096/2096, btest
+`--zjit-call-threshold=1` 2155/2155, test_zjit_cli.rb 33 tests 0 failures. No comment posted.
