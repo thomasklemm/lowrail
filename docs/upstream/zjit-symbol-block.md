@@ -2163,3 +2163,45 @@ Thomas's OK. The token has the `workflow` scope, so master's workflow changes do
 **Pushed and replied (2026-12-03, Thomas OK).** `b0e9e5e982` force-pushed with `--no-verify` and a lease on
 `7b03404bd7`; the PR head is `b0e9e5e982`, mergeable (state blocked on reviews/CI). The reply above was posted
 unchanged: [issuecomment-7380554790](https://github.com/ruby/ruby/pull/19912#issuecomment-7380554790).
+
+## Round 7: XrXr's changes request and tekknolagi's comments (2026-12-08)
+
+XrXr merged master `9e975b0304` into the branch (`f0ef38e47e`) and requested changes: "missing test cases with
+BMETHOD + refinements this implementation misses" (r4831739254). tekknolagi asked for `GetEP` passed into `GetCref`
+(r4831291735), for ZJIT's method lookup and caching machinery instead of the hand-written `Symbol#to_proc` guards
+(r4831333073), and why `rb_zjit_box_enabled_p` exists next to `RootBoxOnly` (r4831384073). CI was red on two HIR
+snapshots.
+
+**Head `ec69d23a97b1d66790394527cc3270795843ee21`**, four commits fast-forwarded on `f0ef38e47e`, pushed after both
+reviews approved; nothing posted.
+
+* `7f699b0d31` test: bmethods with and without refinements sending `&:sym` to ISEQ and C callees, and calls between
+  refined and unrefined scopes. It fails with the refinements guard removed.
+* `3769cb2606` `GetCref { ep }` takes `GetEP 0`.
+* `1475428ca9` `Symbol#to_proc` through `assume_expected_cfunc`; the basic-flag guard is gone. `vm_method.c` now clears
+  the method cache when a basic entry is redefined with its own definition (it cleared the flag in place before), so
+  the `MethodRedefined` patch point covers that case; the Proc-identity test fails without the VM change. A refined
+  `Symbol#to_proc` anywhere makes the entry a REFINED wrapper, so `symbol_to_proc_is_basic` also checks the cfunc and
+  such sends stay dynamic.
+* `ec69d23a97` snapshots: the guard changes above plus master's singleton class names (`39488c9c9b`), which were the
+  red CI.
+
+**XrXr's bmethod case.** No divergence specific to the PR: the author's 23 shapes ([probes](../../bench/upstream/zs1/round7/probes/))
+and two reviewers' probes match the interpreter, including a refined bmethod inlined into an unrefined caller, where
+`GetCref` runs after `PushInlineFrame` and the guard exits. The only bmethod plus refinement divergence found is a
+master bug: ZJIT bakes a bmethod proc's captured EP into the frames it pushes, and `Ractor.make_shareable` moves the
+proc's EP without invalidation ([hunt/su4.rb](../../bench/upstream/zs1/round7/hunt/su4.rb): `plain_send` is wrong
+on master `9e975b0304` too). Left out of this PR.
+
+**`rb_zjit_box_enabled_p` kept.** Without it, k0kubun's repro prints `[1]` at default and thresholds 1, 2, 5:
+`RootBoxOnly` is emitted but never fires, because the main box exists before `rb_zjit_init` and
+`rb_zjit_invalidate_root_box` returns early while ZJIT is off. Both reviewers suggest seeding
+`non_root_box_created` at ZJIT init and using `assume_root_box`; not done (Thomas's call).
+
+**Evidence** ([round7](../../bench/upstream/zs1/round7/), bundle sha256
+`b89eb9b1cecedb53e94ed1650d872813168be5c1d402b43ace0533795007517b`): zjit-test 2113/2114 (SIGPROF only; master
+2094/2095 same), test_zjit_cli 35 tests 0 failures, btest thresholds 1 and 2 2155/2155, probe matrix 24/24. railsbench
+(dev builds, 10+5): `send_block_arg_not_nil` 1,830,880 → 1,650,795, `one_or_more_complex_arg_pass` 1,600,998 →
+1,448,079, `rb_vm_send` 3,550,760 → 3,217,756, master A/A identical; counts, not time.
+
+**Reviews:** thermos-opus nits, opus-b (Sol fallback) nits, no must-fix; details in ZS1.md passes.

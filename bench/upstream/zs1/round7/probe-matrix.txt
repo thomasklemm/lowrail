@@ -1,0 +1,24 @@
+MATCH bmethod_refine_probe.rb X=1 --zjit --zjit-call-threshold=1
+MATCH bmethod_refine_probe.rb X=1 --zjit --zjit-call-threshold=2
+MATCH bmethod_refine_probe.rb X=1 --zjit
+MATCH bmethod_mixed.rb X=1 --zjit --zjit-call-threshold=1
+MATCH bmethod_mixed.rb X=1 --zjit --zjit-call-threshold=2
+MATCH bmethod_mixed.rb X=1 --zjit
+MATCH proc_refined_probe.rb X=1 --zjit --zjit-call-threshold=1
+MATCH proc_refined_probe.rb X=1 --zjit --zjit-call-threshold=2
+MATCH proc_refined_probe.rb X=1 --zjit
+MATCH unrefined_caller.rb X=1 --zjit --zjit-call-threshold=1
+MATCH unrefined_caller.rb X=1 --zjit --zjit-call-threshold=2
+MATCH unrefined_caller.rb X=1 --zjit
+MATCH late_using_probe.rb X=1 --zjit --zjit-call-threshold=1
+MATCH late_using_probe.rb X=1 --zjit --zjit-call-threshold=2
+MATCH late_using_probe.rb X=1 --zjit
+MATCH refine_block_probe.rb X=1 --zjit --zjit-call-threshold=1
+MATCH refine_block_probe.rb X=1 --zjit --zjit-call-threshold=2
+MATCH refine_block_probe.rb X=1 --zjit
+MATCH ../k0kubun_repro.rb X=1 --zjit --zjit-call-threshold=1
+MATCH ../k0kubun_repro.rb RUBY_BOX=1 --zjit --zjit-call-threshold=1
+MATCH ../k0kubun_repro.rb X=1 --zjit --zjit-call-threshold=2
+MATCH ../k0kubun_repro.rb RUBY_BOX=1 --zjit --zjit-call-threshold=2
+MATCH ../k0kubun_repro.rb X=1 --zjit
+MATCH ../k0kubun_repro.rb RUBY_BOX=1 --zjit

@@ -1,0 +1,160 @@
+From 1475428ca90fe967c21e19fcfec885d13d0ede93 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Tue, 8 Dec 2026 08:38:04 +0000
+Subject: [PATCH 3/4] ZJIT: Watch Symbol#to_proc with assume_expected_cfunc
+
+Use the existing lookup and patch points for an expected C method
+instead of building them by hand, and drop the guard on the entry's
+basic flag.
+
+That guard was needed because redefining a method with its own
+definition reuses the entry and clears its basic flag in place,
+without invalidating it. vm_method.c now clears the method cache in
+that case, as it already does for a visibility change, so the
+MethodRedefined patch point covers it.
+---
+ vm_method.c                    |  6 ++++--
+ zjit.c                         |  1 +
+ zjit/bindgen/src/main.rs       |  1 +
+ zjit/src/cruby.rs              |  4 ----
+ zjit/src/cruby_bindings.inc.rs |  1 +
+ zjit/src/hir.rs                | 26 ++++++++++++--------------
+ 6 files changed, 19 insertions(+), 20 deletions(-)
+
+diff --git a/vm_method.c b/vm_method.c
+index 0cddf2841b..aeb7c345f3 100644
+--- a/vm_method.c
++++ b/vm_method.c
+@@ -1582,15 +1582,17 @@ rb_method_entry_make(VALUE klass, ID mid, VALUE defined_class, rb_method_visibil
+ 
+         if (rb_method_definition_eq(old_def, def)) {
+             /* The existing entry is reused, so a visibility change happens in
+-             * place and ccs that still point at it must be invalidated. */
++             * place and ccs that still point at it must be invalidated. The
++             * entry also stops being basic, which JITs assume while it is valid. */
+             bool visi_changed = METHOD_ENTRY_VISI(old_me) != visi;
++            bool basic_cleared = METHOD_ENTRY_BASIC(old_me);
+             if (visi_changed) {
+                 rb_vm_barrier();
+                 rb_vm_check_redefinition_opt_method(old_me, klass, &warnings->performance);
+             }
+             old_def->no_redef_warning = TRUE;
+             METHOD_ENTRY_FLAGS_SET(old_me, visi, FALSE);
+-            if (visi_changed) {
++            if (visi_changed || basic_cleared) {
+                 rb_clear_method_cache(klass, mid);
+             }
+             return old_me;
+diff --git a/zjit.c b/zjit.c
+index 183c2a6cbe..f2b53dec05 100644
+--- a/zjit.c
++++ b/zjit.c
+@@ -7,6 +7,7 @@
+ #include "internal/class.h"
+ #include "internal/fixnum.h"
+ #include "internal/numeric.h"
++#include "internal/proc.h"
+ #include "internal/gc.h"
+ #include "internal/vm.h"
+ #include "yjit.h"
+diff --git a/zjit/bindgen/src/main.rs b/zjit/bindgen/src/main.rs
+index 689c92c6d1..bd56f8d268 100644
+--- a/zjit/bindgen/src/main.rs
++++ b/zjit/bindgen/src/main.rs
+@@ -407,6 +407,7 @@ fn main() {
+         .allowlist_function("rb_get_alloc_func")
+         .allowlist_function("rb_class_allocate_instance")
+         .allowlist_function("rb_obj_equal")
++        .allowlist_function("rb_sym_to_proc")
+         .allowlist_function("rb_class_new_instance_pass_kw")
+         .allowlist_function("rb_obj_alloc")
+         .allowlist_function("rb_obj_info")
+diff --git a/zjit/src/cruby.rs b/zjit/src/cruby.rs
+index ac26e812ac..9ae1e14ca6 100644
+--- a/zjit/src/cruby.rs
++++ b/zjit/src/cruby.rs
+@@ -1285,9 +1285,6 @@ mod manual_defs {
+     // IVAR_CACHE_INIT in shape.h
+     pub const IVAR_CACHE_INIT: u64 = u64::MAX;
+ 
+-    // IMEMO_FL_USER2, the flag METHOD_ENTRY_BASIC() in method.h tests
+-    pub const METHOD_ENTRY_BASIC_FLAG: ruby_fl_type = RUBY_FL_USER7;
+-
+     // Constants from rb_cref_t in method.h
+     pub const RUBY_OFFSET_CREF_REFINEMENTS: i32 = 8;
+ }
+@@ -1850,7 +1847,6 @@ pub(crate) mod ids {
+         name: rb_mod_name
+         name: RUBY_FL_FREEZE
+         name: RUBY_ELTS_SHARED
+-        name: METHOD_ENTRY_BASIC_FLAG
+         name: U8
+         name: u16
+         name: U16
+diff --git a/zjit/src/cruby_bindings.inc.rs b/zjit/src/cruby_bindings.inc.rs
+index e39507a7f6..8c2f1f34f7 100644
+--- a/zjit/src/cruby_bindings.inc.rs
++++ b/zjit/src/cruby_bindings.inc.rs
+@@ -2394,6 +2394,7 @@ unsafe extern "C" {
+     pub fn rb_float_div(x: VALUE, y: VALUE) -> VALUE;
+     pub fn rb_flo_to_i(num: VALUE) -> VALUE;
+     pub fn rb_fix_aref(fix: VALUE, idx: VALUE) -> VALUE;
++    pub fn rb_sym_to_proc(sym: VALUE) -> VALUE;
+     pub fn rb_vm_insn_addr2opcode(addr: *const ::std::os::raw::c_void) -> ::std::os::raw::c_int;
+     pub fn rb_iseq_line_no(iseq: *const rb_iseq_t, pos: usize) -> ::std::os::raw::c_int;
+     pub fn rb_iseqw_to_iseq(iseqw: VALUE) -> *const rb_iseq_t;
+diff --git a/zjit/src/hir.rs b/zjit/src/hir.rs
+index 3771a1daf7..278594086f 100644
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@ -3314,6 +3314,15 @@ fn can_direct_invoke_block_iseq(iseq: IseqPtr, argc: usize) -> Result<(), SendFa
+     Ok(())
+ }
+ 
++/// Whether vm_caller_setup_arg_block() passes a Symbol block arg on unconverted, which it does
++/// while Symbol#to_proc is basic. [Function::assume_expected_cfunc] watches the same entry.
++fn symbol_to_proc_is_basic() -> bool {
++    unsafe {
++        rb_method_basic_definition_p(rb_cSymbol, ID!(to_proc)) != 0
++            && rb_zjit_cme_is_cfunc(rb_callable_method_entry(rb_cSymbol, ID!(to_proc)), rb_sym_to_proc as _)
++    }
++}
++
+ impl Function {
+     fn new(iseq: *const rb_iseq_t) -> Function {
+         Function {
+@@ -5283,7 +5292,7 @@ impl Function {
+                                     let new_state = self.frame_state(state).with_replaced_args(&args, original_argc);
+                                     send_frame_state = self.push_insn(block, Insn::Snapshot { state: Box::new(new_state) });
+                                 } else if (statically_static_symbol || profiled_static_symbol)
+-                                    && unsafe { rb_method_basic_definition_p(rb_cSymbol, ID!(to_proc)) } != 0
++                                    && symbol_to_proc_is_basic()
+                                     && !invariants::non_root_box_created()
+                                     && !self.policy.no_side_exits
+                                     && !get_or_create_iseq_payload(self.frame_state(state).iseq).exited_for_block_arg_refinements
+@@ -6754,20 +6763,9 @@ impl Function {
+ 
+     fn gen_guards_for_symbol_block_arg(&mut self, block: BlockId, send_block: Option<BlockHandler>, state: InsnId) {
+         if let Some(BlockHandler::BlockArgSymbol(_)) = send_block {
+-            let cme = unsafe { rb_callable_method_entry(rb_cSymbol, ID!(to_proc)) };
+             self.push_insn(block, Insn::PatchPoint { invariant: Invariant::RootBoxOnly, state });
+-            self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass: unsafe { rb_cSymbol }, method: ID!(to_proc), cme }, state });
+-            // Defining Symbol#to_proc with its own definition clears the flag without invalidating the entry
+-            let cme = self.push_insn(block, Insn::Const { val: Const::Value(VALUE::from(cme)) });
+-            let cme_flags = self.load_rbasic_flags(block, cme);
+-            self.push_insn(block, Insn::GuardAnyBitSet {
+-                val: cme_flags,
+-                mask: Const::CUInt64(METHOD_ENTRY_BASIC_FLAG as u64),
+-                mask_name: Some(ID!(METHOD_ENTRY_BASIC_FLAG)),
+-                reason: Box::new(SideExitReason::UnhandledBlockArg),
+-                state,
+-                recompile: Some(Recompile),
+-            });
++            let assumed = self.assume_expected_cfunc(block, unsafe { rb_cSymbol }, ID!(to_proc), rb_sym_to_proc as _, state);
++            assert!(assumed, "a basic Symbol#to_proc is rb_sym_to_proc");
+             // With refinements in the caller's cref, vm_caller_setup_arg_block() makes a refined lambda
+             let ep = self.get_ep(block, 0);
+             let cref = self.push_insn(block, Insn::GetCref { ep });
+-- 
+2.55.0
+

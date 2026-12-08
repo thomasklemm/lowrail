@@ -1,0 +1,14 @@
+ calls to C functions from JIT code:
+-  rb_vm_send: 3,550,760
++  rb_vm_send: 3,217,756
+-send fallback reasons (total): 13,033,929
++send fallback reasons (total): 12,700,925
+ send fallback reasons:
+-  send_block_arg_not_nil: 1,830,880
++  send_block_arg_not_nil: 1,650,795
+-  one_or_more_complex_arg_pass: 1,600,998
++  one_or_more_complex_arg_pass: 1,448,079
+-dynamic_send_count: 13,033,929
++dynamic_send_count: 12,700,925
+-vm_write_stack_count: 15,684,724
++vm_write_stack_count: 15,351,723
