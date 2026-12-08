@@ -1,4 +1,4 @@
-From 1c05e75caa8e6f0d15bad84b283af875b2cfd2cf Mon Sep 17 00:00:00 2001
+From c2b4f120d14825bea078d8f04682bfc33c98a570 Mon Sep 17 00:00:00 2001
 From: Thomas Klemm <github@tklemm.eu>
 Date: Tue, 8 Dec 2026 09:31:11 +0000
 Subject: [PATCH 3/3] ZJIT: Reuse gen_block_handler_opnd for C calls with a
@@ -6,12 +6,12 @@ Subject: [PATCH 3/3] ZJIT: Reuse gen_block_handler_opnd for C calls with a
 
 Also reword the comment on seeding the main box.
 ---
- zjit/src/codegen.rs    | 24 ++----------------------
+ zjit/src/codegen.rs    | 26 +++-----------------------
  zjit/src/invariants.rs |  2 +-
- 2 files changed, 3 insertions(+), 23 deletions(-)
+ 2 files changed, 4 insertions(+), 24 deletions(-)
 
 diff --git a/zjit/src/codegen.rs b/zjit/src/codegen.rs
-index 7813c55a13..ba7bba6730 100644
+index 7813c55a13..ef06bce6d7 100644
 --- a/zjit/src/codegen.rs
 +++ b/zjit/src/codegen.rs
 @@ -1134,16 +1134,7 @@ fn gen_ccall_with_frame(
@@ -32,7 +32,7 @@ index 7813c55a13..ba7bba6730 100644
  
      gen_push_frame(asm, args_with_recv_len, state, ControlFrame {
          recv,
-@@ -1200,13 +1191,6 @@ fn gen_block_handler_specval(asm: &mut Assembler, blockiseq: IseqPtr) -> lir::Op
+@@ -1200,18 +1191,11 @@ fn gen_block_handler_specval(asm: &mut Assembler, blockiseq: IseqPtr) -> lir::Op
      asm.or(cfp_self_addr, Opnd::Imm(1))
  }
  
@@ -46,6 +46,12 @@ index 7813c55a13..ba7bba6730 100644
  fn lower_block_handler(jit: &JITState, bh: BlockHandler) -> lir::BlockHandler {
      match bh {
          BlockHandler::BlockIseq(blockiseq) => lir::BlockHandler::Iseq(blockiseq),
+         BlockHandler::BlockArgProc(block_arg) | BlockHandler::BlockArgSymbol(block_arg) => lir::BlockHandler::Value(jit.get_opnd(block_arg)),
+-        BlockHandler::BlockArg => unreachable!("BlockArg in a direct iseq call"),
++        BlockHandler::BlockArg => unreachable!("BlockArg in a direct call"),
+     }
+ }
+ 
 @@ -1260,11 +1244,7 @@ fn gen_ccall_variadic(
      asm.mov(Opnd::mem(64, NATIVE_BASE_PTR, jit.base_ptr_slot_native_base_ptr_offset()), SP);
      asm.stack_map(stack_map, jit_frame, state.depth);

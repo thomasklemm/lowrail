@@ -2206,7 +2206,7 @@ on master `9e975b0304` too). Left out of this PR.
 
 **Reviews:** thermos-opus nits, opus-b (Sol fallback) nits, no must-fix; details in ZS1.md passes.
 
-## Round 8: RootBoxOnly seeded at ZJIT init (2026-12-08, not pushed)
+## Round 8: RootBoxOnly seeded at ZJIT init (2026-12-08, pushed in round 9)
 
 Reviewers' alternative for tekknolagi's "We should already have `RootBoxOnly`" (r4831384073), tried at Thomas's
 request as local commit `497eb3b5ed` on the pushed head `ec69d23a97` (+28 −27). `rb_zjit_box_enabled_p` and its
@@ -2229,3 +2229,43 @@ is off. `gen_guards_for_symbol_block_arg` takes the patch point through the exis
 **Review:** thermos-opus approves. The seed is exact: boxes can only exist when `ruby_box_enabled` was set at boot, so
 `non_root_box_created` equals it from ZJIT start. A side effect is that the run-time `RootBoxOnly` invalidation can
 no longer find a patch point to invalidate.
+
+## Round 9: live entry after a cache clear (2026-12-08, pushed)
+
+thermos-sol's review of the full PR found that the same-definition path in `rb_method_entry_make` returns the entry it
+read before `rb_clear_method_cache`, which can replace that entry with a clone in a class with subclasses.
+`rb_add_alias` then updates the obsolete entry: after `Object == Object` warms the cache, `Module.class_eval {
+alias_method :==, :equal? }` leaves `super_method` at `BasicObject` instead of `nil`. Round 7's `basic_cleared` clear
+reached this from the PR; master reaches it through its existing visibility-change clear.
+
+Pushed as a fast-forward of `ec69d23a97` to `c2b4f120d1`:
+* `497eb3b5ed` ZJIT: Record the main box at ZJIT init (round 8, unchanged).
+* `71092414c1` Return the live entry after clearing the method cache: re-reads `mtbl` after the clear (+2 in
+  vm_method.c), and `test_alias_same_definition_after_cache_clear` covers both the visibility trigger (fails on
+  master) and the basic-method trigger (fails only with the PR's clear).
+* `c2b4f120d1` ZJIT: Reuse gen_block_handler_opnd for C calls with a block: `block_arg_symbol` removed, both C-call
+  paths take the shared helper; comment and `unreachable!` wording.
+
+**The vm_method.c change fixes master too.** `review/alias_visi.rb`: `B#n` made private through `define_method` with
+`A#m`'s definition, warmed through subclass `C`, then `B.alias_method :n, :m`. Master prints `super_method` owner `A`,
+the same steps without the visibility change print `nil`, and the fixed build prints `nil` for both, with and without
+`RUBY_BOX=1`. My earlier visibility probes (`probes/visi_*.rb`) did not hit this and showed no difference.
+
+**Evidence** ([round9](../../bench/upstream/zs1/round9/)), dev build of the final tree unless noted:
+* test_method, test_alias, test_module, test_refinement: 528 tests with no failures in the interpreter, under
+  `--yjit` and under `--zjit-call-threshold=1` (on `1c05e75caa`, same code; test_alias rerun on `c2b4f120d1`, 21/21
+  in all three). With the re-lookup removed, test_alias fails the visibility case.
+* btest 2155/2155 interpreter, 2152/2152 `--yjit`, 2155/2155 at thresholds 1 and 2.
+* zjit-test 2113/2114; the failure is `test_profile_frames_during_direct_jit_to_jit_entry` (SIGABRT, also on master),
+  which passes 5 of 5 alone. test_zjit_cli 35 tests, 7911 assertions, no failures.
+* Round 8 RUBY_BOX matrix identical to round 8; round 7 probes and k0kubun's repro match.
+* railsbench not rerun: the delta changes no generated code for it.
+
+**Review.** The thermos-sol re-review of the delta was refused by the model's safety check, so thermos-opus took it as
+the coordinator's fallback: approve, no must-fix. No other caller writes to the stale entry (only `rb_add_alias` uses
+the returned entry; coverage and the performance warning read fields the clone shares); the re-lookup can only find
+the entry or its clone, across origins, refinements, ICLASSes and boxes; the codegen refactor is identical for iseq,
+Symbol and no block. Taken: the master-failing test, test name, `unreachable!` message, commit message. Not taken:
+`Default` on `Invariants` still skips the seed, inlining `gen_block_handler_specval`, rewording `497eb3b5ed`'s
+message (it says what assume_root_box missed relative to master, not to its parent), and separating the vm_method.c
+fix into its own PR (Thomas's call).

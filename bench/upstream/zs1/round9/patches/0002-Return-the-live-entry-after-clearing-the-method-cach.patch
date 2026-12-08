@@ -1,4 +1,4 @@
-From 16c635ad215ecba464e4a54344da10a4980c3db2 Mon Sep 17 00:00:00 2001
+From 71092414c1b8bc54edab512995676aff496f019f Mon Sep 17 00:00:00 2001
 From: Thomas Klemm <github@tklemm.eu>
 Date: Tue, 8 Dec 2026 09:31:11 +0000
 Subject: [PATCH 2/3] Return the live entry after clearing the method cache
@@ -7,20 +7,33 @@ Re-adding a method with its own definition reuses the entry. Clearing
 the method cache for a class with subclasses can then replace that
 entry with a clone, so look it up again instead of returning the
 obsolete one, which alias_method would otherwise update.
+
+This happens on the visibility change path as well: aliasing a method
+onto a private entry with the same definition left the alias pointing
+at the superclass method for super_method.
 ---
- test/ruby/test_alias.rb | 10 ++++++++++
+ test/ruby/test_alias.rb | 19 +++++++++++++++++++
  vm_method.c             |  2 ++
- 2 files changed, 12 insertions(+)
+ 2 files changed, 21 insertions(+)
 
 diff --git a/test/ruby/test_alias.rb b/test/ruby/test_alias.rb
-index 1f65ca555c..44649930d8 100644
+index 1f65ca555c..44d94b0ec4 100644
 --- a/test/ruby/test_alias.rb
 +++ b/test/ruby/test_alias.rb
-@@ -315,6 +315,16 @@ def foo = 1
+@@ -315,6 +315,25 @@ def foo = 1
      2.times { assert_equal(1, call.(o)) }
    end
  
-+  def test_alias_basic_method_onto_itself
++  def test_alias_same_definition_after_cache_clear
++    a = Class.new { def m = 1 }
++    b = Class.new(a)
++    c = Class.new(b)
++    b.define_method(:n, a.instance_method(:m))
++    b.send(:private, :n)
++    3.times { c.new.send(:n) }
++    b.alias_method :n, :m
++    assert_nil(b.instance_method(:n).super_method)
++
 +    assert_separately([], "#{<<~"begin;"}\n#{<<~'end;'}")
 +    begin;
 +      50.times { Object == Object }
