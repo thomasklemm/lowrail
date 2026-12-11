@@ -122,7 +122,7 @@ Foreign PRs and watches in snap.sh (never post there):
 - ruby/ruby#18616 (tekknolagi): report merge/close, loss of the no_side_exits part (NSE line) or a stall (earliest
   2026-12-03); then lead 15a is free again.
 - ruby/ruby#16909 (Earlopain, closed): our reply 7222359284; report replies by nobu, hsbt, eregon or others verbatim.
-- rails/rails #60336 (merge, close, questions to us, change requests), #59631, #58483, #59500, #57057: replies after our comments, pushes, merge or close.
+- rails/rails #59631, #58483, #59500, #57057: replies after our comments, pushes, merge or close.
 - gshutler/useragent (repo watch, held UA1): any gshutler act, master commit or gem release after 0.16.11.
 - with_advisory_lock gem (issue 149): a release, and whether it fixes the issue.
 
