@@ -1,0 +1,35 @@
+[after ] 21 tests, 102 assertions, 0 failures, 0 errors, 0 skips
+[after --yjit] 21 tests, 102 assertions, 0 failures, 0 errors, 0 skips
+[after --zjit] 21 tests, 102 assertions, 0 failures, 0 errors, 0 skips
+[after --zjit-call-threshold=1] 21 tests, 102 assertions, 0 failures, 0 errors, 0 skips
+[after ] repro: [:a, :p]
+[after --yjit] repro: [:a, :p]
+[after --zjit] repro: [:a, :p]
+[after --zjit --zjit-call-threshold=1] repro: [:a, :p]
+ vm_method.c | 1 -
+ 1 file changed, 1 deletion(-)
+[before ]   1) Failure:
+[before ] <[:a, :p]> expected but was
+[before ] <[:a, :a, :p]>.
+[before ] 21 tests, 102 assertions, 1 failures, 0 errors, 0 skips
+[before --yjit]   1) Failure:
+[before --yjit] <[:a, :p]> expected but was
+[before --yjit] <[:a, :a, :p]>.
+[before --yjit] 21 tests, 102 assertions, 1 failures, 0 errors, 0 skips
+[before --zjit]   1) Failure:
+[before --zjit] <[:a, :p]> expected but was
+[before --zjit] <[:a, :a, :p]>.
+[before --zjit] 21 tests, 102 assertions, 1 failures, 0 errors, 0 skips
+[before --zjit-call-threshold=1]   1) Failure:
+[before --zjit-call-threshold=1] <[:a, :p]> expected but was
+[before --zjit-call-threshold=1] <[:a, :a, :p]>.
+[before --zjit-call-threshold=1] 21 tests, 102 assertions, 1 failures, 0 errors, 0 skips
+[before ] repro: [:a, :a, :p]
+[before --yjit] repro: [:a, :a, :p]
+[before --zjit] repro: [:a, :a, :p]
+[before --zjit --zjit-call-threshold=1] repro: [:a, :a, :p]
+RESTORED
+[core ] 684 tests, 17825 assertions, 0 failures, 0 errors, 32 skips
+[core --yjit] 684 tests, 17715 assertions, 0 failures, 0 errors, 32 skips
+[core --zjit-call-threshold=1] 684 tests, 17998 assertions, 0 failures, 0 errors, 32 skips
+[btest] PASS all 2157 tests

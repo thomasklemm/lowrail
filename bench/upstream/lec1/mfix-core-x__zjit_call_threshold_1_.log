@@ -1,0 +1,113 @@
+generating x86_64-linux-fake.rb
+x86_64-linux-fake.rb updated
+	BASERUBY = /home/user/.local/share/mise/installs/ruby/4.0.7/bin/ruby --disable=gems
+	CC = gcc
+	LD = ld
+	LDSHARED = gcc -shared
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wdeprecated-declarations -Wdiv-by-zero -Wduplicated-cond -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wimplicit-fallthrough=0 -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-packed-bitfield-compat -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wsuggest-attribute=format -Wsuggest-attribute=noreturn -Wunused-variable -Wmisleading-indentation -Wundef  
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/x86_64-linux -I.ext/include -I/home/user/src/ruby-mfix/include -I/home/user/src/ruby-mfix -I/home/user/src/ruby-mfix/prism -I/home/user/src/ruby-mfix/enc/unicode/18.0.0   -Dmodular_gc_dir=
+	CPPFLAGS =   
+	DLDFLAGS = -Wl,--compress-debug-sections=zlib -fstack-protector-strong -pie  
+	SOLIBS = -lz -lrt -lrt -lgmp -ldl -lcrypt -lm -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = 
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/home/user/build/mfix/target/release/' '/home/user/src/ruby-mfix/yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/home/user/build/mfix/target/release/' '/home/user/src/ruby-mfix/zjit/src/lib.rs'
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+generating enc.mk
+making enc
+make[1]: Entering directory '/home/user/build/mfix'
+make[1]: Nothing to be done for 'enc'.
+make[1]: Leaving directory '/home/user/build/mfix'
+making srcs under enc
+make[1]: Entering directory '/home/user/build/mfix'
+make[1]: Nothing to be done for 'srcs'.
+make[1]: Leaving directory '/home/user/build/mfix'
+generating transdb.h
+transdb.h unchanged
+making trans
+make[1]: Entering directory '/home/user/build/mfix'
+make[1]: Nothing to be done for 'trans'.
+make[1]: Leaving directory '/home/user/build/mfix'
+making encs
+make[1]: Entering directory '/home/user/build/mfix'
+make[1]: Nothing to be done for 'encs'.
+make[1]: Leaving directory '/home/user/build/mfix'
+rm -rf .bundle/gems/win32ole-1.9.3/
+generating makefiles ext/configure-ext.mk
+ext/configure-ext.mk updated
+make[1]: Entering directory '/home/user/build/mfix'
+make[1]: Leaving directory '/home/user/build/mfix'
+generating makefile exts.mk
+exts.mk unchanged
+make[1]: Entering directory '/home/user/build/mfix'
+make[2]: Entering directory '/home/user/build/mfix/ext/coverage'
+make[2]: Leaving directory '/home/user/build/mfix/ext/coverage'
+make[2]: Entering directory '/home/user/build/mfix/ext/date'
+make[2]: Leaving directory '/home/user/build/mfix/ext/date'
+make[2]: Entering directory '/home/user/build/mfix/ext/digest'
+make[2]: Leaving directory '/home/user/build/mfix/ext/digest'
+make[2]: Entering directory '/home/user/build/mfix/ext/digest/sha2'
+make[2]: Leaving directory '/home/user/build/mfix/ext/digest/sha2'
+make[2]: Entering directory '/home/user/build/mfix/ext/io/console'
+make[2]: Leaving directory '/home/user/build/mfix/ext/io/console'
+make[2]: Entering directory '/home/user/build/mfix/ext/json'
+make[2]: Leaving directory '/home/user/build/mfix/ext/json'
+make[2]: Entering directory '/home/user/build/mfix/ext/objspace'
+make[2]: Leaving directory '/home/user/build/mfix/ext/objspace'
+make[2]: Entering directory '/home/user/build/mfix/ext/openssl'
+make[2]: Leaving directory '/home/user/build/mfix/ext/openssl'
+make[2]: Entering directory '/home/user/build/mfix/ext/psych'
+make[2]: Leaving directory '/home/user/build/mfix/ext/psych'
+make[2]: Entering directory '/home/user/build/mfix/ext/pty'
+make[2]: Leaving directory '/home/user/build/mfix/ext/pty'
+make[2]: Entering directory '/home/user/build/mfix/ext/ripper'
+make[2]: Leaving directory '/home/user/build/mfix/ext/ripper'
+make[2]: Entering directory '/home/user/build/mfix/ext/rubyvm'
+make[2]: Leaving directory '/home/user/build/mfix/ext/rubyvm'
+make[2]: Entering directory '/home/user/build/mfix/ext/socket'
+make[2]: Leaving directory '/home/user/build/mfix/ext/socket'
+make[2]: Entering directory '/home/user/build/mfix/ext/strscan'
+make[2]: Leaving directory '/home/user/build/mfix/ext/strscan'
+make[2]: Entering directory '/home/user/build/mfix/.bundle/gems/bigdecimal-4.1.3/ext/bigdecimal'
+make[2]: Leaving directory '/home/user/build/mfix/.bundle/gems/bigdecimal-4.1.3/ext/bigdecimal'
+make[2]: Entering directory '/home/user/build/mfix/.bundle/gems/debug-1.11.2/ext/debug'
+make[2]: Leaving directory '/home/user/build/mfix/.bundle/gems/debug-1.11.2/ext/debug'
+make[2]: Entering directory '/home/user/build/mfix/.bundle/gems/fiddle-1.1.8/ext/fiddle'
+make[2]: Leaving directory '/home/user/build/mfix/.bundle/gems/fiddle-1.1.8/ext/fiddle'
+make[2]: Entering directory '/home/user/build/mfix/.bundle/gems/nkf-0.3.0/ext/nkf'
+make[2]: Leaving directory '/home/user/build/mfix/.bundle/gems/nkf-0.3.0/ext/nkf'
+make[2]: Entering directory '/home/user/build/mfix/.bundle/gems/prism-2.2.0/ext/prism'
+make[2]: Leaving directory '/home/user/build/mfix/.bundle/gems/prism-2.2.0/ext/prism'
+make[2]: Entering directory '/home/user/build/mfix/.bundle/gems/racc-1.8.1/ext/racc/cparse'
+make[2]: Leaving directory '/home/user/build/mfix/.bundle/gems/racc-1.8.1/ext/racc/cparse'
+make[2]: Entering directory '/home/user/build/mfix/.bundle/gems/rbs-4.2.0/ext/rbs_extension'
+make[2]: Leaving directory '/home/user/build/mfix/.bundle/gems/rbs-4.2.0/ext/rbs_extension'
+make[2]: Entering directory '/home/user/build/mfix/.bundle/gems/syslog-0.4.0/ext/syslog'
+make[2]: Leaving directory '/home/user/build/mfix/.bundle/gems/syslog-0.4.0/ext/syslog'
+make[2]: Entering directory '/home/user/build/mfix'
+make[2]: 'ruby' is up to date.
+make[2]: Leaving directory '/home/user/build/mfix'
+make[1]: Leaving directory '/home/user/build/mfix'
+make[1]: Entering directory '/home/user/build/mfix'
+make[1]: Nothing to be done for 'note'.
+make[1]: Leaving directory '/home/user/build/mfix'
+Run options: 
+  --seed=16482
+  "--ruby=./miniruby -I/home/user/src/ruby-mfix/lib -I. -I.ext/common  /home/user/src/ruby-mfix/tool/runruby.rb --extout=.ext  -- --zjit-call-threshold=1"
+  --excludes-dir=/home/user/src/ruby-mfix/test/.excludes
+  --name=!/memory_leak/
+
+# Running tests:
+
+Finished tests in 17.143494s, 39.8985 tests/s, 1049.8443 assertions/s.
+684 tests, 17998 assertions, 0 failures, 0 errors, 32 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-11T10:10:07Z thomasklemm/live-entry-after-cache-clear 2b13c81a16) +ZJIT dev +PRISM [x86_64-linux]
