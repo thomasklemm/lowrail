@@ -1,0 +1,18 @@
+ test/ruby/test_alias.rb | 19 -------------------
+ vm_method.c             |  2 --
+ 2 files changed, 21 deletions(-)
+     SIGABRT [   1.635s] ( 675/2114) zjit codegen::tests::test_profile_frames_during_direct_jit_to_jit_entry
+     Summary [  23.717s] 2114 tests run: 2113 passed, 1 failed, 15 skipped
+[cli] 35 tests, 7911 assertions, 0 failures, 0 errors, 0 skips
+[core ] 527 tests, 6623 assertions, 0 failures, 0 errors, 0 skips
+[core --yjit] 527 tests, 6623 assertions, 0 failures, 0 errors, 0 skips
+[core --zjit-call-threshold=1] 527 tests, 6624 assertions, 0 failures, 0 errors, 0 skips
+[btest t1] PASS all 2155 tests
+[btest t2] PASS all 2155 tests
+MATRIX_SAME
+[probes] 24 MATCH, 0 other
+[sol alias repro ] [BasicObject, BasicObject]
+[sol alias repro --yjit] [BasicObject, BasicObject]
+[sol alias repro --zjit] [BasicObject, BasicObject]
+[sol alias repro --zjit --zjit-call-threshold=1] [BasicObject, BasicObject]
+RESTORED

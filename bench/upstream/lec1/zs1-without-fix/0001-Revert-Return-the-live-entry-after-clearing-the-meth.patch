@@ -1,0 +1,59 @@
+From ce486895e197395b229a73578fbc2c88814b152a Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 11 Dec 2026 10:05:25 +0000
+Subject: [PATCH] Revert "Return the live entry after clearing the method
+ cache"
+
+This reverts commit 71092414c1b8bc54edab512995676aff496f019f.
+The fix goes in its own pull request.
+---
+ test/ruby/test_alias.rb | 19 -------------------
+ vm_method.c             |  2 --
+ 2 files changed, 21 deletions(-)
+
+diff --git a/test/ruby/test_alias.rb b/test/ruby/test_alias.rb
+index 44d94b0ec4..1f65ca555c 100644
+--- a/test/ruby/test_alias.rb
++++ b/test/ruby/test_alias.rb
+@@ -315,25 +315,6 @@ def foo = 1
+     2.times { assert_equal(1, call.(o)) }
+   end
+ 
+-  def test_alias_same_definition_after_cache_clear
+-    a = Class.new { def m = 1 }
+-    b = Class.new(a)
+-    c = Class.new(b)
+-    b.define_method(:n, a.instance_method(:m))
+-    b.send(:private, :n)
+-    3.times { c.new.send(:n) }
+-    b.alias_method :n, :m
+-    assert_nil(b.instance_method(:n).super_method)
+-
+-    assert_separately([], "#{<<~"begin;"}\n#{<<~'end;'}")
+-    begin;
+-      50.times { Object == Object }
+-      Module.class_eval { alias_method :==, :equal? }
+-      assert_nil(Object.method(:==).super_method)
+-      assert_nil(Module.instance_method(:==).super_method)
+-    end;
+-  end
+-
+   def test_alias_memory_leak
+     assert_no_memory_leak([], "#{<<~"begin;"}", "#{<<~'end;'}", rss: true)
+     begin;
+diff --git a/vm_method.c b/vm_method.c
+index 092403bacf..aeb7c345f3 100644
+--- a/vm_method.c
++++ b/vm_method.c
+@@ -1594,8 +1594,6 @@ rb_method_entry_make(VALUE klass, ID mid, VALUE defined_class, rb_method_visibil
+             METHOD_ENTRY_FLAGS_SET(old_me, visi, FALSE);
+             if (visi_changed || basic_cleared) {
+                 rb_clear_method_cache(klass, mid);
+-                /* Clearing the cache can replace the entry with a clone */
+-                if (rb_id_table_lookup(mtbl, mid, &data)) old_me = (rb_method_entry_t *)data;
+             }
+             return old_me;
+         }
+-- 
+2.55.0
+
