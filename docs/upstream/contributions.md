@@ -145,10 +145,9 @@ comes from our change:
 * cells-rails fails from dependency drift on a master with no CI run since 2024 (checked from the logs 2026-11-20).
 
 **Conflicts:** ruby/ruby#19912 (ZS1) conflicts with master in `zjit.c` and `zjit/src/cruby_bindings.inc.rs`. These
-are code files, not CHANGELOG, so `script/pr-queue rebase` doesn't apply. ruby/ruby#19487 conflicts in
-`test/ruby/test_yjit.rb` (adjacent tests) and #19659 in `zjit/src/hir.rs` (a logic resolution); both are rebased and
-tested on master 043c01dae5 (2026-12-14) but not pushed: the token lacks the `workflow` scope, and the last base
-without workflow changes predates the commits they conflict with. The other 52 open PRs merge cleanly.
+are code files, not CHANGELOG, so `script/pr-queue rebase` doesn't apply. ruby/ruby#19659 conflicts in
+`zjit/src/hir.rs` (a logic resolution), rebased and tested on master 043c01dae5 (2026-12-14), unpushed until its
+review approves. ruby/ruby#19487 was rebased and pushed 2026-12-14. The other 53 open PRs merge cleanly.
 
 **Comments waiting on us:** none. On every open PR, our reply comes after the last human comment, review or inline
 thread. The latest replies are to skipkayhil on rails/rails#60072 (05:23 UTC question, 06:31 UTC answer) and to
@@ -169,7 +168,7 @@ something:
 | [Shopify/tapioca#2748](https://github.com/Shopify/tapioca/pull/2748) | TAP2748 | 2026-10-20 | 42 d | mergeable | maintainers | no response; tapioca merged others since (last 2026-11-26) |
 | [rails/importmap-rails#336](https://github.com/rails/importmap-rails/pull/336) | IMP336 | 2026-10-22 | 40 d | mergeable | maintainers | no response; no merge in the repo since 2026-10-09 |
 | [rubocop/rubocop-performance#550](https://github.com/rubocop/rubocop-performance/pull/550) | RCP550 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 (another author) merged 2026-11-08 |
-| [ruby/ruby#19487](https://github.com/ruby/ruby/pull/19487) | RUBY19487 | 2026-10-22 | 40 d | conflicting | k0kubun | approved 2026-10-22, not merged; conflicts with master since 12-04, rebased locally 2026-12-14, push blocked (token lacks `workflow` scope) |
+| [ruby/ruby#19487](https://github.com/ruby/ruby/pull/19487) | RUBY19487 | 2026-10-22 | 40 d | mergeable | k0kubun | approved 2026-10-22, not merged; rebased onto master 043c01dae5 and pushed 2026-12-14 (conflict in adjacent tests only) |
 | [ruby/ruby#19492](https://github.com/ruby/ruby/pull/19492) | RUBY19492 | 2026-10-22 | 40 d | mergeable | k0kubun | approved 2026-10-22, not merged; the red Windows 11-arm jobs are an MSVC compiler crash that also hit master then, not from this change |
 | [rubocop/rubocop-performance#551](https://github.com/rubocop/rubocop-performance/pull/551) | RCP551 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 merged 2026-11-08 |
 | [tzinfo/tzinfo#171](https://github.com/tzinfo/tzinfo/pull/171) | TZ2 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #170 (same file, another author) merged 2026-11-16, ours still merges |
