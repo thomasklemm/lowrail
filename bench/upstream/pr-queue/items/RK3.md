@@ -19,6 +19,8 @@ risky: false
 state: ready
 pr: 2557
 note: >-
+  2026-12-14 (CI check): Test External red on 3.3/3.4/4.0 is Sinatra CommonMarkerTest (2 failures); Rails Action Pack
+  external passes (4,545 runs); rack main fails the same way (run 49089707792, 2026-12-13). Not ours.
   2026-11-30 (jeremyevans, https://github.com/rack/rack/pull/2557#discussion_r4743876317: declined the delegation,
   asked for `Rack.private_constant :Unescape`): third commit amended with `private_constant :Unescape` after the
   module in lib/rack/unescape.rb and "a private Rack::Unescape module" in the message (rebuilt with commit-tree, no

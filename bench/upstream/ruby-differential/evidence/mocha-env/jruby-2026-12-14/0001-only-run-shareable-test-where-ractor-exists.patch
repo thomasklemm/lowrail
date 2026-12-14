@@ -1,0 +1,36 @@
+From c3416a63f9d81ed6506b7a813b6285091821e43e Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Mon, 14 Dec 2026 11:50:48 +0000
+Subject: [PATCH] Only run the shareable object unit test where Ractor exists
+
+JRuby reports Ruby 4.0 compatibility but has no Ractor, so the test
+raised NameError there. Mocha::ObjectMethods#mocha_shareable? already
+checks defined?(Ractor), and the test now uses the same condition.
+---
+ test/unit/object_methods_test.rb | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/test/unit/object_methods_test.rb b/test/unit/object_methods_test.rb
+index feb5b492..56360a37 100644
+--- a/test/unit/object_methods_test.rb
++++ b/test/unit/object_methods_test.rb
+@@ -1,7 +1,6 @@
+ # frozen_string_literal: true
+ 
+ require File.expand_path('../../test_helper', __FILE__)
+-require 'mocha/ruby_version'
+ require 'mocha/object_methods'
+ require 'mocha/mockery'
+ require 'mocha/mock'
+@@ -47,7 +46,7 @@ class ObjectMethodsTest < Mocha::TestCase
+     assert_nil @object.reset_mocha
+   end
+ 
+-  if Mocha::RUBY_V30_PLUS
++  if defined?(Ractor)
+     def test_should_build_and_reset_mocha_for_frozen_shareable_object
+       object = Ractor.make_shareable(Object.new.extend(Mocha::ObjectMethods))
+       mocha = object.mocha
+-- 
+2.55.0
+
