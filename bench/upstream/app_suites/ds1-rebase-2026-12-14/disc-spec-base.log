@@ -1,0 +1,31 @@
+
+Randomized with seed 27324
+Running 34 examples
+....................F.............
+
+Failures:
+
+  1) Chat category_serializer#has_chat_channels when the category has a channel returns true
+     Failure/Error: expect(serializer.as_json[:has_chat_channels]).to eq(true)
+
+       expected: true
+            got: false
+
+       (compared using ==)
+
+       Diff:
+       @@ -1 +1 @@
+       -true
+       +false
+     # ./plugins/chat/spec/plugin_spec.rb:363:in 'block (4 levels) in <main>'
+     # ./spec/support/discourse_event_helper.rb:42:in 'block (2 levels) in <main>'
+
+Finished in 5.46 seconds (files took 3.63 seconds to load)
+34 examples, 1 failure
+
+Failed examples:
+
+rspec ./plugins/chat/spec/plugin_spec.rb:362 # Chat category_serializer#has_chat_channels when the category has a channel returns true
+
+Randomized with seed 27324
+
