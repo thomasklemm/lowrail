@@ -1,0 +1,29 @@
+1:  a3134958 ! 1:  c6beba42 Keep mocks of shareable objects such as ENV out of instance variables
+    @@ Commit message
+     
+      ## lib/mocha/object_methods.rb ##
+     @@ lib/mocha/object_methods.rb: module Mocha
+    -       alias_method :_method, :method
+    -     end
+    - 
+    +   #
+    +   # Both {#expects} and {#stubs} return an {Expectation} which can be further modified by methods on {Expectation}.
+    +   module ObjectMethods
+     +    # @private
+     +    SHAREABLE_MOCKS = {}.compare_by_identity
+     +
+2:  288f24aa ! 2:  2ebb8c5e Keep mocks of shareable objects in the Mockery
+    @@ lib/mocha/mockery.rb: module Mocha
+     
+      ## lib/mocha/object_methods.rb ##
+     @@ lib/mocha/object_methods.rb: module Mocha
+    -       alias_method :_method, :method
+    -     end
+    - 
+    +   #
+    +   # Both {#expects} and {#stubs} return an {Expectation} which can be further modified by methods on {Expectation}.
+    +   module ObjectMethods
+     -    # @private
+     -    SHAREABLE_MOCKS = {}.compare_by_identity
+     -
+3:  c3416a63 = 3:  6787949b Only run the shareable object unit test where Ractor exists
