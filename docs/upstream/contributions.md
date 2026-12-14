@@ -138,12 +138,17 @@ freerange/mocha#809, trailblazer/cells-rails#75 and discourse/discourse#45658 (c
 comes from our change:
 
 * rack#2557 and mocha#809 fail the same jobs on their base branch.
-* The Windows 11-arm jobs on #19492 failed inside a run that concluded `success`.
-* #20169 timed out in `TestIO#test_copy_stream_socket6` on Windows.
+* The Windows 11-arm jobs on #19492 stopped at an MSVC internal compiler error (`thread_sync.c(446)`) before any
+  test ran; master hit the same jobs 51 times in 192 runs on 11-13 to 11-17 and has been green since (checked 2026-12-14).
+* #20169 timed out in `TestIO#test_copy_stream_socket6` in tarball-test's Windows 2025 job; master hit the same
+  timeout in the same job on 2026-11-28 (checked 2026-12-14).
 * cells-rails fails from dependency drift on a master with no CI run since 2024 (checked from the logs 2026-11-20).
 
 **Conflicts:** ruby/ruby#19912 (ZS1) conflicts with master in `zjit.c` and `zjit/src/cruby_bindings.inc.rs`. These
-are code files, not CHANGELOG, so `script/pr-queue rebase` doesn't apply. The other 54 open PRs merge cleanly.
+are code files, not CHANGELOG, so `script/pr-queue rebase` doesn't apply. ruby/ruby#19487 conflicts in
+`test/ruby/test_yjit.rb` (adjacent tests) and #19659 in `zjit/src/hir.rs` (a logic resolution); both are rebased and
+tested on master 043c01dae5 (2026-12-14) but not pushed: the token lacks the `workflow` scope, and the last base
+without workflow changes predates the commits they conflict with. The other 52 open PRs merge cleanly.
 
 **Comments waiting on us:** none. On every open PR, our reply comes after the last human comment, review or inline
 thread. The latest replies are to skipkayhil on rails/rails#60072 (05:23 UTC question, 06:31 UTC answer) and to
@@ -164,13 +169,13 @@ something:
 | [Shopify/tapioca#2748](https://github.com/Shopify/tapioca/pull/2748) | TAP2748 | 2026-10-20 | 42 d | mergeable | maintainers | no response; tapioca merged others since (last 2026-11-26) |
 | [rails/importmap-rails#336](https://github.com/rails/importmap-rails/pull/336) | IMP336 | 2026-10-22 | 40 d | mergeable | maintainers | no response; no merge in the repo since 2026-10-09 |
 | [rubocop/rubocop-performance#550](https://github.com/rubocop/rubocop-performance/pull/550) | RCP550 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 (another author) merged 2026-11-08 |
-| [ruby/ruby#19487](https://github.com/ruby/ruby/pull/19487) | RUBY19487 | 2026-10-22 | 40 d | mergeable | k0kubun | approved 2026-10-22, not merged |
-| [ruby/ruby#19492](https://github.com/ruby/ruby/pull/19492) | RUBY19492 | 2026-10-22 | 40 d | mergeable | k0kubun | approved 2026-10-22, not merged; the red Windows 11-arm jobs may fail (their run concluded success), not from this change |
+| [ruby/ruby#19487](https://github.com/ruby/ruby/pull/19487) | RUBY19487 | 2026-10-22 | 40 d | conflicting | k0kubun | approved 2026-10-22, not merged; conflicts with master since 12-04, rebased locally 2026-12-14, push blocked (token lacks `workflow` scope) |
+| [ruby/ruby#19492](https://github.com/ruby/ruby/pull/19492) | RUBY19492 | 2026-10-22 | 40 d | mergeable | k0kubun | approved 2026-10-22, not merged; the red Windows 11-arm jobs are an MSVC compiler crash that also hit master then, not from this change |
 | [rubocop/rubocop-performance#551](https://github.com/rubocop/rubocop-performance/pull/551) | RCP551 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 merged 2026-11-08 |
 | [tzinfo/tzinfo#171](https://github.com/tzinfo/tzinfo/pull/171) | TZ2 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #170 (same file, another author) merged 2026-11-16, ours still merges |
 | [rubocop/rubocop-performance#552](https://github.com/rubocop/rubocop-performance/pull/552) | RCP552 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 merged 2026-11-08 |
 | [basecamp/once-campfire#417](https://github.com/basecamp/once-campfire/pull/417) | CF417 | 2026-10-26 | 36 d | mergeable | maintainers | no response; stacked on #346 (pre-Lowrail, open) |
-| [ruby/ruby#19659](https://github.com/ruby/ruby/pull/19659) | RUBY19659 | 2026-11-02 | 29 d | mergeable | XrXr | his 2026-11-24 changes request answered with the redesign 2026-11-25; the request still shows |
+| [ruby/ruby#19659](https://github.com/ruby/ruby/pull/19659) | RUBY19659 | 2026-11-02 | 29 d | conflicting | XrXr | his 2026-11-24 changes request answered with the redesign 2026-11-25; the request still shows; conflicts with master since 12-10, rebased locally 2026-12-14 (logic resolution, review pending), push blocked (token lacks `workflow` scope) |
 | [rails/rails#59565](https://github.com/rails/rails/pull/59565) | PR59565 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
 | [ruby-i18n/i18n#763](https://github.com/ruby-i18n/i18n/pull/763) | I18N763 | 2026-11-03 | 28 d | mergeable | maintainers | no response; no merge in the repo since 2026-10-24 |
 | [ruby-i18n/i18n#764](https://github.com/ruby-i18n/i18n/pull/764) | I18N764 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
@@ -195,7 +200,7 @@ something:
 | [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | 2026-11-15 | 16 d | conflicting | us | **conflicts with master** in `zjit.c` and `zjit/src/cruby_bindings.inc.rs` (code, not CHANGELOG); approved by k0kubun 2026-11-25, XrXr's 2026-11-24 changes request still shows |
 | [rack/rack#2557](https://github.com/rack/rack/pull/2557) | RK3 | 2026-11-18 | 13 d | mergeable | jeremyevans | his 2026-11-30 inline request (`Rack.private_constant :Unescape`) done in e348e55 the same day; the red jobs fail the same way on rack main |
 | [rmosolgo/graphql-ruby#5908](https://github.com/rmosolgo/graphql-ruby/pull/5908) | GQ1 | 2026-11-18 | 13 d | mergeable | maintainers | no response; #5909 (another author) merged 2026-11-23 |
-| [ruby/ruby#20169](https://github.com/ruby/ruby/pull/20169) | ZSV1 | 2026-11-25 | 6 d | mergeable | maintainers | the one red job (Windows `TestIO#test_copy_stream_socket6` timeout) is not from this change |
+| [ruby/ruby#20169](https://github.com/ruby/ruby/pull/20169) | ZSV1 | 2026-11-25 | 6 d | mergeable | maintainers | the one red job (Windows `TestIO#test_copy_stream_socket6` timeout) also failed on master 2026-11-28, not from this change |
 | [coorasse/cancancan#941](https://github.com/coorasse/cancancan/pull/941) | CC1 | 2026-11-25 | 6 d | mergeable | maintainers | no response |
 | [ruby/ruby#20208](https://github.com/ruby/ruby/pull/20208) | TN1 | 2026-11-26 | 5 d | mergeable | maintainers | no response |
 | [inertiajs/inertia-rails#449](https://github.com/inertiajs/inertia-rails/pull/449) | INRP1 | 2026-11-26 | 5 d | mergeable | maintainers | no response; CI green |
