@@ -1,0 +1,9 @@
+merged tree origin/master 37f5ad805f + 79d6703902 (local merge 2ce6fb9e10), dev build, 2026-12-14
+[] test_alias 21 tests, 102 assertions, 0 failures, 0 errors, 0 skips
+[] repro [:a, :p]
+[--yjit] test_alias 21 tests, 102 assertions, 0 failures, 0 errors, 0 skips
+[--yjit] repro [:a, :p]
+[--zjit] test_alias 21 tests, 102 assertions, 0 failures, 0 errors, 0 skips
+[--zjit] repro [:a, :p]
+[--zjit-call-threshold=1] test_alias 21 tests, 102 assertions, 0 failures, 0 errors, 0 skips
+[--zjit-call-threshold=1] repro [:a, :p]
