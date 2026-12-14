@@ -482,8 +482,9 @@ enter the queue at `built`; an item is `reviewed` only when the floor below appr
   recorded under its name. Default `thermos-sol` (`thermos` in its own GPT-6.2 Sol thread, `openai/gpt-6.2-sol`,
   effort `high`: correctness, exactness probe, maintainability, and the body, comments and commit message sentence by
   sentence). `opus` or `thermos-opus` where OpenAI's checks stop a review, for crash and memory-safety fixes, for our
-  own safety guards, and for anything a Sonnet thread produced. Astra (`openai/gpt-6-astra`) or `fable` only where the
-  coordinator wants an adversarial or special pass instead. Diffs over 200 changed lines (or several files, or a new
+  own safety guards, and for anything a Sonnet thread produced. Astra (`openai/gpt-6.3-astra`) is the other regular
+  reviewer (Thomas, 2026-12-14): use it often, above all as the last pass before anything opens upstream. `fable`
+  where the coordinator wants a special pass. Diffs over 200 changed lines (or several files, or a new
   mechanism) need a thermos pass as that review. Then Thomas reviews by hand; `script/pr-queue open` and `ready`
   need an approving model pass and a `thomas` pass on the current head. Every brief keeps the relevance and currency
   check of every project the text cites ([Pull requests](#pull-requests)).
@@ -509,7 +510,10 @@ Beyond the floor:
 * **Active Record adapter or schema changes run `script/min-versions` before review** (2026-11-25): their tests on the oldest supported SQLite (and a middle
   one), PostgreSQL, MySQL and Ruby, base versus head ([usage](upstream/ar-adapter-suite.md#oldest-supported-versions-2026-11-25)).
 
-Models (Thomas, 2026-11-17 to 12-08): Sol is GPT-6.2 Sol (Thomas, 2026-12-08; was 6.1) at `high` (2026-12-01; was `xhigh`); Astra is GPT-6 Astra. Build and
+Models (Thomas, 2026-11-17 to 12-14): Sol is GPT-6.2 Sol (Thomas, 2026-12-08; was 6.1) at `high` (2026-12-01; was `xhigh`); Astra is GPT-6.3 Astra
+(`openai/gpt-6.3-astra`, Thomas, 2026-12-14; was GPT-6 Astra), used heavily as a reviewer and also to lead builds.
+Gemini 4 Neon (`google-vertex/gemini-4-neon`) where it helps, for planning and debugging; check its claims, it
+overstates what it finds. Build and
 review threads run as plain Opus 5.5 (`anthropic/claude-opus-5-5`), not Claude Code external agents (same model on the
 linked subscription), at `high` for reviews, exactness work and hard builds, `medium` for record updates, reruns and
 small follow-ups. Fable is `anthropic/claude-fable-5-2`, with its own quota: hard investigations and special reviews.
@@ -519,7 +523,8 @@ and measurement runs with a fixed recipe, CI follow-ups, rebases without conflic
 exactness work, upstream text, design questions and reviews. A Sonnet thread whose task turns into one of these
 hands it to Opus. Whatever a Sonnet thread produces for upstream or for a decision (code, records with claims,
 measurements) gets an `opus` review as well, besides the usual passes. Record in the thread's report whether Sonnet's
-result needed corrections; decide after a week. Lead models stay Claude (Thomas, 2026-11-27); OpenAI models review.
+result needed corrections; decide after a week. Lead models are Claude or Astra (Thomas, 2026-12-14; until then Claude
+only); the other OpenAI models review.
 
 ### Exactness checklist
 
