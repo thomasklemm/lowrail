@@ -1,0 +1,309 @@
+{
+ "pr": {
+  "url": "https://github.com/freerange/mocha/pull/809",
+  "title": "Keep mocks of shareable objects such as ENV out of instance variables",
+  "body": "On Ruby master (4.1), stubbing a method on `ENV` raises:\n\n```ruby\nENV.stubs(:[]).with(\"API_KEY\").returns(\"secret\")\n# Ractor::IsolationError: can't modify instance variables of a shareable Object\n```\n\nRuby 4.1 no longer allows instance variables on objects that are Ractor-shareable but not frozen ([Bug #22291](https://bugs.ruby-lang.org/issues/22291)), and `ENV` is one. Mocha keeps a stubbed object's mock in `@mocha`, so every `ENV.stubs` and `ENV.expects` fails. Tests in [Capistrano 3.20.1](https://github.com/capistrano/capistrano/blob/f40817b449c113a4fce039a318b92e63e1d10c85/spec/lib/capistrano/configuration/servers_spec.rb#L275-L276) and [Sure v0.7.6-hotfix.2](https://github.com/we-promise/sure/blob/c241a66da7634118b485a9ee561f7c94bbe4efc3/test/models/provider/jev_test.rb#L359-L360) do this.\n\nFor such objects the mock now lives in a Hash keyed by identity, set and cleared where `@mocha` was. Classes and modules are shareable but still take instance variables, so they keep `@mocha`, as does every other object.",
+  "state": "OPEN",
+  "updatedAt": "2026-12-14T12:07:12Z",
+  "createdAt": "2026-11-27T12:48:59Z",
+  "closedAt": null,
+  "comments": {
+   "totalCount": 3,
+   "nodes": [
+    {
+     "author": {
+      "login": "floehopper"
+     },
+     "createdAt": "2026-12-01T09:44:48Z",
+     "url": "https://github.com/freerange/mocha/pull/809#issuecomment-7307144375",
+     "body": "@thomasklemm Thanks for submitted this. I'm not very familiar with the Ractor functionality yet. Is this a problem even when not using Ractor functionality?"
+    },
+    {
+     "author": {
+      "login": "thomasklemm"
+     },
+     "createdAt": "2026-12-01T10:56:31Z",
+     "url": "https://github.com/freerange/mocha/pull/809#issuecomment-7308944410",
+     "body": "Yes. It happens in an ordinary test suite that never uses Ractors. Ruby marks `ENV` as Ractor-shareable, and on Ruby master setting an instance variable on any shareable object other than a class or module raises, in the main Ractor too ([ruby/ruby@73055acd57](https://github.com/ruby/ruby/commit/73055acd57), [Bug #22291](https://bugs.ruby-lang.org/issues/22291)). Before that change, the check only applied when a non-main Ractor read such an instance variable.\n\nSo this plain Minitest test passes on Ruby 4.0 and fails on Ruby master with Mocha's main branch:\n\n```ruby\nrequire \"minitest/autorun\"\nrequire \"mocha/minitest\"\n\nclass EnvStubTest < Minitest::Test\n  def test_stub_env\n    ENV.stubs(:[]).with(\"API_KEY\").returns(\"secret\")\n    assert_equal \"secret\", ENV[\"API_KEY\"]\n  end\nend\n```\n\n```\nRactor::IsolationError: can't modify instance variables of a shareable Object\n    lib/mocha/object_methods.rb:26:in 'Mocha::ObjectMethods#mocha'\n    lib/mocha/object_methods.rb:146:in 'block in Mocha::ObjectMethods#stubs'\n```\n\nWith this PR it passes on both.\n"
+    },
+    {
+     "author": {
+      "login": "thomasklemm"
+     },
+     "createdAt": "2026-12-03T13:52:35Z",
+     "url": "https://github.com/freerange/mocha/pull/809#issuecomment-7380528922",
+     "body": "Thanks for the review! I've pushed a commit that addresses all three points:\n\n- The mocks of shareable objects now live in the current `Mockery`, in a Hash that is cleared with its other mocks on teardown, behind `Mockery#mock_impersonating_shareable` and `#reset_mock_impersonating_shareable`. The constant is gone.\n- `mock_impersonating` is called in one place for each kind of object.\n- The comment is gone. The commit message explains why classes and modules keep using `@mocha`, and a new unit test stubs a frozen shareable object, which can't hold `@mocha` on any Ruby with Ractors. It fails on `main` with a `FrozenError` on Ruby 4.0 too.\n\nThe full test suite passes on Ruby 4.0.7 and on Ruby master. I'm happy to squash the two commits if you prefer.\n"
+    }
+   ]
+  },
+  "timelineItems": {
+   "totalCount": 11,
+   "nodes": [
+    {
+     "__typename": "PullRequestCommit"
+    },
+    {
+     "__typename": "AssignedEvent",
+     "actor": {
+      "login": "floehopper"
+     },
+     "createdAt": "2026-11-27T13:40:19Z"
+    },
+    {
+     "__typename": "LabeledEvent",
+     "actor": {
+      "login": "floehopper"
+     },
+     "createdAt": "2026-11-27T13:40:36Z",
+     "label": {
+      "name": "bug-report"
+     }
+    },
+    {
+     "__typename": "LabeledEvent",
+     "actor": {
+      "login": "floehopper"
+     },
+     "createdAt": "2026-11-27T13:40:36Z",
+     "label": {
+      "name": "under-investigation"
+     }
+    },
+    {
+     "__typename": "IssueComment"
+    },
+    {
+     "__typename": "MentionedEvent"
+    },
+    {
+     "__typename": "SubscribedEvent"
+    },
+    {
+     "__typename": "IssueComment"
+    },
+    {
+     "__typename": "PullRequestReview"
+    },
+    {
+     "__typename": "PullRequestCommit"
+    },
+    {
+     "__typename": "IssueComment"
+    },
+    {
+     "__typename": "PullRequestCommit"
+    }
+   ]
+  },
+  "mergedAt": null,
+  "mergedBy": null,
+  "isDraft": false,
+  "headRefOid": "c3416a63f9d81ed6506b7a813b6285091821e43e",
+  "baseRefOid": "99da677165a5ef21cc5ad21da733e82fc6aa2636",
+  "baseRefName": "main",
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "UNSTABLE",
+  "reviewDecision": null,
+  "commits": {
+   "totalCount": 3,
+   "nodes": [
+    {
+     "commit": {
+      "oid": "a3134958dc38c52d9c498a09d9bcd269184ee1dd",
+      "message": "Keep mocks of shareable objects such as ENV out of instance variables\n\nRuby 4.1 forbids instance variables on objects that are Ractor-shareable\nbut not frozen [Bug #22291], so stubbing a method on ENV raised\nRactor::IsolationError when Mocha stored the object's mock in @mocha.\n\nThe mock of such an object now lives in a Hash keyed by identity, with\nthe same lifetime @mocha had. Classes and modules are shareable too,\nbut still allow instance variables, so they keep using @mocha.",
+      "committedDate": "2026-11-27T12:41:32Z",
+      "committer": {
+       "user": {
+        "login": "thomasklemm"
+       }
+      }
+     }
+    },
+    {
+     "commit": {
+      "oid": "288f24aa1fa253b5dd633510502f7315eb5c8c04",
+      "message": "Keep mocks of shareable objects in the Mockery\n\nStore them in the current Mockery instead of a constant on ObjectMethods,\nso they are cleared with the Mockery's other mocks on teardown, and build\nthem in one place.\n\nOnly non-module objects take this path: classes and modules are shareable\ntoo, but they still allow instance variables, so they keep using @mocha.\nThe new unit test uses a frozen shareable object, which can't hold @mocha.",
+      "committedDate": "2026-12-01T14:09:50Z",
+      "committer": {
+       "user": {
+        "login": "thomasklemm"
+       }
+      }
+     }
+    },
+    {
+     "commit": {
+      "oid": "c3416a63f9d81ed6506b7a813b6285091821e43e",
+      "message": "Only run the shareable object unit test where Ractor exists\n\nJRuby reports Ruby 4.0 compatibility but has no Ractor, so the test\nraised NameError there. Mocha::ObjectMethods#mocha_shareable? already\nchecks defined?(Ractor), and the test now uses the same condition.",
+      "committedDate": "2026-12-14T11:50:48Z",
+      "committer": {
+       "user": {
+        "login": "thomasklemm"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "reviews": {
+   "totalCount": 1,
+   "nodes": [
+    {
+     "author": {
+      "login": "floehopper"
+     },
+     "state": "COMMENTED",
+     "submittedAt": "2026-12-01T13:42:00Z",
+     "url": "https://github.com/freerange/mocha/pull/809#pullrequestreview-6132336328",
+     "body": "Thanks again for submitting this. I'm definitely happy to accept a PR to fix this issue. However, I've added a few comments inline to see if it can be improved a bit before we get it merged."
+    }
+   ]
+  },
+  "reviewThreads": {
+   "totalCount": 3,
+   "nodes": [
+    {
+     "isResolved": false,
+     "isOutdated": true,
+     "path": "lib/mocha/object_methods.rb",
+     "comments": {
+      "totalCount": 1,
+      "nodes": [
+       {
+        "author": {
+         "login": "floehopper"
+        },
+        "createdAt": "2026-12-01T13:37:39Z",
+        "url": "https://github.com/freerange/mocha/pull/809#discussion_r4754941091",
+        "body": "Using a constant like this seems a bit odd/surprising to me. I wonder whether it would make more sense to push this into the `Mockery` class where presumably it could safely be stored as an instance variable with suitable methods to add to / access it?"
+       }
+      ]
+     }
+    },
+    {
+     "isResolved": false,
+     "isOutdated": false,
+     "path": "lib/mocha/object_methods.rb",
+     "comments": {
+      "totalCount": 1,
+      "nodes": [
+       {
+        "author": {
+         "login": "floehopper"
+        },
+        "createdAt": "2026-12-01T13:39:26Z",
+        "url": "https://github.com/freerange/mocha/pull/809#discussion_r4754972107",
+        "body": "Minor: It feels like there's a bit of duplication in here, e.g. could we avoid calling `Mocha::Mockery.instance.mock_impersonating(self)` in two places?"
+       }
+      ]
+     }
+    },
+    {
+     "isResolved": false,
+     "isOutdated": true,
+     "path": "lib/mocha/object_methods.rb",
+     "comments": {
+      "totalCount": 1,
+      "nodes": [
+       {
+        "author": {
+         "login": "floehopper"
+        },
+        "createdAt": "2026-12-01T13:40:26Z",
+        "url": "https://github.com/freerange/mocha/pull/809#discussion_r4754991408",
+        "body": "Minor: I'd prefer to capture this explanation in the commit note or in an explanatory unit test rather than as a comment that can easily get out-of-date."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "context": "ci/circleci: build-jruby:latest-Gemfile",
+   "state": "FAILURE",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/f38ffceb-a751-454a-8060-dc38aaab9847"
+  },
+  {
+   "context": "ci/circleci: Gemfile.minitest.latest",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/2a617b5c-0996-470d-8670-dd5cf45e0743"
+  },
+  {
+   "context": "ci/circleci: Gemfile.test-unit.latest",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/b44af52f-14a8-4789-9d7d-972309e16bd5"
+  },
+  {
+   "context": "ci/circleci: build-ruby:2.2-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/b93582e8-e002-4026-861f-d8703cc3d92e"
+  },
+  {
+   "context": "ci/circleci: build-ruby:2.3-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/cfec4f3b-4124-46a4-b2ef-dbdccb3f5c7a"
+  },
+  {
+   "context": "ci/circleci: build-ruby:2.4-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/ae1cac5c-6114-495f-827f-e8f454cc08cf"
+  },
+  {
+   "context": "ci/circleci: build-ruby:2.5-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/44a375d9-d75a-43aa-8f92-cac20c3844da"
+  },
+  {
+   "context": "ci/circleci: build-ruby:2.6-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/551300ff-fda1-4812-b5bb-5953dc673e28"
+  },
+  {
+   "context": "ci/circleci: build-ruby:2.7-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/87e1b1bf-fc91-49b2-9851-ede83d71b134"
+  },
+  {
+   "context": "ci/circleci: build-ruby:3.0-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/05a64d54-dd11-4166-82a2-3c72625f654b"
+  },
+  {
+   "context": "ci/circleci: build-ruby:3.1-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/664576a3-ad34-4722-a0c7-7a9499b36360"
+  },
+  {
+   "context": "ci/circleci: build-ruby:3.2-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/bd10cd51-b4c7-4792-ae05-a336791b4058"
+  },
+  {
+   "context": "ci/circleci: build-ruby:3.3-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/119d859a-fed2-46e8-98a9-8b70b437df57"
+  },
+  {
+   "context": "ci/circleci: build-ruby:3.4-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/08368183-4e53-4791-aa5f-06a536c2ac3b"
+  },
+  {
+   "context": "ci/circleci: build-ruby:4.0-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/3f027542-e512-4de6-8891-d455f5e7024c"
+  },
+  {
+   "context": "ci/circleci: build-ruby:latest-Gemfile",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/d2d74ebe-b375-4be4-8c61-703e3c182b13"
+  },
+  {
+   "context": "ci/circleci: lint",
+   "state": "SUCCESS",
+   "targetUrl": "https://app.circleci.com/workflow/e3213e72-96be-4cd2-bed2-a110033b7d99/job/9d51be3d-6048-48e3-8566-01fa7dcfaccd"
+  }
+ ]
+}

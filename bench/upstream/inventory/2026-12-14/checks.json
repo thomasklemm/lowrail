@@ -1,0 +1,244 @@
+{
+  "ruby": [
+    [
+      19681,
+      true,
+      "clean",
+      "691cf3d3c44aea68f348e01f98d63c5e701e619b",
+      "e8415313f5b5fe9aeb9eb11d010b19a374d3173e"
+    ],
+    [
+      19912,
+      false,
+      "dirty",
+      "68b69ea5f47d496fb62566b7110ea451ea3e78f5",
+      "9e975b0304020206c001555a4e4e569dda7aec28"
+    ],
+    [
+      20261,
+      true,
+      "clean",
+      "54c940128e690373aebacf56a6db9f02a4e03aba",
+      "48fcdd5a29ea085692f5fbb9eddc5099dc527dc6"
+    ],
+    [
+      20266,
+      true,
+      "clean",
+      "2bda3f18fa443e82d3172db13deeede7c567734a",
+      "0d399335b733776187e43a783e5f950c18ad881c"
+    ],
+    [
+      20267,
+      true,
+      "clean",
+      "151bebd34d0b5eb78aea88a849d8ba11177cfbf6",
+      "0d399335b733776187e43a783e5f950c18ad881c"
+    ],
+    [
+      20302,
+      true,
+      "clean",
+      "7179df39804e8618ea803b452de038c366417874",
+      "48fcdd5a29ea085692f5fbb9eddc5099dc527dc6"
+    ],
+    [
+      19487,
+      false,
+      "dirty",
+      "4df57bd3332dc74797707b800eec90c0393aff33",
+      "f6a88fafb20e75511b7e7eb96e93c04074bba512"
+    ],
+    [
+      19659,
+      false,
+      "dirty",
+      "3082a65f14dab818703866d7fdba879f102f94d2",
+      "54b8f88f24fdf805142aedf6b3d63c519f60c3a9"
+    ],
+    [
+      19492,
+      true,
+      "unstable",
+      "e8629f928aa61574fe05ad36f6a1e5c73854ac89",
+      "3be2b028a77b8f5dd3fe4e3d910a7f2eadf75631"
+    ],
+    [
+      20169,
+      true,
+      "unstable",
+      "d0f0dc2da57a4b2d070d279fa4e5b67078d14a34",
+      "274cfe719ad275bcd66bd8c7201ff871e217c9a2"
+    ]
+  ],
+  "files": [
+    [
+      "test/ruby/test_yjit.rb",
+      "yjit/src/codegen.rs"
+    ],
+    [
+      "zjit/src/hir/opt_tests.rs",
+      "zjit/src/profile.rs"
+    ],
+    [
+      "test/ruby/test_alias.rb",
+      "test/ruby/test_zjit_cli.rb",
+      "vm_method.c",
+      "zjit.c",
+      "zjit/bindgen/src/main.rs",
+      "zjit/src/backend/lir.rs",
+      "zjit/src/codegen.rs",
+      "zjit/src/codegen_tests.rs",
+      "zjit/src/cruby.rs",
+      "zjit/src/cruby_bindings.inc.rs",
+      "zjit/src/hir.rs",
+      "zjit/src/hir/opt_tests.rs",
+      "zjit/src/hir/tests.rs",
+      "zjit/src/invariants.rs",
+      "zjit/src/payload.rs",
+      "zjit/src/state.rs",
+      "zjit/src/stats.rs"
+    ]
+  ],
+  "merged773": [
+    "https://github.com/sparklemotion/sqlite3-ruby/pull/773",
+    "2026-11-12T16:00:35Z",
+    "d1d82840f35507066cf7b0c885d2e78fcc274aa4"
+  ],
+  "sqlite": [
+    [
+      "d1d82840f35507066cf7b0c885d2e78fcc274aa4",
+      "d1d82840f35507066cf7b0c885d2e78fcc274aa4",
+      "ahead",
+      1,
+      0
+    ],
+    [
+      "d1d82840f35507066cf7b0c885d2e78fcc274aa4",
+      "d1d82840f35507066cf7b0c885d2e78fcc274aa4",
+      "ahead",
+      1,
+      0
+    ]
+  ],
+  "mocha": [
+    {
+      "build_num": 21395,
+      "vcs_revision": "288f24aa1fa253b5dd633510502f7315eb5c8c04",
+      "status": "failed",
+      "failed": [
+        {
+          "name": "apt-get install -y git build-essential",
+          "status": "failed",
+          "exit_code": 100
+        }
+      ]
+    },
+    {
+      "build_num": 21531,
+      "vcs_revision": "99da677165a5ef21cc5ad21da733e82fc6aa2636",
+      "status": "failed",
+      "failed": [
+        {
+          "name": "bundle exec rake test 2>&1 | tee >(grep -q \"warning:\" && exit 1)",
+          "status": "failed",
+          "exit_code": 1
+        },
+        {
+          "name": "bundle exec rake test 2>&1 | tee >(grep -q \"warning:\" && exit 1)",
+          "status": "failed",
+          "exit_code": 1
+        },
+        {
+          "name": "bundle exec rake test 2>&1 | tee >(grep -q \"warning:\" && exit 1)",
+          "status": "failed",
+          "exit_code": 1
+        },
+        {
+          "name": "bundle exec rake test 2>&1 | tee >(grep -q \"warning:\" && exit 1)",
+          "status": "failed",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "build_num": 21718,
+      "vcs_revision": "dcfa4d10e63618f6cbae4f231254e2568e4bec08",
+      "status": "success",
+      "failed": []
+    }
+  ],
+  "related": [
+    [
+      "https://github.com/ruby/strscan/issues/237",
+      "mojavelinux",
+      "strscan 3.1.9 breaks scan behavior for multibyte characters",
+      "closed",
+      "2026-12-13T12:21:39Z",
+      "The following code has worked in strscan since Ruby < 2, but breaks in strscan 3.1.9.\n\n```rb\nrequire 'strscan'\n\nrx = /.*?(?=[ \\t]*(,|$))/\n\ninput = 'caption=⏻ Tip'\nss = StringScanner.new input\nss.scan_until '='\np %(#{ss.get_byte}#{ss.scan rx"
+    ],
+    [
+      "https://github.com/ruby/strscan/pull/238",
+      "kou",
+      "Add a compatibility workaround for UTF-8 mid-character match",
+      "closed",
+      "2026-12-13T12:21:38Z",
+      "Fix GH-237\n\nGH-219 made matching return `nil` when the scan position isn't the head of a character. This is the expected behavior because the result of matching from the middle of a character is undefined. For example, `\\w` and `\\p{...}` do"
+    ],
+    [
+      "https://github.com/rails/rails/pull/60084",
+      "northeastprince",
+      "Relax Action View's Prism version constraint",
+      "closed",
+      "2026-12-01T19:17:14Z",
+      "### Motivation / Background\n\n#59919 introduced a `~> 1.0` constraint on Prism in Action View, forcing applications already using Prism 2.x to downgrade. There doesn't appear to be a specific reason for the upper bound, and compatibility wit"
+    ],
+    [
+      "https://github.com/marcoroth/herb/pull/3008",
+      "ken3ypa",
+      "Engine: trim standalone inline Ruby comments and indented statements after comments",
+      "open",
+      null,
+      "Fixes #2892.\n\nWhen `trim` is enabled, two cases left a whitespace-only line behind:\n\n1. Standalone `<% # comment %>` lines returned early in `visit_erb_content_node` before `process_erb_tag`, so their leading indentation and trailing newlin"
+    ],
+    [
+      "https://github.com/shioyama/mobility/pull/693",
+      "anthony0030",
+      "Translate where and find_by queries on Rails 8.2",
+      "open",
+      null,
+      "Fixes #692.\n\nOn Rails main, `Post.i18n.where(title: \"Hello\")` and `Post.i18n.find_by(title: \"Hello\")` no longer translate `title`. Since rails/rails#59634 (commit c8490688), `Relation#where`, `#where!` and `#find_by` call the internal `_whe"
+    ]
+  ],
+  "fix": [
+    "419ef6f92bcc0a6b573da5aec24d4f793c65f20d",
+    "k0kubun",
+    "ZJIT: Specialize zsuper from methods with keyword parameters",
+    {
+      "additions": 77,
+      "blob_url": "https://github.com/k0kubun/ruby/blob/419ef6f92bcc0a6b573da5aec24d4f793c65f20d/zjit%2Fsrc%2Fhir.rs",
+      "changes": 108,
+      "contents_url": "https://api.github.com/repos/k0kubun/ruby/contents/zjit%2Fsrc%2Fhir.rs?ref=419ef6f92bcc0a6b573da5aec24d4f793c65f20d",
+      "deletions": 31,
+      "filename": "zjit/src/hir.rs",
+      "patch": "@@ -3434,8 +3434,8 @@ struct CallerArguments<'a> {\n     original: &'a [InsnId],\n     /// Call-site flags from the Send's callinfo.\n     flags: u32,\n-    /// Explicit keyword metadata, or null when the caller has no keywords.\n-    kwarg: *const rb_callinfo_kwarg,\n+    /// Symbols of the explicit keywords, empty when the caller has no keywords.\n+    keywords: Vec<VALUE>,\n     /// Number of explicit keyword values at the end of `original`.\n     kwarg_count: usize,\n     /// Index of the caller splat array, when VM_CALL_ARGS_SPLAT is set.\n@@ -3456,23 +3456,29 @@ impl<'a> CallerArguments<'a> {\n     /// Do this once per Send so builds for different splat lengths share the same layout.\n     fn new(original: &'a [InsnId], ci: *const rb_callinfo) -> Self {\n         let flags = unsafe { rb_vm_ci_flag(ci) };\n-        let kwarg = unsafe { rb_vm_ci_kwarg(ci) };\n-        let kwarg_count = if kwarg.is_null() {\n-            0\n-        } else {\n-            (unsafe { get_cikw_keyword_len(kwarg) }) as usize\n-        };\n+        let keywords = ci_keywords(ci);\n+        let kwarg_count = keywords.len();\n         let splat_arg_idx = if flags & VM_CALL_ARGS_SPLAT != 0 {\n             // The splat array is the final positional operand, before explicit keyword values.\n             Some(original.len() - kwarg_count - 1)\n         } else {\n             None\n         };\n \n-        Self { original, flags, kwarg, kwarg_count, splat_arg_idx, kwrest_hash: None }\n+        Self { original, flags, keywords, kwarg_count, splat_arg_idx, kwrest_hash: None }\n     }\n }\n \n+/// Symbols of the explicit keywords of a callinfo\n+fn ci_keywords(ci: *const rb_callinfo) -> Vec<VALUE> {\n+    let kwarg = unsafe { rb_vm_ci_kwarg(ci) };\n+    if kwarg.is_null() {\n+        return vec![];\n+    }\n+    let len = unsafe { get_cikw_keyword_len(kwarg) };\n+    (0..len).map(|i| unsafe { get_cikw_keywords_idx(kwarg, i) }).collect()\n+}\n+\n /// Caller splat expansion selected for one SendDirect path.\n #[derive(Clone, Copy)]\n struct CallerSplat {\n@@ -4880,6 +4886,30 @@ impl Function {\n         matches!(args.last().map(|&hash| self.find_ref(hash)), Some(Insn::NewHash { elements, .. }) if !elements.is_empty())\n     }\n \n+    /// The keywords and values of a keyword splat that is a new Hash literal with unique static\n+    /// Symbol keys, e.g. the one that a zsuper from a method with keyword parameters makes of\n+    /// them. Passing them as explicit keywords is the same as passing the Hash as a keyword splat.\n+    fn static_keyword_splat(&self, flags: u32, args: &[InsnId]) -> Option<Vec<(VALUE, InsnId)>> {\n+        if flags & (VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT) != (VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT)\n+            || flags & (VM_CALL_ARGS_SPLAT | VM_CALL_KWARG | VM_CALL_ARGS_BLOCKARG | VM_CALL_FORWARDING) != 0 {\n+            return None;\n+        }\n+        let Insn::NewHash { elements, .. } = self.find_ref(*args.last()?) else { return None };\n+        if elements.is_empty() {\n+            return None;\n+        }\n+        let mut pairs: Vec<(VALUE, InsnId)> = Vec::with_capacity(elements.len() / 2);\n+        for pair in elements.chunks(2) {\n+            let &[key, value] = pair else { return None };\n+            let key = self.type_of(key).ruby_object().filter(|key| key.static_sym_p())?;\n+            if pairs.iter().any(|&(other, _)| other == key) {\n+                return None;\n+            }\n+            pairs.push((key, value));\n+        }\n+        Some(pairs)\n+    }\n+\n     /// Return the profiled type of the HIR instruction at the given Snapshot, if it is known to be\n     /// monomorphic or skewed polymorphic. This historical type\n     /// record is not a guarantee and must be checked with a GuardType or similar.\n@@ -5134,10 +5164,10 @@ impl Function {\n         caller_args: &CallerArguments,\n         iseq: IseqPtr,\n     ) -> Result<(Vec<SendDirectArg>, u32), SendFallbackReason> {\n-        let kwarg = caller_args.kwarg;\n+        let keywords = &caller_args.keywords;\n         let callee_keyword = unsafe { rb_get_iseq_body_param_keyword(iseq) };\n         if callee_keyword.is_null() {\n-            if kwarg.is_null() {\n+            if keywords.is_empty() {\n                 // Neither caller nor callee have keywords - nothing to do\n                 return Ok((args, 0));\n             }\n@@ -5158,13 +5188,12 @@ impl Function {\n             // Match vm_args.c's setup_parameters_complex via args_kw_argv_to_hash:\n             // explicit caller keywords passed to a method with no keyword table\n             // become one final positional Hash before regular parameter setup.\n-            let caller_kw_count = unsafe { get_cikw_keyword_len(kwarg) } as usize;\n+            let caller_kw_count = keywords.len();\n             let kw_args_start = args.len() - caller_kw_count;\n             let mut processed_args = args;\n             let keyword_values = processed_args.split_off(kw_args_start);\n             let mut elements = Vec::with_capacity(caller_kw_count * 2);\n-            for (i, value) in keyword_values.into_iter().enumerate() {\n-                let keyword = unsafe { get_cikw_keywords_idx(kwarg, i as i32) };\n+            for (&keyword, value) in keywords.iter().zip(keyword_values) {\n                 elements.push(SendDirectArg::Constant(keyword));\n                 elements.push(value);\n             }\n@@ -5173,8 +5202,8 @@ impl Function {\n             return Ok((processed_args, 0));\n         }\n \n-        // kwarg may be null if caller passes no keywords but callee has optional keywords\n-        let caller_kw_count = if kwarg.is_null() { 0 } else { (unsafe { get_cikw_keyword_len(kwarg) }) as usize };\n+        // keywords may be empty if caller passes no keywords but callee has optional keywords\n+        let caller_kw_count = keywords.len();\n         let callee_kw_count = unsafe { (*callee_keyword).num } as usize;\n \n         // When there are 31+ keywords, CRuby uses a hash instead of a fixnum bitmask\n@@ -5198,14 +5227,7 @@ impl Function {\n         let kw_args_start = args.len() - caller_kw_count;\n \n         // Build a mapping from caller keywords to their positions.\n-        let mut caller_kw_order: Vec<ID> = Vec::with_capacity(caller_kw_count);\n-        if !kwarg.is_null() {\n-            for i in 0..caller_kw_count {\n-                let sym = unsafe { get_cikw_keywords_idx(kwarg, i as i32) };\n-                let id = unsafe { rb_sym2id(sym) };\n-                caller_kw_order.push(id);\n-            }\n-        }\n+        let caller_kw_order: Vec<ID> = keywords.iter().map(|&sym| unsafe { rb_sym2id(sym) }).collect();\n \n         // Verify all caller keywords are expected by callee (no unknown keywords).\n         // Without **kwrest, unexpected keywords should raise ArgumentError at runtime.\n@@ -5283,7 +5305,7 @@ impl Function {\n             let mut elements = vec![];\n             for (j, value) in keyword_values.into_iter().enumerate() {\n                 if let Some(value) = value {\n-                    elements.push(SendDirectArg::Constant(unsafe { get_cikw_keywords_idx(kwarg, j as i32) }));\n+                    elements.push(SendDirectArg::Constant(keywords[j]));\n                     elements.push(value);\n                 }\n             }\n@@ -7310,14 +7332,21 @@ impl Function {\n                         let flags = unsafe { rb_vm_ci_flag(ci) };\n                         assert!(flags & VM_CALL_FCALL != 0);\n \n+                        // The keyword splat of a zsuper from a method with keyword parameters is a\n+                        // Hash literal of the keywords, which we pass as explicit keywords.\n+                        let static_kw_splat = match resolved.insn(self) {\n+                            Insn::InvokeSuper { args, .. } => self.static_keyword_splat(flags, args),\n+                            _ => unreachable!(\"expected InvokeSuper insn\"),\n+                        };\n                         // Reject calls with complex argument handling. Keyword arguments are\n                         // supported only for ISEQ targets, which are checked below.\n-                        if unspecializable_call_type(flags) {\n+                        let flags_for_check = if static_kw_splat.is_some() { flags & !(VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT) } else { flags };\n+                        if unspecializable_call_type(flags_for_check) {\n                             self.push_insn_id(block, insn_id);\n                             self.set_dynamic_send_reason(insn_id, SuperComplexArgsPass);\n                             continue;\n                         }\n-                        let has_kwarg = flags & VM_CALL_KWARG != 0;\n+                        let has_kwarg = flags & VM_CALL_KWARG != 0 || static_kw_splat.is_some();\n \n                         // Get the profiled CME from the current method.\n                         if self.profiles.is_none() {\n@@ -7393,7 +7422,24 @@ impl Function {\n                             // If not, we can't do direct dispatch.\n                             let super_iseq = unsafe { get_def_iseq_ptr((*super_cme).def) };\n                             // TODO: pass Option<blockiseq> to build_send_direct_args when we start specializing `super { ... }`.\n-                            let caller_args = CallerArguments::new(&args, ci);\n+                            let keyword_args: Vec<InsnId>;\n+                            // A forwardable callee takes the callinfo as is, so it needs the Hash.\n+                            let static_kw_splat = static_kw_splat.as_ref()\n+                                .filter(|_| unsafe { super_iseq.params() }.flags.forwardable() == 0);\n+                            let caller_args = if let Some(pairs) = static_kw_splat {\n+                                // Replace the Hash with its values, passed as explicit keywords.\n+                                keyword_args = args[..args.len() - 1].iter().copied().chain(pairs.iter().map(|&(_, value)| value)).collect();\n+                                CallerArguments {\n+                                    original: &keyword_args,\n+                                    flags: (flags & !(VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT)) | VM_CALL_KWARG,\n+                                    keywords: pairs.iter().map(|&(key, _)| key).collect(),\n+                                    kwarg_count: pairs.len(),\n+                                    splat_arg_idx: None,\n+                                    kwrest_hash: None,\n+                                }\n+                            } else {\n+                                CallerArguments::new(&args, ci)\n+                            };\n                             let Ok(call) = self.build_send_direct_args(&caller_args, None, super_iseq, false)\n                                 .inspect_err(|failure| failure.record(self, block, insn_id, SendDirectFallbackContext::Super)) else {\n                                 self.push_insn_id(block, insn_id); continue;\n@@ -7734,12 +7780,12 @@ impl Function {\n         }\n         // The merged callinfo of vm_caller_setup_fwd_args(): the caller's arguments and keywords\n         // after the site's leading positional arguments, called with the site's FCALL-ness.\n-        let kwarg = unsafe { rb_vm_ci_kwarg(caller_ci) };\n+        let keywords = ci_keywords(caller_ci);\n         let caller_args = CallerArguments {\n             original: &merged_args,\n             flags: (caller_flags & !(VM_CALL_ARGS_SIMPLE | VM_CALL_FCALL)) | (site_flags & VM_CALL_FCALL),\n-            kwarg,\n-            kwarg_count: if kwarg.is_null() { 0 } else { (unsafe { get_cikw_keyword_len(kwarg) }) as usize },\n+            kwarg_count: keywords.len(),\n+            keywords,\n             splat_arg_idx: None,\n             kwrest_hash: None,\n         };",
+      "raw_url": "https://github.com/k0kubun/ruby/raw/419ef6f92bcc0a6b573da5aec24d4f793c65f20d/zjit%2Fsrc%2Fhir.rs",
+      "sha": "c3c18c3f524b2e9cc3b11918807419eb327f4306",
+      "status": "modified"
+    }
+  ],
+  "run": [
+    43713337073,
+    "success"
+  ],
+  "workaround": [
+    "https://github.com/ruby/strscan/pull/238",
+    "2026-12-13T12:21:38Z"
+  ],
+  "control": [
+    "push",
+    "master",
+    "9e975b0304020206c001555a4e4e569dda7aec28",
+    "2026-12-07T19:35:02Z"
+  ]
+}

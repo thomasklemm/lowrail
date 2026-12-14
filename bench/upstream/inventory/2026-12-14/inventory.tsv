@@ -1,0 +1,285 @@
+url	queue	state	created	merged	closed	title
+https://github.com/skryukov/rails_vite/issues/56		CLOSED	2026-10-20T05:39:01Z		2026-11-03T20:51:44Z	Cache manifest digest outside local environments
+https://github.com/skryukov/rails_vite/pull/57		MERGED	2026-10-20T05:39:11Z	2026-11-12T20:40:15Z	2026-11-12T20:40:15Z	Memoize manifest digest outside local environments
+https://github.com/basecamp/once-campfire/pull/374	CF374	CLOSED	2026-10-20T11:03:39Z		2026-11-18T14:22:02Z	Parse the CSP importmap base URL once per request
+https://github.com/Shopify/tapioca/pull/2748	TAP2748	OPEN	2026-10-20T11:42:19Z			Avoid loading unused ActiveSupport::Configurable during reflection
+https://github.com/inertiajs/inertia-rails/pull/435	INR435	MERGED	2026-10-20T13:15:52Z	2026-11-17T10:48:20Z	2026-11-17T10:48:20Z	Apply DevTools URL redaction to fragment parameters
+https://github.com/inertiajs/inertia-rails/pull/436	INR436	MERGED	2026-10-20T13:15:53Z	2026-11-20T19:35:18Z	2026-11-20T19:35:18Z	Resolve nested serializers returned by prop types
+https://github.com/inertiajs/inertia-rails/pull/437	INR437	MERGED	2026-10-20T13:47:55Z	2026-11-18T09:07:51Z	2026-11-18T09:07:51Z	Reduce configuration binding and plain-data prop scan overhead
+https://github.com/rails/rails/pull/59235		MERGED	2026-10-21T11:44:26Z	2026-10-21T12:33:51Z	2026-10-21T12:33:52Z	Skip empty group mapping when building notification handles
+https://github.com/rails/rails/pull/59236		MERGED	2026-10-21T11:44:29Z	2026-10-21T12:46:29Z	2026-10-21T12:46:29Z	Avoid pair allocations when resolving CurrentAttributes defaults
+https://github.com/rails/rails/pull/59244		MERGED	2026-10-21T16:20:51Z	2026-10-21T16:46:28Z	2026-10-21T16:46:28Z	Avoid copying nested Symbol attribute keys
+https://github.com/ruby/prism/issues/4297		CLOSED	2026-10-21T17:39:24Z		2026-10-22T14:37:30Z	Rust Version naming: consider CRuby4_0 alongside CRuby3_5
+https://github.com/ruby/prism/pull/4298		MERGED	2026-10-21T18:17:30Z	2026-10-22T14:37:28Z	2026-10-22T14:37:28Z	Add CRuby4_0 to Rust version options
+https://github.com/rails/rails/pull/59252		MERGED	2026-10-21T18:39:15Z	2026-10-21T19:45:41Z	2026-10-21T19:45:41Z	Avoid pair arrays when generating error translations
+https://github.com/rails/rails/pull/59270		MERGED	2026-10-22T10:02:25Z	2026-10-22T15:33:36Z	2026-10-22T15:33:36Z	Reuse delegated type helper method names instead of rebuilding them per call
+https://github.com/ruby/ruby/pull/19478		CLOSED	2026-10-22T11:46:18Z		2026-10-23T00:17:51Z	ZJIT: Support direct sends with empty keyword rest
+https://github.com/rails/importmap-rails/pull/336	IMP336	OPEN	2026-10-22T17:31:20Z			Cache the modulepreload tags of an entry point and build them with fewer objects
+https://github.com/rails/rails/pull/59274		MERGED	2026-10-22T17:35:52Z	2026-10-22T20:35:57Z	2026-10-22T20:35:57Z	Reuse the unique sources array in asset tag helpers
+https://github.com/ruby/ruby/pull/19483		CLOSED	2026-10-22T17:36:29Z		2026-11-04T11:50:43Z	ZJIT: Guard protected sends with the runtime caller self
+https://github.com/ruby/ruby/pull/19484		MERGED	2026-10-22T17:53:51Z	2026-11-03T01:08:02Z	2026-11-03T01:08:02Z	ZJIT: Allow Proc block arguments for explicit block parameters
+https://github.com/sparklemotion/sqlite3-ruby/pull/758		MERGED	2026-10-22T18:01:02Z	2026-10-26T17:08:19Z	2026-10-26T17:08:19Z	Avoid allocating a row array when a statement is done
+https://github.com/ruby/ruby/pull/19485		MERGED	2026-10-22T19:14:44Z	2026-10-29T21:47:34Z	2026-10-29T21:47:34Z	ZJIT: Avoid accumulating send counters during specialization
+https://github.com/rubocop/rubocop-performance/pull/550	RCP550	OPEN	2026-10-22T19:45:55Z			Mark Performance/ChainArrayAllocation as unsafe and document ownership
+https://github.com/ruby/ruby/pull/19487	RUBY19487	OPEN	2026-10-22T19:49:58Z			YJIT: Compile super calls on Class and Module receivers
+https://github.com/ruby/ruby/pull/19488		CLOSED	2026-10-22T19:50:32Z		2026-10-26T17:59:48Z	ZJIT: Support direct sends with literal keyword rest
+https://github.com/ruby/ruby/pull/19492	RUBY19492	OPEN	2026-10-22T20:05:06Z			YJIT: Count dynamic sends before dispatch
+https://github.com/rubocop/rubocop-performance/pull/551	RCP551	OPEN	2026-10-22T20:12:19Z			[Fix #471] Preserve RedundantStringChars autocorrection boundaries
+https://github.com/rails/rails/pull/59278		MERGED	2026-10-22T20:25:32Z	2026-10-22T21:49:47Z	2026-10-22T21:49:47Z	Reuse PostgreSQL result fields when casting
+https://github.com/tzinfo/tzinfo/pull/171	TZ2	OPEN	2026-10-22T20:28:23Z			Decode signed 64-bit zoneinfo transition times directly
+https://github.com/rubocop/rubocop-performance/pull/552	RCP552	OPEN	2026-10-22T20:32:04Z			Clarify Performance/Casecmp Unicode and ASCII safety
+https://github.com/rubocop/rubocop-rails/pull/1670	RCR1670	MERGED	2026-10-22T20:41:50Z	2026-11-21T09:07:39Z	2026-11-21T09:07:39Z	Fix Rails/SelectMap false positives across record materialization
+https://github.com/caxlsx/caxlsx/pull/550		MERGED	2026-10-22T21:02:31Z	2026-11-03T17:55:11Z	2026-11-03T17:55:11Z	Avoid string allocation when inferring Integer cell types
+https://github.com/ruby/bigdecimal/pull/562	BD562	MERGED	2026-10-23T10:03:44Z	2026-11-19T16:56:46Z	2026-11-19T16:56:46Z	Reuse the frozen zero when converting Integer 0 to BigDecimal
+https://github.com/rails/rails/pull/59316		MERGED	2026-10-23T10:48:36Z	2026-10-24T02:34:22Z	2026-10-24T02:34:22Z	Reduce allocations when building HTTP URLs
+https://github.com/rails/rails/pull/59329		MERGED	2026-10-23T22:30:40Z	2026-10-24T02:42:03Z	2026-10-24T02:42:03Z	Reduce allocations when filtering route parameters
+https://github.com/basecamp/once-campfire/pull/417	CF417	CLOSED	2026-10-26T15:52:34Z		2026-12-03T17:33:18Z	Retry interrupted jobs that are safe to run again
+https://github.com/ruby/ruby/pull/19538		MERGED	2026-10-26T17:59:35Z	2026-10-29T20:53:38Z	2026-10-29T20:53:38Z	ZJIT: Exit with the original send's stack on stack overflow
+https://github.com/ruby/ruby/pull/19554		MERGED	2026-10-27T11:39:25Z	2026-10-29T20:52:27Z	2026-10-29T20:52:27Z	YJIT: Fall back for explicit keywords in IFUNC block calls
+https://github.com/ruby/ruby/pull/19555		CLOSED	2026-10-27T11:39:27Z		2026-10-30T10:14:37Z	ZJIT: Recompile once when a PatchPoint invalidates the final version
+https://github.com/ruby/ruby/pull/19558		CLOSED	2026-10-27T14:12:56Z		2026-11-04T09:43:24Z	ZJIT: Reprofile shape-polymorphic send misses
+https://github.com/ruby/ruby/pull/19586		MERGED	2026-10-28T18:12:27Z	2026-10-29T20:49:53Z	2026-10-29T20:49:53Z	ZJIT: Guard lookup entries when resolving aliases
+https://github.com/ruby/ruby/pull/19619		MERGED	2026-10-30T08:22:39Z	2026-10-30T16:11:26Z	2026-10-30T16:11:26Z	[4.0] YJIT: Fall back for explicit keywords in IFUNC block calls
+https://github.com/ruby/ruby/pull/19620		MERGED	2026-10-30T08:22:42Z	2026-11-06T13:16:54Z	2026-11-06T13:16:54Z	[3.4] YJIT: Fall back for explicit keywords in IFUNC block calls
+https://github.com/ruby/ruby/pull/19625		CLOSED	2026-10-30T14:29:06Z		2026-11-02T14:56:48Z	ZJIT: Add a Ruby fast path for Integer#step with a block
+https://github.com/rails/rails/pull/59533		MERGED	2026-11-02T15:45:51Z	2026-11-02T16:14:27Z	2026-11-02T16:14:27Z	Build WhereClause#ast predicates in one pass
+https://github.com/rails/rails/pull/59534		MERGED	2026-11-02T15:45:53Z	2026-11-02T19:15:55Z	2026-11-02T19:15:55Z	Map Arel project and order arguments in place
+https://github.com/ruby/ruby/pull/19648		MERGED	2026-11-02T16:42:22Z	2026-11-06T00:24:12Z	2026-11-06T00:24:12Z	YJIT: Check singleton attached-object identity in C
+https://github.com/rails/rails/pull/59535		MERGED	2026-11-02T17:09:04Z	2026-11-02T18:26:52Z	2026-11-02T18:26:52Z	Avoid a rest Array in HashWithIndifferentAccess#fetch
+https://github.com/rails/rails/pull/59536		MERGED	2026-11-02T17:11:17Z	2026-11-02T18:35:23Z	2026-11-02T18:35:23Z	Share an empty warnings Array when a query has none
+https://github.com/rails/rails/pull/59537		MERGED	2026-11-02T17:11:20Z	2026-11-02T18:42:16Z	2026-11-02T18:42:16Z	Take tag_string options before the optional content
+https://github.com/rails/rails/pull/59538		MERGED	2026-11-02T17:11:22Z	2026-11-02T18:55:52Z	2026-11-02T18:55:52Z	Pass frozen empty defaults when loading a relation
+https://github.com/rails/rails/pull/59539		MERGED	2026-11-02T17:11:24Z	2026-11-02T19:06:51Z	2026-11-02T19:06:51Z	Use drop instead of an endless Range for the join chain tail
+https://github.com/rails/rails/pull/59541		MERGED	2026-11-02T18:50:10Z	2026-11-02T19:28:15Z	2026-11-02T19:28:15Z	Skip unneeded Arrays when merging into an empty WhereClause
+https://github.com/rails/rails/pull/59542		MERGED	2026-11-02T18:50:13Z	2026-11-02T19:32:01Z	2026-11-02T19:32:01Z	Skip finalizing intents on checkin when none are pending
+https://github.com/rails/rails/pull/59543		MERGED	2026-11-02T18:50:17Z	2026-11-02T19:46:36Z	2026-11-02T19:46:36Z	Avoid copying relation values in except and only
+https://github.com/rails/rails/pull/59544		MERGED	2026-11-02T18:50:20Z	2026-11-02T19:50:13Z	2026-11-02T19:50:13Z	Only extract Ranges in ArrayHandler when there are any
+https://github.com/ruby/ruby/pull/19655		CLOSED	2026-11-02T22:40:27Z		2026-11-04T11:50:47Z	ZJIT: Pass a frozen empty array to empty anonymous rest
+https://github.com/rails/rails/pull/59551		MERGED	2026-11-02T23:23:37Z	2026-11-03T02:28:52Z	2026-11-03T02:28:52Z	Skip `extending!` in `Relation#merge` when there are no extensions
+https://github.com/rails/rails/pull/59552		MERGED	2026-11-02T23:23:39Z	2026-11-03T02:43:34Z	2026-11-03T02:43:34Z	Use the scopes as constraints of a direct association reflection
+https://github.com/rails/rails/pull/59553		MERGED	2026-11-02T23:23:41Z	2026-11-03T01:56:24Z	2026-11-03T01:56:24Z	Return a frozen empty Array from `default_extensions`
+https://github.com/ruby/ruby/pull/19659	RUBY19659	OPEN	2026-11-02T23:53:33Z			ZJIT: Drop surplus args when yielding to simple ISEQ blocks
+https://github.com/ruby/ruby/pull/19660		MERGED	2026-11-03T00:05:33Z	2026-11-03T16:41:27Z	2026-11-03T16:41:27Z	Don't ignore redefinition of Hash.new
+https://github.com/rails/rails/pull/59554		MERGED	2026-11-03T00:33:37Z	2026-11-03T02:25:36Z	2026-11-03T02:25:37Z	Don't build bang method names when merging relation values
+https://github.com/ruby/ruby/pull/19661		CLOSED	2026-11-03T00:48:13Z		2026-11-04T08:47:19Z	Keep the opt_new fast path for subclasses of Hash
+https://github.com/ruby/ruby/pull/19662		CLOSED	2026-11-03T00:48:15Z		2026-11-03T21:21:47Z	ZJIT: Specialize Hash.new in opt_new
+https://github.com/ruby/ruby/pull/19663		CLOSED	2026-11-03T00:48:18Z		2026-11-04T09:43:13Z	YJIT: Specialize Hash.new in opt_new
+https://github.com/rails/rails/pull/59555		MERGED	2026-11-03T00:54:46Z	2026-11-03T02:37:01Z	2026-11-03T02:37:01Z	Index what `each` yields in Enumerable#index_with again
+https://github.com/ruby/ruby/pull/19664		CLOSED	2026-11-03T00:54:48Z		2026-11-04T09:43:16Z	YJIT: Don't dup a splat array before slicing it for a rest parameter
+https://github.com/rails/rails/pull/59556		MERGED	2026-11-03T01:04:24Z	2026-11-03T03:29:32Z	2026-11-03T03:29:32Z	Read the other relation's values without a copy when merging
+https://github.com/rails/rails/pull/59557		CLOSED	2026-11-03T01:10:51Z		2026-11-05T17:56:29Z	Build `Array#index_with` without pair arrays on Ruby 4.1
+https://github.com/ruby/ruby/pull/19665		CLOSED	2026-11-03T01:10:53Z		2026-11-04T09:43:21Z	YJIT: Interpolate Integers and Modules without calling to_s
+https://github.com/ruby/ruby/pull/19666		CLOSED	2026-11-03T01:21:37Z		2026-11-04T09:43:19Z	YJIT: Don't dup a splat array the rest parameter can own
+https://github.com/rails/rails/pull/59558		MERGED	2026-11-03T01:34:57Z	2026-11-03T04:27:07Z	2026-11-03T04:27:08Z	Avoid scratch Arrays when casting PostgreSQL results
+https://github.com/ruby/ruby/pull/19667		CLOSED	2026-11-03T01:50:34Z		2026-11-03T02:46:39Z	Keep the opt_new fast path for subclasses of String and Array
+https://github.com/Shopify/ruby/issues/1095		OPEN	2026-11-03T01:51:29Z			ZJIT: Rest parameter copies a caller-built splat array that the interpreter reuses
+https://github.com/rails/rails/pull/59560		MERGED	2026-11-03T02:04:22Z	2026-11-03T04:38:59Z	2026-11-03T04:38:59Z	Reuse type map cache keys for PostgreSQL result columns
+https://github.com/rails/rails/pull/59561		MERGED	2026-11-03T02:07:26Z	2026-11-03T04:54:04Z	2026-11-03T04:54:04Z	Don't build the key String on every thread_mattr_accessor call
+https://github.com/rails/rails/pull/59562		MERGED	2026-11-03T02:18:41Z	2026-11-03T15:24:58Z	2026-11-03T15:24:58Z	Don't slice the event name on every ActiveSupport::Subscriber#call
+https://github.com/rails/rails/pull/59563		MERGED	2026-11-03T03:41:10Z	2026-11-03T08:49:31Z	2026-11-03T08:49:31Z	Serialize Active Job Hash arguments without pair Arrays
+https://github.com/inertiajs/inertia-rails/pull/441	INR441	MERGED	2026-11-03T03:41:13Z	2026-11-17T10:44:40Z	2026-11-17T10:44:40Z	Read Inertia headers by env key in the renderer
+https://github.com/rails/rails/pull/59564	PR59564	CLOSED	2026-11-03T03:43:13Z		2026-11-10T22:40:28Z	Build the preloader's working Arrays in place
+https://github.com/rails/rails/pull/59565	PR59565	OPEN	2026-11-03T03:55:53Z			Hint at casts when PostgreSQL rejects a bind parameter after a type name or IS
+https://github.com/inertiajs/inertia-rails/pull/442	INR442	MERGED	2026-11-03T03:59:51Z	2026-11-18T08:59:00Z	2026-11-18T08:59:00Z	Treat plain prop values as data in the props resolver
+https://github.com/ruby/ruby/pull/19670		CLOSED	2026-11-03T04:42:05Z		2026-11-10T22:38:58Z	Allocate one hash for keyword splats after dynamic keywords
+https://github.com/ruby/ruby/pull/19671		CLOSED	2026-11-03T05:02:47Z		2026-11-03T17:29:13Z	YJIT: Specialize sendforward when the caller passed no arguments
+https://github.com/rails/rails/pull/59568		MERGED	2026-11-03T07:45:06Z	2026-11-03T08:58:28Z	2026-11-03T08:58:28Z	Read attribute_types once when loading records
+https://github.com/rails/rails/pull/59569		MERGED	2026-11-03T07:45:10Z	2026-11-26T22:31:00Z	2026-11-26T22:31:00Z	Build the association alias tracker only for through chains
+https://github.com/rails/rails/pull/59570		MERGED	2026-11-03T07:45:13Z	2026-11-05T09:34:25Z	2026-11-05T09:34:25Z	Escape unsafe OutputBuffer appends without the super dispatch
+https://github.com/rails/rails/pull/59571		MERGED	2026-11-03T07:58:56Z	2026-11-03T13:59:13Z	2026-11-03T13:59:14Z	Define parameterless scope methods for lambda bodies without parameters
+https://github.com/mperham/connection_pool/pull/225		MERGED	2026-11-03T08:57:33Z	2026-11-03T17:56:35Z	2026-11-03T17:56:35Z	Reuse frozen interrupt masks in ConnectionPool#with
+https://github.com/ruby-i18n/i18n/pull/763	I18N763	OPEN	2026-11-03T09:38:41Z			Skip the String comparison when a fallback hits the requested locale
+https://github.com/Shopify/ruby/issues/1099		CLOSED	2026-11-03T09:44:17Z		2026-11-03T20:51:41Z	ZJIT: Polymorphic fallbacks on Rails are mostly lost profiles and per-class receivers (data from 9 apps + ruby-bench)
+https://github.com/rails/rails/pull/59574	PR59574	MERGED	2026-11-03T10:08:00Z	2026-11-25T16:22:55Z	2026-11-25T16:22:55Z	Deprecate a positional table name in Arel::Table.new
+https://github.com/ruby-i18n/i18n/pull/764	I18N764	OPEN	2026-11-03T10:18:49Z			Avoid wrapping scalar defaults in an Array in Fallbacks#extract_non_symbol_default!
+https://github.com/rails/rails/pull/59576		MERGED	2026-11-03T10:57:04Z	2026-11-03T14:19:34Z	2026-11-03T14:19:34Z	Compile a single-predicate where clause without a nodes Array
+https://github.com/ruby-i18n/i18n/pull/765	I18N765	OPEN	2026-11-03T11:17:45Z			Build the fallback options without a keyword Hash
+https://github.com/rails/rails/pull/59577		CLOSED	2026-11-03T11:57:49Z		2026-11-04T09:32:42Z	Collect order column references without intermediate arrays
+https://github.com/ruby/rubygems/issues/10017		CLOSED	2026-11-03T15:00:25Z		2026-11-10T10:52:38Z	"Bundler 4.0.x fails on Ruby 4.1 when .bundle/config is ""---"""
+https://github.com/cabo/cbor-ruby/pull/43		CLOSED	2026-11-03T15:01:30Z		2026-11-03T15:32:21Z	Use TypedData for Buffer, Packer and Unpacker
+https://github.com/IAPark/tiktoken_ruby/pull/132		CLOSED	2026-11-03T15:02:21Z		2026-11-03T15:18:22Z	Bump magnus from 0.8.2 to 0.8.4
+https://github.com/getlago/lago-expression/pull/91	LAGO91	OPEN	2026-11-03T15:06:02Z			fix(ruby): allow building on Ruby 4.1
+https://github.com/Shopify/ruby/issues/1100		CLOSED	2026-11-03T15:19:37Z		2026-11-05T01:51:14Z	ZJIT: `super` in a method that received a block side-exits on every call
+https://github.com/Shopify/ruby/issues/1101		OPEN	2026-11-03T15:43:34Z			YJIT/ZJIT: Hash.new skips a call-site refinement of Hash#initialize
+https://github.com/ruby/ruby/pull/19678		MERGED	2026-11-03T15:46:12Z	2026-11-05T01:31:26Z	2026-11-05T01:31:26Z	ZJIT: Interpolate Integers and Modules without calling to_s
+https://github.com/ruby/ruby/pull/19680	ZWB1	MERGED	2026-11-03T16:26:27Z	2026-11-19T18:00:53Z	2026-11-19T18:00:53Z	ZJIT: Cache iseq_may_write_block_code() on the ISEQ payload
+https://github.com/ruby/ruby/pull/19681	RUBY19681	OPEN	2026-11-03T16:26:30Z			ZJIT: Find caller-saved survivors without scanning every interval per CCall
+https://github.com/rails/rails/pull/59583		MERGED	2026-11-03T17:19:28Z	2026-11-04T00:25:37Z	2026-11-04T00:25:37Z	Read the through foreign key without wrapping it in an Array
+https://github.com/rails/rails/pull/59584		MERGED	2026-11-03T17:35:36Z	2026-11-05T01:41:19Z	2026-11-05T01:41:19Z	Skip the HTML entity gsub! in JSON::Coder output with nothing to escape
+https://github.com/rails/rails/pull/59585		MERGED	2026-11-03T17:35:39Z	2026-11-04T01:04:49Z	2026-11-04T01:04:50Z	Freeze TimeZoneConverter and EnumType when what they wrap is frozen
+https://github.com/ruby-i18n/i18n/pull/766	I18N766	OPEN	2026-11-03T18:29:39Z			Check for Fiber storage once in I18n.config
+https://github.com/ruby/ruby/pull/19682		MERGED	2026-11-03T19:07:09Z	2026-11-05T01:51:13Z	2026-11-05T01:51:13Z	ZJIT: Don't side-exit on every super from a method that got a block
+https://github.com/rails/propshaft/pull/289	PSH289	OPEN	2026-11-03T19:31:40Z			Compute logical paths without Pathname#relative_path_from
+https://github.com/MiniProfiler/rack-mini-profiler/pull/670	RMP670	MERGED	2026-11-03T19:31:42Z	2026-12-01T06:28:49Z	2026-12-01T06:28:49Z	Skip render subscribers when the request is not being measured
+https://github.com/ruby/ruby/pull/19685		CLOSED	2026-11-03T20:16:18Z		2026-11-04T11:50:50Z	ZJIT: Mark each JITFrame ISEQ once per GC
+https://github.com/rubycdp/ferrum/issues/695		CLOSED	2026-11-03T21:56:00Z		2026-11-07T07:50:41Z	Node#find_position fallback ignores CSS transforms (offsetWidth/Height instead of rect size)
+https://github.com/rubycdp/cuprite/issues/359		CLOSED	2026-11-03T22:41:24Z		2026-11-08T07:06:24Z	Click on a node detached mid-click raises JavaScriptError instead of ObsoleteNode
+https://github.com/rubycdp/cuprite/pull/360		MERGED	2026-11-03T23:11:42Z	2026-11-08T07:06:23Z	2026-11-08T07:06:23Z	Raise ObsoleteNode when a node is detached before the click hit test
+https://github.com/rails/rails/pull/59596		MERGED	2026-11-04T06:13:12Z	2026-11-04T07:33:14Z	2026-11-04T07:33:14Z	Freeze a cached statement's SQL once instead of copying it per execution
+https://github.com/rails/rails/pull/59597		MERGED	2026-11-04T06:13:15Z	2026-11-04T07:37:34Z	2026-11-04T07:37:34Z	Build `allow_browser`'s named version sets once
+https://github.com/rails/rails/pull/59598		MERGED	2026-11-04T06:16:27Z	2026-11-04T07:43:32Z	2026-11-04T07:43:32Z	Anchor URI_REGEXP once instead of per alternative
+https://github.com/ruby/ruby/pull/19699		MERGED	2026-11-04T06:20:23Z	2026-11-05T00:07:40Z	2026-11-05T00:07:40Z	ZJIT: Snapshot after both runs in test_send_proc_block_arg_to_block_param_callee
+https://github.com/ruby/ruby-bench/pull/564		MERGED	2026-11-04T07:01:45Z	2026-11-05T00:48:25Z	2026-11-05T00:48:25Z	Keep the lobsters and shipit caches in memory
+https://github.com/rubycdp/ferrum/pull/696		MERGED	2026-11-04T09:10:14Z	2026-11-07T07:50:40Z	2026-11-07T07:50:40Z	fix(node): click the center of a transformed node's bounding rect when content quads fail
+https://github.com/rubycdp/ferrum/pull/697		CLOSED	2026-11-04T09:53:35Z		2026-11-05T10:51:01Z	test(contexts): check in Chrome that no browser_ui target stays attached
+https://github.com/rack/rack/pull/2550	RACK2550	OPEN	2026-11-04T10:00:35Z			Escape a single cookie value without wrapping it in an Array
+https://github.com/sparklemotion/nokogiri/pull/3759	NOKO3759	OPEN	2026-11-04T10:00:40Z			Call `children` once in `DocumentFragment#css`
+https://github.com/rails/rails/pull/59603		MERGED	2026-11-04T11:20:56Z	2026-11-04T13:14:47Z	2026-11-04T13:14:47Z	Check for String tag attribute values first
+https://github.com/rails/rails/pull/59605		MERGED	2026-11-04T12:12:26Z	2026-11-04T13:29:02Z	2026-11-04T13:29:02Z	Look up the SQLite3 type map once per result
+https://github.com/rails/rails/pull/59606		MERGED	2026-11-04T12:25:12Z	2026-11-04T13:49:27Z	2026-11-04T13:49:27Z	Restore three ActionView::Template handler methods removed in #57874
+https://github.com/rails/rails/pull/59607		MERGED	2026-11-04T12:31:38Z	2026-11-04T13:57:13Z	2026-11-04T13:57:13Z	Resolve attribute aliases with a fetch default instead of a block
+https://github.com/rails/rails/pull/59608		MERGED	2026-11-04T12:36:52Z	2026-11-04T14:09:22Z	2026-11-04T14:09:23Z	Skip the format union in prepend_formats when the format already leads
+https://github.com/rails/rails/pull/59609	PR59609	CLOSED	2026-11-04T12:42:09Z		2026-11-16T02:19:47Z	Cast grouped keys of columns unknown to the schema from the result
+https://github.com/rails/rails/pull/59611		MERGED	2026-11-04T13:24:33Z	2026-11-26T21:50:52Z	2026-11-26T21:50:52Z	Declare Prism dependencies in Action View and Railties
+https://github.com/rails/rails/pull/59613		MERGED	2026-11-04T13:34:39Z	2026-11-04T14:16:35Z	2026-11-04T14:16:35Z	Build notification handle groups with each instead of Hash#map
+https://github.com/rails/rails/pull/59614		MERGED	2026-11-04T13:34:41Z	2026-11-04T15:42:56Z	2026-11-04T15:42:56Z	Iterate Hash#extract! keys with each instead of each_with_object
+https://github.com/rails/rails/pull/59615		MERGED	2026-11-04T13:38:21Z	2026-11-04T14:31:29Z	2026-11-04T14:31:29Z	Read the blob filename's extension once when choosing a variant format
+https://github.com/rails/rails/pull/59616		MERGED	2026-11-04T13:53:12Z	2026-11-04T14:58:25Z	2026-11-04T14:58:25Z	Read the update timestamp only when it is written
+https://github.com/rails/rails/pull/59617	PR59617	MERGED	2026-11-04T14:01:05Z	2026-11-26T23:15:39Z	2026-11-26T23:15:39Z	Keep the UTC offset in Time#change for times with a zone object
+https://github.com/rails/rails/pull/59618		MERGED	2026-11-04T14:11:07Z	2026-11-04T15:41:03Z	2026-11-04T15:41:03Z	Append the default star projection without a rest Array
+https://github.com/rails/rails/pull/59619		MERGED	2026-11-04T14:28:55Z	2026-11-04T15:50:06Z	2026-11-04T15:50:06Z	Join adjacent literals when building a route's path format
+https://github.com/rails/rails/pull/59620		MERGED	2026-11-04T14:38:15Z	2026-11-04T15:57:48Z	2026-11-04T15:57:48Z	Don't build a Set of renderers on every render
+https://github.com/rails/rails/pull/59621	PR59621	CLOSED	2026-11-04T14:53:58Z		2026-11-16T02:19:49Z	Cast plucked columns unknown to the schema from the result
+https://github.com/rails/rails/issues/59622		OPEN	2026-11-04T15:18:13Z			Relation find ignores an overridden self.primary_key on main
+https://github.com/rails/rails/pull/59623		CLOSED	2026-11-04T15:46:10Z		2026-11-04T16:09:56Z	Require ActiveSupport::WeakSet where DescendantsTracker uses it
+https://github.com/rails/rails/pull/59624		MERGED	2026-11-04T15:46:34Z	2026-11-04T16:21:38Z	2026-11-04T16:21:38Z	Load author addresses with authors in FieldOrderedValuesTest
+https://github.com/rails/rails/pull/59625		MERGED	2026-11-04T15:50:43Z	2026-11-04T16:30:42Z	2026-11-04T16:30:42Z	Generate URLs for empty arguments with default URL options as before
+https://github.com/rails/rails/pull/59626		MERGED	2026-11-04T15:50:47Z	2026-11-04T16:36:57Z	2026-11-04T16:36:57Z	Skip nested values that serialize to an empty query in to_query
+https://github.com/rails/rails/pull/59627		MERGED	2026-11-04T16:13:07Z	2026-11-26T21:49:48Z	2026-11-26T21:49:48Z	Restore ActiveModel::SecurePassword::MAX_PASSWORD_LENGTH_ALLOWED
+https://github.com/activerecord-hackery/ransack/pull/1792		MERGED	2026-11-04T16:18:34Z	2026-11-05T21:52:23Z	2026-11-05T21:52:23Z	Require active_support before its core extensions
+https://github.com/rails/rails/pull/59628	E3	CLOSED	2026-11-04T16:29:50Z		2026-11-10T21:44:12Z	Deprecate ActiveSupport::LogSubscriber.colorize_logging
+https://github.com/rails/rails/pull/59629		MERGED	2026-11-04T16:34:11Z	2026-11-09T11:14:41Z	2026-11-09T11:14:41Z	Restore ActionView::LookupContext#find_template
+https://github.com/rails/rails/pull/59630	R1	CLOSED	2026-11-04T16:38:58Z		2026-11-06T10:11:35Z	Restore RemoteIp::GetIp#filter_proxies as deprecated
+https://github.com/ruby/net-http/issues/362		CLOSED	2026-11-04T17:04:51Z		2026-11-10T22:08:42Z	Default net-http 0.10.0 fails every response read next to a locked net-protocol 0.2.2
+https://github.com/ruby/strscan/issues/223		CLOSED	2026-11-04T17:04:52Z		2026-12-11T23:51:20Z	StringScanner#skip returns nil inside an invalid character in non-UTF-8 strings (was an exception in 3.1.6)
+https://github.com/ruby/date/pull/199	DATE199	MERGED	2026-11-04T17:11:14Z	2026-11-17T02:16:36Z	2026-11-17T02:16:36Z	Return nil from Date#<=> for a NaN
+https://github.com/scenic-views/scenic/issues/466		OPEN	2026-11-04T17:56:47Z			Reverting view migrations fails on Rails main: CommandRecorder#record now takes args and kwargs
+https://github.com/roidrage/lograge/issues/407		CLOSED	2026-11-04T17:56:48Z		2026-11-14T21:32:13Z	Rails main: Rails' request log lines are no longer removed
+https://github.com/rails/rails/pull/59634	AR-4	MERGED	2026-11-05T01:53:46Z	2026-11-05T03:25:10Z	2026-11-05T03:25:10Z	Accept bind values in `where!` and `having!` again
+https://github.com/rails/rails/pull/59637	D1	CLOSED	2026-11-05T03:53:55Z		2026-11-05T06:39:10Z	Avoid MemCacheStore bulk-write timeouts with older Dalli
+https://github.com/rails/rails/pull/59640	SU1	MERGED	2026-11-05T06:53:31Z	2026-11-05T08:20:51Z	2026-11-05T08:20:51Z	Allow anonymous subclasses of cache stores with LocalCache
+https://github.com/shioyama/mobility/issues/692		OPEN	2026-11-05T07:46:57Z			Rails main: `where` skips the `where!` override in the query plugin
+https://github.com/chaadow/active_record-acts_as/issues/61		OPEN	2026-11-05T07:46:58Z			Rails main: gem fails to load, and `where` skips the `where!` override
+https://github.com/ruby/ruby-bench/pull/565		MERGED	2026-11-05T08:05:33Z	2026-11-05T18:53:04Z	2026-11-05T18:53:04Z	Run ANALYZE on the lobsters in-memory database
+https://github.com/rails/rails/pull/59642	CW1	MERGED	2026-11-05T08:23:31Z	2026-11-13T04:55:30Z	2026-11-13T04:55:30Z	Group bound SQL literals in `WhereClause` like other SQL literals
+https://github.com/ruby/ruby-bench/pull/566		MERGED	2026-11-05T09:13:47Z	2026-11-05T18:50:25Z	2026-11-05T18:50:25Z	Bump nokogiri to 1.19.7 in shipit
+https://github.com/rails/rails/pull/59644	CW2	CLOSED	2026-11-05T09:53:59Z		2026-11-18T22:57:13Z	Call a custom resolver's _find_all again
+https://github.com/ruby/ruby-bench/pull/567		MERGED	2026-11-05T10:01:48Z	2026-11-05T18:48:55Z	2026-11-05T18:48:55Z	Bump Rails to 8.1.4.1
+https://github.com/discourse/discourse/pull/45658	DS1	OPEN	2026-11-05T11:11:18Z			FIX: Scope Category#category_channels to the category's channels
+https://github.com/ruby/ruby-bench/pull/568		MERGED	2026-11-05T12:09:57Z	2026-11-05T18:49:35Z	2026-11-05T18:49:35Z	Stop excluding benchmarks from the Windows CI job
+https://github.com/trailblazer/cells-rails/pull/75	CELLS75	OPEN	2026-11-05T13:46:34Z			Include NavigationHelper in cells on Rails 8.2
+https://github.com/rmosolgo/graphql-ruby/pull/5877		MERGED	2026-11-05T13:46:37Z	2026-11-05T15:54:11Z	2026-11-05T15:54:11Z	Fix graphql-c_parser compilation on Windows (MinGW)
+https://github.com/ClosureTree/with_advisory_lock/issues/149		OPEN	2026-11-05T16:59:32Z			Transaction-level try locks are not held on Rails main
+https://github.com/ClosureTree/with_advisory_lock/pull/150	WAL150	OPEN	2026-11-05T17:16:54Z			fix: hold transaction-level try locks until the transaction ends on Rails 8.2+
+https://github.com/rails/rails/pull/59659		CLOSED	2026-11-05T17:56:12Z		2026-11-05T18:05:07Z	Remove the implementation comment above Array#index_with
+https://github.com/rmosolgo/graphql-ruby/pull/5880		MERGED	2026-11-05T18:00:33Z	2026-11-05T20:39:10Z	2026-11-05T20:39:11Z	Skip comments in the Ruby lexer without `loop`
+https://github.com/rmosolgo/graphql-ruby/pull/5881		MERGED	2026-11-05T18:00:44Z	2026-11-05T20:42:02Z	2026-11-05T20:42:02Z	Match byte order marks with their own rule in the C lexer
+https://github.com/rails/rails/pull/59660	OP3	CLOSED	2026-11-05T18:27:14Z		2026-11-06T18:31:32Z	Restore the private `validation_context=` writer
+https://github.com/rails/rails/pull/59661	OP1	MERGED	2026-11-05T18:47:46Z	2026-11-26T22:32:16Z	2026-11-26T22:32:17Z	Allow registering parameter parsers in place during boot
+https://github.com/rails/rails/pull/59662	OP8	MERGED	2026-11-05T18:47:51Z	2026-11-27T15:27:50Z	2026-11-27T15:27:50Z	Don't freeze serialized column defaults
+https://github.com/rails/rails/pull/59663	ZM1	CLOSED	2026-11-05T18:47:56Z		2026-11-06T09:05:17Z	Accept a column name in build_bind_attribute again, deprecated
+https://github.com/ruby/ruby-bench/pull/569	RB569	OPEN	2026-11-05T19:46:48Z			Record the marking time of each minor and major GC in harness-gc
+https://github.com/ruby/ruby-bench/pull/570	RB570	OPEN	2026-11-05T19:46:51Z			Print GC harness averages without truncating them
+https://github.com/ruby/ruby-bench/pull/571	RB571	OPEN	2026-11-05T19:53:21Z			Run lobsters with a fixed clock
+https://github.com/ruby/ruby-bench/pull/572	RB572	CLOSED	2026-11-05T19:55:46Z		2026-11-18T06:34:28Z	Run lobsters with a fixed clock next to its fixture
+https://github.com/rails/rails/pull/59667	DC1	CLOSED	2026-11-05T20:10:29Z		2026-11-09T14:02:03Z	Keep token_tag and method_tag where FormTagHelper can reach them
+https://github.com/rails/rails/pull/59668	E2b	MERGED	2026-11-05T20:10:33Z	2026-11-26T23:10:26Z	2026-11-26T23:10:26Z	Let a temporary SQLite table or view hide a permanent one in the schema readers
+https://github.com/rails/rails/pull/59671	E2	MERGED	2026-11-05T21:53:42Z	2026-11-27T15:57:50Z	2026-11-27T15:57:50Z	Find SQLite tables by any ASCII case of their name in the schema readers
+https://github.com/rails/rails/pull/59672	E2c	CLOSED	2026-11-05T21:53:54Z		2026-11-05T23:02:12Z	Read each SQLite index from its own schema in the schema readers
+https://github.com/rails/rails/pull/59673	PM1	CLOSED	2026-11-05T21:53:58Z		2026-11-05T23:00:20Z	Keep QueryIntent's background session and mutex together
+https://github.com/rails/rails/pull/59674		CLOSED	2026-11-05T21:54:01Z		2026-11-05T23:01:10Z	Read the logger once in EventReporter::LogSubscriber#emit and #consumes?
+https://github.com/tzinfo/tzinfo/pull/175	TZ1	OPEN	2026-11-05T22:17:26Z			Return early from TimezoneTransition#== for the same object
+https://github.com/rails/rails/pull/59675	UG82	CLOSED	2026-11-05T22:24:54Z		2026-11-26T22:28:54Z	Note in the upgrade guide that link_to and button_to moved to NavigationHelper
+https://github.com/rails/rails/pull/59676	E4	MERGED	2026-11-05T22:24:59Z	2026-11-07T11:01:53Z	2026-11-07T11:01:53Z	Fix Active Support test loading with older minitest
+https://github.com/ankane/blind_index/pull/62	BI1	CLOSED	2026-11-05T22:31:21Z		2026-11-05T22:54:04Z	Avoid memoizing on frozen Active Record table metadata
+https://github.com/pond/scimitar/pull/172	SC1	CLOSED	2026-11-05T22:31:28Z		2026-11-27T11:58:23Z	Register the SCIM parser through the parameter parser writer
+https://github.com/activerecord-hackery/ransack/pull/1795	RA1	MERGED	2026-11-05T22:31:33Z	2026-11-08T13:11:37Z	2026-11-08T13:11:37Z	Build correlated subqueries with the model's Arel table
+https://github.com/rails/rails/pull/59677	CB2	CLOSED	2026-11-05T22:47:08Z		2026-11-05T23:01:12Z	Keep around callback arguments in the call tuple
+https://github.com/sparklemotion/sqlite3-ruby/pull/769	DRV1	OPEN	2026-11-06T00:36:08Z			Avoid a redundant String when binding UTF-8 text
+https://github.com/sparklemotion/sqlite3-ruby/pull/770	DRV2	OPEN	2026-11-06T01:09:06Z			Fill multi-column statement rows at their known size
+https://github.com/sparklemotion/sqlite3-ruby/pull/773	DRV6	MERGED	2026-11-06T12:47:28Z	2026-11-12T16:00:35Z	2026-11-12T16:00:35Z	Fix three CI failures on main
+https://github.com/ruby/ruby-bench/pull/574	RB-PV	OPEN	2026-11-06T17:27:50Z			Test significance across processes with --runs
+https://github.com/ruby/ruby-bench/pull/575	RBW1	OPEN	2026-11-06T21:14:31Z			Add a blog benchmark that writes
+https://github.com/marcoroth/herb/issues/2892		OPEN	2026-11-06T22:12:13Z			Engine: whitespace-only line kept next to a comment tag where Erubi trims it
+https://github.com/rails/rails/pull/59734	UG82H	CLOSED	2026-11-10T21:05:58Z		2026-11-25T19:46:02Z	Note in the upgrade guide that HTML elements must close in the branch that opens them
+https://github.com/rails/rails/pull/59735	UG82P	MERGED	2026-11-10T21:06:02Z	2026-11-26T21:51:01Z	2026-11-26T21:51:01Z	Note in the upgrade guide that PostgreSQL 18.4+ fixture loading acquires more locks
+https://github.com/rails/rails/pull/59800	K1	MERGED	2026-11-14T14:58:11Z	2026-11-26T21:53:09Z	2026-11-26T21:53:09Z	Avoid rebuilding attribute names in `LazyIndexedAttributeSet#keys`
+https://github.com/ruby/ruby-bench/pull/579	RBCG1	CLOSED	2026-11-14T18:11:30Z		2026-11-27T13:32:04Z	Make the Callgrind profile's summary line match its totals
+https://github.com/rails/rails/pull/59803	VB1	CLOSED	2026-11-14T19:25:12Z		2026-11-15T14:19:03Z	Pass block literals instead of Symbol blocks in `LazyIndexedAttributeSet`
+https://github.com/rails/rails/pull/59804	K6	MERGED	2026-11-14T19:36:01Z	2026-11-26T22:16:50Z	2026-11-26T22:16:50Z	Allocate less per field in `text_field_tag` and `tag`
+https://github.com/ruby/ruby/pull/19899	F1	CLOSED	2026-11-14T20:41:58Z		2026-11-15T23:34:39Z	Return same-object ar_table hits without calling ar_equal
+https://github.com/rails/rails/pull/59808	AB1	CLOSED	2026-11-14T22:58:37Z		2026-11-14T23:54:20Z	Keep allow_browser's verdict per user agent for named version sets
+https://github.com/rails/rails/pull/59809	QL1	MERGED	2026-11-15T00:36:19Z	2026-11-15T16:49:56Z	2026-11-15T16:49:56Z	"Spell out ""query"" and ""queries"" in the request log line"
+https://github.com/rails/rails/pull/59810	MB1	MERGED	2026-11-15T02:34:15Z	2026-11-26T23:02:44Z	2026-11-26T23:02:44Z	Skip merging a blank relation into a relation without conditions
+https://github.com/rails/rails/pull/59811	TE2	CLOSED	2026-11-15T04:23:39Z		2026-11-15T14:20:03Z	Compare tag attribute types with `==` in `tag_options`
+https://github.com/rails/rails/pull/59812	FLK1	MERGED	2026-11-15T15:02:20Z	2026-11-26T22:09:33Z	2026-11-26T22:09:33Z	Compare Server-Timing durations with the events they come from
+https://github.com/ruby/ruby/pull/19909	ZNE1	MERGED	2026-11-15T18:22:12Z	2026-11-16T17:20:12Z	2026-11-16T17:20:12Z	ZJIT: Specialize polymorphic opt_neq
+https://github.com/Shopify/ruby/issues/1128		CLOSED	2026-11-15T19:06:24Z		2026-11-25T02:24:27Z	ZJIT: `super` in a refined method also calls another refinement of the same method
+https://github.com/ruby/ruby/pull/19912	ZS1	OPEN	2026-11-15T22:27:58Z			ZJIT: Send Symbol block arguments directly
+https://github.com/rails/rails/pull/59817	FLK1b	MERGED	2026-11-16T07:24:22Z	2026-11-26T22:12:24Z	2026-11-26T22:12:24Z	Unpin the main pool the Ractor proxy pinned
+https://github.com/ruby/ruby/pull/19919	BX1	CLOSED	2026-11-16T10:11:55Z		2026-11-17T02:55:58Z	Set up Bundler before command-line -r libraries again
+https://github.com/rails/rails/pull/59824	FB1	MERGED	2026-11-16T22:55:03Z	2026-11-26T22:33:54Z	2026-11-26T22:33:54Z	Skip copying form field names that need no changes
+https://github.com/Shopify/ruby/issues/1131		OPEN	2026-11-17T07:03:52Z			YJIT: `super` in a block rebound with `instance_exec` skips the receiver check
+https://github.com/rails/rails/pull/59832	AM1	MERGED	2026-11-17T07:57:11Z	2026-11-26T22:40:22Z	2026-11-26T22:40:22Z	Return no messages for an attribute when a model has no errors
+https://github.com/inertiajs/inertia-rails/pull/444	INRV1	MERGED	2026-11-17T10:01:27Z	2026-11-17T10:12:32Z	2026-11-17T10:12:33Z	Ignore the Vary values Rails adds itself in the specs
+https://github.com/rack/rack/pull/2557	RK3	OPEN	2026-11-18T06:20:10Z			Decode and escape form components with cgi/escape
+https://github.com/rails/rails/pull/59851	A1	MERGED	2026-11-18T06:20:29Z	2026-11-26T22:59:44Z	2026-11-26T22:59:44Z	Don't compare owner conditions when joining an association without a scope
+https://github.com/ruby/ruby/pull/19976	ZRS1	MERGED	2026-11-18T09:30:22Z	2026-11-25T02:24:25Z	2026-11-25T02:24:25Z	ZJIT: Don't specialize super from a refined method
+https://github.com/ruby/ruby/pull/19982	OTS1	MERGED	2026-11-18T13:46:09Z	2026-11-25T03:00:18Z	2026-11-25T03:00:18Z	ZJIT: Recompile when an objtostring String guard fails
+https://github.com/rmosolgo/graphql-ruby/pull/5908	GQ1	OPEN	2026-11-18T20:31:11Z			Cache Warden type and field lookups by name
+https://github.com/ruby/ruby/pull/20169	ZSV1	OPEN	2026-11-25T12:29:48Z			ZJIT: Profile the real class for setinstancevariable
+https://github.com/ruby/ruby/pull/20172	TN2	MERGED	2026-11-25T12:43:31Z	2026-11-26T13:29:27Z	2026-11-26T13:29:27Z	"Fix Time.new with a zone object that converts to ""UTC"""
+https://github.com/rails/rails/pull/59976	IX1	MERGED	2026-11-25T13:17:00Z	2026-11-26T22:50:35Z	2026-11-26T22:50:35Z	Keep adapter-specific index readers on every `IndexDefinition`
+https://github.com/rails/rails/pull/59983	LR1	MERGED	2026-11-25T19:47:27Z	2026-11-26T16:02:21Z	2026-11-26T16:02:21Z	Look up an existing connection lease without the registry mutex
+https://github.com/Shopify/ruby/issues/1133		OPEN	2026-11-25T20:57:27Z			ZJIT: zsuper from a method with keyword parameters into a `(...)` method passes the wrong arguments
+https://github.com/rails/rails/pull/59984	UG82K	MERGED	2026-11-25T22:23:08Z	2026-11-26T22:06:25Z	2026-11-26T22:06:25Z	Note in the upgrade guide that Sidekiq 8.0.3 or later is required
+https://github.com/rails/rails/pull/59985	UG82S	MERGED	2026-11-25T22:27:27Z	2026-11-26T22:07:11Z	2026-11-26T22:07:12Z	Note in the upgrade guide that Rack::Sendfile is omitted when x_sendfile_header is unset
+https://github.com/rails/rails/pull/59986	UG82M	MERGED	2026-11-25T22:27:30Z	2026-11-26T22:38:11Z	2026-11-26T22:38:11Z	Note in the upgrade guide that Action Mailer no longer loads Active Job
+https://github.com/whomwah/rqrcode_core/pull/57	RQ1	MERGED	2026-11-25T22:38:32Z	2026-11-26T13:34:02Z	2026-11-26T13:34:02Z	Skip the Bignum mask in rszf when it cannot change the result
+https://github.com/coorasse/cancancan/pull/941	CC1	OPEN	2026-11-25T23:05:20Z			Allocate less when a rule is defined
+https://github.com/rails/rails/pull/59987	AM3	MERGED	2026-11-26T00:19:11Z	2026-11-26T22:28:18Z	2026-11-26T22:28:18Z	Stop setting the Action Mailer delivery job in `load_defaults`
+https://github.com/hashie/hashie/pull/656	HM1	MERGED	2026-11-26T00:29:31Z	2026-11-26T12:47:44Z	2026-11-26T12:47:44Z	Write new Mash keys without allocating in respond_to_missing?
+https://github.com/PostHog/posthog-ruby/pull/395	PHR1	MERGED	2026-11-26T12:18:44Z	2026-11-30T12:41:55Z	2026-11-30T12:41:55Z	perf(rails): skip env keys that can't match a tracing header
+https://github.com/hashie/hashie/pull/659	HD1	MERGED	2026-11-26T12:42:18Z	2026-11-27T19:28:03Z	2026-11-27T19:28:03Z	Add Duel performance regression guards
+https://github.com/ruby/ruby/pull/20208	TN1	CLOSED	2026-11-26T14:36:01Z		2026-12-06T11:26:52Z	[Bug #21301] Normalize month-mday in Time.new before every zone path
+https://github.com/inertiajs/inertia-rails/pull/449	INRP1	OPEN	2026-11-26T14:38:57Z			Ask prop types for their flags without `try`
+https://github.com/rails/rails/pull/60005	UG82D	CLOSED	2026-11-27T12:01:46Z		2026-11-27T15:59:35Z	Note in the upgrade guide that models can't define a `default_order` scope
+https://github.com/rails/rails/pull/60006	ATF1	MERGED	2026-11-27T12:28:38Z	2026-11-27T15:59:10Z	2026-11-27T15:59:10Z	Let Attachment.from_node pick attachables the bulk lookup didn't locate
+https://github.com/rails/rails/pull/60007	SP1	MERGED	2026-11-27T12:28:41Z	2026-11-27T15:34:13Z	2026-11-27T15:34:13Z	Note in the upgrade guide that default_url_options is frozen by default
+https://github.com/freerange/mocha/pull/809	MO1	OPEN	2026-11-27T12:48:59Z			Keep mocks of shareable objects such as ENV out of instance variables
+https://github.com/rails/rails/pull/60008	SQ37	MERGED	2026-11-27T12:50:13Z	2026-11-27T15:07:14Z	2026-11-27T15:07:14Z	Bump the minimum supported SQLite version to 3.37.0
+https://github.com/sferik/duel-ruby/pull/9	DUEL2	MERGED	2026-11-27T13:04:32Z	2026-11-29T16:06:38Z	2026-11-29T16:06:38Z	Read the Linux counter with read(2), not pread(2)
+https://github.com/rails/rails/pull/60013	AM4	MERGED	2026-11-27T13:05:00Z	2026-11-27T15:26:56Z	2026-11-27T15:26:56Z	Let the Action Mailer test helper load without Active Job
+https://github.com/rails/rails/pull/60016	L6	CLOSED	2026-11-27T13:23:03Z		2026-11-27T13:32:36Z	Look up indexes inline in LazyIndexedAttributeSet#[] and #keys
+https://github.com/rails/rails/pull/60017	TSP1	CLOSED	2026-11-27T15:09:01Z		2026-11-27T15:33:23Z	Keep `timestamp_attributes_for_create` and `_for_update` private
+https://github.com/rails/rails/pull/60020	L3	MERGED	2026-11-27T16:49:16Z	2026-11-27T17:21:59Z	2026-11-27T17:21:59Z	Build attribute Hashes without copying the lazy row
+https://github.com/ruby/ruby/pull/20261	BT1	OPEN	2026-11-27T17:12:31Z			Append backtrace location strings by length
+https://github.com/hashie/hashie/pull/660	HD2	MERGED	2026-11-27T19:44:19Z	2026-11-27T21:35:15Z	2026-11-27T21:35:15Z	Run Duel under ZJIT next to YJIT
+https://github.com/hashie/hashie/pull/661	HM2	MERGED	2026-11-27T20:36:31Z	2026-11-27T21:34:36Z	2026-11-27T21:34:36Z	Read suffixed Mash method names without copying the Symbol
+https://github.com/ruby/uri/pull/276	UR1	OPEN	2026-11-27T20:56:08Z			Decode URI components with cgi/escape
+https://github.com/rails/rails/pull/60024	ASC1	MERGED	2026-11-27T21:38:26Z	2026-11-28T14:30:12Z	2026-11-28T14:30:12Z	Reuse the connection for cached association statements
+https://github.com/ruby/ruby/pull/20266	SHK1	OPEN	2026-11-27T22:00:37Z			Fix shareable constant hash literals with keys after `**` in prism
+https://github.com/ruby/ruby/pull/20267	URF1	OPEN	2026-11-27T22:00:46Z			Continue the method search after an unused module refinement in resolve_refined_method
+https://github.com/rails/solid_cable/pull/105	SCB1	MERGED	2026-11-27T22:18:19Z	2026-11-28T15:35:35Z	2026-11-28T15:35:35Z	Poll for messages without the query cache
+https://github.com/hashie/hashie/pull/662	HM5	MERGED	2026-11-28T12:04:39Z	2026-11-28T13:12:38Z	2026-11-28T13:12:38Z	Read each value once in Hashie::Hash#to_hash
+https://github.com/rails/rails/pull/60043	QCK1	MERGED	2026-11-28T12:06:49Z	2026-11-30T14:51:09Z	2026-11-30T14:51:09Z	Hash query cache keys with binds once per lookup
+https://github.com/hashie/hashie/pull/663	HD3	MERGED	2026-11-29T07:45:27Z	2026-11-29T12:11:56Z	2026-11-29T12:11:56Z	Comment with Duel's report on passing runs too
+https://github.com/hashie/hashie/pull/664	HDC1	MERGED	2026-11-29T07:52:02Z	2026-11-29T12:57:45Z	2026-11-29T12:57:46Z	Don't create comments for empty Danger reports
+https://github.com/slack-ruby/slack-ruby-client/pull/620	SRC1	MERGED	2026-11-29T11:31:00Z	2026-11-29T12:09:19Z	2026-11-29T12:09:19Z	Fix Hashie 6 key conflict warnings for Slack::Messages::Message
+https://github.com/hashie/hashie/pull/668	HD4	MERGED	2026-11-29T12:59:50Z	2026-11-29T13:04:25Z	2026-11-29T13:04:25Z	Run Duel with the interpreter too
+https://github.com/hashie/hashie/pull/674	HM6	MERGED	2026-11-30T08:38:31Z	2026-11-30T13:09:09Z	2026-11-30T13:09:09Z	Fix Mash reading a `_` suffix from the last byte of a character
+https://github.com/Shopify/rubydex/pull/1111	RDX1	OPEN	2026-11-30T09:10:13Z			Exclude anonymous namespaces from dead code candidates
+https://github.com/Shopify/rubydex/pull/1112	RDX2	OPEN	2026-11-30T09:10:15Z			Index arguments of the call shorthand foo.(arg)
+https://github.com/Shopify/rubydex/pull/1113	RDX3	OPEN	2026-11-30T09:10:18Z			Reference mixin arguments outside a class or module body
+https://github.com/Shopify/rubydex/pull/1114	RDX4	CLOSED	2026-11-30T09:10:20Z		2026-11-30T12:29:36Z	Resolve constant paths through self and self.class
+https://github.com/Shopify/rubydex/pull/1115	RDX5	OPEN	2026-11-30T09:10:23Z			Index explicitly passed files without a Ruby extension
+https://github.com/Shopify/rubydex/pull/1116	RDX8	OPEN	2026-11-30T11:49:30Z			Point superclass and mixin references at the constant's name
+https://github.com/Shopify/rubydex/issues/1117		OPEN	2026-11-30T12:29:44Z			Constant read stays unresolved inside a deeper compact namespace
+https://github.com/Shopify/rubydex/pull/1118	RDX7	OPEN	2026-11-30T12:48:46Z			Index the expressions in dynamic mixin arguments
+https://github.com/ruby/ruby/pull/20302	PEV1	OPEN	2026-11-30T16:13:33Z			Reject a NUL byte in the file name of eval with Prism
+https://github.com/Shopify/rubydex/pull/1119	RDX9	OPEN	2026-11-30T18:40:00Z			Detach every reference sharing a name when unresolving dependents
+https://github.com/basecamp/thruster/pull/167	THR167	OPEN	2026-11-30T21:57:58Z			Strip symbol tables from release binaries
+https://github.com/rails/rails/pull/60071	EM1	MERGED	2026-11-30T22:16:40Z	2026-12-03T18:16:47Z	2026-12-03T18:16:47Z	Skip the model's keys when falling back to generic error messages
+https://github.com/rails/rails/pull/60072	RF1	MERGED	2026-12-01T00:26:15Z	2026-12-01T19:22:58Z	2026-12-01T19:22:58Z	Validate only the requested formats when expanding */*
+https://github.com/rails/rails/pull/60073	PM3	CLOSED	2026-12-01T00:26:20Z		2026-12-01T08:45:31Z	Read the logger once in EventReporter::LogSubscriber#emit and #consumes?
+https://github.com/rails/rails/pull/60075	OO1	MERGED	2026-12-01T08:33:56Z	2026-12-01T19:20:46Z	2026-12-01T19:20:47Z	Make `OrderedOptions#_get` public

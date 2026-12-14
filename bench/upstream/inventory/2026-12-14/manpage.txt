@@ -1,0 +1,15 @@
+      - name: Check if date in man pages is up-to-date
+        run: |
+          git fetch origin --depth=1 "${GITHUB_OLD_SHA}"
+          make V=1 GIT=git BASERUBY=ruby update-man-date \
+            MANPAGES_TO_UPDATE="$(git diff --exit-code --name-only "${GITHUB_OLD_SHA}" HEAD -- man)"
+          git diff --color --no-ext-diff --ignore-submodules --exit-code -- man
+        env:
+          GITHUB_OLD_SHA: ${{ github.event.pull_request.base.sha }}
+        if: ${{ startsWith(github.event_name, 'pull') }}
+[147374148479,"68b69ea5f47d496fb62566b7110ea451ea3e78f5","Check if date in man pages is up-to-date","failure"]
+[146914205657,"9e975b0304020206c001555a4e4e569dda7aec28","Check if date in man pages is up-to-date","skipped"]
+[151613516351,"043c01dae567be9908a2e539fd5579c63b0a4cfa","Check if date in man pages is up-to-date","skipped"]
+["11fb450facb8308263cb523aa2abc79773bd0b2a","2026-12-07T23:15:22Z",["man/ruby.1","shape.c","test/ruby/test_rubyvm.rb"]]
+["compare","9e975b0304020206c001555a4e4e569dda7aec28","11fb450facb8308263cb523aa2abc79773bd0b2a","ahead",10,0]
+["compare","9e975b0304020206c001555a4e4e569dda7aec28","68b69ea5f47d496fb62566b7110ea451ea3e78f5","ahead",12,0]

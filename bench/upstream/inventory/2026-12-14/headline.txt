@@ -1,0 +1,82 @@
+13         can_direct_send(iseq, caller_args, has_block, caller_splat)?;
+13         // A forwardable callee takes the caller's arguments as is.
+13         if 0 != unsafe { iseq.params() }.flags.forwardable() {
+13             return Ok(SendDirectCall {
+13 --
+13                             }
+13                             // A forwardable callee takes the callinfo as is, so it can't skip the `**kw`.
+13                             if stripped_kw_splat && unsafe { iseq.params() }.flags.forwardable() == 0 {
+13                                 caller_args.flags &= !(VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT);
+13 --
+13                             let keyword_args: Vec<InsnId>;
+13                             // A forwardable callee takes the callinfo as is, so it needs the Hash.
+13                             let static_kw_splat = static_kw_splat.as_ref()
+13                                 .filter(|_| unsafe { super_iseq.params() }.flags.forwardable() == 0);
+14         can_direct_send(iseq, caller_args, has_block, caller_splat)?;
+14         // A forwardable callee takes the caller's arguments as is.
+14         if 0 != unsafe { iseq.params() }.flags.forwardable() {
+14             return Ok(SendDirectCall {
+14 --
+14                             }
+14                             // A forwardable callee takes the callinfo as is, so it can't skip the `**kw`.
+14                             if stripped_kw_splat && unsafe { iseq.params() }.flags.forwardable() == 0 {
+14                                 caller_args.flags &= !(VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT);
+14 --
+14                             let keyword_args: Vec<InsnId>;
+14                             // A forwardable callee takes the callinfo as is, so it needs the Hash.
+14                             let static_kw_splat = static_kw_splat.as_ref()
+14                                 .filter(|_| unsafe { super_iseq.params() }.flags.forwardable() == 0);
+15         can_direct_send(iseq, caller_args, has_block, caller_splat)?;
+15         // A forwardable callee takes the caller's arguments as is.
+15         if 0 != unsafe { iseq.params() }.flags.forwardable() {
+15             return Ok(SendDirectCall {
+15 --
+15                             }
+15                             // A forwardable callee takes the callinfo as is, so it can't skip the `**kw`.
+15                             if stripped_kw_splat && unsafe { iseq.params() }.flags.forwardable() == 0 {
+15                                 caller_args.flags &= !(VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT);
+15 --
+15                             let keyword_args: Vec<InsnId>;
+15                             // A forwardable callee takes the callinfo as is, so it needs the Hash.
+15                             let static_kw_splat = static_kw_splat.as_ref()
+15                                 .filter(|_| unsafe { super_iseq.params() }.flags.forwardable() == 0);
+16         can_direct_send(iseq, caller_args, has_block, caller_splat)?;
+16         // A forwardable callee takes the caller's arguments as is.
+16         if 0 != unsafe { iseq.params() }.flags.forwardable() {
+16             return Ok(SendDirectCall {
+16 --
+16                             }
+16                             // A forwardable callee takes the callinfo as is, so it can't skip the `**kw`.
+16                             if stripped_kw_splat && unsafe { iseq.params() }.flags.forwardable() == 0 {
+16                                 caller_args.flags &= !(VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT);
+16 --
+16                             let keyword_args: Vec<InsnId>;
+16                             // A forwardable callee takes the callinfo as is, so it needs the Hash.
+16                             let static_kw_splat = static_kw_splat.as_ref()
+16                                 .filter(|_| unsafe { super_iseq.params() }.flags.forwardable() == 0);
+17         can_direct_send(iseq, caller_args, has_block, caller_splat)?;
+17         // A forwardable callee takes the caller's arguments as is.
+17         if 0 != unsafe { iseq.params() }.flags.forwardable() {
+17             return Ok(SendDirectCall {
+17 --
+17                             }
+17                             // A forwardable callee takes the callinfo as is, so it can't skip the `**kw`.
+17                             if stripped_kw_splat && unsafe { iseq.params() }.flags.forwardable() == 0 {
+17                                 caller_args.flags &= !(VM_CALL_KW_SPLAT | VM_CALL_KW_SPLAT_MUT);
+17 --
+17                             let keyword_args: Vec<InsnId>;
+17                             // A forwardable callee takes the callinfo as is, so it needs the Hash.
+17                             let static_kw_splat = static_kw_splat.as_ref()
+17                                 .filter(|_| unsafe { super_iseq.params() }.flags.forwardable() == 0);
+18         can_direct_send(iseq, caller_args, has_block, caller_splat)?;
+18         // A forwardable callee takes the caller's arguments as is.
+18         if unsafe { iseq.params() }.flags.forwardable() {
+18             return Ok(SendDirectCall {
+                            // If not, we can't do direct dispatch.
+                            let super_iseq = unsafe { get_def_iseq_ptr((*super_cme).def) };
+                            // TODO: pass Option<blockiseq> to build_send_direct_args when we start specializing `super { ... }`.
+                            let caller_args = CallerArguments::new(&args, ci);
+                            let Ok(call) = self.build_send_direct_args(&caller_args, None, super_iseq, false)
+                                .inspect_err(|failure| failure.record(self, block, insn_id, SendDirectFallbackContext::Super)) else {
+                                self.push_insn_id(block, insn_id); continue;
+                            };
