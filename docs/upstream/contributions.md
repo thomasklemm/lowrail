@@ -145,9 +145,8 @@ comes from our change:
 * cells-rails fails from dependency drift on a master with no CI run since 2024 (checked from the logs 2026-11-20).
 
 **Conflicts:** ruby/ruby#19912 (ZS1) conflicts with master in `zjit.c` and `zjit/src/cruby_bindings.inc.rs`. These
-are code files, not CHANGELOG, so `script/pr-queue rebase` doesn't apply. ruby/ruby#19659 conflicts in
-`zjit/src/hir.rs` (a logic resolution), rebased and tested on master 043c01dae5 (2026-12-14), unpushed until its
-review approves. ruby/ruby#19487 was rebased and pushed 2026-12-14. The other 53 open PRs merge cleanly.
+are code files, not CHANGELOG, so `script/pr-queue rebase` doesn't apply. ruby/ruby#19487 and #19659 were
+rebased onto master 043c01dae5 and pushed 2026-12-14. The other 54 open PRs merge cleanly.
 
 **Comments waiting on us:** none. On every open PR, our reply comes after the last human comment, review or inline
 thread. The latest replies are to skipkayhil on rails/rails#60072 (05:23 UTC question, 06:31 UTC answer) and to
@@ -174,7 +173,7 @@ something:
 | [tzinfo/tzinfo#171](https://github.com/tzinfo/tzinfo/pull/171) | TZ2 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #170 (same file, another author) merged 2026-11-16, ours still merges |
 | [rubocop/rubocop-performance#552](https://github.com/rubocop/rubocop-performance/pull/552) | RCP552 | 2026-10-22 | 40 d | mergeable | maintainers | no response; #556 merged 2026-11-08 |
 | [basecamp/once-campfire#417](https://github.com/basecamp/once-campfire/pull/417) | CF417 | 2026-10-26 | 36 d | mergeable | maintainers | no response; stacked on #346 (pre-Lowrail, open) |
-| [ruby/ruby#19659](https://github.com/ruby/ruby/pull/19659) | RUBY19659 | 2026-11-02 | 29 d | conflicting | XrXr | his 2026-11-24 changes request answered with the redesign 2026-11-25; the request still shows; conflicts with master since 12-10, rebased locally 2026-12-14 (logic resolution, review pending), push blocked (token lacks `workflow` scope) |
+| [ruby/ruby#19659](https://github.com/ruby/ruby/pull/19659) | RUBY19659 | 2026-11-02 | 29 d | mergeable | XrXr | his 2026-11-24 changes request answered with the redesign 2026-11-25; the request still shows; rebased onto master 043c01dae5 (logic resolution in `hir.rs`, Opus approved) and pushed 2026-12-14 |
 | [rails/rails#59565](https://github.com/rails/rails/pull/59565) | PR59565 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
 | [ruby-i18n/i18n#763](https://github.com/ruby-i18n/i18n/pull/763) | I18N763 | 2026-11-03 | 28 d | mergeable | maintainers | no response; no merge in the repo since 2026-10-24 |
 | [ruby-i18n/i18n#764](https://github.com/ruby-i18n/i18n/pull/764) | I18N764 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
