@@ -109,6 +109,7 @@ Ours, open (watch CI, comments, state):
   d0f0dc2da5), #19912 (ZS1; Rafael França's ported commit is intended).
 - rack/rack#2557 (head e348e55276 since 2026-11-30 18:57 UTC: Thomas applied jeremyevans's `Rack.private_constant :Unescape` request, reply "Done in e348e55."; report his next answer in thread discussion_r4733501970 with his exact words), hashie/hashie#659 (the hashie thread
   T-01a2179d-be22-73a3-8fe1-b196f9746e8c applies dblock's nits and replies; its head change is expected),
+- Next run (2026-12-14 15:00 UTC): report the final CI of ruby/ruby#19487 (head 5619619910) and #19659 (head c977400e1c), both pushed without comment on master 043c01dae5. If a job is red, check whether the same job is red on master too. freerange/mocha#809: head 6787949bfe (rebased, CircleCI 17/17 green at 2026-12-14). Post nothing.
   hashie/hashie#660 and #661 (merged 2026-11-27 21:35 and 21:34 UTC, removed; the Amp GitHub App can't access hashie, so gh polling is the only signal; also watch any further hashie PR that the hashie thread T-01a21e85-395a-745d-91c1-87edf5e6c7a1 opens for dblock's candidates and add it to `watch.txt`; report new replies by dblock in the #659 comment thread, including answers to our reply issuecomment-7227673119, posted 2026-11-27 20:36 UTC), coorasse/cancancan#941, freerange/mocha#809, sferik/duel-ruby#9, rmosolgo/graphql-ruby#5908,
   inertiajs/inertia-rails#449, rails/importmap-rails#336, plus every other open PR of ours
   the search finds.
