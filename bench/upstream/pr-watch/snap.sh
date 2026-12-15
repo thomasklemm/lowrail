@@ -71,6 +71,8 @@ jq --arg k "foreign:$repo/pull/$n" --argjson p "$p" --argjson com "$com" --argjs
   '.[$k] = {state:$p.state, merged:$p.merged, merged_by:$p.merged_by.login, closed_at:$p.closed_at, head:$p.head.sha, com:$com, rev:$rev, rc:$rc}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"; }
 foreign rails/rails 58483 2026-11-05T11:09:54Z
 foreign rails/rails 59500 2026-11-05T10:50:59Z
+# sinatra/sinatra#2211 (ioquatix): fixes the Sinatra downstream markdown test that turns rack main and our rack/rack#2557 red. Watch only; on merge, tell the coordinator (rack#2557 then gets brought onto current rack main).
+foreign sinatra/sinatra 2211 2026-12-13T06:00:00Z
 # ruby/ruby#16909 (Earlopain, closed): our Thomas-approved reply 7222359284 (2026-11-27T15:41:13Z); report any reply by others (nobu, hsbt, eregon)
 foreign ruby/ruby 16909 2026-11-27T15:41:13Z
 # with_advisory_lock latest version on rubygems (report a fix release for issue 149)
