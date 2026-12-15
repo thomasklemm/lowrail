@@ -1,0 +1,134 @@
+revision.h updated
+/home/user/.local/share/mise/installs/ruby/4.0.7/bin/ruby --disable=gems "/home/user/src/ruby-zs1merge/tool/mkdepend.rb" --root="/home/user/src/ruby-zs1merge" \
+     --scope=core --output=.deps
+compiling /home/user/src/ruby-zs1merge/loadpath.c
+compiling /home/user/src/ruby-zs1merge/version.c
+linking miniruby
+builtin_binary.rbbin updated
+18187c23beca3ed77fc332075019033b30b1a5d18fe20a862cc1f5acd7d97e05  builtin_binary.rbbin
+compiling /home/user/src/ruby-zs1merge/builtin.c
+linking static-library libruby-static.a
+linking ruby
+generating x86_64-linux-fake.rb
+x86_64-linux-fake.rb updated
+	BASERUBY = /home/user/.local/share/mise/installs/ruby/4.0.7/bin/ruby --disable=gems
+	CC = gcc
+	LD = ld
+	LDSHARED = gcc -shared
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wdeprecated-declarations -Wdiv-by-zero -Wduplicated-cond -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wimplicit-fallthrough=0 -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-packed-bitfield-compat -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wsuggest-attribute=format -Wsuggest-attribute=noreturn -Wunused-variable -Wmisleading-indentation -Wundef  
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/x86_64-linux -I.ext/include -I/home/user/src/ruby-zs1merge/include -I/home/user/src/ruby-zs1merge -I/home/user/src/ruby-zs1merge/prism -I/home/user/src/ruby-zs1merge/enc/unicode/18.0.0   -Dmodular_gc_dir=
+	CPPFLAGS =   
+	DLDFLAGS = -Wl,--compress-debug-sections=zlib -fstack-protector-strong -pie  
+	SOLIBS = -lz -lrt -lrt -lgmp -ldl -lcrypt -lm -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = 
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/home/user/build/zs1m/target/release/' '/home/user/src/ruby-zs1merge/yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/home/user/build/zs1m/target/release/' '/home/user/src/ruby-zs1merge/zjit/src/lib.rs'
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+generating enc.mk
+making enc
+make[1]: Entering directory '/home/user/build/zs1m'
+make[1]: Nothing to be done for 'enc'.
+make[1]: Leaving directory '/home/user/build/zs1m'
+making srcs under enc
+make[1]: Entering directory '/home/user/build/zs1m'
+make[1]: Nothing to be done for 'srcs'.
+make[1]: Leaving directory '/home/user/build/zs1m'
+generating transdb.h
+transdb.h unchanged
+making trans
+make[1]: Entering directory '/home/user/build/zs1m'
+make[1]: Nothing to be done for 'trans'.
+make[1]: Leaving directory '/home/user/build/zs1m'
+making encs
+make[1]: Entering directory '/home/user/build/zs1m'
+make[1]: Nothing to be done for 'encs'.
+make[1]: Leaving directory '/home/user/build/zs1m'
+rm -rf .bundle/gems/win32ole-1.9.3/
+generating makefiles ext/configure-ext.mk
+ext/configure-ext.mk updated
+make[1]: Entering directory '/home/user/build/zs1m'
+make[1]: Leaving directory '/home/user/build/zs1m'
+generating makefile exts.mk
+exts.mk unchanged
+make[1]: Entering directory '/home/user/build/zs1m'
+make[2]: Entering directory '/home/user/build/zs1m/ext/coverage'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/coverage'
+make[2]: Entering directory '/home/user/build/zs1m/ext/date'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/date'
+make[2]: Entering directory '/home/user/build/zs1m/ext/digest'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/digest'
+make[2]: Entering directory '/home/user/build/zs1m/ext/digest/sha2'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/digest/sha2'
+make[2]: Entering directory '/home/user/build/zs1m/ext/io/console'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/io/console'
+make[2]: Entering directory '/home/user/build/zs1m/ext/json'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/json'
+make[2]: Entering directory '/home/user/build/zs1m/ext/objspace'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/objspace'
+make[2]: Entering directory '/home/user/build/zs1m/ext/openssl'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/openssl'
+make[2]: Entering directory '/home/user/build/zs1m/ext/psych'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/psych'
+make[2]: Entering directory '/home/user/build/zs1m/ext/pty'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/pty'
+make[2]: Entering directory '/home/user/build/zs1m/ext/ripper'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/ripper'
+make[2]: Entering directory '/home/user/build/zs1m/ext/rubyvm'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/rubyvm'
+make[2]: Entering directory '/home/user/build/zs1m/ext/socket'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/socket'
+make[2]: Entering directory '/home/user/build/zs1m/ext/strscan'
+make[2]: Leaving directory '/home/user/build/zs1m/ext/strscan'
+make[2]: Entering directory '/home/user/build/zs1m/.bundle/gems/bigdecimal-4.1.4/ext/bigdecimal'
+make[2]: Leaving directory '/home/user/build/zs1m/.bundle/gems/bigdecimal-4.1.4/ext/bigdecimal'
+make[2]: Entering directory '/home/user/build/zs1m/.bundle/gems/debug-1.11.2/ext/debug'
+make[2]: Leaving directory '/home/user/build/zs1m/.bundle/gems/debug-1.11.2/ext/debug'
+make[2]: Entering directory '/home/user/build/zs1m/.bundle/gems/fiddle-1.1.9/ext/fiddle'
+make[2]: Leaving directory '/home/user/build/zs1m/.bundle/gems/fiddle-1.1.9/ext/fiddle'
+make[2]: Entering directory '/home/user/build/zs1m/.bundle/gems/nkf-0.3.0/ext/nkf'
+make[2]: Leaving directory '/home/user/build/zs1m/.bundle/gems/nkf-0.3.0/ext/nkf'
+make[2]: Entering directory '/home/user/build/zs1m/.bundle/gems/prism-2.3.0/ext/prism'
+make[2]: Leaving directory '/home/user/build/zs1m/.bundle/gems/prism-2.3.0/ext/prism'
+make[2]: Entering directory '/home/user/build/zs1m/.bundle/gems/racc-1.8.1/ext/racc/cparse'
+make[2]: Leaving directory '/home/user/build/zs1m/.bundle/gems/racc-1.8.1/ext/racc/cparse'
+make[2]: Entering directory '/home/user/build/zs1m/.bundle/gems/rbs-4.3.0/ext/rbs_extension'
+make[2]: Leaving directory '/home/user/build/zs1m/.bundle/gems/rbs-4.3.0/ext/rbs_extension'
+make[2]: Entering directory '/home/user/build/zs1m/.bundle/gems/syslog-0.4.0/ext/syslog'
+make[2]: Leaving directory '/home/user/build/zs1m/.bundle/gems/syslog-0.4.0/ext/syslog'
+make[2]: Entering directory '/home/user/build/zs1m'
+revision.h updated
+/home/user/.local/share/mise/installs/ruby/4.0.7/bin/ruby --disable=gems "/home/user/src/ruby-zs1merge/tool/mkdepend.rb" --root="/home/user/src/ruby-zs1merge" \
+     --scope=core --output=.deps
+compiling /home/user/src/ruby-zs1merge/loadpath.c
+compiling /home/user/src/ruby-zs1merge/version.c
+linking miniruby
+builtin_binary.rbbin updated
+18187c23beca3ed77fc332075019033b30b1a5d18fe20a862cc1f5acd7d97e05  builtin_binary.rbbin
+compiling /home/user/src/ruby-zs1merge/builtin.c
+linking static-library libruby-static.a
+linking ruby
+make[2]: Leaving directory '/home/user/build/zs1m'
+make[1]: Leaving directory '/home/user/build/zs1m'
+make[1]: Entering directory '/home/user/build/zs1m'
+make[1]: Nothing to be done for 'note'.
+make[1]: Leaving directory '/home/user/build/zs1m'
+Run options: 
+  --seed=7057
+  "--ruby=./miniruby -I/home/user/src/ruby-zs1merge/lib -I. -I.ext/common  /home/user/src/ruby-zs1merge/tool/runruby.rb --extout=.ext  -- "
+  --excludes-dir=/home/user/src/ruby-zs1merge/test/.excludes
+  --name=!/memory_leak/
+
+# Running tests:
+
+Finished tests in 10.930772s, 48.6699 tests/s, 609.6550 assertions/s.
+532 tests, 6664 assertions, 0 failures, 0 errors, 0 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-15T13:24:09Z HEAD 4fb32131a4) +PRISM [x86_64-linux]
