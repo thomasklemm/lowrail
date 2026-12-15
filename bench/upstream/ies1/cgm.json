@@ -1,0 +1,626 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/ies1/price.rb",
+  "at": "2026-12-15T13:29:36Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": "/home/user/workspace/repo/.amp/in/orb-backup/ies-fixrand.so",
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/workspace/repo/.amp/in/orb-backup/master/install/bin/ruby",
+      "tree": "/home/user/workspace/repo/.amp/in/orb-backup/rails",
+      "description": "ruby 4.1.0dev (2026-12-15T13:19:52Z master f091c166c1) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "a3781b6721e5994fb1cb74ddfc94a137a07688c0",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/workspace/repo/.amp/in/orb-backup/master/install/bin/ruby",
+      "tree": "/home/user/workspace/repo/.amp/in/orb-backup/rails/activesupport",
+      "description": "ruby 4.1.0dev (2026-12-15T13:19:52Z master f091c166c1) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "a3781b6721e5994fb1cb74ddfc94a137a07688c0",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "interp full": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp guard": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit full": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit guard": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit full": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit guard": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    }
+  },
+  "instructions": {
+    "interp full": {
+      "base": 13418.1045,
+      "base1": 13418.1045,
+      "base2": 13418.1045,
+      "candidate": 951.1045,
+      "change": -0.9291178198828307,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp guard": {
+      "base": 13418.1045,
+      "base1": 13418.1045,
+      "base2": 13418.1045,
+      "candidate": 12651.1045,
+      "change": -0.05716157598862048,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit full": {
+      "base": 5938.007,
+      "base1": 5938.007,
+      "base2": 5938.007,
+      "candidate": 903.007,
+      "change": -0.847927595908863,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                66,
+                66
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                66,
+                66
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                4,
+                4
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                4,
+                4
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                66,
+                66
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                66,
+                66
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit guard": {
+      "base": 5938.007,
+      "base1": 5938.007,
+      "base2": 5938.007,
+      "candidate": 5808.007,
+      "change": -0.02189286742167873,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                66,
+                66
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                66,
+                66
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                64,
+                64
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                64,
+                64
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                66,
+                66
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                66,
+                66
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit full": {
+      "base": 4667.007,
+      "base1": 4667.007,
+      "base2": 4667.007,
+      "candidate": 963.007,
+      "change": -0.7936564054864285,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90,
+                90
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90,
+                90
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90,
+                90
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90,
+                90
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit guard": {
+      "base": 4667.007,
+      "base1": 4667.007,
+      "base2": 4667.007,
+      "candidate": 4593.007,
+      "change": -0.015855986502698594,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90,
+                90
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90,
+                90
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                80,
+                80
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                80,
+                80
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90,
+                90
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                90,
+                90
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}
