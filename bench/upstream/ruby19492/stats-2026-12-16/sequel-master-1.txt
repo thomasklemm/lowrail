@@ -1,0 +1,32 @@
+ruby 4.1.0dev (2026-12-16T21:57:19Z HEAD 5bac883f07) +PRISM [x86_64-linux]
+ruby 4.1.0dev (2026-12-16T21:57:19Z HEAD 5bac883f07) +YJIT dev +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+Bundler 4.1.2 is running, but your lockfile was generated with 4.0.12. Installing Bundler 4.0.12 and restarting using that version.
+Failed to activate fiddle, please install it with 'gem install fiddle'
+Failed to get max RSS: cannot load such file -- fiddle
+itr:   time num_send_dynamic num_send send_singleton_class
+ #1:  121ms           25,003  265,276               11,000
+ #2:  108ms           25,002  266,000               11,000
+ #3:  105ms           25,002  266,000               11,000
+ #4:  105ms           25,002  266,000               11,000
+ #5:  105ms           25,002  266,000               11,000
+ #6:  108ms           25,002  266,000               11,000
+ #7:  105ms           25,002  266,000               11,000
+ #8:  107ms           25,002  266,000               11,000
+ #9:  106ms           25,002  266,000               11,000
+#10:  104ms           25,002  266,008               11,000
+#11:  104ms           25,003  266,042               11,000
+#12:  105ms           25,002  266,058               11,000
+#13:  102ms           25,002  266,058               11,000
+#14:  104ms           25,002  266,058               11,000
+#15:  108ms           25,002  266,058               11,000
+#16:  109ms           25,002  266,059               11,000
+#17:  105ms           25,002  266,060               11,000
+#18:  108ms           25,002  266,060               11,000
+#19:  104ms           25,002  266,060               11,000
+#20:  102ms           25,002  266,060               11,000
+RSS: 43.5MiB
+RSS sampled (n=10): median 43.4MiB ± 0.0MiB (MAD), range [43.4, 43.4]MiB
+Writing file /home/user/src/ruby-bench/data/results-ruby-4.1.0-2026-12-16-221353.json
+Average of last 10, non-warmup iters: 105ms
+exit 0

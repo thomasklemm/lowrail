@@ -1,0 +1,33 @@
+ruby 4.1.0dev (2026-12-16T22:03:05Z yjit-send-counter aa04219e46) +PRISM [x86_64-linux]
+last_commit=YJIT: Count dynamic sends before dispatch
+ruby 4.1.0dev (2026-12-16T22:03:05Z yjit-send-counter aa04219e46) +YJIT dev +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+Failed to activate fiddle, please install it with 'gem install fiddle'
+Failed to get max RSS: cannot load such file -- fiddle
+itr:   time num_send_dynamic num_send send_singleton_class
+ #1:  108ms           26,002  265,276               11,000
+ #2:  102ms           26,002  266,000               11,000
+ #3:  112ms           26,002  266,000               11,000
+ #4:  107ms           26,002  266,000               11,000
+ #5:  105ms           26,002  266,000               11,000
+ #6:  104ms           26,002  266,000               11,000
+ #7:  106ms           26,002  266,000               11,000
+ #8:  104ms           26,002  266,000               11,000
+ #9:  106ms           26,002  266,000               11,000
+#10:  107ms           26,002  266,008               11,000
+#11:  107ms           26,003  266,042               11,000
+#12:  104ms           26,002  266,058               11,000
+#13:  104ms           26,002  266,058               11,000
+#14:  102ms           26,002  266,058               11,000
+#15:  103ms           26,002  266,058               11,000
+#16:  102ms           26,002  266,059               11,000
+#17:  102ms           26,002  266,060               11,000
+#18:  101ms           26,002  266,060               11,000
+#19:  101ms           26,002  266,060               11,000
+#20:  102ms           26,002  266,060               11,000
+RSS: 43.3MiB
+RSS sampled (n=10): median 43.1MiB ± 0.1MiB (MAD), range [42.9, 43.2]MiB
+Writing file /home/user/src/ruby-bench/data/results-ruby-4.1.0-2026-12-16-221557.json
+Average of last 10, non-warmup iters: 103ms
+exit 0
