@@ -1,0 +1,50 @@
+diff --cc zjit.c
+index b5fa7ffc02,a695ef7f9f..bd742c0430
+--- a/zjit.c
++++ b/zjit.c
+@@@ -46,9 -45,12 +46,13 @@@ STATIC_ASSERT(pointer_tagging_scheme, U
+  
+  enum zjit_struct_offsets {
+      RUBY_OFFSET_THREAD_RACTOR = offsetof(rb_thread_t, ractor),
+ +    RUBY_OFFSET_CREF_REFINEMENTS = offsetof(rb_cref_t, refinements),
+  };
+  
++ enum zjit_string_flags {
++     RSTRING_DEPENDANT_MASK = STR_DEPENDANT_MASK,
++ };
++ 
+  // Struct offsets that cannot be constants in the checked-in bindgen output
+  // (zjit/src/cruby_bindings.inc.rs) because they vary with the build target
+  // and configuration. For example, offsetof(rb_ractor_t, newobj_cache) depends
+diff --cc zjit/src/cruby_bindings.inc.rs
+index 7ad994dc57,15ef652aaa..c786811191
+--- a/zjit/src/cruby_bindings.inc.rs
++++ b/zjit/src/cruby_bindings.inc.rs
+@@@ -2101,8 -2101,9 +2101,10 @@@ pub type rb_iseq_callback = ::std::opti
+      unsafe extern "C" fn(arg1: *const rb_iseq_t, arg2: *mut ::std::os::raw::c_void),
+  >;
+  pub const RUBY_OFFSET_THREAD_RACTOR: zjit_struct_offsets = 24;
+ +pub const RUBY_OFFSET_CREF_REFINEMENTS: zjit_struct_offsets = 8;
+  pub type zjit_struct_offsets = u32;
++ pub const RSTRING_DEPENDANT_MASK: zjit_string_flags = 1074288640;
++ pub type zjit_string_flags = u32;
+  #[repr(C)]
+  #[derive(Debug, Copy, Clone)]
+  pub struct rb_zjit_runtime_offsets {
+diff --cc zjit/src/hir.rs
+index c63a0609d7,8a831a496f..0802d331b8
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@@ -11524,9 -11445,9 +11522,9 @@@ fn add_iseq_to_hir
+                      } else { None };
+  
+                      let result = if let Some(block_iseq) = inlined_known_block {
+-                         fun.push_invoke_block_iseq_direct(block, block_iseq, 0, args, exit_id)
++                         fun.push_invoke_block_iseq_direct(block, iseq, block_iseq, 0, args, exit_id)
+ -                    } else if inlined_blockarg_proc {
+ -                        // TODO: Specialize a known BlockArgProc. InvokeBlockIseqDirect assumes a non-lambda
+ +                    } else if inlined_blockarg {
+ +                        // TODO: Specialize a known BlockArgProc/BlockArgSymbol. InvokeBlockIseqDirect assumes a non-lambda
+                          // ISEQ block, so it needs guards on what the Proc wraps.
+                          fun.push_insn(block, Insn::InvokeBlock { cd, args, state: exit_id, reason: fallback_reason })
+                      } else {
