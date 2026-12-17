@@ -111,7 +111,7 @@ Ours, open (watch CI, comments, state):
 - rack/rack#2557 (head e348e55276 since 2026-11-30 18:57 UTC: Thomas applied jeremyevans's `Rack.private_constant :Unescape` request, reply "Done in e348e55."; report his next answer in thread discussion_r4733501970 with his exact words), hashie/hashie#659 (the hashie thread
   T-01a2179d-be22-73a3-8fe1-b196f9746e8c applies dblock's nits and replies; its head change is expected),
   hashie/hashie#660 and #661 (merged 2026-11-27 21:35 and 21:34 UTC, removed; the Amp GitHub App can't access hashie, so gh polling is the only signal; also watch any further hashie PR that the hashie thread T-01a21e85-395a-745d-91c1-87edf5e6c7a1 opens for dblock's candidates and add it to `watch.txt`; report new replies by dblock in the #659 comment thread, including answers to our reply issuecomment-7227673119, posted 2026-11-27 20:36 UTC), coorasse/cancancan#941, freerange/mocha#809, sferik/duel-ruby#9, rmosolgo/graphql-ruby#5908,
-  inertiajs/inertia-rails#449, rails/importmap-rails#336, plus every other open PR of ours
+  rails/importmap-rails#336, plus every other open PR of ours
   the search finds.
 
 Closed, watched only for replies by others after our last comment: rails/rails #60016 (L6), #60017 (TSP1), #60005

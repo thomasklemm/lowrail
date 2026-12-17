@@ -201,7 +201,6 @@ something:
 | [ruby/ruby#20169](https://github.com/ruby/ruby/pull/20169) | ZSV1 | 2026-11-25 | 6 d | mergeable | maintainers | the one red job (Windows `TestIO#test_copy_stream_socket6` timeout) also failed on master 2026-11-28, not from this change |
 | [coorasse/cancancan#941](https://github.com/coorasse/cancancan/pull/941) | CC1 | 2026-11-25 | 6 d | mergeable | maintainers | no response |
 | [ruby/ruby#20208](https://github.com/ruby/ruby/pull/20208) | TN1 | 2026-11-26 | 5 d | mergeable | maintainers | no response |
-| [inertiajs/inertia-rails#449](https://github.com/inertiajs/inertia-rails/pull/449) | INRP1 | 2026-11-26 | 5 d | mergeable | maintainers | no response; CI green |
 | [freerange/mocha#809](https://github.com/freerange/mocha/pull/809) | MO1 | 2026-11-27 | 4 d | mergeable | maintainers | no response; the red JRuby job is red on mocha's main too |
 | [ruby/ruby#20261](https://github.com/ruby/ruby/pull/20261) | BT1 | 2026-11-27 | 4 d | mergeable | nobu | his NUL question (2026-11-30) answered the same day |
 | [ruby/uri#276](https://github.com/ruby/uri/pull/276) | UR1 | 2026-11-27 | 4 d | mergeable | maintainers | no response |
@@ -1428,7 +1427,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
 
 ### Inertia — inertiajs/inertia-rails
 
-- [#449](https://github.com/inertiajs/inertia-rails/pull/449) (INRP1), the props resolver asks prop types for their flags with `respond_to?` instead of `try` — a dashboard's props through `PropsResolver`: **118 → 90 objects**, 44.1k → 54.0k i/s (YJIT, A/A 0.40%), −13.8% interpreter / −24.1% YJIT instructions (JIT-flat); whole dashboard action −2.8% interpreter. Output byte-identical on 4,000 generated prop sets; local eight-cell matrix green. thermos-sol: changes on `f934e7c`, nits on `0362ffcb1f`. Opened as a draft 2026-11-26; **marked ready by Thomas 2026-11-27 13:50 UTC**, head [`0362ffcb1f`](https://github.com/thomasklemm/inertia-rails/commit/0362ffcb1fea17ce393c40b39efa940d28a1c875) on 3.24.0 `5102d8d` ([round 2](inertia-round-2.md)).
+- [#449](https://github.com/inertiajs/inertia-rails/pull/449) (INRP1), the props resolver asks prop types for their flags with `respond_to?` instead of `try` — a dashboard's props through `PropsResolver`: **118 → 90 objects**, 44.1k → 54.0k i/s (YJIT, A/A 0.40%), −13.8% interpreter / −24.1% YJIT instructions (JIT-flat); whole dashboard action −2.8% interpreter. Output byte-identical on 4,000 generated prop sets; local eight-cell matrix green. thermos-sol: changes on `f934e7c`, nits on `0362ffcb1f`. Opened as a draft 2026-11-26; **marked ready by Thomas 2026-11-27 13:50 UTC**, head [`0362ffcb1f`](https://github.com/thomasklemm/inertia-rails/commit/0362ffcb1fea17ce393c40b39efa940d28a1c875) on 3.24.0 `5102d8d` ([round 2](inertia-round-2.md)). **Merged 2026-12-17 10:41 UTC** by skryukov after his approval (no comment), head `0362ffcb1f` unchanged ([91e85e73b3](https://github.com/inertiajs/inertia-rails/commit/91e85e73b32e1d52c605ab08b942af0c0dae0b9f)).
 
 ### Importmap — rails/importmap-rails
 
