@@ -5,6 +5,7 @@
 #   script/census setup    --rails SPEC [--ruby R] [--ruby-overlays DIR] [--apps LIST]
 #   script/census run      --label L [--rails SPEC] [--gem NAME=SPEC] [--ruby R] [--modes interp,yjit] [--aa] [--apps LIST] [--stats[=FLAGS]] [--callgrind[=FLAGS]] [--wall[=FLAGS]]
 #   script/census rank     --label L [--mode interp] [--limit N] [--tiers 7,5,3,2] [--gem NAME|all]
+#   script/census rank     --label ALLOC --avoidable CPU.json.gz --rails GIT_DIR [--tsv]
 #   script/census compare  --base L [--aa L0] [--detail] [--markdown] LABEL...
 #   script/census controls --script FILE [--app blog] [--modes ...] BASE LABEL...
 #   script/census prs      --label L [--mode interp] [--top N] [--refresh]
@@ -491,6 +492,11 @@ module Census
   end
 
   def rank(opts)
+    if opts[:avoidable]
+      require_relative "../bench/upstream/census14/budgets"
+      abort "--avoidable needs Rails interpreter receipts" if opts[:gem] || opts[:mode] != "interpreter"
+      return CensusBudgets.report(opts[:avoidable], File.join(opts[:out], opts.fetch(:label)), opts.fetch(:rails), opts[:tsv] ? nil : opts[:limit])
+    end
     runs, rows = ranked(opts)
     tsv = File.join(opts[:out], "rank-#{opts[:label]}-#{opts[:mode]}#{"-#{opts[:gem]}" if opts[:gem]}.tsv")
     File.write(tsv, CensusRank.tsv(rows))
@@ -971,6 +977,7 @@ module Census
       o.on("--jobs N", Integer, "run: apps measured in parallel per mode (default 1)") { opts[:jobs] = _1 }
       o.on("--limit N", Integer) { opts[:limit] = _1 }
       o.on("--tiers LIST", "rank: app-count tier floors (default 7,5,3,2)") { |v| opts[:tiers] = v.split(",").map { Integer(_1) } }
+      o.on("--avoidable FILE", "rank: compact CPU label paired with allocation receipts") { opts[:avoidable] = _1 }
       o.on("--tsv") { opts[:tsv] = true }
       o.on("--base L", "compare: base label; watch: Rails commit to compare against (default: the recorded baseline)") { opts[:base] = _1 }
       o.on("--detail") { opts[:detail] = true }

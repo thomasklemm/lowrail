@@ -117,6 +117,88 @@ Cluster shares, census 12's main against main (same pin, interpreter, mean / rea
 | `build_request` `env_config` merge | 0.48% / 50 | 0.38% / 52 | 0.46% / 52 (noisy, A/A +0.036%) |
 | all other clusters | | within ±0.03 points | |
 
+## What could go away? (2026-12-19)
+
+The two largest dispatch lines are in the same Arel visitor on the **November 30 pin**, not today's main.
+The line 37 ceiling exceeds its own workload's absolute twin spread on 33 of 36 retained workloads, line 35
+on 31 of 35 (`check.tsv`, first run as denominator). Neither is a measured saving. Price a concrete change
+on a rendered page before building. The original table below still measures total cost.
+
+Reranked the existing 71 interpreter workloads, including both noisy requests, with their original twins.
+[Full line reports, calibration and ownership](data/rails-main-census-14/budgets.tar.xz). Percent of whole-operation
+Ir, equally weighted, no reach multiplier. `positive` counts retained positive budgets. The [compact labels](data/rails-main-census-14/labels)
+drop lines below 20k Ir/op and methods below 5k: missing contributions stay out, so even a ceiling on retained work
+can undercount. `NA` means unknown. Don't add rows: scenarios can overlap. Rank **only like-for-like line ceilings**;
+estimates from methods or allocations and unsafe diagnostic controls appear separately. The ceiling applies to
+retained Ruby samples only, not the complete workload. The threshold hides small sites and favors larger requests.
+
+| Rank | Rails line and hypothesis | Mean / twin % | Open PR on line |
+| ---: | --- | ---: | --- |
+| 1 | Arel visitor.rb:37 dynamic send | .1417 / .1460 | none |
+| 2 | Arel visitor.rb:35 dispatch lookup | .1350 / .1337 | none |
+| 3 | where_clause.rb:8 delegate `empty?` | .1043 / .1062 | [amatsuda, #46805](https://github.com/rails/rails/pull/46805) |
+| 4 | connection_handling.rb:370 superclass lookup | .0873 / .0888 | none |
+| 5 | predicate_builder.rb:251 handler search | .0872 / .0839 | none |
+| 6 | notifications/fanout.rb:200 block forwarding | .0698 / .0697 | none |
+| 7 | core_ext/erb/util.rb:16 `super` forwarding | .0632 / .0657 | none; [TE1](../../bench/upstream/pr-queue/items/TE1.md) dropped over prepends |
+| 8 | subscriber.rb:151 dynamic send | .0491 / .0536 | none |
+| 9 | abstract/database_statements.rb:552 delegate `current_transaction` | .0146 / .0161 | amatsuda, #46805 |
+| 10 | querying.rb:118 block forwarding | .0133 / .0135 | none |
+
+Checked 1,220 open Rails PRs including drafts
+at 11:00 UTC, extending the one truncated file list (#54811). `script/census`'s old-side hunk test is approximate
+across bases. Reading the patches caught #46805 editing both delegates (the second at old line 327), while
+#53487 and #56850's numeric hits edit other methods. A clear line says nothing about work elsewhere.
+For a check on rank 3, casa GET dashboard charges 54,909 self Ir, 6 of 67 samples native. Taking 61/67 gives
+.2203% of 22,689,739 Ir; the 33 retained contributions average .1043% over all 71. This checks the split,
+not a patch: #46805 replaces forwarding with a zero-argument definition, so don't assume exactness.
+
+### What the receipts support
+
+* [Source rules](../../bench/upstream/census14/budgets.rb) read the measured Rails revision. For sends, dispatch
+  and handler lookups, delegates, superclass calls and simple block or `super` forwarding, take at most the line's
+  Ruby self Ir: subtract its fraction of samples with a C frame on top. Keep callees, including escaping, SQL buffer
+  writes, crypto and IO, out. This assumes a stable target or reusable lookup; even a send needs a replacement.
+  Custom handlers, changing configuration or overrides can rule out the entire saving. Other lines show self and
+  native shares without a guess. Native is a subset of self, not necessarily irreducible in a different design.
+* Per-line allocations count objects by class, not reads or lifetimes. Stacks give callers, not arguments, repeated
+  identities, result use or feature state. No credit for alleged dead objects, discarded values or duplicate calls
+  without another probe. In particular 47%/21% under rotation/commit on a PATCH are caller shares, not self costs.
+* On census 14 only, apply four 4.0.10 controls below. These are estimates, **not strict upper bounds**. Mean
+  budgets: OO1 .0837%, ACP1 .0543%, MEC1 .0074%, unsafe IES1 diagnostic .0505%. RF1's inclusive subtree is
+  counted only in the separate known-wildcard floor replay. No conversion to time.
+
+### Calibration uses the request each record priced
+
+Both columns are first / twin on the named operation, using only retained methods for the old cluster. Compare
+the original **all-workload** means separately: IES1 .991%, ACP1 .972%, MEC1 .554%, OO1 .739%. Only OO1 has
+an independent whole-page check here. OO1 (#60075) and RF1 (#60072) have since merged.
+
+| Lead and operation | Old % | Budget % | Control or actual result |
+| --- | ---: | ---: | --- |
+| [IES1](../../bench/upstream/ies1/README.md), blog GET article | .553 / .609 | .0269 / .0342 | `[]` self × 49/874.3, no `.context`. Two projections: first implies 49 reads vs 67 counted later × 49 Ir = .037%, A/A .129%. Deleting the guard breaks unwritten state. |
+| [ACP1](../../bench/upstream/acp1/README.md), blog GET articles | .385 / .425 | .0770 / .0722 | 3 Composite allocations × 2,455 Ir (`find0` shape delta). Same study's trace replay 7,034 Ir, .075% vs .100% A/A on a later page pair. Census index A/A itself failed. |
+| [MEC1](../../bench/upstream/mec1/README.md), blog GET article | .830 / .803 | .0128 / .0128 | Assume one successful read per primary cookie encryptor, no fallback constructors. Reuses inline control 1,133 Ir, .0129% vs .189% A/A. The price belongs to Rotator, outside the cluster. |
+| [RF1](rails-request-floor-2026-11-30.md), wildcard GET /ok | absent in compact c14 | 3.52 / 3.55 | Recounts `Template.validate_formats` inclusive on the separate master floor; YJIT 4.56 / 4.54, ZJIT 4.52 / 4.53. [Actual fix](../../bench/upstream/pr-queue/items/RF1.md): 2.3% fewer YJIT Ir on 4.0.10 minimal JSON, not comparable across actions and pins. |
+| [OO1](../../bench/upstream/oo1/v3/request-ir/table.md), writebook GET books | 2.554 / 2.651 | .296 / .301 | [Protected delta](../../bench/upstream/oo1/v2/explore-interp.txt) (5799 − 5080) / (5799 − 1612) of parent line self, capped at Ruby self. Actual −.29% vs .09% A/A with generated logging. |
+
+ACP1's simple query proxy **misses long queries**: .127% for CodeTriage's six-query job vs .444% measured
+(221 appends). Use the actual replay when available. Neither allocation proxy counts invocations directly.
+RF1 needs the [floor stacks](../../bench/upstream/request_floor/floor-runs.tar.xz); ordinary HTML workloads
+cannot predict wildcard reach. The floor replay checks the conditional rule, not automatic detection of `Accept`.
+
+From the repo root, with `RAILS` a git checkout containing `439aad5ac9` and `OUT` an empty scratch directory:
+
+```sh
+d=docs/upstream/data/rails-main-census-14
+tar xf "$d/alloc-receipts.tar.xz" -C "$OUT"
+tar xf bench/upstream/request_floor/floor-runs.tar.xz -C "$OUT" master
+for t in '' 2; do
+  script/census rank --out "$OUT" --label "a14m$t" --rails "$RAILS" --avoidable "$d/labels/c14m$t-interpreter.json.gz" --tsv > "$OUT/rank$t.tsv"
+done
+ruby bench/upstream/census14/calibrate.rb "$d/labels" "$OUT" "$OUT/master" > "$OUT/calibration.tsv"
+```
+
 ## Hot work on main
 
 Self instructions on main (`c14m`, interpreter) as a share of each whole workload, averaged over all 71; reach counts
