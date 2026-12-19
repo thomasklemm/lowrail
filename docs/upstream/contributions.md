@@ -205,6 +205,7 @@ something:
 | [ruby/ruby#20261](https://github.com/ruby/ruby/pull/20261) | BT1 | 2026-11-27 | 4 d | mergeable | nobu | his NUL question (2026-11-30) answered the same day |
 | [ruby/uri#276](https://github.com/ruby/uri/pull/276) | UR1 | 2026-11-27 | 4 d | mergeable | maintainers | no response |
 | [ruby/ruby#20267](https://github.com/ruby/ruby/pull/20267) | URF1 | 2026-11-27 | 4 d | mergeable | shugo | no response |
+| [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) | RUC1 | 2026-12-19 | 0 d | mergeable | shugo | opened 2026-12-19 (Thomas's standing approval of 12-18, Astra approved); same block of `resolve_refined_method` as #20267 |
 | [Shopify/rubydex#1111](https://github.com/Shopify/rubydex/pull/1111) | RDX1 | 2026-11-30 | 1 d | mergeable | maintainers | no response; nothing new goes to rubydex until one is answered (DECISIONS) |
 | [Shopify/rubydex#1112](https://github.com/Shopify/rubydex/pull/1112) | RDX2 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
 | [Shopify/rubydex#1113](https://github.com/Shopify/rubydex/pull/1113) | RDX3 | 2026-11-30 | 1 d | mergeable | maintainers | no response |
