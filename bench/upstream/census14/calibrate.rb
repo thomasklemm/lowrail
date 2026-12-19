@@ -10,7 +10,8 @@ clusters = { "OO1" => "InheritableOptions parent reads (OO1)", "IES1" => "Isolat
 puts "run\tapp\tworkload\trule\tbudget_%\tIr/op\tretained_cluster_%"
 ["", "2"].each do |twin|
   label = "c14m#{twin}"
-  runs = CensusBudgets.workloads("#{labels}/#{label}-interpreter.json.gz", "#{receipts}/a14m#{twin}")
+  data = CensusBudgets.label("#{labels}/#{label}-interpreter.json.gz")
+  runs = CensusBudgets.workloads(data, "#{receipts}/a14m#{twin}")
   runs.each do |run, w, sites|
     CensusBudgets.shares(w, sites, Hash.new([]), true) do |key, _, _, budget|
       next unless budget

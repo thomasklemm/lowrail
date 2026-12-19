@@ -5,7 +5,7 @@
 #   script/census setup    --rails SPEC [--ruby R] [--ruby-overlays DIR] [--apps LIST]
 #   script/census run      --label L [--rails SPEC] [--gem NAME=SPEC] [--ruby R] [--modes interp,yjit] [--aa] [--apps LIST] [--stats[=FLAGS]] [--callgrind[=FLAGS]] [--wall[=FLAGS]]
 #   script/census rank     --label L [--mode interp] [--limit N] [--tiers 7,5,3,2] [--gem NAME|all]
-#   script/census rank     --label ALLOC --avoidable CPU.json.gz --rails GIT_DIR [--tsv]
+#   script/census rank     --label ALLOC --avoidable CPU.json.gz --rails GIT_DIR [--aa TWIN.json.gz] [--tsv]
 #   script/census compare  --base L [--aa L0] [--detail] [--markdown] LABEL...
 #   script/census controls --script FILE [--app blog] [--modes ...] BASE LABEL...
 #   script/census prs      --label L [--mode interp] [--top N] [--refresh]
@@ -495,7 +495,9 @@ module Census
     if opts[:avoidable]
       require_relative "../bench/upstream/census14/budgets"
       abort "--avoidable needs Rails interpreter receipts" if opts[:gem] || opts[:mode] != "interpreter"
-      return CensusBudgets.report(opts[:avoidable], File.join(opts[:out], opts.fetch(:label)), opts.fetch(:rails), opts[:tsv] ? nil : opts[:limit])
+      abort "rank --aa needs a compact CPU file" if opts[:aa] == true
+      return CensusBudgets.report(opts[:avoidable], File.join(opts[:out], opts.fetch(:label)), opts.fetch(:rails),
+        opts[:tsv] ? nil : opts[:limit], aa: opts[:aa])
     end
     runs, rows = ranked(opts)
     tsv = File.join(opts[:out], "rank-#{opts[:label]}-#{opts[:mode]}#{"-#{opts[:gem]}" if opts[:gem]}.tsv")
@@ -964,7 +966,7 @@ module Census
       o.on("--ruby-overlays DIR", "setup: per-app gem overlays for --ruby, applied after --overlays (e.g. fixtures/corpus/frontier-master)") { opts[:ruby_overlays] = File.expand_path(_1) }
       o.on("--out DIR") { opts[:out] = File.expand_path(_1) }
       o.on("--label L") { opts[:label] = _1 }
-      o.on("--aa [L0]", "run: also run L2, the A/A twin; compare: the A/A twin of --base") { opts[:aa] = _1 || true }
+      o.on("--aa [L0]", "run: also run L2; compare: twin of --base; rank --avoidable: twin CPU file (default: sibling L/L2)") { opts[:aa] = _1 || true }
       o.on("--modes LIST", "interp,yjit,zjit") { |v| opts[:modes] = v.split(",").map { MODES.fetch(_1) } }
       o.on("--mode M") { opts[:mode] = MODES.fetch(_1) }
       o.on("--only WORKLOADS", "run: comma-separated workload names") { opts[:only] = _1 }

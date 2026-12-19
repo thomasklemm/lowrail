@@ -18,9 +18,13 @@ module CensusBudgets
     end
   end
 
-  def workloads(cpu, dir)
+  def label(cpu)
     data = JSON.parse(Zlib::GzipReader.open(cpu, &:read))
     raise "expected interpreter label" unless data.fetch("mode") == "interpreter"
+    data
+  end
+
+  def workloads(data, dir)
     data.fetch("runs").flat_map do |run|
       app = run.fetch("app")
       alloc = JSON.parse(File.read(File.join(dir, "#{app}-interpreter.json")))
@@ -30,6 +34,39 @@ module CensusBudgets
       run.fetch("workloads").map do |w|
         [run, w, sites.fetch(w.fetch_values("workload", "kind"))]
       end
+    end
+  end
+
+  def identity(run, w)
+    run.fetch_values("app", "ruby", "rails", "adapter", "lock_sha256") + w.fetch_values("workload", "kind", "ops", "warmup")
+  end
+
+  def spreads(cpu, data, runs, aa)
+    name = data.fetch("label")
+    unless aa
+      names = ["#{name}2"]
+      names << name.delete_suffix("2") if name.end_with?("2")
+      paths = names.map { File.join(File.dirname(cpu), "#{_1}-interpreter.json.gz") }.select { File.file?(_1) }
+      raise "ambiguous A/A twin; specify --aa FILE" if paths.size > 1
+      return if paths.empty?
+      aa = paths.first
+    end
+    twin = label(aa)
+    raise "same A/A label" if twin.fetch("label") == name
+    raise "different CPU patches" unless data.dig("meta", "patch_sha256") == twin.dig("meta", "patch_sha256")
+    totals = {}
+    twin.fetch("runs").each do |run|
+      run.fetch("workloads").each do |w|
+        key = identity(run, w)
+        raise "duplicate A/A workload: #{key.inspect}" if totals.key?(key)
+        totals[key] = w.fetch("ir_per_op")
+      end
+    end
+    raise "different A/A workload counts" unless totals.size == runs.size
+    runs.map do |run, w, _|
+      ir = w.fetch("ir_per_op")
+      other = totals.delete(identity(run, w)) { raise "unmatched A/A workload: #{run['app']} #{w['workload']}" }
+      (other - ir).abs * (100.0 / ir)
     end
   end
 
@@ -71,8 +108,11 @@ module CensusBudgets
     end
   end
 
-  def report(cpu, dir, repo, limit = nil)
-    runs = workloads(cpu, dir)
+  def report(cpu, dir, repo, limit = nil, aa: nil)
+    data = label(cpu)
+    runs = workloads(data, dir)
+    noise = spreads(cpu, data, runs, aa)
+    warn "no A/A twin; above_aa is NA" unless noise
     pin = runs.map { |run, _, _| run.values_at("rails", "ruby") }.uniq
     raise "expected one Rails and Ruby pin" unless pin.one?
     rails, ruby = pin.first
@@ -84,20 +124,26 @@ module CensusBudgets
     end
     priced = rails.start_with?("439aad5ac9") && ruby.include?("a704b7cd95")
     warn "no per-call controls for this pin" unless priced
-    totals = Hash.new { |h, key| h[key] = [nil, nil, nil, 0] }
-    runs.each do |_, w, objects|
+    totals = Hash.new { |h, key| h[key] = [nil, nil, Hash.new(0.0)] }
+    runs.each_with_index do |(_, w, objects), i|
       shares(w, objects, source, priced) do |key, cost, native, budget|
         row = totals[key]
-        [cost, native, budget].each_with_index { |v, i| row[i] = row[i].to_f + v if v }
-        row[3] += 1 if budget&.positive?
+        row[0] = row[0].to_f + cost if cost
+        row[1] = row[1].to_f + native if native
+        row[2][i] += budget if budget
       end
     end
-    puts %w[kind budget_% self_% native_% positive workloads rule site method].join("\t")
+    puts %w[kind budget_% max_% above_aa positive workloads self_% native_% rule site method max_workload].join("\t")
     order = %i[ceiling estimate diagnostic unpriced]
-    rows = totals.sort_by { |key, (_, _, budget, _)| [order.index(key.last), -budget.to_f, key.first] }
-    rows.first(limit || rows.size).each do |(site, method, rule, kind), (cost, native, budget, reach)|
-      means = [budget, cost, native].map { _1 ? format("%.4f", _1 / runs.size) : "NA" }
-      puts [kind, *means, rule ? reach : "NA", runs.size, rule || "NA", site, method].join("\t")
+    rows = totals.sort_by { |key, (_, _, budgets)| [order.index(key.last), -budgets.values.sum, key.first] }
+    mean = ->(v) { v ? format("%.4f", v / runs.size) : "NA" }
+    rows.first(limit || rows.size).each do |(site, method, rule, kind), (cost, native, budgets)|
+      i, peak = budgets.max_by { |_, v| v }
+      workload = "#{runs[i][0]['app']} #{runs[i][1]['workload']}" if peak&.positive?
+      above = budgets.count { |j, v| v > noise[j] } if noise && kind == :ceiling
+      puts [kind, rule ? mean.call(budgets.values.sum) : "NA", peak ? format("%.4f", peak) : "NA", above || "NA",
+        rule ? budgets.values.count(&:positive?) : "NA", runs.size, mean.call(cost), mean.call(native), rule || "NA",
+        site, method, workload || "NA"].join("\t")
     end
   end
 end

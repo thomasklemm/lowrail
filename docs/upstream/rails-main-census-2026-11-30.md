@@ -132,18 +132,24 @@ can undercount. `NA` means unknown. Don't add rows: scenarios can overlap. Rank 
 estimates from methods or allocations and unsafe diagnostic controls appear separately. The ceiling applies to
 retained Ruby samples only, not the complete workload. The threshold hides small sites and favors larger requests.
 
-| Rank | Rails line and hypothesis | Mean / twin % | Open PR on line |
-| ---: | --- | ---: | --- |
-| 1 | Arel visitor.rb:37 dynamic send | .1417 / .1460 | none |
-| 2 | Arel visitor.rb:35 dispatch lookup | .1350 / .1337 | none |
-| 3 | where_clause.rb:8 delegate `empty?` | .1043 / .1062 | [amatsuda, #46805](https://github.com/rails/rails/pull/46805) |
-| 4 | connection_handling.rb:370 superclass lookup | .0873 / .0888 | none |
-| 5 | predicate_builder.rb:251 handler search | .0872 / .0839 | none |
-| 6 | notifications/fanout.rb:200 block forwarding | .0698 / .0697 | none |
-| 7 | core_ext/erb/util.rb:16 `super` forwarding | .0632 / .0657 | none; [TE1](../../bench/upstream/pr-queue/items/TE1.md) dropped over prepends |
-| 8 | subscriber.rb:151 dynamic send | .0491 / .0536 | none |
-| 9 | abstract/database_statements.rb:552 delegate `current_transaction` | .0146 / .0161 | amatsuda, #46805 |
-| 10 | querying.rb:118 block forwarding | .0133 / .0135 | none |
+Maximum and counts below use the first run. `max_workload` names the operation at the peak. `above_aa` counts
+ceilings strictly larger than the absolute difference in whole-operation Ir between twins, using the ranked
+run as denominator on both sides before rounding. This compares a ceiling with noise, not a fix with a baseline.
+The tool pairs sibling CPU labels L and L2 by app, pins and workload, independent of order. Use `--aa FILE` to
+choose the twin explicitly. Without a twin, and for non-ceilings, `above_aa` is `NA`.
+
+| Rank | Rails line and hypothesis | Mean / twin % | Max % | Above A/A / positive | Open PR on line |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 1 | Arel visitor.rb:37 dynamic send | .1417 / .1460 | .6916 | 33/36 | none |
+| 2 | Arel visitor.rb:35 dispatch lookup | .1350 / .1337 | .7512 | 31/35 | none |
+| 3 | where_clause.rb:8 delegate `empty?` | .1043 / .1062 | .4405 | 29/33 | [amatsuda, #46805](https://github.com/rails/rails/pull/46805) |
+| 4 | connection_handling.rb:370 superclass lookup | .0873 / .0888 | .3875 | 28/33 | none |
+| 5 | predicate_builder.rb:251 handler search | .0872 / .0839 | .2947 | 34/39 | none |
+| 6 | notifications/fanout.rb:200 block forwarding | .0698 / .0697 | .3505 | 19/25 | none |
+| 7 | core_ext/erb/util.rb:16 `super` forwarding | .0632 / .0657 | .4093 | 16/25 | none; [TE1](../../bench/upstream/pr-queue/items/TE1.md) dropped over prepends |
+| 8 | subscriber.rb:151 dynamic send | .0491 / .0536 | .3625 | 12/16 | none |
+| 9 | abstract/database_statements.rb:552 delegate `current_transaction` | .0146 / .0161 | .1648 | 9/13 | amatsuda, #46805 |
+| 10 | querying.rb:118 block forwarding | .0133 / .0135 | .3149 | 6/10 | none |
 
 Checked 1,220 open Rails PRs including drafts
 at 11:00 UTC, extending the one truncated file list (#54811). `script/census`'s old-side hunk test is approximate

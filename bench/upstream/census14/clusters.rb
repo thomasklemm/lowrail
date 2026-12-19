@@ -5,12 +5,12 @@
 # method self cost). Mean over the JIT-flat workloads, reach (>= 0.1%), max,
 # score = mean x reach / n. Census 12's clusters plus the held queue items' paths.
 #   ruby clusters.rb DIR LABEL MODE [--tsv]
-#   ruby clusters.rb --avoidable CPU.json.gz ALLOC_DIR RAILS_GIT_DIR
+#   ruby clusters.rb --avoidable CPU.json.gz ALLOC_DIR RAILS_GIT_DIR [TWIN.json.gz]
 require "json"
 
 if ARGV.first == "--avoidable"
   require_relative "budgets"
-  CensusBudgets.report(ARGV.fetch(1), ARGV.fetch(2), ARGV.fetch(3))
+  CensusBudgets.report(ARGV.fetch(1), ARGV.fetch(2), ARGV.fetch(3), aa: ARGV[4])
   exit
 end
 
