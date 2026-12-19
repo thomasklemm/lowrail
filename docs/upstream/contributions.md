@@ -1525,6 +1525,7 @@ None.
 
 ## Held
 
+- **DRV7, sqlite3-ruby Windows Ractor exit (2026-12-19): stopped before a test fix.** The child also hangs with stdout and stderr going to files and no reader threads. [Evidence](../../bench/upstream/drv7/README.md), [queue](../../bench/upstream/pr-queue/items/DRV7.md).
 - **MEC1, cookie rotation reads (2026-12-19): held at pricing.** Census 14 attributed encryptor work to its callers. No session tried a second key in 71 workloads. A success-only inline control projects to 0.015% of blog GET article on 4.0.10 YJIT, and #59086 already covers jar setup. [Record](../../bench/upstream/mec1/README.md), [queue](../../bench/upstream/pr-queue/items/MEC1.md).
 - **ACP1, Arel composite collector flags (2026-12-18): coordinator parked without wall timing.** Initializing both flags before the first private reader calls saves 0.444% of interpreter instructions in the CodeTriage job on Ruby 4.0.10 (A/A 0.005%). The blog index estimate is inside A/A. No general JIT claim or wall measurement. A standalone collector that never sets either flag takes a larger slot. [Record](../../bench/upstream/acp1/README.md), [queue](../../bench/upstream/pr-queue/items/ACP1.md).
 - **IES1, isolated execution state reads (2026-12-15): held at pricing.** Even removing the required state check on all 67 reads of blog GET article projects to 0.037% of interpreter and 0.013% of YJIT instructions, inside that page's A/A on Ruby 4.0.10. [Record](../../bench/upstream/ies1/README.md), [queue](../../bench/upstream/pr-queue/items/IES1.md).
