@@ -345,7 +345,6 @@ class ProfileTest < Minitest::Test
       phr = report["ranked"].find { _1["site"] == "GEM/posthog-rails/lib/phr.rb:2" }
       assert_equal "gem: posthog-rails", phr&.dig("group"), report["ranked"].map { _1["site"] }.first(10).inspect
       assert_empty report["ranked"].select { _1["site"].start_with?("GEM/lowrail/") }, "the profiler's own lines are not ranked"
-      assert_includes report["groups"].map { _1["group"] }, "lowrail-profile"
       assert_in_delta 41.0, core["all"].last, 1.0
       callers = report["rows"].find { _1["site"] == core["site"] }["callers"].map { _1["caller"] }
       # The engine's code, not its dummy app (spec/ is the test suite's).
