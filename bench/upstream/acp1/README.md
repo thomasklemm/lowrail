@@ -1,6 +1,6 @@
 # ACP1: give Arel's composite collector one shape (2026-12-16)
 
-The CodeTriage job clears the pricing gate on Ruby 4.0.10 without a JIT. The blog index does not. Hold for Thomas to decide whether a 0.44% interpreter reduction on the most exposed job justifies testing wall time on a1.xxlarge. [Fork](https://github.com/thomasklemm/rails/commit/7b0d638c7046c03695eaeb0ba39b8c3e9d4e0e0d), [queue draft](../pr-queue/items/ACP1.md), [prices](pricing.tsv), [raw runs](raw.tar.xz). All CPU costs are Callgrind instructions (Ir), never time. No wall run on this a1.large orb.
+The CodeTriage job clears the pricing gate on Ruby 4.0.10 without a JIT. The blog index does not. The coordinator parked ACP1 on December 18 without wall timing. [Fork](https://github.com/thomasklemm/rails/commit/7b0d638c7046c03695eaeb0ba39b8c3e9d4e0e0d), [queue draft](../pr-queue/items/ACP1.md), [prices](pricing.tsv), [raw runs](raw.tar.xz). All CPU costs are Callgrind instructions (Ir), never time. No wall run on this a1.large orb.
 
 ## The job confirms the interpreter saving on the pin
 

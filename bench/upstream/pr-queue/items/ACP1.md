@@ -17,7 +17,7 @@ rank: 40
 risky: false
 state: held
 pr:
-note: "One Opus review for the two assignments and private state boundary. Hold for Thomas to decide on a1.xxlarge timing; no opening."
+note: "One Opus review for the two assignments and private state boundary. Thomas, 2026-12-18: coordinator decided to park, no wall timing."
 ownership: {date: 2026-12-16, checked: ["open PRs naming initialize that change activerecord/lib/arel/collectors/composite.rb"], hits: []}
 passes:
   - {reviewer: opus, orb: T-01a27ff9-76c1-71ca-b47c-29a8184efbd0, head: "e0b27d94fc69f07fd13a8e3c96ddf7201b1958d1", date: 2026-12-16, verdict: changes, open: "Code exact, L0. Explain the reads in retryable=, disambiguate flags and use the branch A/A."}

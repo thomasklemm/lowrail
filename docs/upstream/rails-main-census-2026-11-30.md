@@ -137,7 +137,7 @@ workloads where the work costs at least 0.1%; score = mean × reach / 71. Census
 | 7 | CSRF token masking | 0.77% / 52 / 3.4% blog `GET article` | 0.87% / 22 | 0.76% / 52 | by design (#59430 HMAC) |
 | 8 | InheritableOptions parent reads | 0.74% / 62 / 2.6% writebook `GET books` | 0.68% / 26 | 0.73% / 62 | OO1 (held, ours) |
 | 9 | Query-cache key hashing | 0.68% / 67 / 1.4% casa `GET dashboard` | 0.89% / 29 | 1.09% / 67 | QCK1 merged |
-| 10 | MessageEncryptor (cookie rotation reads) | 0.55% / 56 / 1.5% blog `PATCH article` | 0.84% / 26 | — | none; `Rotator#read_message` 47%, `commit` 21% |
+| 10 | MessageEncryptor (setup, reads and writes) | 0.55% / 56 / 1.5% blog `PATCH article` | 0.84% / 26 | — | [MEC1](../../bench/upstream/mec1/README.md): `Rotator#read_message` 47% and `commit` 21% are PATCH callers, not self costs; #59086 covers setup |
 | 11 | Parameter filtering | 0.51% / 56 / 3.9% hackatime | 0.72% / 29 | 0.50% / 58 | open #58958 (line 196) |
 | 12 | `build_request` `env_config` merge | 0.38% / 52 / 2.7% | 0.26% / 23 | 0.35% / 48 | dropped 11-27 (env contract) |
 | 13 | `Hash#symbolize_keys!` (cookie writes) | 0.32% / 59 / 0.8% | 0.59% / 27 | 0.32% / 56 | none (lead C) |
@@ -261,7 +261,7 @@ Shares are `c14m` interpreter cluster means (and reach of 71); each verdict is p
 | TE1 | ERB escape 0.36% / 37 | **Drop**: its saving is a YJIT dynamic send, ZJIT within A/A, so YJIT-only; the escaping-prepend boundary stands. |
 | FH2 | form builder Tags 0.13% / 7 | **Drop**: 1–2 objects per field. |
 | LBL1 | `Tags::Translator` I18n 3.6% of blog `GET article edit`, < 0.03% mean | **Drop**: no gain with i18n fallbacks on; the I18n lead is validation messages (B). |
-| MK1 | `key_len` 0.06% / 21 | **Drop**: the encryptor's cost is `Rotator#read_message` and `commit`, not `key_len`. |
+| MK1 | `key_len` 0.06% / 21 | **Drop**: a small part of encryptor setup. See [MEC1](../../bench/upstream/mec1/README.md) for the caller breakdown. |
 | PT1 | test-only | **Drop**: no request reach, no accepted suite benefit. |
 | CB1, PI3 | `Object#try` 0.002% / 0 | **Drop**: no reach; both had exactness findings. |
 | PM1b | — | **Drop**: architectural prototype that adds work. |
