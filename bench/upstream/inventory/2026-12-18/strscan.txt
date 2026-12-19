@@ -1,0 +1,14 @@
+ruby/strscan 9da7b3eb1391b38c94bcde6f3a3389e4c185e1f3 (ext/strscan: ruby extconf.rb && make)
+rails/rails e2123ef5d684c70f315688b3634c5d1ef99f3b82 actionpack/lib/action_dispatch/journey/scanner.rb
+timeout 6 ruby --disable-gems -Istrscan/ext/strscan -r./scanner -e 'p RUBY_DESCRIPTION, $LOADED_FEATURES.grep(/strscan/).map { File.basename(it) }; ["/abc", "/\xFF|bc".force_encoding("Shift_JIS"), "/a".encode("UTF-16LE")].each{|path| s=ActionDispatch::Journey::Scanner.new;s.scan_setup(path);p path.encoding.name; p s.next_token; begin; p s.next_token; rescue => e; p [e.class.name,e.message];end}'
+"ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux]"
+["strscan.so"]
+"UTF-8"
+:SLASH
+:LITERAL
+"Shift_JIS"
+:SLASH
+["ArgumentError", "invalid byte sequence in Shift_JIS"]
+"UTF-16LE"
+:SLASH
+["Encoding::CompatibilityError", "incompatible encoding regexp match (US-ASCII regexp with UTF-16LE string)"]

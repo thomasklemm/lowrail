@@ -1,0 +1,120 @@
+[
+  [
+    "https://github.com/marcoroth/herb/pull/3008",
+    "closed",
+    "2026-12-16T18:39:52Z",
+    "2026-12-16T18:39:52Z"
+  ],
+  [
+    "https://github.com/scenic-views/scenic/pull/468",
+    "closed",
+    "2026-12-17T21:11:28Z",
+    "2026-12-17T21:11:29Z"
+  ],
+  [
+    "https://github.com/ruby/strscan/issues/237",
+    "closed",
+    null,
+    "2026-12-13T12:21:39Z"
+  ],
+  [
+    "https://github.com/ruby/ruby/pull/19912#issuecomment-7779098391",
+    "2026-12-16T22:25:25Z",
+    "I moved the method-cache fix to #20782 and merged master, so this PR no longer includes it. Without #20782, the cache clear this PR adds for basic methods can leave `alias_method` updating a stale entry, for example when `50.times { Object == Object }` runs before `Module.alias_method :==, :equal?`. This PR should merge after #20782.\n"
+  ],
+  {
+    "data": {
+      "repository": {
+        "pullRequest": {
+          "lastEditedAt": "2026-12-19T10:20:22Z",
+          "editor": {
+            "login": "thomasklemm"
+          },
+          "userContentEdits": {
+            "nodes": [
+              {
+                "editedAt": "2026-12-19T10:20:22Z",
+                "editor": {
+                  "login": "thomasklemm"
+                },
+                "diff": "`--yjit-stats` counts too few dynamic sends. When the callee raises, `throw`s, or is left through a block `break`, the send isn't counted in `num_send_dynamic`, although the `send_*` fallback counters count it. `gen_send_dynamic` emits the `num_send_dynamic` increment after the VM call that `vm_sendish` emits, and in those cases that code never runs. The fallback counters are incremented before the call.\n\nThis PR moves the increment before `vm_sendish`, right after `jit_prepare_non_leaf_call` saves PC and SP. The call itself and the stack handling around it are unchanged. `gen_counter_incr` only emits code when stats are enabled, so code generated without `--yjit-stats` is identical.\n\nWith `--yjit-stats`, per measured iteration of sequel, `num_send_dynamic` goes from 25,002 on master to 26,002 with this PR, while `num_send` (266,060) and `send_singleton_class` (11,000) don't change. The extra 1,000 come from the nonlocal `return` in the block that Sequel's `primary_key_lookup` passes to `fetch_rows`.\n\n"
+              },
+              {
+                "editedAt": "2026-11-18T11:53:13Z",
+                "editor": {
+                  "login": "thomasklemm"
+                },
+                "diff": "`--yjit-stats` counts too few dynamic sends. When the callee raises, `throw`s, or is left through a block `break`, the send isn't counted in `num_send_dynamic`, although the `send_*` fallback counters count it. `gen_send_dynamic` emits the `num_send_dynamic` increment after the VM call that `vm_sendish` emits, and in those cases that code never runs. The fallback counters are incremented before the call.\n\nThis PR moves the increment before `vm_sendish`, right after `jit_prepare_non_leaf_call` saves PC and SP. The call itself and the stack handling around it are unchanged. `gen_counter_incr` only emits code when stats are enabled, so code generated without `--yjit-stats` is identical.\n\nWith `--yjit-stats`, per measured iteration of sequel, `num_send_dynamic` goes from 25,000 on master to 26,000 with this PR, while `num_send` (264,129) and `send_singleton_class` (11,000) don't change. The extra 1,000 come from the nonlocal `return` in the block that Sequel's `primary_key_lookup` passes to `fetch_rows`.\n"
+              },
+              {
+                "editedAt": "2026-11-03T20:32:42Z",
+                "editor": {
+                  "login": "thomasklemm"
+                },
+                "diff": "`--yjit-stats` counts too few dynamic sends. When the callee raises, `throw`s, or is left through a block `break`, the send isn't counted in `num_send_dynamic`, although the `send_*` fallback counters count it. `gen_send_dynamic` emits the `num_send_dynamic` increment after the VM call that `vm_sendish` emits, and in those cases that code never runs. The fallback counters are incremented before the call.\n\nThis PR moves the increment before `vm_sendish`, right after `jit_prepare_non_leaf_call` saves PC and SP. The call itself and the stack handling around it are unchanged. `gen_counter_incr` only emits code when stats are enabled, so code generated without `--yjit-stats` is identical.\n\nAs a regression check, I ran the ruby-bench headline benchmarks in four interleaved runs with `--yjit`: the geometric mean of PR time over base time is 0.999 [0.994–1.004]. Some workloads moved consistently in one direction or the other (PR/base 0.936 on chunky-png, 1.025 on liquid-render). Without `--yjit-stats` this change emits no code, so these timings don't measure the cost of the counter increment.\n\nWith `--yjit-stats`, per measured iteration of sequel, `num_send_dynamic` goes from 25,000 on master to 26,000 with this PR, while `num_send` (264,129) and `send_singleton_class` (11,000) don't change. The extra 1,000 come from the nonlocal `return` in the block that Sequel's `primary_key_lookup` passes to `fetch_rows`.\n\nThe new `test_dynamic_send_counts_nonlocal_exits` in `test/ruby/test_yjit.rb` asserts `num_send_dynamic` for a dynamic send that returns normally, raises, throws, and is exited by `break`; `make yjit-check` passes.\n"
+              },
+              {
+                "editedAt": "2026-10-23T21:31:11Z",
+                "editor": {
+                  "login": "thomasklemm"
+                },
+                "diff": "`gen_send_dynamic` emits the `num_send_dynamic` increment after the VM call emitted by `vm_sendish`. When the callee raises, `throw`s, or is left through a block `break`, that code never runs, so the send isn't counted, while the `send_*` fallback counters, incremented before the call, do count it. `--yjit-stats` therefore undercounts dynamic sends relative to those counters.\n\nThis moves the increment before `vm_sendish`, right after `jit_prepare_non_leaf_call` saves PC and SP. The call itself and the stack handling around it are unchanged. `gen_counter_incr` only emits code when stats are enabled, so code generated without `--yjit-stats` is identical.\n\nAs a regression check, ruby-bench headline, four interleaved runs with `--yjit`: geometric mean 0.999 PR/base [0.994–1.004]. Some workloads moved consistently in both directions (chunky-png 0.936, liquid-render 1.025); since this change emits no instructions in that mode, these timings do not measure the cost of the counter increment.\n\nWith `--yjit-stats`, sequel per measured iteration:\n\n| counter | base | PR |\n|---|---:|---:|\n| `num_send_dynamic` | 25,000 | 26,000 |\n| `num_send` | 264,129 | 264,129 |\n| `send_singleton_class` | 11,000 | 11,000 |\n\nThe extra 1,000 come from the nonlocal `return` in the block that Sequel's `primary_key_lookup` passes to `fetch_rows`.\n\nAdded `test_dynamic_send_counts_nonlocal_exits` in `test/ruby/test_yjit.rb`, asserting `num_send_dynamic` for a dynamic send that returns normally, raises, throws, and is exited by `break`; `make yjit-check` passes.\n"
+              },
+              {
+                "editedAt": "2026-10-23T21:24:50Z",
+                "editor": {
+                  "login": "thomasklemm"
+                },
+                "diff": "`gen_send_dynamic` emits the `num_send_dynamic` increment after the VM call emitted by `vm_sendish`. When the callee raises, `throw`s, or is left through a block `break`, that code never runs, so the send isn't counted, while the `send_*` fallback counters, incremented before the call, do count it. `--yjit-stats` therefore undercounts dynamic sends relative to those counters.\n\nThis moves the increment before `vm_sendish`, right after `jit_prepare_non_leaf_call` saves PC and SP. The call itself and the stack handling around it are unchanged. `gen_counter_incr` only emits code when stats are enabled, so code generated without `--yjit-stats` is identical.\n\nAs a regression check, ruby-bench headline, four interleaved runs with `--yjit`: geometric mean 0.999 PR/base [0.994–1.004]. Some workloads moved consistently in both directions (chunky-png 0.936, liquid-render 1.025); since this change emits no instructions in that mode, these timings do not measure the cost of the counter increment.\n\nWith `--yjit-stats`, sequel per measured iteration: `num_send_dynamic` 25,000 → 26,000, from the nonlocal `return` in the block passed to `fetch_rows` in Sequel's `primary_key_lookup`; `num_send` and `send_singleton_class` unchanged.\n\nAdded `test_dynamic_send_counts_nonlocal_exits` in `test/ruby/test_yjit.rb`, asserting `num_send_dynamic` for a dynamic send that returns normally, raises, throws, and is exited by `break`; `make yjit-check` passes.\n"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  [
+    [
+      "Licenses",
+      "completed",
+      "action_required",
+      "https://github.com/discourse/discourse/actions/runs/49293762552",
+      "89a655fe29e3a96f33f3255009992c7ce876bdbf"
+    ],
+    [
+      "Linting",
+      "completed",
+      "action_required",
+      "https://github.com/discourse/discourse/actions/runs/49293762389",
+      "89a655fe29e3a96f33f3255009992c7ce876bdbf"
+    ],
+    [
+      "Bundle analysis",
+      "completed",
+      "action_required",
+      "https://github.com/discourse/discourse/actions/runs/49293762368",
+      "89a655fe29e3a96f33f3255009992c7ce876bdbf"
+    ],
+    [
+      "check-pr-body",
+      "completed",
+      "action_required",
+      "https://github.com/discourse/discourse/actions/runs/49293762373",
+      "89a655fe29e3a96f33f3255009992c7ce876bdbf"
+    ],
+    [
+      "Tests",
+      "completed",
+      "action_required",
+      "https://github.com/discourse/discourse/actions/runs/49293762239",
+      "89a655fe29e3a96f33f3255009992c7ce876bdbf"
+    ],
+    [
+      "Pull Request Labeler",
+      "completed",
+      "success",
+      "https://github.com/discourse/discourse/actions/runs/49293752751",
+      "89a655fe29e3a96f33f3255009992c7ce876bdbf"
+    ]
+  ]
+]

@@ -1,0 +1,45 @@
+ruby/ruby 151651119341
+2026-12-14T13:02:17.9140144Z rm -f /github/workspace/src/.bundle/specifications/timeout-0.6.1.gemspec
+2026-12-14T13:10:15.2484837Z rm -f /github/workspace/src/.bundle/specifications/timeout-0.6.1.gemspec
+2026-12-14T13:11:07.6254331Z ##[error]The action has timed out.
+2026-12-14T13:11:07.6368122Z ##[error]The action has timed out.
+ruby/ruby 153852143990
+2026-12-16T22:37:30.6106078Z rm -f /github/workspace/src/.bundle/specifications/timeout-0.6.1.gemspec
+2026-12-16T22:45:46.1776496Z rm -f /github/workspace/src/.bundle/specifications/timeout-0.6.1.gemspec
+2026-12-16T22:46:22.8036895Z ##[error]The action has timed out.
+2026-12-16T22:46:22.8241069Z ##[error]The action has timed out.
+ruby/ruby 153838641820
+2026-12-16T22:18:33.5654681Z rm -f /github/workspace/src/.bundle/specifications/timeout-0.6.1.gemspec
+2026-12-16T22:26:39.0548177Z rm -f /github/workspace/src/.bundle/specifications/timeout-0.6.1.gemspec
+2026-12-16T22:27:28.9468318Z ##[error]The action has timed out.
+2026-12-16T22:27:28.9626431Z ##[error]The action has timed out.
+rack/rack 154418951278
+2026-12-17T15:17:09.7922605Z Fetching timeout 0.4.3
+2026-12-17T15:17:27.8496631Z Installing timeout 0.4.3
+2026-12-17T15:17:49.8247689Z Fetching timeout 0.6.1
+2026-12-17T15:17:49.9387310Z Installing timeout 0.6.1
+2026-12-17T15:18:12.1659080Z ##[error]Process completed with exit code 1.
+154418951278
+2026-12-17T15:17:48.2734623Z 4607 runs, 21941 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:17:57.4726273Z 2087 runs, 9455 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:17:58.8353908Z 2065 runs, 9122 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:18:11.9455598Z      Failure/Error: expect(uploaded_paths.size).to eq(3)
+2026-12-17T15:18:11.9455830Z        expected: 3
+2026-12-17T15:18:12.1610128Z  1m38s    error: Bake::Command [ec=0x5c8] [pid=3157] [2026-12-17 15:18:12 +0000]
+2026-12-17T15:18:12.1611198Z                |   RuntimeError: Command failed with exit 1: bundle exec rspec --exclude-pattern=spec/integration/**/*_spec.rb
+154418951345
+2026-12-17T15:18:19.9397799Z 4607 runs, 21941 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:18:36.1478068Z 2087 runs, 9455 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:18:38.2336179Z 2065 runs, 9122 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:18:52.6214802Z      Failure/Error: expect(uploaded_paths.size).to eq(3)
+2026-12-17T15:18:52.6215313Z        expected: 3
+2026-12-17T15:18:52.9976536Z  2m18s    error: Bake::Command [ec=0x260] [pid=2905] [2026-12-17 15:18:52 +0000]
+2026-12-17T15:18:52.9978185Z                |   RuntimeError: Command failed with exit 1: bundle exec rspec --exclude-pattern=spec/integration/**/*_spec.rb
+154418950356
+2026-12-17T15:18:32.3393676Z 4614 runs, 21956 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:18:43.6712474Z 2088 runs, 9457 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:18:44.8928103Z 2066 runs, 9124 assertions, 0 failures, 0 errors, 0 skips
+2026-12-17T15:18:53.8742904Z      Failure/Error: expect(uploaded_paths.size).to eq(3)
+2026-12-17T15:18:53.8743077Z        expected: 3
+2026-12-17T15:18:54.1842440Z  2m36s    error: Bake::Command [ec=0x278] [pid=3163] [2026-12-17 15:18:54 +0000]
+2026-12-17T15:18:54.1843245Z                |   RuntimeError: Command failed with exit 1: bundle exec rspec --exclude-pattern=spec/integration/**/*_spec.rb

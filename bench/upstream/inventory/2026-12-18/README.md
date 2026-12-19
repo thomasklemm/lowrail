@@ -1,0 +1,10 @@
+# December 18 inventory · collected December 19, 2026
+
+The [snapshot](../../../../docs/upstream/inventory.md) uses the December 19 UTC date for ages. GitHub search started at 10:22 UTC. Follow-up reads include the PR timelines, branch tips and job logs.
+
+* `search.json.gz`: REST `search/issues` pages 1–4, 100 results per page, ordered by created, updated and comments in turn. Query: `author:thomasklemm created:>=2026-10-19 -user:thomasklemm -org:argos-ri`. Each pass and the union by `html_url` yielded 329 items. Removing 44 roundhouse-rb/roundhouse items leaves the 285 rows in [inventory.tsv](inventory.tsv). Queue IDs match repository and PR number.
+* `data.json.gz`: GraphQL bodies, dates, commits, reviews, inline threads and timeline events for all 285. `rest.json.gz`: REST timeline fields for the 56 open and 73 finished items updated since November 20 or still open. Compare comment and review times to the merge or close time.
+* `merge.json.gz`: REST URL, head SHA, mergeability, merge state and update time for all open PRs. `ci.json.gz`: check contexts by head and recorded base SHA. `bases.json.gz`: current base branches, each with SHA and contexts. No contexts means no reported checks.
+* `jobs.txt`: Actions log excerpts for Ruby omnibus job 21 on two heads and one base, plus the latest Rack main failures. The [December 14 logs](../2026-12-14/jobs.txt) cover unchanged Rack, Windows and Cells failures and the earlier controls. [Earlier source and comparison checks](../2026-12-14/README.md) cover Shopify, sqlite3 and strscan.
+* `related.json`: Herb and Scenic fixes, strscan follow-up, edited Ruby #19912 comment, Ruby #19492 description history and Discourse workflows on the rebased head, in that order. Work marked in progress reflects assignments, not additional GitHub events.
+* `followups.json.gz`: 10:34 UTC recheck after three force pushes. The GraphQL items and check contexts by SHA supersede the earlier Nokogiri and sqlite3 heads. All three were mergeable and CI was still running. [strscan.txt](strscan.txt) records the two Journey scanner cases and a valid control on Ruby 4.0.7.
