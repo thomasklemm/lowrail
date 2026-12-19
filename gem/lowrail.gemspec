@@ -15,6 +15,6 @@ Gem::Specification.new do |spec|
   spec.files = Dir["lib/**/*.rb", "ext/**/*.{c,rb}", "Rakefile"]
   spec.add_development_dependency "minitest-mock", "~> 5.27"
   # Build/discovery tooling; do not force an application's locked Prism forward.
-  spec.add_development_dependency "prism", "2.0.0"
+  spec.add_development_dependency "prism", "2.3.0"
   spec.add_development_dependency "sorbet-runtime", "0.5.12435"
 end

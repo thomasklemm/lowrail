@@ -20,8 +20,7 @@ impl Parser {
                     .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))))
         };
         let version = match parts.as_slice() {
-            // Prism 2 names the CRuby 4.0 grammar CRuby3_5; not Ruby 3.5 support.
-            ["4", "0", patch] if valid_patch(patch) => Version::CRuby3_5,
+            ["4", "0", patch] if valid_patch(patch) => Version::CRuby4_0,
             ["4", "1", patch] if valid_patch(patch) => Version::CRuby4_1,
             _ => return Err(format!("unsupported target Ruby {runtime:?}: explicit Ruby 4.0.x or 4.1.x required; refusing to parse")),
         };
