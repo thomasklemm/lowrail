@@ -179,7 +179,7 @@ something:
 | [ruby-i18n/i18n#764](https://github.com/ruby-i18n/i18n/pull/764) | I18N764 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
 | [ruby-i18n/i18n#765](https://github.com/ruby-i18n/i18n/pull/765) | I18N765 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
 | [getlago/lago-expression#91](https://github.com/getlago/lago-expression/pull/91) | LAGO91 | 2026-11-03 | 28 d | mergeable | maintainers | no response; last merge in the repo 2026-11-02 |
-| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | 2026-11-03 | 28 d | mergeable | k0kubun | his lobsters question (2026-11-25) answered the same day |
+| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | 2026-11-03 | 28 d | mergeable | k0kubun | his lobsters question (2026-11-25) answered the same day; rebased onto master fa58f5ab5f and pushed 2026-12-19 (test-only conflict in `lir.rs`) |
 | [ruby-i18n/i18n#766](https://github.com/ruby-i18n/i18n/pull/766) | I18N766 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
 | [rails/propshaft#289](https://github.com/rails/propshaft/pull/289) | PSH289 | 2026-11-03 | 28 d | mergeable | maintainers | no response; #290 (another author) merged 2026-11-13 |
 | [rack/rack#2550](https://github.com/rack/rack/pull/2550) | RACK2550 | 2026-11-04 | 27 d | mergeable | jeremyevans | approved 2026-11-04, not merged |
