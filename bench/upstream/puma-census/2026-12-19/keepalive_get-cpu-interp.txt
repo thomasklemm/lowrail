@@ -1,0 +1,47 @@
+workload=keepalive_get mode=interp requests=5000 elapsed_s=1.555 req_per_s=3215.7 us_per_req=311.0
+==================================
+  Mode: cpu(50)
+  Samples: 360 (0.28% miss rate)
+  GC: 14 (3.89%)
+==================================
+     TOTAL    (pct)     SAMPLES    (pct)     FRAME
+        50  (13.9%)          50  (13.9%)     BasicSocket#__read_nonblock
+       163  (45.3%)          50  (13.9%)     NIO::Selector#select
+        42  (11.7%)          42  (11.7%)     BasicSocket#__write_nonblock
+        21   (5.8%)          21   (5.8%)     NIO::Selector#wakeup
+        18   (5.0%)          18   (5.0%)     Puma::HttpParser#execute
+        11   (3.1%)          11   (3.1%)     BasicSocket#getsockopt
+        25   (6.9%)          10   (2.8%)     Puma::Response#str_headers
+        10   (2.8%)          10   (2.8%)     (marking)
+         9   (2.5%)           9   (2.5%)     StringIO#write
+         7   (1.9%)           7   (1.9%)     Thread::ConditionVariable#wait
+        17   (4.7%)           7   (1.9%)     Puma::ClientEnv#req_env_post_parse
+       114  (31.7%)           7   (1.9%)     Puma::Response#handle_request
+         6   (1.7%)           6   (1.7%)     RubyVM::FrozenCore.lambda
+        10   (2.8%)           6   (1.7%)     Puma::ClientEnv#normalize_env
+        29   (8.1%)           6   (1.7%)     Hash#each
+       176  (48.9%)           5   (1.4%)     Puma::Reactor#select_loop
+         4   (1.1%)           4   (1.1%)     Regexp#match?
+       170  (47.2%)           4   (1.1%)     Puma::ThreadPool#spawn_thread
+         4   (1.1%)           4   (1.1%)     (sweeping)
+        21   (5.8%)           3   (0.8%)     Puma::Client#parser_execute
+         3   (0.8%)           3   (0.8%)     Puma::ThreadPool#trigger_out_of_band_hook
+         3   (0.8%)           3   (0.8%)     String#start_with?
+         3   (0.8%)           3   (0.8%)     Regexp#===
+         3   (0.8%)           3   (0.8%)     Kernel#respond_to?
+         3   (0.8%)           3   (0.8%)     StringIO#write
+         3   (0.8%)           3   (0.8%)     String#include?
+        20   (5.6%)           3   (0.8%)     Thread::Mutex#synchronize
+         3   (0.8%)           3   (0.8%)     Kernel#method
+       153  (42.5%)           3   (0.8%)     Puma::Server#process_client
+        58  (16.1%)           3   (0.8%)     Puma::Response#fast_write_response
+        91  (25.3%)           3   (0.8%)     Puma::Response#prepare_response
+         4   (1.1%)           2   (0.6%)     NIO::Selector#register
+         3   (0.8%)           2   (0.6%)     Puma::Client#reset
+         2   (0.6%)           2   (0.6%)     Puma::Client#timeout
+         2   (0.6%)           2   (0.6%)     Thread::ConditionVariable#signal
+         3   (0.8%)           2   (0.6%)     Puma::ClientEnv#validate_env
+         2   (0.6%)           2   (0.6%)     Kernel#is_a?
+        10   (2.8%)           2   (0.6%)     Puma::ThreadPool#with_force_shutdown
+         2   (0.6%)           2   (0.6%)     StringIO#read
+         2   (0.6%)           2   (0.6%)     Thread::Mutex#lock

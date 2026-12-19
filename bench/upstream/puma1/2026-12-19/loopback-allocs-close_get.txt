@@ -1,0 +1,46 @@
+workload=close_get requests=100 total_allocated_objects=5418 per_req=54.18 traced_live=5003 gc_runs=0
+
+=== Top 30 allocation sites (file:line (class)) ===
+    1601   16.01/req  /home/antigravity/puma-wt-puma1/lib/puma/client.rb:377 (String)
+     400    4.00/req  /home/antigravity/puma-wt-puma1/lib/puma/server.rb:392 (Array)
+     200    2.00/req  /home/antigravity/puma-wt-puma1/lib/puma/server.rb:212 (String)
+     200    2.00/req  /home/antigravity/puma-wt-puma1/lib/puma/server.rb:212 (Socket::Option)
+     200    2.00/req  /home/antigravity/puma-wt-puma1/lib/puma/io_buffer.rb:29 (String)
+     200    2.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client.rb:530 (String)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/server.rb:512 (Puma::Client)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client.rb:108 (Hash)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/response.rb:618 (Hash)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client.rb:530 (Array)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client_env.rb:146 (Method)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client_env.rb:92 (String)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client_env.rb:93 (String)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client.rb:537 (String)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client_env.rb:146 (Proc)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client_env.rb:202 (Array)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client_env.rb:203 (Array)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/response.rb:140 (Proc)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/response.rb:141 (Proc)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/response.rb:250 (Array)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/response.rb:315 (String)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/response.rb:530 (Array)
+     100    1.00/req  /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/socket.rb:1781 (TCPSocket)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client.rb:106 (Puma::IOBuffer)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/io_buffer.rb:8 (String)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client.rb:111 (Puma::HttpParser)
+     100    1.00/req  /home/antigravity/puma-wt-puma1/lib/puma/client.rb:149 (String)
+     100    1.00/req  /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/socket.rb:464 (String)
+       1    0.01/req  /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5e754e19-99b0-4e8f-a99e-54e33d83686f/scratch/puma_census.rb:154 (Array)
+       1    0.01/req  /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5e754e19-99b0-4e8f-a99e-54e33d83686f/scratch/puma_census.rb:154 (Process::Status)
+
+=== By class ===
+    2901   29.01/req  String
+     901    9.01/req  Array
+     300    3.00/req  Proc
+     200    2.00/req  Socket::Option
+     200    2.00/req  Hash
+     100    1.00/req  Puma::HttpParser
+     100    1.00/req  Puma::IOBuffer
+     100    1.00/req  TCPSocket
+     100    1.00/req  Method
+     100    1.00/req  Puma::Client
+       1    0.01/req  Process::Status

@@ -1,0 +1,47 @@
+workload=keepalive_post mode=yjit requests=2000 elapsed_s=0.532 req_per_s=3756.3 us_per_req=266.2
+==================================
+  Mode: cpu(50)
+  Samples: 122 (0.81% miss rate)
+  GC: 7 (5.74%)
+==================================
+     TOTAL    (pct)     SAMPLES    (pct)     FRAME
+        23  (18.9%)          23  (18.9%)     BasicSocket#__read_nonblock
+        56  (45.9%)          19  (15.6%)     NIO::Selector#select
+        17  (13.9%)          17  (13.9%)     BasicSocket#__write_nonblock
+         8   (6.6%)           8   (6.6%)     Puma::HttpParser#execute
+         5   (4.1%)           5   (4.1%)     (marking)
+         4   (3.3%)           4   (3.3%)     Thread::ConditionVariable#wait
+         4   (3.3%)           4   (3.3%)     NIO::Selector#wakeup
+         3   (2.5%)           3   (2.5%)     Regexp#match?
+         3   (2.5%)           3   (2.5%)     IO#wait_readable
+         3   (2.5%)           3   (2.5%)     StringIO#write
+         3   (2.5%)           3   (2.5%)     BasicSocket#getsockopt
+        61  (50.0%)           3   (2.5%)     Puma::Reactor#select_loop
+         3   (2.5%)           3   (2.5%)     Thread::ConditionVariable#signal
+         2   (1.6%)           2   (1.6%)     (sweeping)
+         2   (1.6%)           2   (1.6%)     Hash#initialize_copy
+         2   (1.6%)           2   (1.6%)     String#===
+        12   (9.8%)           2   (1.6%)     Puma::Response#str_headers
+         2   (1.6%)           2   (1.6%)     Regexp#===
+         1   (0.8%)           1   (0.8%)     Thread#[]=
+         1   (0.8%)           1   (0.8%)     Kernel#method
+         1   (0.8%)           1   (0.8%)     StringIO#read
+         1   (0.8%)           1   (0.8%)     RubyVM::FrozenCore.lambda
+         1   (0.8%)           1   (0.8%)     StringIO#write
+         1   (0.8%)           1   (0.8%)     NIO::Monitor#value=
+         1   (0.8%)           1   (0.8%)     NIO::Selector#register
+         1   (0.8%)           1   (0.8%)     Puma::Client#tempfile_close
+         1   (0.8%)           1   (0.8%)     String#downcase
+         3   (2.5%)           1   (0.8%)     Puma::ClientEnv#normalize_env
+        10   (8.2%)           1   (0.8%)     Hash#each
+        49  (40.2%)           1   (0.8%)     Puma::Server#process_client
+        21  (17.2%)           1   (0.8%)     Puma::Response#fast_write_response
+        37  (30.3%)           1   (0.8%)     Puma::Response#prepare_response
+        17  (13.9%)           0   (0.0%)     BasicSocket#write_nonblock
+        61  (50.0%)           0   (0.0%)     Puma::Reactor#run
+         3   (2.5%)           0   (0.0%)     Puma::Server#closed_socket?
+         1   (0.8%)           0   (0.0%)     IO::generic_writable#<<
+        37  (30.3%)           0   (0.0%)     Puma::Reactor#wakeup!
+        86  (70.5%)           0   (0.0%)     Puma::Server#run
+        37  (30.3%)           0   (0.0%)     Puma::Server#reactor_wakeup
+        35  (28.7%)           0   (0.0%)     Puma::Client#try_to_finish

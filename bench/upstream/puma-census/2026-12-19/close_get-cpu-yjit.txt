@@ -1,0 +1,47 @@
+workload=close_get mode=yjit requests=1000 elapsed_s=0.379 req_per_s=2638.7 us_per_req=379.0
+==================================
+  Mode: cpu(50)
+  Samples: 65 (1.52% miss rate)
+  GC: 7 (10.77%)
+==================================
+     TOTAL    (pct)     SAMPLES    (pct)     FRAME
+         9  (13.8%)           9  (13.8%)     Puma::HttpParser#execute
+         6   (9.2%)           6   (9.2%)     BasicSocket#__read_nonblock
+         5   (7.7%)           5   (7.7%)     (marking)
+         5   (7.7%)           5   (7.7%)     BasicSocket#__write_nonblock
+         4   (6.2%)           4   (6.2%)     IO.select
+         3   (4.6%)           3   (4.6%)     BasicSocket#getsockopt
+         3   (4.6%)           3   (4.6%)     TCPServer#__accept_nonblock
+         2   (3.1%)           2   (3.1%)     IPSocket#peeraddr
+         4   (6.2%)           2   (3.1%)     Puma::ClientEnv#normalize_env
+         2   (3.1%)           2   (3.1%)     StringIO#write
+         2   (3.1%)           2   (3.1%)     (sweeping)
+         2   (3.1%)           2   (3.1%)     IO#wait_readable
+         2   (3.1%)           2   (3.1%)     IO#close
+         2   (3.1%)           2   (3.1%)     Thread::ConditionVariable#wait
+         2   (3.1%)           2   (3.1%)     StringIO#initialize
+        10  (15.4%)           1   (1.5%)     Puma::Client#parser_execute
+         1   (1.5%)           1   (1.5%)     Thread::ConditionVariable#signal
+         1   (1.5%)           1   (1.5%)     StringIO#read
+         1   (1.5%)           1   (1.5%)     Thread#[]=
+         7  (10.8%)           1   (1.5%)     Puma::Response#str_headers
+         5   (7.7%)           1   (1.5%)     Thread::Mutex#synchronize
+         1   (1.5%)           1   (1.5%)     Process.clock_gettime
+         1   (1.5%)           1   (1.5%)     IO::generic_writable#<<
+         1   (1.5%)           1   (1.5%)     Regexp#===
+         7  (10.8%)           1   (1.5%)     Puma::Response#fast_write_response
+         1   (1.5%)           1   (1.5%)     String#include?
+         1   (1.5%)           1   (1.5%)     Puma::Client#set_timeout
+         1   (1.5%)           1   (1.5%)     Regexp#match?
+        11  (16.9%)           1   (1.5%)     Puma::Server#handle_servers
+         1   (1.5%)           0   (0.0%)     Puma::ThreadPool#<<
+         3   (4.6%)           0   (0.0%)     Puma::Server#closed_socket?
+        47  (72.3%)           0   (0.0%)     Puma::ThreadPool#spawn_thread
+         6   (9.2%)           0   (0.0%)     Array#each
+         1   (1.5%)           0   (0.0%)     Puma::ThreadPool#with_mutex
+         1   (1.5%)           0   (0.0%)     Puma::IOBuffer#read_and_reset
+         2   (3.1%)           0   (0.0%)     Puma::Client#socket_peerip
+         2   (3.1%)           0   (0.0%)     Puma::Client#peerip
+         1   (1.5%)           0   (0.0%)     Puma::ThreadPool#with_force_shutdown
+         1   (1.5%)           0   (0.0%)     Puma::Server#with_force_shutdown
+         1   (1.5%)           0   (0.0%)     Puma::Client#setup_body

@@ -1,0 +1,47 @@
+workload=close_get mode=interp requests=1000 elapsed_s=0.539 req_per_s=1853.6 us_per_req=539.5
+==================================
+  Mode: cpu(50)
+  Samples: 88 (0.00% miss rate)
+  GC: 1 (1.14%)
+==================================
+     TOTAL    (pct)     SAMPLES    (pct)     FRAME
+        13  (14.8%)          13  (14.8%)     BasicSocket#__write_nonblock
+        10  (11.4%)          10  (11.4%)     BasicSocket#__read_nonblock
+         6   (6.8%)           6   (6.8%)     Puma::HttpParser#execute
+         5   (5.7%)           5   (5.7%)     IO.select
+         5   (5.7%)           5   (5.7%)     TCPServer#__accept_nonblock
+         4   (4.5%)           4   (4.5%)     Thread::ConditionVariable#wait
+         4   (4.5%)           4   (4.5%)     BasicSocket#getsockopt
+        35  (39.8%)           4   (4.5%)     Puma::Response#handle_request
+         3   (3.4%)           3   (3.4%)     StringIO#write
+         2   (2.3%)           2   (2.3%)     IPSocket#peeraddr
+         5   (5.7%)           2   (2.3%)     Puma::ThreadPool#<<
+         6   (6.8%)           2   (2.3%)     Puma::ClientEnv#normalize_env
+         2   (2.3%)           2   (2.3%)     Thread::ConditionVariable#signal
+         1   (1.1%)           1   (1.1%)     String#rindex
+         1   (1.1%)           1   (1.1%)     Integer#<=>
+        14  (15.9%)           1   (1.1%)     BasicSocket#write_nonblock
+        15  (17.0%)           1   (1.1%)     Puma::Response#fast_write_str
+         1   (1.1%)           1   (1.1%)     (marking)
+         1   (1.1%)           1   (1.1%)     Method#to_proc
+         7   (8.0%)           1   (1.1%)     Puma::Response#str_headers
+         1   (1.1%)           1   (1.1%)     Array#any?
+        27  (30.7%)           1   (1.1%)     Puma::Client#try_to_finish
+         1   (1.1%)           1   (1.1%)     IO#close
+         1   (1.1%)           1   (1.1%)     Puma::Client#tempfile_close
+         1   (1.1%)           1   (1.1%)     Hash#key?
+        11  (12.5%)           1   (1.1%)     BasicSocket#read_nonblock
+         1   (1.1%)           1   (1.1%)     StringIO#read
+         1   (1.1%)           1   (1.1%)     Hash#fetch
+         1   (1.1%)           1   (1.1%)     String#start_with?
+         4   (4.5%)           1   (1.1%)     Puma::ThreadPool#with_mutex
+         1   (1.1%)           1   (1.1%)     StringIO.new
+         1   (1.1%)           1   (1.1%)     String#downcase
+         1   (1.1%)           1   (1.1%)     Process.clock_gettime
+         1   (1.1%)           1   (1.1%)     Puma::Server#shutting_down?
+         2   (2.3%)           1   (1.1%)     Puma::Client#initialize
+         4   (4.5%)           1   (1.1%)     Puma::Server#new_client
+         1   (1.1%)           1   (1.1%)     Puma::ThreadPool#with_force_shutdown
+        20  (22.7%)           1   (1.1%)     Puma::Server#handle_servers
+         1   (1.1%)           1   (1.1%)     Regexp#===
+         2   (2.3%)           0   (0.0%)     Puma::Client#setup_body
