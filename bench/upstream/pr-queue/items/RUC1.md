@@ -5,9 +5,9 @@ kind: fix
 area: vm_method.c, resolve_refined_method (send after an active refinement undefines a module method)
 reviewer: "shugo (refinements; Bug #10578)"
 branch: fix-refined-undef-defined-class
-head: "6bd87c87b9"
+head: "abf5b518079c1cef6f1a17395bf8164d50be49d8"
 base: master
-built_on: "0d399335b7"
+built_on: "fa58f5ab5f"
 introduced_by: "5e8a147480"
 depends_on: []
 tracker: []
@@ -16,9 +16,9 @@ alternative_of:
 impact: "An active refinement that undefines a method of an included module makes Kernel#send abort with [BUG] vm_call_method: unsupported method type (7) after a direct call, and with send first both calls ignore the undef; 3.4.13, 4.0.10 and master, interpreter, YJIT and ZJIT"
 rank: 2
 risky: true
-state: reviewed
+state: built
 pr:
-note: "2026-11-27 Thomas: not today; reopen the question next round, open on master if #20267 is still open or rebase with a fresh review if it merged. Path: PR, not a ticket (DECISIONS, A clear PR before a ticket): a [BUG] abort and an order-dependent result are wrong whatever send should return; the fix is three lines, one concern, verified. Whether send and reflection should honor such an undef in general is RUD1's ticket question. Conflicts with URF1 (#20267) in the same resolve_refined_method block; verified resolution in bench/upstream/ruby-bugs-2026-11-27/combined-URF1-plus-crash-fix-vm_method.diff. Order: open once a maintainer has responded to #20267 (pace rule), on master if it is still open or rebased with that resolution if merged (a rebased head needs its own review); Thomas decides. 6bd87c87b9 is c79eac2cd3 with the reviewed commit message corrected, same tree. introduced_by is where the defined_class_ptr pass-through dates from (2015), not bisected; the crash is present on 3.4.13. Not combined with RUD1 (ticket path). No duplicate on bugs.ruby-lang.org or GitHub. Draft and evidence: docs/upstream-drafts/ruby-pr-refined-undef-crash.md. Found by the 2026-11-27 lead sweep."
+note: "2026-12-19 (Thomas 2026-12-18 free hand; room under the ruby/ruby cap: 8 open after 20266, 20302 and 20782 merged; 20267 still open without a maintainer response, our last opened PR 20782 merged, so the pace rule holds): rebased 6bd87c87b9 onto master fa58f5ab5f as abf5b51807, range-diff =, lease-pushed to the fork branch (no PR yet). Repro and control in bench/upstream/ruc1-2026-12-19: master fa58f5ab5f aborts with the [BUG] in the interpreter, YJIT t1, ZJIT t1 and t2, prints :m :m in reverse order, and the new test fails with the [BUG]; abf5b51807 raises NoMethodError in both orders in all four modes, reflection 'NoMethodError :m :m true'; test_refinement.rb 206 tests 0 failures (interpreter and ZJIT t1 runner). Astra review on the new head with a shorter proposed body: T-01a28ddc. 2026-11-27 Thomas: not today; reopen the question next round, open on master if #20267 is still open or rebase with a fresh review if it merged. Path: PR, not a ticket (DECISIONS, A clear PR before a ticket): a [BUG] abort and an order-dependent result are wrong whatever send should return; the fix is three lines, one concern, verified. Whether send and reflection should honor such an undef in general is RUD1's ticket question. Conflicts with URF1 (#20267) in the same resolve_refined_method block; verified resolution in bench/upstream/ruby-bugs-2026-11-27/combined-URF1-plus-crash-fix-vm_method.diff. Order: open once a maintainer has responded to #20267 (pace rule), on master if it is still open or rebased with that resolution if merged (a rebased head needs its own review); Thomas decides. 6bd87c87b9 is c79eac2cd3 with the reviewed commit message corrected, same tree. introduced_by is where the defined_class_ptr pass-through dates from (2015), not bisected; the crash is present on 3.4.13. Not combined with RUD1 (ticket path). No duplicate on bugs.ruby-lang.org or GitHub. Draft and evidence: docs/upstream-drafts/ruby-pr-refined-undef-crash.md. Found by the 2026-11-27 lead sweep."
 evidence:
   - bench/upstream/ruby-bugs-2026-11-27
 ownership: {date: 2026-11-27, checked: ["open PRs naming 5e8a147480"], hits: []}

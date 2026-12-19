@@ -1,0 +1,45 @@
+ruby 4.1.0dev (2026-12-19T06:48:49Z HEAD fa58f5ab5f) +PRISM [x86_64-linux]
+== active_undef_send_crash 
+NoMethodError
+active_undef_send_crash.rb:5: [BUG] vm_call_method: unsupported method type (7)
+== active_undef_send_crash --yjit-call-threshold=1
+NoMethodError
+active_undef_send_crash.rb:5: [BUG] vm_call_method: unsupported method type (7)
+== active_undef_send_crash --zjit-call-threshold=1
+NoMethodError
+active_undef_send_crash.rb:5: [BUG] vm_call_method: unsupported method type (7)
+== active_undef_send_crash --zjit-call-threshold=2
+NoMethodError
+active_undef_send_crash.rb:5: [BUG] vm_call_method: unsupported method type (7)
+== active_undef_send_crash_reverse 
+:m
+:m
+== active_undef_send_crash_reverse --yjit-call-threshold=1
+:m
+:m
+== active_undef_send_crash_reverse --zjit-call-threshold=1
+:m
+:m
+== active_undef_send_crash_reverse --zjit-call-threshold=2
+:m
+:m
+== active_undef_order_reflection 
+NoMethodError
+NoMethodError
+NameError
+true
+== active_undef_order_reflection --yjit-call-threshold=1
+NoMethodError
+NoMethodError
+NameError
+true
+== active_undef_order_reflection --zjit-call-threshold=1
+NoMethodError
+NoMethodError
+NameError
+true
+== active_undef_order_reflection --zjit-call-threshold=2
+NoMethodError
+NoMethodError
+NameError
+true

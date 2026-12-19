@@ -1,0 +1,45 @@
+ruby 4.1.0dev (2026-12-19T10:23:09Z fix-refined-undef abf5b51807) +PRISM [x86_64-linux]
+== active_undef_send_crash 
+NoMethodError
+active_undef_send_crash.rb:5:in '<main>': undefined method 'foo' for an instance of C (NoMethodError)
+== active_undef_send_crash --yjit-call-threshold=1
+NoMethodError
+active_undef_send_crash.rb:5:in '<main>': undefined method 'foo' for an instance of C (NoMethodError)
+== active_undef_send_crash --zjit-call-threshold=1
+NoMethodError
+active_undef_send_crash.rb:5:in '<main>': undefined method 'foo' for an instance of C (NoMethodError)
+== active_undef_send_crash --zjit-call-threshold=2
+NoMethodError
+active_undef_send_crash.rb:5:in '<main>': undefined method 'foo' for an instance of C (NoMethodError)
+== active_undef_send_crash_reverse 
+NoMethodError
+NoMethodError
+== active_undef_send_crash_reverse --yjit-call-threshold=1
+NoMethodError
+NoMethodError
+== active_undef_send_crash_reverse --zjit-call-threshold=1
+NoMethodError
+NoMethodError
+== active_undef_send_crash_reverse --zjit-call-threshold=2
+NoMethodError
+NoMethodError
+== active_undef_order_reflection 
+NoMethodError
+:m
+:m
+true
+== active_undef_order_reflection --yjit-call-threshold=1
+NoMethodError
+:m
+:m
+true
+== active_undef_order_reflection --zjit-call-threshold=1
+NoMethodError
+:m
+:m
+true
+== active_undef_order_reflection --zjit-call-threshold=2
+NoMethodError
+:m
+:m
+true
