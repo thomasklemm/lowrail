@@ -61,6 +61,7 @@ Known reds that are not ours (don't report):
   infrastructure failures (disk space, agent lost, exit 143);
 - ruby/ruby: Windows 11-arm, MinGW CLANGARM64, flaky IO/socket/SSL timing tests that also fail on master;
 - freerange/mocha: `build-jruby:latest-Gemfile` (fails on mocha main);
+- sparklemotion/sqlite3-ruby: job `x64-mingw-ucrt 4.0` (test_exit_while_a_ractor_callback_blocks): known, Ruby Bug #21537 (deadlock in rb_ractor_sched_barrier_start; fixed on master, not in 4.0.x; evidence Lowrail DRV7). Don't report as an open question, no rerun.
 - rack: the Ruby 2.7.3 setup on ubuntu-26.04;
 - coorasse/cancancan#941: workflows `action_required`, waiting for the maintainer.
 
