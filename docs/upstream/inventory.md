@@ -1,16 +1,16 @@
-# Upstream inventory · 2026-12-19
+# Upstream inventory · 2026-12-20
 
-**One open PR needs our work: Ruby #19681 conflicts with master.** No unanswered post-merge questions. Five heads have failed jobs, none confirmed to be caused by our changes. The other 46 PRs and nine issues await maintainers.
+**One open PR needs Thomas's decision: freerange/mocha#809 (MO1) received an AI-policy question after #814 merged today.** No merge conflicts remain across open PRs (`RUBY19681` was rebased and CI is green). No unanswered post-merge questions. Five heads have failed jobs (plus `sqlite3-ruby#770`'s known Windows Ractor timeout from `DRV7`), none confirmed to be caused by our changes. The other 47 PRs and nine issues await maintainers.
 
-Since October 19: **263 PRs** (159 merged, 57 closed unmerged, 47 open, no drafts) and **22 issues** (13 closed, nine open). [Ledger](contributions.md#counts-2026-12-19) · [GitHub snapshot at 10:22 UTC and job logs](../../bench/upstream/inventory/2026-12-18/README.md). Replace this snapshot on refresh.
+Since October 19: baseline snapshot **2026-12-19** counted **263 PRs** (159 merged, 57 closed unmerged, 47 open, no drafts) and **22 issues** (13 closed, nine open); **2026-12-20 live refresh** adds [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`, 48 open PRs). [Ledger](contributions.md#counts-2026-12-19) · [GitHub snapshot at 10:22 UTC and job logs](../../bench/upstream/inventory/2026-12-18/README.md). Replace this snapshot on refresh.
 
-## Waiting on us · one conflict
+## Waiting on us · one AI-policy question
 
-Three efforts are assigned elsewhere. The conflict below needs a new head. The Ruby team is preparing [RUC1](../../bench/upstream/pr-queue/items/RUC1.md) for opening, subject to review and Thomas's decision on the queue's #20267 condition. The flavorjones follow-ups are in progress: all three heads changed after the search, and the Nokogiri note is public. The 10:34 UTC recheck showed no sqlite3 note yet. These assignments do not authorize pings. ACP1 and IES1 remain parked.
+[freerange/mocha#809](https://github.com/freerange/mocha/pull/809) (`MO1`) needs Thomas's own response after `floehopper` merged Mocha's AI policy (`#814`). Do not reply autonomously. The earlier `RUBY19681` conflict is resolved (rebased onto master, 137/137 CI passed), `RUC1` is open as [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (138/138 CI passed), and the `flavorjones` rebases are pushed. `ACP1`, `IES1`, `MEC1`, `DRV7` and `PUMA1` remain held/parked; `PGC1`, `DT1` and `ME1` are reviewed and pushed to `thomasklemm/rails`, waiting on a refreshed `$GH_TOKEN` (or manual opening via compare URL).
 
 | PR | Queue | Last action (UTC) | Our next step |
 | --- | --- | --- | --- |
-| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | Thomas 12-08 | **In progress:** resolve the master conflict on `691cf3d`, retest register allocation and check the new head. Thomas writes any reply himself per [tekknolagi’s warning](https://github.com/ruby/ruby/pull/19681#issuecomment-7388967339). |
+| [freerange/mocha#809](https://github.com/freerange/mocha/pull/809) | MO1 | floehopper 12-20 | **Waiting on Thomas:** `floehopper` merged [#814](https://github.com/freerange/mocha/pull/814) (prohibits AI-generated contributions regardless of human review) and asked Thomas to confirm no AI-generated code or content ([comment](https://github.com/freerange/mocha/pull/809#issuecomment-7885504544)). All 17 CircleCI checks passed. |
 
 ## After merge or closure · no replies owed
 
@@ -28,7 +28,7 @@ These are all nine conversations with later comments among the 73 finished items
 | [rails/rails#59984](https://github.com/rails/rails/pull/59984#issuecomment-7215874479) | UG82K | Thomas 11-27 | Acknowledged the PR cap. No reply due. |
 | [rails/rails#60073](https://github.com/rails/rails/pull/60073#issuecomment-7306563244) | PM3 | Thomas 12-01 | Accepted closure. Leave closed. |
 
-## Five PRs have failed jobs
+## Six PRs have failed jobs
 
 | PR | Evidence on head and base | Who acts |
 | --- | --- | --- |
@@ -36,9 +36,10 @@ These are all nine conversations with later comments among the 73 finished items
 | Ruby #20169 | Windows `TestIO#test_copy_stream_socket6` timed out on [head](https://github.com/ruby/ruby/actions/runs/46014301659/job/140559383679) and independently on [master 12-07](https://github.com/ruby/ruby/actions/runs/47901194481/job/146916308534). The latest master Windows run passed. | Ruby reviews the ZJIT change. |
 | Ruby #19492 | Omnibus compilation job 21 timed out on [head](https://github.com/ruby/ruby/actions/runs/49918770818/job/153852143990) and [recorded base](https://github.com/ruby/ruby/actions/runs/49914985002/job/153838641820). Latest master passed. | Ruby reviews the counter change. |
 | Ruby #19487 | [Same timeout](https://github.com/ruby/ruby/actions/runs/49288850142/job/151651119341), but its own [base](https://github.com/ruby/ruby/actions/runs/49288818944/job/151651039399) and latest master passed. The independent failure above shows this can happen without our change. | Ruby can rerun job 21. Cause on this head unconfirmed. |
+| sqlite3-ruby #770 | `x64-mingw-ucrt 4.0` timed out in `test_exit_while_a_ractor_callback_blocks` (134/135 passed); the same test timed out on main's scheduled run on the base commit ([DRV7](../../bench/upstream/drv7/README.md)). | flavorjones reviews row sizing. |
 | Cells #75 | [16 failures](https://github.com/trailblazer/cells-rails/actions/runs/42038773640): Logger, `ostruct`, Rails test argument counts and SimpleForm. No checks on master tip for comparison. | Maintainers decide on the matrix. No matched base control. |
 
-## Waiting on maintainers · 46 PRs and 9 issues
+## Waiting on maintainers · 47 PRs and 9 issues
 
 Last action counts opening, commits, pushes, review activity, labels and comments on the item. It excludes bot accounts, subscriptions and references from elsewhere. Days count UTC calendar days since the last maintainer action, or **from opening** when there was none. No pings.
 
@@ -47,15 +48,15 @@ Last action counts opening, commits, pushes, review activity, labels and comment
 | Item | Queue | Last action | Maintainer · days | Maintainer's next step |
 | --- | --- | --- | --- | --- |
 | [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | Thomas 12-18 | XrXr · 11 | Re-review after the [requested split](https://github.com/ruby/ruby/pull/19912#issuecomment-7779098391). Thomas reverted the fix in `a147908861`, then merged master with [LEC1](https://github.com/ruby/ruby/pull/20782) in `ef2ddb60ed`. All 137 checks passed. The change request predates the split. |
-| [freerange/mocha#809](https://github.com/freerange/mocha/pull/809) | MO1 | Thomas 12-14 | floehopper · 18 | Revisit the three unresolved threads after [our reply](https://github.com/freerange/mocha/pull/809#issuecomment-7380528922). All 17 checks passed after the rebase. |
+| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | Thomas 12-19 | k0kubun · 24 | Re-review after the 12-19 rebase onto master (test-only conflict in `lir.rs`, head `6623f0d708`). All 137 checks passed. Thomas writes any reply himself per [tekknolagi’s warning](https://github.com/ruby/ruby/pull/19681#issuecomment-7388967339). |
 | [ruby/ruby#19659](https://github.com/ruby/ruby/pull/19659) | RUBY19659 | Thomas 12-14 | XrXr · 25 | Re-review the block argument planner. The [change request](https://github.com/ruby/ruby/pull/19659#pullrequestreview-6046725784) predates our rewrite and reply. 137 passed, one skipped. |
 | [ruby/ruby#19487](https://github.com/ruby/ruby/pull/19487) | RUBY19487 | Thomas 12-14 | k0kubun · 58 | Recheck YJIT `super` after the rebase. Approval predates the rebound-block fallback. |
 | [rack/rack#2557](https://github.com/rack/rack/pull/2557) | RK3 | Thomas 11-30 | jeremyevans · 19 | Recheck `e348e55` after the 11-29 approval and 11-30 private constant request. |
 | [ruby/ruby#20261](https://github.com/ruby/ruby/pull/20261) | BT1 | Thomas 11-30 | nobu · 19 | Review backtraces after our answer. NUL rejection moved to #20302. |
 | [Shopify/ruby#1131](https://github.com/Shopify/ruby/issues/1131) | none | XrXr 11-17 | XrXr · 32 | Track rebound `super` alongside Bug #22562. No ask. |
-| [sparklemotion/sqlite3-ruby#769](https://github.com/sparklemotion/sqlite3-ruby/pull/769) | DRV1 | Thomas 12-19 | flavorjones · 36 | Review UTF-8 binding after the new push. CI pending. The account's review acknowledgment was automated. |
-| [sparklemotion/sqlite3-ruby#770](https://github.com/sparklemotion/sqlite3-ruby/pull/770) | DRV2 | Thomas 12-19 | flavorjones · 37 | Review row sizing after the new push. Both promised rebases followed #773. CI pending. |
-| [sparklemotion/nokogiri#3759](https://github.com/sparklemotion/nokogiri/pull/3759) | NOKO3759 | Thomas 12-19 | flavorjones · 44 | Review the fragment `children` change after [our rebase note](https://github.com/sparklemotion/nokogiri/pull/3759#issuecomment-7865454229). CI pending. |
+| [sparklemotion/sqlite3-ruby#769](https://github.com/sparklemotion/sqlite3-ruby/pull/769) | DRV1 | Thomas 12-19 | flavorjones · 36 | Review UTF-8 binding after the new push (`07a367dddc`, [note](https://github.com/sparklemotion/sqlite3-ruby/pull/769#issuecomment-7865848927)). All 135 checks passed. The account's review acknowledgment was automated. |
+| [sparklemotion/sqlite3-ruby#770](https://github.com/sparklemotion/sqlite3-ruby/pull/770) | DRV2 | Thomas 12-19 | flavorjones · 37 | Review row sizing after the new push (`633f2ca175`). Both promised rebases followed #773. 134/135 passed; only known `x64-mingw-ucrt 4.0` Ractor timeout (`DRV7`). |
+| [sparklemotion/nokogiri#3759](https://github.com/sparklemotion/nokogiri/pull/3759) | NOKO3759 | Thomas 12-19 | flavorjones · 44 | Review the fragment `children` change after [our rebase note](https://github.com/sparklemotion/nokogiri/pull/3759#issuecomment-7865454229). AppVeyor passed. |
 | [trailblazer/cells-rails#75](https://github.com/trailblazer/cells-rails/pull/75) | CELLS75 | Thomas 11-05 | apotonick · 44 | Review NavigationHelper. We answered the Lowrail question and offered CI help if wanted. |
 | [rack/rack#2550](https://github.com/rack/rack/pull/2550) | RACK2550 | Thomas 11-25 | jeremyevans · 45 | Recheck the later push. Approval was 11-04. |
 | [ruby/ruby#19492](https://github.com/ruby/ruby/pull/19492) | RUBY19492 | Thomas 12-16 | k0kubun · 58 | Recheck the 12-16 push after 10-22 approval. Thomas updated the Sequel counts in the description 12-19. |
@@ -73,7 +74,7 @@ Thomas made the last action in each row. CI covers reported head checks only. A 
 | [tzinfo/tzinfo#171](https://github.com/tzinfo/tzinfo/pull/171) | TZ2 | 11-05 | 58 | – | Review: Decode signed 64-bit zoneinfo transition times directly |
 | [rubocop/rubocop-performance#552](https://github.com/rubocop/rubocop-performance/pull/552) | RCP552 | 10-22 | 58 | – | Review: Clarify Performance/Casecmp Unicode and ASCII safety |
 | [Shopify/ruby#1095](https://github.com/Shopify/ruby/issues/1095) | none | 11-03 | 46 | n/a | Triage: ZJIT: Rest parameter copies a caller-built splat array that the interpreter reuses |
-| [rails/rails#59565](https://github.com/rails/rails/pull/59565) | PR59565 | 11-15 | 46 | passed | Review: Hint at casts when PostgreSQL rejects a bind parameter after a type name or IS |
+| [rails/rails#59565](https://github.com/rails/rails/pull/59565) | PR59565 | 12-19 | 46 | 4/4 passed | Review: Hint at casts when PostgreSQL rejects a bind parameter after a type name or IS (rebased head `81c6e52844`) |
 | [ruby-i18n/i18n#763](https://github.com/ruby-i18n/i18n/pull/763) | I18N763 | 11-18 | 46 | – | Review: Skip the String comparison when a fallback hits the requested locale |
 | [ruby-i18n/i18n#764](https://github.com/ruby-i18n/i18n/pull/764) | I18N764 | 11-18 | 46 | – | Review: Avoid wrapping scalar defaults in an Array in Fallbacks#extract_non_symbol_default! |
 | [ruby-i18n/i18n#765](https://github.com/ruby-i18n/i18n/pull/765) | I18N765 | 11-18 | 46 | – | Review: Build the fallback options without a keyword Hash |
@@ -81,7 +82,7 @@ Thomas made the last action in each row. CI covers reported head checks only. A 
 | [Shopify/ruby#1101](https://github.com/Shopify/ruby/issues/1101) | none | 11-03 | 46 | n/a | Triage: YJIT/ZJIT: Hash.new skips a call-site refinement of Hash#initialize |
 | [ruby-i18n/i18n#766](https://github.com/ruby-i18n/i18n/pull/766) | I18N766 | 11-18 | 46 | – | Review: Check for Fiber storage once in I18n.config |
 | [rails/propshaft#289](https://github.com/rails/propshaft/pull/289) | PSH289 | 11-03 | 46 | passed | Review: Compute logical paths without Pathname#relative_path_from |
-| [rails/rails#59622](https://github.com/rails/rails/issues/59622) | none | 11-04 | 45 | n/a | Triage overridden primary keys. |
+| [rails/rails#59622](https://github.com/rails/rails/issues/59622) | none | 11-04 | 45 | n/a | Triage overridden primary keys (`seanpdoyle` labeled `activerecord` + `With reproduction steps` 12-19). |
 | [shioyama/mobility#692](https://github.com/shioyama/mobility/issues/692) | none | 11-05 | 44 | n/a | Review [#693](https://github.com/shioyama/mobility/pull/693) for translated queries. |
 | [chaadow/active_record-acts_as#61](https://github.com/chaadow/active_record-acts_as/issues/61) | none | 11-05 | 44 | n/a | Triage: Rails main: gem fails to load, and `where` skips the `where!` override |
 | [discourse/discourse#45658](https://github.com/discourse/discourse/pull/45658) | DS1 | 12-14 | 44 | 2 passed, 5 workflows need approval | Approve [CI](https://github.com/discourse/discourse/actions/runs/49293762239) after the rebase, then review: Scope Category#category_channels to the category's channels |
@@ -108,3 +109,4 @@ Thomas made the last action in each row. CI covers reported head checks only. A 
 | [Shopify/rubydex#1118](https://github.com/Shopify/rubydex/pull/1118) | RDX7 | 11-30 | 19 | 2 passed, 1 skipped | Wait for #1116, then we rebase dynamic mixin arguments. |
 | [Shopify/rubydex#1119](https://github.com/Shopify/rubydex/pull/1119) | RDX9 | 11-30 | 19 | 2 passed, 1 skipped | Review: Detach every reference sharing a name when unresolving dependents |
 | [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | THR167 | 12-01 | 19 | – | Human review of release flags. Only Copilot approved, before the push. |
+| [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) | RUC1 | 12-19 | 1 | 138/138 passed | Review: Keep defined_class when an active refinement undefines a module method |
