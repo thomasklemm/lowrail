@@ -1,0 +1,9 @@
+Ruby: ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+Base (544db9a9ab) interp:
+worst_case_last_col_nil_21cols oid=1042 objs=38.01 us_per_call=358.32
+Cand (f7b3d22f94) interp:
+worst_case_last_col_nil_21cols oid=1042 objs=40.01 us_per_call=314.92
+Base (544db9a9ab) yjit:
+worst_case_last_col_nil_21cols oid=1042 objs=38.01 us_per_call=229.57
+Cand (f7b3d22f94) yjit:
+worst_case_last_col_nil_21cols oid=1042 objs=40.01 us_per_call=256.02
