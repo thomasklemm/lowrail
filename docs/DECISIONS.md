@@ -224,10 +224,12 @@ column, row, link and sentence: would the reader miss it? If not, drop it. Bodie
   the most used first, and name a few strong ones rather than a long list.
 * **Maintainers can edit our branches** (2026-11-06): "Allow edits by maintainers" on (`script/pr-queue open` sets
   it); our forks hold no Actions secrets.
-* **Follow-up commits after review** (Thomas, 2026-12-20): once a PR is open and has received a maintainer review,
-  push review fixes as new follow-up commits (fast-forward, no force-push) so reviewers can inspect "Changes since your
-  last review" directly; maintainers can squash on merge. Only force-push when rebasing to resolve conflicts or when a
-  maintainer explicitly asks to squash.
+* **Follow-up commits and inline replies after review** (Thomas, 2026-12-20): once a PR is open and has received a
+  maintainer review, push review fixes as new follow-up commits (fast-forward, no force-push) so reviewers can inspect
+  "Changes since your last review" directly; maintainers can squash on merge. Only force-push when rebasing to resolve
+  conflicts or when a maintainer explicitly asks to squash. Reply directly on each inline review comment thread (1–2
+  short lines citing the follow-up commit SHA), plus a brief top-level comment only if the review summary asks its own
+  question.
 * **A clear PR before a ticket** (Thomas, 2026-11-27): a fix PR whose body carries the repro, actual and expected
   output and the versions tested replaces a separate issue or Redmine ticket, which only adds mail. Prefer it when the
   expected behaviour is settled by docs, tests or an earlier ticket, and the fix is small, one concern and verified.
