@@ -1,0 +1,10 @@
+-- create_table(:wc1_authors, {force: true})
+   -> 0.0100s
+-- create_table(:wc1_posts, {force: true})
+   -> 0.0014s
+-- create_table(:wc1_comments, {force: true})
+   -> 0.0011s
+calibrate joins(:wc1_author).to_sql	3.298193050000009e-05
+calibrate joins(:wc1_author, :wc1_comments).to_sql	5.4023531000000346e-05
+calibrate left_joins(:wc1_author, :wc1_comments).to_sql	6.350577999999985e-05
+calibrate eager_load(:wc1_author, :wc1_comments).to_a	0.00031705690549999944
