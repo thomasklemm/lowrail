@@ -17,8 +17,8 @@ impact: "Caches resolved non-nil PostgreSQL result types directly by (lookup_key
 evidence: [bench/upstream/pgc1/2026-12-20/wall-yjit, bench/upstream/pgc1/2026-12-20/worst-case-miss.txt, bench/upstream/pgc1/2026-12-19]
 rank:
 risky: false
-pr:
-state: reviewed
+pr: 60776
+state: ready
 note: "2026-12-20 (rebased onto main 544db9a9ab, head f7b3d22f94): addressed all review findings from 7a5053236e — dropped @generation (eliminating TOCTOU/ABA interleavings A-C), swapped @result_types = Concurrent::Map.new on register_type/clear (reading result_types = @result_types once in fetch_result_type), removed superfluous doc comment sentence, replaced manual while loop with nfields.times + missed flag and kept index name in cold path, updated type_map_test.rb:244. Verification on f7b3d22f94: pgc1_diff_probe.rb (60 lines) identical vs main 544db9a9ab in interp and --yjit; 21 PostgreSQL AR test files (type_map, postgresql_adapter, datatype, enum, domain, array, json, range, numbers, money, money_with_decoder, bytea, bytea_with_decoder, binary_with_decoder, timestamp, date, composite, hstore, uuid, statement_pool, active_schema) 564 runs, 1,608 assertions, 0 failures, 0 errors, 1 skip. Note: script/min-versions unavailable in sandbox (only PG 16.16 installed). 2026-12-20 10-round YJIT wall benchmark (Ruby 4.0.10, Intel Xeon @ 2.00GHz, core 1, bench/upstream/pgc1/2026-12-20/wall-yjit): JIT-flat in all 30 processes, all 7 A/As contain 0, all 7 intervals exclude 0; objects identical across base/cand/base2 (0, 24, 27, 38, 58, 422, 95). Worst-case probe (worst-case-miss.txt, last-col nil-returning OID 1042 on 21 cols, single process, no A/A): 38.01 -> 40.01 objs (+2 objs because dropping @result_type_keys re-allocates [modifier, ''] on repeated nil misses), interp 358.32 -> 314.92 us, YJIT 229.57 -> 256.02 us."
 ownership: {date: 2026-12-20, checked: ["open PRs naming cast_result, initialize, fetch_result_type, cached_result_type, register_type, clear that change activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb, activerecord/lib/active_record/type/hash_lookup_type_map.rb"], hits: []}
 passes:

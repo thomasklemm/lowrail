@@ -1,12 +1,12 @@
 # Upstream inventory · 2026-12-20
 
-**One open PR needs Thomas's decision: freerange/mocha#809 (MO1) received an AI-policy question after #814 merged today.** No merge conflicts remain across open PRs (`RUBY19681` was rebased and CI is green). No unanswered post-merge questions. Five heads have failed jobs (plus `sqlite3-ruby#770`'s known Windows Ractor timeout from `DRV7`), none confirmed to be caused by our changes. The other 47 PRs and nine issues await maintainers.
+**One open PR needs Thomas's decision: freerange/mocha#809 (MO1) received an AI-policy question after #814 merged today.** No merge conflicts remain across open PRs (`RUBY19681` was rebased and CI is green). No unanswered post-merge questions. Six heads have failed jobs (including `sqlite3-ruby#770`'s known Windows Ractor timeout from `DRV7`), none confirmed to be caused by our changes. The other 50 PRs and nine issues await maintainers.
 
-Since October 19: baseline snapshot **2026-12-19** counted **263 PRs** (159 merged, 57 closed unmerged, 47 open, no drafts) and **22 issues** (13 closed, nine open); **2026-12-20 live refresh** adds [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`, 48 open PRs). [Ledger](contributions.md#counts-2026-12-19) · [GitHub snapshot at 10:22 UTC and job logs](../../bench/upstream/inventory/2026-12-18/README.md). Replace this snapshot on refresh.
+Since October 19: baseline snapshot **2026-12-19** counted **263 PRs** (159 merged, 57 closed unmerged, 47 open, no drafts) and **22 issues** (13 closed, nine open); **2026-12-20 live refresh** adds [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`) and [rails/rails#60776](https://github.com/rails/rails/pull/60776) (`PGC1`), [#60777](https://github.com/rails/rails/pull/60777) (`DT1`), [#60778](https://github.com/rails/rails/pull/60778) (`ME1`) (51 open PRs). [Ledger](contributions.md#counts-2026-12-19) · [GitHub snapshot at 10:22 UTC and job logs](../../bench/upstream/inventory/2026-12-18/README.md). Replace this snapshot on refresh.
 
 ## Waiting on us · one AI-policy question
 
-[freerange/mocha#809](https://github.com/freerange/mocha/pull/809) (`MO1`) needs Thomas's own response after `floehopper` merged Mocha's AI policy (`#814`). Do not reply autonomously. The earlier `RUBY19681` conflict is resolved (rebased onto master, 137/137 CI passed), `RUC1` is open as [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (138/138 CI passed), and the `flavorjones` rebases are pushed. `ACP1`, `IES1`, `MEC1`, `DRV7` and `PUMA1` remain held/parked; `PGC1`, `DT1` and `ME1` are reviewed and pushed to `thomasklemm/rails`, waiting on a refreshed `$GH_TOKEN` (or manual opening via compare URL).
+[freerange/mocha#809](https://github.com/freerange/mocha/pull/809) (`MO1`) needs Thomas's own response after `floehopper` merged Mocha's AI policy (`#814`). Do not reply autonomously. The earlier `RUBY19681` conflict is resolved (rebased onto master, 137/137 CI passed), `RUC1` is open as [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (138/138 CI passed), `PGC1`/`DT1`/`ME1` are open as `rails/rails#60776`/`#60777`/`#60778`, and the `flavorjones` rebases are pushed. `ACP1`, `IES1`, `MEC1`, `DRV7` and `PUMA1` remain held/parked.
 
 | PR | Queue | Last action (UTC) | Our next step |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ These are all nine conversations with later comments among the 73 finished items
 | sqlite3-ruby #770 | `x64-mingw-ucrt 4.0` timed out in `test_exit_while_a_ractor_callback_blocks` (134/135 passed); the same test timed out on main's scheduled run on the base commit ([DRV7](../../bench/upstream/drv7/README.md)). | flavorjones reviews row sizing. |
 | Cells #75 | [16 failures](https://github.com/trailblazer/cells-rails/actions/runs/42038773640): Logger, `ostruct`, Rails test argument counts and SimpleForm. No checks on master tip for comparison. | Maintainers decide on the matrix. No matched base control. |
 
-## Waiting on maintainers · 47 PRs and 9 issues
+## Waiting on maintainers · 50 PRs and 9 issues
 
 Last action counts opening, commits, pushes, review activity, labels and comments on the item. It excludes bot accounts, subscriptions and references from elsewhere. Days count UTC calendar days since the last maintainer action, or **from opening** when there was none. No pings.
 
@@ -110,3 +110,6 @@ Thomas made the last action in each row. CI covers reported head checks only. A 
 | [Shopify/rubydex#1119](https://github.com/Shopify/rubydex/pull/1119) | RDX9 | 11-30 | 19 | 2 passed, 1 skipped | Review: Detach every reference sharing a name when unresolving dependents |
 | [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | THR167 | 12-01 | 19 | – | Human review of release flags. Only Copilot approved, before the push. |
 | [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) | RUC1 | 12-19 | 1 | 138/138 passed | Review: Keep defined_class when an active refinement undefines a module method |
+| [rails/rails#60776](https://github.com/rails/rails/pull/60776) | PGC1 | 12-20 | 0 | pending | Review: Cache PostgreSQL column type lookups per result |
+| [rails/rails#60777](https://github.com/rails/rails/pull/60777) | DT1 | 12-20 | 0 | pending | Review: Skip attributes that are only in the row when tracking changes |
+| [rails/rails#60778](https://github.com/rails/rails/pull/60778) | ME1 | 12-20 | 0 | pending | Review: Reuse keyed OpenSSL ciphers and encoded IV length in MessageEncryptor |

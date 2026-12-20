@@ -17,8 +17,8 @@ impact: "Mirrors #59430 (MessageVerifier) for MessageEncryptor: computes encoded
 evidence: [bench/upstream/me1/2026-12-20/wall-yjit, bench/upstream/me1/2026-12-19]
 rank:
 risky: false
-pr:
-state: reviewed
+pr: 60778
+state: ready
 note: "2026-12-20 (rebased onto main 544db9a9ab, head ee30342379): addressed all review nits from 085db1e70b — removed redundant length_of_encoded_iv / length_of_encoded_auth_tag calls in #freeze and replaced lazy ||= methods with private attr_readers, renamed two non-falsifiable dup/clone tests accurately, fixed dangling 'them' -> 'messages' in Ractor test, tightened commit message ('malformed messages', 'freeze/dup pattern', noted one-use trade-off). Verification on ee30342379: me1_diff_probe.rb (incl. clone, clone(freeze: true), and 8-thread x 1000 stress STRESS_OK) identical vs main 544db9a9ab in interp and --yjit; message_encryptor_test.rb + message_verifier_test.rb 44 runs / 238 assertions / 0F / 0E; cookies_test.rb 155 runs / 354 assertions / 0F / 0E. 2026-12-20 10-round YJIT wall benchmark (Ruby 4.0.10, Intel Xeon @ 2.00GHz, core 1, bench/upstream/me1/2026-12-20/wall-yjit): JIT-flat in all 30 processes, all 9 A/As contain 0; 7 claimed rows exclude 0, 2 rows within noise (new + 1 decrypt_and_verify and cookie jar read+write)."
 ownership: {date: 2026-12-20, checked: ["open PRs naming initialize, freeze, initialize_copy, encrypt, decrypt, length_of_encoded_iv, length_of_encoded_auth_tag, new_cipher, encrypt_cipher, decrypt_cipher that change activesupport/lib/active_support/message_encryptor.rb"], hits: ["names decrypt, changes its file (8 open PRs name it): rails/rails#60004 (PR, open, 6temes): Treat non-String messages as invalid in MessageVerifier and MessageEncryptor"]}
 passes:
