@@ -1,0 +1,20 @@
+interp
+ruby 4.1.0dev (2026-12-21T20:50:44Z pb1-enum-local 2038843f07) +PRISM [x86_64-linux]
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+a8ba0ecf4f0dbb51a0ea4bddeae64a9120df1bf15491b02bbb985a71e427f4df  ../direct-interp.out
+yjit
+ruby 4.1.0dev (2026-12-21T20:50:44Z pb1-enum-local 2038843f07) +YJIT +PRISM [x86_64-linux]
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+a8ba0ecf4f0dbb51a0ea4bddeae64a9120df1bf15491b02bbb985a71e427f4df  ../direct-yjit.out
+zjit
+ruby 4.1.0dev (2026-12-21T20:50:44Z pb1-enum-local 2038843f07) +ZJIT +PRISM [x86_64-linux]
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+a8ba0ecf4f0dbb51a0ea4bddeae64a9120df1bf15491b02bbb985a71e427f4df  ../direct-zjit.out
+hot
+ruby 4.1.0dev (2026-12-21T20:50:44Z pb1-enum-local 2038843f07) +ZJIT +PRISM [x86_64-linux]
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+a8ba0ecf4f0dbb51a0ea4bddeae64a9120df1bf15491b02bbb985a71e427f4df  ../direct-hot.out

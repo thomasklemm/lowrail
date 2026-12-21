@@ -1,0 +1,36 @@
+base interp
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+base yjit
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+base zjit
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+base hot
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+head interp
+nil
+[1]
+head yjit
+nil
+[1]
+head zjit
+nil
+[1]
+head hot
+nil
+[1]
+follow interp
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+follow yjit
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+follow zjit
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
+follow hot
+[:a, 1]
+#<ArgumentError: wrong number of arguments (given 1, expected 2)>
