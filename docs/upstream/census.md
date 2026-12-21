@@ -377,6 +377,10 @@ as Ruby master.
 with both pairs. ZJIT stats runs use `CENSUS_WARMUP=200` and `--zjit-exec-mem-size=512 --zjit-mem-size=1024`, and a
 run with any `compile_error_out_of_memory` is not reported ([F1](frontier-census-f1.md)).
 
+For [fallback and side-exit counts by bytecode site](../../bench/upstream/zjit_sites/README.md), use the instrumented
+Ruby with `CENSUS_ZJIT_SITES=1`, `run --aa --modes zjit --stats=…` and the separate site ranker. This writes
+per-workload counts instead of the usual app-wide stats file. Keep labels separate, even on the same Ruby revision.
+
 **Gems on Ruby master.** Master needs gem changes the release overlays do not have. Set a master corpus up with
 `setup --ruby ~/rubies/master --ruby-overlays fixtures/corpus/frontier-master` ([README](../../fixtures/corpus/frontier-master/README.md)):
 `setup` applies `DIR/<overlay basename>` after the base overlay, runs `DIR/<app>.sh` if present (it vendors a

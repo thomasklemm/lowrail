@@ -4,6 +4,9 @@ Bet Z10 ([DECISIONS](../DECISIONS.md), 2026-11-03): build the per-ISEQ stats ske
 [zjit-stats.md](zjit-stats.md) §2 for Shopify/ruby#746, run it on the apps, and name the biggest concrete ZJIT
 leads. Nothing is posted or opened; the #746 claim still waits for a reply.
 
+The [December bytecode-site census](zjit-fallback-census.md) splits these methods by instruction and workload.
+It prices leads 11, 5 and 15 on master, including the thread-state reader at `isolated_execution_state.rb:32`.
+
 ## The tool: `--zjit-stats-iseq`
 
 thomasklemm/ruby `thomasklemm/zjit-stats-iseq` @ `508f80e462dc8b6bb9aab6caa623da265663ef48`, one commit on ruby/ruby

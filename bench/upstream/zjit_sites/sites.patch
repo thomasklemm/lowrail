@@ -1,0 +1,236 @@
+diff --git a/zjit/src/backend/lir.rs b/zjit/src/backend/lir.rs
+index e64c1ae..3a264e0 100644
+--- a/zjit/src/backend/lir.rs
++++ b/zjit/src/backend/lir.rs
+@@ -3133,6 +3133,11 @@ impl Assembler
+                     if get_option!(stats) || cfg!(test) {
+                         asm_comment!(self, "increment a side exit counter");
+                         self.incr_counter(Opnd::const_ptr(exit_counter_ptr(reason)), 1.into());
++                        if get_option!(stats) {
++                            let Opnd::UImm(pc) = exit.pc else { unreachable!() };
++                            let ptr = crate::stats::site_ptr(side_exit_counter(reason), exit.iseq, pc as *const _);
++                            self.incr_counter(Opnd::const_ptr(ptr), 1.into());
++                        }
+
+                         if let SideExitReason::UnhandledYARVInsn(opcode) = reason {
+                             asm_comment!(self, "increment an unhandled YARV insn counter");
+diff --git a/zjit/src/codegen.rs b/zjit/src/codegen.rs
+index 27e21e6..a04d5c9 100644
+--- a/zjit/src/codegen.rs
++++ b/zjit/src/codegen.rs
+@@ -249,7 +249,7 @@ pub extern "C" fn rb_zjit_iseq_gen_entry_point(iseq: IseqPtr, ec: EcPtr, jit_exc
+ fn gen_iseq_entry_point(cb: &mut CodeBlock, iseq: IseqPtr, jit_exception: bool) -> Result<CodePtr, CompileError> {
+     // We don't support exception handlers yet
+     if jit_exception {
+-        return gen_exception_handler_counter(cb);
++        return gen_exception_handler_counter(cb, iseq);
+     }
+
+     trace_compile_phase_with(|| iseq_get_location(iseq, 0), || {
+@@ -1719,7 +1719,7 @@ fn gen_send(
+     state: &FrameState,
+     reason: SendFallbackReason,
+ ) -> lir::Opnd {
+-    gen_incr_send_fallback_counter(asm, reason);
++    gen_incr_send_fallback_counter(asm, reason, state);
+     gen_trace_send_fallback(asm, &reason);
+
+     gen_prepare_fallback_call(jit, asm, function, state);
+@@ -1744,7 +1744,7 @@ fn gen_send_forward(
+     state: &FrameState,
+     reason: SendFallbackReason,
+ ) -> lir::Opnd {
+-    gen_incr_send_fallback_counter(asm, reason);
++    gen_incr_send_fallback_counter(asm, reason, state);
+     gen_trace_send_fallback(asm, &reason);
+
+     gen_prepare_fallback_call(jit, asm, function, state);
+@@ -1769,7 +1769,7 @@ fn gen_send_without_block(
+     state: &FrameState,
+     reason: SendFallbackReason,
+ ) -> lir::Opnd {
+-    gen_incr_send_fallback_counter(asm, reason);
++    gen_incr_send_fallback_counter(asm, reason, state);
+     gen_trace_send_fallback(asm, &reason);
+
+     gen_prepare_fallback_call(jit, asm, function, state);
+@@ -2070,7 +2070,7 @@ fn gen_invokeblock(
+     state: &FrameState,
+     reason: SendFallbackReason,
+ ) -> lir::Opnd {
+-    gen_incr_send_fallback_counter(asm, reason);
++    gen_incr_send_fallback_counter(asm, reason, state);
+     gen_trace_send_fallback(asm, &reason);
+
+     gen_prepare_fallback_call(jit, asm, function, state);
+@@ -2235,7 +2235,7 @@ fn gen_invokesuper(
+     state: &FrameState,
+     reason: SendFallbackReason,
+ ) -> lir::Opnd {
+-    gen_incr_send_fallback_counter(asm, reason);
++    gen_incr_send_fallback_counter(asm, reason, state);
+     gen_trace_send_fallback(asm, &reason);
+
+     gen_prepare_fallback_call(jit, asm, function, state);
+@@ -2260,7 +2260,7 @@ fn gen_invokesuperforward(
+     state: &FrameState,
+     reason: SendFallbackReason,
+ ) -> lir::Opnd {
+-    gen_incr_send_fallback_counter(asm, reason);
++    gen_incr_send_fallback_counter(asm, reason, state);
+     gen_trace_send_fallback(asm, &reason);
+
+     gen_prepare_fallback_call(jit, asm, function, state);
+@@ -3553,8 +3553,12 @@ fn gen_count_side_exit(asm: &mut Assembler) {
+
+ /// Increment a counter for each DynamicSendReason. If the variant has
+ /// a counter prefix to break down the details, increment that as well.
+-fn gen_incr_send_fallback_counter(asm: &mut Assembler, reason: SendFallbackReason) {
++fn gen_incr_send_fallback_counter(asm: &mut Assembler, reason: SendFallbackReason, state: &FrameState) {
+     gen_incr_counter(asm, send_fallback_counter(reason));
++    if get_option!(stats) {
++        let counter_ptr = crate::stats::site_ptr(send_fallback_counter(reason), state.iseq, state.pc);
++        gen_incr_counter_ptr(asm, counter_ptr);
++    }
+
+     use SendFallbackReason::*;
+     match reason {
+@@ -4663,11 +4667,15 @@ fn gen_compile_error_counter(cb: &mut CodeBlock, compile_error: &CompileError) -
+ }
+
+ /// Generate a JIT entry that just increments side_exit_count and exit_exception_handler and exits
+-fn gen_exception_handler_counter(cb: &mut CodeBlock) -> Result<CodePtr, CompileError> {
++fn gen_exception_handler_counter(cb: &mut CodeBlock, iseq: IseqPtr) -> Result<CodePtr, CompileError> {
+     let mut asm = Assembler::new();
+     asm.new_block_without_id("exception_handler_counter");
+     gen_count_side_exit(&mut asm);
+     gen_incr_exit_counter(&mut asm, Counter::exit_exception_handler);
++    if get_option!(stats) {
++        let pc = unsafe { rb_iseq_pc_at_idx(iseq, 0) };
++        gen_incr_counter_ptr(&mut asm, crate::stats::site_ptr(Counter::exit_exception_handler, iseq, pc));
++    }
+     asm.cret(Qundef.into());
+
+     asm.compile(cb).map(|(code_ptr, gc_offsets)| {
+diff --git a/zjit/src/hir.rs b/zjit/src/hir.rs
+index cb415e8..b64a4a3 100644
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@ -3850,6 +3850,15 @@ impl Function {
+         }
+     }
+
++    fn count_ivar(&mut self, block: BlockId, counter: Counter, state: InsnId) {
++        if get_option!(stats) {
++            self.count(block, counter);
++            let frame = self.frame_state_ref(state);
++            let counter_ptr = crate::stats::site_ptr(counter, frame.iseq, frame.pc);
++            self.push_insn(block, Insn::IncrCounterPtr { counter_ptr });
++        }
++    }
++
+     fn count_send(&mut self, block: BlockId, send: InsnId, counter: Counter) {
+         debug_assert!(self.insns[send].is_send());
+         if get_option!(stats) {
+@@ -5518,14 +5527,14 @@ impl Function {
+         let recv = self.guard_send_receiver(block, &send);
+         if let Some(profiled_type) = send.profiled_type {
+             Ok(self.try_emit_optimized_getivar(block, recv, id, profiled_type, state).unwrap_or_else(|counter| {
+-                self.count(block, counter);
++                self.count_ivar(block, counter, state);
+                 self.push_insn(block, Insn::GetIvar { self_val: recv, id, ic: std::ptr::null(), state })
+             }))
+         } else {
+             // No shape information, just static class information
+             let resolution = self.resolve_receiver_type_from_profile(recv, state);
+             let counter = Self::getivar_fallback_reason(resolution, std::ptr::null());
+-            self.count(block, counter);
++            self.count_ivar(block, counter, state);
+             Ok(self.push_insn(block, Insn::GetIvar { self_val: recv, id, ic: std::ptr::null(), state }))
+         }
+     }
+@@ -5545,7 +5554,7 @@ impl Function {
+         if let Some(profiled_type) = send.profiled_type {
+             let recv = self.guard_send_receiver(block, &send);
+             self.try_emit_optimized_setivar(block, recv, id, val, profiled_type, state, Some(Recompile)).unwrap_or_else(|counter| {
+-                self.count(block, counter);
++                self.count_ivar(block, counter, state);
+                 self.push_insn(block, Insn::SetIvar { self_val: recv, id, ic: std::ptr::null(), val, state });
+             });
+         } else {
+@@ -6281,7 +6290,7 @@ impl Function {
+                             let id = unsafe { get_cme_def_body_attr_id(super_cme) };
+                             if let Some(profiled_type) = self.profiled_type_of_at(recv, state) {
+                                 self.try_emit_optimized_setivar(block, recv, id, val, profiled_type, state, None).unwrap_or_else(|counter| {
+-                                    self.count(block, counter);
++                                    self.count_ivar(block, counter, state);
+                                     self.push_insn(block, Insn::SetIvar { self_val: recv, id, ic: std::ptr::null(), val, state });
+                                 });
+                             } else {
+@@ -9239,7 +9248,7 @@ impl Function {
+         // 0 profiles: Generate a recompile exit or a fallback. No need for new HIR blocks.
+         if profiles.is_empty() {
+             if self.policy.no_side_exits {
+-                self.count(block, fallback_counter);
++                self.count_ivar(block, fallback_counter, exit_id);
+                 let result = emit_fallback(self, block);
+                 assert_eq!(has_result, result.is_some());
+                 return Some((block, result));
+@@ -9277,7 +9286,7 @@ impl Function {
+                     let matches = self.push_insn(block, Insn::IsBitEqual { left: actual, right: expected });
+                     let fallback_block = self.new_block(insn_idx);
+                     self.push_insn(block, branch(matches, optimized_block, fallback_block));
+-                    self.count(fallback_block, fallback_counter);
++                    self.count_ivar(fallback_block, fallback_counter, exit_id);
+                     let fallback_result = emit_fallback(self, fallback_block);
+                     self.push_insn(fallback_block, Insn::Jump(result_edge(join_block, fallback_result)));
+                 } else {
+@@ -9326,7 +9335,7 @@ impl Function {
+                 if fun.assume_ivar_read_ractor_independent(block, profiled_type.shape(), exit_id) {
+                     fun.load_ivar(block, self_param, profiled_type, id)
+                 } else {
+-                    fun.count(block, Counter::getivar_fallback_multi_ractor);
++                    fun.count_ivar(block, Counter::getivar_fallback_multi_ractor, exit_id);
+                     fun.push_insn(block, Insn::GetIvar { self_val: self_param, id, ic, state: exit_id })
+                 }
+             ),
+@@ -9351,7 +9360,7 @@ impl Function {
+     ) -> Option<BlockId> {
+         if specs.is_empty() {
+             if let Some(counter) = unoptimized_reason {
+-                self.count(block, counter);
++                self.count_ivar(block, counter, exit_id);
+                 self.push_insn(block, Insn::SetIvar { self_val: self_param, id, ic, val, state: exit_id });
+                 return Some(block);
+             }
+diff --git a/zjit/src/stats.rs b/zjit/src/stats.rs
+index 00725fa..3b17553 100644
+--- a/zjit/src/stats.rs
++++ b/zjit/src/stats.rs
+@@ -980,6 +980,12 @@ pub extern "C" fn rb_zjit_stats(_ec: EcPtr, _self: VALUE, target_key: VALUE) ->
+     // Set iseq access counters
+     let iseq_access_counts = ZJITState::get_iseq_calls_count_pointers();
+     for (iseq_name, counter) in iseq_access_counts.iter() {
++        if let Some(site) = iseq_name.strip_prefix("\0site:") {
++            if **counter != 0 {
++                set_stat_usize!(hash, &format!("site:{site}"), **counter);
++            }
++            continue;
++        }
+         let key_string = format!("iseq_calls_count_{iseq_name}");
+         set_stat_usize!(hash, &key_string, **counter);
+     }
+@@ -987,6 +993,13 @@ pub extern "C" fn rb_zjit_stats(_ec: EcPtr, _self: VALUE, target_key: VALUE) ->
+     hash
+ }
+
++// Reuse the boxed ISEQ cells so reset_stats! clears sites without moving their addresses.
++pub fn site_ptr(counter: Counter, iseq: IseqPtr, pc: *const VALUE) -> *mut u64 {
++    let pos = unsafe { pc.offset_from(rb_iseq_pc_at_idx(iseq, 0)) } as u32;
++    let key = format!("\0site:{}:{}+{}", counter.name(), iseq_get_location(iseq, pos), pos);
++    ZJITState::get_iseq_calls_count_pointers().entry(key).or_default().as_mut()
++}
++
+ pub fn total_exit_count() -> u64 {
+     EXIT_COUNTERS.iter().fold(0, |sum, counter| sum + unsafe { *counter_ptr(*counter) })
+ }

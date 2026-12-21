@@ -296,6 +296,10 @@ module RailsCensus
       raise "run with --yjit-stats or --zjit-stats" unless jit.stats_enabled? || default_counters
       ops = workloads(name)
       warmup = Integer(ENV.fetch("CENSUS_WARMUP", "50"))
+      if ENV["CENSUS_ZJIT_SITES"] == "1"
+        require_relative "../zjit_sites/windows"
+        return ZjitSites.record(name, output, ops, warmup)
+      end
       ops.each { |op| warmup.times { op.call.call; reset_side_effects } }
       read = -> { (jit == RubyVM::YJIT ? jit.runtime_stats : jit.stats).select { |_, v| v.is_a?(Numeric) } }
       jit.reset_stats! unless default_counters
