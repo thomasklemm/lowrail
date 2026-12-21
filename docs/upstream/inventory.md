@@ -1,16 +1,16 @@
 # Upstream inventory · 2026-12-20
 
-**One open PR needs Thomas's decision: freerange/mocha#809 (MO1) received an AI-policy question after #814 merged today.** No merge conflicts remain across open PRs (`RUBY19681` was rebased and CI is green). No unanswered post-merge questions. Six heads have failed jobs (including `sqlite3-ruby#770`'s known Windows Ractor timeout from `DRV7`), none confirmed to be caused by our changes. The other 50 PRs and nine issues await maintainers.
+**No open PR waits on us.** Thomas [answered](https://github.com/freerange/mocha/pull/809#issuecomment-7895050184) the AI-policy question on freerange/mocha#809 (MO1) on 2026-12-20; `floehopper` [acknowledged](https://github.com/freerange/mocha/pull/809#issuecomment-7908320736) it on 2026-12-21 and will fix the Ruby 4.1 ENV failure himself. No merge conflicts remain across open PRs (`RUBY19681` was rebased and CI is green). No unanswered post-merge questions. Six heads have failed jobs (including `sqlite3-ruby#770`'s known Windows Ractor timeout from `DRV7`), none confirmed to be caused by our changes. The other 50 PRs and nine issues await maintainers.
 
 Since October 19: baseline snapshot **2026-12-19** counted **263 PRs** (159 merged, 57 closed unmerged, 47 open, no drafts) and **22 issues** (13 closed, nine open); **2026-12-20 live refresh** adds [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`) and [rails/rails#60776](https://github.com/rails/rails/pull/60776) (`PGC1`), [#60777](https://github.com/rails/rails/pull/60777) (`DT1`), [#60778](https://github.com/rails/rails/pull/60778) (`ME1`) (51 open PRs). [Ledger](contributions.md#counts-2026-12-19) · [GitHub snapshot at 10:22 UTC and job logs](../../bench/upstream/inventory/2026-12-18/README.md). Replace this snapshot on refresh.
 
-## Waiting on us · one AI-policy question
+## Waiting on us · nothing
 
-[freerange/mocha#809](https://github.com/freerange/mocha/pull/809) (`MO1`) needs Thomas's own response after `floehopper` merged Mocha's AI policy (`#814`). Do not reply autonomously. The earlier `RUBY19681` conflict is resolved (rebased onto master, 137/137 CI passed), `RUC1` is open as [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (138/138 CI passed), `PGC1`/`DT1`/`ME1` are open as `rails/rails#60776`/`#60777`/`#60778`, and the `flavorjones` rebases are pushed. `ACP1`, `IES1`, `MEC1`, `DRV7` and `PUMA1` remain held/parked.
+[freerange/mocha#809](https://github.com/freerange/mocha/pull/809) (`MO1`) stays open for `floehopper` to decide. Thomas told him the PR was made with AI help and so does not fit Mocha's new AI policy (`#814`), and asked whether he should close it; `floehopper` replied "OK. Thanks for explaining." and will fix the ENV failure himself before Ruby 4.1. We don't close it or comment further unless he asks. The earlier `RUBY19681` conflict is resolved (rebased onto master, 137/137 CI passed), `RUC1` is open as [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (138/138 CI passed), `PGC1`/`DT1`/`ME1` are open as `rails/rails#60776`/`#60777`/`#60778`, and the `flavorjones` rebases are pushed. `ACP1`, `IES1`, `MEC1`, `DRV7` and `PUMA1` remain held/parked.
 
 | PR | Queue | Last action (UTC) | Our next step |
 | --- | --- | --- | --- |
-| [freerange/mocha#809](https://github.com/freerange/mocha/pull/809) | MO1 | floehopper 12-20 | **Waiting on Thomas:** `floehopper` merged [#814](https://github.com/freerange/mocha/pull/814) (prohibits AI-generated contributions regardless of human review) and asked Thomas to confirm no AI-generated code or content ([comment](https://github.com/freerange/mocha/pull/809#issuecomment-7885504544)). All 17 CircleCI checks passed. |
+| [freerange/mocha#809](https://github.com/freerange/mocha/pull/809) | MO1 | floehopper 12-21 | **None:** Thomas [disclosed the AI help](https://github.com/freerange/mocha/pull/809#issuecomment-7895050184) and offered to close; `floehopper` [acknowledged](https://github.com/freerange/mocha/pull/809#issuecomment-7908320736) and will fix the Ruby 4.1 ENV failure himself. The PR stays open for him to decide. |
 
 ## After merge or closure · no replies owed
 

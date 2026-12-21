@@ -173,6 +173,10 @@ Orbs bill per running minute by size; a paused orb costs nothing.
 * **No "I" or "we" where the sentence works without** (2026-11-16); where a person is needed, "I".
 * **Closing comments:** thank where earned, accept the point, one neutral fact for the record, don't belittle our
   result, don't reopen the decision.
+* **Respect AI policies** (Thomas, 2026-12-21): before building for a repository, check its CONTRIBUTING, PR
+  template and any AI_POLICY file for rules on AI-generated contributions. If it bans them, we don't open PRs or
+  issues there. If it asks for disclosure, the body says so. After freerange/mocha#814 banned AI-generated
+  contributions regardless of human review, Thomas disclosed our help on mocha#809 and left it to the maintainer.
 * **Search before building:** open, closed and Dependabot PRs, issues, earlier maintainer decisions, and recent
   maintainer commits and PRs on the same functions.
 * **ZJIT ideas are free to take** (k0kubun, Shopify/ruby#1100) unless the idea's issue has an assignee, an open PR
