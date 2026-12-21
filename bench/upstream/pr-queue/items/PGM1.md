@@ -18,7 +18,7 @@ evidence: [bench/upstream/pgm1/2026-12-21/cg-yjit, bench/upstream/pgm1/2026-12-2
 rank:
 risky: false
 pr: 801
-state: ready
+state: merged
 note: "2026-12-21: 8-line C diff in ext/pg_connection.c. Verified via objdump -d (6 -> 2 rep stos), Valgrind Memcheck (0 warnings), -Wall -Wextra -Wuninitialized -Wmaybe-uninitialized -O3 (0 warnings), and spec/pg/connection_spec.rb (285/289 pass; 4 unrelated pg_service.conf env failures). Pipeline-mode 10-round YJIT wall time (-0.1% to -0.5%, within noise) recorded honestly in body alongside objdump snippet and Callgrind Ir. Approved by independent adversarial C review."
 ownership: {date: 2026-12-21, checked: ["all 12 open PRs on ged/ruby-pg for query_params_data, memory_pool, pg_connection.c"], hits: []}
 passes:
