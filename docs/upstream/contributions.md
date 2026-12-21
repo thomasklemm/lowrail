@@ -1531,6 +1531,7 @@ None.
 
 ## Held
 
+- Arel visitor dispatch (2026-12-21): parked at pricing. An empty visit models 1.17% and 1.02% of interpreter instructions on two CASA pages, zero objects. Keep the dynamic-symbol workload with ZJIT lead 5. [Record and data](../../bench/upstream/arel_dispatch/README.md).
 - **PUMA1, Puma request-path allocations (2026-12-20): held locally, not pushed or opened.** `puma/puma` `AGENTS.md` and `.github/APPROVED_CONTRIBUTORS` forbid AI-opened PRs outside approved contributors and `ready`-labeled issues. Both review bugs (`:status`/`:STATUS`/`to_str` bypass and `request_has_close?` `casecmp?` regressions + Unicode `U+017F`) were fixed locally on `94c9e20c8d` (461/461 tests + diff probe green). [Record](puma-request-cpu.md), [queue](../../bench/upstream/pr-queue/items/PUMA1.md).
 - **DRV7, sqlite3-ruby Windows Ractor exit (2026-12-19): stopped before a test fix.** The child also hangs with stdout and stderr going to files and no reader threads. [Evidence](../../bench/upstream/drv7/README.md), [queue](../../bench/upstream/pr-queue/items/DRV7.md).
 - **MEC1, cookie rotation reads (2026-12-19): held at pricing.** Census 14 attributed encryptor work to its callers. No session tried a second key in 71 workloads. A success-only inline control projects to 0.015% of blog GET article on 4.0.10 YJIT, and #59086 already covers jar setup. [Record](../../bench/upstream/mec1/README.md), [queue](../../bench/upstream/pr-queue/items/MEC1.md).

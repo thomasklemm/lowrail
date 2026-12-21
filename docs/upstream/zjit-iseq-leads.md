@@ -186,7 +186,7 @@ ruby-bench is per iteration (railsbench / lobsters / shipit).
 |---|---|
 | 1 polymorphic yield in `Array#each`/`map`/`find` | block inlining is k0kubun's (Shopify/ruby#1093, assigned); marked taken 2026-11-03 together with run-time block-ISEQ dispatch (Shopify/ruby#1039 row 55), which sits in the same area. Gap: 70.4 / 27.2 / 60.9 M Ir per iteration ([zjit-yjit-gap](zjit-yjit-gap.md)) |
 | 4 protected calls | ours, ruby/ruby#19483 (open). Gap: 14.9 / 4.4 / 10.6 M Ir |
-| 5 `Kernel#send` | tekknolagi, ruby/ruby#19583 "Support .send(:symbol)" (open). Gap: 11.3 / 4.7 / 14.3 M Ir |
+| 5 `Kernel#send` | tekknolagi, ruby/ruby#19583 "Support .send(:symbol)" (open). Gap: 11.3 / 4.7 / 14.3 M Ir. [Arel replay, 2026-12-21](../../bench/upstream/arel_dispatch/README.md): the PR requires a constant symbol. CASA cycles through 23 and 22 targets, one optimized-method fallback per visit on `ad610c487e`. Keep as input for profiled-name work (Shopify/ruby#1039 row 11). |
 | 6 `def m(...)` forwarding | nozomemein, ruby/ruby#18326 "Specialize monomorphic sendforward calls" (open). Gap: 1.4 / 1.4 / 4.2 M Ir; YJIT falls back at most of these sites too |
 | 8 `super` with a block | cleared by k0kubun on Shopify/ruby#1100; fix on [thomasklemm/ruby `zjit-super-block-recompile`](https://github.com/thomasklemm/ruby/tree/thomasklemm/zjit-super-block-recompile), PR queued (not opened) |
 | 9 invalidated constant patch points | k0kubun, ruby/ruby#19617 "Recompile final versions invalidated by PatchPoint" (open). shipit: 38.5k exits and 381k interpreted instructions per iteration |
