@@ -6,7 +6,7 @@ kind: perf
 area: ext, PG::Result
 reviewer: "larskanis"
 branch: thomasklemm/result-values-all-strings-fast-path
-head: "5125b8e8149dce1d4adba21930b6a1079371db09"
+head: "6888df5d2b09dc4b9357bd523e749a588f6cab93"
 base: master
 built_on: "af3422f653"
 introduced_by:
@@ -19,20 +19,21 @@ rank:
 risky: false
 pr: 802
 state: ready
-note: "2026-12-21: ~35-line C diff across ext/pg_result.c, ext/pg_type_map_all_strings.c, ext/pg.h. spec/pg/result_spec.rb: 89 examples, 0 failures (all hitting the fast path via pg_tmas_result_value pointer match). Approved by independent adversarial C review."
+note: "2026-12-21: ~35-line C diff across ext/pg_result.c, ext/pg_type_map_all_strings.c, ext/pg.h + edge-case specs in spec/pg/result_spec.rb (follow-up commit 6888df5). spec/pg/result_spec.rb: 93 examples, 0 failures. Approved by independent adversarial C review on 6888df5."
 ownership: {date: 2026-12-21, checked: ["all 12 open PRs on ged/ruby-pg for pgresult_values, pg_result.c, pg_type_map_all_strings.c"], hits: []}
 passes:
   - {reviewer: thermos, head: "5125b8e8149dce1d4adba21930b6a1079371db09", date: 2026-12-21, verdict: approve, open: "verified GC pinning, RB_GC_GUARD(self), VLA safety, encoding parity, binary fallback, Ractor safety, and pg_tmas_result_value pointer match across TypeMapAllStrings.new"}
+  - {reviewer: thermos, head: "6888df5d2b09dc4b9357bd523e749a588f6cab93", date: 2026-12-21, verdict: approve, open: "final re-review of C changes + edge-case #values specs"}
   - {reviewer: thomas, head: "5125b8e8149dce1d4adba21930b6a1079371db09", date: 2026-12-21, verdict: approve, open: "approved implementing and opening PGV1 in chat 2026-12-21"}
 ---
 
 # Add all-text fast path for `PG::TypeMapAllStrings` in `PG::Result#values`
 
-When `PG::Result#values` uses `PG::TypeMapAllStrings` (the default result typemap, e.g. in Active Record), the inner cell loop dispatches through `p_typemap->funcs.typecast_result_value` (`pg_tmas_result_value`), calls `PQfformat(pgresult, field)` on every cell despite column formats being invariant across rows, and makes a cross-TU call to `pg_text_dec_string`.
+When `PG::Result#values` uses `PG::TypeMapAllStrings` (the default result typemap, used by Active Record on every `SELECT`), the inner cell loop dispatches through `p_typemap->funcs.typecast_result_value` (`pg_tmas_result_value`), calls `PQfformat(pgresult, field)` on every cell despite column formats being invariant across rows, and makes a cross-TU call to `pg_text_dec_string`.
 
-This adds a fast path in `pgresult_values` when `p_typemap->funcs.typecast_result_value == pg_tmas_result_value`:
-- Checks `PQfformat(pgresult, field) == 0` once per column (falling back to the generic loop if any column is binary).
-- Inlines `PQgetisnull` / `rb_str_new` / `PG_ENCODING_SET_NOCHECK` and `rb_ary_push` across the all-text row loop.
+This adds an all-text fast path in `pgresult_values` when `p_typemap->funcs.typecast_result_value == pg_tmas_result_value` (covering both the default frozen singleton and `PG::TypeMapAllStrings.new`):
+- Checks `PQfformat(pgresult, field) == 0` once per column, falling back to the generic loop if any column is binary.
+- Inlines `PQgetisnull` / `rb_str_new` / `PG_ENCODING_SET_NOCHECK` and `rb_ary_push` across the row loop, eliminating R × C indirect calls, (R − 1) × C `PQfformat` PLT calls, and R × C cross-TU calls.
 
 Instructions and time per call (Ruby 4.0.10, YJIT):
 
