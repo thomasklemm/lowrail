@@ -1,0 +1,4 @@
+objects prepare_statement (short 76B)	-0.001
+objects prepare_statement (long 1KB)	0.0
+objects Pgp1Item.find(id)	44.0
+objects Pgp1Item.where(title:).limit(1).to_a	78.0
