@@ -25,7 +25,7 @@ only for `script/pr-queue sync`, through the preinstalled `mise exec ruby@4.0.9`
    The cap is 15 including drafts. Report the total count when a slot frees.
 3. `bash snap.sh new.json 2>err.log`, then
    `jq -n --slurpfile a state.json --slurpfile b new.json -r -f diff.jq`. Also list keys in state.json missing from
-   new.json. An HTTP 500 can drop a PR: carry its old entry over instead of treating it as gone.
+   new.json. If snap.sh can't read a PR or one of its pages, it names it, writes no snapshot and exits 1: run it again.
 4. `gh api notifications` since the previous run, without argos-ri and thomasklemm/* repos. Never mark them read.
 5. Check each change. Before calling a question unanswered, read the PR's comments directly: snap.sh filters out
    thomasklemm, so Thomas may already have answered.
@@ -82,10 +82,12 @@ Known reds that are not ours (don't report):
 ## Ledger and commits
 
 - Read "waiting on us" from each PR's `waiting` field in the snapshot, not from reviewDecision: `changes_requested`
-  is true only when a reviewer's current CHANGES_REQUESTED is newer than our last push, comment, review or inline
-  reply (`ours`); `newer_comment` when someone else commented or reviewed after that. GitHub keeps reviewDecision at
-  CHANGES_REQUESTED until the reviewer reviews again, so an answered review is "waiting on the reviewer": report it
-  once and keep it in `state.json`.
+  is true only when a reviewer's current CHANGES_REQUESTED is newer than our last comment, review, inline reply or
+  recorded push (our push event to the branch or force-push on the PR; `ours`); `newer_comment` when someone else
+  commented or reviewed after that. GitHub keeps reviewDecision at CHANGES_REQUESTED until the reviewer reviews again,
+  so an answered review is "waiting on the reviewer": report it once and keep it in `state.json`. `uncertain` means
+  only `pushed_estimate` (the head's committer date, when the committer is us) is newer, and `incomplete` that the
+  head commit or the fork's push events couldn't be read: check the PR by hand before calling it answered.
 
 - `watch.txt` is never rewritten by opening it for write (a script that writes while it still reads it empties the
   file). Remove a line with the file-edit tool or `sed -i '\#URL#d' watch.txt`. Before committing, run

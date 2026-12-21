@@ -54,14 +54,18 @@ module PrQueue
   # The Amp thread that builds and owns the item; reviews and follow-ups go there (DECISIONS, Review gates).
   THREAD = /\AT-\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/
   # Where a repository states its rules for AI-generated contributions (DECISIONS, Respect AI policies).
-  AI_POLICY_FILES = %w[AI_POLICY.md CONTRIBUTING.md .github/CONTRIBUTING.md docs/CONTRIBUTING.md
-    .github/pull_request_template.md .github/PULL_REQUEST_TEMPLATE.md PULL_REQUEST_TEMPLATE.md].freeze
+  AI_POLICY_FILES = %w[AI_POLICY.md .github/AI_POLICY.md docs/AI_POLICY.md CONTRIBUTING.md .github/CONTRIBUTING.md
+    docs/CONTRIBUTING.md .github/pull_request_template.md .github/PULL_REQUEST_TEMPLATE.md PULL_REQUEST_TEMPLATE.md
+    pull_request_template.md docs/pull_request_template.md docs/PULL_REQUEST_TEMPLATE.md].freeze
+  AI_MADE = /(?:\bAI|\bLLMs?|machine|ChatGPT|Copilot)[- ](?:generated|assisted|written|authored|created)\b|(?:generated|written|created|authored|produced) (?:by|with|using) (?:an? |the )?(?:AI|LLMs?|generative AI|ChatGPT|Copilot|(?:large )?language models?)\b/i
+  # Matched per sentence of an unwrapped paragraph: "we don't accept AI-generated code", "AI-assisted PRs are not
+  # accepted". A sentence with a condition (without disclosure, unless attributed) only asks for something: it warns.
   AI_BAN = Regexp.union(
-    /(?:not|never|no longer) (?:accept|allow|permit|take)\w* (?:any )?(?:\w+[- ])?(?:AI|LLM|machine)[- ]generated/i,
-    /(?:AI|LLM)[- ]generated (?:code|contributions?|content|pull requests?|PRs?)[^.\n]{0,60}(?:not (?:be )?(?:accepted|allowed|permitted|welcome)|prohibited|forbidden|banned|rejected)/i,
-    /must be written by (?:a )?humans?|does not contain AI[- ]generated|no AI[- ]generated/i,
-    /(?:ban|prohibit|forbid|reject)s? (?:all |any )?(?:AI|LLM)[- ](?:generated|assisted)/i
+    /\b(?:not|never|no longer|don't|won't|cannot|can't) (?:be )?(?:accept|allow|permit|take|submit|send|open|merge|use|contribute)\w*\b[^.;!?]{0,40}?#{AI_MADE}/i,
+    /#{AI_MADE}[^.;!?]{0,80}?(?:\bnot (?:be )?(?:accepted|allowed|permitted|welcome|merged|considered)|\b(?:prohibited|forbidden|banned|rejected|disallowed)\b)/i,
+    /\b(?:ban|prohibit|forbid|reject)s? (?:all |any )?#{AI_MADE}|\bno #{AI_MADE}|does not contain #{AI_MADE}|must be written by (?:a )?humans?/i
   )
+  AI_CONDITION = /\b(?:without|unless|except|undisclosed|unattributed|unreviewed|not (?:been )?(?:disclosed|reviewed)|if (?:you )?(?:do not|don't) disclose)\b/i
   AI_MENTION = /\b(?:AI|LLMs?|ChatGPT|Copilot|Claude|generative)\b/
 
   Item = Struct.new(:path, :meta, :title, :body) do
@@ -138,11 +142,15 @@ module PrQueue
     end
   end
 
-  def set(item, key, value)
-    text = File.read(item.path)
-    raise "#{item.id}: no #{key}: line" unless text.match?(/^#{key}:/)
-    File.write(item.path, text.sub(/^#{key}:.*$/) { "#{key}: #{value}" })
-    item.meta[key] = value
+  # Rewrites the key: lines of the item's front matter in one write; with any line missing, writes nothing.
+  def set(item, fields)
+    _, front, rest = File.read(item.path).split(/^---\n/, 3)
+    fields.each do |key, value|
+      raise "#{item.id}: no #{key}: line" unless front.match?(/^#{key}:/)
+      front = front.sub(/^#{key}:.*$/) { "#{key}: #{value}" }
+    end
+    File.write(item.path, "---\n#{front}---\n#{rest}")
+    item.meta.merge!(fields)
   end
 
   def run(*cmd)
@@ -386,15 +394,19 @@ module PrQueue
 
   def find(id) = items.find { _1.id == id } || abort("no item #{id}")
 
-  # The repository's files that ban AI-generated contributions, with the matching line; warns on other mentions.
+  # The repository's files that ban AI-generated contributions, with the matching sentence; warns on other mentions.
+  # Only a missing file (404) is skipped: a policy we couldn't read stops `open`.
   def ai_policy_ban(repo)
     AI_POLICY_FILES.filter_map do |path|
       out, err = run("gh", "api", "repos/#{repo}/contents/#{path}", "-H", "Accept: application/vnd.github.raw")
-      next if err
-      lines = out.lines
-      if (line = lines.find { _1.match?(AI_BAN) }) then "#{path}: #{line.strip}"
+      next if err&.include?("(HTTP 404)")
+      abort "#{repo} #{path}: couldn't read it to check the AI policy (#{err}); try again" if err
+      sentences = out.scrub.split(/\n\s*\n|\n(?=\s*(?:[-*+]|\d+[.)]|#+)\s)/).flat_map do |paragraph|
+        paragraph.gsub(/\s*\n\s*/, " ").strip.split(/(?<=[.!?])\s+/)
+      end
+      if (ban = sentences.find { _1.match?(AI_BAN) && !_1.match?(AI_CONDITION) }) then "#{path}: #{ban}"
       else
-        lines.grep(AI_MENTION).first(2).each { warn "#{repo} #{path} mentions AI, read it: #{_1.strip[0, 160]}" }
+        sentences.grep(AI_MENTION).first(2).each { warn "#{repo} #{path} mentions AI, read it: #{_1[0, 160]}" }
         nil
       end
     end.first
@@ -405,7 +417,8 @@ module PrQueue
     item = find(id)
     abort "#{id}: rails/rails opens ready, not as draft (DECISIONS 2026-11-27)" if item["repo"] == "rails/rails" && draft
     # Checked before the PR exists, so a missing line can't leave an opened PR unrecorded.
-    abort "#{id}: item needs pr: and state: lines" unless %w[pr state].all? { File.read(item.path).match?(/^#{_1}:/) }
+    front = File.read(item.path).split(/^---\n/, 3)[1]
+    abort "#{id}: item needs pr: and state: lines" unless %w[pr state].all? { front.match?(/^#{_1}:/) }
     full = room(item["repo"], our_open_prs(item["repo"])) unless cap_exception?(item.meta)
     if (blocker = open_blocker(item, live[id], by_id) || full)
       abort "#{id}: #{blocker}"
@@ -419,9 +432,10 @@ module PrQueue
       pr = gh("repos/#{item['repo']}/pulls", "-f", "title=#{item.title}", "-f", "head=#{item.fork.split('/').first}:#{item['branch']}",
               "-f", "base=#{item['base'] || 'main'}", "-F", "body=@#{f.path}", "-F", "draft=#{draft}",
               "-F", "maintainer_can_modify=true")
-      set(item, "pr", pr["number"])
-      set(item, "state", pr["draft"] ? "draft" : "ready")
-      puts "opened #{item['repo']}##{pr['number']} at #{pr.dig('head', 'sha')[0, 10]} (#{item['state']}); commit #{item.path}"
+      state = pr["draft"] ? "draft" : "ready"
+      puts "opened #{pr['html_url']} at #{pr.dig('head', 'sha')[0, 10]} (#{state})"
+      set(item, "pr" => pr["number"], "state" => state)
+      puts "recorded in #{item.path}; commit it"
     end
   end
 
@@ -440,7 +454,7 @@ module PrQueue
     end
     mutation = "mutation($id: ID!) { markPullRequestReadyForReview(input: {pullRequestId: $id}) { pullRequest { isDraft } } }"
     gh("graphql", "-f", "query=#{mutation}", "-f", "id=#{pr['node_id']}")
-    set(item, "state", "ready")
+    set(item, "state" => "ready")
     puts "#{item['repo']}##{item['pr']} is ready for review; commit #{item.path}"
   end
 
@@ -452,7 +466,7 @@ module PrQueue
       moved = same_sha?(pr.dig("head", "sha"), item["head"]) ? "" : " (PR head #{pr.dig('head', 'sha')[0, 10]} isn't head)"
       next puts("#{item.id} ##{item['pr']}: #{state}#{moved}") if state == item["state"]
       puts "#{item.id} ##{item['pr']}: #{item['state']} -> #{state}#{moved}"
-      set(item, "state", state)
+      set(item, "state" => state)
     end
   end
 
@@ -600,9 +614,7 @@ module PrQueue
     note = "#{Date.today} (CHANGELOG rebase): rebuilt on #{base} #{onto[0, 10]} from #{old[0, 10]} with script/pr-queue " \
            "rebase; code diff identical, CHANGELOG entry on top of the base's; messages, authors and author dates kept, " \
            "committer Thomas, no trailers. Force-pushed with a lease on #{old[0, 10]}."
-    set(item, "head", %("#{new}"))
-    set(item, "built_on", %("#{onto}"))
-    set(item, "note", [note, item["note"]].compact.join(" ").to_json)
+    set(item, "head" => %("#{new}"), "built_on" => %("#{onto}"), "note" => [note, item["note"]].compact.join(" ").to_json)
     puts "pushed #{new[0, 10]} to #{item.fork}:#{item['branch']}; updated head, built_on and note; commit #{item.path}"
   end
 end

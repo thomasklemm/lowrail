@@ -506,7 +506,9 @@ enter the queue at `built`; an item is `reviewed` only when the floor below appr
   * One round finds the whole class: when a reviewer finds a bug, it searches for every instance of that pattern in
     the same pass, not one per round.
   * Must-fixes come with exact replacement code or text. Adopting a replacement verbatim needs no second round from
-    the reviewer who wrote it. Nits never block and get no re-review.
+    the reviewer who wrote it: its verdict carries to the new SHA when the change since the reviewed SHA is only its
+    replacements, word for word, and the lead records both SHAs. Any other change is a later round. Nits never block
+    and get no re-review.
   * Later rounds go to the same review thread as a delta (diff and changed text since its approval). The reviewer
     checks the delta and what it touches, not the whole item again. Review threads stay unarchived until the item
     opens or the text is posted.
@@ -523,15 +525,15 @@ Beyond the floor:
 Models (Thomas, 2026-11-17 to 12-14): Sol is GPT-6.2 Sol (Thomas, 2026-12-08; was 6.1) at `high` (2026-12-01; was `xhigh`); Astra is GPT-6.3 Astra
 (`openai/gpt-6.3-astra`, Thomas, 2026-12-14; was GPT-6 Astra), used heavily as a reviewer and also to lead builds.
 Gemini 4 Neon (`google-vertex/gemini-4-neon`) where it helps, for planning and debugging; check its claims, it
-overstates what it finds. Build and
+overstates what it finds. Claude build and
 review threads run as plain Opus 5.5 (`anthropic/claude-opus-5-5`), not Claude Code external agents (same model on the
 linked subscription), at `high` for reviews, exactness work and hard builds, `medium` for record updates, reruns and
 small follow-ups. Fable is `anthropic/claude-fable-5-2`, with its own quota: hard investigations and special reviews.
 Sonnet trial (Thomas, 2026-11-27; a Claude account lasts about a day and a half): Sonnet 5.5
 (`anthropic/claude-sonnet-5-5`) runs mechanical threads: watchers, ledger and inventory updates, scripted reruns
-and measurement runs with a fixed recipe, CI follow-ups, rebases without conflicts in logic. Opus keeps builds,
-exactness work, upstream text, design questions and reviews. A Sonnet thread whose task turns into one of these
-hands it to Opus. Whatever a Sonnet thread produces for upstream or for a decision (code, records with claims,
+and measurement runs with a fixed recipe, CI follow-ups, rebases without conflicts in logic. Opus, not Sonnet,
+does builds, exactness work, upstream text, design questions and Claude reviews. A Sonnet thread whose task turns into
+one of these hands it to Opus. Whatever a Sonnet thread produces for upstream or for a decision (code, records with claims,
 measurements) gets an `opus` review as well, besides the usual passes. Record in the thread's report whether Sonnet's
 result needed corrections; decide after a week. Lead models are Claude or Astra (Thomas, 2026-12-14; until then Claude
 only); the other OpenAI models review.
@@ -540,8 +542,9 @@ only); the other OpenAI models review.
 model, so they can't give the other model's review. An Astra-led thread starts exactly one Opus 5.5 review thread with
 create_thread; an Opus-led thread starts one Astra review thread. The brief names the exact head or commit, the body,
 the raw-data paths and the questions, and asks the reviewer to reply to the lead thread with send_thread_message. The
-lead waits for that verdict on the exact SHA before pushing or posting. The coordinator reviews only when a thread asks
-it to, and a force-push still needs Thomas's OK.
+lead waits for that verdict on the exact SHA before pushing or posting; the only exception is a head that differs from
+the reviewed one by nothing but the reviewer's own replacements, adopted verbatim (Focused reviews). The coordinator
+reviews only when a thread asks it to, and a force-push still needs Thomas's OK.
 
 ### Exactness checklist
 

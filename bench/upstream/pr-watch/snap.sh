@@ -11,38 +11,71 @@ jq -r 'to_entries[]|select((.key|test("^https://github.com/.*/pull/")) and .valu
 grep -v "^#" $W/watch.txt >> "$tmp/urls0"
 cat $W/exclude.txt $W/exclude.local.txt 2>/dev/null | grep -v "^\s*$" > "$tmp/excl"
 grep -v -F -f "$tmp/excl" "$tmp/urls0" | sort -u > "$tmp/urls"
+# Our forks' push events, once per repo: they record who pushed which head to a branch, and when.
+mkdir -p "$tmp/events" "$tmp/prs"
+sed -E 's#https://github.com/[^/]+/([^/]+)/pull/.*#thomasklemm/\1#' "$tmp/urls" | sort -u | while read -r f; do
+  gh api --paginate "repos/$f/events?per_page=100" > "$tmp/ev.raw" 2>/dev/null && jq -s 'add // []' "$tmp/ev.raw" > "$tmp/events/${f/\//_}.json"
+done
+# One PR into $TMPD/prs. Any failed read fails the snapshot: a dropped PR or a missing page looks like no news.
 one() { url=$1
   r=$(echo "$url" | sed -E 's#https://github.com/([^/]+/[^/]+)/pull/([0-9]+)#\1 \2#'); set -- $r; repo=$1; n=$2
-  p=$(gh api "repos/$repo/pulls/$n") || return 0
-  sha=$(jq -r .head.sha <<<"$p")
-  com_all=$(gh api "repos/$repo/issues/$n/comments?per_page=100")
-  rev_all=$(gh api "repos/$repo/pulls/$n/reviews?per_page=100")
-  rc_all=$(gh api "repos/$repo/pulls/$n/comments?per_page=100")
-  com=$(jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,t:.created_at,b:(.body[0:200])}]' <<<"$com_all")
-  rev=$(jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,s:.state,t:.submitted_at,b:(.body[0:200])}]' <<<"$rev_all")
-  rc=$(jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,t:.created_at,path:.path,b:(.body[0:200])}]' <<<"$rc_all")
-  # Waiting on us only if a reviewer's current CHANGES_REQUESTED, or a comment by someone else, is newer than our last
-  # push, comment, review or review comment (reviewDecision stays CHANGES_REQUESTED until the reviewer reviews again).
-  pushed=$(gh api "repos/$repo/commits/$sha" --jq .commit.committer.date 2>/dev/null || echo "")
-  wait=$(jq -n --arg pushed "$pushed" --argjson c "$com_all" --argjson r "$rev_all" --argjson rc "$rc_all" '
+  d=$(mktemp -d "$TMPD/w.XXXXXX") incomplete=0
+  fail() { echo "$url: $1" >> "$TMPD/errors"; exit 1; }
+  page() { gh api --paginate "$1" > "$d/raw" && jq -s 'add // []' "$d/raw" > "$d/$2"; }
+  gh api "repos/$repo/pulls/$n" > "$d/p" || fail pull
+  sha=$(jq -r .head.sha "$d/p"); fork=$(jq -r '.head.repo.full_name // ""' "$d/p")
+  page "repos/$repo/issues/$n/comments?per_page=100" com || fail comments
+  page "repos/$repo/pulls/$n/reviews?per_page=100" rev || fail reviews
+  page "repos/$repo/pulls/$n/comments?per_page=100" rc || fail "review comments"
+  page "repos/$repo/issues/$n/timeline?per_page=100" tl || fail timeline
+  page "repos/$repo/pulls/$n/commits?per_page=100" cm || fail commits
+  gh api "repos/$repo/commits/$sha/status" > "$d/st" || fail status
+  gh api "repos/$repo/commits/$sha/check-runs?per_page=100" > "$d/ck" 2>/dev/null || echo null > "$d/ck"
+  ev=$TMPD/events/${fork/\//_}.json
+  [ -n "$fork" ] && [ -s "$ev" ] || { ev=$d/ev; page "repos/$fork/events?per_page=100" ev 2>/dev/null || { echo '[]' > "$ev"; incomplete=1; }; }
+  gh api "repos/$repo/commits/$sha" > "$d/hc" 2>/dev/null || { echo null > "$d/hc"; incomplete=1; }
+  # waiting: a reviewer's current CHANGES_REQUESTED, or anything by someone else, newer than ours (our comments,
+  # reviews, inline replies and the pushes on record: our PushEvents to the branch, our force-pushes on the PR).
+  # GitHub keeps reviewDecision at CHANGES_REQUESTED until the reviewer reviews again. The head's committer date is only
+  # an estimate of a push (rebases, a maintainer pushing our commit), so it never clears a flag; it sets uncertain.
+  jq -n --arg url "$url" --arg ref "refs/heads/$(jq -r .head.ref "$d/p")" --argjson incomplete "$incomplete" \
+    --slurpfile p "$d/p" --slurpfile c "$d/com" --slurpfile r "$d/rev" --slurpfile rc "$d/rc" --slurpfile tl "$d/tl" \
+    --slurpfile cm "$d/cm" --slurpfile st "$d/st" --slurpfile ck "$d/ck" --slurpfile ev "$ev" --slurpfile hc "$d/hc" '
     def me: .user.login == "thomasklemm";
-    ([$pushed] + [$c[]|select(me)|.created_at] + [$r[]|select(me)|.submitted_at] + [$rc[]|select(me)|.created_at]
-      | map(select(. != null and . != "")) | max) as $ours
+    $p[0] as $p | $c[0] as $c | $r[0] as $r | $rc[0] as $rc | $hc[0] as $hc
+    | ([$ev[0][]|select(.type=="PushEvent" and .actor.login=="thomasklemm" and .payload.ref==$ref)|.created_at]
+       + [$tl[0][]|select(.event=="head_ref_force_pushed" and .actor.login=="thomasklemm")|.created_at]
+       + [$c[]|select(me)|.created_at] + [$r[]|select(me)|.submitted_at] + [$rc[]|select(me)|.created_at]
+       | map(select(. != null)) | max) as $ours
+    | (if $hc != null and ($hc.committer.login == "thomasklemm" or $hc.commit.committer.email == "github@tklemm.eu")
+       then $hc.commit.committer.date else null end) as $estimate
     | ([$r[]|select((me|not) and (.state|IN("APPROVED","CHANGES_REQUESTED","DISMISSED")))]
         | group_by(.user.login) | map(max_by(.submitted_at)) | map(select(.state=="CHANGES_REQUESTED")|.submitted_at) | max) as $cr
     | ([$c[]|select(me|not)|.created_at] + [$r[]|select(me|not)|.submitted_at] + [$rc[]|select(me|not)|.created_at]
         | map(select(. != null)) | max) as $other
-    | {ours:$ours, changes_requested:($cr != null and ($ours == null or $cr > $ours)),
-       newer_comment:($other != null and ($ours == null or $other > $ours))}')
-  cm=$(gh api "repos/$repo/pulls/$n/commits?per_page=100" --jq '[.[]|select((.author.login // .commit.author.name)!="thomasklemm" and .commit.author.email!="github@tklemm.eu")|{sha:.sha[0:10],a:(.author.login // .commit.author.name),m:(.commit.message|split("\n")[0])}]')
-  st=$(gh api "repos/$repo/commits/$sha/status" --jq '{state, s:[.statuses[]|select(.state!="success")|{c:.context,s:.state,u:.target_url}]}')
-  ck=$(gh api "repos/$repo/commits/$sha/check-runs?per_page=100" --jq '{total:.total_count, bad:[.check_runs[]|select(.conclusion!="success" and .conclusion!="skipped" and .conclusion!="neutral")|{n:.name,s:.status,c:.conclusion}]}' 2>/dev/null || echo '{}')
-  jq -n --arg url "$url" --argjson p "$p" --argjson com "$com" --argjson rev "$rev" --argjson rc "$rc" --argjson cm "$cm" --argjson st "$st" --argjson ck "$ck" --argjson wait "$wait" \
-    '{key:$url, value:{state:$p.state, merged:$p.merged, merged_by:$p.merged_by.login, merged_at:$p.merged_at, merge_sha:$p.merge_commit_sha, closed_at:$p.closed_at, draft:$p.draft, mstate:$p.mergeable_state, head:$p.head.sha, branch:$p.head.ref, title:$p.title, com:$com, rev:$rev, rc:$rc, cm:$cm, status:$st, checks:$ck, waiting:$wait}}' > "$TMPD/$(echo "$url" | md5sum | cut -c1-12).json"
+    | def after($t): $t != null and ($ours == null or $t > $ours);
+    {key:$url, value:{state:$p.state, merged:$p.merged, merged_by:$p.merged_by.login, merged_at:$p.merged_at,
+      merge_sha:$p.merge_commit_sha, closed_at:$p.closed_at, draft:$p.draft, mstate:$p.mergeable_state, head:$p.head.sha,
+      branch:$p.head.ref, title:$p.title,
+      com:[$c[]|select(me|not)|{u:.user.login,id:.id,t:.created_at,b:(.body[0:200])}],
+      rev:[$r[]|select(me|not)|{u:.user.login,id:.id,s:.state,t:.submitted_at,b:(.body[0:200])}],
+      rc:[$rc[]|select(me|not)|{u:.user.login,id:.id,t:.created_at,path:.path,b:(.body[0:200])}],
+      cm:[$cm[0][]|select((.author.login // .commit.author.name)!="thomasklemm" and .commit.author.email!="github@tklemm.eu")
+          |{sha:.sha[0:10],a:(.author.login // .commit.author.name),m:(.commit.message|split("\n")[0])}],
+      status:($st[0]|{state, s:[.statuses[]|select(.state!="success")|{c:.context,s:.state,u:.target_url}]}),
+      checks:($ck[0]|if . == null then {} else {total:.total_count, bad:[.check_runs[]|select(.conclusion!="success" and
+        .conclusion!="skipped" and .conclusion!="neutral")|{n:.name,s:.status,c:.conclusion}]} end),
+      waiting:{ours:$ours, pushed_estimate:$estimate, changes_requested:after($cr), newer_comment:after($other),
+        uncertain:((after($cr) and $estimate > $cr) or (after($other) and $estimate > $other)), incomplete:($incomplete == 1)}}}
+  ' > "$TMPD/prs/$(echo "$url" | md5sum | cut -c1-12).json" || fail jq
 }
 export -f one; export TMPD=$tmp
 xargs -P 8 -I{} bash -c 'one "$@"' _ {} < "$tmp/urls"
-cat "$tmp"/*.json | jq -s 'from_entries' > "$out"
+if [ -s "$tmp/errors" ] || [ "$(ls "$tmp/prs" | wc -l)" -ne "$(grep -c . "$tmp/urls")" ]; then
+  echo "snap.sh: couldn't read every PR, wrote no snapshot; run it again:" >&2; cat "$tmp/errors" >&2 2>/dev/null
+  rm -rf "$tmp"; exit 1
+fi
+cat "$tmp"/prs/*.json | jq -s 'from_entries' > "$out"
 rm -rf "$tmp"; echo "prs=$(jq length "$out")"
 # Report-only issues (issues.txt): state, labels, comments by others
 while read -r i; do

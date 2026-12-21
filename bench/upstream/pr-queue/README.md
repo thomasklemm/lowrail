@@ -34,8 +34,8 @@ changes), and each `tracker` issue or PR with the open PRs and issues that refer
 writes the date, what it checked and the hits into the item's `ownership:` line. Read the hits before opening.
 `open` refuses, and `status` shows, a reviewed item whose ownership check is missing or older than 3 days. `open` also
 refuses an item without `thread:` (the owning thread, where reviews and maintainer feedback go) and a repository whose
-AI_POLICY, CONTRIBUTING or PR template bans AI-generated contributions; it prints other mentions of AI to read first
-([DECISIONS](../../../docs/DECISIONS.md#upstream-etiquette)).
+AI_POLICY, CONTRIBUTING or PR template bans AI-generated contributions, or can't be read; it prints other mentions of AI
+to read first ([DECISIONS](../../../docs/DECISIONS.md#upstream-etiquette)).
 
 ## Rebasing a CHANGELOG-only conflict
 
