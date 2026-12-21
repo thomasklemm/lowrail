@@ -1,0 +1,258 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/rl1/2026-12-21/rl1_ir_bench.rb",
+  "at": "2026-12-21T13:33:44Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/workspace/repo/.amp/in/orb-backup/master/bin/ruby",
+      "tree": "/home/user/workspace/repo/.amp/in/orb-backup/base",
+      "description": "ruby 4.1.0dev (2026-12-20T20:43:59Z master 7bc5bc38c7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "4f118f79db9dd935c3bb722abc7a4356b4591e85",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/workspace/repo/.amp/in/orb-backup/master/bin/ruby",
+      "tree": "/home/user/workspace/repo/.amp/in/orb-backup/head",
+      "description": "ruby 4.1.0dev (2026-12-20T20:43:59Z master 7bc5bc38c7) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "79561d7786bf7b7583ce22eaf750c1fd6e7ccfb8",
+      "dirty": false
+    }
+  },
+  "objects": {},
+  "instructions": {},
+  "ips": {
+    "Result#map_rows (1 row, 13 cols)": {
+      "base": 366313.0,
+      "base1": 361600.0,
+      "base2": 371026.0,
+      "candidate": 701313.0,
+      "change": 0.9145184582583747,
+      "aa": 0.025732092500129672,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "r1 base",
+            "counters": {
+              "compiled_iseq_count": [
+                395,
+                395
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6649,
+                6649
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          },
+          {
+            "window": "r1 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                392,
+                392
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6592,
+                6592
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          },
+          {
+            "window": "r1 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                395,
+                395
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6649,
+                6649
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          },
+          {
+            "window": "r2 base",
+            "counters": {
+              "compiled_iseq_count": [
+                395,
+                395
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6649,
+                6649
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          },
+          {
+            "window": "r2 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                392,
+                392
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6592,
+                6592
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          },
+          {
+            "window": "r2 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                395,
+                395
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6649,
+                6649
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          },
+          {
+            "window": "r3 base",
+            "counters": {
+              "compiled_iseq_count": [
+                395,
+                395
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6649,
+                6649
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          },
+          {
+            "window": "r3 candidate",
+            "counters": {
+              "compiled_iseq_count": [
+                392,
+                392
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6592,
+                6592
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          },
+          {
+            "window": "r3 base2",
+            "counters": {
+              "compiled_iseq_count": [
+                395,
+                395
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6649,
+                6649
+              ],
+              "invalidation_count": [
+                84,
+                84
+              ]
+            }
+          }
+        ]
+      },
+      "rounds": {
+        "base": [
+          361600.0,
+          354903.0,
+          333257.0
+        ],
+        "candidate": [
+          701135.0,
+          701313.0,
+          697221.0
+        ],
+        "base2": [
+          358273.0,
+          314842.0,
+          371026.0
+        ]
+      }
+    }
+  },
+  "wall": {}
+}

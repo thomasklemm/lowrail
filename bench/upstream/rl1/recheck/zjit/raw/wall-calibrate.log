@@ -1,0 +1,6 @@
+-- create_table(:rl1_items, {force: true})
+   -> 0.0063s
+calibrate Result#map_rows (1 row, 13 cols)	2.5162674999998914e-06
+calibrate Result#map_rows (20 rows, 13 cols)	8.816089000000193e-06
+calibrate Rl1Item.limit(20).to_a (SQLite)	6.7376828e-05
+calibrate _load_from_sql (last column aliased)	1.1035955500000138e-05

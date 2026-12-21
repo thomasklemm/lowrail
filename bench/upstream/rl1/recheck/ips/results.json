@@ -1,0 +1,141 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/rl1/recheck/wall.rb",
+  "at": "2026-12-21T13:26:38Z",
+  "n": 2000,
+  "warmup": 2000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/workspace/repo/.amp/in/orb-backup/pin/bin/ruby",
+      "tree": "/home/user/workspace/repo/.amp/in/orb-backup/base",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "4f118f79db9dd935c3bb722abc7a4356b4591e85",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/user/workspace/repo/.amp/in/orb-backup/pin/bin/ruby",
+      "tree": "/home/user/workspace/repo/.amp/in/orb-backup/head",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": "79561d7786bf7b7583ce22eaf750c1fd6e7ccfb8",
+      "dirty": false
+    }
+  },
+  "objects": {},
+  "instructions": {},
+  "ips": {
+    "Result#map_rows (1 row, 13 cols)": {
+      "base": 169749.5,
+      "base1": 170438.0,
+      "base2": 169061.0,
+      "candidate": 238054.0,
+      "change": 0.4023841012786489,
+      "aa": 0.00811195320162946,
+      "claim": true,
+      "rounds": {
+        "base": [
+          170438.0,
+          168590.0,
+          169976.0
+        ],
+        "candidate": [
+          238054.0,
+          234547.0,
+          237208.0
+        ],
+        "base2": [
+          164820.0,
+          156780.0,
+          169061.0
+        ]
+      }
+    },
+    "Result#map_rows (20 rows, 13 cols)": {
+      "base": 24104.0,
+      "base1": 24069.0,
+      "base2": 24139.0,
+      "candidate": 25759.0,
+      "change": 0.06866080318619305,
+      "aa": 0.0029040823099900433,
+      "claim": true,
+      "rounds": {
+        "base": [
+          23595.0,
+          24069.0,
+          23892.0
+        ],
+        "candidate": [
+          24889.0,
+          24953.0,
+          25759.0
+        ],
+        "base2": [
+          24105.0,
+          23870.0,
+          24139.0
+        ]
+      }
+    },
+    "Rl1Item.limit(20).to_a (SQLite)": {
+      "base": 5747.5,
+      "base1": 5812.0,
+      "base2": 5683.0,
+      "candidate": 5974.0,
+      "change": 0.03940843845150055,
+      "aa": 0.022444541104828186,
+      "claim": true,
+      "rounds": {
+        "base": [
+          5653.0,
+          5453.0,
+          5812.0
+        ],
+        "candidate": [
+          5795.0,
+          5761.0,
+          5974.0
+        ],
+        "base2": [
+          5486.0,
+          5674.0,
+          5683.0
+        ]
+      }
+    },
+    "_load_from_sql (last column aliased)": {
+      "base": 97601.5,
+      "base1": 97220.0,
+      "base2": 97983.0,
+      "candidate": 94130.0,
+      "change": -0.03556810090008866,
+      "aa": 0.007817502804772468,
+      "claim": true,
+      "rounds": {
+        "base": [
+          97220.0,
+          96596.0,
+          96906.0
+        ],
+        "candidate": [
+          93605.0,
+          92825.0,
+          94130.0
+        ],
+        "base2": [
+          95164.0,
+          95056.0,
+          97983.0
+        ]
+      }
+    }
+  },
+  "wall": {}
+}

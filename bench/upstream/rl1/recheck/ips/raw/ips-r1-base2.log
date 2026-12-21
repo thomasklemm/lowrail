@@ -1,0 +1,13 @@
+-- create_table(:rl1_items, {force: true})
+   -> 0.0066s
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+Warming up --------------------------------------
+    Result#map_rows (1 row, 13 cols)    13.962k i/100ms
+  Result#map_rows (20 rows, 13 cols)     2.302k i/100ms
+     Rl1Item.limit(20).to_a (SQLite)   513.000 i/100ms
+_load_from_sql (last column aliased)     9.662k i/100ms
+Calculating -------------------------------------
+    Result#map_rows (1 row, 13 cols)    164.820k (± 7.0%) i/s    (6.07 μs/i) -    335.088k in   2.033055s
+  Result#map_rows (20 rows, 13 cols)     24.105k (± 2.8%) i/s   (41.49 μs/i) -     48.342k in   2.005513s
+     Rl1Item.limit(20).to_a (SQLite)      5.486k (± 6.4%) i/s  (182.28 μs/i) -     11.286k in   2.057243s
+_load_from_sql (last column aliased)     95.164k (± 4.7%) i/s   (10.51 μs/i) -    193.240k in   2.030594s
