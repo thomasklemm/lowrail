@@ -138,12 +138,12 @@ allocation census is rewritten by this correction.
 
 | Published evidence / documentation | Instruction measurements exposed to the old unchecked path |
 |---|---|
-| [bench-results.json](bench-results.json), [bench-cli-results.json](bench-cli-results.json) | Blog and Campfire base-cost/archived-runtime/named/stacked/request-budget comparisons, including retained rejections |
-| [yjit-results.json](yjit-results.json) | Interpreter controls and all diagnostic YJIT request/guard instruction cohorts; prior JIT/heap/A/A failures still apply |
+| [bench-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bench-results.json), [bench-cli-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bench-cli-results.json) | Blog and Campfire base-cost/archived-runtime/named/stacked/request-budget comparisons, including retained rejections |
+| [yjit-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/yjit-results.json) | Interpreter controls and all diagnostic YJIT request/guard instruction cohorts; prior JIT/heap/A/A failures still apply |
 | [layer-ceiling-results.json](passes/layer-ceiling-results.json), [layer study](passes/layer-ceiling.md) | L0–L3, ordered ablation and L2_events interpreter request counts |
 | [endpoint.md](passes/endpoint.md), [endpoint-sections.json](passes/endpoint-sections.json) | Endpoint deficit/composition/quarantine request counts and caller-side section instruction budgets |
-| [speculation-ceilings.json](passes/speculation-ceilings.json), [speculation-evidence.json](passes/speculation-evidence.json), [speculation.md](passes/speculation.md) | Guard-elision request ceilings, K comparisons and interpreter/YJIT guard micros |
-| [allocations-micros.json](passes/allocations-micros.json) | Conditional form/props/FrozenRecord/DOM instruction micros, not the separate allocation census |
+| [speculation-ceilings.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/speculation-ceilings.json), [speculation-evidence.json](passes/speculation-evidence.json), [speculation.md](passes/speculation.md) | Guard-elision request ceilings, K comparisons and interpreter/YJIT guard micros |
+| [allocations-micros.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/allocations-micros.json) | Conditional form/props/FrozenRecord/DOM instruction micros, not the separate allocation census |
 | [importmap.md](passes/importmap.md), [campfire-fragments.md](passes/campfire-fragments.md) | Their Callgrind instruction comparisons/budgets; native timing and census-only observations are not brk-worker measurements |
 
 The confirmed **new**, initial hotspot index attempt is rejected for this
@@ -260,7 +260,7 @@ The guard driver also gets the shared heap-only tool preflight and a scan of
 every worker's combined stderr/stdout for either brk warning; the request
 driver retains its real-app preflight and per-worker refusal gate.
 
-The [numeric export](bench-brk512-results.json) retains all six samples per
+The [numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bench-brk512-results.json) retains all six samples per
 arm, both metric/control summaries, JIT observations, source/runtime/tool
 fingerprints, preflight and worker-log hashes, and the restricted orchestration
 sources. Raw Callgrind/heap logs and authentication remain private. CIs below
@@ -783,7 +783,7 @@ refusals (11 call certificates, 10 method certificates, one regexp timeout);
 there is no exercised URI-join or digest operation to price on Campfire.
 Sanitized scalar samples, unit counts, controls, runtime/harness fingerprints
 and accepted/rejected verdicts are retained in
-[`bench-cli-results.json`](bench-cli-results.json), under `genuine_budgets`.
+[`bench-cli-results.json`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bench-cli-results.json), under `genuine_budgets`.
 
 #### Stacked CLI validation
 
@@ -822,7 +822,7 @@ integer-valued budget A/A is **rejected**, preserving its raw input; so is an
 optional build mislabeled as the default reference. Wrong JIT, metric, model,
 request context and stale budget fingerprints are also rejected by tests.
 Retained estimates, controls, heap bounds, per-model counts and round samples:
-[`bench-cli-results.json` → `stacked`](bench-cli-results.json).
+[`bench-cli-results.json` → `stacked`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bench-cli-results.json).
 
 That earlier AR batch preceded the runtime registry. Real-registry Starter
 `+inertia/config_bind` activation and its genuine budget are now validated
@@ -935,7 +935,7 @@ Comment hits/request remain explicitly unmodeled. Its A/A is **rejected**:
 +3.714% [−4.171, +17.045], outside ±2%. The diagnostic −0.258 µs/hit × 3 =
 −0.774 µs/request is therefore **not an accepted effect estimate**. No control
 was retried. Sanitized reports, exact comparisons, coverage and the failed
-micro are in [bench-cli-results.json](bench-cli-results.json).
+micro are in [bench-cli-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bench-cli-results.json).
 
 After pulling the shared archived-runtime seam, a current-runtime named
 `ar_instantiate` CLI run passes both instruction A/A and heap controls:
@@ -1322,7 +1322,7 @@ exactly 611/306/246/99/100 eden pages, without widening the one-page slot
 gate. A/A passes: total **+0.064310% [−0.050859,+0.205778]**, excluded
 **−0.044404% [−0.123620,+0.146327]**. Strict heap, brk and native
 idle-companion/symmetry controls pass. Fixture, canonical artifact, runtime
-and harness pins are unchanged at completion. The [numeric export](bench-yjit-v3.json)
+and harness pins are unchanged at completion. The [numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bench-yjit-v3.json)
 retains complete worker warmup/rehearsal histories, every window's
 counters/pages/timestamps and preceding gaps, source/tool pins and native
 diagnostic summaries. Three of 144 windows fail the unchanged compilation gate:
@@ -1616,7 +1616,7 @@ not an operation. Exact-signature observer warmup fixes the shared regression
 without relaxing the gate. Thus **warmup must exercise the measurement helpers,
 not only application requests**. Original rejections, intermediate controls,
 counter histories and raw per-window Ir are retained in
-[yjit-results.json](yjit-results.json).
+[yjit-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/yjit-results.json).
 
 ### Matched interpreter / YJIT request study
 
@@ -1707,7 +1707,7 @@ allocation counts into cycles would invent one. Sanitized evidence retains
 all eight request trials (including failures), per-window Ir/GC/allocation
 endpoints and five-pool capacities, warmup histories, runtime/build/harness
 fingerprints, idle-branch probes and the accepted guard comparisons in
-[yjit-results.json](yjit-results.json). No runtime or lowering change is part
+[yjit-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/yjit-results.json). No runtime or lowering change is part
 of this study.
 
 ### Controlled instruction results (2026-10-20)
@@ -1721,7 +1721,7 @@ module, but it is never loaded in these statistics-disabled workers. Other
 baseline runtime files match the before commit. AR helpers are frozen before
 the concurrent upstream shadow/epoch changes; these are not measurements of
 that later AR runtime. Full runtime digests, estimates and diagnostic endpoints
-are in [bench-results.json](bench-results.json).
+are in [bench-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bench-results.json).
 
 Corpus: real-blog `/articles` from Roundhouse
 [bb90df2](https://github.com/rubys/roundhouse/commit/bb90df2514f80817f98d89848dd0a6baa8df20a9),

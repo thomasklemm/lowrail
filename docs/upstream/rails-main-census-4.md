@@ -328,7 +328,7 @@ So YJIT allocates two extra objects per `Class#new` when `initialize` has option
   10 and 11, which do not touch adapter code; branch 8 ran the PostgreSQL suite.
 * Candidates 8, 9 and 10 were also measured together (`new3`): median −21.3 / −20.5 per workload, 81 / 83 of 97
   moved, about the sum of the three, so they do not overlap. Candidate 11 was measured alone.
-* Receipts: [data/rails-main-census-4/receipts.tar.gz](data/rails-main-census-4/receipts.tar.gz) holds the ranking
+* Receipts: [data/rails-main-census-4/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-4/receipts.tar.gz) holds the ranking
   TSVs, every compare output, and every run's JSON trimmed to the top 200 sites per workload. Full receipts stay under
   `.lowrail/private/rails-main-census-4/`.
 

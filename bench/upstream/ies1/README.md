@@ -22,7 +22,7 @@ Rails main `a3781b6721e5994fb1cb74ddfc94a137a07688c0`, production census blog, S
 | Local cache, Action Text, Turbo, async tracker | 5 | 5 |
 | Total | 67 | 79 |
 
-Of those, executor callbacks account for six at run and seven at completion in each configuration. The wrapper's own active check uses `key?`. At `:fatal`, GET article edit has 45 reads, GET articles 75, PATCH article.json 102. [Archive](raw.tar.xz): `fatal.tsv` and `generated.tsv` group rows by workload, batch and total; detail columns are reads per operation, file, line, caller, key class, hit/miss, parent and executor phase.
+Of those, executor callbacks account for six at run and seven at completion in each configuration. The wrapper's own active check uses `key?`. At `:fatal`, GET article edit has 45 reads, GET articles 75, PATCH article.json 102. [Archive](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/ies1/raw.tar.xz): `fatal.tsv` and `generated.tsv` group rows by workload, batch and total; detail columns are reads per operation, file, line, caller, key class, hit/miss, parent and executor phase.
 
 ## Price of 13 reads minus the control, divided by 13
 

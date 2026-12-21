@@ -66,7 +66,7 @@ that every class shares, and 95â€“97% of the invalidated patch points did not ne
 * Per-call costs: a microbenchmark that calls one method in a `while` loop 20,000 times, under Callgrind client
   requests, ZJIT with `--zjit-call-threshold=2`, minus the empty loop.
 * Receipts (stats and call-count JSONs, Callgrind totals, microbenchmark script):
-  [`data/zjit-cfunc-paths/receipts.tar.gz`](data/zjit-cfunc-paths/receipts.tar.gz). Callgrind dumps stay on the orb.
+  [`data/zjit-cfunc-paths/receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-cfunc-paths/receipts.tar.gz). Callgrind dumps stay on the orb.
 
 ## The five candidates
 
@@ -344,7 +344,7 @@ end
 
 ### What changes, and what blocks
 
-[`obs.rb`](data/zjit-cfunc-paths/dup-in-ruby.tar.gz) prints 33 observations. Master gives the same output in the
+[`obs.rb`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-cfunc-paths/dup-in-ruby.tar.gz) prints 33 observations. Master gives the same output in the
 interpreter, under YJIT and under ZJIT. R gives the same output in all three modes (Ruby version active), and R in
 the interpreter without `Z7_DUP_RUBY` matches master. Differences from master:
 
@@ -594,7 +594,7 @@ The gdb trace for `r3.rb` (`g3.gdb`) shows the chain: `rb_mod_append_features` â
 ### How broad it is in Rails apps
 
 To measure this, I built a measurement-only patch on R + #19583 and on master (not for upstream; `patch/narrow.patch` in the
-[receipts](data/zjit-cfunc-paths/include-invalidation.tar.gz), with the repro scripts, gdb script, stats JSON,
+[receipts](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-cfunc-paths/include-invalidation.tar.gz), with the repro scripts, gdb script, stats JSON,
 invalidation logs and Callgrind totals):
 
 * CRuby records the class or module whose lookups the change can affect. That is the includer, the class that got

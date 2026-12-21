@@ -10,7 +10,7 @@ second-chance bit for alternating caller classes; the candidate, queue item PCC1
   method, an `attr_reader` (alias) and an alias of `Hash#[]` in a Hash subclass (OO1's `_get`), each public and
   protected. Ir per call = (Ir at 40,000 − Ir at 20,000 calls) / 40,000 minus the empty loop.
   [ir.txt](ir.txt) master, [pir.txt](pir.txt) proto, [p2ir.txt](p2ir.txt) proto2, raw totals. Function attribution per call:
-  [attribution.txt](attribution.txt) ([diff.sh](diff.sh) over [callgrind-dumps.tar.xz](callgrind-dumps.tar.xz)).
+  [attribution.txt](attribution.txt) ([diff.sh](diff.sh) over [callgrind-dumps.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/interp/callgrind-dumps.tar.xz)).
 * [micro2.rb](micro2.rb) / [jit.sh](jit.sh): one send per call of a small method called N times, so YJIT and ZJIT
   compile it (default thresholds). Ir per call above an empty method call. [jit2.tsv](jit2.tsv) master, proto and
   proto2 in all three modes; [alt.tsv](alt.tsv) the slowest inputs (two or three allowed caller classes alternating

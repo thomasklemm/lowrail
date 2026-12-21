@@ -18,7 +18,7 @@ in `ensure` while the two readers can still be in `read`. Those errors follow th
 
 Ruby 4.0.10 throughout. Each trial starts a fresh process. Counts are timeouts / attempts, not estimates
 of the suite failure rate. The repeat driver stops at the third failure. Jobs report observations and can finish
-green with timed-out children. The [archive](raw.tar.gz) contains the drivers, workflow snapshots by scratch SHA,
+green with timed-out children. The [archive](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/drv7/raw.tar.gz) contains the drivers, workflow snapshots by scratch SHA,
 upstream failure excerpts and trial logs. The scratch commits changed no upstream test or extension source.
 
 | Environment | Original | Controls |

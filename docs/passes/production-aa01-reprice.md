@@ -89,7 +89,7 @@ auto-restarts hit the existing-output refusal before any counter work until
 the service was stopped. Exactly 18 worker certificates / 72 dumps exist;
 these launcher refusals are not hidden measurement retries. Slot 1 is released.
 
-[Complete export](production-aa01-reprice-results.json) includes samples,
+[Complete export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/production-aa01-reprice-results.json) includes samples,
 summaries, source/worker pins, both correctness reports and the exact driver.
 Private raw archive SHA-256:
 `ca6b2d030ded1464717db310e0ff8dc8155dc719c8d6a110b1c32f40ba95d5e2`.

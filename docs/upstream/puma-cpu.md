@@ -153,7 +153,7 @@ than a syscall count. Neither is a candidate built here.
 
 ## Measurements and admission limits
 
-The [receipt](../../bench/upstream/puma_cpu/results.json) retains per-window
+The [receipt](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/puma_cpu/results.json) retains per-window
 request denominators, CPU, instructions, allocations, GC counts, actual heap
 capacities, JIT deltas, client pacing diagnostics and raw-file fingerprints.
 Private raw profiles, logs and corpus state stay in `.lowrail/private/puma-cpu/`.

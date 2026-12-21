@@ -59,7 +59,7 @@ k0kubun's `zjit-headline8` or an open PR. New this round:
 | wall | `rNN-MODE-{a,b}` | `script/census run --wall`, [wall_all.sh](../../bench/upstream/census14z/wall_all.sh): 4 lanes pinned to CPUs 2, 6, 10, 14 (every other physical core; siblings and the cores between idle), PostgreSQL and Redis on CPUs 0–1, apps one after another per lane; per round 6 fresh processes, interpreter, YJIT and ZJIT twice each (the twins are the A/A), order I Y Z Z Y I / Z Y I I Y Z; 30 warm and 20 timed windows of about 0.5 s (5 cycles CASA and Hackatime, 10 Writebook, 25 the others); GC on, fixed heap; 6 rounds, CASA 4 |
 
 The orb is an a1.xxlarge: **Intel(R) Xeon(R) Processor @ 2.60GHz**, 16 vCPUs as 8 cores × 2 threads, 54 MiB L3
-(`lscpu`, [machine-start.txt](../../bench/upstream/census14z/data/wall-raw.tar.xz)).
+(`lscpu`, [machine-start.txt](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/census14z/data/wall-raw.tar.xz)).
 
 ## ZJIT stats
 
@@ -135,7 +135,7 @@ ZJIT/YJIT with rejected windows included: blog +7.5%, hackatime +5.2%, pingcrm +
   row averages every window and is not gated. Writebook's YJIT keeps 40 of 200 windows (its 6th round has a YJIT
   process with none and drops out). The JIT-flat gate otherwise rejected little (PingCRM, react-starter-kit,
   Redprints ≤ 16 of 240).
-* **Rejected cohort `wall-v1`** (kept in [wall-raw.tar.xz](../../bench/upstream/census14z/data/wall-raw.tar.xz)): the
+* **Rejected cohort `wall-v1`** (kept in [wall-raw.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/census14z/data/wall-raw.tar.xz)): the
   first cohort ran 7 lanes on CPUs 2–14 with windows of 5 cycles (about 80 ms on the small apps). Window-to-window
   spread was ±20–50% and react-starter-kit's YJIT A/A was −13.3% [−22.1, −4.5], so it was stopped after 2–8 rounds
   and replaced by the 4-lane, 0.5 s-window cohort above. Its ratios point the same way (+5% to +20%).
@@ -143,7 +143,7 @@ ZJIT/YJIT with rejected windows included: blog +7.5%, hackatime +5.2%, pingcrm +
 ## Where ZJIT does worse on Rails main
 
 Sampled traces (1 in 20, whole process, both runs), Rails sites reached in all 7 apps, ranked by samples
-([traces.tsv](../../bench/upstream/census14z/data/stats.tar.xz)). Owner is where the fix lives; "h8" means the
+([traces.tsv](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/census14z/data/stats.tar.xz)). Owner is where the fix lives; "h8" means the
 commit is in `zjit-headline8`.
 
 | # | Rails site (main 439aad5ac9) | ZJIT reason | samples a / b | YJIT | owner |
@@ -254,7 +254,7 @@ object per query; not a candidate.
 * **GSM1 in a micro:** a method with `super` called on two subclasses, directly and through `super`, reached
   through a polymorphic `cast` site, takes `send_fallback_super_polymorphic`, not the app's repeated exit. Recorded
   with its sites and owner, not reproduced.
-* **Upstream survey, 2026-11-30** ([survey.tar.xz](../../bench/upstream/census14z/data/survey.tar.xz)): 69 open
+* **Upstream survey, 2026-11-30** ([survey.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/census14z/data/survey.tar.xz)): 69 open
   ruby/ruby PRs with ZJIT in the title, 132 open Shopify/ruby issues, 590 k0kubun `zjit*` branches with their
   3,287 commit titles on master and headline8's 102 commits. Open ZJIT correctness issue seen there, not ours:
   Shopify/ruby#1133 (zsuper with keyword parameters into a `(...)` method passes the wrong arguments).

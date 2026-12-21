@@ -37,8 +37,8 @@ lobsters). This pass reuses its harness and counters and adds shipit.
   claimed. The counters are deterministic: parent reproduces the morning's railsbench and lobsters counters to the unit
   (e.g. dynamic sends 1,083,890 vs 1,083,892, `invokeblock_polymorphic_miss` 215,912 both).
 
-Data: raw JSON in [evening/raw](../../bench/upstream/zjit-stats/evening/raw), sites in
-[evening/sites](../../bench/upstream/zjit-stats/evening/sites), full table [rank-evening.txt](../../bench/upstream/zjit-stats/evening/rank-evening.txt),
+Data: raw JSON in [evening/raw](https://github.com/thomasklemm/lowrail-data/tree/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit-stats/evening/raw), sites in
+[evening/sites](https://github.com/thomasklemm/lowrail-data/tree/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit-stats/evening/sites), full table [rank-evening.txt](../../bench/upstream/zjit-stats/evening/rank-evening.txt),
 diffs [railsbench](../../bench/upstream/zjit-stats/evening/diff-railsbench.txt),
 [lobsters](../../bench/upstream/zjit-stats/evening/diff-lobsters.txt),
 [shipit](../../bench/upstream/zjit-stats/evening/diff-shipit.txt).
@@ -158,7 +158,7 @@ call is direct on new (40,000 → 0).
 * `patchpoint_stable_constant_names` (shipit only, `StableConstantNames(Base)` in `ConnectionHandling#connection_specification_name`):
   k0kubun's ruby/ruby#19617 (open, approved by XrXr), whose body shows shipit's 35,747 such exits going to 0 after the
   `require "useragent"` invalidation. `--zjit-max-versions=16` on new does not remove them (39,601,
-  [raw](../../bench/upstream/zjit-stats/evening/raw/shipit-new-mv16.json.gz)); #19617's effect on current master was not rebuilt here.
+  [raw](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit-stats/evening/raw/shipit-new-mv16.json.gz)); #19617's effect on current master was not rebuilt here.
 * `send_polymorphic_fallback`: lead 3 (our ZL3, held at a design question on Shopify/ruby#776).
 * `send_megamorphic`: Shopify/ruby#1120 (design, unassigned) and #1039 rows 24–27.
 * `send_block_arg_not_nil`: #1039 row 7 (k0kubun) for `&block`; our ruby/ruby#19912 for `&:sym` (open, no maintainer

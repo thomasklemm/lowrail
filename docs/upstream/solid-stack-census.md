@@ -49,7 +49,7 @@ measured. This round measures them, per operation, on Rails main.
   instruction sampler (40 ops). [`run.sh`](../../bench/upstream/solid_stack/run.sh) runs one label,
   [`round.sh`](../../bench/upstream/solid_stack/round.sh) four in parallel (release A/A, main A/A),
   [`report.rb`](../../bench/upstream/solid_stack/report.rb) tabulates.
-* **Raw data:** [`raw/census-r1-sqlite-r2-pg.tar.gz`](../../bench/upstream/solid_stack/raw) (every label's JSON
+* **Raw data:** [`raw/census-r1-sqlite-r2-pg.tar.gz`](https://github.com/thomasklemm/lowrail-data/tree/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/solid_stack/raw) (every label's JSON
   and Valgrind log) and `raw/probes-p1-p2.tar.gz` (the SCB1 and SSQ1 probes).
 
 ## Per operation
@@ -179,7 +179,7 @@ without `--zjit`; `commands.sh` shows every wall worker ran with `--zjit`.
 `ef534cc9414375d5c97339a4c05bb8f3c50fe81a` against `40dd29ffdc4ff76f27f0bbef1de1606fdd21cfee` in
 `T-01a21eb4-4fce-7727-bded-abfba4ffb64e`. Both Thermos rubrics were applied directly in this thread, without
 delegation, as requested. Evidence, probes, commands, locks and complete raw runs are in
-[`scb1-thermos-sol-20261127.tar.gz`](../../bench/upstream/solid_stack/raw/scb1-thermos-sol-20261127.tar.gz).
+[`scb1-thermos-sol-20261127.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/solid_stack/raw/scb1-thermos-sol-20261127.tar.gz).
 No fork push or upstream post was made. This is not the independent Astra approval.
 
 **Must fix before opening, smallest fixes:**
@@ -342,7 +342,7 @@ review, all eight exactness items, Rails 7.2–main and PR 91/96 combination sui
 claimed rerun. Additionally reran both sides of the original ten-step differential and eight-case state probe on
 SQLite and PostgreSQL at the new head: all four base/head comparisons are byte-identical. L0 and the shared-helper
 check stand. Fresh logs, the messages/tree/parent comparison and commands are kept in
-[`scb1-confirm-155a2fbe-20261127.tar.gz`](../../bench/upstream/solid_stack/raw/scb1-confirm-155a2fbe-20261127.tar.gz).
+[`scb1-confirm-155a2fbe-20261127.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/solid_stack/raw/scb1-confirm-155a2fbe-20261127.tar.gz).
 Review orb: `T-01a21eb4-4fce-7727-bded-abfba4ffb64e`. No fork push or upstream post.
 
 ### SCB1 final confirm: thermos-sol, 2026-11-27
@@ -371,7 +371,7 @@ Read the coordinator's launch result for [the runner](https://ampcode.com/thread
 
 Re-audited prior body numbers and the retained worst inputs; zero channels remains +5.11% **instructions**, not a
 wall-time loss. Fresh logs, independent audit and reproduction notes are in
-[`scb1-confirm-2cb18420-20261127.tar.gz`](../../bench/upstream/solid_stack/raw/scb1-confirm-2cb18420-20261127.tar.gz).
+[`scb1-confirm-2cb18420-20261127.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/solid_stack/raw/scb1-confirm-2cb18420-20261127.tar.gz).
 Historical pass heads are preserved rather than relabelled. Review orb: `T-01a21eb4-4fce-7727-bded-abfba4ffb64e`.
 No fork push or upstream post. This approval fills the detailed pass only, not the required adversarial Astra pass.
 
@@ -382,7 +382,7 @@ No fork push or upstream post. This approval fills the detailed pass only, not t
 Current upstream main still equals that parent. Review orb `T-01a21f04-5bbf-7387-a46e-465a02dd0598`;
 performed directly, without delegation. No fork push or upstream post. Reproduction scripts, exact locks,
 commands, fresh logs and raw instruction windows are retained in
-[`scb1-astra-20261127.tar.gz`](../../bench/upstream/solid_stack/raw/scb1-astra-20261127.tar.gz).
+[`scb1-astra-20261127.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/solid_stack/raw/scb1-astra-20261127.tar.gz).
 
 **Fresh differential and suites.** All runtime runs here used Ruby 4.0.10 `a704b7cd95`.
 

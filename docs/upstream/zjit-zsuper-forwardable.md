@@ -172,4 +172,4 @@ the insert script is a model, not a Discourse/CASA test. The pass covers the two
 branches or a future Ruby head.
 
 Raw logs, HIR/stats, source diffs, all probe sources, per-mode outcomes and reproduction commands are retained in
-[`zsuper-forwardable-astra-2026-11-25.tar.gz`](../../bench/upstream/ruby-differential/evidence/zsuper-forwardable-astra-2026-11-25.tar.gz).
+[`zsuper-forwardable-astra-2026-11-25.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/ruby-differential/evidence/zsuper-forwardable-astra-2026-11-25.tar.gz).

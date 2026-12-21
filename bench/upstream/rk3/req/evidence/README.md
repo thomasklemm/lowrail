@@ -38,7 +38,7 @@ candidate alike. The YJIT cohort ran without it; its A/A passed.
 
 Two unchanged runs of the same workload differed by 1.0–1.6%, far above the 0.1% these runs usually show. Callgrind's
 per-function difference between the outlier and its pair ([`attribute.sh`](attribute.sh), dumps in
-[`callgrind-dumps.tar.xz`](callgrind-dumps.tar.xz), totals over the 20 measured requests):
+[`callgrind-dumps.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rk3/req/evidence/callgrind-dumps.tar.xz), totals over the 20 measured requests):
 
 * [`malloc-cohort1-103216-103308.txt`](malloc-cohort1-103216-103308.txt), blog GET article, none vs none:
   +1,625,300 Ir, of which `malloc_consolidate` +818,128, `_int_malloc` +440,063, `unlink_chunk` +272,571.

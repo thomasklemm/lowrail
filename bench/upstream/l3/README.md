@@ -44,12 +44,12 @@ Measured directly (interpreter Ir per call on a warm record, [cause](results/raw
     non-deterministically encrypted attribute on every call; the row read re-encrypts each time
     (`attributes_for_database` twice equal: main and fix true, row read false; `Marshal.dump(r) == Marshal.dump(r)`
     likewise). It also changes `accessed_fields`. Probe diff: 529 changed lines
-    ([gz](results/probe-rowread-diff.txt.gz)). Nor is it faster on a record that is dumped more than once, since it
+    ([gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/l3/results/probe-rowread-diff.txt.gz)). Nor is it faster on a record that is dumped more than once, since it
     serializes again on every call: at 30 columns `Marshal.dump` of a warm record is 427,955 Ir against main's
     362,232 and the fix's 306,514; only `find` then `Marshal.dump` is cheaper (989,072, fix 1,150,291), because it
     skips building the attributes ([raw](results/raw/shape/fixB-interp-w30.jsonl)).
   * Reading only `values_before_type_cast` from the row ([variant](results/variant-row-read-btc-only.diff)) still
-    changes `accessed_fields` after `attributes` (35 lines, [gz](results/probe-rowread-btc-only-diff.txt.gz)): main
+    changes `accessed_fields` after `attributes` (35 lines, [gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/l3/results/probe-rowread-btc-only-diff.txt.gz)): main
     builds every attribute, so `#attributes` reads each one, including those whose value is `nil`; without
     `materialize` those stay unread.
 
@@ -99,8 +99,8 @@ state, copy's `attributes_for_database`, cached association), a MessagePack roun
   through every sequence on each tree. 66 payload files per adapter.
 * SQLite and PostgreSQL 17. Time frozen with `travel_to`, ciphertext shown decrypted, object addresses masked.
 
-Result ([sha256](results/probe-sha256.txt), main's output [SQLite](results/probe-sqlite-main.txt.gz),
-[PG](results/probe-pg-main.txt.gz)): main, main2 and the fix print byte-identical output on both adapters (8,274 and
+Result ([sha256](results/probe-sha256.txt), main's output [SQLite](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/l3/results/probe-sqlite-main.txt.gz),
+[PG](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/l3/results/probe-pg-main.txt.gz)): main, main2 and the fix print byte-identical output on both adapters (8,274 and
 8,295 lines).
 
 Unrelated finding, same on main and the fix: records dumped by 8.1.4.1 in the **6.1 format** fail on main. A loaded

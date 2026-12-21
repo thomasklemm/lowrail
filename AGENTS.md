@@ -15,7 +15,9 @@ holds the rules for upstream work, and its first section lists what needs Thomas
 3. **Claims need evidence you ran.** Every measured number (allocations, instructions, time) in a body or record comes from a kept
    run with an A/A control
    (`script/upstream-bench`, `script/census`, [docs/bench.md](docs/bench.md)), on one Ruby pin per comparison.
-   Commit the raw data, or an archive of it, before reporting done. Allocation and instruction counts are not time.
+   Before reporting done, [scan and publish raw runs](docs/data.md) in `thomasklemm/lowrail-data` and commit their
+   paths, sizes, SHA-256s and data commit in `data.tsv` here. Keep summaries, scripts and required fixtures here.
+   Allocation and instruction counts are not time.
 4. **Exact means exact.** An upstream change behaves as before for every caller the contract covers: run the
    exactness checklist and a differential probe (DECISIONS, Review gates) before review.
 5. **Record what was not done and why**: held items, closed PRs and dropped candidates stay in the queue and the
@@ -31,7 +33,7 @@ holds the rules for upstream work, and its first section lists what needs Thomas
 ## Layout
 
 * `script/`: census, `pr-queue`, `ownership`, `upstream-bench`, `commit` and the other tools.
-* `bench/upstream/`: queue items and raw data per topic. `docs/upstream/`: census rounds, bets, leads, the ledger.
+* `bench/upstream/`: queue items and results per topic. `docs/upstream/`: census rounds, bets, leads, the ledger.
 * `rubydex-rails/`: Rails conventions for rubydex dead-code detection, prepared for its own gem
   ([design note](docs/rubydex-rails-addon.md)).
 * `gem/lowrail-profile.gemspec`: lowrail-profile, the allocation profiler for any Rails app

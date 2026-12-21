@@ -26,7 +26,7 @@ review.
   workloads) the median is +0.01% / −0.00% objects per workload (interpreter / YJIT), with 17 / 22 workloads moving
   ≤ −1. Chatwoot's A/A is `icw` / `icw2`: median +0.6 / +0.5 objects, 4 / 2 of 14 moving ≤ −1.
 * **Allocation counts only.** Per-call times below come from same-process micros, not from application latency.
-* **Receipts:** [data/inertia-chatwoot-census/receipts.tar.gz](data/inertia-chatwoot-census/receipts.tar.gz) holds
+* **Receipts:** [data/inertia-chatwoot-census/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/inertia-chatwoot-census/receipts.tar.gz) holds
   every run JSON and log for `ic`, `ic2`, `ip1` (IR-1), `ip2` (IR-2), `ih` (IR-3), `ie` (IR-4), `iall`, `icw`,
   `icw2`, `cwm` and `cwj` (R-1), plus the full Rails and inertia-rails rankings of `ic2`.
 

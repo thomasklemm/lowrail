@@ -38,7 +38,7 @@ gem implementations are not sampled unless explicitly selected. Rest,
 keyword-rest and block parameters remain untyped. This measures the existing
 observer's recovery, not the ceiling of a wider sampler or caller analysis.
 
-[Machine ledger](types-contracts-coverage.json): every recovered slot, ordinal
+[Machine ledger](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/types-contracts-coverage.json): every recovered slot, ordinal
 and name, type, sample histogram, provenance, cap, facts/output hashes, suite
 exit status, and counts of runtime methods outside the fixed universe.
 

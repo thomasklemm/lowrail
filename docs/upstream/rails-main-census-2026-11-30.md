@@ -64,7 +64,7 @@ Interpreter instructions per request, main against census 12's main
   blog `GET articles` (−6.2%) and pingcrm `GET dashboard` (−7.3%), with no GC in either window; their comparisons
   are not counted (the second run's +5.5% / +5.8% maxima against c12 are those two).
 * **Allocations** ([vs c12](data/rails-main-census-14/alloc-c12-main.txt), [A/A](data/rails-main-census-14/alloc-aa-main.txt),
-  [receipts](data/rails-main-census-14/alloc-receipts.tar.xz)): median −20.8 objects per request interpreted, −19.7
+  [receipts](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-14/alloc-receipts.tar.xz)): median −20.8 objects per request interpreted, −19.7
   under YJIT; 68 / 69 of 71 lower, 2 / 1 higher by about 5 objects (blog `POST comment`, hackatime `GET statusbar
   today`, both inside their own A/A). A/A median +0.0 in both modes; SQL unchanged except one casa workload whose
   statement digest changed with the same 11 queries (not attributed; #60058 and #60059 changed STI type conditions in this range). Net by class and
@@ -125,7 +125,7 @@ on 31 of 35 (`check.tsv`, first run as denominator). Neither is a measured savin
 on a rendered page before building. The original table below still measures total cost.
 
 Reranked the existing 71 interpreter workloads, including both noisy requests, with their original twins.
-[Full line reports, calibration and ownership](data/rails-main-census-14/budgets.tar.xz). Percent of whole-operation
+[Full line reports, calibration and ownership](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-14/budgets.tar.xz). Percent of whole-operation
 Ir, equally weighted, no reach multiplier. `positive` counts retained positive budgets. The [compact labels](data/rails-main-census-14/labels)
 drop lines below 20k Ir/op and methods below 5k: missing contributions stay out, so even a ceiling on retained work
 can undercount. `NA` means unknown. Don't add rows: scenarios can overlap. Rank **only like-for-like line ceilings**;
@@ -190,7 +190,7 @@ an independent whole-page check here. OO1 (#60075) and RF1 (#60072) have since m
 
 ACP1's simple query proxy **misses long queries**: .127% for CodeTriage's six-query job vs .444% measured
 (221 appends). Use the actual replay when available. Neither allocation proxy counts invocations directly.
-RF1 needs the [floor stacks](../../bench/upstream/request_floor/floor-runs.tar.xz); ordinary HTML workloads
+RF1 needs the [floor stacks](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/request_floor/floor-runs.tar.xz); ordinary HTML workloads
 cannot predict wildcard reach. The floor replay checks the conditional rule, not automatic detection of `Accept`.
 
 From the repo root, with `RAILS` a git checkout containing `439aad5ac9` and `OUT` an empty scratch directory:

@@ -519,7 +519,7 @@ price or direction claim:** total Δ +0.415777% [+0.364704, +0.733074],
 no-GC Δ +0.413692% [+0.364724, +0.448149]. A/A, pins, mode, brk and exact
 1200-hit mix pass, but heap failure invalidates the whole cohort. All 18
 workers / 72 dumps / 36 subtractions reconcile; no retry/exclusions. Its
-service/slot is released. [Complete INVALID export](fizzy-link-ir-invalid.json).
+service/slot is released. [Complete INVALID export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/fizzy-link-ir-invalid.json).
 
 **N=0/10 accepted scoped warm bench price, not a win:** total Ir
 **+0.403071% [+0.386235, +0.429585]**, GC-excluded Ir **+0.402000%

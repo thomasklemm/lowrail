@@ -1,8 +1,0 @@
--- create_table(:rl1_items, {force: true})
-   -> 0.0063s
-ruby 4.1.0dev (2026-12-20T20:43:59Z master 7bc5bc38c7) +ZJIT +PRISM [x86_64-linux]
-Warming up --------------------------------------
-Result#map_rows (1 row, 13 cols)    35.781k i/100ms
-Calculating -------------------------------------
-Result#map_rows (1 row, 13 cols)    361.600k (± 2.9%) i/s    (2.77 μs/i) -      1.109M in   3.067508s
-jit Result#map_rows (1 row, 13 cols)	compiled_iseq_count=395>395 failed_iseq_count=0>0 compiled_side_exit_count=6649>6649 invalidation_count=84>84

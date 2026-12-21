@@ -70,7 +70,7 @@ Selenium runs the apps' real `test:system` suites, separately from `test`.
 | Writebook / non-system | 310: 303 pass, 4 failure, 1 error, 2 skip | Identical, same 310 identities | 16,640 queries; 0 load differences / 0 unstable | Identical baseline failures, not support |
 | Writebook / browser | 3 pass | Identical, same 3 identities | 377 queries; 0 load differences / 0 unstable | No-op browser compatibility |
 
-The [JSON appendix](rails-8.2.json) retains every test identity/result, per-test
+The [JSON appendix](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/rails-8.2.json) retains every test identity/result, per-test
 SQL digests/counts, load snapshot fingerprints, differences and control results.
 No raw SQL, cookies, credentials, database rows or performance observations are exported.
 Raw logs and complete receipts remain private in `.lowrail/private/rails-8.2/`.
@@ -369,7 +369,7 @@ holder and added at the new one, **not necessarily as an API removal**.
 Whole-file hashes also cover inheritance, require order and generated bodies
 that static member names cannot resolve. No whitespace/comment normalization
 weakens the source certificates. The generated
-[JSON inventory](rails-8.2-drift.json) and [short table](rails-8.2-drift.md)
+[JSON inventory](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/rails-8.2-drift.json) and [short table](rails-8.2-drift.md)
 are separate from the app result appendix.
 
 ### Decision-bearing drift, by unit

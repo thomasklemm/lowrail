@@ -147,7 +147,7 @@ Command shape: fixed `RUBY_GC_HEAP_{0,1,2,3,4}_INIT_SLOTS=1000000,250000,100000,
 
 ## Retained evidence and limits
 
-Raw scripts, build/test/probe logs, installed-binary provenance, exact reviewed text snapshots, Callgrind profiles/logs and executable audits are in [thermos-sol-raw.tar.gz](thermos-sol-raw.tar.gz), SHA-256 `7ce7704b443f2de188bcdbff6977b340928c1bfb9d242687d9d3b2b207f9d985`. `summarize.py` ends **“All final differential assertions passed.”** The archive also keeps superseded/zero-test attempts, labeled above rather than counted as passes. Historical candidate binaries are not committed; their source revisions and hashes are recorded.
+Raw scripts, build/test/probe logs, installed-binary provenance, exact reviewed text snapshots, Callgrind profiles/logs and executable audits are in [thermos-sol-raw.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/ruby-differential/evidence/prism-eval-nul/thermos-sol-raw.tar.gz), SHA-256 `7ce7704b443f2de188bcdbff6977b340928c1bfb9d242687d9d3b2b207f9d985`. `summarize.py` ends **“All final differential assertions passed.”** The archive also keeps superseded/zero-test attempts, labeled above rather than counted as passes. Historical candidate binaries are not committed; their source revisions and hashes are recorded.
 
 Not run here: full Ruby test-all, sanitizers, arm64, hosted Ruby CI, newly built YJIT/ZJIT executables or a fresh wall-time cohort. The final targeted suites, btests, differential controls and GC stress are not a proof of all possible VM inputs. No Ruby fork push, upstream post or queue-item edit was made. Only this review and its raw evidence are delivered to Lowrail main.
 

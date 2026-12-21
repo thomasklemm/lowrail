@@ -75,7 +75,7 @@ leaves total dynamic sends at −2.5% / +19% / +1%.
   receiver resolves to the site's most common method entry.
 * Tools: [`script/zjit-poly-probe`](../../script/zjit-poly-probe), [`zjit_poly_rank.rb`](../../bench/upstream/zjit_poly_rank.rb),
   [`zjit_poly_mechanism.rb`](../../bench/upstream/zjit_poly_mechanism.rb). Reports, repros and counter dumps:
-  [`receipts.tar.gz`](data/zjit-polymorphism/receipts.tar.gz).
+  [`receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-polymorphism/receipts.tar.gz).
 * No Callgrind prototype: the data says the largest buckets are profile loss (1, 3) and method identity (2), not
   cache size, so a 2–4 entry guard chain would mostly measure the wrong thing. Offered in the issue instead.
 

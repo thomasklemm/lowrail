@@ -78,7 +78,7 @@ The default 12-arm matrix and a separate explicit-path 12-arm matrix use
 off/on-cold/on-warm, CI unset/1, ordinary/system suites, seed 41231 and actual
 worker 1. All **24 exits are zero**, with identical 21 ordinary or 2 system
 test identities/outcomes. Every unit, zero, refusal, branch count and naturally
-loaded model is retained in [test-certificate-render-results.json](test-certificate-render-results.json).
+loaded model is retained in [test-certificate-render-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/test-certificate-render-results.json).
 
 On-cold and on-warm counters agree in both CI modes unless noted:
 
@@ -233,7 +233,7 @@ Fresh default and explicit-path matrices run **serially, without concurrent gem
 checks**: all **24 exits are zero**, with the same exact 21 ordinary / 2 system
 identities/outcomes and every off/on-cold/on-warm H/F/D, refusal and token branch
 retained under `dispatch_followup` in
-[the results JSON](test-certificate-render-results.json). The H/F/D table above
+[the results JSON](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/test-certificate-render-results.json). The H/F/D table above
 is unchanged. All off counters and every deopt are zero. Protected generation,
 original tag, protected-fast and continuation branches remain **zero in every
 own-suite arm**: unchanged `test.rb` disables forgery protection. Synthetic

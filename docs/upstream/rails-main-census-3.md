@@ -27,7 +27,7 @@ These are object counts, not speed claims. No timing was measured and none is in
   ObjectSpace trace attributed by file:line and class. Score is the sum of per-app means over equal-weighted
   routes and modes. The ranking covers Rails, Rack and the Ruby-shipped default gems only.
 * Result: 1,246 ranked sites ([sites.tsv](data/rails-main-census-3/sites.tsv)). Raw receipts, the
-  A/A rerun and every patched rerun are in [receipts.tar.gz](data/rails-main-census-3/receipts.tar.gz).
+  A/A rerun and every patched rerun are in [receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-3/receipts.tar.gz).
 
 GC-enabled objects per request, median of three, base run:
 

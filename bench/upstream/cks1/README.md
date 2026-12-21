@@ -46,7 +46,7 @@ prepended `handle_options` (as OSC/ood_appkit does), a prepended `CookieJar#[]=`
 (marshal cookie read with `:hybrid`, which rewrites itself through `self[name] =`). For each case: return value of
 `public_send(:[]=)`, exception, the caller's Hash afterwards and whether it is the stored object, `@set_cookies`, the
 jar, upgraded names, the `set-cookie` header (encrypted values masked) and the value read back through a fresh
-signed or encrypted jar. Rows: [`probe-rows.tar.xz`](probe-rows.tar.xz), classified in
+signed or encrypted jar. Rows: [`probe-rows.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/cks1/probe-rows.tar.xz), classified in
 [`probe-summary.txt`](probe-summary.txt) by [`probe_classify.rb`](probe_classify.rb).
 
 Result: the plain, prepend_handle_options and prepend_writer passes each contain 340 rows; the serializer-upgrade pass
@@ -111,7 +111,7 @@ claim); ZJIT session −0.9% (A/A 0.15%), signed −0.8% (A/A 1.01%, no claim). 
 
 `script/census` (allocations, A/A `cks1-ab`/`cks1-ab2`, head `cks1-ah`) and `script/cpu-census` (A/A
 `cks1-cb`/`cks1-cb2`, head `cks1-ch`), 10 workloads, interpreter and YJIT, fixed heap, Ruby 4.0.10; labels archived in
-[`census/blog-labels.tar.xz`](census/blog-labels.tar.xz).
+[`census/blog-labels.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/cks1/census/blog-labels.tar.xz).
 
 * Instructions, interpreter ([cpu-detail](census/cpu-detail.txt)): PATCH article (redirect) +0.25% (A/A +0.53%),
   GET article −0.28% (A/A −0.08%), GET article edit −0.62% (A/A −0.13%), POST comment −0.19% (A/A −0.08%); median

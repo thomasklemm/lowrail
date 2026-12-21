@@ -569,7 +569,7 @@ identities with outcomes, per-layer counts and unstable/transient identity
 lists, the AR-epoch attribution control, per-round micro slopes, paired CIs,
 heap/A/A gates, full function/line attribution, refusal census and the constant
 matrix. It contains no app headers, SQL bodies or authentication fixtures.
-[speculation-ceilings.json](speculation-ceilings.json) adds sanitized request
+[speculation-ceilings.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/speculation-ceilings.json) adds sanitized request
 results, per-round instruction slopes, rejected/invalid attempts, manifest,
 runtime and harness fingerprints, completed-unit counts and the interpreter
 function/line attribution. Private raw response/heap/profiler dumps are not

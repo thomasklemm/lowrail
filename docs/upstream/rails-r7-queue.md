@@ -536,8 +536,8 @@ They are database drift, as in census 7.
 * Suites ran locally only (Ruby 4.0.7; Active Record on SQLite). No hosted CI ran on the fork branches.
 * The exactness checklist items were checked with the harnesses named above (`diff_c1.rb`–`diff_c5.rb`). None of
   the candidates has had a Sol or Astra review yet.
-* Receipts: [data/rails-r7-queue/receipts.tar.gz](data/rails-r7-queue/receipts.tar.gz) holds both rankings on `r7`,
+* Receipts: [data/rails-r7-queue/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-r7-queue/receipts.tar.gz) holds both rankings on `r7`,
   label metadata, the `compare` output, per-candidate site deltas with their A/A, the micro, every harness output
-  and the suite summaries. The second pass adds [cpu-receipts.tar.gz](data/rails-r7-queue/cpu-receipts.tar.gz):
+  and the suite summaries. The second pass adds [cpu-receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-r7-queue/cpu-receipts.tar.gz):
 every Callgrind output, `ns.tsv`, both tables, the R7-5 harness outputs and suite logs. Scripts:
 [bench/upstream/r7](../../bench/upstream/r7).

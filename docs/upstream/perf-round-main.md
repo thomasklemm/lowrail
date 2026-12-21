@@ -604,7 +604,7 @@ the extra exact-slot check fails again. Raw paired Ir changes / largest absolute
 Async base/control allocations also differ in this cohort. These are rejected diagnostics, not quiescent-ZJIT
 costs or native latency; they are not pooled with the interpreter observations.
 
-The [numeric export](../../bench/upstream/query_request/results.json) retains 27 final workers, every N=0/500
+The [numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/query_request/results.json) retains 27 final workers, every N=0/500
 window, pins, descriptive bootstrap intervals, heap checks, JIT controls, layout probes, client-dump hashes and
 the rejected attempts. The 4.0.9 aggregate was reconstructed from its nine raw workers and client dumps after
 the original driver exited before saving; no worker was rerun. Subsequent drivers retain results before raising

@@ -47,7 +47,7 @@ Scripts: [fixtures/corpus/ruby-master-round-3](../../fixtures/corpus/ruby-master
   main forces (rails-html-sanitizer 1.7.2, hence loofah 2.25.3 and nokogiri 1.19.7) and the `ruby` platform:
   nokogiri, sqlite3, herb, ffi and pg have no precompiled 4.1 builds, so master compiles them from source. The bumps
   below apply to every Ruby, so the three runs differ only in the interpreter. Lockfile diffs:
-  [`locks.tar.gz`](data/ruby-master-round-3/locks.tar.gz).
+  [`locks.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/ruby-master-round-3/locks.tar.gz).
 * **Runs.** [`run.sh`](../../fixtures/corpus/ruby-master-round-3/run.sh) runs `db:test:prepare`, then
   `rails test -v` (minitest) or `rspec` with JSON output (RSpec), seed 4242, without system or browser tests,
   `RUBYOPT=-W:deprecated`, 4 workers. Hackatime ran with 1 worker (below). PostgreSQL apps use a `r3_`-prefixed

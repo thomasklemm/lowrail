@@ -146,7 +146,7 @@ Leave out `--apps` to run every app, or pass `--rails OWNER/REPO@BRANCH` to meas
 | How we find and measure changes | [method.md](docs/upstream/method.md) |
 | Every upstream PR, with results | [contributions.md](docs/upstream/contributions.md) |
 | Candidates and their reviews | [pr-queue/items/](bench/upstream/pr-queue/items) |
-| Raw data behind a PR's numbers | `bench/upstream/<topic>/`, named in the candidate's `evidence:` |
+| Raw data behind a PR's numbers | [lowrail-data](https://github.com/thomasklemm/lowrail-data) at the paths in `evidence:` · [checksums](data.tsv) · [how to retrieve or add a run](docs/data.md) |
 | Rules for upstream work | [DECISIONS.md](docs/DECISIONS.md) |
 | Benchmark method | [body-numbers.md](docs/upstream/body-numbers.md), [bench.md](docs/bench.md) |
 

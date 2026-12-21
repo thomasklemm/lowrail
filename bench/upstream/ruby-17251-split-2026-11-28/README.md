@@ -200,7 +200,7 @@ equal under the interpreter. GC time and RSS directions are mixed; with two roun
 
 * [`report.txt`](report.txt): `report.rb` (all tables and pairs) and `suite.rb` (paired percentages), both regenerated
   byte for byte from the archive (`CENSUS_DIR=receipts/census ruby report.rb receipts`).
-* [`receipts.tar.gz`](receipts.tar.gz): every cell's JSON with per-GC records and log (`gcstep/`, `split/`), the
+* [`receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/ruby-17251-split-2026-11-28/receipts.tar.gz): every cell's JSON with per-GC records and log (`gcstep/`, `split/`), the
   census JSONs (`census/sp*`), the pilot, queue, build, setup and test logs, the four `default.c` variants and the
   build checksums.
 * Scripts: [`vs17251-split-2026-11-28/`](../../../fixtures/corpus/ruby-41-watch/gcstep/vs17251-split-2026-11-28/).

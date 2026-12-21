@@ -129,7 +129,7 @@ reports' data, not their Markdown), to propose there if dblock or sferik want it
 2026-11-29, `T-01a22631-74dc-7570-9aeb-54fb782fa174`. **Code accepted; text and calibration conclusions need
 correction.** No fork or upstream writes, live reruns, or delegated reviews. I left the candidate and original
 record unchanged so the builder can apply the wording below. This is not approval to open; the rebase still
-requires an exact-head confirmation. Evidence: [astra-hd4.tar.gz](astra-hd4.tar.gz), including scripts, fresh API
+requires an exact-head confirmation. Evidence: [astra-hd4.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/interpreter/astra-hd4.tar.gz), including scripts, fresh API
 responses, 12 Perf attempt log archives, 12 Perf Comment log archives, nine latest report artifacts, and outputs.
 
 ### Findings and exact replacements
@@ -241,7 +241,7 @@ does not promise that every slowdown fails, or claim the plant failed only in th
 delegation. Reviewed the exact remote head, its sole parent `f608fb16a98df6c99471e22b32e5a28bec4d7001`, and
 the revised item/record at Lowrail `7800500f617128294ea7d1cd08714f9c44777ba2`. **Implementation accepted;
 one body clause still needs narrowing.** The revised last paragraph, impact, title, commit message and CHANGELOG
-line are accepted unchanged. Evidence: [thermos-sol-HD4.tar.gz](thermos-sol-HD4.tar.gz), with scripts, primary
+line are accepted unchanged. Evidence: [thermos-sol-HD4.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/interpreter/thermos-sol-HD4.tar.gz), with scripts, primary
 API responses/logs/artifacts, exact reviewed text snapshots, released source and a complete pinned Git bundle.
 No fork/upstream writes, settings changes, live reruns or workflow dispatches were made.
 
@@ -380,7 +380,7 @@ Effective master rules still require no status checks. At the 12:40 UTC check, s
 12:24:23 UTC) was the latest public issue/PR and 666 returned 404: **666 is next expected, not reserved**.
 HD3 is merged, so the opening hold's merge prerequisite is satisfied. No new CI/benchmark run is claimed and
 no fork/upstream write occurred. `check.py` and the partial-report probe pass; evidence is retained with the
-HDC1 confirmation in [astra-rebase-confirm.tar.gz](../comment-settings/astra-rebase-confirm.tar.gz).
+HDC1 confirmation in [astra-rebase-confirm.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/comment-settings/astra-rebase-confirm.tar.gz).
 
 ## thermos-sol HD4 rebase confirmation: approve on fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22
 
@@ -399,14 +399,14 @@ sferik at 12:24:23 UTC; the combined issue/PR list ends at 665 and 666 returns 4
 at this read, not reserved.** HD3's merge prerequisite is satisfied; no additional wording changes are requested.
 
 `python3 check.py` and its offline bundled-history replay pass all patch/tree/metadata/text/number assertions.
-Shared evidence: [thermos-sol-rebase-confirmations.tar.gz](../comment-settings/thermos-sol-rebase-confirmations.tar.gz).
+Shared evidence: [thermos-sol-rebase-confirmations.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/comment-settings/thermos-sol-rebase-confirmations.tar.gz).
 This short confirmation carries forward the earlier implementation review and kept calibration; it claims no
 new live workflow or exact-head CI result. No fork push, settings change or upstream write was made.
 
 ## thermos-sol HD4 renumbering: changes on a8c0ce3b1b1bae0f067e8d91d682964a000a5eff
 
-2026-11-29, `T-01a22631-66d1-7451-818c-5ab703764ee5`: `python3 check.py` passes the exact delta against approved `fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22` (only CHANGELOG entry/link 666 to 667; parent, message, author/date, title/body/impact unchanged; valid signature, no trailers). **Changes solely for the number:** [sferik's PR 667](https://github.com/hashie/hashie/pull/667) took it at 12:53:01 UTC; at 12:54 UTC the latest combined number is 667 and 668 returns 404, so renumber the entry/link to 668 if still free and confirm the resulting head. PR 666 adds eight benchmarks and a competing CHANGELOG insertion, not workflow changes; it requires no wording change to the historical fork observations, but its merge would require conflict/calibration checks. Raw script/output and primary snapshots: [thermos-sol-HD4-667.tar.gz](thermos-sol-HD4-667.tar.gz). No new runtime/CI result or fork/upstream write is claimed.
+2026-11-29, `T-01a22631-66d1-7451-818c-5ab703764ee5`: `python3 check.py` passes the exact delta against approved `fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22` (only CHANGELOG entry/link 666 to 667; parent, message, author/date, title/body/impact unchanged; valid signature, no trailers). **Changes solely for the number:** [sferik's PR 667](https://github.com/hashie/hashie/pull/667) took it at 12:53:01 UTC; at 12:54 UTC the latest combined number is 667 and 668 returns 404, so renumber the entry/link to 668 if still free and confirm the resulting head. PR 666 adds eight benchmarks and a competing CHANGELOG insertion, not workflow changes; it requires no wording change to the historical fork observations, but its merge would require conflict/calibration checks. Raw script/output and primary snapshots: [thermos-sol-HD4-667.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/interpreter/thermos-sol-HD4-667.tar.gz). No new runtime/CI result or fork/upstream write is claimed.
 
 ## thermos-sol HD4: conditional approvals for 668, 669 and 670
 
-2026-11-29, `T-01a22631-66d1-7451-818c-5ab703764ee5`: `python3 check.py 668`, `669` and `670` all pass. **Approve** `9ce4e8752319ff495670d7e68292fbdfa396d852` for 668, `7c7b32379088180d5204e6180f465bc890136438` for 669, and `edf4426fb77ffe152846eab62d4fbd76a45fc9ea` for 670 **if and only if that head's number is the next free hashie/hashie issue/PR number at opening**. Fetched all three branches; each differs from approved `fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22` only in the CHANGELOG entry/link number. Sole parent `18fe7859f4481bfd9cc6ce7ba0f7d135dc2673d5`, full message, author/date and current title/body/impact at Lowrail `74627d63` are preserved; Thomas committer, GitHub-verified signatures, no trailers, clean whitespace. No text changes or new findings; this carries forward the implementation review, not a new runtime/CI claim or reservation of any number. Raw parameterized script, outputs, commit/diff/tree and API/text snapshots: [thermos-sol-HD4-number-options.tar.gz](thermos-sol-HD4-number-options.tar.gz). No fork/upstream writes or branch deletions by this reviewer.
+2026-11-29, `T-01a22631-66d1-7451-818c-5ab703764ee5`: `python3 check.py 668`, `669` and `670` all pass. **Approve** `9ce4e8752319ff495670d7e68292fbdfa396d852` for 668, `7c7b32379088180d5204e6180f465bc890136438` for 669, and `edf4426fb77ffe152846eab62d4fbd76a45fc9ea` for 670 **if and only if that head's number is the next free hashie/hashie issue/PR number at opening**. Fetched all three branches; each differs from approved `fae2b1bd8d142cd4a591ee72ebeea87e58f0cb22` only in the CHANGELOG entry/link number. Sole parent `18fe7859f4481bfd9cc6ce7ba0f7d135dc2673d5`, full message, author/date and current title/body/impact at Lowrail `74627d63` are preserved; Thomas committer, GitHub-verified signatures, no trailers, clean whitespace. No text changes or new findings; this carries forward the implementation review, not a new runtime/CI claim or reservation of any number. Raw parameterized script, outputs, commit/diff/tree and API/text snapshots: [thermos-sol-HD4-number-options.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/interpreter/thermos-sol-HD4-number-options.tar.gz). No fork/upstream writes or branch deletions by this reviewer.

@@ -524,7 +524,7 @@ written before counters started. The source-pinned brk512 build and real
 production allocation preflight pass.
 
 **Completed INVALID: the mandatory fixed-heap gate fails in both arms.**
-All 18 workers finished untouched. The [full diagnostic export](fizzy-link-ir-invalid.json)
+All 18 workers finished untouched. The [full diagnostic export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/fizzy-link-ir-invalid.json)
 retains every worker, source/tool/input pin, window, per-site ledger and raw
 dump digest; 72 independent self-cost sums match dump totals and windows,
 36 N0 subtractions reconcile, and a separate bootstrap reproduces every
@@ -690,7 +690,7 @@ Input/fixture hashes remain unchanged afterward; the detached tree is clean.
 The [complete numeric export](fizzy-link-ir-n10.json) retains the preregistered
 rule, all inputs/tool/native pins, actual caller source, every worker/window/
 site map, all raw dump/log digests and the independent reconciliation. The
-earlier [N=50 export](fizzy-link-ir-invalid.json) remains **INVALID diagnostic
+earlier [N=50 export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/fizzy-link-ir-invalid.json) remains **INVALID diagnostic
 data only**, not a price/direction claim or a sample pooled into this result.
 
 ## Why this specimen loses: offline attribution, not another cohort

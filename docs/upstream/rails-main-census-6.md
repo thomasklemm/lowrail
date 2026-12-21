@@ -242,7 +242,7 @@ behavior. Merged history of these files has no allocation work.
   control in `meta.json` passed); the PG copies were set up on the pin.
 * Local suites only (no hosted CI on the fork branch yet). Only the SQLite adapter suite was run for C6-1; the
   preloader is adapter-independent.
-* Receipts: [data/rails-main-census-6/receipts.tar.gz](data/rails-main-census-6/receipts.tar.gz) holds both rankings,
+* Receipts: [data/rails-main-census-6/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-6/receipts.tar.gz) holds both rankings,
   the label metadata, the A/A, merge-wave and candidate comparisons (`--detail`), the open-PR map, the micro, control
   and suite outputs.
 
@@ -311,5 +311,5 @@ main); RuboCop clean.
 > Across 17 open-source apps on Rails main, requests and jobs that preload allocate a median 11 fewer objects on top
 > of #59564.
 
-Receipts: [data/rails-main-census-6/receipts-addendum.tar.gz](data/rails-main-census-6/receipts-addendum.tar.gz)
+Receipts: [data/rails-main-census-6/receipts-addendum.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-6/receipts-addendum.tar.gz)
 (both rankings on 251 workloads, label metadata, `--detail` comparisons, the back-to-back SQL drift check).

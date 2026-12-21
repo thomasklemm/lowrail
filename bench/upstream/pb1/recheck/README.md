@@ -4,9 +4,9 @@
 
 `4dcb9074fce367a4128973695000bcd8a697e965` removes only the trailing `nil` from the first squash. Both `Hash` and `ActiveSupport::HashWithIndifferentAccess` use `Hash#each`, which ignores the block result. We chose not to preserve the result for custom iterators that depend on it. The [nonstandard iterator](iterator.rb) deliberately stops on a truthy result. With MRI's `flat_map` it sees `nil`; with the amended helper it sees the accumulator, stops after `published` and drops `author_id` (two rows instead of one). This is an accepted difference, not a JIT issue.
 
-Compared with `36738ab77f`, `probe.rb` with and without `--indifferent` gave the same [89 results](probe.jsonl) on Ruby 4.0.10 under the interpreter, YJIT and ZJIT. [SQLite](amend-sqlite.log.gz) ran 3,026 tests and 9,963 assertions with no failures or errors and one large-tuple skip. The [allocation recheck](amend-objects.txt) ran `script/upstream-bench --worker objects bench/upstream/pb1/2026-12-21/pb1_bench.rb` under the 4.0.10 interpreter, base/head/base. The PR's rounded counts still hold. The helper now passes the default method length check, and Rails RuboCop is clean.
+Compared with `36738ab77f`, `probe.rb` with and without `--indifferent` gave the same [89 results](probe.jsonl) on Ruby 4.0.10 under the interpreter, YJIT and ZJIT. [SQLite](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/pb1/recheck/amend-sqlite.log.gz) ran 3,026 tests and 9,963 assertions with no failures or errors and one large-tuple skip. The [allocation recheck](amend-objects.txt) ran `script/upstream-bench --worker objects bench/upstream/pb1/2026-12-21/pb1_bench.rb` under the 4.0.10 interpreter, base/head/base. The PR's rounded counts still hold. The helper now passes the default method length check, and Rails RuboCop is clean.
 
-[PostgreSQL 17](amend-pg.log.gz) ran 3,034 tests and 9,983 assertions with no failures or errors. The large tuple test passed there. Its one skip, an ordered recursive CTE, passed on SQLite.
+[PostgreSQL 17](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/pb1/recheck/amend-pg.log.gz) ran 3,034 tests and 9,983 assertions with no failures or errors. The large tuple test passed there. Its one skip, an ordered recursive CTE, passed on SQLite.
 
 ## Earlier variant with an explicit nil
 
@@ -31,7 +31,7 @@ The probe requires Active Record directly and exercises real SQLite models. It c
 
 From `activerecord`, Ruby 4.0.7 with the component test bundle, run `bin/test test/cases/{relation,associations,associations_test.rb,relations_test.rb,relation_test.rb} --seed 6924 --verbose`. SQLite (`ARCONN=sqlite3`): 3,021 tests, 9,947 assertions. PostgreSQL 17 (`ARCONN=postgresql`, disposable `pg_virtualenv`): 3,029 tests, 9,967 assertions. No failures or errors. SQLite skips the large tuple list; PostgreSQL skips the ordered recursive CTE. Each passed on the other adapter.
 
-On the first squash, [SQLite](sqlite3.log.gz) ran 3,026 tests with 9,963 assertions and [PostgreSQL](postgresql.log.gz) ran 3,034 with 9,983 assertions. Same skips, no failures or errors. [The iterator control](iterator.rb) returned one post on both sides. The original probe with a custom iterator is in Lowrail commit `587a0cd403`.
+On the first squash, [SQLite](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/pb1/recheck/sqlite3.log.gz) ran 3,026 tests with 9,963 assertions and [PostgreSQL](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/pb1/recheck/postgresql.log.gz) ran 3,034 with 9,983 assertions. Same skips, no failures or errors. [The iterator control](iterator.rb) returned one post on both sides. The original probe with a custom iterator is in Lowrail commit `587a0cd403`.
 
 ## Measurements
 
@@ -56,4 +56,4 @@ These are [elapsed times](elapsed.txt) from the same windows, using the same ten
 | Five keys | −7.16% | −2.24% | −7.91% |
 | `Post.where(published: true)` | −5.24% | −3.23% | −6.29% |
 
-[Raw runs](raw.tar.gz) include all five output directories with scripts, lockfiles, commands, logs and JSON. Extract here and run `bash elapsed.sh {yjit,zjit,master}/results.json` to reproduce the elapsed estimates and 95% intervals.
+[Raw runs](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/pb1/recheck/raw.tar.gz) include all five output directories with scripts, lockfiles, commands, logs and JSON. Extract here and run `bash elapsed.sh {yjit,zjit,master}/results.json` to reproduce the elapsed estimates and 95% intervals.

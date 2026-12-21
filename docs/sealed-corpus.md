@@ -6,7 +6,7 @@ outcomes**, including Redprints' separately selected 12 browser examples.
 Campfire retains two skips. This is an onboarding census, **not sealed
 fast-path certification**. All observed tests run unoptimized.
 
-The sanitized [ledger](sealed-corpus.json) retains pin/lock provenance,
+The sanitized [ledger](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/sealed-corpus.json) retains pin/lock provenance,
 commands, grouped observation locations/targets, app versus gem name/version,
 static hints, source-coverage comparison and checkpoint timing. The complete
 per-process evidence, candidate stacks and individual tests remain in each

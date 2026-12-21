@@ -402,7 +402,7 @@ on 4.1 with the cached 4.0 facts withheld. Benchmark preflight again passes
 
 All requested finite cohorts are finished. The columns above are interpreter,
 YJIT, ZJIT, on the **same pinned 4.1 executable**, not the primary 4.0.7.
-The [numeric export](ruby-4.1-cohorts.json) retains paired samples, bootstrap
+The [numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/ruby-4.1-cohorts.json) retains paired samples, bootstrap
 95% intervals, heap signatures, A/A verdicts, actual JIT modes and warm/window
 counters, input hashes and the activation trace. Raw samples are hashed before
 slimming GC snapshots. The available-counter partial gate is postprocessed

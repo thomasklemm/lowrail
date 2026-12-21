@@ -102,8 +102,10 @@ Usage, method and limits: [body-numbers](../../../docs/upstream/body-numbers.md)
 `form_helper_stack/body/fb1` and `body/am1`. A reviewer checks a body number by rerunning the run's `commands.sh`,
 or the whole run into a new directory.
 
-`evidence:` lists the repo paths that hold the raw data (stats, dumps, captures, run directories) the body's
-numbers come from. `status` reports a problem for an item in state reviewed, draft, ready, merged or closed whose body
+`evidence:` lists relative paths to files or directories, including runs in [lowrail-data](https://github.com/thomasklemm/lowrail-data).
+Use the same path in both repositories. The queue checks the local tree and [manifest](../../../data.tsv) offline.
+See [raw data](../../../docs/data.md) to retrieve or add a run.
+`status` reports a problem for an item in state reviewed, draft, ready, merged or closed whose body
 has measured numbers (a unit such as objects, Ir, ns or i/s, a percentage, a factor like 1.3x, or a count with
 thousands separators) and no `evidence:` path that exists, and for every listed path that doesn't exist.
 Items closed without a PR and the PRs opened before the rule (listed in `script/pr-queue`) are exempt.

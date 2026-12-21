@@ -191,7 +191,7 @@ Class.new(FrozenChildren).new('ok' => true).to_hash # master: {"ok"=>true}; head
 
 2026-11-28, thread `T-01a2221b-8e76-742f-8bca-1918a5fb40a4`. Reviewed directly, without delegation.
 Base: `0f1757ebd856c2fea0ba168420fdaddecec8bf5c`; fetched fork head and upstream master matched these SHAs.
-Evidence: [astra-SRC1-dfbf701.tar.gz](astra-SRC1-dfbf701.tar.gz). The archive contains scripts, dependency locks,
+Evidence: [astra-SRC1-dfbf701.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/slack_hashie6/astra-SRC1-dfbf701.tar.gz). The archive contains scripts, dependency locks,
 raw stdout/stderr, API responses and `source-checks.txt`; it contains no timing or performance claim.
 
 ### Findings and smallest fix
@@ -468,7 +468,7 @@ so it catches a plausible wrong implementation as well as the original regressio
 
 Scripts, full raw logs, resolved Gemfiles/lockfiles, source/API snapshots and the sentence-by-sentence
 `claim-checklist.md` are retained in
-[`thermos-sol-SRC1-dfbf701.tar.gz`](thermos-sol-SRC1-dfbf701.tar.gz). The drivers evaluate each tree's own Gemfile,
+[`thermos-sol-SRC1-dfbf701.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/slack_hashie6/thermos-sol-SRC1-dfbf701.tar.gz). The drivers evaluate each tree's own Gemfile,
 copy only the new spec to base, use separate per-Ruby bundle paths, and record the selected Hashie and Ruby.
 
 * `bash scripts/run.sh 4.0.9 VERSION all` and `bash scripts/extras.sh 4.0.9 VERSION`: Hashie 3.5.3, 3.6.0, 4.0.0,
@@ -514,7 +514,7 @@ removing warning counts. JRuby, Ruby master and ZJIT were not run; no performanc
 
 2026-11-28, thread `T-01a2221b-8e76-742f-8bca-1918a5fb40a4`. Independently fetched the exact fork head,
 checked its single commit against `0f1757ebd856c2fea0ba168420fdaddecec8bf5c`, and reran the probes; no delegation
-or upstream writes. Evidence: [astra-SRC1-66b1ec6.tar.gz](astra-SRC1-66b1ec6.tar.gz), including the reviewed item,
+or upstream writes. Evidence: [astra-SRC1-66b1ec6.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/slack_hashie6/astra-SRC1-66b1ec6.tar.gz), including the reviewed item,
 scripts, locks, raw results, source checks and refreshed GitHub/RubyGems responses.
 
 **R1, R2 and R3 are closed.** On Ruby 3.0.7 with Hashie 3.5.2, 3.5.3 and 3.5.4, the cold minimal
@@ -694,7 +694,7 @@ selective-warning policy. There is no hosted Actions/check/status result for the
 are not passing CI, and hosted Danger has not run.
 
 Scripts, raw outputs, resolved full-project Gemfiles/locks, source/API snapshots and claim audit are in
-[`thermos-sol-SRC1-66b1ec6.tar.gz`](thermos-sol-SRC1-66b1ec6.tar.gz). Drivers are `review_matrix.sh`,
+[`thermos-sol-SRC1-66b1ec6.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/slack_hashie6/thermos-sol-SRC1-66b1ec6.tar.gz). Drivers are `review_matrix.sh`,
 `canonical_run.sh`, `extras.sh`, `second_checks.sh`, `ractor_subclass.sh`, `gate_check.sh`, `claims.sh` and
 `validate.py`. Initial symlink-Gemfile duplicate-version warnings, invalid tooling invocations, the Ruby 4 take/value
 harness error and an old-Ruby preload-before-Bundler error are retained under `out/attempts/`, with corrected reruns
@@ -707,7 +707,7 @@ CI were not run. No upstream post, fork push or workflow dispatch was made.
 2026-11-29, thread `T-01a2221b-8e76-742f-8bca-1918a5fb40a4`, direct review without delegation.
 Base `0f1757ebd856c2fea0ba168420fdaddecec8bf5c`; the fetched fork branch matched the requested head, one commit
 over that base. Reviewed title/body/impact/note at Lowrail `77731ef6`, preserved in the archive. Evidence:
-[`astra-SRC1-335beb9.tar.gz`](astra-SRC1-335beb9.tar.gz), including independent scripts, raw outputs, dependency
+[`astra-SRC1-335beb9.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/slack_hashie6/astra-SRC1-335beb9.tar.gz), including independent scripts, raw outputs, dependency
 locks, exact source/API snapshots and reproduction instructions. No performance claim.
 
 ### F1: a working custom inheritance hook now fails
@@ -992,7 +992,7 @@ At 11:23 UTC, the latest visible upstream issue/PR is still 619, 620 returns 404
 No runtime matrix was repeated for this message-only amendment: the third-pass 61-cell matrix, full local suites
 and archived probes apply to the identical tree, with F1 now accepted. This is not a new hosted-CI claim. Commands,
 commit messages, reviewed item and fresh GitHub responses are in
-[`astra-SRC1-3aee57d.tar.gz`](astra-SRC1-3aee57d.tar.gz). No fork push, upstream post or workflow dispatch was made.
+[`astra-SRC1-3aee57d.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/slack_hashie6/astra-SRC1-3aee57d.tar.gz). No fork push, upstream post or workflow dispatch was made.
 
 ## thermos-sol SRC1: approve on 3aee57d90cab06f8b3c95dfdf82fe7d7de23f833
 
@@ -1018,4 +1018,4 @@ At **11:26 UTC**, latest visible issue/PR is 619 and 620 is 404: apparent next, 
 still supports 96M downloads. Fork checks/runs/statuses are empty, not passing hosted CI. No full Ruby matrix was
 repeated for the identical tree. No fork push, upstream post, workflow dispatch or new thread was made.
 Scripts, raw outputs, reviewed text/commit snapshots and reuse instructions:
-[`thermos-sol-SRC1-3aee57d.tar.gz`](thermos-sol-SRC1-3aee57d.tar.gz).
+[`thermos-sol-SRC1-3aee57d.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/slack_hashie6/thermos-sol-SRC1-3aee57d.tar.gz).

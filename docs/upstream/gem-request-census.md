@@ -71,7 +71,7 @@ The three boot leads, checked in the gems:
   * [`ir_region.sh`](../../bench/upstream/gem_request_census/ir_region.sh) counts only the measured loop through
     Lowrail's [`bench/callgrind.c`](../../bench/callgrind.c). It is used where boot varies more than the calls
     cost (a Rails app): `ir.sh` gave negative per-call counts there.
-* **Receipts:** [`data/gem-request-census/receipts.tar.xz`](data/gem-request-census/receipts.tar.xz): the 80 `p`/`p2`
+* **Receipts:** [`data/gem-request-census/receipts.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/gem-request-census/receipts.tar.xz): the 80 `p`/`p2`
   receipts, the 10 `rmp` receipts, rankings and owner splits.
 
 **Caveat on "CPU".** Samples are wall-clock inside the request. A C call that blocks without a Ruby-level wait,

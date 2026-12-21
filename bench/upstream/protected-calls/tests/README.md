@@ -3,10 +3,10 @@
 Release builds of ruby/ruby `fb69fe293b`: master, proto ([proto.patch](../patches/proto.patch), with the
 release/acquire `call_` fix) and proto2 v3 ([proto2.patch](../patches/proto2.patch), the diff of `a3a8cd32b5`: restructured miss path,
 Ruby::Box guard, attr_writer fix). Runner: [tests3.sh](../build/tests3.sh) (the same commands as the first master and
-proto runs), on the a1.xxlarge orb, `-j6`. Logs: [logs.tar.xz](logs.tar.xz), exit codes: [summary.txt](summary.txt).
+proto runs), on the a1.xxlarge orb, `-j6`. Logs: [logs.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/tests/logs.tar.xz), exit codes: [summary.txt](summary.txt).
 Two earlier proto2 builds were tested too, with the same results: v1 (no write barrier on `caller_klass`,
-[superseded-proto2-v1.tar.xz](superseded-proto2-v1.tar.xz)) and v2 (`4876416b0e`,
-[superseded-proto2-v2.tar.xz](superseded-proto2-v2.tar.xz)).
+[superseded-proto2-v1.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/tests/superseded-proto2-v1.tar.xz)) and v2 (`4876416b0e`,
+[superseded-proto2-v2.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/tests/superseded-proto2-v2.tar.xz)).
 
 | suite (run options) | master | proto | proto2 v3 |
 | --- | --- | --- | --- |

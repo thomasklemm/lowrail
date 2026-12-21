@@ -203,9 +203,9 @@ base/A/A receipts with three repetitions, not inferred success from wrappers.
 Receipts: [summary and raw-data index](data/driver-cpu/README.md),
 [per-process summary](data/driver-cpu/summary.json),
 [source/binary provenance](data/driver-cpu/provenance.json),
-[candidate/raw receipts](data/driver-cpu/receipts.tar.gz),
-[YJIT census receipts](data/driver-cpu/yjit-receipts.tar.gz) and
-[expanded exactness observations](data/driver-cpu/sqlite-exact.json.gz).
+[candidate/raw receipts](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/driver-cpu/receipts.tar.gz),
+[YJIT census receipts](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/driver-cpu/yjit-receipts.tar.gz) and
+[expanded exactness observations](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/driver-cpu/sqlite-exact.json.gz).
 
 ## Baseline: query cost and row cost
 

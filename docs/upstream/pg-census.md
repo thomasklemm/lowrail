@@ -45,7 +45,7 @@ on Ruby 4. Booting the apps on main also turned up two Rails-main breaks worth r
   A/A are cumulative state: Discourse's `GET topic.json` and Loomio's `POST comment` grow with each run's replies,
   and Mastodon's Redis cache makes `mastodon-nops` query counts depend on run order (`GET profile` 6 vs 17 queries).
 * **Allocation counts only.** No timing is inferred.
-* **Receipts:** [data/pg-census/receipts.tar.gz](data/pg-census/receipts.tar.gz) holds every run JSON and log for
+* **Receipts:** [data/pg-census/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/pg-census/receipts.tar.gz) holds every run JSON and log for
   `base`, `base2`, `typeargs3` (candidate 16 at `408e6a3e29`) and `scratch`, plus the full `rank-base2-interpreter.tsv`.
 
 ## Apps

@@ -148,7 +148,7 @@ for this finite slice, but removing their first failure only exposes the next.
 [`fizzy_freeze.rb`](../bench/experiments/fizzy_freeze.rb) is the reproducible
 worker (requires an explicit disposable-app marker). Its `FREEZE_WARM_JOBS`
 levels are 0/1/2; restore the four empty prepared databases between processes.
-The [sanitized event census](freeze-fizzy-production.json) preserves each event
+The [sanitized event census](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/freeze-fizzy-production.json) preserves each event
 and its full backtrace by hash reference, outcomes, warm steps and source pins.
 Private logs retain response/SQL diagnostics; they are not published.
 The [reviewed integration proposal](freeze-integration.md) keeps preflight

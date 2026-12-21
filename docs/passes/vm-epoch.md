@@ -257,7 +257,7 @@ BENCH_JOBS=2 BENCH_JIT=1 $R bench/experiments/vm_epoch.rb micro /tmp/NEW-epoch-y
 $R bench/speculation_holes.rb
 ```
 
-[vm-epoch.json](vm-epoch.json) retains sanitized per-round slopes, window
+[vm-epoch.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/vm-epoch.json) retains sanitized per-round slopes, window
 instructions/allocations/GC/capacities/JIT observations, controls, source and
 binary hashes, both mutation matrices, and superseded first-draft results.
 Raw Callgrind/build logs stay in `/tmp/lowrail-vm-epoch/`, not Git. Ruby's

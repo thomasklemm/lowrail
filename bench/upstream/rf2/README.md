@@ -50,7 +50,7 @@ Ruby 4.0.9 (installed on this a1-size orb; not the 4.0.10 pin, so nothing here i
 `eeab6b0037` against the change, the request-floor app ([setup](../request_floor/setup.sh), generated `rails new
 --api`, production config) through `script/upstream-bench` with `rf2_floor.rb`: Callgrind instructions per request
 over 200 requests after 300 warm-up, objects per request, base twice as A/A
-([run_triage.sh](run_triage.sh); raw in [triage-runs.tar.xz](triage-runs.tar.xz)). Every YJIT window was JIT-flat.
+([run_triage.sh](run_triage.sh); raw in [triage-runs.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rf2/triage-runs.tar.xz)). Every YJIT window was JIT-flat.
 
 Instructions: main is the mean of its two processes, A/A their spread (the tool's `table.md`).
 

@@ -113,7 +113,7 @@ hops are not direct-sent.
 
 ### After the changes
 
-[`rank-stack-*.tsv`](data/jit-parity-census/receipts.tar.gz) is master + #19655 + A + B + C (local branch, not
+[`rank-stack-*.tsv`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/jit-parity-census/receipts.tar.gz) is master + #19655 + A + B + C (local branch, not
 pushed; it only stacks the four pushed commits). **YJIT: no site reaching two or more apps remains** apart from
 `<internal:array>` and uri A/A noise. Median workload −1.0 versus the interpreter (21 workloads ≥ +1, 50 ≤ −1).
 ZJIT (only #19655 applies): median +1.9, mean +18.2, almost all of it `rfc3986_parser.rb:135`.
@@ -339,7 +339,7 @@ YJIT gaps: [zjit-gap-census.md](zjit-gap-census.md).
 
 ## Exit and fallback reasons (task 2)
 
-Per operation after warmup, mean over ten runs ([receipts](data/jit-parity-census/receipts.tar.gz),
+Per operation after warmup, mean over ten runs ([receipts](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/jit-parity-census/receipts.tar.gz),
 `stats/*.json`). Side exits per operation, YJIT: Blog 7, Campfire 22, CodeTriage 20, Fizzy 79 / 65 (MySQL),
 Lobsters 73, PingCRM 8, starter kit 5, Redprints 7, Writebook 41. ZJIT: 32, 207, 126, 1,170 / 993, 560, 25, 21,
 38, 472. Dynamic sends per operation are 1.6–4.2× higher under ZJIT (Fizzy 10,029 YJIT vs 15,759 ZJIT, PingCRM 572 vs
@@ -401,7 +401,7 @@ targets allocation parity). The new lead is ZJIT `Kernel#send` specialization (A
 * `yjit-bindgen` and `zjit-test` were not run (see Verification).
 * The ZJIT stats run for Fizzy on MySQL failed once with an HTTP 404 on the comment PATCH workload and passed
   unchanged on rerun; the counters are from the rerun. The failure was not reproduced.
-* Receipts: [data/jit-parity-census/receipts.tar.gz](data/jit-parity-census/receipts.tar.gz) holds the ranking
+* Receipts: [data/jit-parity-census/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/jit-parity-census/receipts.tar.gz) holds the ranking
   TSVs for base, base2 and the stack, the stats JSONs, the ZJIT trace summary, the ruby-bench logs and summary, and
   every run's JSON trimmed to the top 200 sites per workload. Full receipts stay under
   `.lowrail/private/jit-parity-census/`.

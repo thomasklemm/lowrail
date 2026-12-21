@@ -30,7 +30,7 @@ lobsters' 677 `guard_type_failure` exits per iteration, and does not move `run_b
   through the end (2,597 / 6,303 ISEQs compiled during boot and warmup).
 * Sites: separate runs with `--zjit-trace-exits-sample-rate=5 --zjit-trace-fallbacks-sample-rate=50`, summarized
   with [`jit_parity_fxt.rb`](../../bench/upstream/jit_parity_fxt.rb) `--depth 2`
-  ([sites/](../../bench/upstream/zjit-stats/sites)). The tracer covers boot too, so samples rank sites, they are not
+  ([sites/](https://github.com/thomasklemm/lowrail-data/tree/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit-stats/sites)). The tracer covers boot too, so samples rank sites, they are not
   per-iteration counts.
 
 Raw JSON in [bench/upstream/zjit-stats/raw](../../bench/upstream/zjit-stats/raw), ranking tool

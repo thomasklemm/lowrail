@@ -77,6 +77,6 @@ per control), native **50/200/50** hits with no fallbacks/refusals, epoch deopt
 Two setup refusals are retained: existing disposable storage before any screen
 worker, and missing parent `LOWRAIL_SEALED=1` before any cohort directory or
 counter worker. Only setup/command environment changed; neither was a retry
-of measurements. [Complete export](production-dispatch-reprice-results.json)
+of measurements. [Complete export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/production-dispatch-reprice-results.json)
 retains all summaries, rows, certificates, screen data, source and raw-archive
 hashes. The private disposable fixture key is omitted from the public config.

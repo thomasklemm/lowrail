@@ -171,7 +171,7 @@ with logging off.
 
 Instructions per request, Ruby 4.0.10, interpreter
 ([table](../../bench/upstream/request_floor/table-census-logging.md); raw:
-[census-logging-runs.tar.xz](../../bench/upstream/request_floor/census-logging-runs.tar.xz)):
+[census-logging-runs.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/request_floor/census-logging-runs.tar.xz)):
 
 | App | Workloads | Δ mean | Range | Δ objects |
 | --- | ---: | ---: | --- | ---: |
@@ -294,12 +294,12 @@ them as owned elsewhere.
 [`floor_run.sh`](../../bench/upstream/request_floor/floor_run.sh),
 [`floor_table.rb`](../../bench/upstream/request_floor/floor_table.rb) (tables
 [master](../../bench/upstream/request_floor/table-master.md), [4.0.10](../../bench/upstream/request_floor/table-4.0.10.md)),
-raw [floor-runs.tar.xz](../../bench/upstream/request_floor/floor-runs.tar.xz) (every process's JSON with stacks and
+raw [floor-runs.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/request_floor/floor-runs.tar.xz) (every process's JSON with stacks and
 allocation sites, Valgrind version);
 [`census_logging.sh`](../../bench/upstream/request_floor/census_logging.sh),
 [`census_logging_table.rb`](../../bench/upstream/request_floor/census_logging_table.rb)
 ([table](../../bench/upstream/request_floor/table-census-logging.md)), raw
-[census-logging-runs.tar.xz](../../bench/upstream/request_floor/census-logging-runs.tar.xz);
+[census-logging-runs.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/request_floor/census-logging-runs.tar.xz);
 [`price.rb`](../../bench/upstream/request_floor/price.rb) with
 [c14](../../bench/upstream/request_floor/price-census14.md),
 [lfat](../../bench/upstream/request_floor/price-census-logging-fatal.md) and

@@ -73,7 +73,7 @@ and plugins inside the app (`engines/*/app`, `plugins/*/test`), and an isolated 
 
 On the 20 census apps with rubydex main c7d71c9, run by
 [addon.rb](../bench/upstream/rubydex_census/addon.rb) with raw data in
-[addon-2026-11-30-20apps.tar.gz](../bench/upstream/rubydex_census/addon-2026-11-30-20apps.tar.gz), candidates fall from
+[addon-2026-11-30-20apps.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rubydex_census/addon-2026-11-30-20apps.tar.gz), candidates fall from
 **15,951 to 3,943 (−75.3%)**. No new candidate appears.
 
 | App | Main | With add-on | Removed |

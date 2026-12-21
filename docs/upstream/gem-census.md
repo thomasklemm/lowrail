@@ -52,9 +52,9 @@ or a lead. Allocation counts only; no timing is claimed.
 * **Micros:** [`i18n_micro.rb`](../../bench/upstream/gem_census/i18n_micro.rb) and
   [`connection_pool_micro.rb`](../../bench/upstream/gem_census/connection_pool_micro.rb), objects per call with each
   gem's lib directory on the load path.
-* **Receipts:** [`data/gem-census/receipts.tar.xz`](data/gem-census/receipts.tar.xz): the run summaries, rankings and
-  delta tables; [`data/gem-census/receipts-rerun.tar.xz`](data/gem-census/receipts-rerun.tar.xz): the `i1b` and
-  `i2b` reruns of the amended i18n commits, their delta tables and the I2 differential; [`data/gem-census/receipts-i2c.tar.xz`](data/gem-census/receipts-i2c.tar.xz): the `i2c` rerun
+* **Receipts:** [`data/gem-census/receipts.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/gem-census/receipts.tar.xz): the run summaries, rankings and
+  delta tables; [`data/gem-census/receipts-rerun.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/gem-census/receipts-rerun.tar.xz): the `i1b` and
+  `i2b` reruns of the amended i18n commits, their delta tables and the I2 differential; [`data/gem-census/receipts-i2c.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/gem-census/receipts-i2c.tar.xz): the `i2c` rerun
   of `7d205cd675` and the 36-case differential.
 
 ## Per gem

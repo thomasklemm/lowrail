@@ -552,7 +552,7 @@ mid-run, comments only):
 | formatted list | 3,216,595 | 1,407,040 | −56.3% | 0.07% | 891 → 521 |
 | Lexxy paragraphs | 2,950,623 | 999,700 | −66.1% | 0.08% | 576 → 384 |
 
-The YJIT half, [`body/CF352-3-yjit`](../../bench/upstream/campfire-rework/body/CF352-3-yjit/raw), **aborted, no claim**.
+The YJIT half, [`body/CF352-3-yjit`](https://github.com/thomasklemm/lowrail-data/tree/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/campfire-rework/body/CF352-3-yjit/raw), **aborted, no claim**.
 After the objects runs and 2 of its 24 Callgrind windows, main's N = 500 worker stopped with `SQLite3::BusyException:
 database is locked` while creating the bench messages (`raw/ir-yjit-1-plain-base-n500.log`, 14:37). At that moment
 the builder was running a browser test on the same main checkout and test database (`composer_test.rb`, which ended

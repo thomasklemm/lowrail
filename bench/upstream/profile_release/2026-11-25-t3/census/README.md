@@ -26,7 +26,7 @@ Each capture directory holds the capture's `capture.json` and `command.txt`, plu
 gzipped, which `options.rb` and `gate.rb` read). rc1 writes no `measured.json`. `wall.txt` has each capture's exit
 code and wall time; the serial sets ran one after another, and the parallel sets ran beside other apps' suites.
 The raw runs were deleted to save disk space. Only Hackatime `u1`'s runs survive, as
-[hackatime/runs-u1.tar.xz](hackatime/runs-u1.tar.xz): `run1` is 8.4 MB and `run2` 96 MB of TSV in rc1's format (before T7's format 3).
+[hackatime/runs-u1.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/profile_release/2026-11-25-t3/census/hackatime/runs-u1.tar.xz): `run1` is 8.4 MB and `run2` 96 MB of TSV in rc1's format (before T7's format 3).
 
 ## Replay
 

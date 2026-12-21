@@ -55,7 +55,7 @@ overflow, checked by run1.sh), `--instr-atstart=no`, collection switched on by `
 (20 iterations for railsbench, shipit and lobsters, then 3 collected; 30 then 20 for the others), with GC segments
 excluded. Five base and five PCC1 processes per cell (arms a–e). Delta = mean PCC1 / mean base − 1 with a 95% Welch
 interval; A/A = (max − min) / mean of the five base (and of the five PCC1) processes. [summary.rb](summary.rb) `cg`,
-[data/cg/table.md](data/cg/table.md), raw dumps in [data/cg-dumps.tar.xz](data/cg-dumps.tar.xz), each dump's total in
+[data/cg/table.md](data/cg/table.md), raw dumps in [data/cg-dumps.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/ruby-bench/data/cg-dumps.tar.xz), each dump's total in
 [data/cg/totals.tsv](data/cg/totals.tsv) (summary.rb reads it).
 
 | benchmark | mode | n | base Ir/itr | PCC1 Ir/itr | delta [95%] | A/A: base range | PCC1 range |

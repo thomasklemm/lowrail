@@ -11,7 +11,7 @@ fix, not an upstream implementation.
 * Supplied Hashie master: `063017ff3b5c49c126d0038ef8b663729385a42c`. A final API refresh still gives the same
   PR head/base; master has advanced to `e6b921abd9b3f800d5d984b707328658d4e3fa85`, which deprecates
   `prefix_method?` separately. Neither master revision is substituted for the comparison base.
-* Evidence: [scripts, primary API responses, sources and raw outputs](thermos-sol/evidence.tar.xz).
+* Evidence: [scripts, primary API responses, sources and raw outputs](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/review-671/thermos-sol/evidence.tar.xz).
 
 ## P2: a character ending in byte 95 is mistaken for an underscore suffix
 

@@ -116,7 +116,7 @@ Paired by round, all apps (median, min–max; lower in):
 Full report: [`report.txt`](report.txt) (from
 [`report.rb`](../../../fixtures/corpus/ruby-41-watch/gcstep/vs17251-2026-11-27/report.rb)); raw data (shipit
 JSONs with per-GC records, census JSONs and logs per workload, queue logs):
-[`receipts.tar.gz`](receipts.tar.gz).
+[`receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/ruby-17251-2026-11-27/receipts.tar.gz).
 
 ## Comment (posted 2026-11-27, [issuecomment-7229891094](https://github.com/ruby/ruby/pull/17251#issuecomment-7229891094))
 

@@ -76,7 +76,7 @@ Rails merged [#36483](https://github.com/rails/rails/pull/36483) removing the sp
 
 ## Reproduction
 
-Extract [raw.tar.xz](raw.tar.xz) and run `ruby bench/upstream/arel_dispatch/report.rb raw`. The `empty` directory only selects the no-op control. The candidate Git metadata is the enclosing Lowrail tree, never a Rails source. The retained script loads the same Rails visitor on both sides. Builds as in [OO1](../oo1/build_4010_zjit.sh), Valgrind 3.19 via `script/bench-valgrind` and `script/cpu-census build`. Lowrail `01724de063`, CASA `b584d2e6e6`, CodeTriage `d1868f8634`, generated blog. On the disposable CodeTriage copy remove the obsolete `ActiveSupport.to_time_preserves_timezone` initializer setting and use `/var/run/postgresql` in database.yml before DB setup.
+Extract [raw.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/arel_dispatch/raw.tar.xz) and run `ruby bench/upstream/arel_dispatch/report.rb raw`. The `empty` directory only selects the no-op control. The candidate Git metadata is the enclosing Lowrail tree, never a Rails source. The retained script loads the same Rails visitor on both sides. Builds as in [OO1](../oo1/build_4010_zjit.sh), Valgrind 3.19 via `script/bench-valgrind` and `script/cpu-census build`. Lowrail `01724de063`, CASA `b584d2e6e6`, CodeTriage `d1868f8634`, generated blog. On the disposable CodeTriage copy remove the obsolete `ActiveSupport.to_time_preserves_timezone` initializer setting and use `/var/run/postgresql` in database.yml before DB setup.
 
 ```sh
 s=$PWD/.amp/in/orb-backup

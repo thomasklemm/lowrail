@@ -178,7 +178,7 @@ pushed to `thomasklemm/gc-pool-budget` on the fork with a lease on `4b02fa55cb`.
 | master + ruby/ruby#17251 at `41c689571a` | 1, 4, 1, 4, 1 | 5, 4, 5, 4, 5 |
 
 For the #17251 comment, the three builds ran three more times in alternation (majors): master 28, 28, 28; #17251 1, 1, 1;
-fix 3, 3, 3 ([`bigslot-comment.log`](data/ruby-master-round-2/receipts.tar.gz)).
+fix 3, 3, 3 ([`bigslot-comment.log`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/ruby-master-round-2/receipts.tar.gz)).
 
 Variants, one run each (majors / pages): ring 300: master 10 / 9, fix 5 / 41, #17251 6 / 7. 90-element Arrays (768 B
 heap): master 41 / 5, fix 5 / 7, #17251 3 / 4. YJIT, ring 200: master 27 / 6, fix 3 / 35, #17251 1 / 5. **The
@@ -442,4 +442,4 @@ calls (lead 4, free since our PR closed), and the `**rest` part of lead 14.
 * **Scripts** in [fixtures/corpus/ruby-master-round-2](../../fixtures/corpus/ruby-master-round-2): `cg_queue.sh` (gap Callgrind queue), `stats_queue.sh`,
   `kw_sweep.rb`/`.sh`/`_report.rb`, `hashlit.sh`, `lookup_time.rb`, `bisect_hash{lit,pair,lookup}.sh`,
   `gc_shipit.sh`, `gc_census.sh`, `gc_report.rb`, `r59141_stats.sh`/`_cg.sh`/`_report.rb`, `zstats_diff.rb`. The
-  in-repo harness changes are the JIT-flat gate above. Receipts: [`data/ruby-master-round-2/receipts.tar.gz`](data/ruby-master-round-2/receipts.tar.gz) (gap and #59141 per-function JSONs and reports, JIT stats, keyword sweep, Hash bisect, bigslot, GC and census reports; Callgrind dumps not kept).
+  in-repo harness changes are the JIT-flat gate above. Receipts: [`data/ruby-master-round-2/receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/ruby-master-round-2/receipts.tar.gz) (gap and #59141 per-function JSONs and reports, JIT stats, keyword sweep, Hash bisect, bigslot, GC and census reports; Callgrind dumps not kept).

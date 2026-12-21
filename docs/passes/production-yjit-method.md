@@ -190,7 +190,7 @@ YJIT artifact (`822ec9f…`). Both executed the preregistered 50 initial request
 200×50, 10×200, GC between batches, then idle to a fixed 90-second observation
 horizon; 180-second process cap, 190-second external timeout. This is a separate
 scratch workload, not the complete shared heap/idle worker, a candidate retry,
-a flatness pass or a price. The [caller export](production-yjit-caller-results.json)
+a flatness pass or a price. The [caller export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/production-yjit-caller-results.json)
 retains exact source/binary/artifact identities, recorder source as inert data,
 all events, missing observations and both final records. No Valgrind or slot.
 

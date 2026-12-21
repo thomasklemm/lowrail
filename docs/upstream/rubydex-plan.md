@@ -9,7 +9,7 @@ real rubydex gaps show.
 
 ## What the census shows
 
-Raw data: [resolution-2026-11-30.tar.xz](../../bench/upstream/rubydex_census/resolution-2026-11-30.tar.xz)
+Raw data: [resolution-2026-11-30.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rubydex_census/resolution-2026-11-30.tar.xz)
 (resolution census on main c7d71c9 and the combined build of our PRs, with each app's locked gems indexed; the add-on
 run with gems; the per-candidate verdicts; the gap matrix). Scripts: [resolution.rb](../../bench/upstream/rubydex_census/resolution.rb),
 [addon.rb](../../bench/upstream/rubydex_census/addon.rb), [fetch-gems.sh](../../bench/upstream/rubydex_census/fetch-gems.sh).
@@ -84,7 +84,7 @@ Thomas.
 
 ## Performance (release build, 2026-11-30)
 
-Raw data: [perf-2026-11-30.tar.xz](../../bench/upstream/rubydex_census/perf-2026-11-30.tar.xz) (5 census runs as JSON,
+Raw data: [perf-2026-11-30.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rubydex_census/perf-2026-11-30.tar.xz) (5 census runs as JSON,
 sure A/B, pass traces, perf reports, debug-build runs, synthetic inputs, the dump and summary scripts). Setup: rubydex
 main c7d71c9, `RELEASE=1 bundle exec rake compile` (LTO, opt-level 3; the `debug_assert` string is absent from the
 `.so`), Ruby 4.0.9, [resolution.rb](../../bench/upstream/rubydex_census/resolution.rb) with each app's locked gems and

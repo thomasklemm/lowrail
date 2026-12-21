@@ -1,9 +1,0 @@
-calibrate encrypt_and_sign (aes-256-gcm)	7.78875099999965e-06
-calibrate decrypt_and_verify (aes-256-gcm)	9.3766699999982e-06
-calibrate encrypt_and_sign (aes-256-cbc)	1.3265279999998824e-05
-calibrate decrypt_and_verify (aes-256-cbc)	1.7755496000003034e-05
-calibrate new + 1 encrypt_and_sign (aes-256-gcm)	1.0221511000001015e-05
-calibrate new + 1 decrypt_and_verify (aes-256-gcm)	1.4213041000001424e-05
-calibrate new + 1 decrypt + 1 encrypt (aes-256-gcm)	2.355268899999885e-05
-calibrate decrypt_and_verify invalid format (aes-256-gcm)	4.485113000001206e-06
-calibrate encrypted cookie jar: read + write (current cookies.rb)	7.703356399999706e-05

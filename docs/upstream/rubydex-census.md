@@ -17,7 +17,7 @@ generic rubydex fix removes. Queue items: [RDX1–RDX8](../../bench/upstream/pr-
 * Builds (Ruby 4.0.9, `bundle exec rake compile`): **main** is rubydex main
   [c7d71c9](https://github.com/Shopify/rubydex/commit/c7d71c99fc968b5f5c3eb51e4a09df3bf4cc94bd); **combined** is
   main with the five open PRs #1111–#1115 merged (opening heads); **fix** is combined plus RDX6.
-* Raw data: [census-2026-11-30.tar.gz](../../bench/upstream/rubydex_census/census-2026-11-30.tar.gz) (every candidate
+* Raw data: [census-2026-11-30.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rubydex_census/census-2026-11-30.tar.gz) (every candidate
   with its definition locations per app and build, plus the classified combined run);
   [main-vs-combined.txt](../../bench/upstream/rubydex_census/main-vs-combined.txt) and
   [combined-vs-fix.txt](../../bench/upstream/rubydex_census/combined-vs-fix.txt) list every changed candidate.
@@ -93,7 +93,7 @@ another path. Constants named only in `class_name: "Foo"` strings (194 "string" 
 
 The first run missed three of `script/census`'s apps: flow (AixleHQ/flow 6a8b5fd), hackatime (74deec4) and thinkroom
 (f7865d0). Same setup and scripts. Raw data:
-[census-2026-11-30-20apps.tar.gz](../../bench/upstream/rubydex_census/census-2026-11-30-20apps.tar.gz) (main on all
+[census-2026-11-30-20apps.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rubydex_census/census-2026-11-30-20apps.tar.gz) (main on all
 20 apps, fix on the three, RDX7 alone on all 20); [main-vs-rdx7.txt](../../bench/upstream/rubydex_census/main-vs-rdx7.txt).
 Rerunning main reproduces the first run's 13,544 on the 17 apps exactly.
 

@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths: &paths
       - .github/workflows/scripts.yml
+      - data.tsv
       - script/**
       - bench/rails_suite_report.rb
       # Loaded by the measurement scripts tests/measurement_env.rb runs.
@@ -43,6 +44,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /data.tsv
             /script/
             /gem/test/
             /gem/lib/lowrail/workloads.rb

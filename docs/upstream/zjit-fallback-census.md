@@ -4,7 +4,7 @@
 
 ## Two reads per append, one dynamic send per visit
 
-[Tool and reproduction](../../bench/upstream/zjit_sites/README.md) · [raw archive](../../bench/upstream/zjit_sites/master.tar.xz) (`warm.tsv` ranks all 3,627 Rails/gem pairs). Ruby master `9719c12f939489609c5c9254c8dfb56912f34cdd` plus the stats patch, Rails `53dff17f75303299a59be7a974c363e0cd00c530`, blog and Campfire on SQLite, CASA on PostgreSQL. B = blog, F = Campfire, C = CASA. The table shows the first ten, then the highest gem and exit. Numbers after `+` are bytecode offsets. Lead numbers refer to [the queue](zjit-iseq-leads.md).
+[Tool and reproduction](../../bench/upstream/zjit_sites/README.md) · [raw archive](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit_sites/master.tar.xz) (`warm.tsv` ranks all 3,627 Rails/gem pairs). Ruby master `9719c12f939489609c5c9254c8dfb56912f34cdd` plus the stats patch, Rails `53dff17f75303299a59be7a974c363e0cd00c530`, blog and Campfire on SQLite, CASA on PostgreSQL. B = blog, F = Campfire, C = CASA. The table shows the first ten, then the highest gem and exit. Numbers after `+` are bytecode offsets. Lead numbers refer to [the queue](zjit-iseq-leads.md).
 
 | Site | Reason (short) | A / A2 per request | Per 100 compiled sends | Apps | Related work |
 |---|---|---:|---:|---|---|

@@ -1,6 +1,0 @@
--- create_table(:rl1_items, {force: true})
-   -> 0.0079s
-objects Result#map_rows (1 row, 13 cols)	6.999
-objects Result#map_rows (20 rows, 13 cols)	64.0
-objects Rl1Item.limit(20).to_a (SQLite)	279.0
-objects _load_from_sql (last column aliased)	17.0

@@ -459,7 +459,7 @@ accumulates between modes), and the `<internal:array>` lines, where YJIT and ZJI
 * `query_methods.rb:193` and other `class_eval`ed lines aggregate every method generated there; `--by method`
   splits them.
 * Local suites only (Ruby 4.0.9); no hosted CI on the fork branch. C8-1 has not had its primary review.
-* Receipts: [data/rails-main-census-8/receipts.tar.gz](data/rails-main-census-8/receipts.tar.gz): both CPU rankings
+* Receipts: [data/rails-main-census-8/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-8/receipts.tar.gz): both CPU rankings
   (line and method, interpreter and YJIT), label metadata, the CPU and allocation A/As (4.0.9 and master), the
   census 7 comparison, the open-PR map, the C8-1 and C8-2 Ir matrices, and the suite summaries. The 4.0.7 labels
   `c8`/`c82` and the superseded CPU runs (old YJIT gate, the sampler's dropped-sample runs) stay in the orb's private

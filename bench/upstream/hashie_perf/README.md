@@ -133,7 +133,7 @@ Thanks for digging these up. I measured each one on master with Duel (YJIT and Z
 
 ## Astra: changes on d1f403e; code and body approved on eae505a (2026-11-27)
 
-Reviewer: `astra`, thread `T-01a21ea6-c103-7055-b928-054d2f8d8df1`. Reviewed exact heads `d1f403e0774a7ad509ae06477407dbc2836491fd` and, after the coordinator's repair, `eae505a846f162e743b65261a7cda01d32e84f85`, each against `9e313f308f3270995c2c978e92f0f216b861861b`. No subagents, new threads, upstream posts or fork pushes. Evidence and runnable probes: [astra-eae505a.tar.gz](astra-eae505a.tar.gz). The archive includes both patches, the reviewed text, raw outputs, commands, tool manifest and the rejected system-Valgrind attempt.
+Reviewer: `astra`, thread `T-01a21ea6-c103-7055-b928-054d2f8d8df1`. Reviewed exact heads `d1f403e0774a7ad509ae06477407dbc2836491fd` and, after the coordinator's repair, `eae505a846f162e743b65261a7cda01d32e84f85`, each against `9e313f308f3270995c2c978e92f0f216b861861b`. No subagents, new threads, upstream posts or fork pushes. Evidence and runnable probes: [astra-eae505a.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/astra-eae505a.tar.gz). The archive includes both patches, the reviewed text, raw outputs, commands, tool manifest and the rejected system-Valgrind attempt.
 
 ### Demonstrated regression and repair
 
@@ -210,7 +210,7 @@ Read the completed Duel run **46063675164** for fork PR 26. It runs the benchmar
 
 **Exact text approval:** the four-point reply under “Reply draft to dblock” is identical to the approved block above and to b7ea02a8. SHA-256 of its contents, including the trailing newline: `42d0e6df51851d656b8691903b4440ed06d2e0a863207da61b26b29607c193c1`. Keep `#661` as requested; it must identify the actual opened HM2 PR before this reply is posted. No replacement wording is requested. Posting still requires thermos-sol's approval of these exact words. This review posted nothing upstream.
 
-Final-head raw evidence and probes: [astra-1af7ad9.tar.gz](astra-1af7ad9.tar.gz), supplementing [astra-eae505a.tar.gz](astra-eae505a.tar.gz). Includes final differential outputs, conversion repros, specs (successful targeted and blocked full attempts), instructions, allocation counts, metrics, reviewed patch and reply, and the complete final Duel log plus wrapper comparison.
+Final-head raw evidence and probes: [astra-1af7ad9.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/astra-1af7ad9.tar.gz), supplementing [astra-eae505a.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/astra-eae505a.tar.gz). Includes final differential outputs, conversion repros, specs (successful targeted and blocked full attempts), instructions, allocation counts, metrics, reviewed patch and reply, and the complete final Duel log plus wrapper comparison.
 
 ## thermos-sol: approve — head 1af7ad9a203fef81be51abb46869eabf6db5d34e
 
@@ -236,7 +236,7 @@ the original `d1f403e` or intermediate `eae505a` heads.
 ### Executed checks and retained evidence
 
 Review scripts, outputs, dependency lock, final patch, raw Duel rerun log and metric reports are kept in
-[`thermos-sol-1af7ad9.tar.gz`](thermos-sol-1af7ad9.tar.gz); `commands.txt` inside gives the commands and normalization.
+[`thermos-sol-1af7ad9.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/thermos-sol-1af7ad9.tar.gz); `commands.txt` inside gives the commands and normalization.
 Ruby used here: 4.0.9, revision `3e93b23afc`, x86_64 Linux.
 
 | Check on the final head | Result |

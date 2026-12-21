@@ -532,7 +532,7 @@ as requested. **Changes required:** a demonstrated keyword-forwarding regression
 and omitted master/ZJIT losses. No upstream writes or fork pushes.
 
 Scripts, raw outputs, source/API evidence and the validated rollback patch:
-[`thermos-sol-HM3-282ebcb.tar.gz`](thermos-sol-HM3-282ebcb.tar.gz). Paths below are inside that archive;
+[`thermos-sol-HM3-282ebcb.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/round2/thermos-sol-HM3-282ebcb.tar.gz). Paths below are inside that archive;
 `RUNS.md` gives commands and limitations. The reviewed branch still resolved to the full head above.
 
 ### R1 — P2: the optional value lets a keyword-marked Hash escape as keywords
@@ -734,7 +734,7 @@ is an explicit pre-opening check. This pass does not authorize opening or bless 
 
 ## Astra HM5: changes on 6b6f67b39c4f839154209f4d94ceadb416f82ddb
 
-2026-11-27, [review thread](https://ampcode.com/threads/T-01a21f3c-2ef1-726e-be84-05ebf5389576). Reviewed here without delegation. Verified the fork branch's full head, its sole parent `277e88e6ccc317497e6c20fb8b9e35abebc0fe19`, the complete diff, commit message, and exact HM5 title/body. No upstream write or fork push. Scripts, raw outputs, API responses and reproduction commands are in [`astra-HM5-6b6f67b.tar.gz`](astra-HM5-6b6f67b.tar.gz); paths below refer to that archive.
+2026-11-27, [review thread](https://ampcode.com/threads/T-01a21f3c-2ef1-726e-be84-05ebf5389576). Reviewed here without delegation. Verified the fork branch's full head, its sole parent `277e88e6ccc317497e6c20fb8b9e35abebc0fe19`, the complete diff, commit message, and exact HM5 title/body. No upstream write or fork push. Scripts, raw outputs, API responses and reproduction commands are in [`astra-HM5-6b6f67b.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/round2/astra-HM5-6b6f67b.tar.gz); paths below refer to that archive.
 
 ### R1: read-once changes results beyond the disclosed subclass read count
 
@@ -831,7 +831,7 @@ All four repositories are unarchived. Downloaded OmniAuth's latest released gem,
 
 **Verdict: changes under the requested strict equivalence contract.** Ordinary stored values agree in the new differential. Reentrant public callbacks can nevertheless change results without overriding `[]`; accepting only a subclass's reduced read count is not a complete compatibility boundary. This is not a demonstrated failure in OmniAuth or an identified security vulnerability. The coordinator can instead explicitly accept and disclose the broader boundary. The implementation itself is L0 and structurally sound.
 
-Scripts, raw outputs and source/API evidence are in [`thermos-sol-HM5-6b6f67b.tar.gz`](thermos-sol-HM5-6b6f67b.tar.gz). Paths below refer to that archive; `RUNS.md` gives reproduction commands and toolchain/measurement limitations. The candidate was not silently corrected.
+Scripts, raw outputs and source/API evidence are in [`thermos-sol-HM5-6b6f67b.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/round2/thermos-sol-HM5-6b6f67b.tar.gz). Paths below refer to that archive; `RUNS.md` gives reproduction commands and toolchain/measurement limitations. The candidate was not silently corrected.
 
 ### R1 — P2: reentrant callbacks change the returned value, not just a subclass's read count
 

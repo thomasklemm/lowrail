@@ -214,7 +214,7 @@ Hash to 2–3, +26 Hashes/op on Blog's invalid-article page. The current fix con
 `newhash` that the new core method receives. The old branch is left as is; use `kwsplat-fit-merge`.
 
 **Census of the fix** (`rfita/b` against `rmasa/b`, same harness and app copies,
-[receipts](data/ruby-41-watch/receipts.tar.gz)):
+[receipts](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/ruby-41-watch/receipts.tar.gz)):
 
 | Mode | Objects/workload, median | Workloads with fewer / more objects (beyond A/A) |
 | --- | ---: | ---: |
@@ -723,8 +723,8 @@ the five variants from `old.diff` = `41c689571a`'s `default.c` hunk and `new.dif
 harness gained `rss_kb_end` and `rss_kb_hwm` in `gc_long`, and
 [`ruby-bench-harness.rb`](../../fixtures/corpus/ruby-41-watch/gcstep/ruby-bench-harness.rb) loads `gcmajors` when
 `GCMAJORS_SO` is set. Receipts (shipit JSONs with per-GC records, census `gc_long` per workload, bigslot runs, queue
-log, report): [`data/ruby-17251-2026-11-25/receipts.tar.gz`](data/ruby-17251-2026-11-25/receipts.tar.gz); the first
-pass's stay in [`data/ruby-17251-2026-11-24/`](data/ruby-17251-2026-11-24/receipts.tar.gz).
+log, report): [`data/ruby-17251-2026-11-25/receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/ruby-17251-2026-11-25/receipts.tar.gz); the first
+pass's stay in [`data/ruby-17251-2026-11-24/`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/ruby-17251-2026-11-24/receipts.tar.gz).
 
 ## 3. No 320 B slot: objects of 257–320 B now take 512 B
 
@@ -861,6 +861,6 @@ on top of the census 4 overlays. Both Rubies use the resulting lockfile.
   same GCC 12.2.0 and configure flags as master; allocation and GC counts do not depend on the compiler.
 * Redmine's API and pages returned HTTP 403 from the orb; existing reports were searched through GitHub (ruby/ruby,
   ruby/prism PRs and issues) and web search.
-* Receipts: [data/ruby-41-watch/receipts.tar.gz](data/ruby-41-watch/receipts.tar.gz) holds every compare output and
+* Receipts: [data/ruby-41-watch/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/ruby-41-watch/receipts.tar.gz) holds every compare output and
   each run's JSON trimmed to the top 50 sites per workload (no sites for GC and Callgrind runs). Full receipts stay under
   `.lowrail/private/ruby-41-watch/`.

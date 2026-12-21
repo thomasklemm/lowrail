@@ -434,7 +434,7 @@ orphan-cleanup change, `dd6f1c2245b9b617448d632c678b47ecb3fcf51f`, is preserved.
 
 ## Reproduction and retained evidence
 
-The [machine-readable evidence export](../../bench/upstream/test_overhead/evidence.json)
+The [machine-readable evidence export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/test_overhead/evidence.json)
 retains **475 windows across 52 cohorts**, instructions, objects, heap/JIT
 observations, log hashes and rejected cohorts, plus twelve distinct lockfile
 contents and the deduplicated exact 649-row outcome/transaction stream.

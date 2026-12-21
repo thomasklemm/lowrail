@@ -3,7 +3,7 @@
 Stack head 3d33163260 against main eeab6b0037, floor app, Ruby 4.0.10 YJIT, `MODE=yjit WARMUP=3000
 OUT=/tmp/rf2full/wall-yjit-w3000 ../run_wall.sh S` (`script/upstream-bench --gems '' --modes '' --wall 30 --wall-mode
 yjit --warmup 3000 --core 2`), logging as generated then `:fatal`, one cohort at a time, nothing else running.
-CPU: Intel(R) Xeon(R) Processor @ 2.60GHz. Raw: [raw.tar.xz](raw.tar.xz). Replaces the stopped
+CPU: Intel(R) Xeon(R) Processor @ 2.60GHz. Raw: [raw.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rf2/full/wall-yjit-w3000/raw.tar.xz). Replaces the stopped
 [partial](../wall-yjit-w3000-partial/README.md).
 
 | Shape | Ruby, mode | Logging | Request | main | shape | Change [95%] | A/A [95%] | Claim | JIT-flat |

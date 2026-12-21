@@ -2,6 +2,8 @@
 
 Current overview and priorities: [inventory](inventory.md).
 
+For raw runs, look up the evidence path in the [manifest](../../data.tsv). [Lowrail data](../data.md) uses the same paths.
+
 These are scoped upstream changes, not extra Lowrail request prices or whole-application speed claims.
 
 **Checked on 2026-10-22:** every merged/open label below was verified with

@@ -69,7 +69,7 @@ cells (270 → 269 for 0e133c23c1) count the same requests with its own warm-up.
 | H2 | −3.2% (A/A 0.08%) | +0.5% (A/A 0.02%) |
 
 Single base and candidate cells except 0e133c23c1 and H2 (two base runs); base runs across all triage processes agreed
-within 0.1% (`GET /ok` generated: 1,176,629 to 1,178,253). Raw: [shape-runs.tar.xz](shape-runs.tar.xz).
+within 0.1% (`GET /ok` generated: 1,176,629 to 1,178,253). Raw: [shape-runs.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rf2/shapes-triage/shape-runs.tar.xz).
 
 ## Probe
 
@@ -104,7 +104,7 @@ cost: it is documented with `**kwargs`, and any `**kwargs` parameter allocates o
 
 Active Job, [rf2_job_info.rb](../rf2_job_info.rb) / [rf2_job_warn.rb](../rf2_job_warn.rb): one enqueue and one
 execute of a serialized job, as a worker runs it, logger at `:info` or `:warn`. Ruby 4.0.9 interpreter, Callgrind
-per operation over 500 after 1,000 warm-up, main twice as A/A, main against U ([job-runs.tar.xz](job-runs.tar.xz)):
+per operation over 500 after 1,000 warm-up, main twice as A/A, main against U ([job-runs.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rf2/shapes-triage/job-runs.tar.xz)):
 
 | | `:info` Ir | A/A | `:info` objects | `:warn` Ir | A/A | `:warn` objects |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -119,7 +119,7 @@ raised while building an unconsumed payload no longer happens, since the payload
 ### thermos-sol on ce073be9bc: changes; restacked as 3d33163260 (2026-12-01)
 
 Review: [artifact](https://ampcode.com/artifacts/rf2-thermos-review-1cb68127-ebf4-4294-ab6a-fbaaff153dfb), receipts
-[review/thermos-sol-ce073be9bc.tar.xz](../review/thermos-sol-ce073be9bc.tar.xz). Must-fixes adopted: (1) `notify` and
+[review/thermos-sol-ce073be9bc.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/rf2/review/thermos-sol-ce073be9bc.tar.xz). Must-fixes adopted: (1) `notify` and
 `notify_lazily` resolve the caller location themselves from the caller's `caller_depth`, unchanged, and `emit_to`
 takes the location (commit 1 had added 1 to a public argument: `caller_depth: -1` emitted instead of raising, a
 `to_int` depth raised `NoMethodError`); lib code identical to [the reviewer's patch](../review/thermos-sol-fix.patch);

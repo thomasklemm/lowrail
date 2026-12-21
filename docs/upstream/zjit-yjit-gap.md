@@ -94,7 +94,7 @@ No crash, wrong result or divergence turned up.
   by each reason's share of the extra generic calls at the benchmark's price per call; "codegen quality" is the JIT
   code delta without the entry trampoline. These are estimates of the same kind as the 11-03 per-reason Ir.
 * **Counters:** `--zjit-stats-iseq` and `--yjit-stats=quiet`, 150 warmup and 10 measured iterations, same fixed heap.
-* Receipts: [`data/zjit-yjit-gap/z13-receipts.tar.gz`](data/zjit-yjit-gap/z13-receipts.tar.gz): every run's JSON
+* Receipts: [`data/zjit-yjit-gap/z13-receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-yjit-gap/z13-receipts.tar.gz): every run's JSON
   (gate, attempts, heap), the dump summaries, the stats JSONs, and the report, classes and sites tables.
 
 ## Symbol block arguments on Rails main after VB1
@@ -398,7 +398,7 @@ every run used its own copy of ruby-bench.
 * **Counters:** `--zjit-stats-quiet` / `--yjit-stats=quiet` on the plain build, 15 warmup and 10 measured
   iterations (`GAP_MODE=stats`).
 * Runner: [`zjit_yjit_gap_run.sh`](../../bench/upstream/zjit_yjit_gap_run.sh). Receipts:
-  [`data/zjit-yjit-gap/receipts.tar.gz`](data/zjit-yjit-gap/receipts.tar.gz). It contains every dump summary JSON,
+  [`data/zjit-yjit-gap/receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-yjit-gap/receipts.tar.gz). It contains every dump summary JSON,
   the stats and per-ISEQ JSONs, the full report and site tables per benchmark, and the combined table.
 
 ## Totals

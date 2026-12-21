@@ -478,6 +478,6 @@ against the A/A, no overlap with open PRs. **None clears it.**
   claims, not request time.
 * The census harness sets route-set `default_url_options` and Action Mailer URL options in every app (shared
   control), which inflates R2-3's breadth (only Fizzy sets route-set defaults itself).
-* Receipts: [data/rails-framework-census/receipts.tar.gz](data/rails-framework-census/receipts.tar.gz) holds the
+* Receipts: [data/rails-framework-census/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-framework-census/receipts.tar.gz) holds the
   framework rankings (both modes), probe rankings, every compare output (`--detail`), the per-app table, micro,
   control and suite outputs, and each run's JSON trimmed to the top 200 sites per workload.

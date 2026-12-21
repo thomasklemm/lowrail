@@ -87,7 +87,7 @@ list is `generate_message`'s internal lookup chain (the method is `:nodoc:`; act
 list first; and main already gives such a Proc two different lists and takes whichever non-nil comes first. The body
 says it in one sentence and the commit message names it.
 
-Astra round (2026-11-30, head `c36278bed7`, evidence [astra/em1-astra-evidence.tar.xz](astra/em1-astra-evidence.tar.xz)):
+Astra round (2026-11-30, head `c36278bed7`, evidence [astra/em1-astra-evidence.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/error_messages/astra/em1-astra-evidence.tar.xz)):
 outside the Proc boundary, 48 of 207 cases per i18n version differ. 12 are a custom backend whose `translate` builds its
 answer from `:default` (same generated-options boundary, without Procs). 36 change the configuration between the
 scoped miss and the next lookup: a backend swap, `store_translations` or a locale switch from another thread, fiber or
@@ -182,8 +182,8 @@ nothing else running, GC off, JIT-flat in all 90 processes:
 `script/cpu-census` (patched Valgrind 3.19.0 in `/opt/c8-valgrind`) and `script/census` with fixed heap
 (`census14/heap.sh`), `--only` the invalid-form workload of each app, corpus `censusb` set up on main `8b77cc819b`
 ([setup_4010.sh](requests/setup_4010.sh), [run_4010.sh](requests/run_4010.sh)). Main twice (A/A) and the branch
-`033a4e7f27`. Raw: [cpu-census-em1.tar.xz](requests/cpu-census-em1.tar.xz),
-[census-alloc-em1.tar.xz](requests/census-alloc-em1.tar.xz); table from [summary.rb](requests/summary.rb):
+`033a4e7f27`. Raw: [cpu-census-em1.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/error_messages/requests/cpu-census-em1.tar.xz),
+[census-alloc-em1.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/error_messages/requests/census-alloc-em1.tar.xz); table from [summary.rb](requests/summary.rb):
 
 | app | workload | mode | main Ir | A/A | branch Ir | change |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -206,7 +206,7 @@ unchanged.
 
 Wall time with GC on, the census harness's `wall` mode, run serially and pinned to core 3 with nothing else running
 ([run_zjit_wall.sh](requests/run_zjit_wall.sh), [zjit_wall_lane.sh](requests/zjit_wall_lane.sh),
-[zjit_wall.rb](requests/zjit_wall.rb); raw [zjit-wall-gc-on.tar.xz](requests/zjit-wall-gc-on.tar.xz)). Each run is a
+[zjit_wall.rb](requests/zjit_wall.rb); raw [zjit-wall-gc-on.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/error_messages/requests/zjit-wall-gc-on.tar.xz)). Each run is a
 fresh process, 20 rounds per app in rotating order, the 10th-percentile window per process, and every process passed
 the JIT-flat gate ([zjit-wall-gc-on.txt](requests/zjit-wall-gc-on.txt)):
 
@@ -228,7 +228,7 @@ time with GC needs its own GC-on cohort), so blog's row isn't counted either way
 
 Callgrind with GC off in the window, `script/cpu-census --modes zjit --only` on the censusbz copies (set up on master
 with F1's overlays, [setup_master.sh](requests/setup_master.sh); [run_zjit_cpu.sh](requests/run_zjit_cpu.sh), raw
-[cpu-census-em1-zjit.tar.xz](requests/cpu-census-em1-zjit.tar.xz), [table](requests/cpu-zjit-master-table.md)).
+[cpu-census-em1-zjit.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/error_messages/requests/cpu-census-em1-zjit.tar.xz), [table](requests/cpu-zjit-master-table.md)).
 pingcrm and hackatime are missing from the master corpus because their databases were already taken by the 4.0.10
 copies on this orb's shared PostgreSQL:
 

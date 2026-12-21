@@ -53,7 +53,7 @@ master `9aa0898240`, 8 files, +126/−42. Not a PR.
 * Ranking: [`bench/upstream/zjit_iseq_rank.rb`](../../bench/upstream/zjit_iseq_rank.rb) (ISEQ × counter, by apps
   reached, then per-op cost) and [`bench/upstream/zjit_iseq_leads.rb`](../../bench/upstream/zjit_iseq_leads.rb)
   (lead totals). Raw JSONs and both rankings:
-  [`data/zjit-iseq-leads/receipts.tar.gz`](data/zjit-iseq-leads/receipts.tar.gz).
+  [`data/zjit-iseq-leads/receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-iseq-leads/receipts.tar.gz).
 
 **Code region caveat (found 2026-11-03 via F1).** With `--zjit-stats` the default 64 MiB
 `--zjit-exec-mem-size` filled in fizzy, fizzy-mysql and lobsters (`compile_error_out_of_memory` 195k / 168k / 74k;

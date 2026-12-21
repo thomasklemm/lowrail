@@ -25,7 +25,7 @@ sends that take the visibility check in `vm_call_method` (FCALL and `send` don't
   `trust` for host connections).
 * Two passes: v1 (sites only) and v2 (sites plus caller classes and the replayed guards). Per-workload totals agree
   (v2 Blog `POST comment` 36.5 vs 36.0, one extra protected send in one of ten requests). Raw JSON of both:
-  [raw.tar.xz](raw.tar.xz).
+  [raw.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/census/raw.tar.xz).
 
 ## Results
 

@@ -116,6 +116,8 @@ class PrQueueTest < Minitest::Test
     assert_empty problems.("built", measured)
     assert_empty problems.("reviewed", "Since #58211 (156cd688e9) on 8.1, 3 tests fail; see https://example.com/1.5x.")
     assert_empty problems.("closed", measured, ["script/pr-queue"])
+    assert_empty problems.("closed", measured, ["docs/upstream/data/gem-census/receipts-rerun.tar.xz", "bench/upstream/zjit-stats/raw"])
+    refute_empty problems.("closed", measured, ["bench/upstream/zjit-stats/ra"])
     assert_equal ['evidence "bench/upstream/gone" doesn\'t exist', "body has numbers (28 objects) but no evidence: path"],
                  problems.("closed", measured, ["bench/upstream/gone"], repo: "rails/rails", pr: 1)
     # Only the PRs opened before the rule and items closed without a PR are exempt.

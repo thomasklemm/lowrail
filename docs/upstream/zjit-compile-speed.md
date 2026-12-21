@@ -426,10 +426,10 @@ earlier −3…−5% on lobsters (master `0c404b09a0`, `9aa0898240`) was right i
 `handle_caller_saved_regs` in lobsters' recorded compile Ir is larger than the railsbench profile (7.7%) suggested.
 No runtime improvement is demonstrated.
 
-**Receipts.** [`raw/rounds.tar.gz`](../../bench/upstream/ruby19681/raw/rounds.tar.gz): the 30 run_benchmarks JSON
+**Receipts.** [`raw/rounds.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/ruby19681/raw/rounds.tar.gz): the 30 run_benchmarks JSON
 files and their tables (the full stdout of each run was overwritten by its table file when copying; the JSON is
-complete). [`raw/cg-logs.tar.gz`](../../bench/upstream/ruby19681/raw/cg-logs.tar.gz) and
-[`raw/cg-annotate-top80.txt.gz`](../../bench/upstream/ruby19681/raw/cg-annotate-top80.txt.gz): Callgrind logs and the
+complete). [`raw/cg-logs.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/ruby19681/raw/cg-logs.tar.gz) and
+[`raw/cg-annotate-top80.txt.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/ruby19681/raw/cg-annotate-top80.txt.gz): Callgrind logs and the
 top of `callgrind_annotate --inclusive=yes` per profile. Totals are independently checkable from both archives;
 the HCSR/regalloc rows fall outside the top-80 excerpts. The six full profiles (about 15 MB) were left in the
 [builder's orb](https://ampcode.com/threads/T-01a21185-f476-74e4-a119-190f520109fd) at

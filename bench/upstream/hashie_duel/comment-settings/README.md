@@ -130,7 +130,7 @@ his second comment suggested doing both in the same PR.
 
 ### Demonstrated counterexamples and boundaries
 
-The archive [astra-comment-settings.tar.gz](astra-comment-settings.tar.gz) contains downloaded primary sources,
+The archive [astra-comment-settings.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/comment-settings/astra-comment-settings.tar.gz) contains downloaded primary sources,
 API responses, raw logs/artifacts and the executable probes; names below are relative to its top directory.
 `probe-duel.rb` loads the actual RubyGems Duel 0.3.1 code, replacing only its GitHub transport for comment tests.
 `probe-duel.log` records these assertions:
@@ -438,7 +438,7 @@ the old body's claims; do not apply a separate alternative from this historical 
 
 ### Reproduction and retained evidence
 
-One archive next to this record: [thermos-sol-comment-settings.tar.gz](thermos-sol-comment-settings.tar.gz), under
+One archive next to this record: [thermos-sol-comment-settings.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/comment-settings/thermos-sol-comment-settings.tar.gz), under
 10 MB. It contains reviewed item snapshots, diffs/messages, exact source tarballs and released gems, primary API
 responses, run logs and artifact archives, all probes and their outputs. No new performance number is claimed.
 Raw data collection scripts are `fetch-source.sh`, `fetch-evidence.sh`, `check-warning.sh`; additional GraphQL edit
@@ -723,7 +723,7 @@ snapshot. Read dblock's “Rebase thx” and confirmed HD3 merged at 12:11:56 UT
 `python3 check.py` passes both exact-head confirmations; reran the actual Danger v0.3.0 script's true/false
 differential successfully. No new CI or live workflow run is claimed, and no fork/upstream write occurred.
 Scripts, commit objects/diffs, primary API responses, text snapshots and outputs for both confirmations are in
-[astra-rebase-confirm.tar.gz](astra-rebase-confirm.tar.gz). Existing released-source fixtures remain in the
+[astra-rebase-confirm.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/comment-settings/astra-rebase-confirm.tar.gz). Existing released-source fixtures remain in the
 earlier evidence archives. The coordinator retains the lease-protected PR-branch update; this review made none.
 
 ## thermos-sol HDC1 rebase confirmation: approve on fc32b9576053983142d5b91d48687599efd7442d
@@ -739,7 +739,7 @@ committer is Thomas, the SSH signature is GitHub-verified, trailers are empty, a
 Current title/body/impact match the prior approval; title/body also match the live PR. No replacement text needed.
 
 `python3 check.py` passes every assertion, including complete tree equality, and the bundled-history offline
-replay also passes. Evidence is in [thermos-sol-rebase-confirmations.tar.gz](thermos-sol-rebase-confirmations.tar.gz):
+replay also passes. Evidence is in [thermos-sol-rebase-confirmations.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_duel/comment-settings/thermos-sol-rebase-confirmations.tar.gz):
 script/output, original and candidate commit objects/diffs/trees, item snapshots, primary API responses and a
 complete Git bundle for both confirmations. Confirmed dblock's actual "Rebase thx" comment at 12:12:31 UTC.
 This is an exact-delta confirmation, not a new runtime/CI claim; no fork push, settings change, live workflow or

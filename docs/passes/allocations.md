@@ -41,7 +41,7 @@ enumerated objects are temporary churn, not retained application data.
   `redprints-alloc-r4`, with only framework gems patch-updated to 8.1.4,
   supplies this survey. Its Inertia 3.21.2 and Freezolite are retained. Starter
   has Inertia 3.22.0; PingCRM 3.23.0. Locks/manifests/runtime hashes are in the
-  [numeric export](allocations-results.json). The corpus pin was not changed.
+  [numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/allocations-results.json). The corpus pin was not changed.
 - After 400 successful requests, record three GC-enabled, tracing-off
   100-request totals. Then enable `ObjectSpace.trace_object_allocations` for
   **N=20** requests with GC disabled so short-lived objects cannot vanish
@@ -189,7 +189,7 @@ The −0.003 object estimate is signed N=0 subtraction overhead (raw on=0 in
 some rounds), not negative physical allocations; do not clamp the estimator.
 Object differences are exactly **26 / 13 / 15 / 3** in every paired round.
 Full signed samples, controls, actual JIT state and specimen hashes are in
-[allocations-micros.json](allocations-micros.json). Interpreter Ir is never
+[allocations-micros.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/allocations-micros.json). Interpreter Ir is never
 relabeled YJIT time.
 
 ### YJIT micro results and rejected controls

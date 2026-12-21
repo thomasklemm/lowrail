@@ -296,6 +296,6 @@ RuboCop clean. No open PR touches `ast`; #48531 changes `except_predicates` in t
 * `c6p` is census 6's pin measured on census 7's copies, so the merge-wave comparison shares databases and data;
   it is not census 6's `c62` receipts (those copies are gone).
 * Local suites only (SQLite adapter); no hosted CI on the fork branches yet.
-* Receipts: [data/rails-main-census-7/receipts.tar.gz](data/rails-main-census-7/receipts.tar.gz): both rankings,
+* Receipts: [data/rails-main-census-7/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-7/receipts.tar.gz): both rankings,
   label metadata, the A/A, merge-wave and candidate comparisons (`--detail`, `--markdown`), the open-PR map, the
   SQL digest diffs, the micro, the control and the suite summaries.

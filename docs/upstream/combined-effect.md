@@ -138,9 +138,9 @@ receipts.
 * **GC count per iteration is unchanged:** railsbench about 6.3 runs (0.73–0.79 major), lobsters about 0.64 (no
   major), in both trees. Saving 0.4% of the objects does not remove a GC run from a 6-run iteration.
 
-Receipts: [`data/combined-effect/receipts.tar.xz`](data/combined-effect/receipts.tar.xz) holds every census run
+Receipts: [`data/combined-effect/receipts.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/combined-effect/receipts.tar.xz) holds every census run
 JSON, log and `meta.json` for `with`, `with2`, `without` and `without2`.
-[`data/combined-effect/walltime.tar.xz`](data/combined-effect/walltime.tar.xz) holds every wall-time process
+[`data/combined-effect/walltime.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/combined-effect/walltime.tar.xz) holds every wall-time process
 JSON and log, including the discarded round 1.
 
 ## ZJIT (bet F2)
@@ -310,7 +310,7 @@ an equal or larger one at the same call.
 * **GC:** objects per iteration fall 1.7% in both benchmarks, but GC runs in the 3-iteration window do not change
   (railsbench 12–14, lobsters 1–2 in both trees).
 
-Receipts: [`data/combined-effect/zjit.tar.xz`](data/combined-effect/zjit.tar.xz) holds the run JSONs, logs and
+Receipts: [`data/combined-effect/zjit.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/combined-effect/zjit.tar.xz) holds the run JSONs, logs and
 `meta.json` of every census label (`zw`, `zw2`, `zwo`, `zwo2`, the stats labels `zsw`, `zsw2`, `zswo`, `zswo2`, the
 single-revert labels `zs1`/`zs1b` for #59541, `zs37`/`zs37b` for #59537 and `zs68`/`zs68b` for #59568, and the
 1024 MiB reruns `zmw`, `zmw2`, `zmwo`, `zmwo2`, `zm41`, `zm41b`, `zm37`, `zm37b`), the summarized
@@ -559,7 +559,7 @@ reaches 1.5%, and the harness has no ZJIT flat check. The Rails-axis rows sit 3�
 same way as bet F2's −0.5% (15 warmups, A/A ≤ 0.18%), but a ZJIT instruction claim needs F2's longer harness.
 
 
-Receipts: [`data/combined-effect/r3.tar.xz`](data/combined-effect/r3.tar.xz) holds every census run JSON, log and
+Receipts: [`data/combined-effect/r3.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/combined-effect/r3.tar.xz) holds every census run JSON, log and
 `meta.json` (`r3w`, `r3w2`, `r3wo`, `r3wo2`, `r3zw`, `r3zw2`, `r3zw3`, `r3zwo`, `r3zwo2`, `r3rwo`, `r3rwo2`), the ruby-bench allocation JSONs and logs, the Valgrind
 logs and `.ir`/`.jit` files, the revert log and the Lobsters SQL dumps.
 
@@ -821,7 +821,7 @@ compiling in the measured window, shipit's A/A reaches 2.3%, and the harness has
 rows point the same way as the interpreter's.
 
 
-Receipts: [`data/combined-effect/r4.tar.xz`](data/combined-effect/r4.tar.xz) holds every census run JSON, log and
+Receipts: [`data/combined-effect/r4.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/combined-effect/r4.tar.xz) holds every census run JSON, log and
 `meta.json` (`r4w`, `r4w2`, `r4wo`, `r4wo2`, `r4zw`, `r4zw2`, `r4zw3`, `r4zwo`, `r4zwo2`, `r4rwo`, `r4rwo2`), the
 ruby-bench allocation JSONs and logs, the Valgrind logs and `.json`/`.jit` summaries, the attribution JSON, the PR
 list, the revert logs and both tree diffs.

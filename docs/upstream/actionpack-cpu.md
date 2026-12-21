@@ -275,6 +275,6 @@ identical on main and both branches. No hosted CI; no Thermos review (nothing is
   approximation (an Active Support frame under an app callback counts as app/AR).
 * Four SQLite census apps only this round; lobsters/shipit/railsbench from ruby-bench.
 * Micros are best-of on one orb; wall time is ruby-bench on the same orb with an A/A control, 3 rounds.
-* Receipts: [data/actionpack-cpu/receipts.tar.gz](data/actionpack-cpu/receipts.tar.gz) holds the analyze/rank
+* Receipts: [data/actionpack-cpu/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/actionpack-cpu/receipts.tar.gz) holds the analyze/rank
   outputs (JSON and text), call counts, wall-time logs and census compare output; the raw dumps (large) stay in the orb under `.lowrail/private/census/prof-main/` and
   `work/prof/main/`; the rankings above are reproduced by `analyze.rb` and `rank.rb`.

@@ -390,7 +390,7 @@ either candidate's line.
 * Reviews were subagents, not the Sol/Astra reviews DECISIONS names.
 * MySQL, Trilogy and PostgreSQL suites were not run for CP-3 (no server in this orb); the change is in Active Model
   and adapter-independent.
-* Receipts: [data/rails-common-paths-2/receipts.tar.gz](data/rails-common-paths-2/receipts.tar.gz) (every Callgrind
+* Receipts: [data/rails-common-paths-2/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-common-paths-2/receipts.tar.gz) (every Callgrind
   log, `ns.tsv`, ruby-bench logs, suite logs, review and adversarial probe scripts and outputs, the CP-4 runs).
   [`dtp_dst_repro.rb`](../../bench/upstream/common_paths_2/dtp_dst_repro.rb) is the CP-4 DST repro;
   [`lowrail_count.rb`](../../bench/upstream/common_paths_2/lowrail_count.rb) counts calls per ruby-bench iteration.

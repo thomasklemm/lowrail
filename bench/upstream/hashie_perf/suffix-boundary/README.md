@@ -172,7 +172,7 @@ only one green under the interpreter and YJIT in every attempt.
 
 Runs: aa 46371759816, fix 46371763347, d 46372630748, e 46372635707, g 46373441524, f 46373445604; second round aa2
 46375953816, h 46375958308, i 46375960752. Per attempt and
-job: `duel/JIT/NAME-RUN-aN.summary.txt` and `.json`; the job logs are in [duel/logs.tar.gz](duel/logs.tar.gz).
+job: `duel/JIT/NAME-RUN-aN.summary.txt` and `.json`; the job logs are in [duel/logs.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/suffix-boundary/duel/logs.tar.gz).
 Table: `python3 -I probes/duel_summary.py duel`.
 
 ## Held, and what would unblock it

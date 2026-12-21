@@ -108,7 +108,7 @@ Fresh artifact manifest SHAs (not production activation claims):
 - Token: `829a2a84c291a30ac7c9520e14bb5ddaa22db31ad0aa74ae75c18ffbe9991523`.
 - Filter: `01e4aa76b2ef8030a5fcd17e80874650e0d6d54897571349677ed5af94326bf5`.
 
-The [numeric export](sealed-micros.json) includes exact source/tool/fixture/
+The [numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/sealed-micros.json) includes exact source/tool/fixture/
 artifact/runtime/harness pins, paired intervals, rounds, window endpoints,
 heap capacities and controls. Raw app responses, tokens and logs remain
 private. Run the corresponding `bench/experiments/sealed_collection.rb`,
@@ -376,7 +376,7 @@ passes an untimed 50-request check: **50 hits, zero fallbacks, zero lifetime/
 delta trace exits**. At that publication no YJIT instruction cohort had
 started; the later finite warmup-v2 result below is rejected.
 
-The [numeric export](sealed-form-request.json) retains artifact, fixture,
+The [numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/sealed-form-request.json) retains artifact, fixture,
 runtime/harness/source pins, per-round values, all controls and window/heap/GC
 endpoints, native probes and per-arm trace-self annotations. Raw responses,
 cookies and logs stay private. The historical `measurement_complete` flag
@@ -451,7 +451,7 @@ selected-arm salvage or promotion occurred. Native `vm_trace` function self
 Ir/request is exactly **0 in every arm/round and both modes** (72 deltas),
 from this YJIT cohort's own N=50 minus N=0 dumps, not the interpreter windows.
 
-The [numeric export](sealed-form-yjit-v2.json) retains the full result,
+The [numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/sealed-form-yjit-v2.json) retains the full result,
 source/build/runtime/harness pins, original samples, every rejection and
 per-arm trace-self annotations. Runtime and harness file hashes were checked
 against the pinned Git revision. Raw files and the byte-identical artifact
@@ -468,7 +468,7 @@ One new finite run used exact published build/measurement head
 `df827fe2e92cede4dff9eb8dcefe05a54ab1bc673dd2f85e6832ac22ad527482`.
 Only form unit 18 is enabled; links are denylisted, and there are no delivered
 files/templates. Artifact source pins and every runtime/harness fingerprint
-are in the [new numeric export](sealed-form-request-budget.json), checked
+are in the [new numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/sealed-form-request-budget.json), checked
 against that exact Git head. This is not a rescore of `f39bcd7`, whose
 historical `measurement_complete:false` export is unchanged.
 

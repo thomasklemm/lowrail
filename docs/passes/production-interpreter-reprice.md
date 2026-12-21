@@ -33,7 +33,7 @@ controls, and both total AND GC-excluded A/A 95% intervals containing zero
 within ±0.5%. All 18 workers ran sequentially. The private worker is byte-identical
 to the historical worker; the detached driver changes only pins, gate reference
 and one-slot metadata. Both complete sources are in the
-[numeric export](production-interpreter-reprice-results.json).
+[numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/production-interpreter-reprice-results.json).
 
 No YJIT component or idle companion ran in this cohort. The JIT-specific idle
 control is not applicable, not an executed pass. All actual warm-request guard,

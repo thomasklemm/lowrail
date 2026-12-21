@@ -16,11 +16,11 @@ process starts from setup's database (`census14z/db.sh restore`), `RUBY_GC_HEAP_
 * Driver: [pipeline.sh](../pipeline.sh) (count, then master I Y Z Z Y I, proto I Y Z Z Y I, h9 Z Z),
   [pipeline2.sh](../pipeline2.sh) (proto2 I Z Z I); all seven apps in parallel, one lane per app.
   Tables: [cg_compare.rb](../cg_compare.rb); per-function differences: [fn_diff.rb](../fn_diff.rb).
-* Raw dumps and logs: [cg.tar.xz](cg.tar.xz) (master, proto, h9); proto2 v1 (partial) and v2:
-  [superseded-proto2-v1-v2-cg.tar.xz](superseded-proto2-v1-v2-cg.tar.xz).
+* Raw dumps and logs: [cg.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/request/cg.tar.xz) (master, proto, h9); proto2 v1 (partial) and v2:
+  [superseded-proto2-v1-v2-cg.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/request/superseded-proto2-v1-v2-cg.tar.xz).
 
 proto2 cells are v3 (`a3a8cd32b5`): [cg-table.md](cg-table.md), [cg-compare.json](cg-compare.json), dumps in
-[cg-proto2-v3.tar.xz](cg-proto2-v3.tar.xz). The proto2 v2 (`4876416b0e`) cells are superseded and kept in
+[cg-proto2-v3.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/request/cg-proto2-v3.tar.xz). The proto2 v2 (`4876416b0e`) cells are superseded and kept in
 [cg-table-with-proto2-v2.md](cg-table-with-proto2-v2.md); they agree with v3 within the A/As.
 
 ## Results (steady Ir per operation, M Ir)
@@ -79,7 +79,7 @@ redprints-cfp +0.02%, writebook −0.03%; ZJIT: −1.03%, −0.11%, −0.09%, �
 
 * **h9 ZJIT on CASA failed in both twins**: HTTP 500 on `PATCH casa case` (`PATCH /casa_cases/cina-10-1001`) under
   Callgrind, while master and proto ZJIT pass. A clean debug lane (`CENSUS_DEBUG=1`, nothing else touching the
-  database; [h9-casa-debug.tar.xz](h9-casa-debug.tar.xz)) shows the cause: **`TypeError: no implicit conversion of
+  database; [h9-casa-debug.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/protected-calls/request/h9-casa-debug.tar.xz)) shows the cause: **`TypeError: no implicit conversion of
   Array into Hash` at `app/models/casa_case.rb:206`** (`update!(args)` inside `transaction` in
   `CasaCase#update_cleaning_contact_types`), raised 10 times. The same app on master ZJIT (`zjit_list.rb`-style run
   with `--zjit-call-threshold=1`, outside Valgrind) raises it 0 times; h9 raises it 10 times there too, where the

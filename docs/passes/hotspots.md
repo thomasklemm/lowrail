@@ -308,7 +308,7 @@ The measured lock SHA-256 is
 Campfire retains its **8.2.0.alpha** lock and is never pooled into the primary
 ranking. Locks, loaded gem versions, actual heaps, all signed attribution
 counts, controls, source/tool fingerprints and worker-log digests are in
-[`hotspots-results.json`](hotspots-results.json). Neither cookies nor response
+[`hotspots-results.json`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/hotspots-results.json). Neither cookies nor response
 bodies are exported. The allocation pools and their eligibility limits remain
 those in [allocations.md](allocations.md), not new counts inferred from Ir.
 
@@ -843,7 +843,7 @@ rerun as a replacement.** Two separately declared six-round detail cohorts
 export the same sampler's retained frame dictionary **after all windows**;
 sampling, requests, heap floors, Valgrind and controls are unchanged. Their
 independent verdicts and per-method round values are in
-[`hotspots-detail-results.json`](hotspots-detail-results.json). Raw frame/stack
+[`hotspots-detail-results.json`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/hotspots-detail-results.json). Raw frame/stack
 captures and logs remain with the private cohort outputs; the sanitized export
 contains frame locations, round denominators, method/family statistics and
 raw-capture/log digests, not cookies or bodies. This is the unavoidable new

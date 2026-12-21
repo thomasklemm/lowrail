@@ -1,6 +1,6 @@
 # Astra review of hashie pull request 671
 
-**Request changes on `c6b53fa7f15ad38beb053f3b8d6b00dc1fed5cb9`.** Reviewed independently in `T-01a22631-74dc-7570-9aeb-54fb782fa174` on 2026-11-29, against immediate base `71943821c8169ffc8aee46a4850ce082ec6177d9`. No GitHub comment, review, reaction, fork push or settings change was made. The coordinator's review was not read. Scripts, exact source snapshots and raw results are in [astra/evidence.tar.gz](astra/evidence.tar.gz).
+**Request changes on `c6b53fa7f15ad38beb053f3b8d6b00dc1fed5cb9`.** Reviewed independently in `T-01a22631-74dc-7570-9aeb-54fb782fa174` on 2026-11-29, against immediate base `71943821c8169ffc8aee46a4850ce082ec6177d9`. No GitHub comment, review, reaction, fork push or settings change was made. The coordinator's review was not read. Scripts, exact source snapshots and raw results are in [astra/evidence.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/review-671/astra/evidence.tar.gz).
 
 ## A valid encoded name can read the wrong key
 
@@ -98,6 +98,6 @@ The code comment/body really make the false multibyte claim. Independently ran `
 
 Tone complies with Upstream etiquette and Nothing internal upstream: invited, concrete review; no ping, credit claim, internal names, queue/process details or Lowrail link. The measurements bear on the proposed fix. No required wording replacements. No GitHub posting or draft edit was made.
 
-Evidence: [astra/draft-text-evidence.tar.gz](astra/draft-text-evidence.tar.gz), plus the existing Duel logs, sweep summaries and original Astra archive.
+Evidence: [astra/draft-text-evidence.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/hashie_perf/review-671/astra/draft-text-evidence.tar.gz), plus the existing Duel logs, sweep summaries and original Astra archive.
 
 2026-11-29 confirmation: **approve** body SHA-256 **`2da568d7d51ed8669dbc011fc27d2c0fe6a30ddca6aae3be4f1d117365f9fea7`** at Lowrail `6d259802`, superseding `2697e71c…`; the body diff changes only the counts sentence to “Dozens of characters…”. `out/trail-bytes.txt` supports dozens even among Unicode-mapped characters (Shift_JIS 37, Windows-31J 52, Big5 89, GBK 117, GB18030 126), and my retained `check-base.txt` verifies every named example's final byte is 95 (`0x5F`). No wording changes required; the existing Comment-review approval and its scope remain unchanged. Nothing posted upstream.

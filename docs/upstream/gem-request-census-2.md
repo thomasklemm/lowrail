@@ -52,7 +52,7 @@ our #289 gets a first response.
   each candidate's section. A third, separate reviewer checked both drafts against this doc and the raw outputs and
   read them as an outsider; its edits are applied (behavior claims narrowed to what was shown, call counts called
   averages, test coverage named precisely, the Lowrail link pointing at the repository instead of this page).
-* **Receipts:** [`data/gem-request-census-2/receipts.tar.xz`](data/gem-request-census-2/receipts.tar.xz): the
+* **Receipts:** [`data/gem-request-census-2/receipts.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/gem-request-census-2/receipts.tar.xz): the
   all-gems table, maintainer activity, instruction and CPU outputs, and the rack differential.
 
 ## Ranking

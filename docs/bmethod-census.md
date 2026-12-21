@@ -26,7 +26,7 @@ block-backed methods from ordinary defs, not just a suggestive source line.
 Eval-compiled ordinary defs are matched against the **entire captured method
 ISeq**, so delegates/association helpers are not mislabeled bmethods.
 
-For every recorded entry the [JSON appendix](bmethod-census.json) contains
+For every recorded entry the [JSON appendix](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/bmethod-census.json) contains
 holder, generated/current body shape, source location, parameters, arity,
 visibility, ancestry and effective overrides in named module/class consumers,
 including prepends and gem consumers. Anonymous owner IDs are **local to one

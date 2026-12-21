@@ -337,7 +337,7 @@ mise exec -- ruby bench/experiments/sealed_renderer_report.rb \
   /tmp/NEW-sealed-observer-check
 ```
 
-[The numeric export](sealed-renderer-results.json) retains all window/GC/heap/
+[The numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/sealed-renderer-results.json) retains all window/GC/heap/
 JIT endpoints, failed controls, instruction totals, estimates, equality
 digests and provenance. Duplicate window copies are checked then stored once
 under `raw.workers[round-arm].windows`, not discarded or summarized away.

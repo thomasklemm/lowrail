@@ -66,7 +66,7 @@ The megamorphic-send growth and lead 4 were not started.
 * **Scripts** in [fixtures/corpus/zjit-leads](../../fixtures/corpus/zjit-leads): `micro.rb` + `run.sh` (micros),
   `ar_read.rb` + `ar_run.sh` (lead 7 on Rails), `ar_poly.rb` + `ar_poly_run.sh` (lead 3 on Rails), `lead3_repro.rb`
   (the issue's script). Receipts (per-run JSON, logs, counters, summaries, rejected cohort; Callgrind dumps not kept):
-  [`data/zjit-leads/receipts.tar.gz`](data/zjit-leads/receipts.tar.gz).
+  [`data/zjit-leads/receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-leads/receipts.tar.gz).
 
 ## Lead 3: classes missing from a polymorphic send's profile
 
@@ -254,7 +254,7 @@ this orb, fixed heap, JIT-flat gate, A/A; every reported Callgrind cell passes t
 overflow`). YJIT and ZJIT columns are master `88ea6fd282`. Scripts in
 [fixtures/corpus/zjit-leads/zl3](../../fixtures/corpus/zjit-leads/zl3) (the stats runs use the gap harness, which
 now also records compiles, `zjit_alloc_bytes` and peak RSS); receipts (logs, per-run JSON, the V1 patch; no Callgrind
-dumps) in [`data/zjit-leads/zl3-receipts.tar.gz`](data/zjit-leads/zl3-receipts.tar.gz).
+dumps) in [`data/zjit-leads/zl3-receipts.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/zjit-leads/zl3-receipts.tar.gz).
 
 **Micro, Ir per call** (`micro.rb`; K classes, P of them before compile; A/A identical to 0.1 Ir):
 

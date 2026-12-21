@@ -85,7 +85,7 @@ Patched gems are the batch-2 decision: the smallest change that builds, recorded
   process, warmup included) attribute reasons to sites via [`jit_parity_fxt.rb`](../../bench/upstream/jit_parity_fxt.rb).
   The earlier trace passes at default memory (`f1t1`, `f1t2`, `f1t1b`, `superseded/f1t2b`) are not reported.
 * **Receipts:** A/A compare, sites, `f1dm`, reasons (text and TSV) and the full trace ranking in
-  [data/frontier-census-f1/receipts.tar.gz](data/frontier-census-f1/receipts.tar.gz); raw JSONs stay in the orb.
+  [data/frontier-census-f1/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/frontier-census-f1/receipts.tar.gz); raw JSONs stay in the orb.
 * **Ranking:** [`frontier_rank.rb`](../../bench/upstream/frontier_rank.rb) `reasons` (apps reached with ≥ 1 per
   operation in both runs; accepted at ≥ 3 apps and ≤ 5% difference between the runs' totals), `sites` (ZJIT minus
   interpreter objects per operation by line, ≥ 1 in both A/A labels) and `traces` (sites by apps sampled in both

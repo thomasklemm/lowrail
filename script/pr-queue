@@ -94,6 +94,20 @@ module PrQueue
 
   def same_sha?(a, b) = sha?(a) && sha?(b) && (a.start_with?(b) || b.start_with?(a))
 
+  def evidence?(path)
+    return false unless path.is_a?(String) && !path.empty?
+    return true if File.exist?(File.join(ROOT, path))
+
+    manifest = File.join(ROOT, "data.tsv")
+    return false unless File.file?(manifest)
+
+    @archived ||= File.foreach(manifest, chomp: true).filter_map do |row|
+      row[/\A([^\t]+)\t\d+\t\h{64}\t\h{40}\z/, 1]
+    end
+    directory = "#{path.delete_suffix('/')}/"
+    @archived.any? { |file| file == path || file.start_with?(directory) }
+  end
+
   def problems(item)
     m = item.meta
     list = []
@@ -114,7 +128,7 @@ module PrQueue
       list << "pass head must be a quoted SHA or unrecorded" unless sha?(pass["head"]) || pass["head"] == "unrecorded"
       list << "#{pass['reviewer']} pass needs orb" if %w[opus fable].include?(pass["reviewer"]) && pass["orb"].to_s.empty?
     end
-    found, gone = Array(m["evidence"]).partition { _1.is_a?(String) && !_1.empty? && File.exist?(File.join(ROOT, _1)) }
+    found, gone = Array(m["evidence"]).partition { evidence?(_1) }
     gone.each { list << "evidence #{_1.inspect} doesn't exist" }
     exempt = m["pr"] ? BEFORE_EVIDENCE_RULE.include?("#{m['repo']}##{m['pr']}") : m["state"] == "closed"
     if EVIDENCE_STATES.include?(m["state"]) && !exempt && found.empty? &&

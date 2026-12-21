@@ -358,6 +358,6 @@ interpreter on 7 apps) did not reproduce standalone and stays unexplained.
 * The Blog's lock differs from census 4's (regenerated locally), so cross-census comparisons for the Blog are
   approximate. The −40 median between pins includes every change on main between `b5be036` and `5810776`, not only
   the merged census PRs.
-* Receipts: [data/rails-main-census-5/receipts.tar.gz](data/rails-main-census-5/receipts.tar.gz) holds the ranking
+* Receipts: [data/rails-main-census-5/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-main-census-5/receipts.tar.gz) holds the ranking
   TSVs, every compare output (`DETAIL=1`), the per-app table, the micro and control outputs, suite summaries, and each
   run's JSON trimmed to the top 200 sites per workload. Full receipts stay under `.lowrail/private/rails-main-census-5/`.

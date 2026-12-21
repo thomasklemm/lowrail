@@ -37,7 +37,7 @@ This recovers 26.34% of unknown returns, not 26.34% of all unknown slots.
 blog 2/99/7/188 already included these seven returns. The fix makes fresh
 return publication defensible; it did not discover seven new blog slots.
 
-[Machine ledger](types-returns-coverage.json) retains every recovered return's
+[Machine ledger](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/types-returns-coverage.json) retains every recovered return's
 type, evidence, histogram and provenance; raw/facts/argument/final hashes,
 sample caps, omissions, commands, suite status and all withheld classifications.
 Arguments retain their exact fact objects. Known proven/static names and

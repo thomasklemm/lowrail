@@ -196,7 +196,7 @@ fresh schemas and inserts three literal articles and three comments, with
 comment counts 2/1/0 and a fixed timestamp, without callbacks/jobs. Preparation
 refuses existing SQLite storage. Parent-only read-only validation checks all
 rows and absence of queued jobs before cold workers start. The fixture digest
-is a required pin in the [numeric gate export](sealed-production-results.json).
+is a required pin in the [numeric gate export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/sealed-production-results.json).
 
 The old `db/seeds.rb` snapshot is retained as the named failure
 **`historical_seed_six_unfinished_turbo_jobs`**. Both entropy companions reject
@@ -302,7 +302,7 @@ Ruby **4.0.7**, Rails **8.1.4**, actual **interpreter**, production
 the fixture is
 `21a0de39f113d57e9303967b801c7b34d86aca7bcfcbe8c3d94013914cf5c970`.
 Full runtime, harness, app, lock, native and tool pins are in the
-[numeric export](sealed-production-results.json), alongside all six round
+[numeric export](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/sealed-production-results.json), alongside all six round
 rows, complete summaries and all 18 worker records / 72 windows.
 
 One separately authorized cohort used slots 1+2, six randomized rounds,

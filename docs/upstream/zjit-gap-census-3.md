@@ -47,7 +47,7 @@ OO1 (held). `scope_hm` (lead B), re-checked after rails/rails#59569 merged: ZJIT
   and counted, and only flat ones are averaged. Ratio per round = mean of the two ZJIT processes over the mean of
   the two YJIT processes; across rounds the geometric mean with a 95% bootstrap interval
   ([`wall_table.rb`](../../bench/upstream/zjit_gap_bet/wall_table.rb)). Raw JSONs and logs:
-  [`data/wall-raw.tar.gz`](../../bench/upstream/zjit_gap_bet/data/wall-raw.tar.gz); steal time over the run was about 0.03% per lane
+  [`data/wall-raw.tar.gz`](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit_gap_bet/data/wall-raw.tar.gz); steal time over the run was about 0.03% per lane
   ([`wall-machine.txt`](../../bench/upstream/zjit_gap_bet/data/wall-machine.txt)).
 * **Counters and traces:** on an a1.large orb, counts only
   ([handoff](../../bench/upstream/zjit_gap_bet/HANDOFF.md#what-was-measured), raw data in
@@ -80,7 +80,7 @@ shipit has the most fallbacks over YJIT (dynamic sends 1,427k against 659k per i
 
 Per iteration, railsbench / lobsters / shipit, from `--zjit-stats` and `--yjit-stats` (100 warmup + 10 counted
 iterations, [stats-table.md](../../bench/upstream/zjit_gap_bet/data/stats-table.md)) and sampled traces
-([sites.tar.gz](../../bench/upstream/zjit_gap_bet/data/sites.tar.gz)).
+([sites.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit_gap_bet/data/sites.tar.gz)).
 
 | | master ZJIT | headline6 ZJIT | master YJIT |
 | --- | ---: | ---: | ---: |
@@ -197,7 +197,7 @@ ISEQ).
 * Fizzy and the census Lobsters: not set up (round 2 found both failing on Rails main before any JIT).
 * The per-ISEQ stats branch: not rebased; sampled traces and `--zjit-log-compiled-iseqs` gave the sites.
 * Census traces on headline6: not run; the master traces and headline counters gave the same reasons.
-* Upstream survey, 2026-11-27 ([upstream-survey.tar.gz](../../bench/upstream/zjit_gap_bet/data/upstream-survey.tar.gz)):
+* Upstream survey, 2026-11-27 ([upstream-survey.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit_gap_bet/data/upstream-survey.tar.gz)):
   132 open Shopify/ruby issues, 68 open and 18 recently merged ruby/ruby ZJIT PRs, headline6's commit list and 202
   commit titles on k0kubun's experiment branches; for rows 1–3 and the ZS1 lead the commits were read, not only the
   titles. Open items nearest to the residue: Shopify/ruby#1127 / ruby/ruby#19901 (`Proc#call` with keywords),

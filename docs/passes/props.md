@@ -162,7 +162,7 @@ remains opt-in for experimentation and is recorded in the
 assumed additive benefit. Any later guard-cost change requires new exactness
 gates and a newly declared finite measurement, not selection from these rounds.
 
-[props-results.json](props-results.json) preserves both cohorts' arm/window
+[props-results.json](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/passes/props-results.json) preserves both cohorts' arm/window
 counts, heap capacities, JIT histories, harness/runtime/lock/manifest hashes,
 signed estimates, rejection reasons, final source hashes and final verify
 reports. Private raw evidence is under `/tmp/lowrail-props-{interpreter,yjit}`

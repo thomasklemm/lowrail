@@ -290,5 +290,5 @@ outsider's reading; its corrections are applied. The links resolve once this pag
 * MySQL and Trilogy were not run (no server in this orb); CP-1 no longer changes their default unprepared path.
 * Wall-time medians come from one orb; they support per-call claims only.
 * Reviews were subagents, not the Sol/Astra Thermos reviews DECISIONS names, because codex is not installed here.
-* Receipts: [data/rails-common-paths/receipts.tar.gz](data/rails-common-paths/receipts.tar.gz) (every Callgrind log,
+* Receipts: [data/rails-common-paths/receipts.tar.gz](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/upstream/data/rails-common-paths/receipts.tar.gz) (every Callgrind log,
   `ns.tsv`, ruby-bench logs, differential outputs, suite summaries).
