@@ -7,7 +7,7 @@ kind: perf
 area: Active Record, PredicateBuilder
 reviewer: "rafaelfranca / byroot / kamipo"
 branch: thomasklemm/ar-predicate-builder-each
-head: "345cb510db3b0f9b754cb3be1c100033c9ae41ce"
+head: "b4d3042038d448be5adc3e80ccdb228b863812f7"
 base: main
 built_on: "4f118f79db"
 introduced_by:

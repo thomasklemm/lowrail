@@ -6,7 +6,7 @@ kind: perf
 area: Active Record, Relation::Merger
 reviewer: "rafaelfranca / byroot / kamipo"
 branch: thomasklemm/ar-merger-fast-path
-head: "271559961b1d009fb4475f33595c51adce3cce69"
+head: "9e5593270a564700aad76a454e066e117748ec5f"
 base: main
 built_on: "4f118f79db"
 introduced_by:
