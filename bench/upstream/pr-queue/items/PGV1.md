@@ -18,8 +18,8 @@ evidence: [bench/upstream/pgv1/2026-12-21/cg-wall-yjit]
 rank:
 risky: false
 pr: 802
-state: ready
-note: "2026-12-21: ~35-line C diff across ext/pg_result.c, ext/pg_type_map_all_strings.c, ext/pg.h + edge-case specs in spec/pg/result_spec.rb (follow-up commit 6888df5). spec/pg/result_spec.rb: 93 examples, 0 failures. Approved by independent adversarial C review on 6888df5."
+state: closed
+note: "2026-12-21 closed: larskanis pointed out that Active Record configures PG::TypeMapByOid (@raw_connection.type_map_for_results), not PG::TypeMapAllStrings, so a TypeMapAllStrings-only fast path does not fire in Active Record and is not worth maintaining. Closed with a polite thank-you. ~35-line C diff across ext/pg_result.c, ext/pg_type_map_all_strings.c, ext/pg.h + edge-case specs in spec/pg/result_spec.rb (93/93 green)."
 ownership: {date: 2026-12-21, checked: ["all 12 open PRs on ged/ruby-pg for pgresult_values, pg_result.c, pg_type_map_all_strings.c"], hits: []}
 passes:
   - {reviewer: thermos, head: "5125b8e8149dce1d4adba21930b6a1079371db09", date: 2026-12-21, verdict: approve, open: "verified GC pinning, RB_GC_GUARD(self), VLA safety, encoding parity, binary fallback, Ractor safety, and pg_tmas_result_value pointer match across TypeMapAllStrings.new"}
