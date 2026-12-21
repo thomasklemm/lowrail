@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 refused=0
+scanner=$(dirname "$(realpath "$0")")/../check-secrets
 while read -r _ local_sha _ remote_sha; do
   [[ $local_sha =~ ^0+$ ]] && continue
+  "$scanner" --push "$local_sha" "$remote_sha" "${1:-origin}"
   exclude=(--not --remotes)
   git cat-file -e "$remote_sha^{commit}" 2>/dev/null && exclude+=("$remote_sha")
   for commit in $(git rev-list "$local_sha" "${exclude[@]}"); do

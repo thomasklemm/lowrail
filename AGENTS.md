@@ -26,6 +26,7 @@ holds the rules for upstream work, and its first section lists what needs Thomas
 7. **Upstream text is short and plain**: PR descriptions, code comments and tests follow DECISIONS, Pull requests.
    Default to zero new code comments (rare exceptions only) and avoid re-indenting unchanged blocks/comments into PR
    diffs. Nothing internal (queue IDs, census numbers, reviewer names, Lowrail) goes upstream.
+8. Keep credentials out of measurements. Never dump environments or inspect arbitrary receivers or arguments in results. Fix `script/check-secrets` refusals before committing or pushing.
 
 ## Layout
 

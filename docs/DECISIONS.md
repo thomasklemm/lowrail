@@ -103,6 +103,12 @@ lead. Each bet's doc is the source of truth for its state.
 
 ## Working mode
 
+### Measurement secrets
+
+Run measurements without credentials and name methods without inspecting objects. `script/commit` and the pre-push hook check new content, including nested archives. Only the exact all-zero token fixture at `tests/fixtures/zero-token` is exempt.
+
+### Working agreements
+
 * **Decide, then document** (Thomas, 2026-11-03): within these rules, take the recommendation you think is right and
   record it here with its reason instead of asking. What needs Thomas is at the top.
 * **Orb reports are claims.** Check a decision-bearing fact before relaying it.

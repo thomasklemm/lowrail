@@ -50,6 +50,7 @@ elif [ -n "$old" ]; then
   parents=(-p "$old")
 fi
 tree=$($git write-tree)
+"$lowrail/script/check-secrets" --index "$tree" "$message"
 if ((!amend)) && [ -n "$old" ] && [ "$tree" = "$($git rev-parse 'HEAD^{tree}')" ]; then
   echo "commit: nothing staged" >&2; exit 1
 fi
