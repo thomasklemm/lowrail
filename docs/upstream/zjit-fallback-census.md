@@ -19,7 +19,9 @@
 | same method :8+9 | sendforward_not_specialized | 69.65 / 69.65 | 0.1235 | B F C | 6, 1039 rows 20/22 |
 | `attribute_aliases` attribute_methods.rb:64+1 | send_megamorphic | 67.25 / 67.25 | 0.1192 | F C | 3d, [Shopify/ruby 1099](https://github.com/Shopify/ruby/issues/1099) |
 | URI 1.1.2 `merge` generic.rb:1137+7 | send_not_optimized_method_type_optimized | 27 / 27 | 0.0479 | F | 5 family, literal `__send__` |
-| i18n 1.15.2 `translate` backend/base.rb:28+0 | exit_exception_handler | 6.1 / 6.1 | 0.0108 | B C | 17, handler entry |
+| i18n 1.15.2 `translate` backend/base.rb:28+0 | exit_exception_handler | 6.1 / 6.1 | 0.0108 | B C | 17, likely non-local return into `translate` |
+
+`translate` has no rescue or ensure. [Ruby's VM](https://github.com/ruby/ruby/blob/9719c12f939489609c5c9254c8dfb56912f34cdd/vm.c#L3390-L3428) also resumes callers after a non-local return. The `return nil` inside `Simple#lookup`'s `keys.inject` block (`backend/simple.rb:98,101`) could explain these exits. Offset zero identifies the resumed method, not the return site. We did not trace that path.
 
 `send_count` = dynamic + optimized sends in ZJIT's accounting, including inline sends. Only send fallback rows are shares of those calls. Reads and exits use the same denominator for scale. These are rates over **all** accepted requests, including zeros, not a traffic mix or shares of CPU. A counter identifies a path, not the receiver history. In particular, `no_profile_missing_ic` does not establish that a site sees multiple shapes.
 
@@ -34,7 +36,9 @@ Fixed-heap Callgrind Ir, GC disabled, `script/upstream-bench` on the same binary
 | Class ivar getter on 12 model classes → constant | 7,037 → 5,523 | 1,514 divided by 8 fallback reads × 75.4 | 14,269 |
 | Thread state lookup after five layout changes → same final layout before warmup | 1,183 → 1,095 | 88 per read × 98.09 | 8,632 |
 
-The visitor control omits target selection, not a viable rewrite for real visitors. It excludes dispatch-table lookup; see [the independent replay](../../bench/upstream/arel_dispatch/README.md). The collector control bypasses private readers, not a proposed patch. The separate Rails shape change [ACP1](../../bench/upstream/acp1/README.md) has interpreter evidence but stays parked. The class model credits all twelve simplified getters to eight fallback hits, including any inlining benefit; seven polymorphic caller fallbacks remain on both sides. The thread model reproduces the reason, not proof of how the app acquired it. These last two are ZJIT questions, not reasons to freeze Rails state. Do not add the projections.
+The visitor estimate includes the control's cheaper direct call to an empty target. Real visitors still have to select and run a handler. Neither side measures dispatch-table lookup; see [the independent replay](../../bench/upstream/arel_dispatch/README.md). The collector control bypasses private readers, not a proposed patch. The separate Rails shape change [ACP1](../../bench/upstream/acp1/README.md) has interpreter evidence but stays parked. The class model credits all twelve simplified getters to eight fallback hits, including any inlining benefit; seven polymorphic caller fallbacks remain on both sides. The thread model reproduces the reason, not proof of how the app acquired it. These last two are ZJIT questions, not reasons to freeze Rails state. Do not add the projections.
+
+The ranking depends on the app mix. CASA lost four of its ten HTTP workloads but still supplied 74% of accepted collector reader fallbacks and 69% of visitor `send` fallbacks, with none at the thread reader. A broader census could change their order.
 
 Checked open and closed ruby/ruby PRs and Shopify/ruby issues on December 21. [18616](https://github.com/ruby/ruby/pull/18616) is open on shape profiles; the related [20359](https://github.com/ruby/ruby/pull/20359) merged, so the old counter name alone cannot price a read. [20877](https://github.com/ruby/ruby/pull/20877) covers polymorphic method entries, not proof of coverage for megamorphic sites. The closed 1039 tracker is historical context, not a claim that a fix shipped. No new ownership claim.
 
