@@ -196,7 +196,7 @@ class ProfileCliTest < Minitest::Test
         assert_equal 124, status.exitstatus, "#{name}: #{err}"
         assert_match(/run 1 took longer than --timeout 3.0s; stopping it/, err)
         refute_match(/run 2 of 2/, err)
-        assert_includes 11..30, took.floor, name
+        assert_includes 13..30, took.floor, name
         assert_equal [[124], [1]], JSON.parse(File.read(File.join(dir, name, "capture.json"))).values_at("exit", "timed_out")
         sleep 0.2
         assert dead.(name), "#{name}: a process that ignores TERM still runs"

@@ -20,6 +20,10 @@ on:
       - gem/lib/lowrail/load_hooks.rb
       - gem/lib/lowrail/loaded_constant.rb
       - gem/lib/lowrail/passes.rb
+      # Minitest 5 loads this plugin from -Ilib, and it loads lowrail/minitest and lowrail/stats.
+      - gem/lib/minitest/**
+      - gem/lib/lowrail/minitest.rb
+      - gem/lib/lowrail/stats.rb
       - gem/lib/lowrail/ar_guard.rb
       - gem/test/test_helper.rb
       - gem/test/profile_*.rb
@@ -104,13 +108,13 @@ jobs:
         # One process per file, longest first; every file must pass with nothing skipped.
         run: |
           mkdir -p ../profile-logs
+          status=0
           printf '%s\n' profile_cli_test.rb profile_record_test.rb profile_test.rb profile_env_test.rb profile_compare_test.rb \
             profile_package_test.rb load_hooks_test.rb workloads_test.rb profile_report_test.rb |
-            xargs -P "$(getconf _NPROCESSORS_ONLN)" -I{} sh -c 'ruby -Ilib -Itest test/{} --verbose --seed=1729 > ../profile-logs/{}.log 2>&1'
-          status=0
+            xargs -P "$(getconf _NPROCESSORS_ONLN)" -I{} sh -c 'ruby -Ilib -Itest test/{} --verbose --seed=1729 > ../profile-logs/{}.log 2>&1' || status=$?
           for log in ../profile-logs/*.log; do
             echo "::group::$(basename "$log" .log)"; cat "$log"; echo "::endgroup::"
-            grep -Eq '^[0-9]+ runs, [0-9]+ assertions, 0 failures, 0 errors, 0 skips$' "$log" || { echo "::error::$(basename "$log" .log) failed or skipped"; status=1; }
+            grep -Eq '^[1-9][0-9]* runs, [0-9]+ assertions, 0 failures, 0 errors, 0 skips$' "$log" || { echo "::error::$(basename "$log" .log) failed or skipped"; status=1; }
           done
           ls ../profile-logs/*.log | wc -l | grep -qx ' *9' || { echo "::error::a test file did not run"; status=1; }
           exit $status
