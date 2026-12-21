@@ -1,0 +1,97 @@
+==970804== Callgrind, a call-graph generating cache profiler
+==970804== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==970804== Using Valgrind-3.19.0-8d3c8034b8-20220411 and LibVEX; rerun with -h for copyright info
+==970804== Command: /home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby --yjit -rbundler/setup /home/antigravity/thomasklemm/lowrail/script/upstream-bench --worker ir /home/antigravity/thomasklemm/lowrail/bench/upstream/pb1/2026-12-21/pb1_ir_bench.rb expand_from_hash\ (1\ key) 0
+==970804== Parent PID: 968778
+==970804== 
+--970804-- 
+--970804-- Valgrind options:
+--970804--    --verbose
+--970804--    --tool=callgrind
+--970804--    --collect-atstart=no
+--970804--    --toggle-collect=rb_ary_cycle
+--970804--    --smc-check=all
+--970804--    --callgrind-out-file=/home/antigravity/thomasklemm/lowrail/bench/upstream/pb1/2026-12-21/cg-yjit/raw/ir-yjit-1-expand_from_hash_1_key_-candidate-n0.callgrind
+--970804--    --log-file=/home/antigravity/thomasklemm/lowrail/bench/upstream/pb1/2026-12-21/cg-yjit/raw/ir-yjit-1-expand_from_hash_1_key_-candidate-n0.valgrind.log
+--970804-- Contents of /proc/version:
+--970804--   Linux version 6.18.65 (devbox@devbox) (gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.46) #1-DevBox SMP PREEMPT_DYNAMIC @1795419406
+--970804-- 
+--970804-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand-rdseed
+--970804-- Page sizes: currently 4096, max supported 4096
+--970804-- Valgrind library directory: /home/antigravity/valgrind-3.19.0/libexec/valgrind
+==970804== For interactive control, run 'callgrind_control -h'.
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby
+--970804-- Reading syms from /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+--970804--   Considering /usr/lib/debug/.build-id/23/1ab65dd867a89dce29cb958fd5ca50abb1aa34.debug ..
+--970804--   .. build-id is valid
+--970804-- Reading syms from /home/antigravity/valgrind-3.19.0/libexec/valgrind/callgrind-amd64-linux
+--970804--    object doesn't have a dynamic symbol table
+--970804-- Scheduler: using generic scheduler lock implementation.
+==970804== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-970804-by-antigravity-on-???
+==970804== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-970804-by-antigravity-on-???
+==970804== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-970804-by-antigravity-on-???
+==970804== 
+==970804== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==970804== don't want to do, unless you know exactly what you're doing,
+==970804== or are doing some strange experiment):
+==970804==   /home/antigravity/valgrind-3.19.0/libexec/valgrind/../../bin/vgdb --pid=970804 ...command...
+==970804== 
+==970804== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==970804==   /path/to/gdb /home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby
+==970804== and then give GDB the following command
+==970804==   target remote | /home/antigravity/valgrind-3.19.0/libexec/valgrind/../../bin/vgdb --pid=970804
+==970804== --pid is optional if only one valgrind process is running
+==970804== 
+--970804-- Reading syms from /home/antigravity/valgrind-3.19.0/libexec/valgrind/vgpreload_core-amd64-linux.so
+--970804-- Reading syms from /usr/lib/x86_64-linux-gnu/librt.so.1
+--970804--   Considering /usr/lib/debug/.build-id/4d/c2248cc59dfcc3b5792c268860994be426b336.debug ..
+--970804--   .. build-id is valid
+--970804-- Reading syms from /usr/lib/x86_64-linux-gnu/libdl.so.2
+--970804--   Considering /usr/lib/debug/.build-id/0e/0cd372da4205bb71abe3bc763631f903ae5d9b.debug ..
+--970804--   .. build-id is valid
+--970804-- Reading syms from /usr/lib/x86_64-linux-gnu/libm.so.6
+--970804--   Considering /usr/lib/debug/.build-id/f7/72fc0c42a75e38f138f8b66f1ebc8aad060525.debug ..
+--970804--   .. build-id is valid
+--970804-- Reading syms from /usr/lib/x86_64-linux-gnu/libpthread.so.0
+--970804--   Considering /usr/lib/debug/.build-id/9b/5f9acdd13758534b1972992773fadf483448ec.debug ..
+--970804--   .. build-id is valid
+--970804-- Reading syms from /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+--970804--    object doesn't have a symbol table
+--970804-- Reading syms from /usr/lib/x86_64-linux-gnu/libc.so.6
+--970804--   Considering /usr/lib/debug/.build-id/8c/ebda42d140fc2b09639f8b13a5d5f2e617ef09.debug ..
+--970804--   .. build-id is valid
+--970804-- Symbol match: found runtime_resolve: ld-linux-x86-64.so.2 +0x15210=0x4015210
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/encdb.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/trans/transdb.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/monitor.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/cgi/escape.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/gems/date-3.7.1/lib/date_core.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/gems/psych-5.5.5/lib/psych.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/utf_16le.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/trans/utf_16_32.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/utf_16be.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/utf_32le.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/enc/utf_32be.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/zlib.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/etc.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/strscan.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/gems/json-3.3.1/lib/json/ext/parser.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/gems/json-3.3.1/lib/json/ext/generator.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/gems/bigdecimal-4.1.4/lib/bigdecimal.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/socket.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/openssl.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/digest.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/4.0.0/x86_64-linux/io/nonblock.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/gems/stringio-3.2.3/lib/stringio.so
+--970804-- Reading syms from /home/antigravity/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/gems/sqlite3-2.10.2-x86_64-linux-gnu/lib/sqlite3/4.0/sqlite3_native.so
+--970804--    object doesn't have a symbol table
+--970804-- Reading syms from /usr/lib/x86_64-linux-gnu/libz.so.1.3
+--970804--    object doesn't have a symbol table
+==970804== 
+--970804-- Start dumping at BB 672238702 (Prg.Term.)...
+--970804-- Dump to /home/antigravity/thomasklemm/lowrail/bench/upstream/pb1/2026-12-21/cg-yjit/raw/ir-yjit-1-expand_from_hash_1_key_-candidate-n0.callgrind
+--970804-- Dumping done.
+==970804== Events    : Ir
+==970804== Collected : 57
+==970804== 
+==970804== I   refs:      57
