@@ -15,14 +15,30 @@ one() { url=$1
   r=$(echo "$url" | sed -E 's#https://github.com/([^/]+/[^/]+)/pull/([0-9]+)#\1 \2#'); set -- $r; repo=$1; n=$2
   p=$(gh api "repos/$repo/pulls/$n") || return 0
   sha=$(jq -r .head.sha <<<"$p")
-  com=$(gh api "repos/$repo/issues/$n/comments?per_page=100" --jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,t:.created_at,b:(.body[0:200])}]')
-  rev=$(gh api "repos/$repo/pulls/$n/reviews?per_page=100" --jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,s:.state,t:.submitted_at,b:(.body[0:200])}]')
-  rc=$(gh api "repos/$repo/pulls/$n/comments?per_page=100" --jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,t:.created_at,path:.path,b:(.body[0:200])}]')
+  com_all=$(gh api "repos/$repo/issues/$n/comments?per_page=100")
+  rev_all=$(gh api "repos/$repo/pulls/$n/reviews?per_page=100")
+  rc_all=$(gh api "repos/$repo/pulls/$n/comments?per_page=100")
+  com=$(jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,t:.created_at,b:(.body[0:200])}]' <<<"$com_all")
+  rev=$(jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,s:.state,t:.submitted_at,b:(.body[0:200])}]' <<<"$rev_all")
+  rc=$(jq '[.[]|select(.user.login!="thomasklemm")|{u:.user.login,id:.id,t:.created_at,path:.path,b:(.body[0:200])}]' <<<"$rc_all")
+  # Waiting on us only if a reviewer's current CHANGES_REQUESTED, or a comment by someone else, is newer than our last
+  # push, comment, review or review comment (reviewDecision stays CHANGES_REQUESTED until the reviewer reviews again).
+  pushed=$(gh api "repos/$repo/commits/$sha" --jq .commit.committer.date 2>/dev/null || echo "")
+  wait=$(jq -n --arg pushed "$pushed" --argjson c "$com_all" --argjson r "$rev_all" --argjson rc "$rc_all" '
+    def me: .user.login == "thomasklemm";
+    ([$pushed] + [$c[]|select(me)|.created_at] + [$r[]|select(me)|.submitted_at] + [$rc[]|select(me)|.created_at]
+      | map(select(. != null and . != "")) | max) as $ours
+    | ([$r[]|select((me|not) and (.state|IN("APPROVED","CHANGES_REQUESTED","DISMISSED")))]
+        | group_by(.user.login) | map(max_by(.submitted_at)) | map(select(.state=="CHANGES_REQUESTED")|.submitted_at) | max) as $cr
+    | ([$c[]|select(me|not)|.created_at] + [$r[]|select(me|not)|.submitted_at] + [$rc[]|select(me|not)|.created_at]
+        | map(select(. != null)) | max) as $other
+    | {ours:$ours, changes_requested:($cr != null and ($ours == null or $cr > $ours)),
+       newer_comment:($other != null and ($ours == null or $other > $ours))}')
   cm=$(gh api "repos/$repo/pulls/$n/commits?per_page=100" --jq '[.[]|select((.author.login // .commit.author.name)!="thomasklemm" and .commit.author.email!="github@tklemm.eu")|{sha:.sha[0:10],a:(.author.login // .commit.author.name),m:(.commit.message|split("\n")[0])}]')
   st=$(gh api "repos/$repo/commits/$sha/status" --jq '{state, s:[.statuses[]|select(.state!="success")|{c:.context,s:.state,u:.target_url}]}')
   ck=$(gh api "repos/$repo/commits/$sha/check-runs?per_page=100" --jq '{total:.total_count, bad:[.check_runs[]|select(.conclusion!="success" and .conclusion!="skipped" and .conclusion!="neutral")|{n:.name,s:.status,c:.conclusion}]}' 2>/dev/null || echo '{}')
-  jq -n --arg url "$url" --argjson p "$p" --argjson com "$com" --argjson rev "$rev" --argjson rc "$rc" --argjson cm "$cm" --argjson st "$st" --argjson ck "$ck" \
-    '{key:$url, value:{state:$p.state, merged:$p.merged, merged_by:$p.merged_by.login, merged_at:$p.merged_at, merge_sha:$p.merge_commit_sha, closed_at:$p.closed_at, draft:$p.draft, mstate:$p.mergeable_state, head:$p.head.sha, branch:$p.head.ref, title:$p.title, com:$com, rev:$rev, rc:$rc, cm:$cm, status:$st, checks:$ck}}' > "$TMPD/$(echo "$url" | md5sum | cut -c1-12).json"
+  jq -n --arg url "$url" --argjson p "$p" --argjson com "$com" --argjson rev "$rev" --argjson rc "$rc" --argjson cm "$cm" --argjson st "$st" --argjson ck "$ck" --argjson wait "$wait" \
+    '{key:$url, value:{state:$p.state, merged:$p.merged, merged_by:$p.merged_by.login, merged_at:$p.merged_at, merge_sha:$p.merge_commit_sha, closed_at:$p.closed_at, draft:$p.draft, mstate:$p.mergeable_state, head:$p.head.sha, branch:$p.head.ref, title:$p.title, com:$com, rev:$rev, rc:$rc, cm:$cm, status:$st, checks:$ck, waiting:$wait}}' > "$TMPD/$(echo "$url" | md5sum | cut -c1-12).json"
 }
 export -f one; export TMPD=$tmp
 xargs -P 8 -I{} bash -c 'one "$@"' _ {} < "$tmp/urls"

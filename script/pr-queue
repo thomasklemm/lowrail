@@ -51,6 +51,18 @@ module PrQueue
   # #N are removed first. Such a body needs an evidence: path with the raw data to replay it (DECISIONS 2026-11-25).
   MEASURED = /\d(?:[\d,.]*\d)?(?:\s*%|\s*(?:×|ms|µs|us|ns|i\/s|Ir|instructions|objects|allocations|bytes|[KMG]i?B)\b|x\b|\s+times\b)|\b\d{1,3}(?:,\d{3})+\b/
   EVIDENCE_STATES = %w[reviewed draft ready merged closed].freeze
+  # The Amp thread that builds and owns the item; reviews and follow-ups go there (DECISIONS, Review gates).
+  THREAD = /\AT-\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/
+  # Where a repository states its rules for AI-generated contributions (DECISIONS, Respect AI policies).
+  AI_POLICY_FILES = %w[AI_POLICY.md CONTRIBUTING.md .github/CONTRIBUTING.md docs/CONTRIBUTING.md
+    .github/pull_request_template.md .github/PULL_REQUEST_TEMPLATE.md PULL_REQUEST_TEMPLATE.md].freeze
+  AI_BAN = Regexp.union(
+    /(?:not|never|no longer) (?:accept|allow|permit|take)\w* (?:any )?(?:\w+[- ])?(?:AI|LLM|machine)[- ]generated/i,
+    /(?:AI|LLM)[- ]generated (?:code|contributions?|content|pull requests?|PRs?)[^.\n]{0,60}(?:not (?:be )?(?:accepted|allowed|permitted|welcome)|prohibited|forbidden|banned|rejected)/i,
+    /must be written by (?:a )?humans?|does not contain AI[- ]generated|no AI[- ]generated/i,
+    /(?:ban|prohibit|forbid|reject)s? (?:all |any )?(?:AI|LLM)[- ](?:generated|assisted)/i
+  )
+  AI_MENTION = /\b(?:AI|LLMs?|ChatGPT|Copilot|Claude|generative)\b/
 
   Item = Struct.new(:path, :meta, :title, :body) do
     def id = meta["id"]
@@ -85,6 +97,7 @@ module PrQueue
     list << "pr must be a number" unless m["pr"].nil? || m["pr"].is_a?(Integer)
     list << "introduced_by must be a PR number or a quoted SHA" unless m["introduced_by"].nil? || m["introduced_by"].is_a?(Integer) || sha?(m["introduced_by"])
     list << "guard_review must be true or false" unless [nil, true, false].include?(m["guard_review"])
+    list << "thread must be an Amp thread ID (T-...)" unless m["thread"].nil? || m["thread"].to_s.match?(THREAD)
     list << "cap_exception needs by: Thomas, date and reason" unless m["cap_exception"].nil? || cap_exception?(m)
     list << "#{m['state']} needs pr" if %w[draft ready merged].include?(m["state"]) && !m["pr"]
     list << "no title" if item.title.empty?
@@ -258,6 +271,7 @@ module PrQueue
   # Why this item can't open now, or nil.
   def open_blocker(item, fact, by_id)
     return "state is #{item['state']}, not reviewed" unless item["state"] == "reviewed"
+    return "no owning thread; set thread: to the Amp thread ID that builds it" unless item["thread"].to_s.match?(THREAD)
     return "no fork branch #{item.fork}:#{item['branch']}" unless fact&.[](:fork_head)
     return "fork head #{fact[:fork_head][0, 10]} isn't head #{item['head']}" unless same_sha?(fact[:fork_head], item["head"])
     gaps = missing(item.meta, fact[:lines])
@@ -372,6 +386,20 @@ module PrQueue
 
   def find(id) = items.find { _1.id == id } || abort("no item #{id}")
 
+  # The repository's files that ban AI-generated contributions, with the matching line; warns on other mentions.
+  def ai_policy_ban(repo)
+    AI_POLICY_FILES.filter_map do |path|
+      out, err = run("gh", "api", "repos/#{repo}/contents/#{path}", "-H", "Accept: application/vnd.github.raw")
+      next if err
+      lines = out.lines
+      if (line = lines.find { _1.match?(AI_BAN) }) then "#{path}: #{line.strip}"
+      else
+        lines.grep(AI_MENTION).first(2).each { warn "#{repo} #{path} mentions AI, read it: #{_1.strip[0, 160]}" }
+        nil
+      end
+    end.first
+  end
+
   def open_pr(id, draft:)
     _, live, by_id = candidates
     item = find(id)
@@ -381,6 +409,9 @@ module PrQueue
     full = room(item["repo"], our_open_prs(item["repo"])) unless cap_exception?(item.meta)
     if (blocker = open_blocker(item, live[id], by_id) || full)
       abort "#{id}: #{blocker}"
+    end
+    if (ban = ai_policy_ban(item["repo"]))
+      abort "#{id}: #{item['repo']} bans AI-generated contributions (#{ban}); don't open it (DECISIONS, Respect AI policies)"
     end
     Tempfile.create("pr-body") do |f|
       f.write(item.body)

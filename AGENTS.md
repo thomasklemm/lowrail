@@ -20,7 +20,7 @@ holds the rules for upstream work, and its first section lists what needs Thomas
    exactness checklist and a differential probe (DECISIONS, Review gates) before review.
 5. **Record what was not done and why**: held items, closed PRs and dropped candidates stay in the queue and the
    [ledger](docs/upstream/contributions.md). Don't hide gaps.
-6. **Commits** are Thomas Klemm's as author and committer, with no trailers: `script/commit -F MSGFILE`. Lowrail commit
+6. **Commits** are Thomas Klemm's as author and committer, with no trailers: `script/commit -F MSGFILE` (on Lowrail main, `--push` also rebases, pushes and checks origin). Lowrail commit
    messages name upstream work by queue item ID, never `owner/repo#N` or a PR URL. Run `script/install-fork-hooks DIR`
    on every fork clone before its first push.
 7. **Upstream text is short and plain**: PR descriptions, code comments and tests follow DECISIONS, Pull requests.

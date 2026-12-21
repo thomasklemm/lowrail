@@ -32,7 +32,10 @@ entry; `status` itself writes nothing.
 file (the def or body of a Ruby `def` or Rust `fn` in non-test files; without a branch, the methods `introduced_by`
 changes), and each `tracker` issue or PR with the open PRs and issues that reference it. It
 writes the date, what it checked and the hits into the item's `ownership:` line. Read the hits before opening.
-`open` refuses, and `status` shows, a reviewed item whose ownership check is missing or older than 3 days.
+`open` refuses, and `status` shows, a reviewed item whose ownership check is missing or older than 3 days. `open` also
+refuses an item without `thread:` (the owning thread, where reviews and maintainer feedback go) and a repository whose
+AI_POLICY, CONTRIBUTING or PR template bans AI-generated contributions; it prints other mentions of AI to read first
+([DECISIONS](../../../docs/DECISIONS.md#upstream-etiquette)).
 
 ## Rebasing a CHANGELOG-only conflict
 
@@ -114,6 +117,7 @@ fork: thomasklemm/rails       # optional, default thomasklemm/<repo name>
 kind: fix                     # fix | perf | docs | restore | feature
 area: Action View, form helpers
 reviewer: seanpdoyle          # likely reviewer: usually the author of the change it fixes or touches
+thread: T-01a2...             # the Amp thread that builds and owns the item; `open` requires it
 branch: thomasklemm/form-tag-helper-token-tag
 head: "ab0a99e41a"            # the commit the passes reviewed; quoted, 7–40 hex digits
 merged_head: "c0ffee1234"     # merged items: the PR head that landed, which a maintainer may have amended

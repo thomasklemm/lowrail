@@ -3,21 +3,23 @@
 # checkout (run it from there). A plain `git commit` in Amp adds an Amp-Thread-ID trailer (DECISIONS, Commit identity).
 # With $GIT_SIGNING_KEY_SEED set (Lowrail project secret) it signs the commit with script/signing-key's SSH key.
 #
-#   script/commit -F MSGFILE [--amend]
-#   script/commit -m MESSAGE [--amend]   --amend replaces HEAD and keeps its author date
+#   script/commit -F MSGFILE [--amend] [--push]
+#   script/commit -m MESSAGE [--amend] [--push]   --amend replaces HEAD and keeps its author date
+#   --push (Lowrail main only): rebases onto origin/main, pushes and checks that origin/main is the pushed commit
 set -euo pipefail
-usage() { sed -n '4,5s/^# *//p' "$0" >&2; exit 2; }
+usage() { sed -n '6,8s/^# *//p' "$0" >&2; exit 2; }
 git=/usr/bin/git
 [ -x "$git" ] || git=git
 lowrail=$(cd "$(dirname "$0")/.." && pwd)
 message=$(mktemp)
 trap 'rm -f "$message"' EXIT
-amend=0 given=0
+amend=0 given=0 push=0
 while (($#)); do
   case $1 in
     -F) [ $# -ge 2 ] || usage; cat "$2" > "$message"; given=1; shift 2 ;;
     -m) [ $# -ge 2 ] || usage; printf '%s\n' "$2" > "$message"; given=1; shift 2 ;;
     --amend) amend=1; shift ;;
+    --push) push=1; shift ;;
     *) usage ;;
   esac
 done
@@ -68,3 +70,14 @@ cmp -s "$message" <($git cat-file commit "$new" | sed '1,/^$/d') || { echo "comm
   { echo "commit: $new isn't signed" >&2; exit 1; }
 $git update-ref -m "script/commit" HEAD "$new" ${old:+"$old"}
 $git log -1 --format="%h %s (author %an <%ae> %ad, committer %cn <%ce>, no trailers${sign[*]:+, signed})" "$new"
+
+# A record that stays on a local main is lost when the orb goes; push it and check what origin has.
+if ((push)); then
+  [ "$($git rev-parse --show-toplevel)" = "$lowrail" ] && [ "$($git symbolic-ref -q --short HEAD)" = main ] ||
+    { echo "commit: --push only pushes Lowrail's main" >&2; exit 1; }
+  "$lowrail/script/git-signed" pull -q --rebase origin main
+  $git push -q origin HEAD:main
+  remote=$($git ls-remote origin refs/heads/main | cut -f1)
+  [ "$remote" = "$($git rev-parse HEAD)" ] || { echo "commit: origin/main is ${remote:0:10}, not $($git rev-parse --short=10 HEAD)" >&2; exit 1; }
+  echo "pushed: origin/main is ${remote:0:10}"
+fi

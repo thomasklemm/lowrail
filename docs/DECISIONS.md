@@ -536,6 +536,13 @@ measurements) gets an `opus` review as well, besides the usual passes. Record in
 result needed corrections; decide after a week. Lead models are Claude or Astra (Thomas, 2026-12-14; until then Claude
 only); the other OpenAI models review.
 
+**The reviewer runs on the other model, in its own thread** (Thomas, 2026-12-21). Subagents run on the lead's own
+model, so they can't give the other model's review. An Astra-led thread starts exactly one Opus 5.5 review thread with
+create_thread; an Opus-led thread starts one Astra review thread. The brief names the exact head or commit, the body,
+the raw-data paths and the questions, and asks the reviewer to reply to the lead thread with send_thread_message. The
+lead waits for that verdict on the exact SHA before pushing or posting. The coordinator reviews only when a thread asks
+it to, and a force-push still needs Thomas's OK.
+
 ### Exactness checklist
 
 Every orb runs this against its candidate with a differential harness before review and reports which items it checked:
