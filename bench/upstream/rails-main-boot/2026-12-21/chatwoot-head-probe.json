@@ -1,0 +1,30 @@
+{
+  "boot": {
+    "ok": false,
+    "class": "Bundler::GemRequireError",
+    "message": "There was an error while trying to load the gem 'omniauth-rails_csrf_protection'.\nGem Load Error is: cannot load such file -- active_support/configurable\nBacktrace for gem load error is:\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:29:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/omniauth-rails_csrf_protection-1.0.2/lib/omniauth/rails_csrf_protection/token_verifier.rb:1:in '<main>'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:32:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/omniauth-rails_csrf_protection-1.0.2/lib/omniauth/rails_csrf_protection/railtie.rb:2:in '<main>'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:32:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby",
+    "first_app_frame": "/home/user/workspace/repo/.corpus/boot-chatwoot/config/application.rb:9:in '<top (required)>'",
+    "first_rails_frame": null,
+    "first_gem_frame": null,
+    "backtrace": [
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:71:in 'block (2 levels) in Bundler::Runtime#require'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:58:in 'Array#each'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:58:in 'block in Bundler::Runtime#require'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:52:in 'Array#each'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:52:in 'Bundler::Runtime#require'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler.rb:214:in 'Bundler.require'",
+      "/home/user/workspace/repo/.corpus/boot-chatwoot/config/application.rb:9:in '<top (required)>'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+      "/home/user/workspace/repo/bench/upstream/rails_main_boot/probe.rb:29:in '<main>'"
+    ],
+    "cause": {
+      "class": "LoadError",
+      "message": "cannot load such file -- active_support/configurable"
+    }
+  },
+  "rails": {
+    "version": "8.2.0.alpha",
+    "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+  }
+}

@@ -1,0 +1,1641 @@
+{
+  "format": 1,
+  "date": "2026-12-21",
+  "started": "2026-12-21T05:01:30Z",
+  "seconds": 523,
+  "ruby": "ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x86_64-linux]",
+  "base": {
+    "spec": "v8.1.4.1",
+    "source": "github: \"rails/rails\"",
+    "ref": "v8.1.4.1",
+    "sha": "3f290b759c8e2ffe7c257951b1255740751355e4"
+  },
+  "head": {
+    "spec": "main",
+    "source": "github: \"rails/rails\"",
+    "ref": "main",
+    "sha": "4f118f79db9dd935c3bb722abc7a4356b4591e85"
+  },
+  "merge_base": "8ae3d84277889ec1c718844550e3aa09ce42a58c",
+  "services": {
+    "redis": true,
+    "mysql": false,
+    "postgresql": true,
+    "memcached": true
+  },
+  "previous": {
+    "date": "2026-12-14",
+    "head": {
+      "spec": "main",
+      "source": "github: \"rails/rails\"",
+      "ref": "main",
+      "sha": "184207cb8e2dbe15ab7d3956d536e873c0b148cd"
+    }
+  },
+  "apps": {
+    "blog": {
+      "copy": ".corpus/boot-blog",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.7
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 6.2
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 6.2
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 1.6
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 18.9
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 2.9
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 2.9
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 1.8
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 13
+    },
+    "campfire": {
+      "copy": ".corpus/boot-campfire",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": false,
+          "class": "RuntimeError",
+          "message": "Unknown version \"8.2\"",
+          "first_app_frame": "/home/user/workspace/repo/.corpus/boot-campfire/config/application.rb:10:in '<class:Application>'",
+          "first_rails_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/application/configuration.rb:369:in 'Rails::Application::Configuration#load_defaults'",
+          "first_gem_frame": null,
+          "backtrace": [
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/application/configuration.rb:369:in 'Rails::Application::Configuration#load_defaults'",
+            "/home/user/workspace/repo/.corpus/boot-campfire/config/application.rb:10:in '<class:Application>'",
+            "/home/user/workspace/repo/.corpus/boot-campfire/config/application.rb:8:in '<module:Campfire>'",
+            "/home/user/workspace/repo/.corpus/boot-campfire/config/application.rb:7:in '<top (required)>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+            "/home/user/workspace/repo/bench/upstream/rails_main_boot/probe.rb:29:in '<main>'"
+          ],
+          "cause": null,
+          "seconds": 6.1,
+          "log_tail": []
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 3.8
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 4.3
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 4.3
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 3.1
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "fails on 8.1 only",
+        "eager_load": "not reached on 8.1, main ok",
+        "runner": "not reached on 8.1, main ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 13
+    },
+    "casa": {
+      "copy": ".corpus/boot-casa",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 12.5
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 12.5
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 5.5
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 4.8
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 5.4
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 5.4
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 5.4
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 29
+    },
+    "chatwoot": {
+      "copy": ".corpus/boot-chatwoot",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 6.5
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 6.5
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 5.4
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 11.6
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": false,
+          "class": "Bundler::GemRequireError",
+          "message": "There was an error while trying to load the gem 'omniauth-rails_csrf_protection'.\nGem Load Error is: cannot load such file -- active_support/configurable\nBacktrace for gem load error is:\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:29:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/omniauth-rails_csrf_protection-1.0.2/lib/omniauth/rails_csrf_protection/token_verifier.rb:1:in '<main>'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:32:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/omniauth-rails_csrf_protection-1.0.2/lib/omniauth/rails_csrf_protection/railtie.rb:2:in '<main>'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:32:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby",
+          "first_app_frame": "/home/user/workspace/repo/.corpus/boot-chatwoot/config/application.rb:9:in '<top (required)>'",
+          "first_rails_frame": null,
+          "first_gem_frame": null,
+          "backtrace": [
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:71:in 'block (2 levels) in Bundler::Runtime#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:58:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:58:in 'block in Bundler::Runtime#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:52:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:52:in 'Bundler::Runtime#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler.rb:214:in 'Bundler.require'",
+            "/home/user/workspace/repo/.corpus/boot-chatwoot/config/application.rb:9:in '<top (required)>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+            "/home/user/workspace/repo/bench/upstream/rails_main_boot/probe.rb:29:in '<main>'"
+          ],
+          "cause": {
+            "class": "LoadError",
+            "message": "cannot load such file -- active_support/configurable"
+          },
+          "seconds": 2.1,
+          "log_tail": []
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "break",
+        "eager_load": "not reached on main",
+        "runner": "not reached on main",
+        "tests": "skipped"
+      },
+      "breaks": [
+        {
+          "app": "chatwoot",
+          "check": "boot",
+          "signature": "boot | Bundler::GemRequireError | There was an error while trying to load the gem 'omniauth-rails_csrf_protection'.",
+          "error": {
+            "ok": false,
+            "class": "Bundler::GemRequireError",
+            "message": "There was an error while trying to load the gem 'omniauth-rails_csrf_protection'.\nGem Load Error is: cannot load such file -- active_support/configurable\nBacktrace for gem load error is:\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:29:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/omniauth-rails_csrf_protection-1.0.2/lib/omniauth/rails_csrf_protection/token_verifier.rb:1:in '<main>'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:32:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/omniauth-rails_csrf_protection-1.0.2/lib/omniauth/rails_csrf_protection/railtie.rb:2:in '<main>'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.16.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:32:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'\n/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby",
+            "first_app_frame": "/home/user/workspace/repo/.corpus/boot-chatwoot/config/application.rb:9:in '<top (required)>'",
+            "first_rails_frame": null,
+            "first_gem_frame": null,
+            "cause": {
+              "class": "LoadError",
+              "message": "cannot load such file -- active_support/configurable"
+            }
+          },
+          "backtrace": [
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:71:in 'block (2 levels) in Bundler::Runtime#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:58:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:58:in 'block in Bundler::Runtime#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:52:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler/runtime.rb:52:in 'Bundler::Runtime#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundler.rb:214:in 'Bundler.require'",
+            "/home/user/workspace/repo/.corpus/boot-chatwoot/config/application.rb:9:in '<top (required)>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+            "/home/user/workspace/repo/bench/upstream/rails_main_boot/probe.rb:29:in '<main>'"
+          ],
+          "log_tail": [],
+          "new": true,
+          "range": [
+            "184207cb8e2dbe15ab7d3956d536e873c0b148cd",
+            "4f118f79db9dd935c3bb722abc7a4356b4591e85"
+          ],
+          "bisect": {
+            "status": "found",
+            "range": [
+              "184207cb8e2dbe15ab7d3956d536e873c0b148cd",
+              "4f118f79db9dd935c3bb722abc7a4356b4591e85"
+            ],
+            "first_parent_commits": 208,
+            "steps": [
+              {
+                "commit": "184207cb8e2dbe15ab7d3956d536e873c0b148cd",
+                "verdict": "good"
+              },
+              {
+                "commit": "734da2e653b7d9bc42aac52541a2b369138478c1",
+                "verdict": "bad"
+              },
+              {
+                "commit": "b74e42514c548e0880bb284e87cce28a6ba020e7",
+                "verdict": "bad"
+              },
+              {
+                "commit": "d02ce181e085372ec3594334b6c7ba9ff1e6ff04",
+                "verdict": "good"
+              },
+              {
+                "commit": "e1f2315448789d5ddbf4cd2d9b565797611348e5",
+                "verdict": "bad"
+              },
+              {
+                "commit": "49f86d7026649ab4d797f94a80053e7a68c12cc3",
+                "verdict": "bad"
+              },
+              {
+                "commit": "ea1c6eb2b363d878bdbae851253e69c5b8a9504f",
+                "verdict": "bad"
+              },
+              {
+                "commit": "e510bb04457e7396c86a01906017d728b4821492",
+                "verdict": "good"
+              },
+              {
+                "commit": "71e0f47214add0ad7c4f383301936f5b4d54d1c3",
+                "verdict": "bad"
+              }
+            ],
+            "first_bad": {
+              "commit": "71e0f47214add0ad7c4f383301936f5b4d54d1c3",
+              "subject": "Merge pull request #60571 from rails-bot/remove-deprecated-active-support-8-2",
+              "pr": 60571
+            },
+            "last_good": "e510bb04457e7396c86a01906017d728b4821492"
+          },
+          "ownership": [
+            "upgrade guide on main mentions active_support",
+            "rails/rails#59146 (issue, open, markokajzer): `config.active_support` settings in `config/initializers` are silently ignored [rails_csrf_protection]",
+            "rails/rails#54363 (PR, open, seanpdoyle): Add `active_support/core_ext/symbol/inflections` [active_support]",
+            "rails/rails#60706 (PR, open, sampokuokkanen): Use SimpleDelegator for InspectionMask [active_support]",
+            "rails/rails#56383 (PR, open, marian13): Stdlib `blank` core extensions are not loaded for standalone `activemodel` [active_support]",
+            "rails/rails#60764 (PR, open, DaniG2k): Index multi-parameter attribute keys once in `ActionController::Parameters#permit` [active_support]",
+            "rails/rails#58958 (PR, open, rwalters44): Cache ParameterFilter regexp matches within arrays [active_support]",
+            "rails/rails#60762 (PR, open, DaniG2k): Avoid retracking cached template dependencies in Action View [active_support]",
+            "rails/rails#60342 (issue, open, tbsvttr): A rolled-back `touch: true` keeps the touch time and writes it on the next save [active_support]",
+            "rails/rails#59715 (PR, merged, byroot): RequestForgeryProtection: don't assume the module is included in a Controller [rails_csrf_protection]",
+            "rails/rails#59705 (PR, closed, excid3): Let RequestForgeryProtection be included outside controllers again [rails_csrf_protection]",
+            "rails/rails#49905 (issue, closed, thebravoman): Creating new project with rails 7.1.1 fails with An error occurred while installing puma (6.4.0), and Bundler cannot continue. [rails_csrf_protection]",
+            "rails/rails#60720 (PR, merged, wintan1418): Add missing core extension requires in Active Support [active_support]"
+          ]
+        }
+      ],
+      "seconds": 14
+    },
+    "codetriage": {
+      "copy": ".corpus/boot-codetriage",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 7.7
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 7.7
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.4
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 5.1
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": false,
+          "class": "NoMethodError",
+          "message": "undefined method 'to_time_preserves_timezone=' for module ActiveSupport",
+          "first_app_frame": "/home/user/workspace/repo/.corpus/boot-codetriage/config/initializers/new_framework_defaults.rb:18:in '<main>'",
+          "first_rails_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'Kernel#load'",
+          "first_gem_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:231:in 'block in TSort.tsort_each'",
+          "backtrace": [
+            "/home/user/workspace/repo/.corpus/boot-codetriage/config/initializers/new_framework_defaults.rb:18:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'Kernel#load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'block in Rails::Engine#load_config_initializer'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/notifications.rb:273:in 'ActiveSupport::Notifications.instrument'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:796:in 'Rails::Engine#load_config_initializer'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:743:in 'block (2 levels) in <class:Engine>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:742:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:742:in 'block in <class:Engine>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:25:in 'BasicObject#instance_exec'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:25:in 'Rails::Initializable::Initializer#run'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:115:in 'block in Rails::Initializable#run_initializers'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:231:in 'block in TSort.tsort_each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:353:in 'block (2 levels) in TSort.each_strongly_connected_component'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:425:in 'block (2 levels) in TSort.each_strongly_connected_component_from'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:434:in 'TSort.each_strongly_connected_component_from'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:424:in 'block in TSort.each_strongly_connected_component_from'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:77:in 'Set#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:77:in 'block in Rails::Initializable::Collection#tsort_each_child'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:76:in 'Set#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:76:in 'Rails::Initializable::Collection#tsort_each_child'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:418:in 'Method#call'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:418:in 'TSort.each_strongly_connected_component_from'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:352:in 'block in TSort.each_strongly_connected_component'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:71:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:71:in 'Rails::Initializable::Collection#each'"
+          ],
+          "cause": null,
+          "seconds": 2.4,
+          "log_tail": []
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "break",
+        "eager_load": "not reached on main",
+        "runner": "not reached on main",
+        "tests": "skipped"
+      },
+      "breaks": [
+        {
+          "app": "codetriage",
+          "check": "boot",
+          "signature": "boot | NoMethodError | undefined method 'to_time_preserves_timezone=' for module ActiveSupport",
+          "error": {
+            "ok": false,
+            "class": "NoMethodError",
+            "message": "undefined method 'to_time_preserves_timezone=' for module ActiveSupport",
+            "first_app_frame": "/home/user/workspace/repo/.corpus/boot-codetriage/config/initializers/new_framework_defaults.rb:18:in '<main>'",
+            "first_rails_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'Kernel#load'",
+            "first_gem_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:231:in 'block in TSort.tsort_each'",
+            "cause": null
+          },
+          "backtrace": [
+            "/home/user/workspace/repo/.corpus/boot-codetriage/config/initializers/new_framework_defaults.rb:18:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'Kernel#load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'block in Rails::Engine#load_config_initializer'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/notifications.rb:273:in 'ActiveSupport::Notifications.instrument'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:796:in 'Rails::Engine#load_config_initializer'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:743:in 'block (2 levels) in <class:Engine>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:742:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:742:in 'block in <class:Engine>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:25:in 'BasicObject#instance_exec'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:25:in 'Rails::Initializable::Initializer#run'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:115:in 'block in Rails::Initializable#run_initializers'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:231:in 'block in TSort.tsort_each'"
+          ],
+          "log_tail": [],
+          "new": true,
+          "range": [
+            "184207cb8e2dbe15ab7d3956d536e873c0b148cd",
+            "4f118f79db9dd935c3bb722abc7a4356b4591e85"
+          ],
+          "bisect": {
+            "status": "found",
+            "range": [
+              "184207cb8e2dbe15ab7d3956d536e873c0b148cd",
+              "4f118f79db9dd935c3bb722abc7a4356b4591e85"
+            ],
+            "first_parent_commits": 208,
+            "steps": [
+              {
+                "commit": "184207cb8e2dbe15ab7d3956d536e873c0b148cd",
+                "verdict": "good"
+              },
+              {
+                "commit": "734da2e653b7d9bc42aac52541a2b369138478c1",
+                "verdict": "bad"
+              },
+              {
+                "commit": "b74e42514c548e0880bb284e87cce28a6ba020e7",
+                "verdict": "bad"
+              },
+              {
+                "commit": "d02ce181e085372ec3594334b6c7ba9ff1e6ff04",
+                "verdict": "good"
+              },
+              {
+                "commit": "e1f2315448789d5ddbf4cd2d9b565797611348e5",
+                "verdict": "bad"
+              },
+              {
+                "commit": "49f86d7026649ab4d797f94a80053e7a68c12cc3",
+                "verdict": "bad"
+              },
+              {
+                "commit": "ea1c6eb2b363d878bdbae851253e69c5b8a9504f",
+                "verdict": "bad"
+              },
+              {
+                "commit": "e510bb04457e7396c86a01906017d728b4821492",
+                "verdict": "good"
+              },
+              {
+                "commit": "71e0f47214add0ad7c4f383301936f5b4d54d1c3",
+                "verdict": "bad"
+              }
+            ],
+            "first_bad": {
+              "commit": "71e0f47214add0ad7c4f383301936f5b4d54d1c3",
+              "subject": "Merge pull request #60571 from rails-bot/remove-deprecated-active-support-8-2",
+              "pr": 60571
+            },
+            "last_good": "e510bb04457e7396c86a01906017d728b4821492"
+          },
+          "ownership": [
+            "upgrade guide on main mentions to_time_preserves_timezone",
+            "rails/rails#58596 (PR, open, AxelTheGerman): Fix integration session engine script name [Engine]",
+            "rails/rails#59152 (issue, open, mhenrixon): Engine routes added with `routes.append`/`routes.prepend` keep the app from being ractorized [Engine]",
+            "rails/rails#57411 (PR, open, brunodccarvalho): Support engine routes in rails routes --unused [Engine]",
+            "rails/rails#59525 (PR, open, drymar): Make routes added with append and prepend shareable across Ractors [Engine]",
+            "rails/rails#12940 (issue, open, ReneB): Railties::Engine.isolate_namespace leaks host application's url_helpers into action_methods for that engine's controllers. [Engine]",
+            "rails/rails#60747 (PR, open, viktorianer): Disable Chrome's back/forward cache in system tests [Engine]",
+            "rails/rails#59645 (PR, open, sampokuokkanen): Include dev gems in new apps generated on JRuby and TruffleRuby [Engine]",
+            "rails/rails#58951 (PR, open, excid3): Keep routes lazy when the route set is referenced before initializers run [Engine]",
+            "rails/rails#54449 (PR, closed, p8): Explain setting `active_support.to_time_preserves_timezone` default [to_time_preserves_timezone=]",
+            "rails/rails#54017 (PR, merged, fatkodima): Fix setting `to_time_preserves_timezone` from `new_framework_defaults_8_0.rb` [to_time_preserves_timezone=]",
+            "rails/rails#51994 (PR, merged, matthewd): Re-roll deprecation of to_time_preserves_timezone [to_time_preserves_timezone=]",
+            "rails/rails#53558 (issue, closed, Earlopain): `app:update` prints deprecation warnings during `active_storage:update` [to_time_preserves_timezone=]",
+            "rails/rails#38863 (PR, merged, eugeneius): Allow utc_to_local_returns_utc_offset_times to be set in new_framework_defaults_6_1.rb [to_time_preserves_timezone=]",
+            "rails/rails#36902 (issue, closed, jonswar): DateTime converted to local before insertion after rails 4.2.8 [to_time_preserves_timezone=]",
+            "rails/rails#28719 (issue, closed, michaelsauter): AR behaviour regarding date_trunc('month', x) changed in 4.2.8 [to_time_preserves_timezone=]",
+            "rails/rails#28411 (issue, closed, yivo): [Rails 4.2.8][Ruby 2.4] to_time doesn't preserve time zone [to_time_preserves_timezone=]",
+            "rails/rails#54449 (PR, closed, p8): Explain setting `active_support.to_time_preserves_timezone` default [to_time_preserves_timezone]",
+            "rails/rails#54017 (PR, merged, fatkodima): Fix setting `to_time_preserves_timezone` from `new_framework_defaults_8_0.rb` [to_time_preserves_timezone]",
+            "rails/rails#51994 (PR, merged, matthewd): Re-roll deprecation of to_time_preserves_timezone [to_time_preserves_timezone]",
+            "rails/rails#53558 (issue, closed, Earlopain): `app:update` prints deprecation warnings during `active_storage:update` [to_time_preserves_timezone]",
+            "rails/rails#38863 (PR, merged, eugeneius): Allow utc_to_local_returns_utc_offset_times to be set in new_framework_defaults_6_1.rb [to_time_preserves_timezone]",
+            "rails/rails#36902 (issue, closed, jonswar): DateTime converted to local before insertion after rails 4.2.8 [to_time_preserves_timezone]",
+            "rails/rails#28719 (issue, closed, michaelsauter): AR behaviour regarding date_trunc('month', x) changed in 4.2.8 [to_time_preserves_timezone]",
+            "rails/rails#28411 (issue, closed, yivo): [Rails 4.2.8][Ruby 2.4] to_time doesn't preserve time zone [to_time_preserves_timezone]"
+          ]
+        }
+      ],
+      "seconds": 13
+    },
+    "discourse": {
+      "copy": ".corpus/boot-discourse",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.6
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 10.1
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 10.1
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 3.6
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 5.3
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.9
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.9
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 3.8
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 21
+    },
+    "docuseal": {
+      "copy": ".corpus/boot-docuseal",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.2
+        },
+        "eager_load": {
+          "ok": false,
+          "class": "RuntimeError",
+          "message": "Could not load libpdfium library. Make sure it's installed and in your library path. Error: Could not open library 'libpdfium.so': libpdfium.so: cannot open shared object file: No such file or directory.\nSearched in <system library path>",
+          "first_app_frame": "/home/user/workspace/repo/.corpus/boot-docuseal/lib/pdfium.rb:19:in '<class:Pdfium>'",
+          "first_rails_frame": null,
+          "first_gem_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.23.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+          "backtrace": [
+            "/home/user/workspace/repo/.corpus/boot-docuseal/lib/pdfium.rb:19:in '<class:Pdfium>'",
+            "/home/user/workspace/repo/.corpus/boot-docuseal/lib/pdfium.rb:3:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.23.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:26:in 'Kernel#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/cref.rb:62:in 'Module#const_get'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/cref.rb:62:in 'Zeitwerk::Cref#get'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:175:in 'block in Zeitwerk::Loader::EagerLoad#actual_eager_load_dir'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/file_system.rb:51:in 'block in Zeitwerk::Loader::FileSystem#ls'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/file_system.rb:40:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/file_system.rb:40:in 'Zeitwerk::Loader::FileSystem#ls'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:170:in 'Zeitwerk::Loader::EagerLoad#actual_eager_load_dir'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:18:in 'block (2 levels) in Zeitwerk::Loader::EagerLoad#eager_load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:17:in 'Hash#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:17:in 'block in Zeitwerk::Loader::EagerLoad#eager_load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:11:in 'Thread::Mutex#synchronize'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:11:in 'Zeitwerk::Loader::EagerLoad#eager_load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader.rb:456:in 'block in Zeitwerk::Loader.eager_load_all'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/registry/loaders.rb:10:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/registry/loaders.rb:10:in 'Zeitwerk::Registry::Loaders#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader.rb:454:in 'Zeitwerk::Loader.eager_load_all'",
+            "/home/user/workspace/repo/bench/upstream/rails_main_boot/probe.rb:38:in '<main>'"
+          ],
+          "cause": {
+            "class": "LoadError",
+            "message": "Could not open library 'libpdfium.so': libpdfium.so: cannot open shared object file: No such file or directory.\nSearched in <system library path>"
+          },
+          "seconds": 3.2,
+          "log_tail": []
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 4.5
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 2.3
+        },
+        "eager_load": {
+          "ok": false,
+          "class": "RuntimeError",
+          "message": "Could not load libpdfium library. Make sure it's installed and in your library path. Error: Could not open library 'libpdfium.so': libpdfium.so: cannot open shared object file: No such file or directory.\nSearched in <system library path>",
+          "first_app_frame": "/home/user/workspace/repo/.corpus/boot-docuseal/lib/pdfium.rb:19:in '<class:Pdfium>'",
+          "first_rails_frame": null,
+          "first_gem_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.23.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+          "backtrace": [
+            "/home/user/workspace/repo/.corpus/boot-docuseal/lib/pdfium.rb:19:in '<class:Pdfium>'",
+            "/home/user/workspace/repo/.corpus/boot-docuseal/lib/pdfium.rb:3:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.23.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:26:in 'Kernel#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/cref.rb:62:in 'Module#const_get'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/cref.rb:62:in 'Zeitwerk::Cref#get'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:175:in 'block in Zeitwerk::Loader::EagerLoad#actual_eager_load_dir'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/file_system.rb:51:in 'block in Zeitwerk::Loader::FileSystem#ls'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/file_system.rb:40:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/file_system.rb:40:in 'Zeitwerk::Loader::FileSystem#ls'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:170:in 'Zeitwerk::Loader::EagerLoad#actual_eager_load_dir'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:18:in 'block (2 levels) in Zeitwerk::Loader::EagerLoad#eager_load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:17:in 'Hash#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:17:in 'block in Zeitwerk::Loader::EagerLoad#eager_load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:11:in 'Thread::Mutex#synchronize'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb:11:in 'Zeitwerk::Loader::EagerLoad#eager_load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader.rb:456:in 'block in Zeitwerk::Loader.eager_load_all'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/registry/loaders.rb:10:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/registry/loaders.rb:10:in 'Zeitwerk::Registry::Loaders#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/loader.rb:454:in 'Zeitwerk::Loader.eager_load_all'",
+            "/home/user/workspace/repo/bench/upstream/rails_main_boot/probe.rb:38:in '<main>'"
+          ],
+          "cause": {
+            "class": "LoadError",
+            "message": "Could not open library 'libpdfium.so': libpdfium.so: cannot open shared object file: No such file or directory.\nSearched in <system library path>"
+          },
+          "seconds": 2.3,
+          "log_tail": [
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/lograge-0.14.0/lib/lograge/railtie.rb:17:in 'block in <class:Railtie>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/lazy_load_hooks.rb:103:in 'block in ActiveSupport::LazyLoadHooks#execute_hook'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/lazy_load_hooks.rb:96:in 'ActiveSupport::LazyLoadHooks#with_execution_control'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/lazy_load_hooks.rb:101:in 'ActiveSupport::LazyLoadHooks#execute_hook'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/lazy_load_hooks.rb:87:in 'block in ActiveSupport::LazyLoadHooks#run_load_hooks'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/lazy_load_hooks.rb:86:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/lazy_load_hooks.rb:86:in 'ActiveSupport::LazyLoadHooks#run_load_hooks'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/application/finisher.rb:93:in 'block in <module:Finisher>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:25:in 'BasicObject#instance_exec'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:25:in 'Rails::Initializable::Initializer#run'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:115:in 'block in Rails::Initializable#run_initializers'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:231:in 'block in TSort.tsort_each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:353:in 'block (2 levels) in TSort.each_strongly_connected_component'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:434:in 'TSort.each_strongly_connected_component_from'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:352:in 'block in TSort.each_strongly_connected_component'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:71:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:71:in 'Rails::Initializable::Collection#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:350:in 'Method#call'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:350:in 'TSort.each_strongly_connected_component'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:229:in 'TSort.tsort_each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:208:in 'TSort#tsort_each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:114:in 'Rails::Initializable#run_initializers'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/application.rb:476:in 'Rails::Application#initialize!'",
+            "/home/user/workspace/repo/.corpus/boot-docuseal/config/environment.rb:7:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.23.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'",
+            "/home/user/workspace/repo/bench/upstream/rails_main_boot/probe.rb:34:in '<main>'",
+            ""
+          ]
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "fails on both",
+        "runner": "skipped",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 6
+    },
+    "fizzy": {
+      "copy": ".corpus/boot-fizzy",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": false,
+          "class": "NameError",
+          "message": "undefined method 'call' for class 'Hash'",
+          "first_app_frame": "/home/user/workspace/repo/.corpus/boot-fizzy/lib/rails_ext/action_mailer_delivered_event_without_mail.rb:10:in '<module:ActionMailerDeliveredEventWithoutMail>'",
+          "first_rails_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications/fanout.rb:350:in 'Kernel#method'",
+          "first_gem_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.26.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+          "backtrace": [
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications/fanout.rb:350:in 'Kernel#method'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications/fanout.rb:350:in 'ActiveSupport::Notifications::Fanout::Subscribers.new'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications/fanout.rb:70:in 'ActiveSupport::Notifications::Fanout#subscribe'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications.rb:245:in 'ActiveSupport::Notifications.subscribe'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy/lib/rails_ext/action_mailer_delivered_event_without_mail.rb:10:in '<module:ActionMailerDeliveredEventWithoutMail>'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy/lib/rails_ext/action_mailer_delivered_event_without_mail.rb:7:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.26.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy/config/initializers/extensions.rb:1:in 'block in <main>'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy/config/initializers/extensions.rb:1:in 'Array#each'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy/config/initializers/extensions.rb:1:in '<main>'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy/config/initializers/database_role_logging.rb:1:in 'Kernel#require_relative'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy/config/initializers/database_role_logging.rb:1:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:692:in 'Kernel#load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:692:in 'block in Rails::Engine#load_config_initializer'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications.rb:212:in 'ActiveSupport::Notifications.instrument'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:691:in 'Rails::Engine#load_config_initializer'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:645:in 'block (2 levels) in <class:Engine>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:644:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:644:in 'block in <class:Engine>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/initializable.rb:24:in 'BasicObject#instance_exec'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/initializable.rb:24:in 'Rails::Initializable::Initializer#run'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/initializable.rb:103:in 'block in Rails::Initializable#run_initializers'"
+          ],
+          "cause": null,
+          "seconds": 4.9,
+          "log_tail": []
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 4.2
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 4.3
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 4.3
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.3
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "fails on 8.1 only",
+        "eager_load": "not reached on 8.1, main ok",
+        "runner": "not reached on 8.1, main ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 11
+    },
+    "fizzy-mysql": {
+      "copy": ".corpus/boot-fizzy-mysql",
+      "db": {
+        "ok": false,
+        "message": "fizzy-mysql: db:create failed",
+        "log_tail": [
+          "Connection refused - Connection refused - connect(2) for \"127.0.0.1\" port 3307",
+          "Couldn't create 'fizzy_production' database. Please check your configuration.",
+          "bin/rails aborted!",
+          "ActiveRecord::ConnectionNotEstablished: Connection refused - Connection refused - connect(2) for \"127.0.0.1\" port 3307 (ActiveRecord::ConnectionNotEstablished)",
+          "",
+          "",
+          "Caused by:",
+          "Trilogy::SyscallError::ECONNREFUSED: Connection refused - Connection refused - connect(2) for \"127.0.0.1\" port 3307 (Trilogy::SyscallError::ECONNREFUSED)",
+          "",
+          "",
+          "Caused by:",
+          "Errno::ECONNREFUSED: Connection refused - connect(2) for \"127.0.0.1\" port 3307 (Errno::ECONNREFUSED)",
+          "",
+          "Tasks: TOP => db:create",
+          "(See full trace by running task with --trace)"
+        ]
+      },
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": false,
+          "class": "NameError",
+          "message": "undefined method 'call' for class 'Hash'",
+          "first_app_frame": "/home/user/workspace/repo/.corpus/boot-fizzy-mysql/lib/rails_ext/action_mailer_delivered_event_without_mail.rb:10:in '<module:ActionMailerDeliveredEventWithoutMail>'",
+          "first_rails_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications/fanout.rb:350:in 'Kernel#method'",
+          "first_gem_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.26.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+          "backtrace": [
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications/fanout.rb:350:in 'Kernel#method'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications/fanout.rb:350:in 'ActiveSupport::Notifications::Fanout::Subscribers.new'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications/fanout.rb:70:in 'ActiveSupport::Notifications::Fanout#subscribe'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications.rb:245:in 'ActiveSupport::Notifications.subscribe'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy-mysql/lib/rails_ext/action_mailer_delivered_event_without_mail.rb:10:in '<module:ActionMailerDeliveredEventWithoutMail>'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy-mysql/lib/rails_ext/action_mailer_delivered_event_without_mail.rb:7:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'Kernel.require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/4.0.0/bundled_gems.rb:60:in 'block (2 levels) in Kernel#replace_require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/bootsnap-1.26.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb:34:in 'Kernel#require'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy-mysql/config/initializers/extensions.rb:1:in 'block in <main>'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy-mysql/config/initializers/extensions.rb:1:in 'Array#each'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy-mysql/config/initializers/extensions.rb:1:in '<main>'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy-mysql/config/initializers/database_role_logging.rb:1:in 'Kernel#require_relative'",
+            "/home/user/workspace/repo/.corpus/boot-fizzy-mysql/config/initializers/database_role_logging.rb:1:in '<main>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:692:in 'Kernel#load'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:692:in 'block in Rails::Engine#load_config_initializer'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/activesupport/lib/active_support/notifications.rb:212:in 'ActiveSupport::Notifications.instrument'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:691:in 'Rails::Engine#load_config_initializer'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:645:in 'block (2 levels) in <class:Engine>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:644:in 'Array#each'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/engine.rb:644:in 'block in <class:Engine>'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/initializable.rb:24:in 'BasicObject#instance_exec'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/initializable.rb:24:in 'Rails::Initializable::Initializer#run'",
+            "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties/lib/rails/initializable.rb:103:in 'block in Rails::Initializable#run_initializers'"
+          ],
+          "cause": null,
+          "seconds": 1.1,
+          "log_tail": []
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 3.9
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.0
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.0
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.4
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "fails on 8.1 only",
+        "eager_load": "not reached on 8.1, main ok",
+        "runner": "not reached on 8.1, main ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 13
+    },
+    "flow": {
+      "copy": ".corpus/boot-flow",
+      "base": {
+        "bundle": {
+          "ok": false,
+          "class": "Bundler",
+          "message": "Could not find compatible versions | Because every version of rails depends on activestorage = 8.1.4.1 |   and every version of activestorage depends on marcel ~> 1.0, |   every version of rails requires marcel ~> 1.0. | So, because Gemfile.census-3f290b759c8e depends on rails >= 0 |   and Gemfile.census-3f290b759c8e depends on marcel ~> 2.0,",
+          "log_tail": [
+            "Could not find compatible versions",
+            "",
+            "Because every version of rails depends on activestorage = 8.1.4.1",
+            "  and every version of activestorage depends on marcel ~> 1.0,",
+            "  every version of rails requires marcel ~> 1.0.",
+            "So, because Gemfile.census-3f290b759c8e depends on rails >= 0",
+            "  and Gemfile.census-3f290b759c8e depends on marcel ~> 2.0,",
+            "  version solving has failed."
+          ],
+          "seconds": 5.5
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 4.9
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 6.2
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 6.2
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 3.9
+        }
+      },
+      "checks": {
+        "bundle": "fails on 8.1 only",
+        "boot": "not reached on 8.1, main ok",
+        "eager_load": "not reached on 8.1, main ok",
+        "runner": "not reached on 8.1, main ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 10
+    },
+    "hackatime": {
+      "copy": ".corpus/boot-hackatime",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 2.4
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 2.4
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.4
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 4.5
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.3
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.3
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.2
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 10
+    },
+    "lago": {
+      "copy": ".corpus/boot-lago",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 8.5
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 8.5
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 5.8
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 7.2
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 6.3
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 6.3
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 4.7
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 25
+    },
+    "lobsters": {
+      "copy": ".corpus/boot-lobsters",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 8.1
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 8.1
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 4.1
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 3.5
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 4.2
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 4.2
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 4.6
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 21
+    },
+    "loomio": {
+      "copy": ".corpus/boot-loomio",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 5.5
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 5.5
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.9
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 4.5
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.9
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.9
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.9
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 15
+    },
+    "mastodon": {
+      "copy": ".corpus/boot-mastodon",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 8.9
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 8.9
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 4.4
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 4.7
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 6.0
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 6.0
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 4.7
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 24
+    },
+    "pingcrm": {
+      "copy": ".corpus/boot-pingcrm",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 4.3
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 4.3
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 1.9
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 3.6
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 2.8
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 2.8
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 1.7
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 11
+    },
+    "react-starter-kit": {
+      "copy": ".corpus/boot-react-starter-kit",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.3
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.3
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 1.6
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 3.3
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 2.7
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 2.7
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 1.7
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 9
+    },
+    "redprints-cfp": {
+      "copy": ".corpus/boot-redprints-cfp",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 4.6
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 4.6
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 5.1
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 4.4
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.5
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.5
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 4.4
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 18
+    },
+    "sure": {
+      "copy": ".corpus/boot-sure",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 11.2
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 11.2
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 7.0
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 5.7
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 6.0
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 6.0
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 5.2
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 29
+    },
+    "thinkroom": {
+      "copy": ".corpus/boot-thinkroom",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.2
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.2
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.1
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 3.5
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.1
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.1
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.3
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 11
+    },
+    "writebook": {
+      "copy": ".corpus/boot-writebook",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.3
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 5.9
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 5.9
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 3.1
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 3.2
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 3.1
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 3.1
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 3.3
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 15
+    }
+  },
+  "fixed": []
+}

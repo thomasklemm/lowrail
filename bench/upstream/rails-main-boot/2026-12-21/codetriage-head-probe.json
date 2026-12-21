@@ -1,0 +1,42 @@
+{
+  "boot": {
+    "ok": false,
+    "class": "NoMethodError",
+    "message": "undefined method 'to_time_preserves_timezone=' for module ActiveSupport",
+    "first_app_frame": "/home/user/workspace/repo/.corpus/boot-codetriage/config/initializers/new_framework_defaults.rb:18:in '<main>'",
+    "first_rails_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'Kernel#load'",
+    "first_gem_frame": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:231:in 'block in TSort.tsort_each'",
+    "backtrace": [
+      "/home/user/workspace/repo/.corpus/boot-codetriage/config/initializers/new_framework_defaults.rb:18:in '<main>'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'Kernel#load'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:797:in 'block in Rails::Engine#load_config_initializer'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/activesupport/lib/active_support/notifications.rb:273:in 'ActiveSupport::Notifications.instrument'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:796:in 'Rails::Engine#load_config_initializer'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:743:in 'block (2 levels) in <class:Engine>'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:742:in 'Array#each'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/engine.rb:742:in 'block in <class:Engine>'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:25:in 'BasicObject#instance_exec'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:25:in 'Rails::Initializable::Initializer#run'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:115:in 'block in Rails::Initializable#run_initializers'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:231:in 'block in TSort.tsort_each'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:353:in 'block (2 levels) in TSort.each_strongly_connected_component'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:425:in 'block (2 levels) in TSort.each_strongly_connected_component_from'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:434:in 'TSort.each_strongly_connected_component_from'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:424:in 'block in TSort.each_strongly_connected_component_from'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:77:in 'Set#each'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:77:in 'block in Rails::Initializable::Collection#tsort_each_child'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:76:in 'Set#each'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:76:in 'Rails::Initializable::Collection#tsort_each_child'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:418:in 'Method#call'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:418:in 'TSort.each_strongly_connected_component_from'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/gems/tsort-0.2.0/lib/tsort.rb:352:in 'block in TSort.each_strongly_connected_component'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:71:in 'Array#each'",
+      "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties/lib/rails/initializable.rb:71:in 'Rails::Initializable::Collection#each'"
+    ],
+    "cause": null
+  },
+  "rails": {
+    "version": "8.2.0.alpha",
+    "railties": "/home/user/.local/share/mise/installs/ruby/4.0.9/lib/ruby/gems/4.0.0/bundler/gems/rails-4f118f79db9d/railties"
+  }
+}
