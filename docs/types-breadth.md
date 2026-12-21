@@ -1,5 +1,7 @@
 # Types/MCP breadth — six frozen Rails workloads
 
+To reproduce these checks, use Lowrail commit `6f84d58fa50c610dbd6411e5833db13f97b7b00b`; the scripts were removed on 2026-12-21.
+
 2026-10-22. Advisory tooling only; no runtime, lowering, application source,
 benchmark, Callgrind or measurement-cohort changes. Baseline is Lowrail
 [`f257ddd`](https://github.com/thomasklemm/lowrail/commit/f257ddd1d35284b1da4daad201852ab8cc2ee32e).

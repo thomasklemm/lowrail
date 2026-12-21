@@ -1,5 +1,7 @@
 # Types usefulness: fixed slots, real answers, held-out questions
 
+To reproduce these checks, use Lowrail commit `6f84d58fa50c610dbd6411e5833db13f97b7b00b`; the scripts were removed on 2026-12-21.
+
 2026-10-23. Advisory types/MCP only, following [observed returns](types-returns.md).
 No lowering, activation, application-source patch, upstream contribution or
 speed/support claim. Apps are anonymized A–E; raw source, questions, boot

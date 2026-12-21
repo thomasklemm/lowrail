@@ -1,5 +1,7 @@
 # Rails 8.2 alpha: compatibility and source drift
 
+To reproduce these checks, use Lowrail commit `6f84d58fa50c610dbd6411e5833db13f97b7b00b`; the scripts were removed on 2026-12-21.
+
 2026-10-21. **Stage 1 only. No sealed 8.2 admission, performance measurement,
 Callgrind run or upstream post.** Defaults, quarantine and gem runtime are
 unchanged. Stage 2 waits for the first 8.2 beta/RC and new, exact certificates.
