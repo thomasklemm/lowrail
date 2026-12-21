@@ -17,12 +17,13 @@ impact: "Skips DeadlockPreventionOrder sorting in Transaction#before_commit_reco
 evidence: [bench/upstream/tx1/2026-12-20/wall-zjit]
 rank:
 risky: false
-pr:
-state: reviewed
+pr: 60795
+state: ready
 note: "2026-12-20: 8 lib lines in activerecord/lib/active_record/connection_adapters/abstract/transaction.rb. Tests: transactions_test.rb + transaction_callbacks_test.rb = 183 runs, 605 assertions, 0F/0E. Approved by independent adversarial review (commit message nit RealTransaction -> Transaction fixed on cd3e31ce92)."
 ownership: {date: 2026-12-20, checked: ["open PRs naming before_commit_records that change activerecord/lib/active_record/connection_adapters/abstract/transaction.rb"], hits: []}
 passes:
   - {reviewer: thermos, head: "cd3e31ce9298b106029eb40ef058bcf041c6603d", date: 2026-12-20, verdict: approve, open: "verified both before_committed_on_all_records branches, empty/single/duplicate/in-callback-mutation parity; fixed commit message class name to Transaction"}
+  - {reviewer: thomas, head: "cd3e31ce9298b106029eb40ef058bcf041c6603d", date: 2026-12-21, verdict: approve, open: "approved opening reviewed PRs in chat 2026-12-21"}
 ---
 
 # Skip sorting single-record transactions in `before_commit_records`

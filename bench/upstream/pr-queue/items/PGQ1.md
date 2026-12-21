@@ -18,8 +18,8 @@ evidence: [bench/upstream/pgq1/2026-12-20/wall-zjit]
 rank:
 risky: false
 pr:
-state: reviewed
-note: "2026-12-20: 10 lib lines in postgresql/quoting.rb + 3 tests in quoting_test.rb (NullByteError, disconnect! reconnect, raw_connection.close ConnectionNotEstablished; all assert verified?). PG tests: quoting_test.rb + postgresql_adapter_test.rb + insert_all_test.rb = 251 runs, 579 assertions, 0F/0E. First adversarial review (e14ad6aa25) caught @lock bypass (libpq race with reconnect!/reset! and ConcurrentUseCheck) and unverified @conn in NullByteError test; both fixed on 79348d59f3 and approved."
+state: held
+note: "2026-12-21 held: after adding @lock.synchronize to fix the reconnect!/reset! and ConcurrentUseCheck race (79348d59f3), isolated quote_string is -21.2% (3 -> 2 objs), but end-to-end where (+0.4%) and 20-row insert_all (+0.0%, 466 -> 406 objs) wall time on ZJIT are within noise; default PostgreSQL uses prepared_statements: true, so duplicating @verified && !@needs_reconnect from with_raw_connection is not worth opening upstream. 2026-12-20: 10 lib lines in postgresql/quoting.rb + 3 tests in quoting_test.rb; 251/251 PG tests green; approved by adversarial review on 79348d59f3."
 ownership: {date: 2026-12-20, checked: ["open PRs naming quote_string that change activerecord/lib/active_record/connection_adapters/postgresql/quoting.rb"], hits: []}
 passes:
   - {reviewer: thermos, head: "e14ad6aa2576a034f6c262d88f8e374664f4d249", date: 2026-12-20, verdict: changes, open: "bypassed @lock.synchronize (reconnect!/reset! race + ConcurrentUseCheck) and NullByteError test did not guarantee @conn.verified?; fixed on 79348d59f3"}

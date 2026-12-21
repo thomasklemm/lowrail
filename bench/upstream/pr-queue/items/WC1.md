@@ -17,12 +17,13 @@ impact: "Adds WhereClause#references_other_tables?(table) so JoinAssociation#joi
 evidence: [bench/upstream/wc1/2026-12-20/wall-zjit]
 rank:
 risky: false
-pr:
-state: reviewed
+pr: 60796
+state: ready
 note: "2026-12-20: 12 lib lines across where_clause.rb, association_scope.rb, join_association.rb + unit test in where_clause_test.rb. Tests: where_clause_test.rb (27 runs, 51 assertions) + relations_test.rb + join_model_test.rb + inner_join_association_test.rb + eager_test.rb (734 runs, 2625 assertions), 0F/0E. Approved by independent adversarial review."
 ownership: {date: 2026-12-20, checked: ["open PRs naming references_other_tables?, join_constraints, partition_by_table, predicate_references_other_table? that change activerecord/lib/active_record/associations/association_scope.rb, activerecord/lib/active_record/associations/join_dependency/join_association.rb, activerecord/lib/active_record/relation/where_clause.rb"], hits: ["names join_constraints, changes its file (3 open PRs name it): rails/rails#60425 (PR, open, gmcgibbon): Bind has_many :through join-table scopes to the aliased join table","names join_constraints, changes its file (3 open PRs name it): rails/rails#55358 (PR, open, endenis): [Fix #55177] Put conditions into where clause instead of join constraints","names join_constraints, changes its file (3 open PRs name it): rails/rails#60605 (PR, open, kamipo): Apply an association scope's `limit`/`offset` per record in `preload` and `eager_load`"]}
 passes:
   - {reviewer: thermos, head: "5fc380a3dc343b61b36473f0313b67e9bce8f2ca", date: 2026-12-20, verdict: approve, open: "verified predicate equivalence, EMPTY immutability across all callers, join_constraints scope lifecycle, and unit tests"}
+  - {reviewer: thomas, head: "5fc380a3dc343b61b36473f0313b67e9bce8f2ca", date: 2026-12-21, verdict: approve, open: "approved opening reviewed PRs in chat 2026-12-21"}
 ---
 
 # Avoid allocating partitioned `WhereClause`s when no other tables are referenced
