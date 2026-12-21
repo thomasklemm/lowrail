@@ -1,6 +1,6 @@
 # Upstream inventory · 2026-12-21
 
-**49 open PRs, no merge conflicts. Two need a word from Thomas; the others wait on maintainers.** Checked 2026-12-21 23:10 UTC on every open PR (comments, reviews, inline threads, checks) and all nine open issues. The tables from [After merge or closure](#after-merge-or-closure--no-replies-owed) on are from 2026-12-20, less the PRs finished since.
+**49 open PRs, no merge conflicts. Three need a word from Thomas; the others wait on maintainers.** Checked 2026-12-21 23:10 UTC on every open PR (comments, reviews, inline threads, checks) and all nine open issues. The tables from [After merge or closure](#after-merge-or-closure--no-replies-owed) on are from 2026-12-20, less the PRs finished since.
 
 Since October 19: **276 PRs, 165 merged, 62 closed unmerged, 49 open, no drafts** ([ledger](contributions.md#counts-2026-12-19)). Finished on 2026-12-21: merged rails/rails#60777 (`DT1`), #60778 (`ME1`), #60796 (`WC1`), #60801 (`RL1`), #60806 (`RM1`) and ged/ruby-pg#801 (`PGM1`); closed rails/rails#60776 (`PGC1`), #60805 (`PGK1`), #60807 (`PB1`), ged/ruby-pg#802 and freerange/mocha#809 (`MO1`, replaced by floehopper's #816). New and open: rails/rails#60795 (`TX1`) and #60799 (`PGP1`).
 
@@ -10,6 +10,7 @@ Since October 19: **276 PRs, 165 merged, 62 closed unmerged, 49 open, no drafts*
 | --- | --- | --- |
 | [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | Three inline threads from 2026-12-07 have no reply ([GetCref](https://github.com/ruby/ruby/pull/19912#discussion_r4831739254), [method caching](https://github.com/ruby/ruby/pull/19912#discussion_r4831333073), [RootBoxOnly](https://github.com/ruby/ruby/pull/19912#discussion_r4831384073)). The code is reworked and pushed (`b0f86d20ed`); XrXr's change request still blocks. |
 | [ruby/ruby#20169](https://github.com/ruby/ruby/pull/20169) | ZSV1 | tekknolagi's [wording request](https://github.com/ruby/ruby/pull/20169#discussion_r5005602284) is pushed (`864caecf4c`); the thread has no reply. The red "Miscellaneous checks" job is a man page date from master, not our change. |
+| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | tekknolagi's [2026-12-03 comment](https://github.com/ruby/ruby/pull/19681#issuecomment-7388967339) asks us not to paste LLM output and has no reply. No code request is open; the PR has no approval. |
 
 ## After merge or closure · no replies owed
 
