@@ -318,9 +318,10 @@ A maintainer gets the point in seconds without our notes; if it reads like a rep
   needs more than about 150 words to be honest means the change should be split or simplified.
 * **Examples:** ankane/blind_index#62, activerecord-hackery/ransack#1795 and rails/rails #59661–#59677 as of 11-05.
 
-### No unnecessary code comments in upstream PRs (Thomas, 2026-11-10)
+### No unnecessary code comments in upstream PRs (Thomas, 2026-11-10; sharpened 2026-12-21)
 
-Superfluous comments read as AI slop (byroot on #59555). For every upstream PR, tests and benchmark files included:
+Superfluous comments read as AI slop (byroot on #59555). **Default to zero new code comments** in upstream PRs, tests
+and benchmark files; a code comment is a rare exception:
 
 * **A comment stays only when a reader would otherwise undo or misread the code**, and only where that file's
   maintainer would keep one (2026-11-18): one short line, why not what, in the file's style, keeping the surrounding
@@ -331,8 +332,10 @@ Superfluous comments read as AI slop (byroot on #59555). For every upstream PR, 
   `def` line, unless the enclosing class or module already is `:nodoc:`.
 * A reviewer's "comment so nobody deletes this" doesn't override this: prefer a behaviour test; for a perf-only line
   the commit message carries the reason.
-* **Every review pass checks every added comment line**; a superfluous one is `changes`, not a nit. Check before a
-  queued branch opens.
+* **Don't drag unchanged blocks or existing comments into the diff** (2026-12-21): structure edits (early `return`,
+  guard clauses, inline `var = if ...`) so unchanged lines and pre-existing comments are not re-indented as `+` lines.
+* **Every review pass checks `git diff base..HEAD` for every `+` comment line** (including re-indented ones); a
+  superfluous comment or avoidable re-indentation is `changes`, not a nit. Check before a queued branch opens.
 
 ### Line permalinks for callers (Thomas, 2026-11-04)
 

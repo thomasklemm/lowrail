@@ -24,7 +24,8 @@ holds the rules for upstream work, and its first section lists what needs Thomas
    messages name upstream work by queue item ID, never `owner/repo#N` or a PR URL. Run `script/install-fork-hooks DIR`
    on every fork clone before its first push.
 7. **Upstream text is short and plain**: PR descriptions, code comments and tests follow DECISIONS, Pull requests.
-   Nothing internal (queue IDs, census numbers, reviewer names, Lowrail) goes upstream.
+   Default to zero new code comments (rare exceptions only) and avoid re-indenting unchanged blocks/comments into PR
+   diffs. Nothing internal (queue IDs, census numbers, reviewer names, Lowrail) goes upstream.
 
 ## Layout
 
