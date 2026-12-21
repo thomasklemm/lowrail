@@ -114,6 +114,12 @@ module Census
       # cssbundling's precompile runs npm too, so Node 24 stays on PATH for it.
       build: [["sh", "-c", "mise install node@24.22.0 && PATH=$(mise where node@24.22.0)/bin:$PATH && " \
         "npm ci --no-audit --no-fund && bundle exec rails assets:precompile"]], assets: false },
+    "rubygems" => { source: "rubygems", bare: true, overlay: PG_OVERLAYS + "/rubygems.patch", services: %w[postgresql],
+      database_yml: "config/database.yml.sample",
+      env: { "DATABASE_URL" => "postgres:///census_rubygems", "SECRET_KEY_BASE" => "census" * 16,
+        "DD_ENABLED" => "false", "FORCE_SSL" => "false", "CENSUS_NO_YJIT" => "1" },
+      build: [["sh", "-c", "RAILS_GROUPS=assets SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile"]],
+      assets: false },
   ).merge(
     # Chatwoot and Inertia census apps (docs/upstream/inertia-chatwoot-census.md),
     # overlays in fixtures/corpus/inertia-chatwoot-census.

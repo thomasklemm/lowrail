@@ -1,0 +1,71 @@
+diff --git a/config/database.yml.sample b/config/database.yml.sample
+index d990de2..99f0507 100644
+--- a/config/database.yml.sample
++++ b/config/database.yml.sample
+@@ -1,8 +1,8 @@
+ default: &default
+   adapter: postgresql
+   encoding: utf8
+-  username: postgres
+-  prepared_statements: false
++  username: <%= ENV.fetch("PGUSER", ENV.fetch("USER", "postgres")) %>
++  prepared_statements: <%= ENV.fetch("PREPARED_STATEMENTS", "true") == "true" %>
+ 
+ development:
+   primary:
+diff --git a/config/environments/production.rb b/config/environments/production.rb
+index c3c951c..70cb78c 100644
+--- a/config/environments/production.rb
++++ b/config/environments/production.rb
+@@ -45,7 +45,7 @@ Rails.application.configure do
+   # config.assume_ssl = true
+ 
+   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
+-  config.force_ssl = true
++  config.force_ssl = ENV["FORCE_SSL"] != "false"
+   config.ssl_options = {
+     hsts: { expires: 365.days, subdomains: true },
+     redirect: {
+@@ -110,14 +110,14 @@ Rails.application.configure do
+   # Skip DNS rebinding protection for the default health check endpoint.
+   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+ 
+-  config.cache_store = :mem_cache_store, ENV['MEMCACHED_ENDPOINT'], {
++  config.cache_store = ENV['MEMCACHED_ENDPOINT'].present? ? [:mem_cache_store, ENV['MEMCACHED_ENDPOINT'], {
+     failover: true,
+     socket_timeout: 1.5,
+     socket_failure_delay: 0.2,
+     compress: true,
+     compression_min_size: 524_288,
+     value_max_bytes: 2_097_152 # 2MB
+-  }
++  }] : :memory_store
+ 
+   config.middleware.use Gemcutter::Middleware::Redirector
+ end
+diff --git a/config/initializers/datadog.rb b/config/initializers/datadog.rb
+index 3ca8a15..371ab6f 100644
+--- a/config/initializers/datadog.rb
++++ b/config/initializers/datadog.rb
+@@ -13,7 +13,7 @@ Datadog.configure do |c|
+ 
+   # Enabling datadog functionality
+   running_locally = Rails.env.local? || defined?(Rails::Console)
+-  enabled = !running_locally || ENV["DD_AGENT_HOST"].present?
++  enabled = (!running_locally && ENV["DD_ENABLED"] != "false") || ENV["DD_AGENT_HOST"].present?
+   c.runtime_metrics.enabled = enabled
+   c.profiling.enabled = enabled
+   c.tracing.enabled = enabled
+diff --git a/config/initializers/yjit.rb b/config/initializers/yjit.rb
+index f6fee21..b4cb789 100644
+--- a/config/initializers/yjit.rb
++++ b/config/initializers/yjit.rb
+@@ -7,7 +7,7 @@
+ # If you are deploying to a memory-constrained environment,
+ # you may want to delete this file, but otherwise, it's free
+ # performance.
+-if defined? RubyVM::YJIT.enable
++if defined?(RubyVM::YJIT.enable) && ENV["CENSUS_NO_YJIT"] != "1"
+   Rails.application.config.after_initialize do
+     RubyVM::YJIT.enable
+   end

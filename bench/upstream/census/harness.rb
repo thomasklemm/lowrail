@@ -195,6 +195,9 @@ module RailsCensus
         ENV["APP_ENVIRONMENT"] = "development"
         ENV["DB_SEEDS_RANDOM_SEED"] = "42"
         load "db/seeds.rb"
+      when "rubygems"
+        RubygemFs.mock!
+        load "db/seeds.rb"
       when "lago"
         srand(42)
         load "db/seeds.rb"

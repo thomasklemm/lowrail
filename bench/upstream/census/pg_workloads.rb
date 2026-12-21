@@ -286,4 +286,23 @@ module Census4Workloads
     ]
     ops
   end
+
+  # RubyGems.org: PostgreSQL-only (GoodJob, hstore, pg_trgm, Phlex, Propshaft),
+  # public HTML pages (gem, versions, profile, org) and v1 JSON API endpoints.
+  def rubygems(c)
+    Rack::Attack.enabled = false if defined?(Rack::Attack)
+    RubygemFs.mock!
+    anon = c::Client.new("HTTP_HOST" => "rubygems.org")
+    gem_name = Rubygem.order(:id).first!.name
+    [
+      html(c, anon, "GET home", "/"),
+      html(c, anon, "GET gems index", "/gems"),
+      html(c, anon, "GET gem show", "/gems/#{gem_name}"),
+      html(c, anon, "GET gem versions", "/gems/#{gem_name}/versions"),
+      html(c, anon, "GET profile", "/profiles/gem-author"),
+      html(c, anon, "GET organization", "/organizations/gem-org"),
+      op(c, "GET api v1 gem.json", :json) { anon.get("/api/v1/gems/#{gem_name}.json", headers: json_headers) },
+      op(c, "GET api v1 versions.json", :json) { anon.get("/api/v1/versions/#{gem_name}.json", headers: json_headers) },
+    ]
+  end
 end
