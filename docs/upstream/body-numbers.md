@@ -103,6 +103,18 @@ The tables follow DECISIONS' body format: a heading that says what was measured,
 commands and tree heads are in the "Record" lines below the tables and stay in the record. For the body, take
 the rows it needs; a single cell that is "within noise" is not claimed in prose either.
 
+## Whole requests
+
+With the pinned Valgrind build's `bin` directory first on `PATH`:
+
+```sh
+BENCH_COUNTER=callgrind BENCH_HEAP_MODE=fixed BENCH_VARIANT_APP=PATCHED_APP \
+  ruby bench/request_pairs.rb APP OUTDIR GET:/path
+```
+
+It runs rotated off/on rounds in warm processes; `BENCH_VARIANT_APP` is the patched copy of the app
+([example](../../bench/upstream/hotline_candidates/README.md)). [bench.md](../bench.md) has the full protocol.
+
 ## Limits
 
 * Callgrind instructions are not time. Before the gate (commit `2884604afe` up to the gate's commit), every YJIT
