@@ -1,0 +1,22 @@
+# bad: [d048c1f24774e946a0a0617ed628977414f9c2fc] ZJIT: Copy String#<< bytes in JIT code
+# good: [8018908f8a0645f3555118196ed5019f6b380c69] Update default gems list at 9c48e83eca8eb6d8828051981757db [ci skip]
+git bisect start 'd048c1f247' '8018908f8a'
+# good: [bf5bbd23c8dc4ef32cdb5ad4e237b3c2b302b7f9] [ruby/stringio] Don't match a separator from the middle of a character (https://github.com/ruby/stringio/pull/249)
+git bisect good bf5bbd23c8dc4ef32cdb5ad4e237b3c2b302b7f9
+# good: [7dd91f7c073db1f8651b0820fbc731911c07ff09] [ruby/zlib] Keep the read position in the GzipReader buffer
+git bisect good 7dd91f7c073db1f8651b0820fbc731911c07ff09
+# good: [8875f5532ef4eb989f63bb91c8cf6bf58ef30dd6] Fix quote escaping in lastrev (#20900)
+git bisect good 8875f5532ef4eb989f63bb91c8cf6bf58ef30dd6
+# good: [4b4c3a12beaa43818107b000b871a81238e6480f] Only skip special consts in rb_gc_register_mark_object
+git bisect good 4b4c3a12beaa43818107b000b871a81238e6480f
+# good: [885e8b14b5ccf42f413193ce6061f24a1548a83b] ZJIT: Direct-send to **kwrest callees without a caller **hash
+git bisect good 885e8b14b5ccf42f413193ce6061f24a1548a83b
+# bad: [d0207396182bc47f925839227726fc4487a6ec81] ZJIT: Specialize polymorphic sends by widened superclass
+git bisect bad d0207396182bc47f925839227726fc4487a6ec81
+# good: [130710e8ee69db352d5614cf4c208e075a9a98d1] ZJIT: Specialize multi-shape attr accessors and sends
+git bisect good 130710e8ee69db352d5614cf4c208e075a9a98d1
+# good: [c4d19e8345811c742a53bf95073a38eed3be8fe5] ZJIT: Unwind pure ZJIT frames natively including ensure
+git bisect good c4d19e8345811c742a53bf95073a38eed3be8fe5
+# bad: [e93c3a1fe4faaaf31e9935d52612e209f3cd5cae] ZJIT: Specialize sends on singleton instances via real class
+git bisect bad e93c3a1fe4faaaf31e9935d52612e209f3cd5cae
+# first 'bad' commit: [e93c3a1fe4faaaf31e9935d52612e209f3cd5cae] ZJIT: Specialize sends on singleton instances via real class

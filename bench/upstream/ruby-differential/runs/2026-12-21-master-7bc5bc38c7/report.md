@@ -1,0 +1,63 @@
+# 2026-12-21-master-7bc5bc38c7: no new divergence
+
+Compared with 2026-12-14-master-bd97557929 and known.json.
+
+
+| App | Mode | Tests | Differ | Seconds |
+| --- | --- | ---: | ---: | ---: |
+| blog | interp | 21 | 0 | 3 |
+| blog | yjit | 21 | 0 | 4 |
+| blog | zjit | 21 | 0 | 5 |
+| blog | zjit1 | 21 | 0 | 10 |
+| campfire | interp | 634 | 0 | 39 |
+| campfire | yjit | 634 | 0 | 41 |
+| campfire | zjit | 634 | 0 | 46 |
+| campfire | zjit1 | 634 | 0 | 58 |
+| casa | interp | 2992 | 0 | 144 |
+| casa | yjit | 2992 | 0 | 135 |
+| casa | zjit | 2992 | 0 | 157 |
+| casa | zjit1 | 2992 | 0 | 160 |
+| codetriage | interp | 219 | 0 | 12 |
+| codetriage | yjit | 219 | 0 | 12 |
+| codetriage | zjit | 219 | 0 | 15 |
+| codetriage | zjit1 | 219 | 0 | 18 |
+| discourse | interp | 22128 | 0 | 3873 |
+| discourse | yjit | 22128 | 0 | 3678 |
+| discourse | zjit | 22128 | 0 | 3776 |
+| discourse | zjit1 | 22128 | 0 | 4023 |
+| fizzy | interp | 1787 | 0 | 97 |
+| fizzy | yjit | 1787 | 0 | 80 |
+| fizzy | zjit | 1787 | 0 | 95 |
+| fizzy | zjit1 | 1787 | 0 | 98 |
+| hackatime | interp | 794 | 0 | 60 |
+| hackatime | yjit | 794 | 0 | 51 |
+| hackatime | zjit | 794 | 0 | 56 |
+| hackatime | zjit1 | 794 | 0 | 65 |
+| loomio | interp | 3660 | 0 | 586 |
+| loomio | yjit | 3660 | 0 | 510 |
+| loomio | zjit | 3660 | 0 | 576 |
+| loomio | zjit1 | 3660 | 0 | 620 |
+| mastodon | interp | 7748 | 0 | 1033 |
+| mastodon | yjit | 7748 | 0 | 1078 |
+| mastodon | zjit | 7748 | 0 | 1145 |
+| mastodon | zjit1 | 7748 | 0 | 1430 |
+| react-starter-kit | interp | 35 | 0 | 4 |
+| react-starter-kit | yjit | 35 | 0 | 5 |
+| react-starter-kit | zjit | 35 | 0 | 8 |
+| react-starter-kit | zjit1 | 35 | 0 | 13 |
+| redprints-cfp | interp | 50 | 0 | 15 |
+| redprints-cfp | yjit | 50 | 0 | 16 |
+| redprints-cfp | zjit | 50 | 0 | 15 |
+| redprints-cfp | zjit1 | 50 | 0 | 23 |
+| sure | interp | 14236 | 0 | 1080 |
+| sure | yjit | 14236 | 0 | 964 |
+| sure | zjit | 14236 | 0 | 974 |
+| sure | zjit1 | 14236 | 0 | 1102 |
+| thinkroom | interp | 833 | 0 | 45 |
+| thinkroom | yjit | 833 | 0 | 46 |
+| thinkroom | zjit | 833 | 0 | 51 |
+| thinkroom | zjit1 | 833 | 0 | 64 |
+| writebook | interp | 310 | 0 | 55 |
+| writebook | yjit | 310 | 0 | 56 |
+| writebook | zjit | 310 | 0 | 60 |
+| writebook | zjit1 | 310 | 0 | 69 |
