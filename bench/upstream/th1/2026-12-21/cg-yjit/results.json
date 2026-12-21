@@ -1,0 +1,164 @@
+{
+  "script": "/home/antigravity/thomasklemm/lowrail/bench/upstream/th1/2026-12-21/th1_ir_bench.rb",
+  "at": "2026-12-21T16:11:54Z",
+  "n": 500,
+  "warmup": 200,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/antigravity/rails",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "4f118f79db9dd935c3bb722abc7a4356b4591e85",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/antigravity/rails-wt-th1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "77c497bd485bb03515894d1ecf000d95aed1de1e",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "yjit view t(:hello)": {
+      "base": 9.999,
+      "base1": 9.999,
+      "base2": 9.999,
+      "candidate": 8.999,
+      "change": -0.10001000100010005,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "yjit view t(:hello)": {
+      "base": 21541.318,
+      "base1": 21515.318,
+      "base2": 21567.318,
+      "candidate": 20743.05,
+      "change": -0.03705752823480901,
+      "aa": 0.0024139655707232028,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                465,
+                465
+              ],
+              "compiled_block_count": [
+                7849,
+                7849
+              ],
+              "invalidation_count": [
+                202,
+                202
+              ]
+            }
+          },
+          {
+            "window": "base n500",
+            "counters": {
+              "compiled_iseq_count": [
+                465,
+                465
+              ],
+              "compiled_block_count": [
+                7849,
+                7849
+              ],
+              "invalidation_count": [
+                202,
+                202
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                464,
+                464
+              ],
+              "compiled_block_count": [
+                7844,
+                7844
+              ],
+              "invalidation_count": [
+                202,
+                202
+              ]
+            }
+          },
+          {
+            "window": "candidate n500",
+            "counters": {
+              "compiled_iseq_count": [
+                464,
+                464
+              ],
+              "compiled_block_count": [
+                7844,
+                7844
+              ],
+              "invalidation_count": [
+                202,
+                202
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                465,
+                465
+              ],
+              "compiled_block_count": [
+                7849,
+                7849
+              ],
+              "invalidation_count": [
+                202,
+                202
+              ]
+            }
+          },
+          {
+            "window": "base2 n500",
+            "counters": {
+              "compiled_iseq_count": [
+                465,
+                465
+              ],
+              "compiled_block_count": [
+                7849,
+                7849
+              ],
+              "invalidation_count": [
+                202,
+                202
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}
