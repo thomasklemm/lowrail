@@ -15,8 +15,16 @@ def run_benchmark(_num_itrs_hint, **, &block)
   counts = Hash.new(0)
   tp = TracePoint.new(:c_call) { |t| counts[[t.defined_class, t.method_id]] += 1 }
   tp.enable { MIN_BENCH_ITRS.times { block.call } }
+  module_name = Module.instance_method(:name)
   per_itr = counts.to_h do |(owner, mid), n|
-    name = owner.singleton_class? ? "#{owner.attached_object.inspect}.#{mid}" : "#{owner.name || owner.inspect}##{mid}"
+    singleton = owner.singleton_class?
+    receiver = singleton ? owner.attached_object : owner
+    label = if ENV.equal?(receiver)
+      "ENV"
+    elsif Module === receiver
+      module_name.bind_call(receiver)
+    end
+    name = "#{label || "anonymous:#{owner.object_id}"}#{singleton ? '.' : '#'}#{mid}"
     [name, n.fdiv(MIN_BENCH_ITRS)]
   end
   require "json" # after Bundler.setup: the benchmark may pin another json
