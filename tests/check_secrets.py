@@ -48,8 +48,14 @@ with tempfile.TemporaryDirectory() as tmp:
         packed.seek(0)
         tar.addfile(entry, packed)
     nested = subprocess.check_output(['zstd', '-qc', file], env=env)
-    for data in [nested, lzma.compress(b'clean')[:-5], token.encode(), json.dumps({token: 2}).encode(),
+    with tarfile.open(file, 'w') as tar:
+        for name, payload in [('hidden', gzip.compress(token.encode())), ('last.zip', b'PK\x05\x06' + bytes(18))]:
+            entry = tarfile.TarInfo(name)
+            entry.size = len(payload)
+            tar.addfile(entry, io.BytesIO(payload))
+    for data in [file.read_bytes(), nested, lzma.compress(b'clean')[:-5], token.encode(), json.dumps({token: 2}).encode(),
                  secret.encode(), json.dumps(secret).encode(), base64.b64encode(secret.encode()),
+                 base64.b64encode(b'prefix:' + secret.encode() + b';suffix'),
                  b'-----BEGIN ' + b'RSA PRIVATE KEY-----', b'eyJabc.' + b'eyJdef.signature']:
         file.write_bytes(data)
         run('git', 'add', file)
