@@ -636,3 +636,4 @@ if $PROGRAM_NAME == __FILE__
   else abort File.read(__FILE__)[/^#   script.*?(?=\n\n)/m].gsub(/^# ?/, "")
   end
 end
+
