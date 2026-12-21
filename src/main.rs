@@ -82,3 +82,4 @@ fn parse(args: &[String]) -> Result<(), String> {
     println!("{} files, {} with parse errors", files.len(), failed);
     if failed == 0 { Ok(()) } else { Err("parse errors".into()) }
 }
+// CI measurement
