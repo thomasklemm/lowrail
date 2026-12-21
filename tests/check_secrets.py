@@ -12,7 +12,7 @@ import zipfile
 
 scripts = Path(__file__).resolve().parents[1] / 'script'
 token = 'ghp_' + '0' * 36
-secret = 'invented"dummy\\value\nonly'
+secret = 'invented"dummy\\value\nonly&more'
 env = dict(PATH=os.environ['PATH'], DUMMY_SECRET=secret, GIT_AUTHOR_NAME='Thomas Klemm',
            GIT_COMMITTER_NAME='Thomas Klemm', GIT_AUTHOR_EMAIL='github@tklemm.eu', GIT_COMMITTER_EMAIL='github@tklemm.eu')
 
@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for who in ['GIT_AUTHOR_IDENT', 'GIT_COMMITTER_IDENT']:
         assert subprocess.check_output(['git', 'var', who], env=env).startswith(b'Thomas Klemm <github@tklemm.eu> ')
     file = Path('receipt')
-    file.write_text('safe')
+    file.write_text('background-task-processing-for-examples')
     run('git', 'add', file)
     run(scripts / 'commit', '-m', 'clean')
     run('git', 'push', 'remote', 'HEAD:main')
@@ -55,6 +55,7 @@ with tempfile.TemporaryDirectory() as tmp:
             tar.addfile(entry, io.BytesIO(payload))
     for data in [file.read_bytes(), nested, lzma.compress(b'clean')[:-5], token.encode(), json.dumps({token: 2}).encode(),
                  secret.encode(), json.dumps(secret).encode(), base64.b64encode(secret.encode()),
+                 repr(secret).encode(), json.dumps(secret).replace('&', r'\u0026').encode(),
                  base64.b64encode(b'prefix:' + secret.encode() + b';suffix'),
                  b'-----BEGIN ' + b'RSA PRIVATE KEY-----', b'eyJabc.' + b'eyJdef.signature']:
         file.write_bytes(data)
