@@ -491,8 +491,10 @@ Thomas, 2026-12-21; merges the review and model rules of 2026-11-17 to 2026-12-2
   (`anthropic/claude-opus-5-5`) or Astra (`openai/gpt-6.3-astra`). An Astra-led thread starts exactly one Opus review
   thread with create_thread; an Opus-led thread starts one Astra review thread. Subagents run on the lead's own model,
   so they can't give that review. Then Thomas reviews by hand: an item is `reviewed`, and `script/pr-queue open` and
-  `ready` work, only when an approving model pass and a `thomas` pass are on the current `head`. A head change means
-  another pass. The coordinator reviews only when a thread asks it to, and a force-push still needs Thomas's OK.
+  `ready` work, only when an approving model pass and a `thomas` pass are on the current `head`. The lead waits for
+  the verdict on the exact SHA before pushing or posting, except for the verbatim replacements below. Fix and
+  re-review confirmed findings until no must-fix remains; a head change means another pass. The coordinator reviews
+  only when a thread asks it to, and a force-push still needs Thomas's OK.
 * **Over 200 changed lines, several files or a new mechanism, that review is a thermos review** on the other model
   (`thermos-opus` or `thermos-astra`): correctness, exactness probe, maintainability, and the body, comments and
   commit message sentence by sentence.
@@ -506,16 +508,17 @@ Thomas, 2026-12-21; merges the review and model rules of 2026-11-17 to 2026-12-2
   records both SHAs. Any other change is a delta round in the same review thread, which stays unarchived until the
   item opens or the text is posted. Nits never block. Text-only reviews check claims against the kept data and the
   text rules, nothing else.
-* **Extra passes are the lead's call**, recorded in the item's note with the reason: Fable (`anthropic/claude-fable-5-2`,
-  its own quota) for hard investigations, deep design or exactness questions and special reviews; Opus or Fable when
-  OpenAI's checks stop a review; Sol (`openai/gpt-6.2-sol` at `high`) or Gemini 4 Neon (`google-vertex/gemini-4-neon`,
-  planning and debugging; check its claims, it overstates what it finds) where they help.
+* **Extra passes are the coordinator's call**, recorded in the item's note with the reason: Opus when OpenAI's checks
+  stop a review, for crash and memory-safety fixes and our own safety guards; Fable (`anthropic/claude-fable-5-2`, its
+  own quota) for hard investigations, deep design or exactness questions and special reviews; Sol (`openai/gpt-6.2-sol`
+  at `high`) or Gemini 4 Neon (`google-vertex/gemini-4-neon`, planning and debugging; check its claims, it overstates
+  what it finds) where they help.
 * **Models:** Claude threads run as plain Opus 5.5, not Claude Code external agents, at `high` for reviews, exactness
   work and hard builds and `medium` for record updates, reruns and small follow-ups. Sonnet 5.5
   (`anthropic/claude-sonnet-5-5`, trial since 2026-11-27, no decision recorded) runs only mechanical threads:
   watchers, ledger and inventory updates, scripted reruns and fixed-recipe measurements, CI follow-ups, rebases
-  without logic conflicts. What it produces for upstream or a decision also gets an `opus` review, and its report says
-  whether the result needed corrections.
+  without logic conflicts; a Sonnet thread whose task stops being mechanical hands it to Opus. What it produces for
+  upstream or a decision also gets an `opus` review, and its report says whether the result needed corrections.
 * **Active Record adapter or schema changes run `script/min-versions` before review** (2026-11-25): their tests on the
   oldest supported SQLite (and a middle one), PostgreSQL, MySQL and Ruby, base versus head
   ([usage](upstream/ar-adapter-suite.md#oldest-supported-versions-2026-11-25)).

@@ -106,7 +106,7 @@ or the whole run into a new directory.
 numbers come from. `status` reports a problem for an item in state reviewed, draft, ready, merged or closed whose body
 has measured numbers (a unit such as objects, Ir, ns or i/s, a percentage, a factor like 1.3x, or a count with
 thousands separators) and no `evidence:` path that exists, and for every listed path that doesn't exist.
-Bodies never posted (no `pr`) and PRs opened before the rule (`opened:` before 2026-11-25) are exempt.
+Items closed without a PR and the PRs opened before the rule (listed in `script/pr-queue`) are exempt.
 
 ## Item file
 
@@ -138,7 +138,6 @@ guard_review: true            # optional: the change reviews our own safety guar
 cap_exception: {by: Thomas, date: 2026-11-30, reason: ...}  # optional: Thomas allowed this item past the repo's open cap; only `open` reads it
 state: draft
 pr: 59667
-opened: 2026-11-05            # optional: the PR's creation date on GitHub
 note:                         # one line: why it is held, superseded, ...
 passes:                       # oldest first
   - {reviewer: skeptic, head: "ab0a99e41a", date: 2026-11-05, verdict: approve, open: wording nit applied}

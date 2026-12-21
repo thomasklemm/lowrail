@@ -16,7 +16,6 @@ rank: 11
 risky: true
 state: closed
 pr: 59673
-opened: 2026-11-05
 note: "held: #59673 closed 2026-11-05 (Thomas) for low impact: no change on Ruby 4.0, 256 B per query only on Ruby master, no per-request evidence. Revisit after Ruby 4.1 is released and measure GC per request; branch kept"
 passes:
   - {reviewer: skeptic, head: "9fabafcf8b", date: 2026-11-05, verdict: approve, open: ""}
