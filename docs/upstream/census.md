@@ -342,7 +342,7 @@ script/census compare --base base2 --aa base extending              # add --mark
 script/census controls --script bench/upstream/census_5_controls.rb base2 extending
 ```
 
-Common options: `--apps blog,campfire` (default: all 23 configurations), `--ruby 4.0.9` (the default; a mise version, installed
+Common options: `--apps blog,campfire` (default: all 23 configurations), `--ruby 4.0.10` (the default since 2026-12-21, DECISIONS' pin; a mise version, installed
 on demand, or a path to a `ruby` binary or its `bin` directory), `--corpus NAME` (copies in `.corpus/NAME-APP`, so
 several bases can coexist), `--out DIR` (default `.lowrail/private/census`), `--jobs N` (apps measured in parallel
 within one mode; counts are per process and unaffected). `script/census list` replays every workload three times

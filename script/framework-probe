@@ -20,10 +20,11 @@ module FrameworkProbeRunner
   def main(argv)
     command = argv.shift
     opts = { modes: %w[interpreter yjit], mode: "interpreter", corpus: "census",
-      out: File.join(Census::ROOT, ".lowrail/private/census"), jobs: 1, ruby: "4.0.9" }
+      out: File.join(Census::ROOT, ".lowrail/private/census"), jobs: 1, ruby: Census::RUBY_PIN }
     rest = OptionParser.new do |o|
       o.on("--label L") { opts[:label] = _1 }
       o.on("--rails SPEC") { opts[:rails] = _1 }
+      o.on("--ruby R") { opts[:ruby] = _1 }
       o.on("--apps LIST") { opts[:apps] = Census.apps_option(_1) }
       o.on("--app APP") { opts[:app] = _1 }
       o.on("--modes LIST") { |v| opts[:modes] = v.split(",").map { Census::MODES.fetch(_1) } }

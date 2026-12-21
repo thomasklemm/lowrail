@@ -1,0 +1,63 @@
+Run options: --verbose --seed=1729
+
+# Running:
+
+ProfileTest#test_a_child_with_its_own_rubylib_loads_the_profiler = 0.71 s = .
+ProfileTest#test_code_evaluated_at_a_negative_line_is_counted = 0.65 s = .
+ProfileTest#test_first_window_is_first_reached_and_open_windows_are_bounded = 0.96 s = .
+ProfileTest#test_requests_of_controller_tests_are_reported_as_not_counted = 4.20 s = .
+ProfileTest#test_an_unusable_counter_or_hook_leaves_the_app_alone = 1.99 s = .
+ProfileTest#test_socket_connects_are_counted_apart_and_socket_reads_are_not = 2.56 s = .
+ProfileTest#test_the_socket_hook_resolves_no_autoload = 0.71 s = .
+ProfileTest#test_unfinished_windows_are_not_comparable = 2.37 s = .
+ProfileTest#test_static_files_are_named_and_counted_apart = 4.01 s = .
+ProfileTest#test_path_gems_and_an_engine_root_are_classified = 2.47 s = .
+ProfileTest#test_counts_only_inside_requests_and_attributes_them_to_the_app = 3.85 s = .
+ProfileTest#test_processes_the_suite_starts_run_as_without_the_profiler = 4.84 s = .
+ProfileCliTest#test_a_failed_command_fails_the_profile = 9.89 s = .
+ProfileCliTest#test_out_never_clears_a_directory_it_did_not_create = 5.05 s = .
+ProfileCliTest#test_runs_are_deleted_after_the_report_unless_kept = 6.68 s = .
+ProfileCliTest#test_arguments_after_the_separator_belong_to_the_command = 0.68 s = .
+ProfileCliTest#test_timeout_stops_a_hung_run_and_its_processes = 69.17 s = .
+ProfileCliTest#test_profiling_leaves_the_app_tree_unchanged = 2.51 s = .
+ProfileCliTest#test_timeout_forwards_a_signal_that_comes_before_the_spawn = 1.70 s = .
+ProfileCompareTest#test_compare_compares_socket_reads_and_shows_what_connects_left_out = 0.10 s = .
+ProfileCompareTest#test_compare_lists_what_exceeds_the_floor_of_an_a_a_pair = 0.76 s = .
+ProfileCompareTest#test_compare_refuses_captures_of_parallel_workers = 0.16 s = .
+ProfileCompareTest#test_compare_floor_terms = 0.67 s = .
+ProfileCompareTest#test_documented_ci_compare_step_reports_and_never_fails = 0.19 s = .
+ProfileCompareTest#test_compare_needs_complete_comparable_captures = 1.53 s = .
+ProfileCompareTest#test_compare_says_which_actions_it_could_not_compare = 0.22 s = .
+ProfileCompareTest#test_compare_refuses_the_base_as_its_own_a_a_report = 0.15 s = .
+WorkloadsTest#test_requests_are_frozen_copies_and_the_manifest_covers_header_values = 0.00 s = .
+WorkloadsTest#test_census_and_profile_send_the_same_requests = 0.81 s = .
+WorkloadsTest#test_path_only_overrides_keep_a_json_body = 0.00 s = .
+LoadHooksTest#test_bootstrap_and_targeted_completion_preserve_lazy_loading_and_jit_returns = 1.02 s = .
+LoadHooksTest#test_native_autoload_waits_for_successful_outer_load_without_eager_loading = 0.05 s = .
+ProfilePackageTest#test_package_holds_only_the_profiler = 0.00 s = .
+ProfilePackageTest#test_built_gem_runs_without_the_checkout = 1.23 s = .
+ProfilePackageTest#test_evaluating_the_gemspec_loads_nothing = 0.03 s = .
+ProfileReportTest#test_report_header_and_by_gem = 0.01 s = .
+ProfileReportTest#test_a_path_gem_inside_the_app_root_is_a_gem = 0.02 s = .
+ProfileReportTest#test_thin_warm_parallel_warning_and_ledger_across_versions = 0.11 s = .
+ProfileReportTest#test_an_engine_profiled_in_place_keeps_its_gems_directory = 0.01 s = .
+ProfileReportTest#test_report_keeps_no_object_per_attributed_row = 1.12 s = .
+ProfileRecordTest#test_record_filters_every_value_and_keeps_json_gets_as_gets = 3.28 s = .
+ProfileRecordTest#test_record_skips_a_request_whose_route_is_ambiguous = 2.33 s = .
+ProfileRecordTest#test_recording_leaves_cable_subscriptions_and_exceptions_unchanged = 3.37 s = .
+ProfileRecordTest#test_record_keeps_request_values_as_data_and_filters_secrets = 3.13 s = .
+ProfileRecordTest#test_workloads_refuse_writes_without_allow_writes = 10.84 s = .
+ProfileRecordTest#test_record_writes_a_workloads_file_that_replays = 4.52 s = .
+ProfileRecordTest#test_workloads_refuse_a_remote_production_database = 3.89 s = .
+ProfileRecordTest#test_workloads_captures_compare_by_what_they_measured = 11.58 s = .
+ProfileEnvTest#test_the_counter_builds_under_an_apps_bundle = 0.99 s = .
+ProfileEnvTest#test_a_loaded_rspec_runner_outside_rspec_keeps_the_profile = 3.34 s = .
+ProfileEnvTest#test_timeout_waits_out_the_grace_when_ps_fails = 5.79 s = .
+ProfileEnvTest#test_signals_end_the_report_after_a_timeout_run = 3.92 s = .
+ProfileEnvTest#test_timeout_does_not_wait_for_a_zombie = 1.81 s = .
+
+Finished in 192.005239s, 0.2760 runs/s, 6.9321 assertions/s.
+
+53 runs, 1331 assertions, 0 failures, 0 errors, 0 skips
+
+Lowrail gate summary (normal): 0 named skips

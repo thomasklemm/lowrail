@@ -138,7 +138,7 @@ module CpuCensus
 
   def main(argv)
     command = argv.shift
-    opts = { corpus: "census", out: File.join(ROOT, ".lowrail/private/cpu-census"), ruby: "4.0.9", apps: Census::APPS.keys,
+    opts = { corpus: "census", out: File.join(ROOT, ".lowrail/private/cpu-census"), ruby: Census::RUBY_PIN, apps: Census::APPS.keys,
       modes: %w[interpreter yjit], mode: "interpreter", jobs: 1, limit: 60, by: "line", tiers: CpuRank::TIERS }
     rest = OptionParser.new do |o|
       o.banner = File.read(__FILE__).lines.drop(3).take_while { _1.start_with?("#") }.map { _1.delete_prefix("# ").delete_prefix("#") }.join

@@ -33,6 +33,7 @@ require_relative "../bench/upstream/census/app"
 module Census
   ROOT = File.expand_path("..", __dir__)
   HARNESS = File.join(ROOT, "bench/upstream/census/harness.rb")
+  RUBY_PIN = "4.0.10"
   OVERLAYS = File.join(ROOT, "fixtures/corpus/rails-main-census-4")
   PG_OVERLAYS = File.join(ROOT, "fixtures/corpus/pg-census")
   IC_OVERLAYS = File.join(ROOT, "fixtures/corpus/inertia-chatwoot-census")
@@ -189,12 +190,12 @@ module Census
 
   def ruby_description(bin) = capture(File.join(bin, "ruby"), "-e", "print RUBY_DESCRIPTION")
 
-  # Dev builds (Ruby master) get their own variant Gemfile and lock: Bundler
-  # re-resolves gems whose binaries exclude them, which must not touch the
-  # release pin's lock.
+  # Rubies other than stable 4.0 (master, previews, 4.1 and later) get their
+  # own variant Gemfile and lock: Bundler re-resolves gems whose binaries
+  # exclude them, which must not touch the existing 4.0 locks.
   def ruby_suffix(bin)
     (@ruby_suffix ||= {})[bin] ||= capture(File.join(bin, "ruby"), "-e",
-      'print RUBY_PATCHLEVEL < 0 ? "-ruby-#{RUBY_REVISION[0, 10]}" : ""')
+      'print RUBY_PATCHLEVEL < 0 || !RUBY_VERSION.start_with?("4.0.") ? "-ruby-#{RUBY_REVISION[0, 10]}" : ""')
   end
 
   # An abbreviated commit on one of REPO's branches, through a commits-only
@@ -452,13 +453,13 @@ module Census
               begin
                 copy_locks[app_dir(opts[:corpus], app)].synchronize do
                   command, flags = opts[:stats] ? ["stats", (ENV["CENSUS_DEFAULT_COUNTERS"] == "1" ? [] : STATS_FLAGS.fetch(mode)) + opts[:stats].split] : ["profile", []]
-                  ruby = ["ruby"]
+                  exe = ["ruby"]
                   if opts[:callgrind]
                     command, flags = "callgrind", mode == "zjit" ? opts[:callgrind].split : []
-                    ruby = callgrind_command(json) + ruby + ["-I", ENV.fetch("CGEXT")]
+                    exe = callgrind_command(json) + exe + ["-I", ENV.fetch("CGEXT")]
                   end
                   command, flags = "wall", mode == "zjit" ? opts[:wall].split : [] if opts[:wall]
-                  sh(env, "bundle", "exec", *ruby, *FLAGS.fetch(mode), *flags, HARNESS, command, app, json,
+                  sh(env, "bundle", "exec", *exe, *FLAGS.fetch(mode), *flags, HARNESS, command, app, json,
                     chdir: app_dir(opts[:corpus], app), log: json.sub(/\.json\z/, ".log"))
                 end
               rescue RuntimeError
@@ -615,9 +616,11 @@ module Census
     FileUtils.rm_rf(watch_labels(base).map { File.join(opts[:out], _1) }) unless base == head
     FileUtils.rm_rf(File.join(opts[:out], "watch-bisect"))
     FileUtils.rm_f(Dir[File.join(opts[:out], "watch-controls", "*.txt")].reject { keep.include?(File.basename(_1)[0, 12]) })
-    gems = capture(File.join(ruby_bin(opts[:ruby]), "ruby"), "-e", "print Gem.dir")
+    bin = ruby_bin(opts[:ruby])
+    gems = capture(File.join(bin, "ruby"), "-e", "print Gem.dir")
+    suffix = ruby_suffix(bin)
     measured.each do |sha12|
-      FileUtils.rm_f(Dir[File.join(ROOT, ".corpus", "#{opts[:corpus]}-*", "Gemfile.census-#{sha12}{,.lock}")])
+      FileUtils.rm_f(Dir[File.join(ROOT, ".corpus", "#{opts[:corpus]}-*", "Gemfile.census-#{sha12}#{suffix}{,.lock}")])
       FileUtils.rm_rf(File.join(gems, "bundler/gems/rails-#{sha12}"))
     end
   end
@@ -948,7 +951,7 @@ module Census
   def main(argv)
     command = argv.shift
     return CensusApp.main(argv) if command == "app"
-    opts = { corpus: "census", out: File.join(ROOT, ".lowrail/private/census"), ruby: "4.0.9", apps: APPS.keys,
+    opts = { corpus: "census", out: File.join(ROOT, ".lowrail/private/census"), ruby: RUBY_PIN, apps: APPS.keys,
       modes: %w[interpreter yjit], mode: "interpreter", limit: 60, tiers: CensusRank::TIERS, top: 40, jobs: 1,
       app: "blog", overlays: OVERLAYS, bisect: 20, watch_dir: File.join(ROOT, "docs/upstream/rails-main-watch"), gems: {} }
     parser = OptionParser.new do |o|

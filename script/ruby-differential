@@ -32,6 +32,7 @@ require "set"
 require "time"
 require "tmpdir"
 require "zlib"
+load File.expand_path("census", __dir__)
 
 module RubyDifferential
   ROOT = File.expand_path("..", __dir__)
@@ -161,10 +162,10 @@ module RubyDifferential
   def gemfile(app, bin)
     dir = base(app)
     return File.join(dir, "Gemfile") if APPS.fetch(app)[:source] == "r82"
-    # script/census names a release Ruby's variant without the revision suffix.
     release = File.join(dir, "Gemfile.census-#{RAILS[0, 12]}")
-    return release if capture(File.join(bin, "ruby"), "-e", "print RUBY_PATCHLEVEL") != "-1" && File.exist?(release)
-    want = File.join(dir, "Gemfile.census-#{RAILS[0, 12]}-ruby-#{revision(bin)}")
+    suffix = Census.ruby_suffix(bin)
+    return release if suffix.empty? && File.exist?(release)
+    want = release + (suffix.empty? ? "-ruby-#{revision(bin)}" : suffix)
     unless File.exist?(want)
       from = Dir[File.join(dir, "Gemfile.census-#{RAILS[0, 12]}-ruby-*")].grep_v(/\.lock\z/).max_by { File.mtime(_1) }
       from ||= release if File.exist?(release)
@@ -628,7 +629,8 @@ module RubyDifferential
 
   RUBY_REPO = "https://github.com/ruby/ruby.git"
   HEADLINE_REPO = "https://github.com/k0kubun/ruby.git"
-  WEEKLY_LABEL = /\A\d{4}-\d\d-\d\d-(master|zjit-headline\d*)-\h{10}\z/
+  # A release build is named vX.Y.Z-SHA10 (weekly --commit vX.Y.Z --name vX.Y.Z-SHA10); its series is vX.Y.
+  WEEKLY_LABEL = /\A\d{4}-\d\d-\d\d-(?:(master)|(zjit-headline)\d*|(v\d+\.\d+)\.\d+)-\h{10}\z/
 
   def commit_time(repo, sha)
     path = "repos/#{repo[%r{github\.com/(.+?)(\.git)?\z}, 1]}/commits/#{sha}"
@@ -647,9 +649,9 @@ module RubyDifferential
       { "repo" => HEADLINE_REPO, "commit" => sha, "name" => "#{branch}-#{sha[0, 10]}" }]
   end
 
-  # master and zjit-headlineN are separate series; each app and mode is compared with the newest earlier label of the
+  # master, zjit-headlineN and vX.Y are separate series; each app and mode is compared with the newest earlier label of the
   # same series that ran it, so a partial round does not hide or resurface anything.
-  def series(label) = label[WEEKLY_LABEL, 1]&.sub(/\d+\z/, "")
+  def series(label) = WEEKLY_LABEL.match(label)&.captures&.compact&.first
 
   def earlier(label)
     Dir[File.join(DIR, "runs", "*")].map { File.basename(_1) }

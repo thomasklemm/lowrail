@@ -1,0 +1,118 @@
+[
+  {
+    "app": "blog",
+    "mode": "interp",
+    "base": "2026-12-21-master-7bc5bc38c7 interp",
+    "base_tests": 21,
+    "tests": 21,
+    "results": {
+      "pass": 21
+    },
+    "exit": 0,
+    "secs": 3,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "blog",
+    "mode": "yjit",
+    "base": "2026-12-21-master-7bc5bc38c7 yjit",
+    "base_tests": 21,
+    "tests": 21,
+    "results": {
+      "pass": 21
+    },
+    "exit": 0,
+    "secs": 3,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "blog",
+    "mode": "zjit",
+    "base": "2026-12-21-master-7bc5bc38c7 zjit",
+    "base_tests": 21,
+    "tests": 21,
+    "results": {
+      "pass": 21
+    },
+    "exit": 0,
+    "secs": 4,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "blog",
+    "mode": "zjit1",
+    "base": "2026-12-21-master-7bc5bc38c7 zjit1",
+    "base_tests": 21,
+    "tests": 21,
+    "results": {
+      "pass": 21
+    },
+    "exit": 0,
+    "secs": 8,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "campfire",
+    "mode": "interp",
+    "base": "2026-12-21-master-7bc5bc38c7 interp",
+    "base_tests": 634,
+    "tests": 634,
+    "results": {
+      "pass": 632,
+      "skip": 2
+    },
+    "exit": 0,
+    "secs": 40,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "campfire",
+    "mode": "yjit",
+    "base": "2026-12-21-master-7bc5bc38c7 yjit",
+    "base_tests": 634,
+    "tests": 634,
+    "results": {
+      "pass": 632,
+      "skip": 2
+    },
+    "exit": 0,
+    "secs": 42,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "campfire",
+    "mode": "zjit",
+    "base": "2026-12-21-master-7bc5bc38c7 zjit",
+    "base_tests": 634,
+    "tests": 634,
+    "results": {
+      "pass": 632,
+      "skip": 2
+    },
+    "exit": 0,
+    "secs": 46,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "campfire",
+    "mode": "zjit1",
+    "base": "2026-12-21-master-7bc5bc38c7 zjit1",
+    "base_tests": 634,
+    "tests": 634,
+    "results": {
+      "pass": 632,
+      "skip": 2
+    },
+    "exit": 0,
+    "secs": 58,
+    "differ": 0,
+    "top": {}
+  }
+]
