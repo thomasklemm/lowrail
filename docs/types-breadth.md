@@ -1,6 +1,6 @@
 # Types/MCP breadth — six frozen Rails workloads
 
-To reproduce these checks, use Lowrail commit `6f84d58fa50c610dbd6411e5833db13f97b7b00b`; the scripts were removed on 2026-12-21.
+To reproduce these checks, use Lowrail commit `d4e4fe943763df7ec049c5ff14f820ad9e19776d`; the scripts were removed on 2026-12-21.
 
 2026-10-22. Advisory tooling only; no runtime, lowering, application source,
 benchmark, Callgrind or measurement-cohort changes. Baseline is Lowrail
@@ -50,7 +50,7 @@ The [machine-readable ledger](types-coverage.json) contains both snapshots'
 coverage, ranked causes, representative unknown slots, argument shapes/families,
 effective owners, **all 329 recovered slot identities**, evidence sources,
 the two proof demotions, diagnostics and input/output SHA256s. The coarse cause
-classifier is [script/types-coverage](https://github.com/thomasklemm/lowrail/blob/6f84d58fa50c610dbd6411e5833db13f97b7b00b/script/types-coverage) (removed 2026-12-21); it is based on
+classifier is [script/types-coverage](https://github.com/thomasklemm/lowrail/blob/d4e4fe943763df7ec049c5ff14f820ad9e19776d/script/types-coverage) (removed 2026-12-21); it is based on
 provenance, not an assertion that every unsupported AST has been diagnosed.
 Classification priority makes the rows disjoint. Bodies whose returned value
 depends on an unmodeled call are in the body row, not counted twice as missing

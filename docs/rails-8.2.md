@@ -1,6 +1,6 @@
 # Rails 8.2 alpha: compatibility and source drift
 
-To reproduce these checks, use Lowrail commit `6f84d58fa50c610dbd6411e5833db13f97b7b00b`; the scripts were removed on 2026-12-21.
+To reproduce these checks, use Lowrail commit `d4e4fe943763df7ec049c5ff14f820ad9e19776d`; the scripts were removed on 2026-12-21.
 
 2026-10-21. **Stage 1 only. No sealed 8.2 admission, performance measurement,
 Callgrind run or upstream post.** Defaults, quarantine and gem runtime are
@@ -349,7 +349,7 @@ the harness; it is not a thirteenth app execution or a runtime workaround.
 
 ## Early-warning source inventory
 
-[`script/rails-drift`](https://github.com/thomasklemm/lowrail/blob/6f84d58fa50c610dbd6411e5833db13f97b7b00b/script/rails-drift) (removed 2026-12-21) reads two immutable Git trees
+[`script/rails-drift`](https://github.com/thomasklemm/lowrail/blob/d4e4fe943763df7ec049c5ff14f820ad9e19776d/script/rails-drift) (removed 2026-12-21) reads two immutable Git trees
 without booting either Rails or an app. All **15 registered pass families**
 have evidence pointing to the builders' manifest `sources`, method facts or
 closed inventories. A registry change refuses the script until its inventory
