@@ -68,7 +68,7 @@ On separate master `ad610c487e09a23d294662680a58f9a02a67fe50`, [stats.rb](stats.
 
 This is [existing lead 5](../../../docs/upstream/zjit-iseq-leads.md), not a new Ruby proposal. [ruby/ruby#19583](https://github.com/ruby/ruby/pull/19583) explicitly requires a constant symbol. [#20877](https://github.com/ruby/ruby/pull/20877) handles classes sharing a method entry, relevant to `class` but not 23 different targets. [Shopify/ruby#1039](https://github.com/Shopify/ruby/issues/1039) row 11 already tracks profiled names. No claim about that branch or ruby-bench.
 
-An independent Astra subagent checked the method, archive and verdict. Opus 5.5 was unavailable in the same-model subagent tool. Reopen for a simple change that cuts work across node types. Measure an all-miss tree too, such as a `ValuesList` of `BindParam` nodes for an Attribute fast path.
+An independent Astra subagent checked the method, archive and verdict. Opus 5.5 reviewed the record in the coordinator thread (2026-12-21) and agrees: the replay over-charges on purpose, the CPU-census lines confirm about 1%, no objects move, and a class switch would not pass the readability gate, so park. Reopen for a simple change that cuts work across node types. Measure an all-miss tree too, such as a `ValuesList` of `BindParam` nodes for an Attribute fast path.
 
 ## Prior work
 
