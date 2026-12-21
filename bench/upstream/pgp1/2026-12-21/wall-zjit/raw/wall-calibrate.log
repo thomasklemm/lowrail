@@ -1,4 +1,4 @@
-calibrate prepare_statement (short 76B)	6.224185000007765e-07
-calibrate prepare_statement (long 1KB)	1.850178999999841e-06
-calibrate Pgp1Item.find(id)	9.530830549999969e-05
-calibrate Pgp1Item.where(title:).limit(1).to_a	0.00012645290649999997
+calibrate prepare_statement (short 76B)	6.421359999997378e-07
+calibrate prepare_statement (long 1KB)	1.5721290000003662e-06
+calibrate Pgp1Item.find(id)	9.428065999999991e-05
+calibrate Pgp1Item.where(title:).limit(1).to_a	0.00012522149700000006
