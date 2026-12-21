@@ -3,50 +3,39 @@ id: RM1
 repo: rails/rails
 fork: thomasklemm/rails
 kind: perf
-area: Active Record, Relation::Merger
+area: Active Record, Relation::WhereClause
 reviewer: "rafaelfranca / byroot / kamipo"
 branch: thomasklemm/ar-merger-fast-path
-head: "9e5593270a564700aad76a454e066e117748ec5f"
+thread: T-01a29994-2cd0-70c0-af4c-ff3920082488
+head: "9c8e90093dfdc76c6f2c316370b42cf8633d0d62"
 base: main
-built_on: "4f118f79db"
+built_on: "4f118f79db9dd935c3bb722abc7a4356b4591e85"
 introduced_by:
 depends_on: []
 stacked_on:
 alternative_of:
-impact: "Iterates `other.values_for_merge` directly in `Relation::Merger#merge` when `:unscope` and `:extending` are absent (avoiding 13-key scan and wasted empty `table_name_qualified_unscope_values` Array), skips non-clause merge helpers when `values.empty?`, and skips `WhereClause#merge` when both sides are empty. `where.merge(where)`: 11 -> 8 objs (-3), Callgrind Ir 32,819 -> 25,218 (-23.2%, A/A 0.06%, 6/6 JIT-flat), Ruby 4.0.10 YJIT 4.80 -> 3.72 us (-21.9%, 30/30 JIT-flat), Ruby 4.1.0dev ZJIT 5.28 -> 4.05 us (-21.9%, 30/30 JIT-flat). `where.merge(all)`: 10 -> 7 objs, YJIT 3.60 -> 1.99 us (-44.7%), ZJIT 3.31 -> 1.82 us (-44.0%). End-to-end PG census (changed SQL: 0): pingcrm 8/8 (-6.9/-10.1), casa 9/10 (-33.3/-153.7), rubygems 8/8 (-30.9/-81.8)."
-evidence: [bench/upstream/rm1/2026-12-21/cg-yjit, bench/upstream/rm1/2026-12-21/wall-yjit, bench/upstream/rm1/2026-12-21/wall-zjit]
+impact: "Merging scopes without HAVING saves an array and a clause. where.merge(where): 11 to 9 objects, 3.4% less time on 4.0.10 YJIT and 3.5% less on master ZJIT. Only the right side having both WHERE and HAVING costs 1.0% on 4.0.10 ZJIT. No app-level claim."
+evidence: [bench/upstream/rm1/clauses/README.md, bench/upstream/rm1/clauses/raw.tar.gz, bench/upstream/rm1/clauses/probe.rb]
 rank:
 risky: false
 pr: 60806
 state: ready
-note: "2026-12-21: AR merging_test + relations_test 418 runs, 1418 assertions, 0F/0E on PG; adversarial review PASS; end-to-end verified on pingcrm, casa, rubygems (25/26 workloads moved, 0 regressions, changed SQL: 0)."
-ownership: {date: 2026-12-21, checked: ["open PRs naming merge, merge_clauses that change activerecord/lib/active_record/relation/merger.rb"], hits: ["names merge, changes its file (346 open PRs name it): rails/rails#53895 (PR, open, fatkodima): Fix `merge` with `unscope` relations of different classes","names merge, changes its file (346 open PRs name it): rails/rails#56205 (PR, open, tahsin352): Generate correct CTE while using merge with with_recursive modifier, fixes #56145","names merge, changes its file (346 open PRs name it): rails/rails#44831 (PR, open, jguecaimburu): Fix `has_many :through` association when through merges relation from other table","names merge, changes its file (346 open PRs name it): rails/rails#50886 (PR, open, joshuay03): [Fix #50812] Don't duplicate selects, inner and outer joins when merging with STI"]}
+note: "2026-12-21: Replaced 9e559327 after the probe found order, mutation and extension differences. Only the shared empty pair bypasses union. SQLite 10,977 runs, 61 skips, no errors or failures. Opus reviewed the squash independently of Astra. Thomas authorized one squash if still unreviewed; no comments or reviews at push."
+ownership: {date: 2026-12-21, checked: ["open PRs naming merge that change activerecord/lib/active_record/relation/where_clause.rb"], hits: ["names merge, changes its file (347 open PRs name it): rails/rails#60171 (PR, open, bk-az): Add `_as` to give association joins a table alias"]}
 passes:
   - {reviewer: thermos, head: "271559961b1d009fb4475f33595c51adce3cce69", date: 2026-12-21, verdict: approve, open: "verified unscope/extending ordering, disjointness of 11 NORMAL_VALUE_BANG_METHODS, no-op of 7 helpers when values.empty?, empty WhereClause#merge, and UnmodifiableRelation"}
   - {reviewer: thomas, head: "271559961b1d009fb4475f33595c51adce3cce69", date: 2026-12-21, verdict: approve, open: "approved evaluating, reviewing, and opening winning PRs in chat 2026-12-21"}
+  - {reviewer: opus, orb: T-01a299a8-8ee4-7134-9787-c933d96ea914, head: "9c8e90093dfdc76c6f2c316370b42cf8633d0d62", date: 2026-12-21, verdict: approve, open: "Checked both callers, independent probe, identical 2,220 cases, raw object counts, commit, title and body. Confirmed after the right-only timing result."}
+  - {reviewer: thomas, head: "9c8e90093dfdc76c6f2c316370b42cf8633d0d62", date: 2026-12-21, verdict: approve, open: "Specific authorization via coordinator for the Opus-approved squash, title and body if no feedback yet."}
 ---
 
-# Avoid scanning empty values and merging empty clauses in `Relation::Merger`
+# Reuse the shared empty clause when merging relations
 
-### Motivation / Background
+Merging two relations with `where` conditions also merges their `having` clauses. When neither relation has a `having` clause, this builds an empty array and a `WhereClause` only to discard them.
 
-On every non-skipped `ActiveRecord::Relation::Merger#merge`:
+Reuse the default empty clause when both sides are that same object. If just one side is empty, the union still removes duplicate predicates from the other side.
 
-- `NORMAL_VALUE_BANG_METHODS.each` scans all 13 keys even when `other` only sets one or two values, and calls `other.table_name_qualified_unscope_values` (allocating an empty `Array`) even when `:unscope` is absent.
-- `merge_clauses` calls `WhereClause#merge` even when both sides are empty (the common case for `having_clause`), allocating a temporary `Array` and `WhereClause` only to discard them.
-- When `other` has no values (`values.empty?`), all seven non-clause `merge_*` helpers still run and check empty getters.
-
-### Detail
-
-- Iterate `values` directly when `:unscope` and `:extending` are absent, keeping the original `NORMAL_VALUE_BANG_METHODS` order whenever either is present.
-- Skip the non-clause `merge_*` helpers when `values.empty?` (still running `relation.none!` and `merge_clauses`).
-- Skip `WhereClause#merge` in `merge_clauses` when both `relation` and `other` clauses are empty.
-
-### Additional information
-
-Per-call cost (Ruby 4.0.10 YJIT & Ruby 4.1.0dev ZJIT):
-
-| Benchmark | Objects | Instructions (YJIT) | Time (YJIT) | Time (ZJIT) |
-| --- | ---: | ---: | ---: | ---: |
-| `where.merge(where)` | 11 → 8 | 32,819 → 25,218 Ir (−23.2%) | 4.80 → 3.72 µs (−21.9%) | 5.28 → 4.05 µs (−21.9%) |
-| `where.merge(all)` | 10 → 7 | — | 3.60 → 1.99 µs (−44.7%) | 3.31 → 1.82 µs (−44.0%) |
+| Objects allocated per merge with YJIT | Before | After |
+| --- | ---: | ---: |
+| `where.merge(where)` | 11 | 9 |
+| `where.merge(all)` | 9 | 7 |
