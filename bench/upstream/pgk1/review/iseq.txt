@@ -1,0 +1,79 @@
+base
+insert fbf49503be8e0c6506334477c530f62f12597391526e2b4fa0ca42fcd8afcf0c
+0049 newhash                                0
+0057 invokesuper                            <calldata!argc:7, FCALL|SUPER|ZSUPER|KW_SPLAT|KW_SPLAT_MUT>, nil
+[[:rest, :*], [:keyrest, :**], [:block, :&]]
+exec_insert 90220792f2500232d10fbe4da8199f4d37372b566c43e4e6731977f587c65f2a
+0044 newhash                                0
+0052 invokesuper                            <calldata!argc:6, FCALL|SUPER|ZSUPER|KW_SPLAT|KW_SPLAT_MUT>, nil
+[[:rest, :args], [:keyrest, :kwargs], [:block, :block]]
+_exec_insert cd8f40e64ac71cfba7970263132b33fdfc5a786babfd2a0897e367c065a10129
+0023 newhash                                0
+0031 invokesuper                            <calldata!argc:3, FCALL|SUPER|ZSUPER|KW_SPLAT|KW_SPLAT_MUT>, nil
+[[:req, :intent], [:opt, :sequence_name], [:key, :returning]]
+skip_verification? 090b00ffa770fc3d115a7716b78b5224137016524f4ddf02428af1d968fb080f
+0015 newhash                                0
+0027 invokesuper                            <calldata!argc:1, FCALL|SUPER|ZSUPER|KW_SPLAT|KW_SPLAT_MUT>, nil
+[[:keyreq, :allow_retry], [:keyreq, :reconnectable]]
+select_all f55e4bd63bed3032d19258f80567929a49ccf96fab187b14aa52dd7468ebb511
+0089 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+0129 newhash                                0
+0145 invokesuper                            <calldata!argc:4, FCALL|SUPER|ZSUPER|KW_SPLAT|KW_SPLAT_MUT>, nil
+0013 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+[[:req, :arel], [:opt, :name], [:opt, :binds], [:key, :preparable], [:key, :async], [:key, :allow_retry]]
+live
+insert 8478603bfe96f637ae831bf8f97fc4347c2156f77866b3b903aac47169621687
+0049 invokesuper                            <calldata!argc:7, kw:[returning], FCALL|SUPER|KWARG>, nil
+[[:rest, :*], [:keyrest, :**], [:block, :&]]
+exec_insert e5682a476efdfa726965c1a9ff16e8661a10486d0ced3a0a8aa65f4737d7277c
+0044 invokesuper                            <calldata!argc:6, kw:[returning], FCALL|SUPER|KWARG>, nil
+[[:rest, :args], [:keyrest, :kwargs], [:block, :block]]
+_exec_insert 0e169233ea4a5b332f66de0bb28453f0fb438bdff05e80720c54c606e7c90976
+0023 invokesuper                            <calldata!argc:3, kw:[returning], FCALL|SUPER|KWARG>, nil
+[[:req, :intent], [:opt, :sequence_name], [:key, :returning]]
+skip_verification? bec30dd6f7c1f35fe805c52ca20842441b8e1412c39608d0b3b5d8b7930f0a3e
+0017 invokesuper                            <calldata!argc:2, kw:[allow_retry,reconnectable], FCALL|SUPER|KWARG>, nil
+[[:keyreq, :allow_retry], [:keyreq, :reconnectable]]
+select_all 822601d3d0e05e593b5e0c9c3c9ea80b54c7b77bcc651e75689f9ed29b0212b4
+0089 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+0133 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+0013 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+[[:req, :arel], [:opt, :name], [:opt, :binds], [:key, :preparable], [:key, :async], [:key, :allow_retry]]
+rails
+insert 8478603bfe96f637ae831bf8f97fc4347c2156f77866b3b903aac47169621687
+0049 invokesuper                            <calldata!argc:7, kw:[returning], FCALL|SUPER|KWARG>, nil
+[[:rest, :*], [:keyrest, :**], [:block, :&]]
+exec_insert e5682a476efdfa726965c1a9ff16e8661a10486d0ced3a0a8aa65f4737d7277c
+0044 invokesuper                            <calldata!argc:6, kw:[returning], FCALL|SUPER|KWARG>, nil
+[[:rest, :args], [:keyrest, :kwargs], [:block, :block]]
+_exec_insert 0e169233ea4a5b332f66de0bb28453f0fb438bdff05e80720c54c606e7c90976
+0023 invokesuper                            <calldata!argc:3, kw:[returning], FCALL|SUPER|KWARG>, nil
+[[:req, :intent], [:opt, :sequence_name], [:key, :returning]]
+skip_verification? bec30dd6f7c1f35fe805c52ca20842441b8e1412c39608d0b3b5d8b7930f0a3e
+0017 invokesuper                            <calldata!argc:2, kw:[allow_retry,reconnectable], FCALL|SUPER|KWARG>, nil
+[[:keyreq, :allow_retry], [:keyreq, :reconnectable]]
+select_all 822601d3d0e05e593b5e0c9c3c9ea80b54c7b77bcc651e75689f9ed29b0212b4
+0089 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+0133 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+0013 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+[[:req, :arel], [:opt, :name], [:opt, :binds], [:key, :preparable], [:key, :async], [:key, :allow_retry]]
+final
+insert fbf49503be8e0c6506334477c530f62f12597391526e2b4fa0ca42fcd8afcf0c
+0049 newhash                                0
+0057 invokesuper                            <calldata!argc:7, FCALL|SUPER|ZSUPER|KW_SPLAT|KW_SPLAT_MUT>, nil
+[[:rest, :*], [:keyrest, :**], [:block, :&]]
+exec_insert 90220792f2500232d10fbe4da8199f4d37372b566c43e4e6731977f587c65f2a
+0044 newhash                                0
+0052 invokesuper                            <calldata!argc:6, FCALL|SUPER|ZSUPER|KW_SPLAT|KW_SPLAT_MUT>, nil
+[[:rest, :args], [:keyrest, :kwargs], [:block, :block]]
+_exec_insert 0e169233ea4a5b332f66de0bb28453f0fb438bdff05e80720c54c606e7c90976
+0023 invokesuper                            <calldata!argc:3, kw:[returning], FCALL|SUPER|KWARG>, nil
+[[:req, :intent], [:opt, :sequence_name], [:key, :returning]]
+skip_verification? bec30dd6f7c1f35fe805c52ca20842441b8e1412c39608d0b3b5d8b7930f0a3e
+0017 invokesuper                            <calldata!argc:2, kw:[allow_retry,reconnectable], FCALL|SUPER|KWARG>, nil
+[[:keyreq, :allow_retry], [:keyreq, :reconnectable]]
+select_all 822601d3d0e05e593b5e0c9c3c9ea80b54c7b77bcc651e75689f9ed29b0212b4
+0089 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+0133 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+0013 invokesuper                            <calldata!argc:6, kw:[preparable,async,allow_retry], FCALL|SUPER|KWARG>, nil
+[[:req, :arel], [:opt, :name], [:opt, :binds], [:key, :preparable], [:key, :async], [:key, :allow_retry]]

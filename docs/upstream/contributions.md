@@ -1436,7 +1436,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#60795](https://github.com/rails/rails/pull/60795) (TX1), skip sorting single-record transactions in `Transaction#before_commit_records` (no `DeadlockPreventionOrder.to_proc` Method and Proc per commit) ([item](../../bench/upstream/pr-queue/items/TX1.md)). **Ready**, opened 2026-12-21 05:21 UTC, head `cd3e31ce92`; CI success, no comments yet.
   - [#60799](https://github.com/rails/rails/pull/60799) (PGP1), avoid copying SQL strings and redundant `StatementPool` lookups ([item](../../bench/upstream/pr-queue/items/PGP1.md)). **Ready**, opened 2026-12-21 09:44 UTC, head `659b6bd282`; CI success, no comments yet.
   - [#60801](https://github.com/rails/rails/pull/60801) (RL1), avoid `RowLayout` allocation and column hash lookups in `Result#map_rows` ([item](../../bench/upstream/pr-queue/items/RL1.md)). **Ready**, opened 2026-12-21 12:29 UTC, head `4913a94461`; CI success, no comments yet.
-  - [#60805](https://github.com/rails/rails/pull/60805) (PGK1), avoid keyword hash allocations from bare `super` in connection adapters ([item](../../bench/upstream/pr-queue/items/PGK1.md)). **Ready**, opened 2026-12-21 14:50 UTC, head `923b9c6a50`; CI success, no comments yet.
+  - [#60805](https://github.com/rails/rails/pull/60805) (PGK1), avoid keyword hash allocations from bare `super` in connection adapters ([item](../../bench/upstream/pr-queue/items/PGK1.md)). **Ready**, opened 2026-12-21 14:50 UTC, narrowed to three calls at `7939ef1d6d`. Kept bare `super` in `insert` and `exec_insert`: neither edit reduced total allocations in [isolation](../../bench/upstream/pgk1/review/isolate.txt).
 
 ### Importmap — rails/importmap-rails
 
