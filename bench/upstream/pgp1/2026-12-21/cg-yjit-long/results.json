@@ -1,0 +1,164 @@
+{
+  "script": "/home/antigravity/thomasklemm/lowrail/bench/upstream/pgp1/2026-12-21/pgp1_ir_long_bench.rb",
+  "at": "2026-12-21T10:27:35Z",
+  "n": 500,
+  "warmup": 200,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/antigravity/rails",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "4f118f79db9dd935c3bb722abc7a4356b4591e85",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/antigravity/rails-wt-pgp1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "659b6bd28227d04d935b9fb444edf6cc678e9424",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "yjit prepare_statement (long 1KB)": {
+      "base": 0.999,
+      "base1": 0.999,
+      "base2": 0.999,
+      "candidate": -0.001,
+      "change": -1.001001001001001,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "yjit prepare_statement (long 1KB)": {
+      "base": 10709.895,
+      "base1": 10681.234,
+      "base2": 10738.556,
+      "candidate": 4009.028,
+      "change": -0.6256706531670012,
+      "aa": 0.0053522466840244575,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                388,
+                388
+              ],
+              "compiled_block_count": [
+                6855,
+                6855
+              ],
+              "invalidation_count": [
+                273,
+                273
+              ]
+            }
+          },
+          {
+            "window": "base n500",
+            "counters": {
+              "compiled_iseq_count": [
+                388,
+                388
+              ],
+              "compiled_block_count": [
+                6855,
+                6855
+              ],
+              "invalidation_count": [
+                273,
+                273
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                386,
+                386
+              ],
+              "compiled_block_count": [
+                6849,
+                6849
+              ],
+              "invalidation_count": [
+                273,
+                273
+              ]
+            }
+          },
+          {
+            "window": "candidate n500",
+            "counters": {
+              "compiled_iseq_count": [
+                386,
+                386
+              ],
+              "compiled_block_count": [
+                6849,
+                6849
+              ],
+              "invalidation_count": [
+                273,
+                273
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                388,
+                388
+              ],
+              "compiled_block_count": [
+                6856,
+                6856
+              ],
+              "invalidation_count": [
+                273,
+                273
+              ]
+            }
+          },
+          {
+            "window": "base2 n500",
+            "counters": {
+              "compiled_iseq_count": [
+                388,
+                388
+              ],
+              "compiled_block_count": [
+                6855,
+                6855
+              ],
+              "invalidation_count": [
+                273,
+                273
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}
