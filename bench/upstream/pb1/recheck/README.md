@@ -1,5 +1,17 @@
 # PB1: hash predicate expansion
 
+## Stock hash iteration on the amended head
+
+`4dcb9074fce367a4128973695000bcd8a697e965` removes only the trailing `nil` from the first squash. Both `Hash` and `ActiveSupport::HashWithIndifferentAccess` use `Hash#each`, which ignores the block result. We chose not to preserve the result for custom iterators that depend on it. The [nonstandard iterator](iterator.rb) deliberately stops on a truthy result. With MRI's `flat_map` it sees `nil`; with the amended helper it sees the accumulator, stops after `published` and drops `author_id` (two rows instead of one). This is an accepted difference, not a JIT issue.
+
+Compared with `36738ab77f`, `probe.rb` with and without `--indifferent` gave the same [89 results](probe.jsonl) on Ruby 4.0.10 under the interpreter, YJIT and ZJIT. [SQLite](amend-sqlite.log.gz) ran 3,026 tests and 9,963 assertions with no failures or errors and one large-tuple skip. The [allocation recheck](amend-objects.txt) ran `script/upstream-bench --worker objects bench/upstream/pb1/2026-12-21/pb1_bench.rb` under the 4.0.10 interpreter, base/head/base. The PR's rounded counts still hold. The helper now passes the default method length check, and Rails RuboCop is clean.
+
+[PostgreSQL 17](amend-pg.log.gz) ran 3,034 tests and 9,983 assertions with no failures or errors. The large tuple test passed there. Its one skip, an ordered recursive CTE, passed on SQLite.
+
+## Earlier variant with an explicit nil
+
+The instruction and timing results below apply to the previous variant only.
+
 Rails `4f118f79db9dd935c3bb722abc7a4356b4591e85` vs `5b8929ba6730f1de5bb22ab07113c6d4df2ac911`.
 The original branch gained a second commit (`b4d3042`) before checkout. It fixed the indentation but still handled through associations separately. Neither the earlier measurements nor the earlier review covers this follow-up.
 
@@ -19,7 +31,7 @@ The probe requires Active Record directly and exercises real SQLite models. It c
 
 From `activerecord`, Ruby 4.0.7 with the component test bundle, run `bin/test test/cases/{relation,associations,associations_test.rb,relations_test.rb,relation_test.rb} --seed 6924 --verbose`. SQLite (`ARCONN=sqlite3`): 3,021 tests, 9,947 assertions. PostgreSQL 17 (`ARCONN=postgresql`, disposable `pg_virtualenv`): 3,029 tests, 9,967 assertions. No failures or errors. SQLite skips the large tuple list; PostgreSQL skips the ordered recursive CTE. Each passed on the other adapter.
 
-On the final squash, [SQLite](sqlite3.log.gz) ran 3,026 tests with 9,963 assertions and [PostgreSQL](postgresql.log.gz) ran 3,034 with 9,983 assertions. Same skips, no failures or errors. [The iterator control](iterator.rb) returns one post on both sides. Removing `nil`, as initially suggested in review, loses the `author_id` predicate and returns both posts. The reviewer reproduced this independently and withdrew the request.
+On the first squash, [SQLite](sqlite3.log.gz) ran 3,026 tests with 9,963 assertions and [PostgreSQL](postgresql.log.gz) ran 3,034 with 9,983 assertions. Same skips, no failures or errors. [The iterator control](iterator.rb) returned one post on both sides. The original probe with a custom iterator is in Lowrail commit `587a0cd403`.
 
 ## Measurements
 

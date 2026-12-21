@@ -35,6 +35,10 @@ class Comment < ActiveRecord::Base
   belongs_to :target, polymorphic: true
 end
 
+def conditions(hash)
+  ARGV.include?("--indifferent") ? hash.with_indifferent_access : hash
+end
+
 def emit(name, error = nil)
   begin
     result = yield
@@ -57,7 +61,7 @@ raise unless Post.where(point: Point.new(2, 7)).pluck(:id) == [post.id]
 inputs = [nil, false, 7, "x", [], [1, 3, nil], 1...5, Arel.sql("17"), Post.select(:id), Set[1, 8]]
 inputs.each_with_index do |value, i|
   [{ id: value }, { x: 3, y: value }, { author: { id: value } }, { "authors.id" => value }].each_with_index do |hash, j|
-    emit("plain #{i}.#{j}") { Post.where(hash.freeze).to_sql }
+    emit("plain #{i}.#{j}") { Post.where(conditions(hash).freeze).to_sql }
   end
 end
 
@@ -74,24 +78,24 @@ end
     { comments: Comment.where(id: 5) }, { posts: { [:x, :y] => [[2, 7]] } }],
   Comment => [{ target: nil }, { target: post }, { target: [author, post, nil] }, { target: Author.all }]
 }.each do |model, cases|
-  cases.each_with_index { |hash, i| emit("#{model} #{i}") { model.where(hash.freeze).to_sql } }
+  cases.each_with_index { |hash, i| emit("#{model} #{i}") { model.where(conditions(hash).freeze).to_sql } }
 end
 
 [1, [1, 2], [[1, 2], 9]].each do |bad|
-  emit("tuple #{bad}", ArgumentError) { Post.where([:x, :y] => bad).to_sql }
+  emit("tuple #{bad}", ArgumentError) { Post.where(conditions([:x, :y] => bad)).to_sql }
 end
 
 builder = Post.predicate_builder
 emit("empty") do
-  a = builder.expand_from_hash({}.freeze)
-  b = builder.expand_from_hash({})
+  a = builder.expand_from_hash(conditions({}).freeze)
+  b = builder.expand_from_hash(conditions({}))
   raise if a.equal?(b) || !a.first.equal?(ActiveRecord::PredicateBuilder::NO_MATCH)
   a.clear
   b.map(&:to_s)
 end
 emit("lookup") do
   seen = []
-  nodes = builder.expand_from_hash("alias" => { name: "Ada" }) { |key| seen << key; Author }
+  nodes = builder.expand_from_hash(conditions("alias" => { name: "Ada" })) { |key| seen << key; Author }
   [seen, nodes.map(&:to_sql)]
 end
 
@@ -117,16 +121,6 @@ end
 class Column < String
   def gsub!(*) = raise
 end
-class Observed < Hash
-  def each
-    super do |k, v|
-      returned = yield(k, v)
-      raise "iterator got accumulator" unless returned.nil?
-    end
-  end
-  def to_hash = raise
-  def merge(*) = raise
-end
 class Missing
   def initialize(&convert) = @convert = convert
   def respond_to_missing?(name, *) = name == :to_ary || super
@@ -139,7 +133,7 @@ end
     calls = []
     first = Marker.new(calls)
     last = Marker.new(calls, :last)
-    hash = Observed[Column.new("x").freeze, first, "y", last]
+    hash = conditions(Column.new("x").freeze => first, "y" => last)
     hash.freeze unless kind == :mutate
     inner = [:inner].freeze
     array = Nested[:a, inner].freeze
