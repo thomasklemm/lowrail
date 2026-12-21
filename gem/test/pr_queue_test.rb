@@ -106,8 +106,8 @@ class PrQueueTest < Minitest::Test
   end
 
   def test_a_reviewed_body_with_numbers_needs_an_evidence_path_that_exists
-    problems = lambda do |state, body, evidence = nil|
-      front = { "id" => "X1", "state" => state, "kind" => "perf", "evidence" => evidence }.compact.to_yaml
+    problems = lambda do |state, body, evidence = nil, pr: 1, opened: nil|
+      front = { "id" => "X1", "state" => state, "kind" => "perf", "evidence" => evidence, "pr" => pr, "opened" => opened }.compact.to_yaml
       PrQueue.problems(PrQueue.parse("X1.md", "#{front}---\n\n# Title\n\n#{body}\n"))
     end
     measured = "Allocations drop from 32 to 28 objects per call."
@@ -118,6 +118,10 @@ class PrQueueTest < Minitest::Test
     assert_empty problems.("closed", measured, ["script/pr-queue"])
     assert_equal ['evidence "bench/upstream/gone" doesn\'t exist', "body has numbers (28 objects) but no evidence: path"],
                  problems.("closed", measured, ["bench/upstream/gone"])
+    # Only a body posted on or after the rule's day needs it; closed without a PR, nothing was posted.
+    assert_empty problems.("ready", measured, opened: Date.new(2026, 11, 24))
+    assert_equal ["body has numbers (28 objects) but no evidence: path"], problems.("ready", measured, opened: Date.new(2026, 11, 25))
+    assert_empty problems.("closed", measured, pr: nil)
   end
 
   def test_without_a_fetched_branch_the_merge_state_comes_from_github

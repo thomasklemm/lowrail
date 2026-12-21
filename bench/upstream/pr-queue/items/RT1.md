@@ -1,7 +1,7 @@
 ---
 id: RT1
 repo: setdef/RatatuiRuby
-kind: compat
+kind: fix
 area: ext/ratatui_ruby/Cargo.lock (rb-sys crate)
 reviewer:
 branch:

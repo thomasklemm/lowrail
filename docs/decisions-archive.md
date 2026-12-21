@@ -1041,3 +1041,119 @@ file and may not resolve.
 > a common path, never to choose between two correct shapes, and keep the numbers out of the body (see above). The
 > L0–L3 performance bars don't apply; the cold read and the shape checklist do. Correctness findings that come up
 > along the way get their own PRs.
+
+## Condensation of 2026-12-21
+
+Thomas approved slimming Lowrail down on 2026-12-21. The review and model rules became one Required passes section,
+the newest rule winning where they disagreed. What needs Thomas did not change. Every rule dropped or merged, with
+the reason and the wording it had:
+
+### Review gates: The coordinator picks the reviewers, Required passes, Beyond the floor, Models, The reviewer runs on the other model
+
+Merged into one Required passes section. Newest rule wins (Thomas, 2026-12-21): the reviewer runs on the other model in its own thread, so the default `thermos-sol` reviewer (2026-12-01), the coordinator picking reviewers and models (2026-11-18, 11-27), Astra as 'the other regular reviewer' and last pass (2026-12-14), Opus as 'the regular Claude reviewer' (2026-11-27) and 'the other OpenAI models review' (2026-12-14) are superseded. Sol, Fable, Gemini and Opus-where-OpenAI-stops remain as extra passes. The 'Focused reviews' bullets (2026-11-30) are kept in shorter form. The Sonnet trial's 'decide after a week' has passed without a recorded decision; the trial wording stays. The 200-line thermos rule stays (script/pr-queue enforces it), now on the other model.
+
+> ### The coordinator picks the reviewers (Thomas, 2026-11-18 and 2026-11-27)
+>
+> The coordinator picks the reviewers, models and instructions that fit each head best (a full pass, a short confirm
+> after a small fix, an adversarial brief, a second or third reviewer, a thermos waiver for e.g. a mostly generated app)
+> and starts them without asking; the item's note says which and why. What matters is the end result. What needs Thomas
+> upstream is unchanged.
+>
+> ### Required passes
+>
+> Every upstream PR, issue or comment draft gets as many rounds as it needs on its **current head**. Each confirmed
+> finding is fixed and re-reviewed; a round ends with a pass without must-fix; a head change means another pass. Items
+> enter the queue at `built`; an item is `reviewed` only when the floor below approves its current `head`, and
+> `script/pr-queue open` and `ready` refuse otherwise. The fixed floor, in every repository:
+>
+> * **One model review, then Thomas** (Thomas, 2026-12-01): the coordinator picks the one reviewer that fits the item,
+>   recorded under its name. Default `thermos-sol` (`thermos` in its own GPT-6.2 Sol thread, `openai/gpt-6.2-sol`,
+>   effort `high`: correctness, exactness probe, maintainability, and the body, comments and commit message sentence by
+>   sentence). `opus` or `thermos-opus` where OpenAI's checks stop a review, for crash and memory-safety fixes, for our
+>   own safety guards, and for anything a Sonnet thread produced. Astra (`openai/gpt-6.3-astra`) is the other regular
+>   reviewer (Thomas, 2026-12-14): use it often, above all as the last pass before anything opens upstream. `fable`
+>   where the coordinator wants a special pass. Diffs over 200 changed lines (or several files, or a new
+>   mechanism) need a thermos pass as that review. Then Thomas reviews by hand; `script/pr-queue open` and `ready`
+>   need an approving model pass and a `thomas` pass on the current head. Every brief keeps the relevance and currency
+>   check of every project the text cites ([Pull requests](#pull-requests)).
+> * **Focused reviews, fast turnaround** (Thomas, 2026-11-30):
+>   * The builder runs the exactness checklist, probe and suites before the first review and hands over their
+>     receipts. Reviewers check those receipts and attack the risky parts; they don't redo what the receipts show.
+>   * Each brief names the change's risk in one or two sentences and asks for a verdict within about 45 minutes,
+>     longer only for builds the review must run itself (a Ruby or Rust build).
+>   * One round finds the whole class: when a reviewer finds a bug, it searches for every instance of that pattern in
+>     the same pass, not one per round.
+>   * Must-fixes come with exact replacement code or text. Adopting a replacement verbatim needs no second round from
+>     the reviewer who wrote it: its verdict carries to the new SHA when the change since the reviewed SHA is only its
+>     replacements, word for word, and the lead records both SHAs. Any other change is a later round. Nits never block
+>     and get no re-review.
+>   * Later rounds go to the same review thread as a delta (diff and changed text since its approval). The reviewer
+>     checks the delta and what it touches, not the whole item again. Review threads stay unarchived until the item
+>     opens or the text is posted.
+>   * Text-only reviews (bodies, comments, replies) check claims against the kept data and the DECISIONS text rules,
+>     nothing else.
+>
+> Beyond the floor:
+>
+> * **Opus is the regular Claude reviewer; Fable is for special reviews** (Thomas, 2026-11-27): Fable has its own quota
+>   per Claude account, for hard investigations, deep design or exactness questions and special reviews.
+> * **Active Record adapter or schema changes run `script/min-versions` before review** (2026-11-25): their tests on the oldest supported SQLite (and a middle
+>   one), PostgreSQL, MySQL and Ruby, base versus head ([usage](upstream/ar-adapter-suite.md#oldest-supported-versions-2026-11-25)).
+>
+> Models (Thomas, 2026-11-17 to 12-14): Sol is GPT-6.2 Sol (Thomas, 2026-12-08; was 6.1) at `high` (2026-12-01; was `xhigh`); Astra is GPT-6.3 Astra
+> (`openai/gpt-6.3-astra`, Thomas, 2026-12-14; was GPT-6 Astra), used heavily as a reviewer and also to lead builds.
+> Gemini 4 Neon (`google-vertex/gemini-4-neon`) where it helps, for planning and debugging; check its claims, it
+> overstates what it finds. Claude build and
+> review threads run as plain Opus 5.5 (`anthropic/claude-opus-5-5`), not Claude Code external agents (same model on the
+> linked subscription), at `high` for reviews, exactness work and hard builds, `medium` for record updates, reruns and
+> small follow-ups. Fable is `anthropic/claude-fable-5-2`, with its own quota: hard investigations and special reviews.
+> Sonnet trial (Thomas, 2026-11-27; a Claude account lasts about a day and a half): Sonnet 5.5
+> (`anthropic/claude-sonnet-5-5`) runs mechanical threads: watchers, ledger and inventory updates, scripted reruns
+> and measurement runs with a fixed recipe, CI follow-ups, rebases without conflicts in logic. Opus, not Sonnet,
+> does builds, exactness work, upstream text, design questions and Claude reviews. A Sonnet thread whose task turns into
+> one of these hands it to Opus. Whatever a Sonnet thread produces for upstream or for a decision (code, records with claims,
+> measurements) gets an `opus` review as well, besides the usual passes. Record in the thread's report whether Sonnet's
+> result needed corrections; decide after a week. Lead models are Claude or Astra (Thomas, 2026-12-14; until then Claude
+> only); the other OpenAI models review.
+>
+> **The reviewer runs on the other model, in its own thread** (Thomas, 2026-12-21). Subagents run on the lead's own
+> model, so they can't give the other model's review. An Astra-led thread starts exactly one Opus 5.5 review thread with
+> create_thread; an Opus-led thread starts one Astra review thread. The brief names the exact head or commit, the body,
+> the raw-data paths and the questions, and asks the reviewer to reply to the lead thread with send_thread_message. The
+> lead waits for that verdict on the exact SHA before pushing or posting; the only exception is a head that differs from
+> the reviewed one by nothing but the reviewer's own replacements, adopted verbatim (Focused reviews). The coordinator
+> reviews only when a thread asks it to, and a force-push still needs Thomas's OK.
+
+### PR descriptions, Review: 'Sol checks every sentence'
+
+Sol is no longer the default reviewer (Required passes, 2026-12-21); the other-model reviewer does this check.
+
+> * **Review:** Sol checks every sentence against the record and reads it as an outsider. Fix by cutting.
+
+### Submission queue, Keep open PRs mergeable: 'No force-push without a conflict, a requested change or a failure of ours'
+
+Contradicted by 'Follow-up commits and inline replies after review' (Thomas, 2026-12-20): a fix for our failure goes in a follow-up commit; force-push only to resolve conflicts or when a maintainer asks to squash. The newer rule wins.
+
+> resolve conflicts promptly, keep CI green where the failure is ours (show unrelated
+>   failures fail on base when asked). No force-push without a conflict, a requested change or a failure of ours. When
+>   only CHANGELOG files conflict
+
+### Evidence, Ruby pin: 'comparisons already running finish on 4.0.9'
+
+Spent: the last running 4.0.9 series, the weekly Rails-main boot check, moved to 4.0.10 (Lowrail 6e3ca19c).
+
+>  New
+>   measurements start on 4.0.10 with their own A/A; comparisons already running finish on 4.0.9. Never compare
+
+### Submission queue, ruby/ruby: 'Named: LEC1 (Thomas, 2026-12-14)'
+
+Spent: LEC1 merged (its item records it). ZL3 is held, now said where it is named.
+
+> Named and unopened: ZJIT lead 3
+>   (ZL3; 2026-11-14). Named: LEC1 (Thomas, 2026-12-14). Earlier exceptions are in the archive.
+
+### Submission queue, ruby/ruby: PEV1 and LEC1 cap exceptions
+
+Spent: PEV1 and LEC1 both merged; each item keeps its `cap_exception` with Thomas's words.
+
+>  Exception: PEV1 opens as an 11th (Thomas, 2026-11-30, recorded as its `cap_exception`). Exception: LEC1 opens as an 11th (Thomas, 2026-12-14: "Ich erteile die Freigabe für alles. Bitte mit Astra 6.3 jeweils alles reviewen lassen und dann die Aktionen ausführen.", recorded as its `cap_exception`).

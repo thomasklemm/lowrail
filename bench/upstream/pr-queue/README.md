@@ -106,6 +106,7 @@ or the whole run into a new directory.
 numbers come from. `status` reports a problem for an item in state reviewed, draft, ready, merged or closed whose body
 has measured numbers (a unit such as objects, Ir, ns or i/s, a percentage, a factor like 1.3x, or a count with
 thousands separators) and no `evidence:` path that exists, and for every listed path that doesn't exist.
+Bodies never posted (no `pr`) and PRs opened before the rule (`opened:` before 2026-11-25) are exempt.
 
 ## Item file
 
@@ -114,7 +115,7 @@ thousands separators) and no `evidence:` path that exists, and for every listed 
 id: DC1                       # = file name
 repo: rails/rails
 fork: thomasklemm/rails       # optional, default thomasklemm/<repo name>
-kind: fix                     # fix | perf | docs | restore | feature
+kind: fix                     # fix | perf | docs | restore | feature (a compatibility fix is a fix)
 area: Action View, form helpers
 reviewer: seanpdoyle          # likely reviewer: usually the author of the change it fixes or touches
 thread: T-01a2...             # the Amp thread that builds and owns the item; `open` requires it
@@ -133,10 +134,11 @@ impact: one line, the effect a maintainer cares about
 evidence: [bench/upstream/form_helper_stack/body/fb1]  # repo paths with the raw data behind the body's numbers
 rank: 2                       # 1 opens first
 risky: false                  # true: hot path, concurrency, earlier pushback or critical; critical gets Astra's adversarial round (DECISIONS, Required passes)
-guard_review: true            # optional: reviews our own safety guards; thermos-opus/-fable from another orb fill the Astra slot
+guard_review: true            # optional: the change reviews our own safety guards (a record; it gates nothing)
 cap_exception: {by: Thomas, date: 2026-11-30, reason: ...}  # optional: Thomas allowed this item past the repo's open cap; only `open` reads it
 state: draft
 pr: 59667
+opened: 2026-11-05            # optional: the PR's creation date on GitHub
 note:                         # one line: why it is held, superseded, ...
 passes:                       # oldest first
   - {reviewer: skeptic, head: "ab0a99e41a", date: 2026-11-05, verdict: approve, open: wording nit applied}
@@ -151,12 +153,11 @@ The body, verbatim, as it is posted.
 Optional, last: what Thomas needs to retell the change. Everything from this heading on is not posted.
 ```
 
-`reviewer` in a pass: `claude-code` (the separate final review orb), `skeptic` (the orb's skeptical reviewer
-subagent, kept as a record), `sol`, `astra`, `thermos`, `thermos-sol`, `thermos-opus` and `thermos-fable` (a
-thermos review on that model, which is also the detailed review), and `opus` and `fable` (regular reviewers, with the
-orb's thread ID in `orb`; they don't fill a required slot). On an item with `guard_review: true`, a `thermos-opus` or
-`thermos-fable` pass whose `orb` differs from the detailed pass's fills the Astra slot, since Sol's and Astra's
-cyber-safety checks stop reviews of our own safety guards ([DECISIONS](../../../docs/DECISIONS.md#required-passes)).
+`reviewer` in a pass: the model review on the other model is `opus` or `astra`, or `thermos-opus` or `thermos-astra`
+for a thermos review, which a diff over 200 lines needs ([DECISIONS](../../../docs/DECISIONS.md#required-passes)).
+`fable`, `sol`, `thermos-fable` and `thermos-sol` are extra passes, `claude-code` and `thermos` older names, `skeptic` a
+subagent pass kept as a record (it fills no slot) and `thomas` Thomas's own review. `opus` and `fable` passes record the
+review thread's ID in `orb`.
 `verdict`:
 `approve`, `nits` (no must-fix, optional points listed in `open`) or `changes` (must-fix). Every pass checks each
 added code comment, tests and benchmarks included, against [DECISIONS](../../../docs/DECISIONS.md#no-unnecessary-code-comments-in-upstream-prs-thomas-2026-11-10);

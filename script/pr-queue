@@ -24,12 +24,11 @@ module PrQueue
   AUTHOR = "thomasklemm"
   STATES = %w[built in-review reviewed draft ready merged closed held superseded].freeze
   KINDS = %w[fix perf docs restore feature].freeze
-  REVIEWERS = %w[skeptic claude-code sol astra thermos thermos-sol thermos-opus thermos-fable opus fable thomas].freeze
-  # One model reviewer plus Thomas by hand (DECISIONS, Required passes, 2026-12-01).
+  REVIEWERS = %w[skeptic claude-code sol astra thermos thermos-sol thermos-opus thermos-astra thermos-fable opus fable thomas].freeze
+  # One model review on the other model plus Thomas by hand (DECISIONS, Required passes, 2026-12-21).
   MODEL_REVIEWS = REVIEWERS - %w[skeptic thomas]
-  # Thermos on Sol (or Opus for crash fixes) is the default review and a thermos review (DECISIONS 2026-11-18).
-  # A Fable thermos pass counts where an Opus one does (DECISIONS 2026-11-25).
-  THERMOS_REVIEWS = %w[thermos-sol thermos-opus thermos-fable].freeze
+  # Over THERMOS_LINES the review is a thermos review; older items name the model it ran on (thermos-sol was the default).
+  THERMOS_REVIEWS = %w[thermos-sol thermos-opus thermos-astra thermos-fable].freeze
   ACCEPTS = { "claude-code" => %w[claude-code] + THERMOS_REVIEWS, "thermos" => %w[thermos] + THERMOS_REVIEWS,
               "reviewer" => MODEL_REVIEWS }.freeze
   VERDICTS = %w[approve nits changes].freeze # approve and nits (no must-fix) count; changes doesn't
@@ -51,6 +50,8 @@ module PrQueue
   # #N are removed first. Such a body needs an evidence: path with the raw data to replay it (DECISIONS 2026-11-25).
   MEASURED = /\d(?:[\d,.]*\d)?(?:\s*%|\s*(?:×|ms|µs|us|ns|i\/s|Ir|instructions|objects|allocations|bytes|[KMG]i?B)\b|x\b|\s+times\b)|\b\d{1,3}(?:,\d{3})+\b/
   EVIDENCE_STATES = %w[reviewed draft ready merged closed].freeze
+  # A body posted (opened:, the PR's creation date on GitHub) before the evidence rule had no such path to give.
+  EVIDENCE_RULE = Date.new(2026, 11, 25)
   # The Amp thread that builds and owns the item; reviews and follow-ups go there (DECISIONS, Review gates).
   THREAD = /\AT-\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/
   # Where a repository states its rules for AI-generated contributions (DECISIONS, Respect AI policies).
@@ -113,7 +114,8 @@ module PrQueue
     end
     found, gone = Array(m["evidence"]).partition { _1.is_a?(String) && !_1.empty? && File.exist?(File.join(ROOT, _1)) }
     gone.each { list << "evidence #{_1.inspect} doesn't exist" }
-    if EVIDENCE_STATES.include?(m["state"]) && found.empty? &&
+    posted = m["pr"] && !(m["opened"].is_a?(Date) && m["opened"] < EVIDENCE_RULE)
+    if EVIDENCE_STATES.include?(m["state"]) && posted && found.empty? &&
        (number = item.body.gsub(%r{https?://\S+|\b(?=\h*[a-f])\h{7,40}\b|#\d+}, "")[MEASURED])
       list << "body has numbers (#{number}) but no evidence: path"
     end
@@ -125,7 +127,7 @@ module PrQueue
     list
   end
 
-  # One model review and Thomas's own review on the current head (DECISIONS, Required passes, 2026-12-01). Unknown
+  # One model review and Thomas's own review on the current head (DECISIONS, Required passes). Unknown
   # diff size (nil) or a large diff needs that review to be a thermos pass, so an unchecked item never looks reviewed.
   def required(meta, lines)
     [lines.nil? || lines > THERMOS_LINES ? "thermos" : "reviewer", "thomas"]
@@ -165,19 +167,32 @@ module PrQueue
     JSON.parse(out)
   end
 
-  def our_open_prs(repo)
+  def our_open_prs(repo) = open_prs_by_repo("repo:#{repo} ").fetch(repo.downcase, [])
+
+  # Our open PRs grouped by lowercased repo, in one paginated search: status asks for every repo at once.
+  def open_prs_by_repo(scope = "")
     query = <<~GRAPHQL
-      query($q: String!) { search(query: $q, type: ISSUE, first: 100) { nodes { ... on PullRequest {
-        number isDraft mergeable
+      query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
+        pageInfo { hasNextPage endCursor }
+        nodes { ... on PullRequest { number isDraft mergeable repository { nameWithOwner }
         comments(first: 50) { nodes { author { login } } }
         reviews(first: 50) { nodes { author { login } } } } } } }
     GRAPHQL
-    nodes = gh("graphql", "-f", "query=#{query}", "-f", "q=repo:#{repo} author:#{AUTHOR} is:pr is:open")
-            .dig("data", "search", "nodes")
-    nodes.map do |pr|
-      others = (pr["comments"]["nodes"] + pr["reviews"]["nodes"]).map { _1.dig("author", "login") }
-      { number: pr["number"], draft: pr["isDraft"], mergeable: pr["mergeable"],
-        answered: others.any? { _1 && _1 != AUTHOR && !_1.end_with?("[bot]") } }
+    nodes, after = [], nil
+    loop do
+      args = ["graphql", "-f", "query=#{query}", "-f", "q=#{scope}author:#{AUTHOR} is:pr is:open"]
+      args += ["-f", "after=#{after}"] if after
+      page = gh(*args).dig("data", "search")
+      nodes.concat(page["nodes"])
+      break unless page.dig("pageInfo", "hasNextPage")
+      after = page.dig("pageInfo", "endCursor")
+    end
+    nodes.group_by { _1.dig("repository", "nameWithOwner").downcase }.transform_values do |prs|
+      prs.map do |pr|
+        others = (pr["comments"]["nodes"] + pr["reviews"]["nodes"]).map { _1.dig("author", "login") }
+        { number: pr["number"], draft: pr["isDraft"], mergeable: pr["mergeable"],
+          answered: others.any? { _1 && _1 != AUTHOR && !_1.end_with?("[bot]") } }
+      end
     end
   end
 
@@ -197,30 +212,33 @@ module PrQueue
   # Live facts per item from a blobless bare clone of the upstream repo under .lowrail/pr-queue:
   # fork head and the diff_facts against the current base.
   def facts(list)
-    list.select { _1["branch"] }.group_by { _1["repo"] }.flat_map do |repo, group|
-      dir = cache(repo)
-      unless Dir.exist?(dir)
-        _, err = run("git", "clone", "--quiet", "--bare", "--filter=blob:none", "https://github.com/#{repo}", dir)
-        next group.map { [_1.id, { error: "clone: #{err}" }] } if err
-      end
-      git = ->(*args) { run("git", "-C", dir, *args) }
-      bases = group.map { _1["base"] || "main" }.uniq
-      _, err = git.(*%w[fetch --quiet origin], *bases.map { "+refs/heads/#{_1}:refs/heads/#{_1}" })
-      next group.map { [_1.id, { error: "fetch: #{err}" }] } if err
-      group.group_by(&:fork).flat_map do |fork, items|
-        heads = git.("ls-remote", "--heads", "https://github.com/#{fork}").first.lines.to_h { _1.split.reverse }
-        present = items.select { heads["refs/heads/#{_1['branch']}"] }
-        unless present.empty?
-          git.("fetch", "--quiet", "https://github.com/#{fork}",
-               *present.map { "+refs/heads/#{_1['branch']}:refs/queue/#{_1.id}" })
+    # One thread per repo: each has its own clone, and the time goes to waiting on the network.
+    list.select { _1["branch"] }.group_by { _1["repo"] }.map do |repo, group|
+      Thread.new do
+        dir = cache(repo)
+        unless Dir.exist?(dir)
+          _, err = run("git", "clone", "--quiet", "--bare", "--filter=blob:none", "https://github.com/#{repo}", dir)
+          next group.map { [_1.id, { error: "clone: #{err}" }] } if err
         end
-        items.map do |item|
-          fork_head = heads["refs/heads/#{item['branch']}"]
-          next [item.id, { fork_head: nil }] unless fork_head
-          [item.id, { fork_head:, **diff_facts(git, "refs/heads/#{item['base'] || 'main'}", fork_head, item["built_on"]) }]
+        git = ->(*args) { run("git", "-C", dir, *args) }
+        bases = group.map { _1["base"] || "main" }.uniq
+        _, err = git.(*%w[fetch --quiet origin], *bases.map { "+refs/heads/#{_1}:refs/heads/#{_1}" })
+        next group.map { [_1.id, { error: "fetch: #{err}" }] } if err
+        group.group_by(&:fork).flat_map do |fork, items|
+          heads = git.("ls-remote", "--heads", "https://github.com/#{fork}").first.lines.to_h { _1.split.reverse }
+          present = items.select { heads["refs/heads/#{_1['branch']}"] }
+          unless present.empty?
+            git.("fetch", "--quiet", "https://github.com/#{fork}",
+                 *present.map { "+refs/heads/#{_1['branch']}:refs/queue/#{_1.id}" })
+          end
+          items.map do |item|
+            fork_head = heads["refs/heads/#{item['branch']}"]
+            next [item.id, { fork_head: nil }] unless fork_head
+            [item.id, { fork_head:, **diff_facts(git, "refs/heads/#{item['base'] || 'main'}", fork_head, item["built_on"]) }]
+          end
         end
       end
-    end.to_h
+    end.flat_map(&:value).to_h
   end
 
   # Diff size, the files that conflict with the base, and the base commits since built_on (else the merge base)
@@ -318,8 +336,9 @@ module PrQueue
     live = facts(list.reject { %w[merged closed superseded].include?(_1["state"]) })
     mergeable = {}
     open_prs = {}
+    all = open_prs_by_repo
     list.map { _1["repo"] }.uniq.sort.each do |repo|
-      prs = our_open_prs(repo)
+      prs = all.fetch(repo.downcase, [])
       prs.each { mergeable[[repo, _1[:number]]] = _1[:mergeable] }
       prs.each { open_prs[[repo, _1[:number]]] = _1 }
       puts "#{repo}: #{prs.size} open, #{prs.count { !_1[:draft] }} non-draft; " \
