@@ -1,0 +1,164 @@
+{
+  "script": "/home/antigravity/thomasklemm/lowrail/bench/upstream/pgk1/2026-12-21/pgk1_ir_bench.rb",
+  "at": "2026-12-21T13:12:06Z",
+  "n": 500,
+  "warmup": 200,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/antigravity/rails",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "4f118f79db9dd935c3bb722abc7a4356b4591e85",
+      "dirty": false
+    },
+    "candidate": {
+      "ruby": "/home/antigravity/.local/share/mise/installs/ruby/4.0.10/bin/ruby",
+      "tree": "/home/antigravity/rails-wt-pgk1",
+      "description": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+      "zjit": false,
+      "head": "923b9c6a508cb9cbfa123c2b6e65c1a6ab6e474a",
+      "dirty": false
+    }
+  },
+  "objects": {
+    "yjit skip_verification?": {
+      "base": 0.999,
+      "base1": 0.999,
+      "base2": 0.999,
+      "candidate": -0.001,
+      "change": -1.001001001001001,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "yjit skip_verification?": {
+      "base": 2923.904,
+      "base1": 2923.904,
+      "base2": 2923.904,
+      "candidate": 1993.458,
+      "change": -0.31822043404981826,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                387,
+                387
+              ],
+              "compiled_block_count": [
+                6917,
+                6917
+              ],
+              "invalidation_count": [
+                268,
+                268
+              ]
+            }
+          },
+          {
+            "window": "base n500",
+            "counters": {
+              "compiled_iseq_count": [
+                387,
+                387
+              ],
+              "compiled_block_count": [
+                6917,
+                6917
+              ],
+              "invalidation_count": [
+                268,
+                268
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                387,
+                387
+              ],
+              "compiled_block_count": [
+                6915,
+                6915
+              ],
+              "invalidation_count": [
+                268,
+                268
+              ]
+            }
+          },
+          {
+            "window": "candidate n500",
+            "counters": {
+              "compiled_iseq_count": [
+                387,
+                387
+              ],
+              "compiled_block_count": [
+                6915,
+                6915
+              ],
+              "invalidation_count": [
+                268,
+                268
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                387,
+                387
+              ],
+              "compiled_block_count": [
+                6917,
+                6917
+              ],
+              "invalidation_count": [
+                268,
+                268
+              ]
+            }
+          },
+          {
+            "window": "base2 n500",
+            "counters": {
+              "compiled_iseq_count": [
+                387,
+                387
+              ],
+              "compiled_block_count": [
+                6917,
+                6917
+              ],
+              "invalidation_count": [
+                268,
+                268
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}
