@@ -81,6 +81,12 @@ Known reds that are not ours (don't report):
 
 ## Ledger and commits
 
+- A review with changes requested counts as "waiting on us" only if it is newer than our last push or reply on that PR
+  (compare the review time with Thomas's latest commit, comment and inline reply). If we pushed or answered after it,
+  report it once as an answered review ("waiting on the reviewer") and keep it in `state.json`; GitHub keeps
+  reviewDecision at CHANGES_REQUESTED until the reviewer reviews again. rails#60776 and #60777 are in that state
+  since 2026-12-20 21:15 UTC.
+
 - `watch.txt` is never rewritten by opening it for write (a script that writes while it still reads it empties the
   file). Remove a line with the file-edit tool or `sed -i '\#URL#d' watch.txt`. Before committing, run
   `test -s watch.txt && git diff --stat watch.txt` and check that the diff removes only the intended lines.
