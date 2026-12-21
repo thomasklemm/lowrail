@@ -6,9 +6,9 @@ release. Boots like these found the breaks behind the Sidekiq, Rack::Sendfile an
 whether an app still starts, and it is cheap enough to run every week.
 
 ```sh
-mise exec ruby@4.0.9 -- script/rails-main-boot services        # fresh orb: packages, PostgreSQL, Redis, memcached
-mise exec ruby@4.0.9 -- script/rails-main-boot                 # every census app, newest v8.1.* tag vs main
-mise exec ruby@4.0.9 -- script/rails-main-boot --apps blog,sure --tests --bisect 5
+mise exec ruby@4.0.10 -- script/rails-main-boot services        # fresh orb: packages, PostgreSQL, Redis, memcached
+mise exec ruby@4.0.10 -- script/rails-main-boot                 # every census app, newest v8.1.* tag vs main
+mise exec ruby@4.0.10 -- script/rails-main-boot --apps blog,sure --tests --bisect 5
 ```
 
 Each run writes `docs/upstream/rails-main-boot-DATE.md` (the record), `bench/upstream/rails-main-boot/DATE/`
@@ -37,8 +37,8 @@ A failure records its class, message, first app frame, first Rails frame, first 
 * **8.1 passes, main fails.** For tests, each test that passes on 8.1 and fails or errors on main, grouped by failure.
 * **For apps that already target 8.2** (campfire and fizzy set `load_defaults 8.2`, so 8.1 cannot boot them), the
   previous run's main is the base: the check failed now and passed on the previous run's main.
-* **New** means the previous record (the newest `bench/upstream/rails-main-boot/*/results.json` before DATE) did not
-  have the same app and signature. A signature is the check, the error class and the first message line, with paths,
+* **New** means the previous record (the newest `bench/upstream/rails-main-boot/*/results.json` before DATE on the
+  same Ruby version) did not have the same app and signature. A signature is the check, the error class and the first message line, with paths,
   line numbers and addresses masked. Breaks that disappear are listed as fixed.
 
 ## Attribution and ownership
@@ -93,3 +93,9 @@ normal [submission queue](../DECISIONS.md#submission-queue-2026-11-03) rules.
 
 Weekly, Mondays 07:00 Tallinn time (05:00 UTC), on this thread's orb in existing mode, so runs reuse the warm
 copies and bundles (about 3 minutes; a cold 2 vCPU orb takes about 33). Set by Thomas on 2026-11-25.
+
+**Ruby:** 4.0.10, the script's own default (`RailsMainBoot::RUBY`), since 2026-12-21; 4.0.9 before. The check looks
+for Rails regressions, so it stays on 4.0.x when the census moves to 4.1 ([ruby-4.1-switch.md](ruby-4.1-switch.md)).
+A Ruby change restarts the series: `previous` only matches runs on the same Ruby version, and the first run on the new
+Ruby compares once against the last run on the old one with `--previous DATE`, on the same Rails commits. The 4.0.10
+restart is [rails-main-boot-2026-12-21-ruby-4.0.10.md](rails-main-boot-2026-12-21-ruby-4.0.10.md).

@@ -10,9 +10,9 @@
 #
 #   script/rails-main-boot services    fresh orb: packages, PostgreSQL, Redis and memcached; a no-op when present
 #   script/rails-main-boot [--apps LIST|all] [--base REF] [--head REF] [--tests] [--bisect N] [--jobs N]
-#                          [--date YYYY-MM-DD] [--corpus NAME] [--ruby R]
+#                          [--date YYYY-MM-DD] [--corpus NAME] [--ruby R] [--previous DATE]
 #
-# Defaults: every census app, base the newest v8.1.* tag, head rails/rails main, 3 bisections, 2 jobs, corpus
+# Defaults: every census app, base the newest v8.1.* tag, head rails/rails main, Ruby 4.0.10, 3 bisections, 2 jobs, corpus
 # "boot" (copies in .corpus/boot-APP, reused when present). Writes bench/upstream/rails-main-boot/DATE/ (results.json
 # and each probe's receipt) and docs/upstream/rails-main-boot-DATE.md; logs go to .lowrail/private/rails-main-boot/DATE.
 # Copies get `db:create db:schema:load` on the base tree (no assets or seeds; boot needs neither). Services
@@ -27,6 +27,8 @@ module RailsMainBoot
   ROOT = Census::ROOT
   PROBE = File.join(ROOT, "bench/upstream/rails_main_boot/probe.rb")
   DATA = File.join(ROOT, "bench/upstream/rails-main-boot")
+  # Its own pin, not Census::RUBY_PIN: this series looks for Rails regressions and stays on 4.0.x when the census moves to 4.1.
+  RUBY = "4.0.10"
   CHECKS = %w[bundle boot eager_load runner tests].freeze
   # Severity: the app does not start in production (3), the upgrade is blocked by a dependency (2), tests (1).
   SEVERITY = { "boot" => 3, "eager_load" => 3, "runner" => 3, "bundle" => 2, "tests" => 1 }.freeze
@@ -238,8 +240,11 @@ module RailsMainBoot
     (hits + keyword.sort_by { _1.include?(", open,") ? 0 : 1 }).uniq
   end
 
-  def previous(date)
-    Dir[File.join(DATA, "*/results.json")].select { File.basename(File.dirname(_1)) < date }.max&.then { JSON.parse(File.read(_1)) }
+  # The series compares only runs on one Ruby, so a Ruby change restarts it instead of showing up as Rails breaks.
+  def previous(date, ruby, only = nil)
+    Dir[File.join(DATA, "*/results.json")].sort.reverse.map { JSON.parse(File.read(_1)) }.find do |r|
+      only ? r["date"] == only : r["date"] < date && r["ruby"].split[1] == ruby.split[1]
+    end
   end
 
   def run(opts)
@@ -307,7 +312,7 @@ module RailsMainBoot
       end
     end.each(&:join)
 
-    prev = previous(date)
+    prev = previous(date, Census.ruby_description(bin), opts[:previous])
     prev_sigs = prev ? prev["apps"].flat_map { |app, r| Array(r["breaks"]).map { [app, _1["signature"]] } } : []
     # Apps that already target 8.2 (load_defaults 8.2) cannot boot on 8.1; for them the previous run's main is the base.
     apps.each do |app, row|
@@ -423,7 +428,7 @@ module RailsMainBoot
 
   def main(argv)
     return services if argv.first == "services"
-    opts = { apps: Census::APPS.keys.reject { Census::APPS[_1][:copy] }, corpus: "boot", ruby: "4.0.9", bisect: 3, jobs: 2 }
+    opts = { apps: Census::APPS.keys.reject { Census::APPS[_1][:copy] }, corpus: "boot", ruby: RUBY, bisect: 3, jobs: 2 }
     OptionParser.new do |o|
       o.banner = File.read(__FILE__).lines.drop(3).take_while { _1.start_with?("#") }.map { _1.delete_prefix("# ").delete_prefix("#") }.join
       o.on("--apps LIST") { opts[:apps] = Census.apps_option(_1) }
@@ -435,6 +440,7 @@ module RailsMainBoot
       o.on("--date D") { opts[:date] = _1 }
       o.on("--corpus NAME") { opts[:corpus] = _1 }
       o.on("--ruby R") { opts[:ruby] = _1 }
+      o.on("--previous DATE") { opts[:previous] = _1 }
     end.parse!(argv)
     run(opts)
   end

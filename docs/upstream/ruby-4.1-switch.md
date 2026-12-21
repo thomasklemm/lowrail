@@ -18,14 +18,14 @@ each Ruby gets its own labels and its own A/A.
 | lowrail-profile support matrix | CI `profile` job: 3.3, 3.4, 4.0 × Rails 7.2.4, 8.0.5.2, 8.1.4.1; macOS 3.3 and 4.0; advisory `head` | 3.3–4.0 | **gains 4.1** × the three Rails versions; the macOS newest row moves from 4.0 to 4.1 (Linux keeps 4.0); `head` stays advisory and becomes 4.2.0dev; [README-profile](../../gem/README-profile.md) lists 4.1 once the rows are green |
 | lowrail-profile floor | `gem/lowrail-profile.gemspec` `>= 3.3` | 3.3 | stays |
 | Census and Rails PR evidence | `Census::RUBY_PIN` (`script/census`, also the default of `cpu-census` and `framework-probe`, which now takes `--ruby`), `script/corpus` `LOWRAIL_CORPUS_RUBY`, `.agents/setup` | **4.0.10** since this change (DECISIONS has named it since 2026-11-27; the tools still said 4.0.9). Rounds already running on 4.0.9 pass `--ruby 4.0.9` | **gains a 4.1.0 row** on release day (fresh corpus, own A/A, against a 4.0.10 control on the same Rails commit). The pin moves to 4.1.0 once that baseline is committed: `RUBY_PIN`, `LOWRAIL_CORPUS_RUBY`, `.agents/setup` and the DECISIONS line together. Open bodies keep the Ruby they name |
-| Weekly boot check | `rails-main-boot`'s own default (its schedule passes no `--ruby`) | 4.0.9 | **stays** on 4.0.9, a running series. It compares Rails main against 8.1 on one Ruby, so a 4.1-only break fails both trees and is not reported as a Rails break. Moving it to 4.1.0 is one decision for the coordinator: change the default and restart its `previous` comparison, never mid-series |
+| Weekly boot check | `rails-main-boot`'s own default `RailsMainBoot::RUBY` (its schedule passes no `--ruby`) | 4.0.10 since 2026-12-21 (restarted series; 4.0.9 before) | **stays** on 4.0.10 (Thomas, 2026-12-21): it looks for Rails regressions and compares main against 8.1 on one Ruby, so a 4.1-only break fails both trees and is not reported as a Rails break. 4.1 gets its own census baseline instead |
 | Ruby differential | `ruby-differential weekly`: master tip and k0kubun's newest `zjit-headline*` | master, headline | **stays**, and **gains a `v4.1` series**: `weekly --commit v4.1.0 --name v4.1.0-SHA10` on release day, later 4.1.x patch releases compare with it |
 | ZJIT micros of candidates | DECISIONS "master × ZJIT"; `script/upstream-bench` | pinned master | **stays** on master: ZJIT fixes land on master and reach 4.2 |
 | 4.1 measurements | DECISIONS "4.1 is measured on pinned Ruby master" | master | the routine cell moves to 4.1.0 as above; master stays the frontier ([measurement-matrix](measurement-matrix.md)) |
 | `rails-suite`, `min-versions` | `RUBY_VERSION` checks and the running Ruby | ≥ 3.4 | stay |
 
 **Why 4.0.10 for the control:** DECISIONS has named 4.0.10 the evidence pin since 2026-11-27, and the release-day
-comparison is new, so it starts there. The weekly boot check keeps 4.0.9.
+comparison is new, so it starts there. The weekly boot check moved to 4.0.10 too and stays there.
 
 ## Release-day steps
 
