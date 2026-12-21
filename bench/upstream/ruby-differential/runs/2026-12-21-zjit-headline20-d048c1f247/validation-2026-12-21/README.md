@@ -16,3 +16,6 @@ every script is in [results.txt](results.txt).
   neither the singleton class nor the iclass, and `rb_zjit_record_singleton_override` returns early for a `T_ICLASS`,
   so the method is never recorded. The probe maps an iclass to its includer before the singleton check; with it every
   case passes in every mode. Only these scripts were run with the probe, not ZJIT's test suite.
+
+Posted to k0kubun as a commit comment on `e93c3a1fe4` with Thomas's OK, 2026-12-21 13:18 UTC:
+https://github.com/k0kubun/ruby/commit/e93c3a1fe4faaaf31e9935d52612e209f3cd5cae#commitcomment-216394581
