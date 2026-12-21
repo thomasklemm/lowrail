@@ -1,0 +1,16 @@
+[bindgen]  exit done
+     Summary [  13.703s] 2251 tests run: 2251 passed, 15 skipped
+[cli] 37 tests, 7922 assertions, 0 failures, 0 errors, 0 skips
+[core ] 541 tests, 6780 assertions, 0 failures, 0 errors, 0 skips
+[core --yjit] 541 tests, 6780 assertions, 0 failures, 0 errors, 0 skips
+[core --zjit-call-threshold=1] 541 tests, 6781 assertions, 0 failures, 0 errors, 0 skips
+[btest ] PASS all 2161 tests
+[btest --yjit] PASS all 2158 tests
+[btest --zjit-call-threshold=1] PASS all 2161 tests
+[alias ] [nil, nil] | lec1 [:a, :p]
+[alias --yjit] [nil, nil] | lec1 [:a, :p]
+[alias --zjit] [nil, nil] | lec1 [:a, :p]
+[alias --zjit --zjit-call-threshold=1] [nil, nil] | lec1 [:a, :p]
+[matrix] differs, see matrix.diff
+[probes] 24 MATCH, 0 other
+ALL_DONE

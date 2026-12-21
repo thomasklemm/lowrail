@@ -1,0 +1,169 @@
+commit f76d824f1f6f3b2c007a8d8f02bd83bcf9d58010
+Merge: e0388359c8 397e482ef6
+Author: Thomas Klemm <github@tklemm.eu>
+Date:   Mon Dec 21 22:34:22 2026 +0000
+
+    Merge branch 'master' into thomasklemm/zjit-symbol-block-arg
+
+diff --cc zjit/src/codegen.rs
+index 35e75b57ae,f91b9c8c26..96f05945e2
+--- a/zjit/src/codegen.rs
++++ b/zjit/src/codegen.rs
+@@@ -756,7 -756,7 +756,7 @@@ fn gen_insn(cb: &mut CodeBlock, jit: &m
+          &Insn::Send { cd, block: None, state, reason, .. } => gen_send_without_block(jit, asm, function, cd, &function.frame_state(state), reason),
+          &Insn::Send { cd, block: Some(BlockHandler::BlockIseq(blockiseq)), state, reason, .. } => gen_send(jit, asm, function, cd, blockiseq, &function.frame_state(state), reason),
+          &Insn::Send { cd, block: Some(BlockHandler::BlockArg), state, reason, .. } => gen_send(jit, asm, function, cd, std::ptr::null(), &function.frame_state(state), reason),
+-         &Insn::Send { block: Some(BlockHandler::BlockArgProc(_) | BlockHandler::BlockArgSymbol(_)), .. } => unreachable!("a guarded block arg only appears in direct calls"),
+ -        &Insn::Send { block: Some(BlockHandler::BlockArgProc(_) | BlockHandler::SpecVal(_)), .. } => unreachable!("BlockArgProc and SpecVal only appear in SendDirect"),
+++        &Insn::Send { block: Some(BlockHandler::BlockArgProc(_) | BlockHandler::BlockArgSymbol(_) | BlockHandler::SpecVal(_)), .. } => unreachable!("a guarded block arg or SpecVal only appears in direct calls"),
+          &Insn::SendForward { cd, blockiseq, state, reason, .. } => gen_send_forward(jit, asm, function, cd, blockiseq, &function.frame_state(state), reason),
+          Insn::SendDirect(insn) => {
+              let SendDirectData { cd, cme, iseq, recv, args, jit_entry_idx, block, state, exit_state, .. } = &**insn;
+@@@ -1236,8 -1243,10 +1236,10 @@@ fn gen_block_handler_specval(asm: &mut 
+  fn lower_block_handler(jit: &JITState, bh: BlockHandler) -> lir::BlockHandler {
+      match bh {
+          BlockHandler::BlockIseq(blockiseq) => lir::BlockHandler::Iseq(blockiseq),
+ -        BlockHandler::BlockArgProc(proc_id) => lir::BlockHandler::Proc(jit.get_opnd(proc_id)),
+ +        BlockHandler::BlockArgProc(block_arg) | BlockHandler::BlockArgSymbol(block_arg) => lir::BlockHandler::Value(jit.get_opnd(block_arg)),
++         // A raw block handler is a valid specval as is, like a Proc
+ -        BlockHandler::SpecVal(specval) => lir::BlockHandler::Proc(jit.get_opnd(specval)),
+ -        BlockHandler::BlockArg => unreachable!("BlockArg in a direct iseq call"),
+++        BlockHandler::SpecVal(specval) => lir::BlockHandler::Value(jit.get_opnd(specval)),
+ +        BlockHandler::BlockArg => unreachable!("BlockArg in a direct call"),
+      }
+  }
+  
+diff --cc zjit/src/hir.rs
+index 0a7933d984,fafba8f6a7..7b19113415
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@@ -929,8 -928,9 +929,11 @@@ pub enum BlockHandler 
+      /// guarded Proc value, which becomes the callee frame's block handler
+      /// (a Proc VALUE is itself a valid block handler).
+      BlockArgProc(InsnId),
+ +    /// Static Symbol block arg (e.g. `foo(&:bar)`), passed directly as the block handler.
+ +    BlockArgSymbol(InsnId),
++     /// Raw (CInt64) block handler specval, passed straight into the callee frame's
++     /// `VM_ENV_DATA_INDEX_SPECVAL` slot (e.g. forwarding `foo(&block)` for the block param proxy).
++     SpecVal(InsnId),
+  }
+  
+  /// Identifier used by LoadField/StoreField/LoadArg for HIR dumps. Variants
+@@@ -1773,7 -1765,7 +1776,7 @@@ macro_rules! for_each_operand_impl 
+              }
+              Insn::PushInlineFrame { recv, state, exit_state, block, captured, .. } => {
+                  $visit_one!(*recv);
+-                 if let Some(BlockHandler::BlockArgProc(id) | BlockHandler::BlockArgSymbol(id)) = &$($mut)? *block {
+ -                if let Some(BlockHandler::BlockArgProc(id) | BlockHandler::SpecVal(id)) = &$($mut)? *block {
+++                if let Some(BlockHandler::BlockArgProc(id) | BlockHandler::BlockArgSymbol(id) | BlockHandler::SpecVal(id)) = &$($mut)? *block {
+                      $visit_one!(*id);
+                  }
+                  $visit_one!(*state);
+@@@ -1788,7 -1780,7 +1791,7 @@@
+              Insn::SendDirect(insn) => {
+                  $visit_one!(insn.recv);
+                  $visit_many!(insn.args);
+-                 if let Some(BlockHandler::BlockArgProc(id) | BlockHandler::BlockArgSymbol(id)) = &$($mut)? insn.block {
+ -                if let Some(BlockHandler::BlockArgProc(id) | BlockHandler::SpecVal(id)) = &$($mut)? insn.block {
+++                if let Some(BlockHandler::BlockArgProc(id) | BlockHandler::BlockArgSymbol(id) | BlockHandler::SpecVal(id)) = &$($mut)? insn.block {
+                      $visit_one!(*id);
+                  }
+                  $visit_one!(insn.state);
+@@@ -2225,7 -2205,8 +2228,8 @@@ impl<'a> InsnPrinter<'a> 
+  
+      fn block_handler(&self, block: &BlockHandler) -> String {
+          match block {
+ -            BlockHandler::BlockArgProc(proc_id) => format!("&{proc_id}"),
+ +            BlockHandler::BlockArgProc(block_arg) | BlockHandler::BlockArgSymbol(block_arg) => format!("&{block_arg}"),
++             BlockHandler::SpecVal(specval) => format!("specval:{specval}"),
+              BlockHandler::BlockIseq(blockiseq) => format!("{:p}", self.ptr_map.map_ptr(*blockiseq)),
+              BlockHandler::BlockArg => "&block".to_string(),
+          }
+@@@ -2497,8 -2478,8 +2501,8 @@@ impl<'a> std::fmt::Display for InsnPrin
+                          write!(f, "Send {recv}, {:p}, :{}", self.ptr_map.map_ptr(blockiseq), ruby_call_method_name(*cd))?,
+                      Some(BlockHandler::BlockArg) =>
+                          write!(f, "Send {recv}, &block, :{}", ruby_call_method_name(*cd))?,
+-                     Some(BlockHandler::BlockArgProc(_) | BlockHandler::BlockArgSymbol(_)) =>
+-                         unreachable!("a guarded block arg is not sent through Send"),
+ -                    Some(BlockHandler::BlockArgProc(_) | BlockHandler::SpecVal(_)) =>
+ -                        unreachable!("BlockArgProc and SpecVal are not sent through Send"),
+++                    Some(BlockHandler::BlockArgProc(_) | BlockHandler::BlockArgSymbol(_) | BlockHandler::SpecVal(_)) =>
+++                        unreachable!("a guarded block arg or SpecVal is not sent through Send"),
+                      None =>
+                          write!(f, "Send {recv}, :{}", ruby_call_method_name(*cd))?,
+                  }
+@@@ -5361,12 -5398,11 +5433,12 @@@ impl Function 
+      }
+  
+      /// Specialize a Send to an ISEQ method into a SendDirect, and try to inline it.
+-     fn type_specialize_iseq(&mut self, block: BlockId, send: SendSpecialization) -> Result<InsnId, SendFallbackReason> {
++     fn type_specialize_iseq(&mut self, mut block: BlockId, send: SendSpecialization) -> Result<(BlockId, InsnId), SendFallbackReason> {
+          let SendSpecialization { insn_id, cd, ci, flags, mid, state, klass, lookup_cme, cme, caller_splat_length, .. } = send;
+ -        // Check if we can optimize `foo(&block)` to a direct send: either `block` is
+ -        // nil (strip it and send without a block) or `block` is monomorphically an
+ -        // exact-class Proc (pass it through as the callee frame's specval).
+ +        // Check if we can optimize `foo(&block)` to a direct send: `block` is nil
+ +        // (strip it and send without a block), `block` is monomorphically an
+ +        // exact-class Proc (pass it through as the callee frame's specval), or `block`
+ +        // is a static Symbol (pass it through as the specval as well).
+          // `state` keeps referring to the pre-send frame state (block arg still on the
+          // stack). Any guard that side-exits before the call re-executes the `send` in
+          // the interpreter, so it must reconstruct the stack with the block arg present.
+@@@ -5431,14 -5484,8 +5520,14 @@@
+                      stripped_block_arg = true;
+                      let new_state = self.frame_state(state).with_replaced_args(&args, original_argc);
+                      send_frame_state = self.push_insn(block, Insn::Snapshot { state: Box::new(new_state) });
+ +                } else if self.can_send_symbol_block_arg(block_arg, state) {
+ +                    _ = args.pop();
+ +                    send_block = Some(BlockHandler::BlockArgSymbol(block_arg));
+ +                    stripped_block_arg = true;
+ +                    let new_state = self.frame_state(state).with_replaced_args(&args, original_argc);
+ +                    send_frame_state = self.push_insn(block, Insn::Snapshot { state: Box::new(new_state) });
+                  } else {
+-                     // Can't prove block arg is nil, a Proc or a static Symbol
+ -                    // Can't prove block arg is nil, a Proc, or the block param proxy
+++                    // Can't prove block arg is nil, a Proc, a static Symbol, or the block param proxy
+                      return Err(SendBlockArgNotNil);
+                  }
+              }
+@@@ -5495,7 -5542,6 +5584,7 @@@
+              self.count(block, Counter::caller_splat_optimized);
+          }
+  
+-         let send_block = self.gen_guards_for_symbol_block_arg(block, send_block, state);
+++        let mut send_block = self.gen_guards_for_symbol_block_arg(block, send_block, state);
+          // Add PatchPoint for method redefinition
+          self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
+  
+@@@ -5712,11 -5749,11 +5808,11 @@@
+              return Err(ComplexArgPass);
+          }
+  
+ -        let blockiseq = match send.send_block {
+ +        let has_block = match send_block {
+              Some(BlockHandler::BlockArg) => unreachable!("unsupported &block should have been filtered out"),
+-             Some(BlockHandler::BlockArgProc(_)) => unreachable!("BlockArgProc is only built for ISEQ callees"),
++             Some(BlockHandler::BlockArgProc(_) | BlockHandler::SpecVal(_)) => unreachable!("BlockArgProc and SpecVal are only built for ISEQ callees"),
+ -            Some(BlockHandler::BlockIseq(blockiseq)) => Some(blockiseq),
+ -            None => None,
+ +            Some(BlockHandler::BlockIseq(_) | BlockHandler::BlockArgSymbol(_)) => true,
+ +            None => false,
+          };
+  
+          let cfunc = unsafe { get_cme_def_body_cfunc(cme) };
+@@@ -8916,14 -8923,6 +9020,15 @@@
+          Ok(())
+      }
+  
+ +    fn validate_block_handler(&self, insn_id: InsnId, block: Option<BlockHandler>) -> Result<(), ValidationError> {
+ +        match block {
+ +            Some(BlockHandler::BlockArgProc(proc_id)) => self.assert_subtype(insn_id, proc_id, Type::from_class(unsafe { rb_cProc })),
+ +            Some(BlockHandler::BlockArgSymbol(symbol)) => self.assert_subtype(insn_id, symbol, types::StaticSymbol),
+++            Some(BlockHandler::SpecVal(bh)) => self.assert_subtype(insn_id, bh, types::CInt64),
+ +            _ => Ok(()),
+ +        }
+ +    }
+ +
+      fn validate_insn_type(&self, insn_id: InsnId) -> Result<(), ValidationError> {
+          let insn_id = self.union_find.borrow().find_const(insn_id);
+          // No need for resolve(): type_of() resolves operands for us.

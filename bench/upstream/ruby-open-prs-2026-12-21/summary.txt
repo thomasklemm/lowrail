@@ -1,0 +1,45 @@
+[yjit-super-class-module] build ok
+[yjit-super-class-module] test_yjit: 169 tests, 797 assertions, 0 failures, 0 errors, 1 skips
+[yjit-super-class-module] btest interp: PASS all 2161 tests
+[yjit-super-class-module] btest --yjit: PASS all 2158 tests
+[yjit-super-class-module] btest --yjit-call-threshold=1: PASS all 2158 tests
+[yjit-send-counter] build ok
+[yjit-send-counter] test_yjit: 166 tests, 796 assertions, 0 failures, 0 errors, 1 skips
+[yjit-send-counter] btest interp: PASS all 2161 tests
+[yjit-send-counter] btest --yjit: PASS all 2158 tests
+[yjit-send-counter] btest --yjit-call-threshold=1: PASS all 2158 tests
+[zjit-yield-surplus-args] build ok
+[zjit-yield-surplus-args] zjit-test: Summary [  13.489s] 2240 tests run: 2239 passed, 1 failed, 15 skipped  SIGABRT [ 1.025s] (1073/2240) zjit codegen::tests::test_profile_frames_during_direct_jit_to_jit_entry  SIGABRT [ 1.025s] (1073/2240) zjit codegen::tests::test_profile_frames_during_direct_jit_to_jit_entry 
+[zjit-yield-surplus-args] cli: 35 tests, 7897 assertions, 0 failures, 0 errors, 0 skips
+[zjit-yield-surplus-args] btest interp: PASS all 2161 tests
+[zjit-yield-surplus-args] btest --zjit --zjit-call-threshold=1: PASS all 2161 tests
+[zjit-yield-surplus-args] btest --zjit --zjit-call-threshold=2: PASS all 2161 tests
+[zjit-caller-saved-regs-stopgap] build ok
+[zjit-caller-saved-regs-stopgap] zjit-test: Summary [  13.198s] 2232 tests run: 2231 passed, 1 failed, 15 skipped  SIGABRT [ 0.948s] (1044/2232) zjit codegen::tests::test_profile_frames_during_direct_jit_to_jit_entry  SIGABRT [ 0.948s] (1044/2232) zjit codegen::tests::test_profile_frames_during_direct_jit_to_jit_entry 
+[zjit-caller-saved-regs-stopgap] cli: 35 tests, 7897 assertions, 0 failures, 0 errors, 0 skips
+[zjit-caller-saved-regs-stopgap] btest interp: PASS all 2162 tests
+[zjit-caller-saved-regs-stopgap] btest --zjit --zjit-call-threshold=1: PASS all 2162 tests
+[zjit-caller-saved-regs-stopgap] btest --zjit --zjit-call-threshold=2: PASS all 2162 tests
+[backtrace-format-length] build ok
+[backtrace-format-length] core interp: 206 tests, 6110 assertions, 0 failures, 0 errors, 2 skips
+[backtrace-format-length] core --yjit: 206 tests, 6110 assertions, 0 failures, 0 errors, 2 skips
+[backtrace-format-length] core --zjit --zjit-call-threshold=1: 206 tests, 6110 assertions, 0 failures, 0 errors, 2 skips
+[backtrace-format-length] btest interp: PASS all 2162 tests
+[fix-unused-module-refinement-funcall] build ok
+[fix-unused-module-refinement-funcall] core interp: 521 tests, 6691 assertions, 0 failures, 0 errors, 0 skips
+[fix-unused-module-refinement-funcall] core --yjit: 521 tests, 6691 assertions, 0 failures, 0 errors, 0 skips
+[fix-unused-module-refinement-funcall] core --zjit --zjit-call-threshold=1: 521 tests, 6692 assertions, 0 failures, 0 errors, 0 skips
+[fix-unused-module-refinement-funcall] btest interp: PASS all 2162 tests
+[fix-unused-module-refinement-funcall] btest --yjit: PASS all 2159 tests
+[fix-unused-module-refinement-funcall] btest --zjit --zjit-call-threshold=1: PASS all 2162 tests
+[fix-refined-undef-defined-class] build ok
+[fix-refined-undef-defined-class] core interp: 520 tests, 6680 assertions, 0 failures, 0 errors, 0 skips
+[fix-refined-undef-defined-class] core --yjit: 520 tests, 6680 assertions, 0 failures, 0 errors, 0 skips
+[fix-refined-undef-defined-class] core --zjit --zjit-call-threshold=1: 520 tests, 6681 assertions, 0 failures, 0 errors, 0 skips
+[fix-refined-undef-defined-class] btest interp: PASS all 2162 tests
+[fix-refined-undef-defined-class] btest --yjit: PASS all 2159 tests
+[fix-refined-undef-defined-class] btest --zjit --zjit-call-threshold=1: PASS all 2162 tests
+ALL_DONE
+
+Master used for each merge: 397e482ef6 for yjit-super-class-module, yjit-send-counter, zjit-yield-surplus-args; f5e68e6678 for the rest (upstream fetched at 22:55:37 UTC).
+The zjit-test failure is test_profile_frames_during_direct_jit_to_jit_entry (SIGPROF); see sigprof.txt for the isolated reruns.

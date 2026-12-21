@@ -1,0 +1,21 @@
+PatchPoint RootBoxOnly
+PatchPoint MethodRedefined(Symbol@0x_, to_proc@0x_, cme:0x_)
+v214:CPtr = GetCref v213
+PatchPoint RootBoxOnly
+PatchPoint MethodRedefined(Symbol@0x_, to_proc@0x_, cme:0x_)
+v226:CPtr = GetCref v225
+PatchPoint RootBoxOnly
+PatchPoint MethodRedefined(Symbol@0x_, to_proc@0x_, cme:0x_)
+v237:CPtr = GetCref v236
+v573:BasicObject = InvokeBlock v547 # SendFallbackReason: InvokeBlock: not yet specialized
+PatchPoint RootBoxOnly
+PatchPoint MethodRedefined(Symbol@0x_, to_proc@0x_, cme:0x_)
+v248:CPtr = GetCref v247
+v253:BasicObject = SendDirect v47, &v125, :foo (0x_)
+PatchPoint RootBoxOnly
+PatchPoint MethodRedefined(Symbol@0x_, to_proc@0x_, cme:0x_)
+v260:CPtr = GetCref v259
+v266:BasicObject = CCallWithFrame v30, :Array#reject@0x_, block=&v142
+v280:BasicObject = SendDirect v47, specval:v279, :foo (0x_)
+v490:BasicObject = InvokeBlock v486 # SendFallbackReason: InvokeBlock: not yet specialized
+v383:BasicObject = InvokeBlock v379 # SendFallbackReason: InvokeBlock: not yet specialized

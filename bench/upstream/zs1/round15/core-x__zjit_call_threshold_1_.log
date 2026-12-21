@@ -1,0 +1,101 @@
+/home/user/.local/share/mise/installs/ruby/4.0.7/bin/ruby --disable=gems "./tool/mkdepend.rb" --root="." \
+     --scope=core --output=.deps
+	BASERUBY = /home/user/.local/share/mise/installs/ruby/4.0.7/bin/ruby --disable=gems
+	CC = gcc
+	LD = ld
+	LDSHARED = gcc -shared
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wdeprecated-declarations -Wdiv-by-zero -Wduplicated-cond -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wimplicit-fallthrough=0 -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-packed-bitfield-compat -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wsuggest-attribute=format -Wsuggest-attribute=noreturn -Wunused-variable -Wmisleading-indentation -Wundef  
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/x86_64-linux -I.ext/include -I./include -I. -I./prism -I./enc/unicode/18.0.0   -Dmodular_gc_dir=
+	CPPFLAGS =   
+	DLDFLAGS = -Wl,--compress-debug-sections=zlib -fstack-protector-strong -pie  
+	SOLIBS = -lz -lrt -lrt -lgmp -ldl -lcrypt -lm -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = 
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/home/user/workspace/wt-19912/target/release/' './yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=staticlib --cfg feature="stats_allocator" -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/home/user/workspace/wt-19912/target/release/' './zjit/src/lib.rs'
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+generating enc.mk
+making enc
+make[1]: Entering directory '/home/user/workspace/wt-19912'
+make[1]: Nothing to be done for 'enc'.
+make[1]: Leaving directory '/home/user/workspace/wt-19912'
+making srcs under enc
+make[1]: Entering directory '/home/user/workspace/wt-19912'
+make[1]: Nothing to be done for 'srcs'.
+make[1]: Leaving directory '/home/user/workspace/wt-19912'
+generating transdb.h
+transdb.h unchanged
+making trans
+make[1]: Entering directory '/home/user/workspace/wt-19912'
+make[1]: Nothing to be done for 'trans'.
+make[1]: Leaving directory '/home/user/workspace/wt-19912'
+making encs
+make[1]: Entering directory '/home/user/workspace/wt-19912'
+make[1]: Nothing to be done for 'encs'.
+make[1]: Leaving directory '/home/user/workspace/wt-19912'
+Update prism to 7ff20e7095fc78a5aaec89b007885295c77c1f7e
+echo 7ff20e7095fc78a5aaec89b007885295c77c1f7e | /bin/sh ./tool/ifchange .bundle/.timestamp/prism.revision -
+.bundle/.timestamp/prism.revision unchanged
+generating makefiles ext/configure-ext.mk
+ext/configure-ext.mk updated
+make[1]: Entering directory '/home/user/workspace/wt-19912'
+make[1]: Leaving directory '/home/user/workspace/wt-19912'
+generating makefile exts.mk
+exts.mk unchanged
+make[1]: Entering directory '/home/user/workspace/wt-19912'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/coverage'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/coverage'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/date'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/date'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/digest'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/digest'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/digest/sha2'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/digest/sha2'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/io/console'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/io/console'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/json'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/json'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/objspace'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/objspace'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/openssl'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/openssl'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/psych'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/psych'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/pty'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/pty'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/ripper'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/ripper'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/rubyvm'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/rubyvm'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/socket'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/socket'
+make[2]: Entering directory '/home/user/workspace/wt-19912/ext/strscan'
+make[2]: Leaving directory '/home/user/workspace/wt-19912/ext/strscan'
+make[2]: Entering directory '/home/user/workspace/wt-19912'
+/home/user/.local/share/mise/installs/ruby/4.0.7/bin/ruby --disable=gems "./tool/mkdepend.rb" --root="." \
+     --scope=core --output=.deps
+make[2]: 'ruby' is up to date.
+make[2]: Leaving directory '/home/user/workspace/wt-19912'
+make[1]: Leaving directory '/home/user/workspace/wt-19912'
+make[1]: Entering directory '/home/user/workspace/wt-19912'
+make[1]: Nothing to be done for 'note'.
+make[1]: Leaving directory '/home/user/workspace/wt-19912'
+Run options: 
+  --seed=23567
+  "--ruby=./miniruby -I./lib -I. -I.ext/common  ./tool/runruby.rb --extout=.ext  -- --zjit-call-threshold=1"
+  --excludes-dir=./test/.excludes
+  --name=!/memory_leak/
+
+# Running tests:
+
+Finished tests in 16.691085s, 32.4125 tests/s, 406.2648 assertions/s.
+541 tests, 6781 assertions, 0 failures, 0 errors, 0 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-21T22:34:22Z zs1 f76d824f1f) +ZJIT dev +PRISM [x86_64-linux]

@@ -1,0 +1,6 @@
+v73:BasicObject = Send v12, &block, :map, v71 # SendFallbackReason: Send: block argument is not nil
+v92:BasicObject = Send v18, &block, :each, v90 # SendFallbackReason: Send: block argument is not nil
+v111:BasicObject = Send v107, &block, :times, v109 # SendFallbackReason: Send: block argument is not nil
+v127:BasicObject = Send v47, &block, :foo, v125 # SendFallbackReason: Send: block argument is not nil
+v144:BasicObject = Send v30, &block, :reject, v142 # SendFallbackReason: Complex argument passing
+v197:BasicObject = Send v47, &block, :foo, v161 # SendFallbackReason: Send: block argument is not nil
