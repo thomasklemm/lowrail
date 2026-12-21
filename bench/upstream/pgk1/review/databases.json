@@ -1,0 +1,116 @@
+{
+  "base": "4f118f79db9dd935c3bb722abc7a4356b4591e85",
+  "head": "7939ef1d6dc4ea12b3da36518e4f0f8e1db70e7c",
+  "repo": ".amp/in/orb-backup/final",
+  "files": [
+    "activerecord/test/cases/query_cache_test.rb",
+    "activerecord/test/cases/database_statements_test.rb",
+    "activerecord/test/cases/adapters/postgresql/postgresql_adapter_test.rb",
+    "activerecord/test/cases/adapters/postgresql/connection_test.rb",
+    "activerecord/test/cases/adapters/postgresql/interrupted_query_test.rb"
+  ],
+  "floors": {
+    "sqlite": "3.37.0",
+    "postgresql": "10.0",
+    "mysql": "5.7.9",
+    "ruby": "3.3.5"
+  },
+  "seed": 41231,
+  "cells": [
+    {
+      "label": "SQLite 3.37.2 (floor, Ruby 4.0.10)",
+      "server_version": null,
+      "build_seconds": 42,
+      "recipe": "sqlite.org autoconf, CFLAGS=-O2 -fPIC -DSQLITE_DEFAULT_WAL_SYNCHRONOUS=1 -DSQLITE_USE_URI=1 -DSQLITE_ENABLE_DBPAGE_VTAB=1 -DSQLITE_ENABLE_DBSTAT_VTAB=1",
+      "files": [
+        "activerecord/test/cases/query_cache_test.rb",
+        "activerecord/test/cases/database_statements_test.rb"
+      ],
+      "base": {
+        "status": "pass",
+        "summary": "81 runs, 340 assertions, 0 failures, 0 errors, 0 skips",
+        "failures": [],
+        "output": null
+      },
+      "head": {
+        "status": "pass",
+        "summary": "81 runs, 340 assertions, 0 failures, 0 errors, 0 skips",
+        "failures": [],
+        "output": null
+      },
+      "new_in_head": []
+    },
+    {
+      "label": "SQLite 3.46.1 (middle, Ruby 4.0.10)",
+      "server_version": null,
+      "build_seconds": 46,
+      "recipe": "sqlite.org autoconf, CFLAGS=-O2 -fPIC -DSQLITE_DEFAULT_WAL_SYNCHRONOUS=1 -DSQLITE_USE_URI=1 -DSQLITE_ENABLE_DBPAGE_VTAB=1 -DSQLITE_ENABLE_DBSTAT_VTAB=1",
+      "files": [
+        "activerecord/test/cases/query_cache_test.rb",
+        "activerecord/test/cases/database_statements_test.rb"
+      ],
+      "base": {
+        "status": "pass",
+        "summary": "81 runs, 340 assertions, 0 failures, 0 errors, 0 skips",
+        "failures": [],
+        "output": null
+      },
+      "head": {
+        "status": "pass",
+        "summary": "81 runs, 340 assertions, 0 failures, 0 errors, 0 skips",
+        "failures": [],
+        "output": null
+      },
+      "new_in_head": []
+    },
+    {
+      "label": "PostgreSQL postgres:10 (floor)",
+      "server_version": "10.21 (Debian 10.21-1.pgdg90+1)",
+      "build_seconds": 4,
+      "recipe": "docker pull postgres:10",
+      "files": [
+        "activerecord/test/cases/query_cache_test.rb",
+        "activerecord/test/cases/database_statements_test.rb",
+        "activerecord/test/cases/adapters/postgresql/postgresql_adapter_test.rb",
+        "activerecord/test/cases/adapters/postgresql/connection_test.rb",
+        "activerecord/test/cases/adapters/postgresql/interrupted_query_test.rb"
+      ],
+      "base": {
+        "status": "pass",
+        "summary": "243 runs, 693 assertions, 0 failures, 0 errors, 2 skips",
+        "failures": [],
+        "output": null
+      },
+      "head": {
+        "status": "pass",
+        "summary": "243 runs, 693 assertions, 0 failures, 0 errors, 2 skips",
+        "failures": [],
+        "output": null
+      },
+      "new_in_head": []
+    },
+    {
+      "label": "MySQL 5.7.9 (floor)",
+      "server_version": "5.7.9",
+      "build_seconds": 74,
+      "recipe": "docker pull mysql:5.7.9, else cdn.mysql.com archive tarball",
+      "files": [
+        "activerecord/test/cases/query_cache_test.rb",
+        "activerecord/test/cases/database_statements_test.rb"
+      ],
+      "base": {
+        "status": "pass",
+        "summary": "78 runs, 331 assertions, 0 failures, 0 errors, 0 skips",
+        "failures": [],
+        "output": null
+      },
+      "head": {
+        "status": "pass",
+        "summary": "78 runs, 331 assertions, 0 failures, 0 errors, 0 skips",
+        "failures": [],
+        "output": null
+      },
+      "new_in_head": []
+    }
+  ]
+}

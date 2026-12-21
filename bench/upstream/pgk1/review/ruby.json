@@ -1,0 +1,41 @@
+{
+  "base": "4f118f79db9dd935c3bb722abc7a4356b4591e85",
+  "head": "7939ef1d6dc4ea12b3da36518e4f0f8e1db70e7c",
+  "repo": ".amp/in/orb-backup/final",
+  "files": [
+    "activerecord/test/cases/query_cache_test.rb",
+    "activerecord/test/cases/database_statements_test.rb"
+  ],
+  "floors": {
+    "sqlite": "3.37.0",
+    "postgresql": "10.0",
+    "mysql": "5.7.9",
+    "ruby": "3.3.5"
+  },
+  "seed": 41231,
+  "cells": [
+    {
+      "label": "Ruby 3.3.5 (floor, sqlite3 gem's SQLite)",
+      "server_version": null,
+      "build_seconds": 108,
+      "recipe": "rbenv/ruby-build, RUBY_CONFIGURE_OPTS=--disable-install-doc",
+      "files": [
+        "activerecord/test/cases/query_cache_test.rb",
+        "activerecord/test/cases/database_statements_test.rb"
+      ],
+      "base": {
+        "status": "pass",
+        "summary": "81 runs, 340 assertions, 0 failures, 0 errors, 0 skips",
+        "failures": [],
+        "output": null
+      },
+      "head": {
+        "status": "pass",
+        "summary": "81 runs, 340 assertions, 0 failures, 0 errors, 0 skips",
+        "failures": [],
+        "output": null
+      },
+      "new_in_head": []
+    }
+  ]
+}

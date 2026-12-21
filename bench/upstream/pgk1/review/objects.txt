@@ -1,0 +1,54 @@
+interp base
+objects skip_verification?	0.999
+objects select_all	22.0
+objects exec_query	20.0
+objects insert	28.0
+objects exec_insert	43.0
+interp base
+objects skip_verification?	0.999
+objects select_all	22.0
+objects exec_query	20.0
+objects insert	28.0
+objects exec_insert	43.0
+interp candidate
+objects skip_verification?	-0.001
+objects select_all	20.0
+objects exec_query	19.0
+objects insert	26.0
+objects exec_insert	41.0
+yjit base
+objects skip_verification?	0.999
+objects select_all	21.999
+objects exec_query	19.999
+objects insert	28.0
+objects exec_insert	43.0
+yjit base
+objects skip_verification?	0.999
+objects select_all	21.999
+objects exec_query	19.999
+objects insert	28.0
+objects exec_insert	43.0
+yjit candidate
+objects skip_verification?	-0.001
+objects select_all	19.999
+objects exec_query	18.999
+objects insert	26.0
+objects exec_insert	41.0
+zjit base
+objects skip_verification?	0.999
+objects select_all	21.999
+objects exec_query	19.999
+objects insert	28.0
+objects exec_insert	43.0
+zjit base
+objects skip_verification?	0.999
+objects select_all	21.999
+objects exec_query	19.999
+objects insert	28.0
+objects exec_insert	43.0
+zjit candidate
+objects skip_verification?	-0.001
+objects select_all	19.999
+objects exec_query	18.999
+objects insert	26.0
+objects exec_insert	41.0
