@@ -1,16 +1,15 @@
-# Upstream inventory · 2026-12-20
+# Upstream inventory · 2026-12-21
 
-**No open PR waits on us.** Thomas [answered](https://github.com/freerange/mocha/pull/809#issuecomment-7895050184) the AI-policy question on freerange/mocha#809 (MO1) on 2026-12-20; `floehopper` [acknowledged](https://github.com/freerange/mocha/pull/809#issuecomment-7908320736) it on 2026-12-21 and will fix the Ruby 4.1 ENV failure himself. No merge conflicts remain across open PRs (`RUBY19681` was rebased and CI is green). No unanswered post-merge questions. Six heads have failed jobs (including `sqlite3-ruby#770`'s known Windows Ractor timeout from `DRV7`), none confirmed to be caused by our changes. The other 50 PRs and nine issues await maintainers.
+**49 open PRs, no merge conflicts. Two need a word from Thomas; the others wait on maintainers.** Checked 2026-12-21 23:10 UTC on every open PR (comments, reviews, inline threads, checks) and all nine open issues. The tables from [After merge or closure](#after-merge-or-closure--no-replies-owed) on are from 2026-12-20, less the PRs finished since.
 
-Since October 19: baseline snapshot **2026-12-19** counted **263 PRs** (159 merged, 57 closed unmerged, 47 open, no drafts) and **22 issues** (13 closed, nine open); **2026-12-20 live refresh** adds [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`) and [rails/rails#60776](https://github.com/rails/rails/pull/60776) (`PGC1`), [#60777](https://github.com/rails/rails/pull/60777) (`DT1`), [#60778](https://github.com/rails/rails/pull/60778) (`ME1`) (51 open PRs). [Ledger](contributions.md#counts-2026-12-19) · [GitHub snapshot at 10:22 UTC and job logs](../../bench/upstream/inventory/2026-12-18/README.md). Replace this snapshot on refresh.
+Since October 19: **276 PRs, 165 merged, 62 closed unmerged, 49 open, no drafts** ([ledger](contributions.md#counts-2026-12-19)). Finished on 2026-12-21: merged rails/rails#60777 (`DT1`), #60778 (`ME1`), #60796 (`WC1`), #60801 (`RL1`), #60806 (`RM1`) and ged/ruby-pg#801 (`PGM1`); closed rails/rails#60776 (`PGC1`), #60805 (`PGK1`), #60807 (`PB1`), ged/ruby-pg#802 and freerange/mocha#809 (`MO1`, replaced by floehopper's #816). New and open: rails/rails#60795 (`TX1`) and #60799 (`PGP1`).
 
-## Waiting on us · nothing
+## Waiting on us · Thomas writes these himself
 
-[freerange/mocha#809](https://github.com/freerange/mocha/pull/809) (`MO1`) stays open for `floehopper` to decide. Thomas told him the PR was made with AI help and so does not fit Mocha's new AI policy (`#814`), and asked whether he should close it; `floehopper` replied "OK. Thanks for explaining." and will fix the ENV failure himself before Ruby 4.1. We don't close it or comment further unless he asks. The earlier `RUBY19681` conflict is resolved (rebased onto master, 137/137 CI passed), `RUC1` is open as [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (138/138 CI passed), `PGC1`/`DT1`/`ME1` are open as `rails/rails#60776`/`#60777`/`#60778`, and the `flavorjones` rebases are pushed. `ACP1`, `IES1`, `MEC1`, `DRV7` and `PUMA1` remain held/parked.
-
-| PR | Queue | Last action (UTC) | Our next step |
-| --- | --- | --- | --- |
-| [freerange/mocha#809](https://github.com/freerange/mocha/pull/809) | MO1 | floehopper 12-21 | **None:** Thomas [disclosed the AI help](https://github.com/freerange/mocha/pull/809#issuecomment-7895050184) and offered to close; `floehopper` [acknowledged](https://github.com/freerange/mocha/pull/809#issuecomment-7908320736) and will fix the Ruby 4.1 ENV failure himself. The PR stays open for him to decide. |
+| PR | Queue | Open point |
+| --- | --- | --- |
+| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | Three inline threads from 2026-12-07 have no reply ([GetCref](https://github.com/ruby/ruby/pull/19912#discussion_r4831739254), [method caching](https://github.com/ruby/ruby/pull/19912#discussion_r4831333073), [RootBoxOnly](https://github.com/ruby/ruby/pull/19912#discussion_r4831384073)). The code is reworked and pushed (`b0f86d20ed`); XrXr's change request still blocks. |
+| [ruby/ruby#20169](https://github.com/ruby/ruby/pull/20169) | ZSV1 | tekknolagi's [wording request](https://github.com/ruby/ruby/pull/20169#discussion_r5005602284) is pushed (`864caecf4c`); the thread has no reply. The red "Miscellaneous checks" job is a man page date from master, not our change. |
 
 ## After merge or closure · no replies owed
 
@@ -56,7 +55,7 @@ against `v4.1.0-preview2` and master `ad610c487e`. On release day, rerun it agai
 | [#20261](https://github.com/ruby/ruby/pull/20261) (`BT1`), [#20267](https://github.com/ruby/ruby/pull/20267) (`URF1`), [#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`) | open bug fixes | only if merged before the tag; otherwise 4.2, or 4.1.x by backport |
 | [#19487](https://github.com/ruby/ruby/pull/19487), [#19492](https://github.com/ruby/ruby/pull/19492) (YJIT); [#19659](https://github.com/ruby/ruby/pull/19659), [#19681](https://github.com/ruby/ruby/pull/19681), [#19912](https://github.com/ruby/ruby/pull/19912) (`ZS1`), [#20169](https://github.com/ruby/ruby/pull/20169) (`ZSV1`) (ZJIT) | open | only if merged before the tag; otherwise 4.2 |
 
-## Waiting on maintainers · 50 PRs and 9 issues
+## Waiting on maintainers (table of 2026-12-20)
 
 Last action counts opening, commits, pushes, review activity, labels and comments on the item. It excludes bot accounts, subscriptions and references from elsewhere. Days count UTC calendar days since the last maintainer action, or **from opening** when there was none. No pings.
 
@@ -127,6 +126,5 @@ Thomas made the last action in each row. CI covers reported head checks only. A 
 | [Shopify/rubydex#1119](https://github.com/Shopify/rubydex/pull/1119) | RDX9 | 11-30 | 19 | 2 passed, 1 skipped | Review: Detach every reference sharing a name when unresolving dependents |
 | [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | THR167 | 12-01 | 19 | – | Human review of release flags. Only Copilot approved, before the push. |
 | [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) | RUC1 | 12-19 | 1 | 138/138 passed | Review: Keep defined_class when an active refinement undefines a module method |
-| [rails/rails#60776](https://github.com/rails/rails/pull/60776) | PGC1 | 12-20 | 0 | pending | Review: Cache PostgreSQL column type lookups per result |
-| [rails/rails#60777](https://github.com/rails/rails/pull/60777) | DT1 | 12-20 | 0 | pending | Review: Skip attributes that are only in the row when tracking changes |
-| [rails/rails#60778](https://github.com/rails/rails/pull/60778) | ME1 | 12-20 | 0 | pending | Review: Reuse keyed OpenSSL ciphers and encoded IV length in MessageEncryptor |
+| [rails/rails#60795](https://github.com/rails/rails/pull/60795) | TX1 | 12-21 | 0 | passed | Review: Skip sorting single-record transactions in `before_commit_records` |
+| [rails/rails#60799](https://github.com/rails/rails/pull/60799) | PGP1 | 12-21 | 0 | passed | Review: Avoid copying SQL strings and redundant `StatementPool` lookups |

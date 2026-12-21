@@ -18,7 +18,7 @@ evidence: [bench/upstream/pgk1/review, bench/upstream/pgk1/2026-12-21/cg-yjit, b
 rank:
 risky: false
 pr: 60805
-state: ready
+state: closed
 note: >-
   2026-12-21: Thomas via coordinator authorized fast-forward and body after exact-head Opus approval. Pushed 923b9c6 to 7939ef1 via 898aa8f and verified the new body. No comments.
   Keep this in Rails: CRuby still builds a Hash for named-keyword bare super on 4.0.10, preview2, master 9719c12f93 and both live ZS1 and ZSV1 heads (unrelated Symbol block and ivar work), even without a JIT.

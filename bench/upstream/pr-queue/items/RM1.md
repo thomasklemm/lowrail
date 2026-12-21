@@ -19,7 +19,7 @@ evidence: [bench/upstream/rm1/clauses/README.md, bench/upstream/rm1/clauses/raw.
 rank:
 risky: false
 pr: 60806
-state: ready
+state: merged
 note: "2026-12-21: Replaced 9e559327 after the probe found order, mutation and extension differences. Only the shared empty pair bypasses union. SQLite 10,977 runs, 61 skips, no errors or failures. Opus reviewed the squash independently of Astra. Thomas authorized one squash if still unreviewed; no comments or reviews at push."
 ownership: {date: 2026-12-21, checked: ["open PRs naming merge that change activerecord/lib/active_record/relation/where_clause.rb"], hits: ["names merge, changes its file (347 open PRs name it): rails/rails#60171 (PR, open, bk-az): Add `_as` to give association joins a table alias"]}
 passes:

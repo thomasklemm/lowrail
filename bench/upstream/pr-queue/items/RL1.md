@@ -22,7 +22,7 @@ evidence: [bench/upstream/rl1/recheck, bench/upstream/rl1/2026-12-21/cg-yjit, be
 rank:
 risky: false
 pr: 60801
-state: ready
+state: merged
 note: >-
   2026-12-21: Thomas approved the squash. Replaced b83220e6a6 with 4913a94461 using an exact lease, verified the
   PR head and revised body including ZJIT, and removed both review branches. Measured 79561d7786 and published
