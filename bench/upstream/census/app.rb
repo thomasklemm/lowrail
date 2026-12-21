@@ -51,7 +51,7 @@ module CensusApp
   end
 
   def run(source, opts)
-    if (var = ENV.keys.find { _1.end_with?("DATABASE_URL") })
+    if (var = MeasurementEnv.database_override)
       refuse "#{var} is set. The census creates and seeds its own databases; unset every *DATABASE_URL first, " \
         "so it can never write to a database you use."
     end

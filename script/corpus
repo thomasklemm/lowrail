@@ -10,6 +10,8 @@
 # This is a boot fixture, not the app's credentials. See docs/helper-discovery.md.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
+casa_url=${LOWRAIL_CORPUS_DATABASE_URL:-}
+source "$root/script/measurement_env.sh"
 name=${1:?app name}
 shift
 dirname=$name
@@ -30,7 +32,7 @@ if "$casa_boot_fixture"; then
     echo "--casa-production-boot-fixture requires casa and cannot combine with --source-only" >&2
     exit 2
   fi
-  : "${LOWRAIL_CORPUS_DATABASE_URL:?supply an empty local lowrail_corpus_casa_* database; see docs/helper-discovery.md}"
+  : "${casa_url:?supply an empty local lowrail_corpus_casa_* database in LOWRAIL_CORPUS_DATABASE_URL; see docs/helper-discovery.md}"
 fi
 dest="$root/.corpus/$dirname"
 mkdir -p "$root/.corpus"
@@ -278,7 +280,7 @@ if [ "$name" != real-blog ]; then
     fi
     BUNDLE_FROZEN=true bundle install --quiet
     if "$casa_boot_fixture"; then
-      env -u RUBYOPT -u RAILS_MASTER_KEY LOWRAIL=0 BUNDLE_FROZEN=true \
+      LOWRAIL_CORPUS_DATABASE_URL="$casa_url" LOWRAIL=0 BUNDLE_FROZEN=true \
         RAILS_ENV=production RACK_ENV=production RUBY_YJIT_ENABLE=1 SECRET_KEY_BASE_DUMMY=1 \
         bundle exec ruby "$root/fixtures/corpus/casa_production_boot.rb"
       exit 0

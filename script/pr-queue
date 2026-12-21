@@ -154,6 +154,7 @@ module PrQueue
   end
 
   def run(*cmd)
+    cmd = MeasurementEnv.command(*cmd) if defined?(MeasurementEnv)
     out, err, status = Open3.capture3(*cmd)
     [out, status.success? ? nil : err.strip]
   end

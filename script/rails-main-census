@@ -9,6 +9,8 @@ root = File.expand_path("..", __dir__)
 command = ARGV.fetch(0)
 raise "prepare|profile required" unless %w[prepare profile].include?(command)
 raise "unset database overrides before using disposable copies" if ENV.keys.any? { _1.end_with?("DATABASE_URL") }
+require_relative "measurement_env"
+MeasurementEnv.isolate!
 apps = { "blog" => "real-blog-r4", "campfire" => "campfire-r82", "fizzy" => "fizzy-r82", "writebook" => "writebook-r82" }
 output = ENV.fetch("CENSUS_OUTPUT", File.join(root, ".lowrail/private/rails-main-census-3"))
 FileUtils.mkdir_p(output)

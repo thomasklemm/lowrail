@@ -21,6 +21,8 @@
 # work (error pages, debug logging) are left out. The same line in several versions of a gem is one row when its
 # file, method and source text match. Ownership uses gh for PRs, issues and commits, rubygems.org for releases.
 
+require_relative "measurement_env"
+MeasurementEnv.isolate!(github: true)
 load File.expand_path("ownership", __dir__)
 require "digest"
 require "fileutils"
@@ -184,8 +186,11 @@ module Hotlines
     dir = File.join(CACHE, "git", "#{repo.tr('/', '-')}-#{rev}")
     return dir if File.directory?(dir)
     FileUtils.mkdir_p("#{dir}.#{Process.pid}")
-    _, err = PrQueue.run("sh", "-c", 'gh api "repos/$0/tarball/$1" | tar -xz --strip-components=1 -C "$2"', repo, rev, "#{dir}.#{Process.pid}")
-    return nil if err
+    Tempfile.create do |file|
+      return nil unless system(*MeasurementEnv.command("gh", "api", "repos/#{repo}/tarball/#{rev}"), out: file)
+      _, err = PrQueue.run("tar", "-xzf", file.path, "--strip-components=1", "-C", "#{dir}.#{Process.pid}")
+      return nil if err
+    end
     File.rename("#{dir}.#{Process.pid}", dir)
     dir
   end

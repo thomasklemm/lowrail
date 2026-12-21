@@ -6,6 +6,7 @@
 #   ruby bench/upstream/zjit_poly_rank.rb DIR/interp DIR/jit > report.md
 set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/script/measurement_env.sh" || exit 1
 probe=${PROBE_PREFIX:-$HOME/w/rprobe}
 gems=$(echo "${GEM_PREFIX:-$HOME/w/rm}"/lib/ruby/gems/*)
 out_root="$root/.lowrail/private/zjit-poly"

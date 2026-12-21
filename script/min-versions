@@ -19,6 +19,8 @@
 # A floor of x.y.0 (SQLite, PostgreSQL) runs the last x.y patch; a floor with a patch number (MySQL, Ruby) runs it.
 # SQLite also runs the last patch of the minor halfway between the floor and the newest release.
 
+require_relative "measurement_env"
+MeasurementEnv.isolate!
 require "etc"
 require "fileutils"
 require "json"

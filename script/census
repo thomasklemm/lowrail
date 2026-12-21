@@ -18,6 +18,8 @@
 # R is a mise Ruby version or a path to a ruby binary or
 # its bin directory. Common options: --corpus NAME (app copies in
 # .corpus/NAME-APP, default census), --out DIR (default .lowrail/private/census).
+require_relative "measurement_env"
+MeasurementEnv.isolate!(github: true)
 require "digest"
 require "fileutils"
 require "json"
@@ -178,7 +180,7 @@ module Census
   end
 
   def capture(*cmd, **opts)
-    out, status = Open3.capture2(*cmd, **opts)
+    out, status = Open3.capture2(*MeasurementEnv.command(*cmd), **opts)
     raise "#{cmd.join(" ")} failed" unless status.success?
     out.strip
   end
@@ -251,7 +253,7 @@ module Census
   end
 
   def env_for(app, bin, rails, gemfile, frozen: true)
-    raise "unset database overrides before using disposable copies" if ENV.keys.any? { _1.end_with?("DATABASE_URL") }
+    raise "unset database overrides before using disposable copies" if MeasurementEnv.database_override
     { "PATH" => "#{bin}:#{ENV.fetch("PATH")}", "BUNDLE_GEMFILE" => gemfile, "BUNDLE_FROZEN" => frozen.to_s,
       "RAILS_ENV" => "production", "RACK_ENV" => "production", "SECRET_KEY_BASE_DUMMY" => "1",
       "RAILS_LOG_LEVEL" => "fatal", "SKIP_TELEMETRY" => "1", "APP_VERSION" => "census", "APP_HOST" => "localhost",

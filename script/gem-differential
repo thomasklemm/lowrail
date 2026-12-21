@@ -14,6 +14,8 @@
 # label installs that exact lock. TOP.tsv comes from packages.ecosyste.ms (rank, name, downloads, dependents, repo,
 # archived, pushed_at, stars, version, released_at). Outcomes go to bench/upstream/gem-differential/runs/L/GEM.json.gz,
 # logs and checkouts to $GEMDIFF_HOME (~/gemdiff).
+require_relative "measurement_env"
+MeasurementEnv.isolate!
 require "fileutils"
 require "json"
 require "open3"

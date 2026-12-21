@@ -140,7 +140,7 @@ module RubyDifferential
   end
 
   def capture(*cmd, **opts)
-    out, status = Open3.capture2(*cmd, **opts)
+    out, status = Open3.capture2(*MeasurementEnv.command(*cmd), **opts)
     raise "#{cmd.join(" ")} failed" unless status.success?
     out.strip
   end

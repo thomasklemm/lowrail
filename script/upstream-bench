@@ -4,6 +4,9 @@
 # Body numbers for an upstream PR: base against candidate, with base measured twice as an A/A in every cell.
 # Usage and the benchmark script format: docs/upstream/body-numbers.md.
 
+require_relative "measurement_env"
+MeasurementEnv.isolate!
+
 module UpstreamBench
   CASES = {}
   def self.report(name, &block) = CASES[name.to_s] = block

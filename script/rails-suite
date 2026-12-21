@@ -1,6 +1,8 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
+require_relative "measurement_env"
+MeasurementEnv.isolate!
 require "fileutils"
 require "optparse"
 require "open3"

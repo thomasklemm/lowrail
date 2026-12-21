@@ -8,6 +8,7 @@
 # RUBY_PREFIX selects another build that shares $GEM_PREFIX's gems (same ABI).
 set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/script/measurement_env.sh" || exit 1
 gem_prefix=${GEM_PREFIX:-$HOME/w/rm}
 prefix=${RUBY_PREFIX:-$gem_prefix}
 apps=${APPS:-"blog campfire writebook fizzy fizzy-mysql codetriage pingcrm redprints-cfp react-starter-kit lobsters"}
