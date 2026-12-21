@@ -92,3 +92,6 @@ on headline20 conflicts with later commits, so no revert build was run.
 **Ownership.** On headline20 only; not on headline17–19 or master. No matching Shopify/ruby issue, ruby/ruby PR or
 bugs.ruby-lang.org report (searched: zjit singleton/prepend/stub/mocha, "singleton instances"). Nearest: Shopify/ruby
 #1120 "Figure out what to do with no singleton assumptions" (open, no detail), ruby/ruby #19669 (closed).
+
+**Independent check (2026-12-21, coordinator).** Reproduced on separate builds; also fails with default `--zjit` when the
+module is on the object before warm-up. Cause and a two-line probe in [validation-2026-12-21](validation-2026-12-21/README.md).

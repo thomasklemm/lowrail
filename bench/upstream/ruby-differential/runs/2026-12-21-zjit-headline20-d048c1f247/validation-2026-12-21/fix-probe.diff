@@ -1,0 +1,14 @@
+diff --git a/zjit.c b/zjit.c
+index f6d2537..3e9070a 100644
+--- a/zjit.c
++++ b/zjit.c
+@@ -758,7 +758,8 @@ zjit_record_mid_i(ID id, VALUE val, void *data)
+ void
+ rb_zjit_record_singleton_override(VALUE klass, ID mid)
+ {
+-    if (!RB_TYPE_P(klass, T_CLASS) || !FL_TEST(klass, FL_SINGLETON)) return;
++    if (RB_TYPE_P(klass, T_ICLASS)) klass = RCLASS_INCLUDER(klass);
++    if (!klass || !RB_TYPE_P(klass, T_CLASS) || !FL_TEST(klass, FL_SINGLETON)) return;
+     VALUE attached = RCLASS_ATTACHED_OBJECT(klass);
+     if (RB_TYPE_P(attached, T_CLASS) || RB_TYPE_P(attached, T_MODULE)) return;
+     if (!zjit_singleton_overridden_mids) {

@@ -1,0 +1,64 @@
+== good: ruby 4.1.0dev (2026-12-19T04:41:30Z HEAD c4d19e8345) +PRISM [x86_64-linux]
+singleton_prepend_stub.rb  interp                           ok
+singleton_prepend_stub.rb  --zjit                           ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=1   ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=2   ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=5   ok
+extend_define.rb           interp                           :stub
+extend_define.rb           --zjit                           :stub
+extend_define.rb           --zjit --zjit-call-threshold=1   :stub
+extend_define.rb           --zjit --zjit-call-threshold=2   :stub
+extend_define.rb           --zjit --zjit-call-threshold=5   :stub
+variants.rb                interp                           ok
+variants.rb                --zjit                           ok
+variants.rb                --zjit --zjit-call-threshold=1   ok
+variants.rb                --zjit --zjit-call-threshold=2   ok
+variants.rb                --zjit --zjit-call-threshold=5   ok
+== bad: ruby 4.1.0dev (2026-12-19T04:41:30Z HEAD e93c3a1fe4) +PRISM [x86_64-linux]
+singleton_prepend_stub.rb  interp                           ok
+singleton_prepend_stub.rb  --zjit                           ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=1   got :real (RuntimeError)
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=2   ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=5   ok
+extend_define.rb           interp                           :stub
+extend_define.rb           --zjit                           :real
+extend_define.rb           --zjit --zjit-call-threshold=1   :real
+extend_define.rb           --zjit --zjit-call-threshold=2   :real
+extend_define.rb           --zjit --zjit-call-threshold=5   :real
+variants.rb                interp                           ok
+variants.rb                --zjit                           wrong: prepend_before_warmup, extend_then_define
+variants.rb                --zjit --zjit-call-threshold=1   wrong: prepend_before_warmup, extend_then_define
+variants.rb                --zjit --zjit-call-threshold=2   wrong: prepend_before_warmup, extend_then_define
+variants.rb                --zjit --zjit-call-threshold=5   wrong: prepend_before_warmup, extend_then_define
+== head: ruby 4.1.0dev (2026-12-19T04:41:31Z HEAD d048c1f247) +PRISM [x86_64-linux]
+singleton_prepend_stub.rb  interp                           ok
+singleton_prepend_stub.rb  --zjit                           ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=1   got :real (RuntimeError)
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=2   ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=5   ok
+extend_define.rb           interp                           :stub
+extend_define.rb           --zjit                           :real
+extend_define.rb           --zjit --zjit-call-threshold=1   :real
+extend_define.rb           --zjit --zjit-call-threshold=2   :real
+extend_define.rb           --zjit --zjit-call-threshold=5   :real
+variants.rb                interp                           ok
+variants.rb                --zjit                           wrong: prepend_before_warmup, extend_then_define
+variants.rb                --zjit --zjit-call-threshold=1   wrong: prepend_before_warmup, extend_then_define
+variants.rb                --zjit --zjit-call-threshold=2   wrong: prepend_before_warmup, extend_then_define
+variants.rb                --zjit --zjit-call-threshold=5   wrong: prepend_before_warmup, extend_then_define
+== fix: ruby 4.1.0dev (2026-12-19T04:41:30Z HEAD e93c3a1fe4) +PRISM [x86_64-linux]
+singleton_prepend_stub.rb  interp                           ok
+singleton_prepend_stub.rb  --zjit                           ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=1   ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=2   ok
+singleton_prepend_stub.rb  --zjit --zjit-call-threshold=5   ok
+extend_define.rb           interp                           :stub
+extend_define.rb           --zjit                           :stub
+extend_define.rb           --zjit --zjit-call-threshold=1   :stub
+extend_define.rb           --zjit --zjit-call-threshold=2   :stub
+extend_define.rb           --zjit --zjit-call-threshold=5   :stub
+variants.rb                interp                           ok
+variants.rb                --zjit                           ok
+variants.rb                --zjit --zjit-call-threshold=1   ok
+variants.rb                --zjit --zjit-call-threshold=2   ok
+variants.rb                --zjit --zjit-call-threshold=5   ok
