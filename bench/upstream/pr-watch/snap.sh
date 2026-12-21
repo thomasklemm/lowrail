@@ -4,8 +4,10 @@ set -u; out=$1; tmp=$(mktemp -d)
 W=${PRW:-$(cd "$(dirname "$0")" && pwd)}  # watch dir (state.json, watch.txt, issues.txt, exclude*.txt); PRW overrides
 q() { gh api "search/issues?q=author:thomasklemm+is:pr+$1&per_page=100" --jq '.items[] | .html_url' ; }
 # updated:, not closed: the search index can lag on closed_at (missed rails#59808, closed 11-14 23:54)
-{ q "is:open"; q "is:closed+updated:>=$(date -u -d '-2 days' +%F)"; } \
-  | grep -v -e 'github.com/argos-ri/' -e 'github.com/thomasklemm/' > "$tmp/urls0"
+if ! q "is:open" > "$tmp/search" || ! q "is:closed+updated:>=$(date -u -d '-2 days' +%F)" >> "$tmp/search"; then
+  echo 'snap.sh: PR search failed; no snapshot' >&2; rm -rf "$tmp"; exit 1
+fi
+grep -v -e 'github.com/argos-ri/' -e 'github.com/thomasklemm/' "$tmp/search" > "$tmp/urls0"
 # keep PRs that were open in the last snapshot, so a close is seen even if search misses it
 jq -r 'to_entries[]|select((.key|test("^https://github.com/.*/pull/")) and .value.state=="open")|.key' $W/state.json 2>/dev/null >> "$tmp/urls0"
 grep -v "^#" $W/watch.txt >> "$tmp/urls0"
@@ -30,7 +32,7 @@ one() { url=$1
   page "repos/$repo/issues/$n/timeline?per_page=100" tl || fail timeline
   page "repos/$repo/pulls/$n/commits?per_page=100" cm || fail commits
   gh api "repos/$repo/commits/$sha/status" > "$d/st" || fail status
-  gh api "repos/$repo/commits/$sha/check-runs?per_page=100" > "$d/ck" 2>/dev/null || echo null > "$d/ck"
+  gh api "repos/$repo/commits/$sha/check-runs?per_page=100" > "$d/ck" || fail checks
   ev=$TMPD/events/${fork/\//_}.json
   [ -n "$fork" ] && [ -s "$ev" ] || { ev=$d/ev; page "repos/$fork/events?per_page=100" ev 2>/dev/null || { echo '[]' > "$ev"; incomplete=1; }; }
   gh api "repos/$repo/commits/$sha" > "$d/hc" 2>/dev/null || { echo null > "$d/hc"; incomplete=1; }
@@ -63,8 +65,8 @@ one() { url=$1
       cm:[$cm[0][]|select((.author.login // .commit.author.name)!="thomasklemm" and .commit.author.email!="github@tklemm.eu")
           |{sha:.sha[0:10],a:(.author.login // .commit.author.name),m:(.commit.message|split("\n")[0])}],
       status:($st[0]|{state, s:[.statuses[]|select(.state!="success")|{c:.context,s:.state,u:.target_url}]}),
-      checks:($ck[0]|if . == null then {} else {total:.total_count, bad:[.check_runs[]|select(.conclusion!="success" and
-        .conclusion!="skipped" and .conclusion!="neutral")|{n:.name,s:.status,c:.conclusion}]} end),
+      checks:($ck[0]|{total:.total_count, bad:[.check_runs[]|select(.conclusion!="success" and .conclusion!="skipped"
+        and .conclusion!="neutral")|{n:.name,s:.status,c:.conclusion}]}),
       waiting:{ours:$ours, pushed_estimate:$estimate, changes_requested:after($cr), newer_comment:after($other),
         uncertain:((after($cr) and $estimate > $cr) or (after($other) and $estimate > $other)), incomplete:($incomplete == 1)}}}
   ' > "$TMPD/prs/$(echo "$url" | md5sum | cut -c1-12).json" || fail jq

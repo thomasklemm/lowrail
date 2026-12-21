@@ -404,7 +404,11 @@ module PrQueue
       sentences = out.scrub.split(/\n\s*\n|\n(?=\s*(?:[-*+]|\d+[.)]|#+)\s)/).flat_map do |paragraph|
         paragraph.gsub(/\s*\n\s*/, " ").strip.split(/(?<=[.!?])\s+/)
       end
-      if (ban = sentences.find { _1.match?(AI_BAN) && !_1.match?(AI_CONDITION) }) then "#{path}: #{ban}"
+      ban = sentences.find do |s|
+        s.match?(AI_BAN) && !s.gsub(/\b(?:without exceptions?|with or without)\b/i, "").match?(AI_CONDITION) &&
+          !s.match?(/\b(?:not (?:be )?(?:reject(?:ed)?|prohibit(?:ed)?|ban(?:ned)?|forbid(?:den)?)|must be disclosed or)\b/i)
+      end
+      if ban then "#{path}: #{ban}"
       else
         sentences.grep(AI_MENTION).first(2).each { warn "#{repo} #{path} mentions AI, read it: #{_1[0, 160]}" }
         nil

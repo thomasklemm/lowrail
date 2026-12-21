@@ -29,9 +29,9 @@ done
 if ((push)); then
   [ "$($git rev-parse --show-toplevel)" = "$lowrail" ] && [ "$($git symbolic-ref -q --short HEAD)" = main ] ||
     { echo "commit: --push only pushes Lowrail's main; nothing committed" >&2; exit 1; }
-  for url in "$($git remote get-url origin)" "$($git remote get-url --push origin)"; do
+  for url in "$($git remote get-url origin)" "$($git remote get-url --push --all origin)"; do
     [[ $url =~ ^(https://([^@/]+@)?github\.com/|git@github\.com:|ssh://git@github\.com/)thomasklemm/lowrail(\.git)?/?$ ]] ||
-      { echo "commit: origin is '$(sed -E 's#//[^@/]*@#//#' <<<"$url")', not thomasklemm/lowrail; nothing committed" >&2; exit 1; }
+      { echo "commit: expected only thomasklemm/lowrail as origin; nothing committed" >&2; exit 1; }
   done
 fi
 [ "$(tail -c1 "$message" | od -An -c | tr -d ' ')" = '\n' ] || echo >> "$message"
