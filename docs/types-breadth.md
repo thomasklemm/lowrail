@@ -48,7 +48,7 @@ The [machine-readable ledger](types-coverage.json) contains both snapshots'
 coverage, ranked causes, representative unknown slots, argument shapes/families,
 effective owners, **all 329 recovered slot identities**, evidence sources,
 the two proof demotions, diagnostics and input/output SHA256s. The coarse cause
-classifier is [script/types-coverage](../script/types-coverage); it is based on
+classifier is [script/types-coverage](https://github.com/thomasklemm/lowrail/blob/6f84d58fa50c610dbd6411e5833db13f97b7b00b/script/types-coverage) (removed 2026-12-21); it is based on
 provenance, not an assertion that every unsupported AST has been diagnosed.
 Classification priority makes the rows disjoint. Bodies whose returned value
 depends on an unmodeled call are in the body row, not counted twice as missing

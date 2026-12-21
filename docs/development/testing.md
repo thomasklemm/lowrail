@@ -74,7 +74,6 @@ Minitest 6.0.6 and the same Valgrind, the six original suites produce:
 | `callback_survey_test.rb` | 1 | 10 |
 | `pass_test.rb` | 17 | 243 |
 | `profile_summary_test.rb` | 1 | 9 |
-| `rails_drift_test.rb` | 1 | 11 |
 | `request_pairs_test.rb` | 17 | 312 or 352 |
 
 The last suite's

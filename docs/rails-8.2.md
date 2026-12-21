@@ -347,7 +347,7 @@ the harness; it is not a thirteenth app execution or a runtime workaround.
 
 ## Early-warning source inventory
 
-[`script/rails-drift`](../script/rails-drift) reads two immutable Git trees
+[`script/rails-drift`](https://github.com/thomasklemm/lowrail/blob/6f84d58fa50c610dbd6411e5833db13f97b7b00b/script/rails-drift) (removed 2026-12-21) reads two immutable Git trees
 without booting either Rails or an app. All **15 registered pass families**
 have evidence pointing to the builders' manifest `sources`, method facts or
 closed inventories. A registry change refuses the script until its inventory
