@@ -1,0 +1,24 @@
+ruby 4.1.0dev (2026-12-14T05:01:23Z HEAD 8fc578a370) +PRISM [x86_64-linux]
+SELECT "posts".* FROM "posts" WHERE "posts"."published" = TRUE AND "posts"."author_id" = 1
+SELECT "posts".* FROM "posts" WHERE "posts"."author_id" = 1 AND "posts"."published" = TRUE
+e1c2a1f096675caf71ec99f096ba0a004ffee691e1fbdbd6077af69f230031a6
+ruby 4.1.0dev (2026-12-21T20:50:44Z HEAD 2038843f07) +PRISM [x86_64-linux]
+SELECT "posts".* FROM "posts" WHERE "posts"."published" = TRUE AND "posts"."author_id" = 1
+SELECT "posts".* FROM "posts" WHERE "posts"."author_id" = 1 AND "posts"."published" = TRUE
+e1c2a1f096675caf71ec99f096ba0a004ffee691e1fbdbd6077af69f230031a6
+ruby 4.1.0dev (2026-12-14T05:01:23Z HEAD 8fc578a370) +YJIT +PRISM [x86_64-linux]
+SELECT "posts".* FROM "posts" WHERE "posts"."published" = TRUE AND "posts"."author_id" = 1
+SELECT "posts".* FROM "posts" WHERE "posts"."author_id" = 1 AND "posts"."published" = TRUE
+e1c2a1f096675caf71ec99f096ba0a004ffee691e1fbdbd6077af69f230031a6
+ruby 4.1.0dev (2026-12-21T20:50:44Z HEAD 2038843f07) +YJIT +PRISM [x86_64-linux]
+SELECT "posts".* FROM "posts" WHERE "posts"."published" = TRUE AND "posts"."author_id" = 1
+SELECT "posts".* FROM "posts" WHERE "posts"."author_id" = 1 AND "posts"."published" = TRUE
+e1c2a1f096675caf71ec99f096ba0a004ffee691e1fbdbd6077af69f230031a6
+ruby 4.1.0dev (2026-12-14T05:01:23Z HEAD 8fc578a370) +ZJIT +PRISM [x86_64-linux]
+SELECT "posts".* FROM "posts" WHERE "posts"."published" = TRUE AND "posts"."author_id" = 1
+SELECT "posts".* FROM "posts" WHERE "posts"."author_id" = 1 AND "posts"."published" = TRUE
+e1c2a1f096675caf71ec99f096ba0a004ffee691e1fbdbd6077af69f230031a6
+ruby 4.1.0dev (2026-12-21T20:50:44Z HEAD 2038843f07) +ZJIT +PRISM [x86_64-linux]
+SELECT "posts".* FROM "posts" WHERE "posts"."published" = TRUE AND "posts"."author_id" = 1
+SELECT "posts".* FROM "posts" WHERE "posts"."author_id" = 1 AND "posts"."published" = TRUE
+e1c2a1f096675caf71ec99f096ba0a004ffee691e1fbdbd6077af69f230031a6

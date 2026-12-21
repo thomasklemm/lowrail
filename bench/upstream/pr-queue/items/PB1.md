@@ -15,12 +15,17 @@ depends_on: []
 stacked_on:
 alternative_of:
 impact: "Hash conditions in Active Record where. On Ruby 4.0.10 interpreter allocations in expand_from_hash drop from 6 to 4 objects for one key and 10 to 7 for two. Instructions and timing in the record cover the prior variant only."
-evidence: [bench/upstream/pb1/recheck, bench/upstream/pb1/2026-12-21]
+evidence: [bench/upstream/pb1/ruby, bench/upstream/pb1/recheck, bench/upstream/pb1/2026-12-21]
 rank:
 risky: false
 pr: 60807
-state: ready
-note: "Opened outside the queue through b4d3042. The coordinator chose to drop the trailing nil because Hash and HashWithIndifferentAccess ignore the block result. The synthetic each in iterator.rb can drop author_id and is deliberately unsupported. See recheck for the amended allocation control, 89 matching cases on each stock hash across three engines and both adapter suites. The same Opus reviewer confirmed the delta."
+state: closed
+note: >-
+  Closed by rafaelfranca on 2026-12-21 at 21:19 UTC, superseded by https://github.com/ruby/ruby/pull/21021.
+  “Every Rails-side variant we tried either changes behavior (for example, it skips an overridden `flat_map` on a `HashWithIndifferentAccess` subclass, which changes predicate order) or adds a fair amount of code, so I'd rather fix this in Ruby”
+  (https://github.com/rails/rails/pull/60807#issuecomment-7926917569).
+  Our differential covered stock hashes and an overridden `each`, but never a subclass overriding `flat_map`.
+  The helper called `each` directly and bypassed that override.
 ownership: {date: 2026-12-21, checked: ["open PRs naming expand_from_hash that change activerecord/lib/active_record/relation/predicate_builder.rb"], hits: []}
 passes:
   - {reviewer: thermos, head: "345cb510db3b0f9b754cb3be1c100033c9ae41ce", date: 2026-12-21, verdict: approve, open: "verified 18 differential cases for Array.try_convert vs flat_map_i, BasicObject, to_ary, through_reflection?, and all expand_from_hash branches"}

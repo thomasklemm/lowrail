@@ -557,6 +557,8 @@ Every orb runs this against its candidate with a differential harness before rev
    `method_missing`/`respond_to_missing?`; `instance_of?` doesn't exclude them.
 2. Subclasses of Hash, Array and String with their own `to_a`, `each`, `map`, `merge`, `[]=`, `include?`, `gsub!`;
    `Arel::Nodes::SqlLiteral` is such a String, with Arel's own `count`.
+   Override the method being replaced, too. For example, a `HashWithIndifferentAccess` subclass can reverse
+   predicate order in `flat_map` while inheriting `each` unchanged.
 3. Implicit conversions (`to_ary`, `to_a`, `to_s`, `to_hash`), public and private, with call counts.
 4. Every call the change adds on a user-supplied object (even `equal?`, `force_encoding`) and every call base made that
    it skips (e.g. a `gsub!` that raises on a frozen String).
