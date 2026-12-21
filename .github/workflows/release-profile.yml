@@ -5,7 +5,14 @@ on:
     tags: ["lowrail-profile-v*"]
 
 jobs:
+  # The full support matrix on the tagged commit; no gem goes out unless every required job passed.
+  matrix:
+    uses: ./.github/workflows/profile.yml
+    with:
+      full: true
+
   push:
+    needs: matrix
     runs-on: ubuntu-latest
     environment: release
     permissions:

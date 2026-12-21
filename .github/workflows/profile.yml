@@ -1,0 +1,116 @@
+name: Profile
+
+# lowrail-profile's support matrix: its tests with Rails installed, so none of them skip, and the built gem.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - .github/workflows/profile.yml
+      # Every repository file the profile tests open (traced with strace).
+      - gem/exe/lowrail-profile
+      - gem/ext/lowrail_profile/**
+      - gem/data/**
+      - gem/lowrail-profile.gemspec
+      - gem/lowrail.gemspec
+      - gem/README-profile.md
+      - gem/LICENSE
+      - gem/lib/lowrail.rb
+      - gem/lib/lowrail/profile*.rb
+      - gem/lib/lowrail/workloads.rb
+      - gem/lib/lowrail/load_hooks.rb
+      - gem/lib/lowrail/loaded_constant.rb
+      - gem/lib/lowrail/passes.rb
+      - gem/lib/lowrail/ar_guard.rb
+      - gem/test/test_helper.rb
+      - gem/test/profile_*.rb
+      - gem/test/workloads_test.rb
+      - gem/test/load_hooks_test.rb
+      - bench/upstream/rails_main_census_4.rb
+      - bench/upstream/census/app_workloads.rb
+      - bench/upstream/profile_release/census-field-test/apps/react-starter-kit/reports.tar.xz
+  pull_request:
+    paths: *paths
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      full: { type: boolean, default: true, description: "Every Ruby, Rails and OS" }
+  # release-profile.yml runs the full matrix before it pushes a gem.
+  workflow_call:
+    inputs:
+      full: { type: boolean, default: true }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  profile:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    continue-on-error: ${{ matrix.ruby == 'head' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # A push or pull request runs the oldest and newest Ruby and Rails, one in between and macOS; the full
+        # matrix (every Ruby x Rails, both macOS ends, Ruby head) runs weekly, on demand and before every release.
+        # NEWOBJ is an internal event: a future Ruby may change when it fires, so head stays in the full matrix.
+        include: >-
+          ${{ fromJSON((github.event_name == 'schedule' || inputs.full) && '[
+          {"os":"ubuntu-24.04","ruby":"3.3","rails":"7.2.4"},{"os":"ubuntu-24.04","ruby":"3.3","rails":"8.0.5.2"},
+          {"os":"ubuntu-24.04","ruby":"3.3","rails":"8.1.4.1"},{"os":"ubuntu-24.04","ruby":"3.4","rails":"7.2.4"},
+          {"os":"ubuntu-24.04","ruby":"3.4","rails":"8.0.5.2"},{"os":"ubuntu-24.04","ruby":"3.4","rails":"8.1.4.1"},
+          {"os":"ubuntu-24.04","ruby":"4.0","rails":"7.2.4"},{"os":"ubuntu-24.04","ruby":"4.0","rails":"8.0.5.2"},
+          {"os":"ubuntu-24.04","ruby":"4.0","rails":"8.1.4.1"},{"os":"macos-latest","ruby":"3.3","rails":"7.2.4"},
+          {"os":"macos-latest","ruby":"4.0","rails":"8.1.4.1"},{"os":"ubuntu-24.04","ruby":"head","rails":"8.1.4.1"}]' || '[
+          {"os":"ubuntu-24.04","ruby":"3.3","rails":"7.2.4"},{"os":"ubuntu-24.04","ruby":"3.4","rails":"8.0.5.2"},
+          {"os":"ubuntu-24.04","ruby":"4.0","rails":"8.1.4.1"},{"os":"macos-latest","ruby":"4.0","rails":"8.1.4.1"}]') }}
+    name: profile (${{ matrix.os }}, Ruby ${{ matrix.ruby }}, Rails ${{ matrix.rails }})
+    env:
+      LOWRAIL_RAILS: ${{ matrix.rails }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The tests read gem/ and three census files, not the measurement data in bench/ and docs/.
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /gem/
+            /bench/upstream/rails_main_census_4.rb
+            /bench/upstream/census/app_workloads.rb
+            /bench/upstream/profile_release/census-field-test/apps/react-starter-kit/reports.tar.xz
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler: none
+      - name: Gem home
+        id: gems
+        run: |
+          echo "GEM_HOME=$HOME/gems" >> "$GITHUB_ENV"
+          echo "$HOME/gems/bin" >> "$GITHUB_PATH"
+          echo "ruby=$(ruby -e 'print RUBY_PLATFORM, "-", RUBY_REVISION')" >> "$GITHUB_OUTPUT"
+      # Keyed on the exact Ruby revision: native extensions are only reused with the build they were compiled for.
+      - uses: actions/cache@v6
+        with:
+          path: ~/gems
+          key: profile-gems-${{ matrix.os }}-${{ steps.gems.outputs.ruby }}-rails-${{ matrix.rails }}
+      - name: Gems
+        run: gem install --no-document --conservative rails -v "$LOWRAIL_RAILS" && gem install --no-document --conservative sqlite3 bcrypt minitest:5.27.0 rspec-core
+      - name: Profile tests
+        working-directory: gem
+        # One process per file, longest first; every file must pass with nothing skipped.
+        run: |
+          mkdir -p ../profile-logs
+          printf '%s\n' profile_cli_test.rb profile_record_test.rb profile_test.rb profile_env_test.rb profile_compare_test.rb \
+            profile_package_test.rb load_hooks_test.rb workloads_test.rb profile_report_test.rb |
+            xargs -P "$(getconf _NPROCESSORS_ONLN)" -I{} sh -c 'ruby -Ilib -Itest test/{} --verbose --seed=1729 > ../profile-logs/{}.log 2>&1'
+          status=0
+          for log in ../profile-logs/*.log; do
+            echo "::group::$(basename "$log" .log)"; cat "$log"; echo "::endgroup::"
+            grep -Eq '^[0-9]+ runs, [0-9]+ assertions, 0 failures, 0 errors, 0 skips$' "$log" || { echo "::error::$(basename "$log" .log) failed or skipped"; status=1; }
+          done
+          ls ../profile-logs/*.log | wc -l | grep -qx ' *9' || { echo "::error::a test file did not run"; status=1; }
+          exit $status

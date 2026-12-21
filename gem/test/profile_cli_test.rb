@@ -138,8 +138,8 @@ class ProfileCliTest < Minitest::Test
   def test_timeout_stops_a_hung_run_and_its_processes
     realpath_tmpdir do |dir|
       # Its own group, killed at the deadline: Open3 waits for the process even after a Timeout.
-      bounded = lambda do |*args, env: {}|
-        out, err = File.join(dir, "bounded.out"), File.join(dir, "bounded.err")
+      bounded = lambda do |name, *args, env: {}|
+        out, err = File.join(dir, "#{name}.stdout"), File.join(dir, "#{name}.stderr")
         pid = Process.spawn(profile_env(dir).merge(env), RUBY, PROFILE, *args, chdir: dir, out: out, err: err, pgroup: true)
         waiter = Process.detach(pid)
         unless waiter.join(60)
@@ -163,19 +163,20 @@ class ProfileCliTest < Minitest::Test
         sleep 120
       RUBY
       nested = 'spawn(RbConfig.ruby, "-e", %q(trap(:TERM) { spawn(RbConfig.ruby, "nested.rb"); exit }; sleep), pgroup: true)'
-      { "leader-ignores" => ['trap("TERM") {}', grandchild], "leader-exits" => ["", grandchild], "own-group" => ["", grandchild],
-        "late-child" => ["", driver], "nested-group" => ["", nested] }.each do |name, (leader, child)|
-        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      # Also builds the counter, so the runs below don't build it at once.
+      _, err, status = bounded.("quick", "--timeout", "30", "--out", "quick", "--", RUBY, "-e", "exit 3")
+      assert_equal 3, status.exitstatus, err
+      assert_equal [[3, 3], []], JSON.parse(File.read(File.join(dir, "quick/capture.json"))).values_at("exit", "timed_out")
+
+      # Each case waits out the real grace, so they run at once; they share no files. 3 s lets every child start under load.
+      hung = { "leader-ignores" => ['trap("TERM") {}', grandchild], "leader-exits" => ["", grandchild], "own-group" => ["", grandchild],
+        "late-child" => ["", driver], "nested-group" => ["", nested] }.to_h do |name, (leader, child)|
         env = { "CASE" => name }.merge(name == "own-group" ? { "GROUP" => "1" } : {})
-        _, err, status = bounded.("--timeout", "1", "--out", name, "--", RUBY, "-e", "#{leader}; #{child}; sleep", env: env)
-        took = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
-        assert_equal 124, status.exitstatus, "#{name}: #{err}"
-        assert_match(/run 1 took longer than --timeout 1.0s; stopping it/, err)
-        refute_match(/run 2 of 2/, err)
-        assert_includes 11..30, took.floor, name
-        assert_equal [[124], [1]], JSON.parse(File.read(File.join(dir, name, "capture.json"))).values_at("exit", "timed_out")
-        sleep 0.2
-        assert dead.(name), "#{name}: a process that ignores TERM still runs"
+        [name, Thread.new do
+          started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          result = bounded.(name, "--timeout", "3", "--out", name, "--", RUBY, "-e", "#{leader}; #{child}; sleep", env: env)
+          [*result, Process.clock_gettime(Process::CLOCK_MONOTONIC) - started]
+        end]
       end
 
       # Run 1 fails and run 2 hangs, or run 1 hangs after a request: 124 either way, and the report says which.
@@ -185,21 +186,30 @@ class ProfileCliTest < Minitest::Test
         Rails.application.call(Rack::MockRequest.env_for("http://localhost/widgets"))
         File.basename(ENV.fetch("LOWRAIL_PROFILE")) == ENV.fetch("HANG") ? sleep : exit(1)
       RUBY
-      if LowrailTest.rails_installed?
-        { "run2" => [[1, 124], [2]], "run1" => [[124], [1]] }.each do |hang, (exits, stopped)|
-          out, err, status = bounded.("--timeout", "5", "--out", "late-#{hang}", "--", RUBY, "late.rb", env: { "HANG" => hang })
-          assert_equal 124, status.exitstatus, "#{hang}: #{err}"
-          assert_equal [exits, stopped], JSON.parse(File.read(File.join(dir, "late-#{hang}/capture.json"))).values_at("exit", "timed_out")
-          notice = "**Incomplete: run #{stopped[0]} timed out after 5.0 s (--timeout) and was stopped"
-          assert_includes out, notice, "#{hang}: report on the terminal"
-          assert_includes File.read(File.join(dir, "late-#{hang}/report.md")).lines[2], notice, "#{hang}: at the top of report.md"
-          assert_equal stopped, JSON.parse(File.read(File.join(dir, "late-#{hang}/report.json")))["meta"]["timed_out"]
-        end
+      late = LowrailTest.rails_installed? ? { "run2" => [[1, 124], [2]], "run1" => [[124], [1]] } : {}
+      late_runs = late.to_h do |hang, _|
+        [hang, Thread.new { bounded.("late-#{hang}", "--timeout", "5", "--out", "late-#{hang}", "--", RUBY, "late.rb", env: { "HANG" => hang }) }]
       end
 
-      _, err, status = bounded.("--timeout", "30", "--out", "quick", "--", RUBY, "-e", "exit 3")
-      assert_equal 3, status.exitstatus, err
-      assert_equal [[3, 3], []], JSON.parse(File.read(File.join(dir, "quick/capture.json"))).values_at("exit", "timed_out")
+      hung.each do |name, thread|
+        _, err, status, took = thread.value
+        assert_equal 124, status.exitstatus, "#{name}: #{err}"
+        assert_match(/run 1 took longer than --timeout 3.0s; stopping it/, err)
+        refute_match(/run 2 of 2/, err)
+        assert_includes 11..30, took.floor, name
+        assert_equal [[124], [1]], JSON.parse(File.read(File.join(dir, name, "capture.json"))).values_at("exit", "timed_out")
+        sleep 0.2
+        assert dead.(name), "#{name}: a process that ignores TERM still runs"
+      end
+      late.each do |hang, (exits, stopped)|
+        out, err, status = late_runs.fetch(hang).value
+        assert_equal 124, status.exitstatus, "#{hang}: #{err}"
+        assert_equal [exits, stopped], JSON.parse(File.read(File.join(dir, "late-#{hang}/capture.json"))).values_at("exit", "timed_out")
+        notice = "**Incomplete: run #{stopped[0]} timed out after 5.0 s (--timeout) and was stopped"
+        assert_includes out, notice, "#{hang}: report on the terminal"
+        assert_includes File.read(File.join(dir, "late-#{hang}/report.md")).lines[2], notice, "#{hang}: at the top of report.md"
+        assert_equal stopped, JSON.parse(File.read(File.join(dir, "late-#{hang}/report.json")))["meta"]["timed_out"]
+      end
 
       { "INT" => 130, "HUP" => 129, "QUIT" => 131 }.each do |signal, code|
         waits = "trap(#{signal.inspect}) { File.write(\"got\", #{signal.inspect}); exit #{code} }; File.write(\"ready\", \"\"); sleep"
