@@ -124,3 +124,6 @@ reported an out-of-memory compilation error (the harness omits zero counters).
 include the extra master `controls` pair. Pass `"$out"/controls{,2}/rubygems-interpreter.json` and
 `"$out"/controls{,2}/rubygems-yjit.json` separately to the ranker. The archive replaces the checkout root
 with `LOWRAIL` and omits process logs.
+
+Opus 5.5 approved `ab37a70fcc0ea8d85faabe49170a16f45ed189d6` after checking the published archive and
+the master attribution caveat. The review covered the workloads, rankings and drop decisions. No Rails diff.
