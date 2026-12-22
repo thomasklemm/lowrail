@@ -120,6 +120,7 @@ Ours, open (watch CI, comments, state):
   T-01a2179d-be22-73a3-8fe1-b196f9746e8c applies dblock's nits and replies; its head change is expected),
   hashie/hashie#660 and #661 (merged 2026-11-27 21:35 and 21:34 UTC, removed; the Amp GitHub App can't access hashie, so gh polling is the only signal; also watch any further hashie PR that the hashie thread T-01a21e85-395a-745d-91c1-87edf5e6c7a1 opens for dblock's candidates and add it to `watch.txt`; report new replies by dblock in the #659 comment thread, including answers to our reply issuecomment-7227673119, posted 2026-11-27 20:36 UTC), coorasse/cancancan#941, sferik/duel-ruby#9, rmosolgo/graphql-ruby#5908,
   rails/importmap-rails#336, plus every other open PR of ours
+- ruby/error_highlight#90 (EH1, head 9ce0864c13, opened 2026-12-22 16:11 UTC; urgent, Ruby 4.1.0 ships 2026-12-25): report comments, reviews, CI results and merge immediately in the run. CI waiting for maintainer approval (action_required) is not a failure. After a merge, check whether the commit was taken into ruby/ruby under lib/error_highlight. Post nothing.
   the search finds.
 
 Closed, watched only for replies by others after our last comment: rails/rails #60016 (L6), #60017 (TSP1), #60005
