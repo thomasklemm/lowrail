@@ -1,0 +1,17 @@
+== old
+| 1 | empty@0s, disabled@0s, off_a@27s, off_b@27s, missing@57s, app_fix@57s, default@86s | +0.004% | -0.013% | -0.051% | -0.053% | 2358.04 | 2358.62 | 2351.60 |
+| 2 | disabled@0s, empty@0s, app_fix@31s, missing@32s, default@60s, off_b@62s, off_a@89s | -0.009% | -0.021% | -0.006% | +0.001% | 2358.24 | 2358.48 | 2351.76 |
+| 3 | app_fix@0s, off_b@0s, default@26s, off_a@26s, empty@52s, missing@53s, disabled@78s | -0.039% | -0.006% | -0.041% | -0.021% | 2358.52 | 2357.90 | 2352.00 |
+| 4 | off_a@0s, off_b@0s, disabled@25s, missing@26s, app_fix@51s, default@51s, empty@78s | -0.005% | +0.027% | -0.059% | -0.061% | 2358.14 | 2358.04 | 2351.62 |
+| 5 | missing@0s, disabled@0s, off_b@26s, app_fix@27s, default@53s, empty@55s, off_a@80s | -0.032% | +0.007% | -0.081% | -0.028% | 2358.08 | 2357.56 | 2351.58 |
+| 6 | empty@0s, disabled@0s, off_a@25s, off_b@25s, missing@50s, default@50s, app_fix@75s | +0.005% | +0.017% | -0.029% | -0.024% | 2357.92 | 2357.88 | 2352.12 |
+raw off_a total per round: [9083006, 9083279, 9084203, 9083065, 9084210, 9081794]
+== new
+| 1 | off_a@0s, off_b@0s, app_fix@26s | +0.067% | +0.008% | +0.040% | -0.007% | 2357.10 | 2358.58 | 2352.20 |
+| 2 | off_a@0s, app_fix@0s, off_b@26s | +0.064% | +0.077% | +0.057% | +0.052% | 2357.66 | 2358.96 | 2352.28 |
+| 3 | off_b@0s, app_fix@0s, off_a@29s | -0.005% | -0.000% | +0.032% | +0.040% | 2357.84 | 2357.74 | 2352.06 |
+| 4 | app_fix@0s, off_b@0s, off_a@27s | +0.052% | +0.050% | +0.013% | +0.036% | 2358.22 | 2358.02 | 2351.40 |
+| 5 | app_fix@0s, off_a@0s, off_b@24s | +0.000% | -0.007% | -0.046% | -0.060% | 2357.86 | 2358.50 | 2352.32 |
+| 6 | off_b@0s, off_a@0s, app_fix@28s | -0.058% | -0.061% | -0.074% | -0.082% | 2358.30 | 2357.96 | 2352.26 |
+orders declared: [["off_a", "off_b", "app_fix"], ["off_a", "app_fix", "off_b"], ["off_b", "app_fix", "off_a"], ["app_fix", "off_b", "off_a"], ["app_fix", "off_a", "off_b"], ["off_b", "off_a", "app_fix"]]
+raw off_a total per round: [9077969, 9076520, 9079425, 9078865, 9082424, 9086780]

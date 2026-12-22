@@ -1,0 +1,5 @@
+aa pass true (tol 0.5%), heap_matched true, jit ["interpreter"]
+off_a	total 9083915 (0% [0, 0])	no_gc 9083969 (0% [0, 0])	objects 2358.36 (0%)
+off_b	total 9082365 (-0.003% [-0.075, 0.033])	no_gc 9081808 (-0.028% [-0.047, 0.011])	objects 2358.0200000000004 (-0.005%)
+app_fix	total 9079984 (-0.057% [-0.077, 0.076])	no_gc 9078671 (-0.065% [-0.102, 0.054])	objects 2352.56 (-0.237%)
+gc per request off_a/app_fix: 0.0/0.0

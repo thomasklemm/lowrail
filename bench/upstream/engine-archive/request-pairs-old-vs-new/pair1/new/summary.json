@@ -1,0 +1,448 @@
+{
+  "layers": {
+    "app_fix": {
+      "instructions_total": {
+        "value": {
+          "median": 9079177.67,
+          "ci95": [
+            9077094.33,
+            9080286.370000001
+          ]
+        },
+        "delta_pct": {
+          "median": -0.06498315893072037,
+          "ci95": [
+            -0.09558555604001207,
+            -0.021178744387662096
+          ]
+        }
+      },
+      "instructions_no_gc": {
+        "value": {
+          "median": 9079677.15,
+          "ci95": [
+            9077872.67,
+            9080681.260000002
+          ]
+        },
+        "delta_pct": {
+          "median": -0.04197851380204898,
+          "ci95": [
+            -0.09241739290492545,
+            -0.015765299877806838
+          ]
+        }
+      },
+      "allocations": {
+        "value": {
+          "median": 2352.0,
+          "ci95": [
+            2351.33,
+            2352.77
+          ]
+        },
+        "delta_pct": {
+          "median": -0.26376745511849653,
+          "ci95": [
+            -0.3094877905385651,
+            -0.22899191572217092
+          ]
+        }
+      }
+    },
+    "off_a": {
+      "instructions_total": {
+        "value": {
+          "median": 9084293.83,
+          "ci95": [
+            9082210.030000001,
+            9086566.85
+          ]
+        },
+        "delta_pct": {
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "instructions_no_gc": {
+        "value": {
+          "median": 9084002.870000001,
+          "ci95": [
+            9081597.379999999,
+            9086273.690000001
+          ]
+        },
+        "delta_pct": {
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "allocations": {
+        "value": {
+          "median": 2358.3999999999996,
+          "ci95": [
+            2357.89,
+            2358.73
+          ]
+        },
+        "delta_pct": {
+          "median": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "off_b": {
+      "instructions_total": {
+        "value": {
+          "median": 9081995.86,
+          "ci95": [
+            9080167.879999999,
+            9084921.370000001
+          ]
+        },
+        "delta_pct": {
+          "median": -0.01810892303167888,
+          "ci95": [
+            -0.03271182478533641,
+            -0.015068424390174417
+          ]
+        }
+      },
+      "instructions_no_gc": {
+        "value": {
+          "median": 9081594.22,
+          "ci95": [
+            9081372.73,
+            9082993.52
+          ]
+        },
+        "delta_pct": {
+          "median": -0.020615074700347513,
+          "ci95": [
+            -0.043761371828571205,
+            -0.00070942872841262
+          ]
+        }
+      },
+      "allocations": {
+        "value": {
+          "median": 2358.27,
+          "ci95": [
+            2357.7,
+            2358.98
+          ]
+        },
+        "delta_pct": {
+          "median": -0.002544126509845812,
+          "ci95": [
+            -0.029679004111105023,
+            0.029261796362323178
+          ]
+        }
+      }
+    }
+  },
+  "aa": {
+    "pass": false,
+    "metrics": {
+      "instructions_total": false,
+      "instructions_no_gc": false
+    },
+    "tolerance_pct": 0.5,
+    "zero_containment": true
+  },
+  "gc": {
+    "off_a": {
+      "minor_gc_per_request": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "major_gc_per_request": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "gc_per_1k_allocations": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "off_b": {
+      "minor_gc_per_request": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "major_gc_per_request": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "gc_per_1k_allocations": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "app_fix": {
+      "minor_gc_per_request": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "major_gc_per_request": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "gc_per_1k_allocations": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "heap_capacity": {
+    "0": {
+      "min": 1000441,
+      "max": 1000446,
+      "page_target": 611,
+      "pages_matched": true,
+      "matched": true
+    },
+    "1": {
+      "min": 250430,
+      "max": 250439,
+      "page_target": 306,
+      "pages_matched": true,
+      "matched": true
+    },
+    "2": {
+      "min": 100564,
+      "max": 100569,
+      "page_target": 246,
+      "pages_matched": true,
+      "matched": true
+    },
+    "3": {
+      "min": 20169,
+      "max": 20177,
+      "page_target": 99,
+      "pages_matched": true,
+      "matched": true
+    },
+    "4": {
+      "min": 10174,
+      "max": 10181,
+      "page_target": 100,
+      "pages_matched": true,
+      "matched": true
+    }
+  },
+  "heap_matched": true,
+  "jit": {
+    "requested_jit": "interpreter",
+    "diagnostic_only": false,
+    "requested_yjit": false,
+    "actual_yjit": [
+      false
+    ],
+    "actual_jit": [
+      "interpreter"
+    ],
+    "pass": true,
+    "workers": {
+      "0-app_fix": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "0-off_a": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "0-off_b": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "1-off_a": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "1-app_fix": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "1-off_b": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "2-app_fix": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "2-off_a": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "2-off_b": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "3-off_b": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "3-app_fix": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "3-off_a": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "4-app_fix": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "4-off_b": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "4-off_a": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "5-off_b": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "5-off_a": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      },
+      "5-app_fix": {
+        "actual_jit": "interpreter",
+        "actual_yjit": false,
+        "missing_counters": [],
+        "mode_matched": true,
+        "warmup_stable": true,
+        "windows_stable": true,
+        "pass": true
+      }
+    }
+  }
+}

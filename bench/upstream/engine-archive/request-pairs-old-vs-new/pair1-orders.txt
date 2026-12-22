@@ -1,0 +1,14 @@
+== old seed 41231 row-keys ["disabled", "empty", "off_a", "off_b", "missing", "app_fix", "default"]
+round 1 order empty,disabled,off_a,off_b,missing,app_fix,default           off_a@3 off_b@4 app_fix@6  off_b +0.036% (no_gc +0.009%) app_fix +0.166%
+round 2 order disabled,empty,app_fix,missing,default,off_b,off_a           off_a@7 off_b@6 app_fix@3  off_b +0.031% (no_gc +0.014%) app_fix -0.015%
+round 3 order app_fix,off_b,default,off_a,empty,missing,disabled           off_a@4 off_b@2 app_fix@1  off_b +0.000% (no_gc -0.012%) app_fix -0.046%
+round 4 order off_a,off_b,disabled,missing,app_fix,default,empty           off_a@1 off_b@2 app_fix@5  off_b -0.006% (no_gc -0.044%) app_fix -0.075%
+round 5 order missing,disabled,off_b,app_fix,default,empty,off_a           off_a@7 off_b@3 app_fix@4  off_b -0.050% (no_gc -0.044%) app_fix -0.067%
+round 6 order empty,disabled,off_a,off_b,missing,default,app_fix           off_a@3 off_b@4 app_fix@7  off_b -0.101% (no_gc -0.050%) app_fix -0.079%
+== new seed 41231 row-keys ["app_fix", "off_a", "off_b"]
+round 1 order off_a,app_fix,off_b                                          off_a@1 off_b@3 app_fix@2  off_b -0.015% (no_gc -0.002%) app_fix -0.074%
+round 2 order app_fix,off_a,off_b                                          off_a@2 off_b@3 app_fix@1  off_b -0.030% (no_gc -0.017%) app_fix -0.039%
+round 3 order app_fix,off_a,off_b                                          off_a@2 off_b@3 app_fix@1  off_b -0.017% (no_gc -0.048%) app_fix -0.106%
+round 4 order app_fix,off_b,off_a                                          off_a@3 off_b@2 app_fix@1  off_b -0.036% (no_gc -0.025%) app_fix -0.056%
+round 5 order app_fix,off_b,off_a                                          off_a@3 off_b@2 app_fix@1  off_b -0.019% (no_gc -0.040%) app_fix -0.085%
+round 6 order off_a,off_b,app_fix                                          off_a@1 off_b@2 app_fix@3  off_b -0.015% (no_gc +0.000%) app_fix -0.004%
