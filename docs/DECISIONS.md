@@ -20,11 +20,13 @@ These hold above everything below.
   that specific comment** ([details](#no-comments-on-others-prs-without-thomass-approval-thomas-2026-11-04)). Orbs
   draft at most and ask the coordinator, who asks Thomas.
 * **Upstream posts need Thomas** (2026-11-18, 2026-11-25): posting, opening and pushing to open PRs need his approval
-  unless he has approved that action. Standing approvals are stated where they apply: answers that were asked for,
-  focused reviewed replies on ruby/ruby, drafts in repos with room, CHANGELOG-only rebases. rails/rails opening:
+  unless he has approved that action. Standing approvals are stated where they apply: answers that were asked for
+  (not on ruby/ruby), drafts in repos with room, CHANGELOG-only rebases. rails/rails opening:
   [Submission queue](#submission-queue-2026-11-03).
 * **Thomas sees before posting:** replies that push back on a maintainer or answer "is this worth it" (drafted and
   checked once for facts and tone), and reply drafts to a maintainer's review comments (2026-11-18).
+* **Only Thomas writes on ruby/ruby** (Thomas, 2026-12-22): comments, review replies and answers to questions are his,
+  in his own words. Threads and the coordinator give him facts and links, no reply text, and post nothing there.
 * **New issues** need his OK. **ruby/ruby PRs** open only for items he names, after he can retell the change.
 * **Only Thomas marks a draft ready**; neither the coordinator nor W1 runs `script/pr-queue ready`. Exception:
   Shopify/rubydex (below).
@@ -276,8 +278,8 @@ column, row, link and sentence: would the reader miss it? If not, drop it. Bodie
 Evidence per rule: [pr-retrospective](upstream/pr-retrospective.md).
 
 * **Thomas owns the ruby/ruby review conversation:** no LLM attribution, only work he can explain in every detail. He
-  answers reviews or approves every answer; since 2026-11-04 the coordinator may post focused, reviewed replies and
-  body updates on ruby/ruby and tells him afterwards, each with an explanation he can retell.
+  writes every reply himself ([What needs Thomas](#what-needs-thomas)). Body updates need his OK, with an explanation
+  he can retell.
 * **Ask on the tracker before ZJIT design changes** (profiling, speculation, invalidation, recompile policy, new
   per-ISEQ state, new HIR instructions, or more than about 150 lines): a Shopify/ruby issue with one concrete ask and
   the data first, the PR once the team says go.
