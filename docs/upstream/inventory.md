@@ -1,8 +1,8 @@
-# Upstream inventory · 2026-12-21
+# Upstream inventory · 2026-12-22
 
-**49 open PRs, no merge conflicts. Three need a word from Thomas; the others wait on maintainers.** Checked 2026-12-21 23:10 UTC on every open PR (comments, reviews, inline threads, checks) and all nine open issues. The tables from [After merge or closure](#after-merge-or-closure--no-replies-owed) on are from 2026-12-20, less the PRs finished since.
+**48 open PRs, no merge conflicts. Three need a word from Thomas; the others wait on maintainers.** Checked 2026-12-21 23:10 UTC on every open PR (comments, reviews, inline threads, checks) and all nine open issues. The tables from [After merge or closure](#after-merge-or-closure--no-replies-owed) on are from 2026-12-20, less the PRs finished since.
 
-Since October 19: **276 PRs, 165 merged, 62 closed unmerged, 49 open, no drafts** ([ledger](contributions.md#counts-2026-12-19)). Finished on 2026-12-21: merged rails/rails#60777 (`DT1`), #60778 (`ME1`), #60796 (`WC1`), #60801 (`RL1`), #60806 (`RM1`) and ged/ruby-pg#801 (`PGM1`); closed rails/rails#60776 (`PGC1`), #60805 (`PGK1`), #60807 (`PB1`), ged/ruby-pg#802 and freerange/mocha#809 (`MO1`, replaced by floehopper's #816). New and open: rails/rails#60795 (`TX1`) and #60799 (`PGP1`).
+Since October 19: **276 PRs, 166 merged, 62 closed unmerged, 48 open, no drafts** ([ledger](contributions.md#counts-2026-12-19)). Finished on 2026-12-22: merged rails/rails#60799 (`PGP1`). Finished on 2026-12-21: merged rails/rails#60777 (`DT1`), #60778 (`ME1`), #60796 (`WC1`), #60801 (`RL1`), #60806 (`RM1`) and ged/ruby-pg#801 (`PGM1`); closed rails/rails#60776 (`PGC1`), #60805 (`PGK1`), #60807 (`PB1`), ged/ruby-pg#802 and freerange/mocha#809 (`MO1`, replaced by floehopper's #816). New and open: rails/rails#60795 (`TX1`).
 
 ## Waiting on us · Thomas writes these himself
 
@@ -128,4 +128,3 @@ Thomas made the last action in each row. CI covers reported head checks only. A 
 | [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | THR167 | 12-01 | 19 | – | Human review of release flags. Only Copilot approved, before the push. |
 | [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) | RUC1 | 12-19 | 1 | 138/138 passed | Review: Keep defined_class when an active refinement undefines a module method |
 | [rails/rails#60795](https://github.com/rails/rails/pull/60795) | TX1 | 12-21 | 0 | passed | Review: Skip sorting single-record transactions in `before_commit_records` |
-| [rails/rails#60799](https://github.com/rails/rails/pull/60799) | PGP1 | 12-21 | 0 | passed | Review: Avoid copying SQL strings and redundant `StatementPool` lookups |
