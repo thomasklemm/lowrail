@@ -29,7 +29,8 @@ comparison is new, so it starts there. The weekly boot check moved to 4.0.10 too
 
 ## Release-day steps
 
-The schedule checks for the `v4.1.0` tag and tarball. Then, on this orb:
+The schedule checks for the `v4.1.0` tag and tarball. Then, on this orb (Rails' own test suites and the standalone
+gem suites on 4.1 run in a separate compatibility thread, not here):
 
 1. **One 4.1.0 build, with ZJIT.** mise's default `4.1.0` is a precompiled jdx/ruby build without ZJIT (so are its
    4.0.7, 4.0.9 and preview2). For a release both kinds print `ruby X.Y.Z (DATE revision SHA10) +PRISM`
@@ -45,9 +46,15 @@ The schedule checks for the `v4.1.0` tag and tarball. Then, on this orb:
    and `--corpus census4010 --ruby 4.0.10` without Ruby overlays; then
    `run --aa --modes interp,yjit,zjit` on each and `compare --base L2 --aa L …` across them. First try setup
    without the master overlays and record which apps install on 4.1.0 unchanged; overlays only where needed.
-4. **Differential baseline.** `script/ruby-differential weekly --commit v4.1.0 --name v4.1.0-SHA10`, then
-   `compare --label 2026-12-25-v4.1.0-… --base-label <newest master label> --same-mode` against the last master run.
-5. **Records.** Raw data committed; this page, [measurement-matrix](measurement-matrix.md), [census](census.md) and
+4. **Differential baseline.** `script/ruby-differential weekly --commit v4.1.0 --name v4.1.0-SHA10` (the census
+   apps' own suites), then `compare --label 2026-12-25-v4.1.0-… --same-mode` twice: against the newest master label,
+   and against the last 4.0.9 run, which 2026-11-27 split into `2026-11-27-vs409-v4.0.9-3e93b23afc` (blog,
+   Campfire, CodeTriage, Fizzy, Hackatime, React starter kit, Redprints, Thinkroom, Writebook) and
+   `2026-11-27-409-heavy-v4.0.9-3e93b23afc` (CASA, Discourse, Docuseal, Flow, Lago, Lobsters, Loomio, Mastodon,
+   Sure). A difference against 4.0.9 counts only if `rerun` on 4.1.0 reproduces it alone.
+5. **Bundler `---` recheck.** In an empty app with `.bundle/config` holding only `---`, run `bundle _4.0.23_ install`
+   on 4.1.0 (it passed on preview2) and record the result in the breaks table.
+6. **Records.** Raw data committed; this page, [measurement-matrix](measurement-matrix.md), [census](census.md) and
    the DECISIONS evidence lines updated.
 
 ## Fixes made before the release
