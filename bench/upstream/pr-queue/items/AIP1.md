@@ -16,9 +16,9 @@ impact: "On Ruby 4.0.10, walking five or six columns by pair priced at about 1,6
 evidence: [bench/upstream/census15/pair-20261222.tar.xz, bench/upstream/census15/AIP1.patch, bench/upstream/census15/aip1.rb, bench/upstream/census15/reentrant.rb]
 rank: 1
 risky: true
-state: built
+state: held
 pr:
-note: "Local only. Unlike L6 this changes the traversal, leaving single reads alone. The two maps are internal, frozen and traversed in order; partial selections still test initialized?, and values_for_database still takes its snapshot before yielding. Active Model 1,313 tests, Active Record SQLite 10,766 (60 skips), no failures or errors. The 78 probe rows agree, normalizing only the unset sentinel address. Refresh ownership before any submission."
+note: "2026-12-22: held (Thomas). No time change was measurable, only one of six pages moved (-0.79% instructions), and keys gets longer. A smaller variant without the keys change is unbuilt and unmeasured. Local only. Unlike L6 this changes the traversal, leaving single reads alone. The two maps are internal, frozen and traversed in order; partial selections still test initialized?, and values_for_database still takes its snapshot before yielding. Active Model 1,313 tests, Active Record SQLite 10,766 (60 skips), no failures or errors. The 78 probe rows agree, normalizing only the unset sentinel address. Refresh ownership before any submission."
 passes:
   - {reviewer: opus, orb: "T-01a29d7f-5768-76a9-827c-bffba74c97ee", head: "c03e56c62a0b2e23445c2878713d1520119e6f36", date: 2026-12-22, verdict: approve, open: "Opus 5.5 high. Adopted the required table introduction verbatim. Independent differential matched 82 rows, including nested indexes, aliases, partial rows and reentrant deserialization. Swapping traversal order changed 34 rows. Checked raw totals and request price. Thomas to weigh the narrow win. No Thomas pass yet."}
 ---
