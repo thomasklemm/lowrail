@@ -147,7 +147,7 @@ the surrounding renderer, filters, collection or hidden-token implementation.
 
 ## What was priced
 
-The [measurement-only specimen](../../bench/experiments/sealed_form.rb)
+The [measurement-only specimen](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_form.rb)
 captures the actual compiled `articles/show.html.erb:42` block in a real
 request. Its original arm replays **that ERB block**, including Rails'
 capture/output-buffer ownership, through stock `form_with`; it does not use

@@ -38,7 +38,7 @@ There is **no guardless exact price** to take to request measurement here.
 
 ## Executed differential gate
 
-The reproducible [audit/fuzzer](../../bench/string_blank_backport_audit.rb)
+The reproducible [audit/fuzzer](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/string_blank_backport_audit.rb)
 reads the two SHA-256-allowlisted sources, substitutes **only** the method
 definition in the old file, then compiles/evaluates that complete ISeq in a
 disposable process. The old UnboundMethod and new definition therefore share

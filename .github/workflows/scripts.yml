@@ -1,7 +1,6 @@
 name: Scripts
 
-# The tests of script/ and bench/ tools (queue, ownership, fork hooks, gate receipt, suite report, secret checks,
-# measurement environment); no Rails needed.
+# The tests of script/ tools (queue, ownership, fork hooks, secret checks, measurement environment); no Rails needed.
 on:
   push:
     branches: [main]
@@ -9,7 +8,6 @@ on:
       - .github/workflows/scripts.yml
       - data.tsv
       - script/**
-      - bench/rails_suite_report.rb
       # Loaded by the measurement scripts tests/measurement_env.rb runs.
       - bench/upstream/ruby_bench_cfunc_calls.rb
       - bench/upstream/census/**
@@ -22,8 +20,6 @@ on:
       - gem/test/pr_queue_test.rb
       - gem/test/ownership_test.rb
       - gem/test/fork_hooks_test.rb
-      - gem/test/gate_test.rb
-      - gem/test/rails_suite_report_test.rb
   pull_request:
     paths: *paths
 
@@ -48,7 +44,6 @@ jobs:
             /script/
             /gem/test/
             /gem/lib/lowrail/workloads.rb
-            /bench/rails_suite_report.rb
             /bench/upstream/ruby_bench_cfunc_calls.rb
             /bench/upstream/census/
             /bench/upstream/census8/*.rb
@@ -62,11 +57,9 @@ jobs:
         working-directory: gem
         env:
           LOWRAIL_STRICT_GATES: "1"
-        # Both excluded tests need the Rails checkout from script/rails-suite --prepare.
         run: |
           ruby -Ilib -Itest -e 'ARGV.select { _1.end_with?(".rb") }.each { require File.expand_path("test/#{_1}") }; ARGV.reject! { _1.end_with?(".rb") }' -- \
-            test_helper_test.rb pr_queue_test.rb ownership_test.rb fork_hooks_test.rb gate_test.rb rails_suite_report_test.rb \
-            --verbose --seed=1729 --exclude='/^RailsSuiteReportTest#test_(separate_build_does_not_change_view_primary_key_results|profiling_preserves_backtrace_cleaner_results)$/' | tee ../script-tests.log
+            test_helper_test.rb pr_queue_test.rb ownership_test.rb fork_hooks_test.rb --verbose --seed=1729 | tee ../script-tests.log
           grep -Eq '^[1-9][0-9]* runs, [0-9]+ assertions, 0 failures, 0 errors, 0 skips$' ../script-tests.log
       - name: Secret and measurement environment checks
         run: |

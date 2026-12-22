@@ -826,11 +826,11 @@ Stable native-dispatch observations execute **27 YJIT bytecodes before,
 
 The executable SHA-256 is
 `fa450b858aa41a97d0f839a4fce6a4a33e07c5da0dc7374330bbf58e39bfc895`.
-The [read-only DWARF reader](../../bench/experiments/yjit_entry_reader.rb)
+The [read-only DWARF reader](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/yjit_entry_reader.rb)
 refuses any other executable **before pointer access**. Its offsets are not
 a portable Ruby API. Committed portable-path probe sources:
-[controlled entry](../../bench/experiments/yjit_entries.rb) and
-[native request replay](../../bench/experiments/yjit_request_entries.rb).
+[controlled entry](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/yjit_entries.rb) and
+[native request replay](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/yjit_request_entries.rb).
 The latter pins the historical worker source; point `YJIT_PROBE_REPO` at
 a disposable historical `bench/` snapshot, preload Fiddle before Bundler,
 and use the production blog as cwd with `LOWRAIL=0`, `BENCH_JIT=yjit`,
@@ -882,7 +882,7 @@ and a separate native check confirmed active historical form installation.
 This does not bypass stale-source gates, reuse a historical artifact against
 current runtime, or change the historical performance result.
 
-The [companion probe](../../bench/experiments/yjit_pending_entries.rb) reads
+The [companion probe](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/yjit_pending_entries.rb) reads
 the five named methods **immediately after certification**, then enumerates
 dumped internal ISeq bodies using the executable-pinned DWARF reader. The
 predicate is payload present, normal entry absent, and 0 < calls < threshold;
@@ -937,7 +937,7 @@ thread can still invalidate them. Dumped slots are not a proof of request
 reachability, and unloaded/null bodies are unknown, not certified absent.
 The reader pins `/proc/self/exe`, not only the installation's `RbConfig.ruby`.
 
-The [bounded entry-path controls](../../bench/experiments/yjit_entry_paths.rb)
+The [bounded entry-path controls](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/yjit_entry_paths.rb)
 also falsify sufficiency of a quiet pending-normal-entry census:
 
 | Ordinary native exercise, default small-app threshold 30 | Entry state before | New blocks / ISeqs / invalidations |

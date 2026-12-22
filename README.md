@@ -150,11 +150,12 @@ Leave out `--apps` to run every app, or pass `--rails OWNER/REPO@BRANCH` to meas
 | Rules for upstream work | [DECISIONS.md](docs/DECISIONS.md) |
 | Benchmark method | [body-numbers.md](docs/upstream/body-numbers.md), [bench.md](docs/bench.md) |
 
-## Paused: the lowering engine
+## Archived: the lowering engine
 
-Lowrail began as a prototype that compiled Rails apps to specialized Ruby (`src/`, `gem/lowrail.gemspec`). Its gains
-stayed limited to single endpoints, so we turned to upstream fixes on 2026-11-02 and paused the engine on 2026-11-27.
-[prototype.md](docs/prototype.md) has its results.
+Lowrail began as a prototype that compiled Rails apps to specialized Ruby. Its gains stayed limited to single
+endpoints, so we turned to upstream fixes on 2026-11-02, paused the engine on 2026-11-27 and took it off main on
+2026-12-21, with the request-pairs driver `bench/request_pairs.rb`. Both are at the tag `engine-archive-2026-12-21`;
+[prototype.md](docs/prototype.md) has the engine's results and how to restore it.
 
 ## Acknowledgements
 
@@ -170,7 +171,7 @@ instruction counts reproducible. The engine's loader learned from
 [require-hooks](https://github.com/ruby-next/require-hooks), [Ruby Next](https://github.com/ruby-next/ruby-next),
 [Freezolite](https://github.com/ruby-next/freezolite), [Yomikomu](https://github.com/ko1/yomikomu),
 [Vernacular](https://github.com/kddnewton/vernacular) and [Tapioca](https://github.com/Shopify/tapioca)
-([loaders.md](docs/loaders.md)).
+([loaders.md](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md)).
 
 Thank you to the teams whose open-source apps we measure, among them
 [Campfire](https://github.com/basecamp/once-campfire), [Fizzy](https://github.com/basecamp/fizzy),

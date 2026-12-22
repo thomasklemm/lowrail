@@ -2,8 +2,8 @@
 
 The rules in force, each stated once, with the date or owner that decides it. Numbers live in the linked docs. The
 incidents behind the rules, superseded wording and one-off exceptions are in [decisions-archive.md](decisions-archive.md);
-its last two sections list every rule dropped or merged in the condensations of 2026-11-27 and 2026-12-21, with the
-wording and why. The paused runtime-lowering prototype's decisions are in [decisions-prototype.md](decisions-prototype.md).
+its two condensation sections list every rule dropped or merged in the condensations of 2026-11-27 and 2026-12-21, with the
+wording and why. The archived runtime-lowering prototype's decisions are in [decisions-prototype.md](decisions-prototype.md).
 
 ## What needs Thomas
 
@@ -42,8 +42,11 @@ measurements found fixes maintainers accepted ([ledger](upstream/contributions.m
 ([types-usefulness](types-usefulness.md)). Stopped: new interpreter-Ir pricing, sealed-tier breadth, guarded endpoints,
 Rails 8.2 sealed re-certification, further promotion of #22459.
 
-**The Rust core and the lowering runtime are paused** (Thomas, 2026-11-27): `src/` and the lowering parts of `gem/`
-stay in the tree unchanged, not deleted and not promoted ([PLAN.md](PLAN.md)). lowrail-profile is developed.
+**The lowering engine is archived** (Thomas, 2026-12-21; paused since 2026-11-27): the Rust core, the lowering runtime,
+their tests and gates, and the request-pairs driver `bench/request_pairs.rb` (an engine-free version was not
+validated) left main and are at the tag `engine-archive-2026-12-21`; older evidence is reproduced from there.
+Restoring them reverses this decision and needs Thomas ([how](prototype.md#restoring-the-engine)). lowrail-profile is
+developed.
 
 **Prefer broad, idiomatic patterns** that every app runs (`where`, SELECT compilation, `tag.*`, params/enum `fetch`,
 block forwarding) over single-app hotspots. App numbers are breadth evidence, not the headline.

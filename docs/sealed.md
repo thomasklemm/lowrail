@@ -82,7 +82,7 @@ make arbitrary expanded regions safe.
 
 ### Rule IDs and additional boundaries
 
-The single rule catalog is [`SealRules::RULES`](../gem/lib/lowrail/seal_rules.rb):
+The single rule catalog is [`SealRules::RULES`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/gem/lib/lowrail/seal_rules.rb):
 SEAL001 structural mutation, SEAL002 URL-default dependence, SEAL003 conversion
 purity review, SEAL004 subscribers, SEAL005 runtime config/routes/resolvers,
 SEAL006 unresolved dispatch, SEAL007 locals, SEAL008 framework tables and

@@ -335,7 +335,7 @@ actual order in direct controls: **non-certifying**. Waiting until Bundlebun
 naturally finishes preserves its order but misses the already loaded props
 file and yields zero hits. Refusal stays unchanged. No upstream repository or
 integration order was patched; the [upstream draft](upstream/bundlebun-integration-order.md)
-is local only. [Detection, seams, matrix and bounded controls](loaders.md#refused-bundlebun-integration-enumeration).
+is local only. [Detection, seams, matrix and bounded controls](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md#refused-bundlebun-integration-enumeration).
 
 ## Existing corpus and framework regression gates
 
@@ -599,7 +599,7 @@ artifact; that refused attempt is not counted as seeding evidence.
 A fresh five-control ordinary default verify still rejects **one new**
 opportunity identity `[1:10:1:2:1]`, 44→45, at the same won callback. Do not
 keep adding exemptions until a random suite turns green. The explicit,
-pinned [two-seed companion policy](FORMATS.md#declared-rng-companions) instead
+pinned [two-seed companion policy](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/FORMATS.md#declared-rng-companions) instead
 declares **Kernel and FFaker::Random** with evidence, seeds both before every
 example, and compares **all** own-thread SQL and outcomes without SQL list,
 repeat-noise or multi-worker exemptions. Loads remain independent.
@@ -623,7 +623,7 @@ gate or is added to the app.
 ### Sealed production probes: bounded non-vacuous coverage
 
 The apps' suites require test mode. The shared
-[production probe](../fixtures/corpus/breadth_production_spec.rb) is therefore
+[production probe](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/fixtures/corpus/breadth_production_spec.rb) is therefore
 an explicitly separate **two-example smoke/contract probe**, not their suites.
 It asserts production/YJIT mode, real own-thread SQL, and app/gem behavior:
 Wikino renders the real typed ViewComponent and retains Sorbet's TypeError;

@@ -10,14 +10,14 @@ class LoadHooksTest < Minitest::Test
       File.write(File.join(dir, "child.rb"), "class Deferred; VALUE = 29; end\n")
       File.write(File.join(dir, "outer.rb"), "Deferred\n$events << :outer_done\n")
       File.write(File.join(dir, "broken.rb"), "class Broken; end\nraise 'partial'\n")
-      result = ruby_json(<<~'RUBY', setup: false, chdir: dir, env: {"RUBYLIB" => GEM_LIB})
-        require "lowrail/passes"
+      result = ruby_json(<<~'RUBY', chdir: dir, env: {"RUBYLIB" => GEM_LIB})
+        require "lowrail/load_hooks"
         require "json"
         $events = []
         Object.autoload(:Deferred, File.expand_path("child.rb"))
         Object.autoload(:Broken, File.expand_path("broken.rb"))
-        Lowrail::Passes.when_loaded(["Deferred"]) { $events << Deferred::VALUE }
-        Lowrail::Passes.when_loaded(["Broken"]) { $events << :wrong }
+        Lowrail::LoadHooks.when_loaded(["Deferred"]) { $events << Deferred::VALUE }
+        Lowrail::LoadHooks.when_loaded(["Broken"]) { $events << :wrong }
         untouched = $events.empty? && !!Object.autoload?(:Deferred)
         begin
           Broken
@@ -31,37 +31,32 @@ class LoadHooksTest < Minitest::Test
     end
   end
 
-  def test_bootstrap_and_targeted_completion_preserve_lazy_loading_and_jit_returns
+  def test_active_support_readiness_preserves_lazy_loading_and_jit_returns
     missing_prerequisite "Rails, sqlite3 or bcrypt not installed" unless LowrailTest.rails_installed?
     realpath_tmpdir do |dir|
       LowrailTest.write_rails_app(dir)
       env = {"RUBYOPT" => "-I#{GEM_LIB} --yjit --yjit-stats=quiet", "RAILS_ENV" => "test"}
-      result = ruby_json(<<~'RUBY', setup: false, chdir: dir, env: env)
-        require "lowrail/passes"
-        require "lowrail/ar_guard"
+      result = ruby_json(<<~'RUBY', chdir: dir, env: env)
+        require "lowrail/load_hooks"
         require "json"
         $events = []
-        module RuntimeProbe
-          def self.activate
-            $events << Rails.application.initialized?
-          end
+        Lowrail::LoadHooks.active_support do
+          $events << [:support, !!defined?(ActiveRecord::Base)]
+          ActiveSupport.on_load(:after_initialize) { $events << :after_initialize }
         end
-        Lowrail::AR.install
-        Lowrail::Passes.after_initialize(RuntimeProbe)
-        early = !defined?(Rails) && !defined?(ActiveSupport) && !defined?(ActiveRecord)
+        early = $events.empty? && !defined?(Rails) && !defined?(ActiveSupport) && !defined?(ActiveRecord)
         require_relative "config/environment"
-        # A late registration uses the same readiness path immediately.
-        Lowrail::Passes.after_initialize(RuntimeProbe)
+        # A late registration runs immediately.
+        Lowrail::LoadHooks.active_support { $events << :late }
         def request(value) = value * 7 + 13
         1000.times { request(19) }
         before = RubyVM::YJIT.runtime_stats.fetch(:exit_trace_leave)
         value = request(19)
         exits = RubyVM::YJIT.runtime_stats.fetch(:exit_trace_leave) - before
-        puts JSON.generate(early: early, events: $events, value: value, exits: exits,
-          epochs_installed: Lowrail::AR.installed?)
+        puts JSON.generate(early: early, events: $events, value: value, exits: exits)
       RUBY
-      assert_equal({"early" => true, "events" => [true, true], "value" => 146,
-        "exits" => 0, "epochs_installed" => true}, result)
+      assert_equal({"early" => true, "events" => [["support", false], "after_initialize", "late"], "value" => 146,
+        "exits" => 0}, result)
     end
   end
 end

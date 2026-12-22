@@ -36,9 +36,9 @@ if "$casa_boot_fixture"; then
 fi
 dest="$root/.corpus/$dirname"
 mkdir -p "$root/.corpus"
-# Census pin; script/gate passes the lowering prototype's 4.0.7.
+# Census pin.
 ruby_version=${LOWRAIL_CORPUS_RUBY:-4.0.10}
-# An audited release from Lowrail::RailsPins for the two blogs; use a DIRNAME per release.
+# An audited release for the two blogs (docs/rails-pins.md); use a DIRNAME per release.
 rails=${LOWRAIL_RAILS:-8.1.4}
 mise=$(command -v mise || true)
 mise=${mise:-$HOME/.local/bin/mise}

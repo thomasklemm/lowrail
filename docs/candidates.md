@@ -2,7 +2,7 @@
 
 2026-10-20. **Research, not a pass implementation or a request-speedup claim.**
 Production, Lowrail absent, Ruby 4.0.7 +YJIT, the five `script/corpus` pins.
-Read with [the pass contract](ARCHITECTURE.md), [PLAN §9](PLAN.md#9-strategy-after-m0-2026-10-20)
+Read with [the pass contract](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/ARCHITECTURE.md), [PLAN §9](PLAN.md#9-strategy-after-m0-2026-10-20)
 and [the benchmark cautions](bench.md). No application, `src/`, or `gem/lib/`
 implementation was changed for this research.
 

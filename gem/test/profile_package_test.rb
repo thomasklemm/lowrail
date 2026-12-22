@@ -1,9 +1,8 @@
 # frozen_string_literal: true
 
 # The lowrail-profile gem as a stranger installs it: only the profiler's files
-# (no lowering code), every file they require inside the package, the
-# executable in one gem only, and the built gem running from a temporary gem
-# home without this checkout.
+# (no lowering code), every file they require inside the package, and the
+# built gem running from a temporary gem home without this checkout.
 #   ruby -Igem/lib -Igem/test gem/test/profile_package_test.rb
 
 require "test_helper"
@@ -19,7 +18,6 @@ class ProfilePackageTest < Minitest::Test
   def test_package_holds_only_the_profiler
     files = spec.files
     assert_equal PROFILER.map { "lib/lowrail/#{_1}.rb" }.sort, files.grep(%r{\Alib/}).sort
-    refute files.include?("lib/lowrail.rb"), "the lowering runtime is not in the package"
     assert files.all? { File.file?(File.join(GEM_ROOT, _1)) }, (files.reject { File.file?(File.join(GEM_ROOT, _1)) }).inspect
     # Every require_relative of a packaged file resolves inside the package.
     files.grep(/\.rb\z|\Aexe\//).each do |file|
@@ -29,7 +27,6 @@ class ProfilePackageTest < Minitest::Test
       end
     end
     assert_equal ["lowrail-profile"], spec.executables
-    refute_includes Gem::Specification.load(File.join(GEM_ROOT, "lowrail.gemspec")).executables, "lowrail-profile"
     snapshot = JSON.parse(File.read(File.join(GEM_ROOT, "data/contributions-index.json")))
     assert_match(/\A\d{4}-\d\d-\d\d/, snapshot["generated"])
     refute_empty snapshot["pulls"]
@@ -37,7 +34,7 @@ class ProfilePackageTest < Minitest::Test
 
   # Bundler evaluates a path or git gem's gemspec in every app process.
   def test_evaluating_the_gemspec_loads_nothing
-    out, err, status = ruby("-e", "Gem::Specification.load(#{SPEC.inspect}); p $LOADED_FEATURES.grep(/lowrail/)", setup: false)
+    out, err, status = ruby("-e", "Gem::Specification.load(#{SPEC.inspect}); p $LOADED_FEATURES.grep(/lowrail/)")
     assert status.success?, err
     assert_equal "[]\n", out
   end

@@ -11,24 +11,19 @@ on:
       - gem/ext/lowrail_profile/**
       - gem/data/**
       - gem/lowrail-profile.gemspec
-      - gem/lowrail.gemspec
       - gem/README-profile.md
       - gem/LICENSE
-      - gem/lib/lowrail.rb
       - gem/lib/lowrail/profile*.rb
       - gem/lib/lowrail/workloads.rb
       - gem/lib/lowrail/load_hooks.rb
       - gem/lib/lowrail/loaded_constant.rb
-      - gem/lib/lowrail/passes.rb
-      # Minitest 5 loads this plugin from -Ilib, and it loads lowrail/minitest and lowrail/stats.
-      - gem/lib/minitest/**
-      - gem/lib/lowrail/minitest.rb
-      - gem/lib/lowrail/stats.rb
-      - gem/lib/lowrail/ar_guard.rb
       - gem/test/test_helper.rb
       - gem/test/profile_*.rb
       - gem/test/workloads_test.rb
       - gem/test/load_hooks_test.rb
+      # script/rails-main-boot's per-test recorder; its test needs rspec-core, which this job installs.
+      - script/test_outcomes.rb
+      - gem/test/test_outcomes_test.rb
       - bench/upstream/rails_main_census_4.rb
       - bench/upstream/census/app_workloads.rb
       - bench/upstream/profile_release/census-field-test/apps/react-starter-kit/reports.tar.xz
@@ -78,11 +73,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The tests read gem/ and three census files, not the measurement data in bench/ and docs/.
+          # The tests read gem/, script/test_outcomes.rb and three census files, not the measurement data.
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /gem/
+            /script/test_outcomes.rb
             /bench/upstream/rails_main_census_4.rb
             /bench/upstream/census/app_workloads.rb
             /bench/upstream/profile_release/census-field-test/apps/react-starter-kit/reports.tar.xz
@@ -110,11 +106,11 @@ jobs:
           mkdir -p ../profile-logs
           status=0
           printf '%s\n' profile_cli_test.rb profile_record_test.rb profile_test.rb profile_env_test.rb profile_compare_test.rb \
-            profile_package_test.rb load_hooks_test.rb workloads_test.rb profile_report_test.rb |
+            profile_package_test.rb load_hooks_test.rb workloads_test.rb profile_report_test.rb test_outcomes_test.rb |
             xargs -P "$(getconf _NPROCESSORS_ONLN)" -I{} sh -c 'ruby -Ilib -Itest test/{} --verbose --seed=1729 > ../profile-logs/{}.log 2>&1' || status=$?
           for log in ../profile-logs/*.log; do
             echo "::group::$(basename "$log" .log)"; cat "$log"; echo "::endgroup::"
             grep -Eq '^[1-9][0-9]* runs, [0-9]+ assertions, 0 failures, 0 errors, 0 skips$' "$log" || { echo "::error::$(basename "$log" .log) failed or skipped"; status=1; }
           done
-          ls ../profile-logs/*.log | wc -l | grep -qx ' *9' || { echo "::error::a test file did not run"; status=1; }
+          ls ../profile-logs/*.log | wc -l | grep -qx ' *10' || { echo "::error::a test file did not run"; status=1; }
           exit $status

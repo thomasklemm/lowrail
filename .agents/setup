@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tooling and retained local gate prerequisites; service-backed apps stay opt-in.
+# Tooling and the lowrail-profile test gems; corpus apps stay opt-in (script/corpus).
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 hook=$(git -C "$root" rev-parse --path-format=absolute --git-path hooks/pre-push)
@@ -19,7 +19,7 @@ if [ ! -x "$HOME/.local/bin/mise" ]; then
   curl -fsSL https://mise.run | sh
 fi
 "$HOME/.local/bin/mise" install ruby@4.0.7
-# The census and Rails PR evidence pin; 4.0.9 finishes the weekly boot check; the lowering prototype keeps 4.0.7.
+# The census and Rails PR evidence pin; 4.0.9 finishes the weekly boot check; 4.0.7 is mise.toml's.
 "$HOME/.local/bin/mise" install ruby@4.0.10
 "$HOME/.local/bin/mise" install ruby@4.0.9
 ruby_bin="$("$HOME/.local/bin/mise" where ruby@4.0.7)/bin"
@@ -30,20 +30,13 @@ fi
 if ! gem list --installed --exact stackprof --version 0.2.28 >/dev/null; then
   gem install stackprof --version 0.2.28 --no-document
 fi
-ruby -rrubygems/dependency_installer - "$root/gem/lowrail.gemspec" <<'RUBY'
-Gem::Specification.load(ARGV.fetch(0)).development_dependencies.each do |dependency|
-  next if Gem::Specification.find_all_by_name(dependency.name, dependency.requirement).any?
-  Gem::DependencyInstaller.new(document: []).install(dependency.name, dependency.requirement)
-end
-RUBY
-cargo fetch --locked --manifest-path "$root/Cargo.toml"
-# Retain physical Rack-3-only gems, both blogs and the Rails component bundle
-# in the orb snapshot. Warm runs use the package managers' own checks.
-ruby "$root/script/gate" --prepare --recover
+# profile.yml's gem set, so the profile tests run without skips.
+gem install --no-document --conservative rails -v 8.1.4.1
+gem install --no-document --conservative sqlite3 bcrypt minitest:5.27.0 rspec-core
 # Amp and services start in new login shells, not this setup process.
 marker='# Lowrail orb toolchain'
 if ! grep -Fqx "$marker" "$HOME/.bash_profile" 2>/dev/null; then
   printf '\n%s\ncase "$PWD" in\n  %q|%q/*) export PATH=%q:"$HOME/.cargo/bin:$PATH" ;;\nesac\n' \
     "$marker" "$root" "$root" "$ruby_bin" >> "$HOME/.bash_profile"
 fi
-echo 'Lowrail gate prerequisites ready; use script/gate for the primary gates.'
+echo 'Lowrail tooling ready; docs/development/testing.md lists the tests.'

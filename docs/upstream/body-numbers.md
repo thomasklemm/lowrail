@@ -105,15 +105,22 @@ the rows it needs; a single cell that is "within noise" is not claimed in prose 
 
 ## Whole requests
 
-With the pinned Valgrind build's `bin` directory first on `PATH`:
+The whole-request driver, `bench/request_pairs.rb`, left main with the lowering engine on 2026-12-21. Run it from a
+checkout of the tag `engine-archive-2026-12-21`: it reads the engine's production build of APP even for an app fix.
+With the pinned Valgrind build's `bin` directory first on `PATH` and its `include` directory on `CPATH`, as
+`script/bench-valgrind` prints (the driver compiles `bench/callgrind.c` against its header):
 
 ```sh
+git worktree add ../lowrail-engine engine-archive-2026-12-21 && cd ../lowrail-engine
+cargo build && RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 target/debug/lowrail build APP --env production
 BENCH_COUNTER=callgrind BENCH_HEAP_MODE=fixed BENCH_VARIANT_APP=PATCHED_APP \
   ruby bench/request_pairs.rb APP OUTDIR GET:/path
 ```
 
-It runs rotated off/on rounds in warm processes; `BENCH_VARIANT_APP` is the patched copy of the app
-([example](../../bench/upstream/hotline_candidates/README.md)). [bench.md](../bench.md) has the full protocol.
+It runs shuffled rounds of warm processes; `off_a` and `off_b` are the A/A control and `app_fix` runs
+`BENCH_VARIANT_APP`, the patched copy of the app ([example](../../bench/upstream/hotline_candidates/README.md)).
+[bench.md](../bench.md) has the full protocol. An engine-free version of the driver
+[failed its check](../../bench/upstream/engine-archive/request-pairs-old-vs-new/README.md) and was not kept.
 
 ## Limits
 

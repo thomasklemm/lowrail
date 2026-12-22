@@ -145,7 +145,7 @@ refusal of that holder-dependent contract. Static doctor can flag falsey
 the evidence. Earlier lazy attributes/builders/relation delegates are warmable
 for this finite slice, but removing their first failure only exposes the next.
 
-[`fizzy_freeze.rb`](../bench/experiments/fizzy_freeze.rb) is the reproducible
+[`fizzy_freeze.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/fizzy_freeze.rb) is the reproducible
 worker (requires an explicit disposable-app marker). Its `FREEZE_WARM_JOBS`
 levels are 0/1/2; restore the four empty prepared databases between processes.
 The [sanitized event census](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/docs/freeze-fizzy-production.json) preserves each event
@@ -283,7 +283,7 @@ original” is necessary, but not a global compatibility proof after freezing.
 
 ## Conditional payoff: operations, not a price
 
-[`freeze_guard_census.rb`](../bench/experiments/freeze_guard_census.rb) runs
+[`freeze_guard_census.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/freeze_guard_census.rb) runs
 the real positive warmed guards ten times, with no pass rewritten. It then
 counts the native predicate separately after a freeze. Endpoint receivers
 are a positive method-fact fixture, not endpoint certification.
@@ -312,7 +312,7 @@ remains unchanged; this spike does not re-price it or promote a pass.
 
 ### Prepared props companion: unpriced; counting selection is separate work
 
-[`props_freeze.rb`](../bench/experiments/props_freeze.rb) pins and reuses the
+[`props_freeze.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/props_freeze.rb) pins and reuses the
 published `83bf0ba` `PropsVariant.source` and `YjitRegression.setup` factory.
 It evaluates only the pinned definitions prefix of the latter CLI, never its
 driver/worker entrypoint. All eight arms use the same fresh nested input per

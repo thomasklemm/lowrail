@@ -3,7 +3,7 @@
 
 # Weekly Rails-main boot check (docs/upstream/rails-main-boot.md): which census apps break on rails/rails main
 # compared with the latest 8.1 release. Per app and per Rails tree: bundle resolves, production boot, eager load,
-# `rails runner`, and with --tests the app's suite (per-test outcomes, as lowrail verify records them). A break is a
+# `rails runner`, and with --tests the app's suite (per-test outcomes, script/test_outcomes.rb). A break is a
 # check that passes on 8.1 and fails on main; only breaks the previous run did not have are new. Each new break gets
 # its error, first app frame, the Rails commit range, a first-parent bisect to the introducing PR, and an ownership
 # search (rails/rails issues and PRs, the introducing PR's cross-references, our queue, the upgrade guide).
@@ -119,8 +119,8 @@ module RailsMainBoot
     outcomes = File.join(logs, "#{label}-outcomes.json")
     Dir.glob("#{outcomes}*").each { File.delete(_1) }
     cmd = Census.conf(app)[:tests] || (File.directory?(File.join(dir, "spec")) ? %w[bundle exec rspec] : %w[bundle exec rails test])
-    rubyopt = "-I#{File.join(ROOT, "gem/lib")} -rlowrail/setup"
-    _, seconds = sh_log(env.merge("RUBYOPT" => rubyopt, "LOWRAIL" => "0", "LOWRAIL_OUTCOMES" => outcomes), cmd, dir, log, 3600)
+    rubyopt = "-r#{File.join(ROOT, "script/test_outcomes.rb")}"
+    _, seconds = sh_log(env.merge("RUBYOPT" => rubyopt, "TEST_OUTCOMES" => outcomes), cmd, dir, log, 3600)
     files = File.exist?(outcomes) ? [outcomes] : Dir.glob("#{outcomes}.*")
     results = files.map { JSON.parse(File.read(_1)).fetch("tests", {}) }.reduce({}, :merge)
     return { "ok" => false, "class" => "NoOutcomes", "message" => "no per-test outcomes", "log_tail" => tail(log, 30) } if results.empty?

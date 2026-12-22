@@ -3,9 +3,10 @@
 > **Paused (2026-11-27, Thomas).** This plan is not being pursued. The runtime lowering failed the YJIT gate and
 > the default build lowers nothing, while Lowrail's measurements of real apps found small fixes that maintainers
 > merged, so Lowrail reoriented toward upstream fixes on 2026-11-02
-> ([DECISIONS](DECISIONS.md#lowrail-reoriented-toward-upstream-fixes-and-advisory-types-2026-11-02)). The Rust
-> core in `src/` and the lowering runtime in `gem/` stay in the tree unchanged and are not developed. The plan
-> below is kept as it stood; the engine's results and reference are in [prototype.md](prototype.md).
+> ([DECISIONS](DECISIONS.md#lowrail-reoriented-toward-upstream-fixes-and-advisory-types-2026-11-02)). On 2026-12-21
+> the engine (`src/` and the lowering runtime in `gem/`) and `bench/request_pairs.rb` left main; it is at the tag `engine-archive-2026-12-21`
+> ([restoring the engine](prototype.md#restoring-the-engine)). The plan below is kept as it stood; the engine's
+> results and reference are in [prototype.md](prototype.md).
 
 Lowrail lowers what it can of a Rails application into specialized Ruby and
 leaves everything else alone. It is deeply inspired by
@@ -55,7 +56,7 @@ Where they disagree with this section, this section wins.
 6. **Delivery no longer overrides `load_iseq`.** Native translation, cache
    output and explicit eval preserve existing load hooks and adapter selection.
    Bundlebun's order-sensitive integration loading requires a targeted no-op;
-   Redprints loses its fast-path hits ([loaders.md](loaders.md)).
+   Redprints loses its fast-path hits ([loaders.md](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md)).
 7. **Discovery first, lowering parked (2026-11-02).** Runtime lowering failed
    the YJIT gate and stays parked. Lowrail's measurements are now used to fix
    avoidable work upstream (Rails, gems, YJIT/ZJIT, apps), where maintainers

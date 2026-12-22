@@ -582,7 +582,7 @@ autoloads, live guard evaluation, build or test run. `doctor` prints it as
 step 6 and saves it in `doctor.json["explanation"]`; the doctor command itself
 still boots and runs its normal baseline. MCP returns the same report in
 `structuredContent` and text, advertising the
-[versioned JSON Schema](../src/explain.schema.json) in `tools/list`.
+[versioned JSON Schema](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/src/explain.schema.json) in `tools/list`.
 Example: `{"name":"explain_unit","arguments":{"id":18}}` or
 `{"name":"explain_site","arguments":{"location":"app/views/articles/show.html.erb:42"}}`.
 Relative `dir`, `stats` and site paths are relative to APP in both CLI and MCP.

@@ -186,9 +186,9 @@ What YJIT already removes versus what Lowrail adds must not be conflated:
 | Collection (one/show) | Removes only nonnil-template/no-layout branches. Iterator/preloading, local writes, template dispatch, notifications and output objects remain; adds Ractor/epoch/renderer-holder checks. This is a small branch specialization, not compiled whole-view rendering. |
 | AR (three loaded records/show) | Retains real AR objects, attribute construction, casting/callback/instrumentation behavior. Adds a per-model method, plan validity/schema epoch checks, and per-row current-plan checks; caches the attributes builder. |
 
-Source audit: [form](../../gem/lib/lowrail/form_scaffold.rb),
-[token/collection](../../gem/lib/lowrail/render_units.rb),
-[AR](../../gem/lib/lowrail/ar_instantiate.rb), and the existing
+Source audit: [form](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/gem/lib/lowrail/form_scaffold.rb),
+[token/collection](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/gem/lib/lowrail/render_units.rb),
+[AR](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/gem/lib/lowrail/ar_instantiate.rb), and the existing
 [reflective/context allocation diagnosis](token-allocation.md).
 YJIT compiles Ruby helper/control-flow paths instead of paying interpreter
 bytecode dispatch, so interpreter Ir saved is not evidence of the same

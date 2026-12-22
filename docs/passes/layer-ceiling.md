@@ -19,7 +19,7 @@ pipeline and uses isolated paired shadow, never request replay.
 
 ## What the layers actually replace
 
-All handwritten code is in [`bench/experiments/`](../../bench/experiments/),
+All handwritten code is in [`bench/experiments/`](https://github.com/thomasklemm/lowrail/tree/engine-archive-2026-12-21/bench/experiments),
 never `gem/lib`. Each specimen runs in a disposable copy of the exact app,
 lock, production fixture database and built assets. It never changes the
 baseline app or caches an HTML response, model value or query result.

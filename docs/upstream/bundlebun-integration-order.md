@@ -120,4 +120,4 @@ obsolete after the sealed-only quarantine. A census-instrumented early-setup
 probe happens to pass with 14 hits, but direct controls change actual order:
 it is **non-certifying**, not grounds to remove refusal. No claim is made
 that every conceivable integration is impossible. No measured cohorts were
-run. [Full bounded investigation](../loaders.md#bounded-follow-up-delivery-timing-cannot-certify-this-bundle).
+run. [Full bounded investigation](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md#bounded-follow-up-delivery-timing-cannot-certify-this-bundle).

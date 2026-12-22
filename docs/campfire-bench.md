@@ -124,9 +124,9 @@ supported test certificate and preserve the same per-test identities.
 
 ## 4. Production scenario and honest identity results
 
-[`campfire_scenario.rb`](../bench/experiments/campfire_scenario.rb) boots the
+[`campfire_scenario.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/campfire_scenario.rb) boots the
 real production app and makes HTTPS Rack requests through natural login,
-cookies and CSRF. [`campfire_survey.rb`](../bench/experiments/campfire_survey.rb)
+cookies and CSRF. [`campfire_survey.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/campfire_survey.rb)
 restores an independent SQLite copy and flushes a **dedicated disposable**
 localhost:6379 Redis between serial off-A/off-B/on processes. Old Cable and
 Resque hard-code that address; no app config is patched to relocate them.
@@ -604,7 +604,7 @@ with no other differences or errors. Raw identity stays **rejected**.
    | 1 | 1792615376369 | 1792615379624 | 1792615382840 |
 
 2. **The blog feature rule is reused as-is:**
-   [blog_production.rb:304](../fixtures/corpus/blog_production.rb#L304),
+   [blog_production.rb:304](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/fixtures/corpus/blog_production.rb#L304),
    `$LOADED_FEATURES.reject { _1.start_with?(File.join(ROOT, "gem/lib/lowrail")) }`.
    `ROOT` here is the same Lowrail checkout root, not the Campfire app root.
    The loaded `Lowrail.boot` source path must agree; every excluded file must

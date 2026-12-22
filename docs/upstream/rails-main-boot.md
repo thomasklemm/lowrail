@@ -27,8 +27,7 @@ Per app and per tree, in order, stopping at the first failure:
 3. **eager_load**: the same process then eager-loads as Rails' finisher does (`before_eager_load` hooks,
    `Zeitwerk::Loader.eager_load_all`, the eager-load namespaces, `Rails.application.eager_load!`).
 4. **runner**: `rails runner 'puts Rails.version'`, the app's own entry point with production's eager loading on.
-5. **tests** (`--tests`): the app's suite in the test environment with Lowrail's outcome recorder (`LOWRAIL=0`,
-   `LOWRAIL_OUTCOMES`), so per-test results are compared as `lowrail verify` compares them.
+5. **tests** (`--tests`): the app’s suite in the test environment, with `script/test_outcomes.rb` loaded through `RUBYOPT` to record per-test results at `TEST_OUTCOMES`.
 
 A failure records its class, message, first app frame, first Rails frame, first gem frame and backtrace.
 

@@ -17,7 +17,7 @@ and enum-generated scopes have **zero calls** in both workloads.
 
 ## 1. Static description sites, then real boot
 
-The [census script](../bench/experiments/bmethod_census.rb) parses app/lib/config
+The [census script](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/bmethod_census.rb) parses app/lib/config
 Ruby with Prism, then separately observes a real boot/eager load with Lowrail
 off. `define_method`/`define_singleton_method` returns retain the original
 UnboundMethod, creation location and later definitions. The live heap sweep
@@ -115,9 +115,9 @@ in JSON, not installed in the gem. No test runtime is loaded by HTTP workers.
 
 Blog uses production `GET /articles` and `GET /articles/1`, each cold, warm,
 warm-repeat: **6/6 HTTP 200**. Fizzy reuses
-[`fizzy_link_fixture.rb`](../bench/experiments/fizzy_link_fixture.rb) and the
+[`fizzy_link_fixture.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/fizzy_link_fixture.rb) and the
 exact six-route vector/natural CSRF+password login from
-[`fizzy_link_http.rb`](../bench/experiments/fizzy_link_http.rb): **18/18 GETs
+[`fizzy_link_http.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/fizzy_link_http.rb): **18/18 GETs
 HTTP 200**. Login GET 200 / POST 302 are recorded separately and excluded.
 `SKIP_TELEMETRY=1`; stock production caches remain enabled across the vector.
 No fake Current, injected signed cookie, app patch or cache-clearing policy.

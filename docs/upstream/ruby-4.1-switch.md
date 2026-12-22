@@ -1,7 +1,7 @@
 # Ruby 4.1.0 switch: pins, dry run and release-day steps
 
 Ruby 4.1.0 is due on 2026-12-25 (4.1.0-preview2 was tagged on 2026-12-08, no RC). On release day the routine
-census cell, CI's lowrail-profile matrix and the Ruby differential gain 4.1.0. The paused engine stays on 4.0.7. A
+census cell, CI's lowrail-profile matrix and the Ruby differential gain 4.1.0. The 4.0.7 pins stay. A
 dry run on preview2 passed in the interpreter, YJIT and ZJIT. It turned up four traps, fixed or written into the
 steps below: census variants, a census `--aa` bug, a mise build without ZJIT, and builds that can share one
 `RUBY_DESCRIPTION`.
@@ -14,7 +14,7 @@ each Ruby gets its own labels and its own A/A.
 
 | Pin | Where | Now | Release day |
 | --- | --- | --- | --- |
-| Engine, sealed pilot, gate | `mise.toml`, `.agents/setup` (4.0.7), `script/gate`, `gate-gems`, `token-ruby`, `blog-test-certificate`, `rails82-setup-check.rb`, `rails-drift`, `rails-main-census`, the 4.0.7 checks in `gem/lib` (sealed, render units, form scaffold), CI `test` job, `release-profile.yml`, [testing.md](../development/testing.md) | 4.0.7 | **stays** (paused engine) |
+| 4.0.7 | `mise.toml`, `.agents/setup`, `rails-main-census`, `release-profile.yml` (the engine's 4.0.7 pins left main with it on 2026-12-21) | 4.0.7 | **stays** |
 | lowrail-profile support matrix | CI `profile` job: 3.3, 3.4, 4.0 × Rails 7.2.4, 8.0.5.2, 8.1.4.1; macOS 3.3 and 4.0; advisory `head` | 3.3–4.0 | **gains 4.1** × the three Rails versions; the macOS newest row moves from 4.0 to 4.1 (Linux keeps 4.0); `head` stays advisory and becomes 4.2.0dev; [README-profile](../../gem/README-profile.md) lists 4.1 once the rows are green |
 | lowrail-profile floor | `gem/lowrail-profile.gemspec` `>= 3.3` | 3.3 | stays |
 | Census and Rails PR evidence | `Census::RUBY_PIN` (`script/census`, also the default of `cpu-census` and `framework-probe`, which now takes `--ruby`), `script/corpus` `LOWRAIL_CORPUS_RUBY`, `.agents/setup` | **4.0.10** since this change (DECISIONS has named it since 2026-11-27; the tools still said 4.0.9). Rounds already running on 4.0.9 pass `--ruby 4.0.9` | **gains a 4.1.0 row** on release day (fresh corpus, own A/A, against a 4.0.10 control on the same Rails commit). The pin moves to 4.1.0 once that baseline is committed: `RUBY_PIN`, `LOWRAIL_CORPUS_RUBY`, `.agents/setup` and the DECISIONS line together. Open bodies keep the Ruby they name |
@@ -22,7 +22,7 @@ each Ruby gets its own labels and its own A/A.
 | Ruby differential | `ruby-differential weekly`: master tip and k0kubun's newest `zjit-headline*` | master, headline | **stays**, and **gains a `v4.1` series**: `weekly --commit v4.1.0 --name v4.1.0-SHA10` on release day, later 4.1.x patch releases compare with it |
 | ZJIT micros of candidates | DECISIONS "master × ZJIT"; `script/upstream-bench` | pinned master | **stays** on master: ZJIT fixes land on master and reach 4.2 |
 | 4.1 measurements | DECISIONS "4.1 is measured on pinned Ruby master" | master | the routine cell moves to 4.1.0 as above; master stays the frontier ([measurement-matrix](measurement-matrix.md)) |
-| `rails-suite`, `min-versions` | `RUBY_VERSION` checks and the running Ruby | ≥ 3.4 | stay |
+| `min-versions` | `RUBY_VERSION` checks and the running Ruby | ≥ 3.4 | stays |
 
 **Why 4.0.10 for the control:** DECISIONS has named 4.0.10 the evidence pin since 2026-11-27, and the release-day
 comparison is new, so it starts there. The weekly boot check moved to 4.0.10 too and stays there.

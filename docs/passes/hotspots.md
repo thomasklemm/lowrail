@@ -58,7 +58,7 @@ this does not price a deployment's info/debug SQL or request-log volume.
 
 ## Protocol and attribution
 
-The shared [`RequestPairs.heap_instructions`](../../bench/request_pairs.rb)
+The shared [`RequestPairs.heap_instructions`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/request_pairs.rb)
 and [`HeapWindows`](../../bench/heap_windows.rb) implement the
 [`c9d2397`](https://github.com/thomasklemm/lowrail/commit/c9d2397f1748579b04f6bddff48bc3bfc53d79b0)
 protocol: six fresh randomized rounds, seed 41231, 50 warmup requests,
@@ -73,13 +73,13 @@ inside ±0.5%; all five actual heap capacities must match within one page.
 There are never more than four Callgrind workers. Two independent two-worker
 cohorts may share that limit; elapsed profiling time is not the metric.
 
-[`hotspots-valgrind.patch`](../../bench/experiments/hotspots-valgrind.patch)
+[`hotspots-valgrind.patch`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/hotspots-valgrind.patch)
 adds a private sampling request to Valgrind 3.19.0. While client instruction
 collection is active, after a randomized initial phase the requesting thread
 draws a SIGPROF sample after a random 32,768–98,303 normal-client Ir
 (mean 65,535.5). It forces the next
 dispatcher poll, rather than accepting the normal long signal-delivery lag.
-[`hotspots.c`](../../bench/experiments/hotspots.c) captures `rb_profile_frames`
+[`hotspots.c`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/hotspots.c) captures `rb_profile_frames`
 directly, as the interpreter path in StackProf 0.2.28 does; it never walks
 Ruby frames during GC. No timer, TracePoint, app method replacement or Lowrail
 setup participates. Captured frame handles are rooted through later GCs.
@@ -94,7 +94,7 @@ driver's first-arm fidelity check. Any empty/truncated/dropped/lost capture or m
 lag above 3,277 Ir rejects the cohort. These checks bound perturbation; they
 do not prove the absence of systematic source-attribution bias.
 
-[`hotspots.rb`](../../bench/experiments/hotspots.rb) classifies the same stacks
+[`hotspots.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/hotspots.rb) classifies the same stacks
 on three separate axes: subsystem, Rails component/gem, and gem/file prefix.
 Native `<cfunc>` frames are removed before selecting the source owner.
 Source-prefix classification is deliberately explicit, not inferred from an

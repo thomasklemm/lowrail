@@ -128,7 +128,7 @@ class WorkloadsTest < Minitest::Test
           2.times { d.requests.each { replay.perform(_1) } }
           puts JSON.generate(a: a, b: SENT)
         RUBY
-      sent = ruby_json(File.read(File.join(dir, "contract.rb")), chdir: dir, setup: false,
+      sent = ruby_json(File.read(File.join(dir, "contract.rb")), chdir: dir,
         env: { "RAILS_ENV" => "test", "RUBYOPT" => "-I#{GEM_LIB}" })
       assert_equal sent["a"], sent["b"]
       sent = sent["b"]

@@ -1157,3 +1157,17 @@ Spent: LEC1 merged (its item records it). ZL3 is held, now said where it is name
 Spent: PEV1 and LEC1 both merged; each item keeps its `cap_exception` with Thomas's words.
 
 >  Exception: PEV1 opens as an 11th (Thomas, 2026-11-30, recorded as its `cap_exception`). Exception: LEC1 opens as an 11th (Thomas, 2026-12-14: "Ich erteile die Freigabe für alles. Bitte mit Astra 6.3 jeweils alles reviewen lassen und dann die Aktionen ausführen.", recorded as its `cap_exception`).
+
+## Engine archived on 2026-12-21
+
+### Lowrail reoriented toward upstream fixes: 'The Rust core and the lowering runtime are paused'
+
+Replaced by Thomas's decision of 2026-12-21 to take the engine off main; it is at the tag `engine-archive-2026-12-21`.
+
+> **The Rust core and the lowering runtime are paused** (Thomas, 2026-11-27): `src/` and the lowering parts of `gem/`
+> stay in the tree unchanged, not deleted and not promoted ([PLAN.md](PLAN.md)). lowrail-profile is developed.
+
+### AGENTS.md: 'Paused' and 'Lowering invariants'
+
+The paused-engine layout line and the seven lowering invariants left AGENTS.md; the invariants are kept in
+[prototype.md](prototype.md#lowering-invariants), next to how to restore the engine.

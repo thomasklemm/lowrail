@@ -1,12 +1,51 @@
-# Lowering prototype (paused)
+# Lowering prototype (archived)
 
-> **Paused since 2026-11-27** (Thomas): the Rust core in `src/` and the lowering runtime in `gem/` stay in the
-> tree unchanged and are not developed ([PLAN.md](PLAN.md), [DECISIONS](DECISIONS.md#lowrail-reoriented-toward-upstream-fixes-and-advisory-types-2026-11-02)).
-> This page is the README section that described them until then, moved here unchanged apart from links and heading levels.
+> **Archived on 2026-12-21** (Thomas): the Rust core, the lowering runtime and its passes, their tests, harnesses and
+> gates left main and are at the annotated tag
+> [`engine-archive-2026-12-21`](https://github.com/thomasklemm/lowrail/tree/engine-archive-2026-12-21). The engine was
+> paused on 2026-11-27 ([DECISIONS](DECISIONS.md#lowrail-reoriented-toward-upstream-fixes-and-advisory-types-2026-11-02)).
+> This page is the README section that described it until then, moved here unchanged apart from links and headings.
 
+## Restoring the engine
 
-Lowrail's original prototype, as it stood on 2026-10-22. It stays in the tree
-as research, unchanged and not promoted
+* **Run it or reproduce older evidence:** `git worktree add ../lowrail-engine engine-archive-2026-12-21`. The records
+  on main (this page, [bench.md](bench.md), `docs/passes/`, `docs/m0/` and the other engine pages) name scripts and
+  paths as they are at that tag, including `bench/request_pairs.rb` (the request-pairs driver, also for app fixes) and
+  `lowrail bench`. The tag's README and `docs/development/testing.md` describe its gates (`script/gate`).
+* **Bring it back to main:** revert the commit "Remove the archived lowering engine" (`git log --grep`). That reverses
+  Thomas's decision, so ask him first.
+
+## Lowering invariants
+
+These held for every change to the engine (AGENTS.md until 2026-12-21).
+
+1. **Never break an app.** A missing, stale, or incompatible build must be a
+   silent no-op. Any lowered method keeps its name, parameters, visibility,
+   and original body as fallback.
+2. **Every specialization is guarded** by the boot facts it assumes, listed in
+   the manifest. No unguarded assumption about method resolution, schema, or
+   config.
+3. **Support claims need `lowrail verify`**: identical per-test outcomes with
+   Lowrail on and off, and non-zero fast-path hits for the units claimed.
+4. **Speed claims need a benchmark** against the same app without Lowrail,
+   using `lowrail bench` ([bench.md](bench.md)): interpreter
+   instruction counts with fixed heap and passing A/A/heap controls are
+   primary. YJIT (and later ZJIT) results count only when every measured
+   window passes the JIT-flat gate. Rejected cohorts are recorded, not rerun
+   until green.
+5. **Record why something was not lowered.** The ledger is the progress
+   measure; do not hide gaps.
+6. **Exact means exact mid-request too.** A check at entry does not cover
+   code that the lowered region evaluates later (helper arguments,
+   `to_param`, callbacks). Either certify each such boundary or refuse.
+7. **Preserve lazy loading.** Lowrail never forces loading of app/framework
+   constants or runs on_load hooks earlier than the app would; passes observe
+   already-loaded constants and subscribe to Zeitwerk/ActiveSupport on_load.
+
+## Overview
+
+Lowrail's original prototype, as it stood on 2026-10-22. It was kept as
+research, unchanged and not promoted
 ([decision](DECISIONS.md#lowrail-reoriented-toward-upstream-fixes-and-advisory-types-2026-11-02)).
 
 The prototype's aim: **make an existing Rails app faster without rewriting
@@ -174,7 +213,7 @@ when scope or acceptance changes; retain superseded records as historical.
   The priced three-unit form/token/collection artifact is unaffected.
   Unsupported shapes, stale or mode-mismatched artifacts, and the Bundlebun
   boundary stay original
-  ([pass ledger](decisions-prototype.md#passes), [loaders](loaders.md)).
+  ([pass ledger](decisions-prototype.md#passes), [loaders](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md)).
 
 ### Also on main (2026-10-22)
 
@@ -383,7 +422,7 @@ uninstall or mode forcing. Doctor compares startup/after-boot modes separately.
 
 `--passes` must start with `default` or `all-opt-in`, then applies
 `+name`/`-name` in order. Names are the stable
-`area/name` identifiers in [docs/ARCHITECTURE.md](ARCHITECTURE.md).
+`area/name` identifiers in [docs/ARCHITECTURE.md](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/ARCHITECTURE.md).
 Short aliases are `memo`, `preload_plans`, `ar_instantiate`, `ar_plans`,
 `digest_memo`, `inertia_config`, `props` and `endpoint`, but only `props` and
 `endpoint` remain eligible for guarded selection. The others refuse even in
@@ -392,7 +431,7 @@ use `--sealed --env production` and require explicit production acceptance
 of the [sealed contract](sealed.md). Production artifacts refuse in test;
 the separate opt-in [verification-only AR certificate](test-certificate.md)
 does not bypass that boundary.
-File formats are documented in [docs/FORMATS.md](FORMATS.md).
+File formats are documented in [docs/FORMATS.md](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/FORMATS.md).
 
 `LOWRAIL_VERIFY_LOADS=1 lowrail verify APP` also compares non-autoloading
 constant censuses, Zeitwerk-loaded paths and executed Active Support load
@@ -416,7 +455,7 @@ decision, and Lowrail works next to them:
   [Freezolite](https://github.com/ruby-next/freezolite)): fewer allocations,
   but mutating a literal then raises. Enable it only after your suite passes
   with it. Lowrail compiles each file with the same options the app's loaders
-  use ([loaders.md](loaders.md)).
+  use ([loaders.md](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md)).
 
 ## Lowering sections moved from STATUS.md (2026-11-27)
 
@@ -816,7 +855,7 @@ the separate contract; test processes refuse sealed artifacts. See the
   no `load_iseq` definition (preserves Bootsnap and require-hooks/Freezolite
   method chains and adapter selection in every tested order), per-file compiler
   contracts captured from the booted app, unchanged-source/original-ISeq
-  fingerprints, and original-only Bootsnap caches ([survey and tests](loaders.md));
+  fingerprints, and original-only Bootsnap caches ([survey and tests](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md));
   template seam (lowered handler code while the source digest matches),
   guards that reset on every definition path and revalidate lazily
   (including stubs on single objects), per-view-class checks, env check,
@@ -927,7 +966,7 @@ the separate contract; test processes refuse sealed artifacts. See the
 | Campfire (Rails 8.2 alpha) | 1/4 `link_to`, 108/162 route sites (51 `_url`) | 634/634 identical (2 skips both ways), 13238 hits across 52 units, 0 fallbacks; with `+preload_plans` 786 preload hits | M0 in `docs/m0/campfire.md`; preload results in [pass notes](passes/preload-plans.md) |
 | [Private Rails app with Inertia Rails](m0/private-inertia-app.md) | Historical route sites + one opt-in digest site; no eligible `link_to` sites | Unit/request and browser outcomes identical; route/digest hits, zero fallbacks; SQL-trace caveat in notes | Historical digest micro 298.40 → 129.81 µs; page C −14.3%, pages A/B within noise; about 20.7% non-untyped returns. Guarded digest now refused; not current admission |
 | PingCRM (Rails 8.1.4, Ruby 4.0.7) | 30/30 route sites, 4 route units + preload | 26/26 identical, 11 route + 7 preload hits | [Public Inertia M0](m0/inertia.md); seed 41231, browser suite included |
-| Redprints CFP (Rails 8.1.3, Ruby 4.0.7) | 25/27 route sites, 14 route units; 9 Ruby files compiled | 50/50 non-system + 12/12 browser outcomes identical; 25 + 19 fast-path hits, **zero fallbacks** in both runs | Freezolite delivery and dynamic mounted-engine script completion fixed ([loader survey](loaders.md)) |
+| Redprints CFP (Rails 8.1.3, Ruby 4.0.7) | 25/27 route sites, 14 route units; 9 Ruby files compiled | 50/50 non-system + 12/12 browser outcomes identical; 25 + 19 fast-path hits, **zero fallbacks** in both runs | Freezolite delivery and dynamic mounted-engine script completion fixed ([loader survey](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md)) |
 | React Starter Kit (Rails 8.1.4, Ruby 4.0.7) | 23/26 route sites, 8 route units + preload | 36/36 identical, 25 route hits across 7 units; no preload hits | [M0](m0/inertia.md) includes healthy SSR HTML and authenticated JSON |
 
 Public Inertia builds and `observe` completed on all three. Lowrail-off
@@ -1152,7 +1191,7 @@ Build captures the app's real compiler calls, including Freezolite's temporary
 defaults and Bootsnap's selected per-file options. Runtime requires the same
 recipe, original ISeq and source bytes before substituting lowered code;
 Bootsnap caches only originals. Installation-order and ecosystem details are
-in [loader composition](loaders.md). This is delivery/correctness work, not a
+in [loader composition](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md). This is delivery/correctness work, not a
 speed claim.
 
 Executed on Ruby 4.0.7, using the `script/corpus` pins and seed 41231:

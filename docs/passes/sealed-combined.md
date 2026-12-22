@@ -7,7 +7,7 @@ Only form has a production certificate. Token and collection are explicitly
 pricing specimens; no pass promotion, default change, filter flattening or
 whole-app support follows from this study.
 
-The [adapter](../../bench/experiments/sealed_combined.rb) retains the real
+The [adapter](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_combined.rb) retains the real
 passive form unit. It uses the accepted token/collection render operations,
 but not their effectful micro installers. Two targeted observers capture
 the partial and proxy during real original rendering. After that original
@@ -20,7 +20,7 @@ pricing workload; it is not production token/collection admission.
 
 ## Combined-artifact review gate
 
-The [checker](../../bench/experiments/sealed_combined_check.rb) reuses the
+The [checker](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_combined_check.rb) reuses the
 production cold worker/comparator with explicit `expected_jit: "interpreter"`.
 Its default remains actual production/YJIT. Interpreter workers disable Rails'
 automatic YJIT before initialization and assert actual interpreter mode

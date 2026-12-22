@@ -487,7 +487,7 @@ mise exec -- ruby script/blog-production-verify run \
   --entropy-companions --breadth
 ```
 
-The [scenario driver](../fixtures/corpus/blog_scenarios.rb) maps each source
+The [scenario driver](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/fixtures/corpus/blog_scenarios.rb) maps each source
 test ID to concrete production assertions. Every additional case starts a
 **fresh production/YJIT worker**, after restoring the same four closed SQLite
 files and clearing tmp. There are 24 workers per arm (one legacy two-GET
@@ -663,7 +663,7 @@ action and its synchronous after-commit callbacks return. It is not a sleep,
 queue-empty heuristic, Rails test adapter, callback suppression or a prepared
 Lowrail-only control. No more requests run in that worker afterwards.
 
-The [bounded implementation](../fixtures/corpus/blog_completion.rb) checks
+The [bounded implementation](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/fixtures/corpus/blog_completion.rb) checks
 the audited source hashes for Rails 8.1.4, Solid Cable 4.1.0 and Solid Queue
 1.7.0 before inspecting their existing objects. It never calls the lazy
 `ActionCable.server`/`pubsub` constructors to create unused components.
@@ -814,14 +814,14 @@ whole-app support, seal certification or unsampled-input claim follows.
 
 ## The evidence gap and the claim we can actually make
 
-[`Manifest`](../gem/lib/lowrail/manifest.rb) admits sealed-v1 only with the
+[`Manifest`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/gem/lib/lowrail/manifest.rb) admits sealed-v1 only with the
 production environment, explicit acceptance and registered sealed-only units.
-[`Sealed.activate`](../gem/lib/lowrail/sealed.rb) and
-[`FormScaffold.activate`](../gem/lib/lowrail/form_scaffold.rb) have additional
+[`Sealed.activate`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/gem/lib/lowrail/sealed.rb) and
+[`FormScaffold.activate`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/gem/lib/lowrail/form_scaffold.rb) have additional
 production/source/inventory predicates. These are independent gates; matching
 the manifest alone does not prove activation. Keep every refusal.
 
-The [breadth probe](../fixtures/corpus/breadth_production_spec.rb) has two
+The [breadth probe](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/fixtures/corpus/breadth_production_spec.rb) has two
 examples/app. Wikino and RubyToolbox hit specific sealed paths; CRM does not.
 The [reported results](compat.md#sealed-production-probes-bounded-non-vacuous-coverage)
 are smoke/contract evidence, not whole-suite active coverage. Default/opt-in
@@ -949,7 +949,7 @@ the declared observed configuration until observer transparency is checked.
   A matching digest of a wrong error page is not a pass.
 * **SQL:** preserve order, SQL, bind **values**, cache flags, row counts and
   transaction boundaries per request and per job. The existing
-  [`SqlTrace`](../gem/lib/lowrail/sql_trace.rb) deliberately masks timestamps/
+  [`SqlTrace`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/gem/lib/lowrail/sql_trace.rb) deliberately masks timestamps/
   long numbers and records bind classes rather than values; its digest alone
   cannot establish exact production query equality. Background work must be
   attributed to a causal request/job and checked on its own worker thread;

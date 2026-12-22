@@ -12,7 +12,7 @@ cheaper but not behavior-equivalent; restoring the contract is not free.
 
 ## Scope and equivalence gate
 
-The handwritten [specimen](../../bench/experiments/sealed_renderer.rb) accepts
+The handwritten [specimen](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_renderer.rb) accepts
 only unmounted, successful GET-shaped `/articles/1`, `/2`, `/3` requests
 without Accept, User-Agent, query or conditional headers. Unknown shapes
 use original Rails; missing records retain Rails' exception pipeline.
@@ -23,7 +23,7 @@ Instruction cohorts price **stock `/articles/1` with two comments**. IDs 2/3
 and the explicit empty-comments fixture are correctness cases, not additional
 instruction cohorts; no performance claim is made for those cardinalities.
 
-The existing [isolated endpoint comparator](../../bench/experiments/blog_endpoint_check.rb)
+The existing [isolated endpoint comparator](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/blog_endpoint_check.rb)
 has an explicit opt-in specimen hook. Its original 144-case mode is retained.
 Experimental mode adds an **empty-comments-only** fixture and subscriber
 snapshots of actual article class/attributes/persistence/association-loaded
@@ -90,8 +90,8 @@ specimen exhaust every composition allowed by sealed.md.
 ## Remaining real-Rails residual: separate boundary counters
 
 Interpreter-only diagnostic arms execute the same final endpoint, with
-[native collection gates](../../bench/experiments/sealed_residual.c) around
-[named live boundaries](../../bench/experiments/sealed_residual.rb).
+[native collection gates](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_residual.c) around
+[named live boundaries](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_residual.rb).
 They use the same pinned Callgrind, not a timer or Ruby source inference from
 C interpreter frames. Nested selected boundaries count once; N=0 subtracts
 the gate seam. Scope export requires GC-free windows; the reporter refuses
@@ -204,7 +204,7 @@ fusion has the largest remaining specimen budget: **217,108 Ir**, about
 composition (81,417) are smaller. These are historical cumulative-stage
 differences, **not** a price or stacking claim for a new production pass.
 
-The [isolated micro](../../bench/experiments/sealed_collection.rb) is prepared
+The [isolated micro](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_collection.rb) is prepared
 against stock `view.render(article.comments)`, with the actual captured
 view/parent and **stock compiled partial**, not the specimen's handwritten
 comment. It retains real SQL/AR objects, collection-event payload/timing,
@@ -253,7 +253,7 @@ No runtime, registry, inventory, default or quarantine changes are involved.
 The old 81,417/45,154 Ir cumulative-stage differences motivate pricing; they
 are **not** new prices, additive budgets or speed claims.
 
-The [hidden-token micro](../../bench/experiments/sealed_tokens.rb) replaces
+The [hidden-token micro](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_tokens.rb) replaces
 only `token_tag`'s hidden-input composition at nil-token sites. Protection
 checks, `form_authenticity_token`, per-form HMAC/masking, request/session,
 token-name conversion, escaping, autocomplete configuration and fresh output
@@ -266,7 +266,7 @@ masks. Original/checks/residue/complete-candidate arms are prepared; separate
 arm medians must not be added. Only native replay comparisons normalize
 independent token values, after decoding and validating each real token.
 
-The [filter specimen](../../bench/experiments/sealed_filters.rb) removes only
+The [filter specimen](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_filters.rb) removes only
 the generic callback sequence interpreter for the observed six-entry chain.
 It keeps the **actual compiled Before/After objects**: conditions, browser
 filter, `performed?` terminator, halted-callback hook and skipped after callbacks

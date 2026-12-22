@@ -551,7 +551,7 @@ is introduced by the pricing run.
 ## Untimed heap preconditioning: prefer N=10 on the existing tool
 
 **Untimed evidence; the subsequent N=10 approval is recorded below.** The tracked
-[`fizzy_link_heap.rb`](../bench/experiments/fizzy_link_heap.rb) uses
+[`fizzy_link_heap.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/fizzy_link_heap.rb) uses
 **Valgrind tool=none**, never starts an Ir cohort, and exports every window's
 pages and exact hit ledger. The [machine report](fizzy-link-heap.json) retains
 failed experiments as well as the final two phase-order pairs.
@@ -711,7 +711,7 @@ request Ir by 24 would not recover either quantity, or separate guards from
 rendering. Nor does a reduction in one native function establish which Ruby
 call removed it. Do not assign a common average to asymmetric sites.
 
-The [offline analyzer](../bench/experiments/block_link_attribution.rb) resolves
+The [offline analyzer](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/block_link_attribution.rb) resolves
 compressed function/object IDs separately in each dump, combines recursion
 clones of the same native symbol, excludes inclusive `calls=` cost rows,
 and checks every input digest, all 72 self-cost totals and window values.

@@ -119,7 +119,7 @@ class ProfileRecordTest < Minitest::Test
         requests = Lowrail::Workloads.load("lowrail/workloads.rb").requests
         puts JSON.generate(injected: $lowrail_injected, requests: requests.map { [_1.name, _1.path] })
       RUBY
-      evaluated = ruby_json(check, chdir: dir, setup: false, env: { "RAILS_ENV" => "test", "RUBYOPT" => "-I#{GEM_LIB}" })
+      evaluated = ruby_json(check, chdir: dir, env: { "RAILS_ENV" => "test", "RUBYOPT" => "-I#{GEM_LIB}" })
       assert_nil evaluated["injected"], recorded
       name, path = evaluated["requests"].find { _1[0].include?("lowrail_injected") }
       assert_equal "GET /widgets.#{injected}", name
@@ -197,7 +197,7 @@ class ProfileRecordTest < Minitest::Test
         end
         puts JSON.generate(replays.sort_by { _1[:declared][1]["q"] })
       RUBY
-      replay = ruby_json(check, chdir: dir, setup: false, env: { "RAILS_ENV" => "test", "RUBYOPT" => "-I#{GEM_LIB}" })
+      replay = ruby_json(check, chdir: dir, env: { "RAILS_ENV" => "test", "RUBYOPT" => "-I#{GEM_LIB}" })
       assert_equal [["get", { "q" => "needle" }, nil, "application/json"], ["get", { "q" => "xml" }, nil, "application/xml"]],
         replay.map { _1["declared"] }, recorded
       assert_equal [{ "method" => "GET", "query" => { "q" => "needle" }, "body" => {}, "accept" => "application/json" },

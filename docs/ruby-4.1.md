@@ -189,7 +189,7 @@ These are **Lowrail-on-4.1 safe refusals**, not Rails test failures.
 The table records the step-2 outcome/SQL matrix, not a later loader-census
 certificate. Subsequent main-branch work found a reproducible require-hooks
 adapter-selection/load-order difference on Ruby 4.0.7, including with no
-active units ([loader refusal](loaders.md#unresolved-require-hooks-adapter-selection)). That is
+active units ([loader refusal](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md#unresolved-require-hooks-adapter-selection)). That is
 a Lowrail delivery boundary, not a preview-specific Rails failure. This study
 did not rerun that expanded strict loader matrix on 4.1; the earlier green
 outcomes must not be presented as proof that the ordering difference is absent.
@@ -615,7 +615,7 @@ certificates resolve at the actual root. File ISeqs are AOT-compiled for the
 requested deploy path with the observed loader recipe, independent original
 and lowered source digests, a binary digest, and a live-original ISeq check.
 Unreproducible nested frames/opaque path-bound certificates refuse explicitly;
-old artifacts require rebuilding. See [deploy paths](loaders.md#deploy-paths).
+old artifacts require rebuilding. See [deploy paths](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/loaders.md#deploy-paths).
 `sealed-v1`/`sealed_only` admission and quarantine remain in force after
 integration with the separately published sealed tier.
 

@@ -55,7 +55,7 @@ remain. The rule is **strict-flat, fixed-budget, all-workers, no rescue**:
    blockers. A green dry run alone cannot authorize a cohort. A red one stops
    this candidate; retain it, do not extend warmup until green.
 
-The bench-only [native driver](../../bench/experiments/production_yjit_dry.rb)
+The bench-only [native driver](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/production_yjit_dry.rb)
 runs each off-A/off-B/production arm once in each phase order: **six native
 processes**, sequential, seed 41231. It executes the unchanged shared heap
 worker and native counter extension **without Valgrind**. Counter client
@@ -340,7 +340,7 @@ maintenance variability or a correct app can reject this conservative design.
 
 ### Mechanical adapter: one bounded synthetic validation
 
-The alternative [extension](../../bench/experiments/all_thread_callgrind.c)
+The alternative [extension](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/all_thread_callgrind.c)
 uses `VALGRIND_MONITOR_COMMAND("zero")` and `"dump lowrail-window"` in the
 client process. In pinned Valgrind 3.19 these synchronous monitor handlers cover
 all registered threads, unlike ordinary `CALLGRIND_ZERO_STATS`/`DUMP_STATS`
@@ -354,7 +354,7 @@ in the future consumer. Registration is bounded and overflow refuses.
 
 Exactly the authorized **one two-pthread C process, one interpreter-only Ruby
 API smoke, one native refusal process** ran. No Rails, YJIT app, timing/price
-cohort or slot. The [driver](../../bench/experiments/all_thread_attribution.rb)
+cohort or slot. The [driver](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/all_thread_attribution.rb)
 retains source snapshots, native binaries, commands, dumps, logs and hashes;
 `--resume` reanalyses successful retained commands without executing them again.
 The later parser-only addition reports C-entry costs from those same dumps;

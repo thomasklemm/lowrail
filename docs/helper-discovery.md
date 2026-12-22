@@ -6,7 +6,7 @@ sites in the currently accepted shape delivered as `app/views/**/*.html.erb`.
 Forms remain named refusals. Source shapes, template-delivery candidates,
 successful lowering, admitted units and actual runtime hits are distinct.
 
-The reusable [Prism census](../script/helper-census) produces the
+The reusable [Prism census](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/script/helper-census) produces the
 [machine-readable report](helper-census.json). Every site records file/line,
 helper, positional argument kinds/literal count, name/block shape, target
 and target-argument kinds, literal/dynamic option keys and values,

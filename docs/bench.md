@@ -1,15 +1,12 @@
 # Request costs and benchmark method
 
-`bench/request_pairs.rb` isolates Lowrail's setup cost from its enabled passes.
-Use the `script/corpus` pins and production database/assets/authentication
-setup described in the [Campfire M0](m0/campfire.md). Ruby 4.0+ is required;
-these runs use the repository's Ruby 4.0.7. **Callgrind instructions are the
-primary work metric; native YJIT CPU/wall time and allocations are secondary.**
-
-For a reusable off/off/on route screen with exact responses, allocations,
-paired total/no-GC Ir and per-window cache/background audits, see
-[`script/screen` (Bet P)](screen-platform.md). Its cheap tool=none budget
-precedes the finite ±0.1% A/A instruction protocol; no app patches are needed.
+`bench/request_pairs.rb` measured Lowrail's setup cost, its enabled passes and app fixes (layer `app_fix`). It left
+main with the lowering engine on 2026-12-21, together with `lowrail bench` and `script/screen`; run them from a checkout
+of the tag `engine-archive-2026-12-21` ([restoring the engine](prototype.md#restoring-the-engine),
+[whole requests](upstream/body-numbers.md#whole-requests)). The records below name paths as they are at that tag and
+stay as they were. Use the `script/corpus` pins and production database/assets/authentication setup described in the
+[Campfire M0](m0/campfire.md). **Callgrind instructions are the primary work metric; native YJIT CPU/wall time and
+allocations are secondary.**
 
 ## Current accepted request results
 

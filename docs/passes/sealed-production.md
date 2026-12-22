@@ -190,7 +190,7 @@ is not repaired or normalized by these units.
 
 ## Explicit fixture boundary
 
-[`BlogShowGetOnly`](../../fixtures/corpus/blog_show_get_only.rb) is a separately
+[`BlogShowGetOnly`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/fixtures/corpus/blog_show_get_only.rb) is a separately
 named, tracked fixture, **not a hidden BlogProduction variant**. It creates
 fresh schemas and inserts three literal articles and three comments, with
 comment counts 2/1/0 and a fixed timestamp, without callbacks/jobs. Preparation
@@ -214,7 +214,7 @@ It must not be compared with −17.86%, older form prices or any older cohort.
 
 The public CLI regression builds an isolated artifact containing exactly
 form/token/collection, with no delivered files/templates. The reusable
-[`sealed_production_check.rb`](../../bench/experiments/sealed_production_check.rb)
+[`sealed_production_check.rb`](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/bench/experiments/sealed_production_check.rb)
 then runs restored production workers, not a pricing installer:
 
 1. Raw off/off/on remains `rejected_off_control` for real entropy/clock fields.
