@@ -15,8 +15,10 @@ module RailsCensus
       raise "fresh output required" if File.exist?(output)
       require ENV.fetch("CENSUS_CPU_EXT")
       ops = workloads(name)
-      only = ENV["CENSUS_ONLY"]&.split(",")
-      ops = ops.select { only.include?(_1.name) } if only
+      if only = ENV["CENSUS_ONLY"]
+        names = ops.any? { _1.name == only } ? [only] : only.split(",")
+        ops = ops.select { names.include?(_1.name) }
+      end
       raise "no workloads selected" if ops.empty?
       results = ops.map { |op| cpu_measure(op) }
       File.write(output, JSON.generate(app: name, ruby: RUBY_DESCRIPTION, mode: mode, yjit: RubyVM::YJIT.enabled?,

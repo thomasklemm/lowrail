@@ -1,0 +1,78 @@
+From c03e56c62a0b2e23445c2878713d1520119e6f36 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Tue, 22 Dec 2026 11:04:47 +0000
+Subject: [PATCH] Use the column indexes when walking lazy attributes
+
+The column map already has the slot for each name. Yield both together
+so listing names and building hashes skip a second lookup per column.
+---
+ activemodel/lib/active_model/attribute_set.rb | 18 +++++++++---------
+ activemodel/lib/active_model/indexed_row.rb   |  9 +++++++++
+ 2 files changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/activemodel/lib/active_model/attribute_set.rb b/activemodel/lib/active_model/attribute_set.rb
+index 4e7d24a647..a5c0877d64 100644
+--- a/activemodel/lib/active_model/attribute_set.rb
++++ b/activemodel/lib/active_model/attribute_set.rb
+@@ -353,14 +353,15 @@ def key?(name)
+
+     #: () -> Array[String]
+     def keys
+-      row_keys.keep_if do |name|
+-        index = index_for_name(name)
++      keys = []
++      indexes.each_pair do |name, index|
+         if attribute = lookup(index)
+-          attribute.initialized?
+-        else
+-          IndexedRow.key_at?(@row, index) || attribute_at(name, index).initialized?
++          keys << name if attribute.initialized?
++        elsif IndexedRow.key_at?(@row, index) || attribute_at(name, index).initialized?
++          keys << name
+         end
+       end
++      keys
+     end
+
+     #: () -> bool
+@@ -389,8 +390,7 @@ def unchanged_since_load? # :nodoc:
+     #: () -> Hash[String, untyped]
+     def to_hash
+       hash = {}
+-      indexes.each_key do |name|
+-        index = index_for_name(name)
++      indexes.each_pair do |name, index|
+         if !lookup(index) && IndexedRow.key_at?(@row, index)
+           hash[name] = value_at(index, name)
+         else
+@@ -547,8 +547,8 @@ def attributes_to_hash
+         hash = {}
+         return hash unless snapshot
+
+-        indexes.each_key do |name|
+-          if attribute = snapshot[index_for_name(name)]
++        indexes.each_pair do |name, index|
++          if attribute = snapshot[index]
+             hash[name] = yield(attribute)
+           end
+         end
+diff --git a/activemodel/lib/active_model/indexed_row.rb b/activemodel/lib/active_model/indexed_row.rb
+index bf93587146..4b23bfc73f 100644
+--- a/activemodel/lib/active_model/indexed_row.rb
++++ b/activemodel/lib/active_model/indexed_row.rb
+@@ -333,6 +333,15 @@ def each_key(&block)
+         self
+       end
+
++      #: () ?{ (String, Integer) -> void } -> (self | Enumerator[[String, Integer], self])
++      def each_pair(&block)
++        return enum_for(:each_pair) { size } unless block
++
++        @indexes.each_pair(&block)
++        @extra.each_pair(&block)
++        self
++      end
++
+       #: () -> Array[String]
+       def keys
+         @indexes.keys + @extra.keys

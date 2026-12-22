@@ -6,8 +6,10 @@ require "tmpdir"
 
 root = File.expand_path("..", __dir__)
 env = ENV.slice("PATH", "HOME", "USER").merge("DUMMY_SECRET" => "invented", "GH_TOKEN" => "invented",
-  "CENSUS_WARMUP" => "37", "SEED" => "private", "AMP_SECRET_ENV_NAMES" => "SEED")
+  "CENSUS_WARMUP" => "37", "SEED" => "private", "AMP_SECRET_ENV_NAMES" => "SEED",
+  "RUBY_GC_HEAP_3_INIT_SLOTS" => "20000", "RUBY_GC_HEAP_INIT_BYTES" => "33554432")
 check = 'abort if ENV.values_at("GH_TOKEN", "DUMMY_SECRET", "SEED").any? || ENV["CENSUS_WARMUP"] != "37"'
+check += '; abort unless ENV.values_at("RUBY_GC_HEAP_3_INIT_SLOTS", "RUBY_GC_HEAP_INIT_BYTES") == %w[20000 33554432]'
 Dir.mktmpdir do |dir|
   probe = File.join(dir, "probe.rb")
   File.write(probe, check)

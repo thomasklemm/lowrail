@@ -1,0 +1,18 @@
+diff --git a/config/database.example.yml b/config/database.example.yml
+--- a/config/database.example.yml
++++ b/config/database.example.yml
+@@ -2,5 +2,4 @@
+   adapter: postgresql
+   encoding: utf8
+   pool: 5
+-  host: localhost
+   password:
+diff --git a/config/initializers/new_framework_defaults.rb b/config/initializers/new_framework_defaults.rb
+--- a/config/initializers/new_framework_defaults.rb
++++ b/config/initializers/new_framework_defaults.rb
+@@ -14,5 +14,2 @@
+ # Enable origin-checking CSRF mitigation. Next major version defaults to true.
+ Rails.application.config.action_controller.forgery_protection_origin_check = true
+-
+-# Make Ruby 2.4 preserve the timezone of the receiver when calling `to_time`.
+-ActiveSupport.to_time_preserves_timezone = true

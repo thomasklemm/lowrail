@@ -229,7 +229,9 @@ module BackgroundWorkloads
 
   # An opened connection (the app's Connection#connect and the welcome frame).
   def open_socket(env)
-    socket = ActionCable::Server::Socket.new(ActionCable.server, env.dup)
+    server = ActionCable.server
+    server = server.websocket_server if server.respond_to?(:websocket_server)
+    socket = ActionCable::Server::Socket.new(server, env.dup)
     client = ClientStandIn.new
     socket.instance_variable_set(:@websocket, client)
     socket.send(:handle_open)
@@ -354,6 +356,7 @@ module BackgroundWorkloads
           locals: { leaf: page, user: user })
       },
       subscribe_op(c, "leaf page (being_edited stream)", [cookie].to_h, [turbo_stream(leaf, :being_edited)]),
+      op(c, "GET picture edit", :html) { client.get("/books/#{book.id}/pictures/#{picture_leaf.id}/edit") },
       *storage_ops(c, "book cover", Book, book.id, :cover, variant: { resize_to_limit: [600, 600] }, client: client),
       *storage_ops(c, "picture image", Picture, picture_leaf.leafable_id, :image, variant: :large, client: client),
     ]

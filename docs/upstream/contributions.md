@@ -1595,6 +1595,14 @@ None.
 
 ## Investigated, not submitted
 
+- **[Census 15](rails-main-census-2026-12-22.md), 2026-12-22.** [AIP1](../../bench/upstream/pr-queue/items/AIP1.md)
+  walks lazy attributes by name and slot. Opus approved `c03e56c62a`; Thomas has not reviewed it. The ten-row query
+  including hash conversion used 1.6–3.3% fewer interpreter instructions, the rendered JSON request 0.79% fewer.
+  No resolved timing gain. AMD1 stays parked: the patch no longer applies and interpolation changes encoding.
+  Sharing methods by slot added 0.92–1.75% to the first worker cycle including the initial GET. Investigate repeated
+  pattern checks. Keep the connection safeguards despite the JSON PATCH and disk GET increases. Static variants,
+  bulk SQL iteration and mailer assigns were too small to build. Nothing submitted.
+
 - **P-TEST 2, the framework's share of whole app suites (2026-11-27): nothing opened** ([record](test-overhead-2.md)).
   Nine census app suites on Rails main, Ruby 4.0.10 YJIT and master ZJIT. SQL debug logging is the one large
   framework part (median 8.5% / 8.3% of suite CPU), and on main a logged query costs about 61% more instructions in
