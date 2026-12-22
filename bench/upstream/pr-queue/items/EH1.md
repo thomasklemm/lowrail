@@ -17,12 +17,14 @@ impact: "Ruby 4.1 regression for every released Rails (7.2.4, 8.0.5.2, 8.1.4.1):
 evidence: [docs/upstream/ruby-4.1-rails-2026-12.md, bench/upstream/ruby-4.1-compat-2026-12/rails/raw-2026-12-22.tar.xz]
 rank: 1
 risky: false
-state: built
+pr: 90
+state: ready
 note: "2026-12-22: built on error_highlight master 1f81215834 (0.7.3 plus Prism compatibility), fork branch only, nothing posted. Ruby 4.1.0 ships error_highlight as a default gem on 2026-12-25, so this only helps released Rails on 4.1.0 if ruby/ruby syncs it before the release; otherwise in a 4.1.x. No AI policy in the repo (no CONTRIBUTING, no PR template, no AI_POLICY); ae50da6cc4 itself carries a Claude co-author trailer. Search: no open or closed issue or PR in ruby/error_highlight about prism gem nodes or 'Exception is expected'; issue 88 (release for 4.1.0) closed."
 ownership: {date: 2026-12-22, checked: ["open PRs cross-referencing #85","open PRs naming spot that change Gemfile, lib/error_highlight/base.rb"], hits: []}
 passes:
   - {reviewer: astra, orb: T-01a29da1-6dfa-7039-a65e-23383fffaff7, head: "86de5522e0", date: 2026-12-22, verdict: changes, open: "Must-fix with exact replacements: Gemfile `gem \"prism\" if RUBY_VERSION >= \"4.1\"` (master Bundler omitted the test without it), `omit unless defined?(Ruby::Prism)` (Ruby 3.3's Prism 0.19 has no breadth_first_search), `node = Prism.parse(\"foo.bar(1)\\n\").value.statements.body.first`, drop the trailing code comment (restates the condition); body replaced with permalinks and without 'any'. Code approach approved: no ID matching in spot, no module-specific comparisons in Spotter, backtrace lookup still gated by PrismCompat. Probe: 98 gem-node cases (subclasses, frozen) match built-in nodes, no other deltas. Built preview2, master and 3.3.10; ran the file suite and bundle exec rake on both parsers; app check on 8.1.4.1 master: generic 500 to debug page highlighting .upcase. Separate, not this change: released Rails' own lookup can pick a wrong node when the bundled prism gem's node IDs differ from Ruby::Prism (1.to_s; nil.upcase highlights .to_s on master and preview2 with prism 2.1.0)."}
   - {reviewer: astra, orb: T-01a29da1-6dfa-7039-a65e-23383fffaff7, head: "9ce0864c13", date: 2026-12-22, verdict: approve, open: "Carried over by the builder: 9ce0864c13 differs from 86de5522e0 only by the four replacements adopted verbatim (git diff 86de552 9ce0864: Gemfile +1, base.rb comment removed, test omit and node line); commit message and author date unchanged. Builder rechecked bundle exec rake on master (123 tests, 1 existing omission, new test runs and errors against base 1f81215834 lib) and 4.0.10 (new test omitted)."}
+  - {reviewer: thomas, head: "9ce0864c13", date: 2026-12-22, verdict: approve, open: "approved opening in chat after the diff and body links"}
 ---
 
 # Accept nodes from the prism gem when Ruby::Prism is built in
