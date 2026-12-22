@@ -342,7 +342,7 @@ script/census compare --base base2 --aa base extending              # add --mark
 script/census controls --script bench/upstream/census_5_controls.rb base2 extending
 ```
 
-Common options: `--apps blog,campfire` (default: all 23 configurations), `--ruby 4.0.10` (the default since 2026-12-21, DECISIONS' pin; a mise version, installed
+Common options: `--apps blog,campfire` (default: all 24 configurations), `--ruby 4.0.10` (the default since 2026-12-21, DECISIONS' pin; a mise version, installed
 on demand, or a path to a `ruby` binary or its `bin` directory), `--corpus NAME` (copies in `.corpus/NAME-APP`, so
 several bases can coexist), `--out DIR` (default `.lowrail/private/census`), `--jobs N` (apps measured in parallel
 within one mode; counts are per process and unaffected). `script/census list` replays every workload three times
@@ -391,6 +391,12 @@ Chatwoot and Flow.
 
 ## Services and apps
 
+Include **rubygems.org** (`--apps rubygems`) in every Rails main census starting with round 16. Round 15 omitted it.
+Use a disposable `postgres:///census_rubygems` database. The [workloads](../../bench/upstream/census/pg_workloads.rb)
+use the app's seeds, PostgreSQL profile search (`gem_filter`, no OpenSearch), two JSON reads, webhook registration
+and two compact index jobs with local mock storage. Run modes serially against this database: setup for each process
+rotates the test user's local API key and clears the workload's webhooks.
+
 | App | Source (script/corpus) | Overlay | Needs |
 | --- | --- | --- | --- |
 | blog | `real-blog-r4` (retained archive) | `blog.patch` | |
@@ -410,6 +416,7 @@ Chatwoot and Flow.
 | loomio | `loomio` (`407d4a8`) | `pg-census/loomio.patch` | PostgreSQL, Redis, npm 11 (installed into the copy) |
 | sure | `sure` (`8d0d84d`) | `pg-census/sure.patch` | PostgreSQL, Redis |
 | casa | `casa` (`b584d2e`, without its census-era overlay) | `pg-census/casa.patch` | PostgreSQL, Node 24 (mise) |
+| rubygems | `rubygems` (rubygems.org `f9a4575`) | `pg-census/rubygems.patch` | PostgreSQL (local socket) |
 | mastodon-nops, lago-nops | mastodon's and lago's copies | | as above; `prepared_statements: false` |
 | chatwoot | `chatwoot` (`ae66c97`, plus commonmarker 0.23.12 built as a path gem) | `inertia-chatwoot-census/chatwoot.patch` | PostgreSQL with pgvector, Redis, Node 24 and pnpm 10 |
 | hackatime | `hackatime` (`74deec4`) | `inertia-chatwoot-census/hackatime.patch` | PostgreSQL (two databases), bun |

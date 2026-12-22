@@ -287,22 +287,34 @@ module Census4Workloads
     ops
   end
 
-  # RubyGems.org: PostgreSQL-only (GoodJob, hstore, pg_trgm, Phlex, Propshaft),
-  # public HTML pages (gem, versions, profile, org) and v1 JSON API endpoints.
   def rubygems(c)
     Rack::Attack.enabled = false if defined?(Rack::Attack)
     RubygemFs.mock!
     anon = c::Client.new("HTTP_HOST" => "rubygems.org")
-    gem_name = Rubygem.order(:id).first!.name
+    gem_name = "rubygem0"
+    user = User.find_by!(handle: "gem-user")
+    token = SecureRandom.hex(24)
+    key = user.api_keys.find_or_initialize_by(name: "census")
+    key.update!(hashed_key: Digest::SHA256.hexdigest(token), scopes: [:access_webhooks])
+    api = { "HTTP_AUTHORIZATION" => token }
+    user.web_hooks.where("url LIKE 'https://example.org/census/%'").delete_all
+    seq = 0
     [
       html(c, anon, "GET home", "/"),
-      html(c, anon, "GET gems index", "/gems"),
+      html(c, anon, "GET gems index", "/gems?letter=R"),
       html(c, anon, "GET gem show", "/gems/#{gem_name}"),
       html(c, anon, "GET gem versions", "/gems/#{gem_name}/versions"),
       html(c, anon, "GET profile", "/profiles/gem-author"),
+      html(c, anon, "GET profile gem search", "/profiles/gem-author?gem_filter=gem0"),
       html(c, anon, "GET organization", "/organizations/gem-org"),
       op(c, "GET api v1 gem.json", :json) { anon.get("/api/v1/gems/#{gem_name}.json", headers: json_headers) },
       op(c, "GET api v1 versions.json", :json) { anon.get("/api/v1/versions/#{gem_name}.json", headers: json_headers) },
+      op(c, "POST api v1 web hook", :form) {
+        anon.post("/api/v1/web_hooks", headers: api, expect: 201,
+          params: { gem_name: gem_name, url: "https://example.org/census/#{seq += 1}" })
+      },
+      c.job_op("perform UploadInfoFileJob", UploadInfoFileJob.new(rubygem_name: gem_name).serialize),
+      c.job_op("perform UploadNamesFileJob", UploadNamesFileJob.new.serialize),
     ]
   end
 end
