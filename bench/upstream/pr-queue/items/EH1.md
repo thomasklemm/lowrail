@@ -18,7 +18,7 @@ evidence: [docs/upstream/ruby-4.1-rails-2026-12.md, bench/upstream/ruby-4.1-comp
 rank: 1
 risky: false
 pr: 90
-state: ready
+state: merged
 note: "2026-12-22: built on error_highlight master 1f81215834 (0.7.3 plus Prism compatibility), fork branch only, nothing posted. Ruby 4.1.0 ships error_highlight as a default gem on 2026-12-25, so this only helps released Rails on 4.1.0 if ruby/ruby syncs it before the release; otherwise in a 4.1.x. No AI policy in the repo (no CONTRIBUTING, no PR template, no AI_POLICY); ae50da6cc4 itself carries a Claude co-author trailer. Search: no open or closed issue or PR in ruby/error_highlight about prism gem nodes or 'Exception is expected'; issue 88 (release for 4.1.0) closed."
 ownership: {date: 2026-12-22, checked: ["open PRs cross-referencing #85","open PRs naming spot that change Gemfile, lib/error_highlight/base.rb"], hits: []}
 passes:
