@@ -128,7 +128,6 @@ Closed, watched only for replies by others after our last comment: rails/rails #
 Foreign PRs and watches in snap.sh (never post there):
 - ruby/ruby#17251 (eightbitraptor): report replies to us, pushes, merge or close; stall if no push or comment for
   14 days (earliest 2026-12-10). Our held GC item is the fallback.
-  2026-12-03); then lead 15a is free again.
 - ruby/ruby#16909 (Earlopain, closed): our reply 7222359284; report replies by nobu, hsbt, eregon or others verbatim.
 - rails/rails #59631, #58483, #59500, #57057: replies after our comments, pushes, merge or close.
 - sinatra/sinatra#2211 (ioquatix, "Fix markdown tests for commonmarker 3.0.0's default options"; head ac4db6f97e): fixes the Sinatra downstream test that turns rack main and our rack/rack#2557 red. Report the merge right away (then #2557 goes onto current rack main so CI reruns), also comments, reviews, close. Post nothing.
