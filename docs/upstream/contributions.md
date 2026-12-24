@@ -238,7 +238,7 @@ something:
 | [ClosureTree/with_advisory_lock#149](https://github.com/ClosureTree/with_advisory_lock/issues/149) | 2026-11-05 | open |
 | [marcoroth/herb#2892](https://github.com/marcoroth/herb/issues/2892) | 2026-11-06 | closed 2026-12-16 by marcoroth (no comment) |
 | [Shopify/ruby#1128](https://github.com/Shopify/ruby/issues/1128) | 2026-11-15 | closed 2026-11-25 by k0kubun (ruby/ruby#19976) |
-| [Shopify/ruby#1131](https://github.com/Shopify/ruby/issues/1131) | 2026-11-17 | open |
+| [Shopify/ruby#1131](https://github.com/Shopify/ruby/issues/1131) | 2026-11-17 | closed 2026-12-23 by XrXr (fixed since ruby/ruby 2b3ac02897) |
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | open |
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | open |
 

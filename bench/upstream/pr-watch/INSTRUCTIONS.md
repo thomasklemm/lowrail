@@ -128,7 +128,6 @@ Closed, watched only for replies by others after our last comment: rails/rails #
 Foreign PRs and watches in snap.sh (never post there):
 - ruby/ruby#17251 (eightbitraptor): report replies to us, pushes, merge or close; stall if no push or comment for
   14 days (earliest 2026-12-10). Our held GC item is the fallback.
-- ruby/ruby#18616 (tekknolagi): report merge/close, loss of the no_side_exits part (NSE line) or a stall (earliest
   2026-12-03); then lead 15a is free again.
 - ruby/ruby#16909 (Earlopain, closed): our reply 7222359284; report replies by nobu, hsbt, eregon or others verbatim.
 - rails/rails #59631, #58483, #59500, #57057: replies after our comments, pushes, merge or close.
