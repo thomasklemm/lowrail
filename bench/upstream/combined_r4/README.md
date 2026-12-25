@@ -45,4 +45,5 @@ conflicts: #19680's revert in the `use crate::payload` line of `zjit/src/codegen
   locks.
 * Census copies: `script/census setup --ruby 4.0.10 --rails RAILS_CANON@088fc0cf61…` with the default overlays;
   Fizzy and Lobsters with the census-4 overlay plus [`fixtures/corpus/ce2/fizzy.patch`](../../../fixtures/corpus/ce2/fizzy.patch)
-  and [`lobsters.patch`](../../../fixtures/corpus/ce2/lobsters.patch) appended, as in round 3.
+  and [`lobsters.patch`](../../../fixtures/corpus/ce2/lobsters.patch) appended, as in round 3 (since 2026-12-25 the
+  census-4 Fizzy overlay includes the Fizzy edit; append only `lobsters.patch`).

@@ -37,4 +37,5 @@ since 2026-10-01 (`git log --author='Thomas Klemm' --since=2026-10-01 --topo-ord
 * Census copies: `script/census setup --rails RAILS_CANON@4500a94c34…` with the default overlays; Fizzy and Lobsters
   with the census-4 overlay plus [`fixtures/corpus/ce2/fizzy.patch`](../../../fixtures/corpus/ce2/fizzy.patch) and
   [`lobsters.patch`](../../../fixtures/corpus/ce2/lobsters.patch) appended (`--overlays` pointing at a copy of
-  `rails-main-census-4` with those two files combined).
+  `rails-main-census-4` with those two files combined). Since 2026-12-25 the census-4 Fizzy overlay includes the Fizzy
+  edit, so a replay appends only `lobsters.patch`.

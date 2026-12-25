@@ -402,14 +402,14 @@ Checked 2026-12-25 with `setup --ruby 4.1.0 --rails 24b33779f4`, first on the ap
 
 | App | Ruby | Why |
 | --- | --- | --- |
-| blog, Campfire, React starter kit, rubygems.org, CASA, PingCRM, Hackatime | 4.1.0 | install from their 4.0 locks |
-| Writebook, Thinkroom, Lago, Sure, Loomio, Discourse | 4.1.0 with the frontier-master overlay | redcarpet 3.6.0 and cbor 0.5.10.x (`Data_Get_Struct`), commonmarker 2.10.0 (magnus lacks `handle_weak_references`), `lago-expression` 0.2.0 (`ruby ~> 4.0.2`), `google-protobuf` 4.36.2 (no 4.1 build for every locked platform) |
+| blog, Campfire, React starter kit, rubygems.org, CASA, PingCRM, Hackatime, Redprints | 4.1.0 | install from their 4.0 locks (Redprints with its CFP deadline moved to 2099 in the census overlay) |
+| Writebook, Thinkroom, Lago, Sure, Loomio, Discourse, Mastodon | 4.1.0 with the frontier-master overlay | redcarpet 3.6.0 and cbor 0.5.10.x (`Data_Get_Struct`), commonmarker 2.10.0 (magnus lacks `handle_weak_references`), `lago-expression` 0.2.0 (`ruby ~> 4.0.2`), `google-protobuf` 4.36.2 (no 4.1 build for every locked platform), `flatware-rspec` (test-only, every release `ruby < 4.1`; the overlay's `mastodon.sh` drops it) |
 | Docuseal | 4.1.0 with the overlay, setup unchecked | numo-narray-alt 0.10.3 doesn't build; with the overlay it bundles and builds assets, then `prepare` needs pdfium, which this orb lacks (any Ruby) |
 | CodeTriage | 4.0.10 | bluecloth 2.2.0 doesn't build (`Data_Wrap_Struct`, `OBJ_INFECT`); abandoned, and the overlay keeps it. The Ruby differential drops it from the test bundle, which the census can't, since that changes the app |
-| Mastodon | 4.0.10 | every `flatware-rspec` release caps Ruby below 4.1, also with the overlay |
 | Chatwoot | 4.0.10 | its vendored commonmarker 0.23.12 doesn't build (`Data_Wrap_Struct`, `RTypedData#dfree`) |
 | Flow | 4.0.10 | cbor 0.5.10.3 doesn't build (`Data_Get_Struct`), also with the overlay |
-| Lobsters, Fizzy, fizzy-mysql, Redprints | neither, on this Rails main | not 4.1: Lobsters needs the overlay (rb-sys 0.9.124, `rb_matchext_struct`) and then fails on Rails main's `prefers_color_scheme` error; Fizzy's `uuid_primary_keys.rb` initializer overflows the stack on Rails main, on 4.0.10 too; Redprints' bundled CFP deadline (2026-12-14) has passed, so its edit workload redirects |
+| Fizzy | 4.1.0 | installs from its 4.0 lock. The census overlay follows rails/rails#59530 (`7023f49426`), after which `primary_key` reads the schema context that Fizzy's `uuid_primary_keys.rb` override of the internal `build_schema_context` is building, so it recursed; the overlay asks the schema cache instead. fizzy-mysql shares the overlay; not checked here (no MySQL) |
+| Lobsters | neither, on this Rails main | a Rails regression: since rails/rails#59141 (`1f32b09101`), `define_attribute_method` for a name without a column raises ("has no attribute … to define a reader for"), and activerecord-typedstore 1.6.0 calls it for every store key. Setup passes at its parent `c48c154e3f`. On 4.1.0 it also needs the overlay (rb-sys 0.9.124, `rb_matchext_struct`). CE2's census-only initializer ([ce2/lobsters.patch](../../fixtures/corpus/ce2/lobsters.patch)) works around it but is not in the default overlay |
 
 ## Services and apps
 

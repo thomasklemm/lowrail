@@ -22,6 +22,7 @@ Per gem, what fixed it and what is still blocked: [gems-on-master.md](../../../d
 * `APP.sh`: runs in the app copy with the target Ruby first on PATH. It vendors a gem as a path gem in
   `vendor/f1/NAME` and points the Gemfile at it (the overlay already contains that Gemfile line and lock entry).
   Two remain: `vendor-cargo-gem.sh tokenizers 0.6.4` (Discourse) and `vendor-c-gem.sh prism 1.9.0` (Loomio).
+  `mastodon.sh` drops the test-only flatware-rspec, whose every release declares `ruby < 4.1` (Ruby 4.1.0 and master).
 
 ## Released versions
 

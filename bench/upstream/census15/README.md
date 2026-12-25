@@ -11,7 +11,6 @@ main=e83516d0b1378f4c3dab39bc9ef173344f2a3186
 old=439aad5ac9b0af1c24ef0aa0ff05b0d07c9da9a7
 apps=blog,writebook,codetriage,pingcrm,redprints-cfp,react-starter-kit,casa,hackatime
 script/census setup --rails "$main" --ruby 4.0.10 --apps "$apps" --ruby-overlays "$c"
-patch -d .corpus/census-redprints-cfp -p1 < "$c/deadline.patch"
 for phase in interp yjit alloc; do bash "$c/run.sh" "$out/stable" "$apps" "$phase"; done
 for mode in interpreter yjit; do
   ruby "$c/compare.rb" "$out/stable" "$mode" c15old c15old2 c15m c15m2
@@ -20,8 +19,8 @@ done
 ```
 
 `codetriage.patch` selects the local socket and removes the retired time-zone setting. The Redprints submission
-deadline passed on Dec 14. Apply the deadline patch before exercising the form (if setup stops at the workload
-check, apply it there). Both arms use the same fixtures. The commands show sequential lanes. In the archive,
+deadline passed on Dec 14. Census 15 applied [deadline.patch](deadline.patch) by hand; since 2026-12-25 the census
+overlay moves the deadline to 2099, so setup needs no extra step. Both arms use the same fixtures. The commands show sequential lanes. In the archive,
 independent app groups ran concurrently and their `meta.json` files have group suffixes. Casa and Hackatime
 YJIT ran on private copies of the same seeded databases, separate from the interpreter and allocation lanes.
 
@@ -64,7 +63,6 @@ cluster on 5433. Set both port variables **after** loading the driver. Patch Red
 zapps=blog,writebook,pingcrm,redprints-cfp,react-starter-kit,casa,hackatime
 ruby -e 'load "script/census"; ENV.update("PGPORT"=>"5433", "POSTGRES_PORT"=>"5433"); Census.main(ARGV)' \
   setup --rails "$main" --ruby "$master" --corpus censusz15 --apps "$zapps" --ruby-overlays fixtures/corpus/frontier-master
-patch -d .corpus/censusz15-redprints-cfp -p1 < "$c/deadline.patch"
 for phase in stats master; do bash "$c/run.sh" "$out/master" "$zapps" "$phase" "$master"; done
 ruby "$c/compare.rb" "$out/master" zjit b15old b15old2 b15m b15m2
 ```

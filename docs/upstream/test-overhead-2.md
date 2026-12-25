@@ -298,8 +298,8 @@ the shared 8-vCPU orb, not a cohort.
 
 * **Fizzy's test boot fails on current Rails main** with `SystemStackError`: its
   `config/initializers/uuid_primary_keys.rb` overrides the internal `build_schema_context` and calls `primary_key`
-  from it, and since 0405e2f4af "Move column layout information to the model" (2026-11-23) `primary_key` reads
-  `schema_context`, so the override recurses. Class (d) in [app-suites](app-suites.md) terms (the app's use of
+  from it, and since rails/rails#59530 (merged as `7023f49426`, 2026-11-09) `primary_key` reads `schema_context`,
+  so the override recurses (setup passes at its parent `7c942fbab8`). Class (d) in [app-suites](app-suites.md) terms (the app's use of
   private API); per DECISIONS no Rails restore and no fix in the app. Fizzy is measured on its own pin instead.
 * **Campfire and Writebook** ran on main after repinning their copies from their own pin `36e0f96b9d` to `2e299253f9`
   (`bundle lock --update rails --conservative`); suites unchanged in outcome.
