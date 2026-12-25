@@ -132,7 +132,6 @@ Foreign PRs and watches in snap.sh (never post there):
 - rails/rails #59631, #58483, #59500, #57057: replies after our comments, pushes, merge or close.
 - sinatra/sinatra#2211 (ioquatix, "Fix markdown tests for commonmarker 3.0.0's default options"; head ac4db6f97e): fixes the Sinatra downstream test that turns rack main and our rack/rack#2557 red. Report the merge right away (then #2557 goes onto current rack main so CI reruns), also comments, reviews, close. Post nothing.
 - gshutler/useragent (repo watch, held UA1): any gshutler act, master commit or gem release after 0.16.11.
-- with_advisory_lock gem (issue 149): a release, and whether it fixes the issue.
 
 Issues (`issues.txt`): report maintainer replies, labels and closes; for Shopify/ruby#776 and #1014 quote any ZJIT
 team reply.
