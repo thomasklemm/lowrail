@@ -75,7 +75,7 @@ module RailsCensus
         ActiveRecord::Base.logger = nil
       end
       # External measurement controls, the same for every app (as in census 4).
-      ActiveJob::Base.queue_adapter = :test
+      ActiveJob::Base.queue_adapter = :test if defined?(ActiveJob)
       if defined?(ActionMailer)
         ActionMailer::Base.delivery_method = :test
         ActionMailer::Base.perform_deliveries = true
@@ -296,7 +296,7 @@ module RailsCensus
       raise "run with --yjit-stats or --zjit-stats" unless jit.stats_enabled? || default_counters
       ops = workloads(name)
       warmup = Integer(ENV.fetch("CENSUS_WARMUP", "50"))
-      if ENV["CENSUS_ZJIT_SITES"] == "1"
+      if %w[1 stock].include?(ENV["CENSUS_ZJIT_SITES"])
         require_relative "../zjit_sites/windows"
         return ZjitSites.record(name, output, ops, warmup)
       end

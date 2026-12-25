@@ -99,7 +99,7 @@ module RailsMainCensus4
   end
 
   def reset_side_effects
-    captured_jobs.clear
+    captured_jobs.clear if defined?(ActiveJob)
     ActionMailer::Base.deliveries.clear if defined?(ActionMailer)
   end
 

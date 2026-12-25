@@ -26,7 +26,8 @@ module ZjitSites
     ops.each { |op| warmup.times { op.call.call; RailsCensus.reset_side_effects } }
     initial = jit.stats
     boot = gate(initial)
-    raise "apply sites.patch to Ruby first" unless initial.keys.any? { _1.start_with?("site:") }
+    stock = ENV["CENSUS_ZJIT_SITES"] == "stock"
+    raise "wrong ZJIT build" if stock == initial.keys.any? { _1.start_with?("site:") }
     rows = ops.map do |op|
       warm = []
       20.times do
@@ -36,6 +37,7 @@ module ZjitSites
       stats = window(op, 5)
       measured = gate(stats)
       counts = stats.slice(*TOTALS)
+      counts[:ccall_rb_vm_getinstancevariable] = stats.fetch(:ccall_rb_vm_getinstancevariable, 0)
       stats.each do |key, count|
         next if count.zero?
         if key.start_with?("site:")
@@ -50,7 +52,7 @@ module ZjitSites
       { workload: op.name, kind: op.kind, ops: 5, warm: warm, measured: measured, counts: counts }
     end
     File.write(output, JSON.generate(app: name, ruby: RUBY_DESCRIPTION, revision: RUBY_REVISION, rails: RailsCensus.rails_sha,
-      pid: Process.pid, binary: Digest::SHA256.file(RbConfig.ruby).hexdigest,
+      pid: Process.pid, binary: Digest::SHA256.file(File.exist?("/proc/self/exe") ? "/proc/self/exe" : RbConfig.ruby).hexdigest,
       lock: Digest::SHA256.file(ENV.fetch("BUNDLE_GEMFILE") + ".lock").hexdigest, warmup: warmup, boot: boot, workloads: rows) + "\n")
   end
 end

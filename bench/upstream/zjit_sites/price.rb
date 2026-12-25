@@ -2,7 +2,7 @@
 
 # Controls are optimistic substitutes, not proposed source changes.
 IDEAL = File.basename(ENV.fetch("UPSTREAM_BENCH_TREE")) == "ideal"
-require File.join(ENV.fetch("RAILS_TREE"), "activerecord/lib/arel/collectors/composite")
+require File.join(ENV.fetch("LOWRAIL_RAILS"), "activerecord/lib/arel/collectors/composite")
 
 class Sink
   attr_accessor :retryable
