@@ -57,6 +57,62 @@ gem suites on 4.1 run in a separate compatibility thread, not here):
 6. **Records.** Raw data committed; this page, [measurement-matrix](measurement-matrix.md), [census](census.md) and
    the DECISIONS evidence lines updated.
 
+## Release 4.1.0 baseline (2026-12-25)
+
+**4.1.0 allocates less than 4.0.10 per request in interpreter and YJIT, and the app suites behave the same.** No new
+divergence or regression came up; the one ZJIT increase is known lead C.
+
+**Release.** Tag `v4.1.0` is `149c31e378308005379fb8ccaf649426ebb7a5e1` (checked 2026-12-25; `ruby_4_1` points to
+the same commit and the tarball's `revision.h` names it). An earlier tag on `2ed3089e1b` was withdrawn; nothing here
+uses it. Tarball sha256 `26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3`, as in `index.txt`.
+mise's ruby-build had no 4.1.0 definition yet, so the source build used a hand-written definition with that tarball
+and sha, built with step 1's options: `ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM`, YJIT and ZJIT both on.
+
+**CI row pending.** Neither `ruby/setup-ruby` nor mise's precompiled builds list 4.1.0 yet, so
+[ci-4.1.patch](../../bench/upstream/ruby-4.1-switch/ci-4.1.patch) is not applied. Apply it once setup-ruby resolves
+`4.1`.
+
+**Census** (allocation counts, a1.medium; no wall time). Rails main `24b33779f4`, 4.1.0 against a 4.0.10 control,
+each with its own A/A (all medians 0, no SQL changes). Objects per request,
+[full compare](../../bench/upstream/ruby-4.1-switch/release-4.1.0/census-compare.txt):
+
+| Mode | Median change | Workloads down / up (of 27) |
+| --- | ---: | ---: |
+| interpreter | −37.0 | 22 / 4 |
+| YJIT | −31.7 | 23 / 3 |
+| ZJIT | −1.0 (Campfire +144) | 14 / 13 |
+
+Campfire's ZJIT increase is the Array from `URI.for(*split(uri), self)` in uri 1.1.2's `rfc3986_parser.rb:135`
+(+180 objects over 4.1.0's interpreter, absent on 4.0.10's ZJIT): lead C in [zjit-iseq-leads](zjit-iseq-leads.md),
+with the same +179 to +182 seen on master.
+
+Which apps install on 4.1.0:
+
+| App | 4.1.0 | Why |
+| --- | --- | --- |
+| blog, Campfire | unchanged 4.0 locks | |
+| Writebook | with frontier-master overlay | redcarpet 3.6.0 uses `Data_Get_Struct` |
+| Lobsters | not run | commonmarker's rb-sys 0.9.124 needs `rb_matchext_struct`; with the overlay it hits the known Rails-main `prefers_color_scheme` error |
+| Fizzy | not run | `SystemStackError` in its `uuid_primary_keys.rb` initializer on Rails main; the same on 4.0.10, so not a 4.1 break |
+
+Raw census runs and setup logs: `release-4.1.0/census.tar.xz` and `setup-logs.tar.xz` in lowrail-data
+(see [data.tsv](../../data.tsv)).
+
+**Differential.** Label [2026-12-25-v4.1.0-149c31e378](../../bench/upstream/ruby-differential/runs/2026-12-25-v4.1.0-149c31e378/report.md),
+8 apps (blog, Campfire, CodeTriage, Fizzy, Hackatime, React starter kit, Thinkroom, Writebook) in interpreter,
+YJIT, ZJIT and ZJIT call-threshold 1: 0 differences against its own interpreter run, 0 against
+`2026-11-27-vs409-v4.0.9-3e93b23afc` and 0 against `2026-12-21-master-7bc5bc38c7` (same mode on master; on 4.0.9,
+interpreter and YJIT matched their own modes, and both ZJIT modes used the 4.0.9 interpreter because that run had no
+ZJIT results; see the `cross-*` files). Fizzy (4 errors), Thinkroom (2 failures, 1 error) and Writebook (1 error) fail the same tests in every mode
+and in both bases. Not run: Redprints, whose `config/data/cfps.yml` deadline 2026-12-14 has passed so the `list`
+step redirects (app data, not Ruby), and the `2026-11-27-409-heavy` apps, which don't run on this orb.
+
+**Bundler `---`.** `bundle _4.0.23_ install` with a `.bundle/config` holding only `---` passes on 4.1.0, and so does
+the default Bundler 4.1.4 switching to the locked 4.0.20.
+
+**Our Ruby PRs.** 19 are in 4.1.0 (15 already in preview2, 3 merged after it, and the ZSV1 change merged 2026-12-22); the 8
+open ones reach 4.2 at the earliest. [Inventory](inventory.md#ruby-41-which-of-our-rubyruby-prs-ship-in-410).
+
 ## Fixes made before the release
 
 * **Census variants for a newer release.** `script/census` gave a Ruby its own Gemfile variant only when it was a dev
@@ -106,14 +162,14 @@ Checked on preview2 and against current releases on 2026-12-21. Earlier sweeps:
 | Active Support 8.0.x passes `quirks_mode` to json; 4.1's default json 3.2.0 rejects it (`ArgumentError: unknown keyword: quirks_mode`) | apps on Rails 8.0; lowrail-profile's Rails 8.0.5.2 cell (3 failures in every mode) | fixed on `8-0-stable`, in no 8.0 release yet (8.0 is supported until 2027-01-31). The CI 4.1 row leaves Rails 8.0 out until a fixed release ships |
 | Mocha ENV stubbing | apps whose tests stub `ENV` with Mocha | floehopper fixes it himself (freerange/mocha#809 stays open for him); Campfire (Mocha 3.1.0) and Sure lock Mocha, and Campfire's tests don't stub `ENV`. Nothing to post |
 | `Pathname::SEPARATOR_PAT` and Bundler autoswitch to an old locked Bundler | apps locking Bundler ≤ 4.0.11 with path or git gems (Fizzy, Writebook upstream locks) | hsbt's topic. Nothing to post |
-| Bundler 4.0.x and a `.bundle/config` that holds only `---` | apps that lock Bundler ≤ 4.0.23 | **does not reproduce on preview2:** `bundle _4.0.23_ install` with that file succeeds. Recheck on 4.1.0 |
+| Bundler 4.0.x and a `.bundle/config` that holds only `---` | apps that lock Bundler ≤ 4.0.23 | **gone in 4.1.0:** `bundle _4.0.23_ install` and the default `bundle` (4.1.4) auto-switching to a locked 4.0.20 both install with that file (2026-12-25) |
 | default net-http 0.10.0 needs net-protocol ≥ 0.3.0, so a lock with net-protocol 0.2.2 breaks every HTTP response | Fizzy and Writebook upstream locks | unchanged in preview2 (net-http 0.10.0, net-protocol 0.4.0 bundled). The census locks already have net-protocol 0.4.0 |
 | cbor 0.5.x uses untyped data | Discourse, Flow, Loomio, Mastodon, Sure (webauthn → cose → cbor) | **fixed in a release:** cbor 0.6.2.2 builds and round-trips on preview2, and cose 1.4.0 requires it. The master overlays can drop the `nobu/cbor-ruby` git source for a cose bump |
 | tiktoken_ruby 0.0.17 ships magnus 0.8.2 | Discourse | **fixed in a release:** 0.0.18 ships magnus 0.9.0 (not built here) |
 | temporalio binaries cap Ruby `< 4.1.dev`; the source gem has no Rust sources | Flow | still capped in 1.13.0; Flow stays blocked until a 4.1 binary ships |
 | commonmarker 0.23.x untyped data | Chatwoot | unchanged; the maintainer declined the 0.x port |
 | prism became a bundled gem | Rails main without prism in the bundle | fixed in Rails (rails/rails#59611 merged 2026-11-26) |
-| locked binary gems capped below 4.1.dev (ffi, nokogiri, sqlite3, pg, herb and others) | every app until the gems ship 4.1 binaries | the master overlays force source builds; release day records which apps install unchanged |
+| old C and Rust extensions that don't build on 4.1 | Writebook (redcarpet 3.6.0, `Data_Get_Struct`), Lobsters (commonmarker's rb-sys 0.9.124, `rb_matchext_struct`) | on 4.1.0, blog and Campfire install from their 4.0 locks unchanged; Writebook and Lobsters need the frontier-master overlay's bumps (redcarpet 3.6.1, commonmarker 2.10.1) |
 | ZJIT allocates more objects than the interpreter | Campfire +180, Writebook +60 to +90, Blog +3 to +8 objects per request on preview2 | known leads, not new: `URI.for(*split(uri), self)` into a rest parameter ([regression watch](ruby-4.1-regression-watch.md) #4) and interpolation (Shopify/ruby#1091) |
 
 ## Our ruby/ruby PRs in 4.1.0

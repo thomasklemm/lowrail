@@ -41,20 +41,20 @@ These are all nine conversations with later comments among the 73 finished items
 
 ## Ruby 4.1: which of our ruby/ruby PRs ship in 4.1.0
 
-**All 18 of our PRs merged into master ship in 4.1.0; none was reverted.** 4.1.0 is tagged from master (no
-`ruby_4_1` branch exists yet), so 15 are already in 4.1.0-preview2 (`30054fe83a`) and three merged afterwards. Our
-nine open PRs reach 4.1.0 only if they merge before the tag. After that, ZJIT and YJIT changes go to 4.2, and the
-three bug fixes reach 4.1.x only through a backport. Checked on 2026-12-21 with `git merge-base --is-ancestor`
-against `v4.1.0-preview2` and master `ad610c487e`. On release day, rerun it against `v4.1.0`.
+**19 of our ruby/ruby PRs ship in 4.1.0; none was reverted.** Ruby 4.1.0 was tagged on 2026-12-25 as `v4.1.0` =
+`149c31e378` (also the new `ruby_4_1` branch; the tarball's `revision.h` names the same commit). An earlier
+`v4.1.0` tag on `2ed3089e1b` was withdrawn the same morning. Checked with `git merge-base --is-ancestor` against
+`149c31e378`. Our eight open PRs missed the tag: ZJIT and YJIT changes go to 4.2, and the three bug fixes reach 4.1.x
+only through a backport.
 
 | PRs | State | 4.1.0 |
 | --- | --- | --- |
 | [#19484](https://github.com/ruby/ruby/pull/19484), [#19485](https://github.com/ruby/ruby/pull/19485), [#19538](https://github.com/ruby/ruby/pull/19538), [#19554](https://github.com/ruby/ruby/pull/19554), [#19586](https://github.com/ruby/ruby/pull/19586), [#19648](https://github.com/ruby/ruby/pull/19648), [#19660](https://github.com/ruby/ruby/pull/19660), [#19678](https://github.com/ruby/ruby/pull/19678), [#19680](https://github.com/ruby/ruby/pull/19680) (`ZWB1`), [#19682](https://github.com/ruby/ruby/pull/19682), [#19699](https://github.com/ruby/ruby/pull/19699), [#19909](https://github.com/ruby/ruby/pull/19909) (`ZNE1`), [#19976](https://github.com/ruby/ruby/pull/19976) (`ZRS1`), [#19982](https://github.com/ruby/ruby/pull/19982) (`OTS1`), [#20172](https://github.com/ruby/ruby/pull/20172) (`TN2`) | merged 10-29 to 11-26 | **in 4.1.0** (already in preview2) |
-| [#20782](https://github.com/ruby/ruby/pull/20782) (`LEC1`), [#20266](https://github.com/ruby/ruby/pull/20266) (`SHK1`), [#20302](https://github.com/ruby/ruby/pull/20302) (`PEV1`) | merged 12-17 and 12-18 | **in 4.1.0** (on master, after preview2) |
+| [#20782](https://github.com/ruby/ruby/pull/20782) (`LEC1`), [#20266](https://github.com/ruby/ruby/pull/20266) (`SHK1`), [#20302](https://github.com/ruby/ruby/pull/20302) (`PEV1`), [#20169](https://github.com/ruby/ruby/pull/20169) (`ZSV1`) | merged 12-17 to 12-22 | **in 4.1.0** (after preview2) |
 | [#19619](https://github.com/ruby/ruby/pull/19619) (`[4.0]` backport of #19554) | merged to `ruby_4_0` | in 4.0.10; 4.1.0 has #19554 |
 | [#19620](https://github.com/ruby/ruby/pull/19620) (`[3.4]` backport of #19554) | merged to `ruby_3_4` | on `ruby_3_4`, not in 3.4.9; next 3.4 release |
-| [#20261](https://github.com/ruby/ruby/pull/20261) (`BT1`), [#20267](https://github.com/ruby/ruby/pull/20267) (`URF1`), [#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`) | open bug fixes | only if merged before the tag; otherwise 4.2, or 4.1.x by backport |
-| [#19487](https://github.com/ruby/ruby/pull/19487), [#19492](https://github.com/ruby/ruby/pull/19492) (YJIT); [#19659](https://github.com/ruby/ruby/pull/19659), [#19681](https://github.com/ruby/ruby/pull/19681), [#19912](https://github.com/ruby/ruby/pull/19912) (`ZS1`), [#20169](https://github.com/ruby/ruby/pull/20169) (`ZSV1`) (ZJIT) | open | only if merged before the tag; otherwise 4.2 |
+| [#20261](https://github.com/ruby/ruby/pull/20261) (`BT1`), [#20267](https://github.com/ruby/ruby/pull/20267) (`URF1`), [#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`) | open bug fixes | not in 4.1.0; 4.2, or 4.1.x by backport |
+| [#19487](https://github.com/ruby/ruby/pull/19487), [#19492](https://github.com/ruby/ruby/pull/19492) (YJIT); [#19659](https://github.com/ruby/ruby/pull/19659), [#19681](https://github.com/ruby/ruby/pull/19681), [#19912](https://github.com/ruby/ruby/pull/19912) (`ZS1`) (ZJIT) | open | not in 4.1.0; 4.2 |
 
 ## Waiting on maintainers (table of 2026-12-20)
 

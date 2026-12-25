@@ -45,8 +45,9 @@ Ruby master (4.1dev)? This page records the answer and the matrix we use from no
 | boot to warm, compile time, 3 large apps (Discourse, Mastodon, Chatwoot) | once per compile-speed bet | ZJIT compile-speed issues (Z6 had to use ruby-bench instead) |
 | app's released Rails; Callgrind on app pages under a JIT; YJIT stats on master | skip | nothing to fix there; noise; YJIT gets correctness fixes only |
 
-When Ruby 4.1.0 ships (December 2026), the routine allocation cell moves from 4.0.9 to 4.1, and master stays the
-frontier. Pins and release-day steps: [ruby-4.1-switch](ruby-4.1-switch.md).
+Ruby 4.1.0 shipped on 2026-12-25 (`149c31e378`); its census and differential baselines against 4.0.10 and 4.0.9 are
+in [ruby-4.1-switch](ruby-4.1-switch.md#release-410-baseline-2026-12-25). The routine allocation cell moves to 4.1.0
+once Thomas moves the DECISIONS evidence pin; master stays the frontier.
 
 ## Rules for master runs
 
