@@ -129,6 +129,9 @@ foreign ruby/ruby 16909 2026-11-27T15:41:13Z
 # with_advisory_lock latest version on rubygems (report a fix release for issue 149)
 v=$(curl -s https://rubygems.org/api/v1/versions/with_advisory_lock/latest.json | jq -r .version)
 [ -n "$v" ] && [ "$v" != null ] && jq --arg v "$v" '.["gem:with_advisory_lock"] = {version:$v}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"
+# activerecord-typedstore latest version on rubygems (a release after 1.6.0 lets the census Lobsters overlay drop its git pin)
+v=$(curl -s https://rubygems.org/api/v1/versions/activerecord-typedstore/latest.json | jq -r .version)
+[ -n "$v" ] && [ "$v" != null ] && jq --arg v "$v" '.["gem:activerecord-typedstore"] = {version:$v}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"
 # Fork runs on thomasklemm/ruby-bench that gate draft notes (report conclusions)
 for id in 42079217004 42081299470 42079221738; do
   r=$(gh api repos/thomasklemm/ruby-bench/actions/runs/$id --jq '{status,conclusion,branch:.head_branch}') || continue

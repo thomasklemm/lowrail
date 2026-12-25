@@ -6,7 +6,7 @@ index 7919852..43beb40 100644
 -4.0.9
 +4.0.9
 diff --git a/Gemfile b/Gemfile
-index 6c0f34c..26cb602 100644
+index 6c0f34c..dbe5142 100644
 --- a/Gemfile
 +++ b/Gemfile
 @@ -2,7 +2,7 @@ source "https://rubygems.org"
@@ -18,17 +18,26 @@ index 6c0f34c..26cb602 100644
  
  # database and caching
  gem "solid_cache"
+@@ -13,7 +13,7 @@ gem "solid_queue"
+ gem "mission_control-jobs"
+ 
+ # rails
+-gem "activerecord-typedstore"
++gem "activerecord-typedstore", github: "byroot/activerecord-typedstore", ref: "263050a19621d76c140042601f72f31d47cedfba"
+ gem "importmap-rails", "~> 2.0"
+ gem "propshaft"
+ gem "sentry-rails"
 diff --git a/Gemfile.lock b/Gemfile.lock
-index 1867513..09452a4 100644
+index 1867513..5f968ba 100644
 --- a/Gemfile.lock
 +++ b/Gemfile.lock
-@@ -1,75 +1,69 @@
+@@ -1,75 +1,77 @@
 -GEM
 -  remote: https://rubygems.org/
 +GIT
-+  remote: https://github.com/rails/rails.git
-+  revision: b5be03636e0ac5c3d763411b8be9300e589a0953
-+  ref: b5be03636e0ac5c3d763411b8be9300e589a0953
++  remote: https://github.com/byroot/activerecord-typedstore.git
++  revision: 263050a19621d76c140042601f72f31d47cedfba
++  ref: 263050a19621d76c140042601f72f31d47cedfba
    specs:
 -    Ascii85 (2.0.1)
 -    action_text-trix (2.1.19)
@@ -36,6 +45,14 @@ index 1867513..09452a4 100644
 -    actioncable (8.1.3.1)
 -      actionpack (= 8.1.3.1)
 -      activesupport (= 8.1.3.1)
++    activerecord-typedstore (1.6.0)
++      activerecord (>= 6.1)
++
++GIT
++  remote: https://github.com/rails/rails.git
++  revision: b5be03636e0ac5c3d763411b8be9300e589a0953
++  ref: b5be03636e0ac5c3d763411b8be9300e589a0953
++  specs:
 +    actioncable (8.2.0.alpha)
 +      actionpack (= 8.2.0.alpha)
 +      activesupport (= 8.2.0.alpha)
@@ -145,7 +162,7 @@ index 1867513..09452a4 100644
        base64
        bigdecimal
        concurrent-ruby (~> 1.0, >= 1.3.1)
-@@ -79,9 +73,47 @@ GEM
+@@ -79,9 +81,45 @@ GEM
        json
        logger (>= 1.4.2)
        minitest (>= 5.1)
@@ -188,12 +205,10 @@ index 1867513..09452a4 100644
 +      actionpack (>= 4.0.0)
 +    active_record_doctor (1.15.0)
 +      activerecord (>= 4.2.0)
-+    activerecord-typedstore (1.6.0)
-+      activerecord (>= 6.1)
      addressable (2.9.0)
        public_suffix (>= 2.0.2, < 8.0)
      afm (0.2.2)
-@@ -160,6 +192,9 @@ GEM
+@@ -160,6 +198,9 @@ GEM
      hashery (2.1.2)
      hashie (5.1.0)
        logger
@@ -203,7 +218,7 @@ index 1867513..09452a4 100644
      htmlentities (4.3.4)
      i18n (1.15.2)
        concurrent-ruby (~> 1.0)
-@@ -199,7 +234,7 @@ GEM
+@@ -199,7 +240,7 @@ GEM
        net-imap
        net-pop
        net-smtp
@@ -212,7 +227,7 @@ index 1867513..09452a4 100644
      matrix (0.4.2)
      memory_profiler (1.1.0)
      mini_mime (1.1.5)
-@@ -288,20 +323,7 @@ GEM
+@@ -288,20 +329,7 @@ GEM
        rack (>= 1.3)
      rackup (2.3.1)
        rack (>= 3)
@@ -234,7 +249,7 @@ index 1867513..09452a4 100644
      rails-dom-testing (2.3.0)
        activesupport (>= 5.0.0)
        minitest
-@@ -309,15 +331,6 @@ GEM
+@@ -309,15 +337,6 @@ GEM
      rails-html-sanitizer (1.7.1)
        loofah (~> 2.25, >= 2.25.2)
        nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
@@ -250,7 +265,16 @@ index 1867513..09452a4 100644
      rainbow (3.1.1)
      rake (13.3.1)
      rb-fsevent (0.11.2)
-@@ -515,7 +528,7 @@ DEPENDENCIES
+@@ -481,7 +500,7 @@ PLATFORMS
+ DEPENDENCIES
+   actionpack-page_caching
+   active_record_doctor
+-  activerecord-typedstore
++  activerecord-typedstore!
+   bcrypt
+   benchmark-perf
+   brakeman
+@@ -515,7 +534,7 @@ DEPENDENCIES
    puma
    rack-attack
    rack-mini-profiler
@@ -259,7 +283,7 @@ index 1867513..09452a4 100644
    rexml
    rotp
    rqrcode
-@@ -541,20 +554,20 @@ DEPENDENCIES
+@@ -541,20 +560,20 @@ DEPENDENCIES
  CHECKSUMS
    Ascii85 (2.0.1) sha256=15cb5d941808543cbb9e7e6aea3c8ec3877f154c3461e8b3673e97f7ecedbe5a
    action_text-trix (2.1.19) sha256=7012f59421009cf284aa651294896414d653a61a2417c9b8714c8476d2f74009
@@ -280,18 +304,19 @@ index 1867513..09452a4 100644
 -  activejob (8.1.3.1) sha256=1c8dd275df930df40deecffec63d913a550a33fd94bd298f69721dd96939954a
 -  activemodel (8.1.3.1) sha256=99cc02ce2faec371d14440949d85787ebd23a907c9baef0a9d4bcd4d21888f88
 -  activerecord (8.1.3.1) sha256=0a2fb6c28f4938f6b013a3a549bec0a7e37d535f3dc8990e804bcc3258c0403b
+-  activerecord-typedstore (1.6.0) sha256=c94036c0a55e27aca048f9605b2a3c6503c3a33e76ef43050d82cbdba61c1a40
+-  activestorage (8.1.3.1) sha256=f555254f387b1cffa499d2fd3115d12635eadc5b15206a8534316a67036163ef
+-  activesupport (8.1.3.1) sha256=85458765f25ea48b9019c46b6bb3fa5683197bf4280d9f06710a6e8d7a831376
 +  activejob (8.2.0.alpha)
 +  activemodel (8.2.0.alpha)
 +  activerecord (8.2.0.alpha)
-   activerecord-typedstore (1.6.0) sha256=c94036c0a55e27aca048f9605b2a3c6503c3a33e76ef43050d82cbdba61c1a40
--  activestorage (8.1.3.1) sha256=f555254f387b1cffa499d2fd3115d12635eadc5b15206a8534316a67036163ef
--  activesupport (8.1.3.1) sha256=85458765f25ea48b9019c46b6bb3fa5683197bf4280d9f06710a6e8d7a831376
++  activerecord-typedstore (1.6.0)
 +  activestorage (8.2.0.alpha)
 +  activesupport (8.2.0.alpha)
    addressable (2.9.0) sha256=7fdf6ac3660f7f4e867a0838be3f6cf722ace541dd97767fa42bc6cfa980c7af
    afm (0.2.2) sha256=c83e698e759ab0063331ff84ca39c4673b03318f4ddcbe8e90177dd01e4c721a
    anonymous_loader (0.1.3) sha256=084a18e2439144d955447dc11dfc982f41fcd1583ad32d4d55151325dc44cb55
-@@ -603,6 +616,9 @@ CHECKSUMS
+@@ -603,6 +622,9 @@ CHECKSUMS
    hashdiff (1.1.2) sha256=2c30eeded6ed3dce8401d2b5b99e6963fe5f14ed85e60dd9e33c545a44b71a77
    hashery (2.1.2) sha256=d239cc2310401903f6b79d458c2bbef5bf74c46f3f974ae9c1061fb74a404862
    hashie (5.1.0) sha256=c266471896f323c446ea8207f8ffac985d2718df0a0ba98651a3057096ca3870
@@ -301,7 +326,7 @@ index 1867513..09452a4 100644
    htmlentities (4.3.4) sha256=125a73c6c9f2d1b62100b7c3c401e3624441b663762afa7fe428476435a673da
    i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
    importmap-rails (2.1.0) sha256=9f10c67d60651a547579f448100d033df311c5d5db578301374aeb774faae741
-@@ -618,7 +634,7 @@ CHECKSUMS
+@@ -618,7 +640,7 @@ CHECKSUMS
    lograge (0.14.0) sha256=42371a75823775f166f727639f5ddce73dd149452a55fc94b90c303213dc9ae1
    loofah (2.25.2) sha256=2007f746959ac65552456e04b433e83deb22759ab38c838b4445c70e43425918
    mail (2.9.1) sha256=06574eca475253d6c18145dd70af80d0eb970182d55053497c5f4d797ea160e8
@@ -310,7 +335,7 @@ index 1867513..09452a4 100644
    matrix (0.4.2) sha256=71083ccbd67a14a43bfa78d3e4dc0f4b503b9cc18e5b4b1d686dc0f9ef7c4cc0
    memory_profiler (1.1.0) sha256=79a17df7980a140c83c469785905409d3027ca614c42c086089d128b805aa8f8
    mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
-@@ -657,10 +673,11 @@ CHECKSUMS
+@@ -657,10 +679,11 @@ CHECKSUMS
    rack-session (2.1.2) sha256=595434f8c0c3473ae7d7ac56ecda6cc6dfd9d37c0b2b5255330aa1576967ffe8
    rack-test (2.2.0) sha256=005a36692c306ac0b4a9350355ee080fd09ddef1148a5f8b2ac636c720f5c463
    rackup (2.3.1) sha256=6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868
@@ -324,12 +349,8 @@ index 1867513..09452a4 100644
    rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
    rake (13.3.1) sha256=8c9e89d09f66a26a01264e7e3480ec0607f0c497a861ef16063604b1b08eb19c
    rb-fsevent (0.11.2) sha256=43900b972e7301d6570f64b850a5aa67833ee7d87b458ee92805d56b7318aefe
-@@ -727,7 +744,7 @@ CHECKSUMS
-   zeitwerk (2.7.5) sha256=d8da92128c09ea6ec62c949011b00ed4a20242b255293dd66bf41545398f73dd
- 
- RUBY VERSION
--  ruby 4.0.9
-+  ruby 4.0.9
+@@ -730,4 +753,4 @@ RUBY VERSION
+   ruby 4.0.9
  
  BUNDLED WITH
 -  4.0.3

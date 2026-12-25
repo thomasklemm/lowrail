@@ -49,6 +49,8 @@ Report to the coordinator:
   others to our branches;
 - red CI on our head, after checking whether our change causes it. Compare with main/master;
 - a release or maintainer act the foreign and repo watches wait for (see below);
+- a release of activerecord-typedstore after 1.6.0 (GEM line): the census Lobsters overlay then moves from its git pin
+  to that release ([census](../../../docs/upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010));
 - a maintainer question to us: right away.
 
 Don't message for green CI, bot comments, workflows waiting for approval, or expected head changes the coordinator
