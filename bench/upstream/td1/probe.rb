@@ -18,15 +18,18 @@ require "json"
 module TD1
   CATEGORIES = %i[rack routing controller view serialize ar db pool cache redis log url jobs].freeze
   OUT = ENV.fetch("TD1_OUT", "/tmp/td1")
+  # vernier and gvltools, installed per Ruby build: GEM_HOME=~/td1gems-REV10 gem install vernier gvltools
+  GEMS = ENV.fetch("TD1_GEMS") { File.expand_path("~/td1gems-#{RUBY_REVISION[0, 10]}") }
   WRAP = ENV.fetch("TD1_WRAP", "1") == "1" # 0: only the outer timer, to price the probe's own cost
 
   class State
-    attr_reader :acc, :alloc
+    attr_reader :acc, :alloc, :gvl
     attr_accessor :db_calls, :db_cpu
 
     def initialize
       @acc = Hash.new(0)
       @alloc = Hash.new(0)
+      @gvl = Hash.new(0)
       @stack = []
       @cur = nil
     end
@@ -36,12 +39,14 @@ module TD1
     def start
       @acc.clear
       @alloc.clear
+      @gvl.clear
       @stack.clear
       @db_calls = 0
       @db_cpu = 0
       @cur = :rack
       @last = Process.clock_gettime(Process::CLOCK_MONOTONIC, :nanosecond)
       @last_a = GC.stat(:total_allocated_objects)
+      @last_g = gvl_now
     end
 
     def finish
@@ -58,14 +63,21 @@ module TD1
 
     private
 
+    # GVL wait of this thread so far (gvltools), so each category's wall time can be split into
+    # time holding the GVL and time waiting for it (a driver call's wall time includes re-acquiring it).
+    def gvl_now = defined?(GVLTools::LocalTimer) ? GVLTools::LocalTimer.monotonic_time : 0
+
     def switch(cat)
       t = Process.clock_gettime(Process::CLOCK_MONOTONIC, :nanosecond)
       a = GC.stat(:total_allocated_objects)
+      g = gvl_now
       @acc[@cur] += t - @last
       @alloc[@cur] += a - @last_a
+      @gvl[@cur] += g - @last_g
       @cur = cat
       @last = t
       @last_a = a
+      @last_g = g
     end
   end
 
@@ -137,11 +149,11 @@ module TD1
 
     def install!
       if ENV["TD1_GVL"] != "0"
-        $LOAD_PATH.unshift(*Dir[File.expand_path("~/td1gems/gems/gvltools-*/lib")])
+        $LOAD_PATH.unshift(*Dir[File.join(GEMS, "gems/gvltools-*/lib")])
         require "gvltools"
         GVLTools::LocalTimer.enable
       end
-      $LOAD_PATH.unshift(*Dir[File.expand_path("~/td1gems/gems/vernier-*/lib")])
+      $LOAD_PATH.unshift(*Dir[File.join(GEMS, "gems/vernier-*/lib")])
 
       wrap(ActionDispatch::Journey::Router, :routing, :serve)
       wrap(ActionController::Metal, :controller, :dispatch)
@@ -262,7 +274,7 @@ module TD1
         "alloc" => a1 - a0, "jit" => TD1.jit_compile_ns - jit0,
         "gvl" => defined?(GVLTools::LocalTimer) ? GVLTools::LocalTimer.monotonic_time - gvl0 : nil,
         "db_calls" => s.db_calls, "db_cpu" => s.db_cpu, "bytes" => buf.bytesize, "tid" => Thread.current.native_thread_id,
-        "cats" => s.acc.dup, "cat_alloc" => s.alloc.dup,
+        "cats" => s.acc.dup, "cat_alloc" => s.alloc.dup, "cat_gvl" => s.gvl.dup,
       })
       [status, headers, [buf]]
     end

@@ -18,9 +18,9 @@ LABELS = {
   "controller" => "Controller (actions, filters)", "view" => "View rendering", "url" => "URL generation",
   "serialize" => "Serialization (AMS, JSON encode)", "ar" => "Active Record, Ruby side", "pool" => "Connection pool checkout",
   "db_wait" => "Database, off CPU (wait)", "db_cpu" => "Database driver, on CPU", "cache" => "Rails.cache, Ruby side",
-  "redis" => "Redis calls", "log" => "Logging", "jobs" => "Job enqueue", "gc" => "GC", "jit" => "JIT compile",
+  "redis" => "Redis calls", "log" => "Logging", "jobs" => "Job enqueue", "gc" => "GC", "jit" => "JIT compile", "gvl" => "GVL wait (all categories)",
 }.freeze
-ORDER = %w[rack routing controller ar db_wait db_cpu pool view url serialize cache redis log jobs gc jit].freeze
+ORDER = %w[rack routing controller ar db_wait db_cpu pool view url serialize cache redis log jobs gc jit gvl].freeze
 
 def load_dir(dir)
   Dir[File.join(dir, "requests-*.jsonl")].flat_map { |f| File.readlines(f).map { JSON.parse(_1) } }
@@ -36,6 +36,10 @@ def divide(rows)
     gc = r["gc_ms"] * 1e6
     jit = r["jit"].to_f
     wall = r["wall"].to_f
+    # GVL wait moves out of the category it happened in (records without
+    # cat_gvl, from before the per-category split, keep it inside).
+    gvl_cats = r.fetch("cat_gvl", {})
+    gvl_cats.each { |c, v| cats[c] = cats.fetch(c, 0.0) - v }
     db = cats.delete("db") || 0.0
     db_cpu = [r["db_cpu"].to_f, db].min
     cats["db_wait"] = db - db_cpu
@@ -51,12 +55,15 @@ def divide(rows)
     cats.each_key { |c| cats[c] -= jit * (cats[c] / ruby_time) unless c.start_with?("db_") || ruby_time <= 0 }
     cats["gc"] = gc
     cats["jit"] = jit
+    cats["gvl"] = gvl_cats.values.sum.to_f
+    gvl_cats.each { |c, v| sum["gvl_by:#{c}"] += v }
     cats.each { |c, v| sum[c] += v }
     sum["wall"] += wall
     sum["cpu"] += r["cpu"]
     sum["gvl"] += r["gvl"].to_f
     sum["alloc"] += r["alloc"]
     sum["db_calls"] += r["db_calls"]
+    sum["client"] += r["client_lat"].to_f
     sum["gc_count"] += r["gc"]
     sum["major"] += r["major"]
   end

@@ -11,25 +11,13 @@
 # component, gem, Ruby core or stdlib, app), the self time per owner, and the
 # inclusive time of a list of entry points. A cfunc's self time is also
 # charged to the first Ruby-defined frame below it ("caller owner").
-require "json"
+require_relative "vernier_profile"
 
 path = ARGV.fetch(0)
 min = (ARGV.index("--min") && ARGV[ARGV.index("--min") + 1] || "1.0").to_f
 json_out = ARGV.index("--json") && ARGV[ARGV.index("--json") + 1]
-j = JSON.parse(File.read(path))
-cats = j["meta"]["categories"].map { _1["name"] }
-
-def owner(file)
-  return "Ruby core" if file.nil? || file.empty? || file.start_with?("<internal:", "<cfunc>")
-  return "Rails/#{$1}" if file =~ %r{/bundler/gems/rails-[0-9a-f]+/([a-z_]+)/}
-  return "Ruby stdlib/#{File.basename(file, ".rb")}" if file =~ %r{/lib/ruby/\d+\.\d+\.\d+/} && file !~ %r{/gems/}
-  return $1 if file =~ %r{/gems/(?:\d+\.\d+\.\d+[^/]*/)?(?:bundler/)?gems/([^/]+?)-(?:\d[^/]*|[0-9a-f]{12})/}
-  return "app" if file =~ %r{/\.corpus/census[^/]*/(?!vendor/)}
-  return "app vendor/#{$1}" if file =~ %r{/\.corpus/census[^/]*/vendor/(?:[^/]+/)*?([^/]+)/lib/}
-  return "TD1 probe" if file.include?("bench/upstream/td1")
-  return "Ruby core" if file.start_with?("/home/user/rubies/")
-  "other (#{file[0, 60]})"
-end
+prof = VernierProfile.new(path)
+cats = prof.categories
 
 total = 0
 states = Hash.new(0)
@@ -41,58 +29,43 @@ outside_app = 0
 threads_used = []
 meta_by_key = {}
 
-j["threads"].each do |th|
-  threads_used << th["name"]
-  s = th["samples"]
-  st = th["stackTable"]
-  ft = th["frameTable"]
-  fu = th["funcTable"]
-  str = th["stringArray"]
-  func_of_frame = ft["func"]
-  key_of_func = fu["name"].each_index.map do |f|
-    name = str[fu["name"][f]]
-    file = fu["fileName"][f] && str[fu["fileName"][f]]
-    k = "#{name}\t#{owner(file)}"
-    meta_by_key[k] ||= { "name" => name, "owner" => owner(file), "file" => file.to_s.sub(%r{.*/(gems|bundler/gems)/}, ""), "line" => fu["lineNumber"][f] }
+prof.threads.each do |th|
+  key_of_func = th.func_name.each_index.map do |f|
+    own = VernierProfile.owner(th.func_file[f])
+    k = "#{th.func_name[f]}\t#{own}"
+    meta_by_key[k] ||= { "name" => th.func_name[f], "owner" => own, "file" => VernierProfile.short(th.func_file[f]), "line" => th.func_line[f] }
     k
   end
-  middleware = fu["name"].each_index.select { str[fu["name"][_1]] == "TD1::Middleware#call" }
-  # Per stack: its frames from leaf to root (memoized walk).
-  frames_cache = {}
-  frames = lambda do |sk|
-    frames_cache[sk] ||= begin
-      list = []
-      while sk
-        list << func_of_frame[st["frame"][sk]]
-        sk = st["prefix"][sk]
-      end
-      list
-    end
-  end
-  s["length"].times do |i|
-    sk = s["stack"][i]
+  middleware = th.func_name.each_index.select { th.func_name[_1] == "TD1::Middleware#call" }
+  used = false
+  th.stacks.each_with_index do |sk, i|
     next unless sk
-    w = s["weight"] ? s["weight"][i] : 1
-    fr = frames.(sk)
+    w = th.weights[i]
+    fr = th.frames_of.(sk)
     unless fr.any? { middleware.include?(_1) }
-      outside_app += w if fr.any? { str[fu["name"][_1]] == "Puma::Server#process_client" }
+      outside_app += w if fr.any? { th.func_name[_1] == "Puma::Server#process_client" }
       next
     end
+    used = true
     total += w
-    cat = cats[st["category"][sk]]
+    cat = cats[th.category_of.(sk)]
     state = case cat when "Idle" then "idle (off CPU)" when "Stalled" then "stalled (GVL wait)" when "GC" then "GC" else "running" end
     states[state] += w
-    leaf = key_of_func[fr.first]
+    # Idle and Stalled samples end in a pseudo-frame; the frame that blocked is the next one.
+    real = fr.drop_while { %w[Idle Stalled].include?(th.func_name[_1].to_s) || th.func_name[_1].to_s.start_with?("(") }
+    real = fr if real.empty?
+    leaf = key_of_func[real.first]
     self_w["#{state == "running" ? "" : "[#{state}] "}#{leaf}"] += w
     owner_w[meta_by_key[leaf]["owner"]] += w if state == "running" || state == "GC"
     if state == "running" && meta_by_key[leaf]["owner"] == "Ruby core"
-      ruby_frame = fr.find { meta_by_key[key_of_func[_1]]["owner"] != "Ruby core" }
+      ruby_frame = real.find { meta_by_key[key_of_func[_1]]["owner"] != "Ruby core" }
       caller_owner_w[ruby_frame ? meta_by_key[key_of_func[ruby_frame]]["owner"] : "Ruby core"] += w
-    else
-      caller_owner_w[meta_by_key[leaf]["owner"]] += w if state == "running"
+    elsif state == "running"
+      caller_owner_w[meta_by_key[leaf]["owner"]] += w
     end
-    fr.map { key_of_func[_1] }.uniq.each { incl_w[_1] += w }
+    real.map { key_of_func[_1] }.uniq.each { incl_w[_1] += w }
   end
+  threads_used << th.name if used
 end
 
 pct = ->(w) { 100.0 * w / total }

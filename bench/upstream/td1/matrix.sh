@@ -6,7 +6,11 @@ td1=$(cd "$(dirname "$0")" && pwd)
 out=$1
 shift
 apps=${TD1_APPS:-"lobsters mastodon discourse"}
-run() { echo "== $(date -u +%T) $*"; "$td1/run.sh" "$@" || echo "!! failed: $*"; }
+run() { # skips a run that already finished, so a restarted matrix continues
+  [ -f "$3/meta.json" ] && { echo "== skip $3"; return; }
+  rm -rf "$3"
+  echo "== $(date -u +%T) $*"; "$td1/run.sh" "$@" || echo "!! failed: $*"
+}
 for phase in "$@"; do
   case $phase in
     division) # single-threaded Puma, closed loop: the time division, A/A per mode
@@ -23,6 +27,14 @@ for phase in "$@"; do
       for app in $apps; do for wrap in 0 1; do
         run "$app" zjit "$out/overhead/$app-wrap$wrap" --wrap "$wrap" --gvl 0
       done; done ;;
+    interventions) # 5 threads, 3 clients: what the GVL waits cost. Baseline again (its A/A), a 10 ms thread
+      # timeslice instead of 100 ms, Rails.cache without compression (no Zlib GVL release), logging off.
+      for app in $apps; do
+        run "$app" zjit "$out/interventions/$app-t5-c3-base" --threads 5 --concurrency 3 --requests 4000
+        run "$app" zjit "$out/interventions/$app-t5-c3-timeslice10" --threads 5 --concurrency 3 --requests 4000 --env RUBY_THREAD_TIMESLICE=10
+        run "$app" zjit "$out/interventions/$app-t5-c3-nocompress" --threads 5 --concurrency 3 --requests 4000 --env TD1_CACHE_COMPRESS=0
+        run "$app" zjit "$out/interventions/$app-t5-c3-nolog" --threads 5 --concurrency 3 --requests 4000 --env TD1_LOG=fatal --env RAILS_LOG_LEVEL=fatal
+      done ;;
     vernier) # Ruby-level CPU profile (wall mode, 500 µs), ZJIT, single thread
       for app in $apps; do
         run "$app" zjit "$out/vernier/$app-zjit" --wrap 0 --gvl 0 --vernier 500

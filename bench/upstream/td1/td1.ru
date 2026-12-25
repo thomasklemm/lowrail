@@ -25,5 +25,12 @@ if defined?(RateLimiter) && RateLimiter.const_defined?(:FAMILIES)
     end
   end)
 end
+# Interventions (run.sh --env): cache entries stored uncompressed, so no Zlib call releases the GVL; logging off.
+Rails.cache.options[:compress] = false if ENV["TD1_CACHE_COMPRESS"] == "0" && Rails.cache.respond_to?(:options)
+if ENV["TD1_LOG"] == "fatal"
+  Rails.logger.level = :fatal
+  ActiveRecord::Base.logger = nil
+  Lograge.logger.level = :fatal if defined?(Lograge) && Lograge.logger
+end
 TD1.install!
 run TD1::Middleware.new(inner)
