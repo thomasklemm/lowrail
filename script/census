@@ -35,7 +35,7 @@ require_relative "../bench/upstream/census/app"
 module Census
   ROOT = File.expand_path("..", __dir__)
   HARNESS = File.join(ROOT, "bench/upstream/census/harness.rb")
-  RUBY_PIN = "4.0.10"
+  RUBY_PIN = "4.1.0"
   OVERLAYS = File.join(ROOT, "fixtures/corpus/rails-main-census-4")
   PG_OVERLAYS = File.join(ROOT, "fixtures/corpus/pg-census")
   IC_OVERLAYS = File.join(ROOT, "fixtures/corpus/inertia-chatwoot-census")
@@ -192,7 +192,7 @@ module Census
     return spec if File.executable?(File.join(spec, "ruby"))
     return File.join(spec, "bin") if File.executable?(File.join(spec, "bin/ruby"))
     return File.dirname(File.expand_path(spec)) if File.file?(spec) && File.executable?(spec)
-    system(mise, "install", "ruby@#{spec}", exception: true)
+    system({ "MISE" => mise }, File.join(ROOT, "script/install-ruby"), spec, exception: true)
     File.join(capture(mise, "where", "ruby@#{spec}"), "bin")
   end
 

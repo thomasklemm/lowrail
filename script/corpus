@@ -36,7 +36,8 @@ if "$casa_boot_fixture"; then
 fi
 dest="$root/.corpus/$dirname"
 mkdir -p "$root/.corpus"
-# Census pin.
+# The corpus locks are frozen 4.0 locks, whose native gem binaries exclude 4.1; script/census setup gives 4.1.0
+# its own lock variant and passes CORPUS_RUBY_BIN.
 ruby_version=${LOWRAIL_CORPUS_RUBY:-4.0.10}
 # An audited release for the two blogs (docs/rails-pins.md); use a DIRNAME per release.
 rails=${LOWRAIL_RAILS:-8.1.4}
@@ -47,7 +48,7 @@ if [ -n "${CORPUS_RUBY_BIN:-}" ]; then
   # vendored commonmarker) with the Ruby the copy will run on.
   export PATH="$CORPUS_RUBY_BIN:$PATH"
 else
-  "$mise" install "ruby@$ruby_version"
+  MISE="$mise" "$root/script/install-ruby" "$ruby_version"
   export PATH="$("$mise" where "ruby@$ruby_version")/bin:$PATH"
 fi
 case "$name" in

@@ -17,7 +17,7 @@ each Ruby gets its own labels and its own A/A.
 | 4.0.7 | `mise.toml`, `.agents/setup`, `rails-main-census`, `release-profile.yml` (the engine's 4.0.7 pins left main with it on 2026-12-21) | 4.0.7 | **stays** |
 | lowrail-profile support matrix | CI `profile` job: 3.3, 3.4, 4.0 × Rails 7.2.4, 8.0.5.2, 8.1.4.1; macOS 3.3 and 4.0; advisory `head` | 3.3–4.0 | **gains 4.1** × the three Rails versions; the macOS newest row moves from 4.0 to 4.1 (Linux keeps 4.0); `head` stays advisory and becomes 4.2.0dev; [README-profile](../../gem/README-profile.md) lists 4.1 once the rows are green |
 | lowrail-profile floor | `gem/lowrail-profile.gemspec` `>= 3.3` | 3.3 | stays |
-| Census and Rails PR evidence | `Census::RUBY_PIN` (`script/census`, also the default of `cpu-census` and `framework-probe`, which now takes `--ruby`), `script/corpus` `LOWRAIL_CORPUS_RUBY`, `.agents/setup` | **4.0.10** since this change (DECISIONS has named it since 2026-11-27; the tools still said 4.0.9). Rounds already running on 4.0.9 pass `--ruby 4.0.9` | **gains a 4.1.0 row** on release day (fresh corpus, own A/A, against a 4.0.10 control on the same Rails commit). The pin moves to 4.1.0 once that baseline is committed: `RUBY_PIN`, `LOWRAIL_CORPUS_RUBY`, `.agents/setup` and the DECISIONS line together. Open bodies keep the Ruby they name |
+| Census and Rails PR evidence | `Census::RUBY_PIN` (`script/census`, also the default of `cpu-census` and `framework-probe`, which now takes `--ruby`), `script/corpus` `LOWRAIL_CORPUS_RUBY`, `.agents/setup` | **4.0.10** since this change (DECISIONS has named it since 2026-11-27; the tools still said 4.0.9). Rounds already running on 4.0.9 pass `--ruby 4.0.9` | **moved to 4.1.0** on 2026-12-25 (Thomas) after the release baseline: `RUBY_PIN`, `.agents/setup` and the DECISIONS line together, each installing the source build with YJIT and ZJIT through `script/install-ruby`. `LOWRAIL_CORPUS_RUBY` stays 4.0.10: `script/corpus` installs frozen 4.0 locks, which fail on 4.1.0 (blog and Campfire: nokogiri, sqlite3 and ffi binaries exclude 4.1, and Bundler may not re-resolve), while census gives 4.1.0 its own lock variant and passes its Ruby to `script/corpus`. Comparisons already running, apps that don't install on 4.1.0 ([census](census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)) and open bodies keep their Ruby |
 | Weekly boot check | `rails-main-boot`'s own default `RailsMainBoot::RUBY` (its schedule passes no `--ruby`) | 4.0.10 since 2026-12-21 (restarted series; 4.0.9 before) | **stays** on 4.0.10 (Thomas, 2026-12-21): it looks for Rails regressions and compares main against 8.1 on one Ruby, so a 4.1-only break fails both trees and is not reported as a Rails break. 4.1 gets its own census baseline instead |
 | Ruby differential | `ruby-differential weekly`: master tip and k0kubun's newest `zjit-headline*` | master, headline | **stays**, and **gains a `v4.1` series**: `weekly --commit v4.1.0 --name v4.1.0-SHA10` on release day, later 4.1.x patch releases compare with it |
 | ZJIT micros of candidates | DECISIONS "master × ZJIT"; `script/upstream-bench` | pinned master | **stays** on master: ZJIT fixes land on master and reach 4.2 |
@@ -35,12 +35,12 @@ gem suites on 4.1 run in a separate compatibility thread, not here):
 1. **One 4.1.0 build, with ZJIT.** mise's default `4.1.0` is a precompiled jdx/ruby build without ZJIT (so are its
    4.0.7, 4.0.9 and preview2). For a release both kinds print `ruby X.Y.Z (DATE revision SHA10) +PRISM`
    (precompiled 4.0.9 and source-built 4.0.10 here), and census `meta.json` compares only that string, so the two
-   builds could mix unnoticed. Install the source build under the mise name, so
-   that every tool's `4.1.0` is the same binary:
-   `MISE_RUBY_COMPILE=1 RUBY_CONFIGURE_OPTS="--enable-yjit --enable-zjit --disable-install-doc" mise install ruby@4.1.0`.
-   `.agents/setup` installs mise's precompiled builds; on a fresh orb `mise uninstall ruby@4.0.10` first, then build
-   4.0.10 the same way for a ZJIT control.
-2. **CI.** Once `ruby/setup-ruby` resolves `4.1`, apply [ci-4.1.patch](../../bench/upstream/ruby-4.1-switch/ci-4.1.patch) (`profile` job only: 4.1 × Rails 7.2.4 and 8.1.4.1, macOS newest row on 4.1).
+   builds could mix unnoticed. `script/install-ruby 4.1.0` installs the source build under the mise name, so that
+   every tool's `4.1.0` is the same binary; it replaces any 4.1.0 install that lacks YJIT, ZJIT or the release
+   revision, and `.agents/setup`, `script/census` and `script/corpus` call it. 4.0.10 from `.agents/setup` is mise's
+   precompiled build without ZJIT; for a ZJIT control, `mise uninstall ruby@4.0.10` and build it from source with
+   `MISE_RUBY_COMPILE=1 RUBY_CONFIGURE_OPTS="--enable-yjit --enable-zjit --disable-install-doc" mise install ruby@4.0.10`.
+2. **CI.** Once `ruby/setup-ruby` resolves `4.1`, apply [ci-4.1.patch](../../bench/upstream/ruby-4.1-switch/ci-4.1.patch) (`profile.yml` only: the full matrix gains 4.1 × Rails 7.2.4 and 8.1.4.1 and its macOS newest row moves to 4.1; the push matrix's newest Linux and macOS rows move from 4.0 to 4.1).
 3. **Census baseline.** A fresh corpus per Ruby on the same Rails main commit:
    `script/census setup --corpus census41 --rails SHA --ruby 4.1.0 [--ruby-overlays fixtures/corpus/frontier-master] --apps …`
    and `--corpus census4010 --ruby 4.0.10` without Ruby overlays; then

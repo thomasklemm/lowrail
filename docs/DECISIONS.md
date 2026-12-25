@@ -413,11 +413,14 @@ which refuses unless the gates pass on the current head. A candidate made moot u
 
 ## Evidence and measurement
 
-* **Ruby pin 4.0.10** (Thomas, 2026-11-27; 4.0.9 from 2026-11-03) for census and Rails PR evidence. New
-  measurements start on 4.0.10 with their own A/A. Never compare
-  across pins; every A/A and main-versus-branch pair runs on one pin. Open bodies with 4.0.7 numbers stay; they name their Ruby.
-* **4.1 is measured on pinned Ruby master, SHA recorded**, not previews: boot, interpreter, YJIT and ZJIT allocations
-  with A/A on the ZJIT pass's build; the routine cell moves to 4.1 when 4.1.0 ships
+* **Ruby pin 4.1.0** (Thomas, 2026-12-25; 4.0.10 from 2026-11-27, 4.0.9 from 2026-11-03) for census, Rails PR
+  evidence and new bets, or pinned Ruby master where that fits better. Every tool's 4.1.0 is the source build with
+  YJIT and ZJIT (`script/install-ruby`). New measurements start on 4.1.0 with their own A/A. Comparisons already
+  running stay on 4.0.10, as do apps that don't install on 4.1.0 ([census](upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010))
+  and the weekly boot check. Never compare across pins; every A/A and main-versus-branch pair runs on one pin. Open
+  bodies with older numbers stay; they name their Ruby.
+* **Ruby master is measured pinned, SHA recorded**, not previews: boot, interpreter, YJIT and ZJIT allocations with
+  A/A on the ZJIT pass's build. It stays the frontier, and ZJIT micros of candidates stay on it
   ([measurement-matrix](upstream/measurement-matrix.md)).
 * **Every census adds a ZJIT stats pass on master** with `--zjit-exec-mem-size=512 --zjit-mem-size=1024`;
   `compile_error_out_of_memory` must be 0 in every run before a counter is reported.

@@ -4,7 +4,7 @@ One command runs the census of censuses 4 and 5: real apps on Rails main (SQLite
 request, job and mailer workloads, interpreter and JIT modes, an A/A baseline, allocation sites attributed by file
 and line, a breadth-first ranking, comparisons of patched Rails branches against the base with behavior controls,
 and the open rails/rails PRs that touch the ranked lines. Rails ref, Ruby and mode are parameters. The same steps
-therefore serve a Rails-main round, a Ruby 4.0.9 vs ruby-master comparison (`--ruby`) and a JIT vs interpreter
+therefore serve a Rails-main round, a Ruby 4.1.0 vs ruby-master comparison (`--ruby`) and a JIT vs interpreter
 comparison (`--modes`, `LABEL:MODE`).
 
 Results are allocation counts only. No timing is inferred from them. Speed claims need `lowrail bench`
@@ -247,7 +247,7 @@ YAML-to-DSL change with that +2 in mind.
 For the rounds we run ourselves, an app is registered in this repository instead.
 
 **Requirements.** Git, network access, [mise](https://mise.jdx.dev) (the script runs under `mise exec --` or any Ruby on `PATH`;
-it measures on Ruby 4.0.9 by default, installed on demand, and `--ruby` picks another), the app's own build tools
+it measures on Ruby 4.1.0 by default, installed on demand, and `--ruby` picks another; see [Ruby pin](#ruby-pin-410-and-the-apps-that-stay-on-4010)), the app's own build tools
 (bun, npm, yarn, pnpm), and its services as local disposable instances (see [Services and apps](#services-and-apps)).
 `gh` is needed only for `prs`. Unset every `*DATABASE_URL` variable first; `script/census` refuses to run with one.
 A `--corpus` name must start with `census`, because the harness only boots copies under `.corpus/census*-APP`.
@@ -342,8 +342,8 @@ script/census compare --base base2 --aa base extending              # add --mark
 script/census controls --script bench/upstream/census_5_controls.rb base2 extending
 ```
 
-Common options: `--apps blog,campfire` (default: all 24 configurations), `--ruby 4.0.10` (the default since 2026-12-21, DECISIONS' pin; a mise version, installed
-on demand, or a path to a `ruby` binary or its `bin` directory), `--corpus NAME` (copies in `.corpus/NAME-APP`, so
+Common options: `--apps blog,campfire` (default: all 24 configurations), `--ruby 4.1.0` (the default since 2026-12-25, DECISIONS' pin; 4.0.10 from 2026-12-21; a mise version, installed
+by `script/install-ruby`, or a path to a `ruby` binary or its `bin` directory), `--corpus NAME` (copies in `.corpus/NAME-APP`, so
 several bases can coexist), `--out DIR` (default `.lowrail/private/census`), `--jobs N` (apps measured in parallel
 within one mode; counts are per process and unaffected). `script/census list` replays every workload three times
 against the base, a smoke test after changing workloads. `script/census help` prints every option.
@@ -359,7 +359,7 @@ lock, differs in exactly one line: `gem "rails", github: "OWNER/REPO", ref: "SHA
 repository). The `ruby` pin is dropped, so the Ruby is a parameter. Every bundle is installed before measuring. No
 `bundle` command runs during a run, and no shared gem checkout is patched in place (censuses 3 and 5 did patch it).
 As a dependency control, `run` compares the variant lock with the base lock outside the Rails `GIT` block and
-`RUBY VERSION`. It records the result in `meta.json` and warns when they differ. A dev build (Ruby master) gets its
+`RUBY VERSION`. It records the result in `meta.json` and warns when they differ. A dev build (Ruby master) or a release newer than 4.0 (4.1.0) gets its
 own variant, `Gemfile.census-SHA12-ruby-REV10`: Bundler resolves gems whose binaries exclude 4.1 (ffi, nokogiri,
 sqlite3, pg, herb) to their source builds there, and that must not change the release pin's lock.
 
@@ -368,8 +368,8 @@ sqlite3, pg, herb) to their source builds there, and that must not change the re
 `compare --base m4092 --aa m409 master`. Labels never mix Ruby pins: census 8 moved from 4.0.7 to 4.0.9
 ([decision](../DECISIONS.md#evidence-and-measurement)), and 4.0.7 receipts are not compared with 4.0.9 runs. `compare` prints each label's Rails commit and `RUBY_DESCRIPTION` first.
 **JIT comparisons:** `compare --base base2:interpreter base2:yjit` pairs the same app across modes. `--modes zjit`
-needs a Ruby built with ZJIT. The mise build of 4.0.9 here has none (built without rustc); use a ZJIT build such
-as Ruby master.
+needs a Ruby built with ZJIT. `script/install-ruby` builds the 4.1.0 pin with it; mise's precompiled builds (4.0.x
+here, and jdx's 4.1.0) have none and print the same `RUBY_DESCRIPTION`.
 
 **Ruby master pins.** A master round uses one pin: one master SHA per week at most, a release build with
 `--enable-zjit --enable-yjit`, installed as `~/rubies/master-SHA10`. `meta.json` records it (`ruby` is the pin's
@@ -388,6 +388,28 @@ patched path gem), and records `ruby_overlay` in `.census.json`. The overlays ch
 (Thinkroom also drops a `.bundle/config` that holds only `---`). With them, 21 of 23 configurations install on
 master `9aa0898240`. [gems-on-master](gems-on-master.md) has, per gem, what fixed it and what still blocks
 Chatwoot and Flow.
+
+## Ruby pin 4.1.0 and the apps that stay on 4.0.10
+
+Since 2026-12-25 the census measures on Ruby 4.1.0 (DECISIONS). `script/install-ruby` builds it from source with YJIT
+and ZJIT from [fixtures/ruby-build/4.1.0](../../fixtures/ruby-build/4.1.0), and replaces a precompiled 4.1.0 without
+ZJIT, which prints the same `RUBY_DESCRIPTION`. An app runs on 4.1.0 when `setup` succeeds on it; one that doesn't
+stays on 4.0.10 (`--ruby 4.0.10`, its own labels and A/A) until its blocker is fixed. Rounds begun on 4.0.10 finish
+there.
+
+Checked 2026-12-25 with `setup --ruby 4.1.0 --rails 24b33779f4`, first on the apps' 4.0 locks, then for failures with
+`--ruby-overlays fixtures/corpus/frontier-master` (each app's own 4.1.0 lock variant; the 4.0 locks stay):
+
+| App | Ruby | Why |
+| --- | --- | --- |
+| blog, Campfire, React starter kit, rubygems.org, CASA, PingCRM, Hackatime | 4.1.0 | install from their 4.0 locks |
+| Writebook, Thinkroom, Lago, Sure, Loomio, Discourse | 4.1.0 with the frontier-master overlay | redcarpet 3.6.0 and cbor 0.5.10.x (`Data_Get_Struct`), commonmarker 2.10.0 (magnus lacks `handle_weak_references`), `lago-expression` 0.2.0 (`ruby ~> 4.0.2`), `google-protobuf` 4.36.2 (no 4.1 build for every locked platform) |
+| Docuseal | 4.1.0 with the overlay, setup unchecked | numo-narray-alt 0.10.3 doesn't build; with the overlay it bundles and builds assets, then `prepare` needs pdfium, which this orb lacks (any Ruby) |
+| CodeTriage | 4.0.10 | bluecloth 2.2.0 doesn't build (`Data_Wrap_Struct`, `OBJ_INFECT`); abandoned, and the overlay keeps it. The Ruby differential drops it from the test bundle, which the census can't, since that changes the app |
+| Mastodon | 4.0.10 | every `flatware-rspec` release caps Ruby below 4.1, also with the overlay |
+| Chatwoot | 4.0.10 | its vendored commonmarker 0.23.12 doesn't build (`Data_Wrap_Struct`, `RTypedData#dfree`) |
+| Flow | 4.0.10 | cbor 0.5.10.3 doesn't build (`Data_Get_Struct`), also with the overlay |
+| Lobsters, Fizzy, fizzy-mysql, Redprints | neither, on this Rails main | not 4.1: Lobsters needs the overlay (rb-sys 0.9.124, `rb_matchext_struct`) and then fails on Rails main's `prefers_color_scheme` error; Fizzy's `uuid_primary_keys.rb` initializer overflows the stack on Rails main, on 4.0.10 too; Redprints' bundled CFP deadline (2026-12-14) has passed, so its edit workload redirects |
 
 ## Services and apps
 
@@ -409,7 +431,7 @@ rotates the test user's local API key and clears the workload's webhooks.
 | redprints-cfp | `redprints-cfp` | `redprints-cfp.patch` | bun |
 | react-starter-kit | `react-starter-kit` | `react-starter-kit.patch` | npm |
 | lobsters | `lobsters` (`366e211`) | `lobsters.patch` | |
-| docuseal | `docuseal` (`6c416dd`) | `pg-census/docuseal.patch` | PostgreSQL, Redis, yarn, libvips, pdfium |
+| docuseal | `docuseal` (`6c416dd`) | `pg-census/docuseal.patch` | PostgreSQL, Redis, yarn, libvips, pdfium, leptonica |
 | mastodon | `mastodon` (`5ccbf0e`) | `pg-census/mastodon.patch` | PostgreSQL, Redis, corepack yarn |
 | lago | `lago` (lago-api `b0007bf`) | `pg-census/lago.patch` | PostgreSQL, Redis |
 | discourse | `discourse` (`0f52471`) | `pg-census/discourse.patch` | PostgreSQL with pgvector, Redis, pnpm |

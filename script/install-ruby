@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# script/install-ruby VERSION: install mise's ruby@VERSION. A version with a definition in fixtures/ruby-build is
+# built from source with YJIT and ZJIT; mise's precompiled builds lack ZJIT but print the same RUBY_DESCRIPTION.
+set -euo pipefail
+version=${1:?usage: script/install-ruby VERSION}
+root=$(cd "$(dirname "$0")/.." && pwd)
+mise=${MISE:-$HOME/.local/bin/mise}
+[ -x "$mise" ] || mise=mise
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exec "$mise" install "ruby@$version"
+definition="$root/fixtures/ruby-build/$version"
+[ -f "$definition" ] || exec "$mise" install "ruby@$version"
+# The release tag's commit, so a build of a withdrawn tag doesn't pass.
+case $version in
+  4.1.0) revision=149c31e378 ;;
+  *) echo "install-ruby: no release revision for $version" >&2; exit 1 ;;
+esac
+
+prefix="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/installs/ruby/$version"
+mkdir -p "${prefix%/*}"
+exec 9>"$prefix.lock"
+flock 9
+jits="exit(RUBY_VERSION == '$version' && RUBY_REVISION.start_with?('$revision') && defined?(RubyVM::YJIT) && defined?(RubyVM::ZJIT) ? 0 : 1)"
+[ -x "$prefix/bin/ruby" ] && "$prefix/bin/ruby" --disable-gems -e "$jits" && exit 0
+
+tag=v20261209
+ruby_build="${XDG_CACHE_HOME:-$HOME/.cache}/lowrail/ruby-build-$tag"
+if [ ! -x "$ruby_build/bin/ruby-build" ]; then
+  archive=$(mktemp)
+  curl -fsSL "https://github.com/rbenv/ruby-build/archive/refs/tags/$tag.tar.gz" -o "$archive"
+  echo "4a1d6ff9b1d8ae234c2b18c32e12b133071be1d62017c1038dbed2a448114977  $archive" | sha256sum --check --status
+  mkdir -p "$ruby_build"
+  tar xzf "$archive" -C "$ruby_build" --strip-components=1
+  rm "$archive"
+fi
+command -v rustc >/dev/null || PATH="$HOME/.cargo/bin:$PATH"
+command -v rustc >/dev/null || { echo "install-ruby: ZJIT needs rustc; .agents/setup installs it" >&2; exit 1; }
+echo "install-ruby: building ruby $version with YJIT and ZJIT into $prefix" >&2
+backup=$(mktemp -d "$prefix.backup.XXXXXX")
+if [[ -e $prefix || -L $prefix ]]; then mv "$prefix" "$backup/old"; fi
+rollback() {
+  rm -rf "$prefix"
+  if [[ -e $backup/old || -L $backup/old ]]; then mv "$backup/old" "$prefix"; fi
+  rmdir "$backup"
+}
+trap rollback EXIT
+RUBY_CONFIGURE_OPTS="--enable-yjit --enable-zjit --disable-install-doc" "$ruby_build/bin/ruby-build" "$definition" "$prefix"
+"$prefix/bin/ruby" --disable-gems -e "$jits" || { echo "install-ruby: wrong release or missing JIT" >&2; exit 1; }
+trap - EXIT
+rm -rf "$backup"
