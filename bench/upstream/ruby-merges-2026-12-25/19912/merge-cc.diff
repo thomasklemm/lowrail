@@ -1,0 +1,494 @@
+commit f794434baed68180077579bb2b932cc2f92919c1
+Merge: b0f86d20ed ff05ee2418
+Author: Thomas Klemm <github@tklemm.eu>
+Date:   Fri Dec 25 19:34:20 2026 +0000
+
+    Merge branch 'master' into thomasklemm/zjit-symbol-block-arg
+
+diff --cc zjit/src/codegen.rs
+index 96f05945e2,8a5fe37c9e..d38bf79a4e
+--- a/zjit/src/codegen.rs
++++ b/zjit/src/codegen.rs
+@@@ -756,10 -761,10 +761,10 @@@ fn gen_insn(cb: &mut CodeBlock, jit: &m
+          &Insn::Send { cd, block: None, state, reason, .. } => gen_send_without_block(jit, asm, function, cd, &function.frame_state(state), reason),
+          &Insn::Send { cd, block: Some(BlockHandler::BlockIseq(blockiseq)), state, reason, .. } => gen_send(jit, asm, function, cd, blockiseq, &function.frame_state(state), reason),
+          &Insn::Send { cd, block: Some(BlockHandler::BlockArg), state, reason, .. } => gen_send(jit, asm, function, cd, std::ptr::null(), &function.frame_state(state), reason),
+ -        &Insn::Send { block: Some(BlockHandler::BlockArgProc(_) | BlockHandler::SpecVal(_)), .. } => unreachable!("BlockArgProc and SpecVal only appear in SendDirect"),
+ +        &Insn::Send { block: Some(BlockHandler::BlockArgProc(_) | BlockHandler::BlockArgSymbol(_) | BlockHandler::SpecVal(_)), .. } => unreachable!("a guarded block arg or SpecVal only appears in direct calls"),
+          &Insn::SendForward { cd, blockiseq, state, reason, .. } => gen_send_forward(jit, asm, function, cd, blockiseq, &function.frame_state(state), reason),
+          Insn::SendDirect(insn) => {
+-             let SendDirectData { cd, cme, iseq, recv, args, jit_entry_idx, block, state, exit_state, .. } = &**insn;
++             let SendDirectData { cd, cme, iseq, recv, args, jit_entry_idx, block, state, .. } = &**insn;
+              gen_send_iseq_direct(
+                  cb, jit, asm,
+                  function, *cd, *cme, *iseq, opnd!(recv), opnds!(args),
+@@@ -1172,15 -1156,22 +1157,13 @@@ fn gen_ccall_with_frame
+      stack_map.extend(build_stack_map(jit, function, &state.with_stack_size(caller_stack_size)));
+      let jit_frame = gen_write_jit_frame(asm, state);
+      gen_save_sp(asm, caller_stack_size);
+-     asm_comment!(asm, "save SP as the stack map anchor");
+-     asm.mov(Opnd::mem(64, NATIVE_BASE_PTR, jit.base_ptr_slot_native_base_ptr_offset()), SP);
+      asm.stack_map(stack_map, jit_frame, state.depth);
+  
+ -    let block_handler_specval = if let Some(BlockHandler::BlockIseq(block_iseq)) = block {
+ -        // Change cfp->block_code in the current frame. See vm_caller_setup_arg_block().
+ -        // VM_CFP_TO_CAPTURED_BLOCK then turns &cfp->self into a block handler.
+ -        // rb_captured_block->code.iseq aliases with cfp->block_code.
+ -        asm.store(ControlFrame::CURRENT.block_code(), VALUE::from(block_iseq).into());
+ -        let cfp_self_addr = asm.lea(ControlFrame::CURRENT.self_());
+ -        asm.or(cfp_self_addr, Opnd::Imm(1))
+ -    } else {
+ -        VM_BLOCK_HANDLER_NONE.into()
+ -    };
+ +    let block_handler_specval = block.map_or(VM_BLOCK_HANDLER_NONE.into(), |bh| gen_block_handler_opnd(asm, lower_block_handler(jit, bh)));
+  
+-     gen_push_frame(asm, args_with_recv_len, state, ControlFrame {
++     let layout = FrameLayout::for_cfunc(caller_stack_size);
++     gen_push_frame(asm, layout, PushFrameArgs {
+          recv,
+-         iseq: None,
+          cme,
+          frame_type: VM_FRAME_MAGIC_CFUNC | VM_FRAME_FLAG_CFRAME | VM_ENV_FLAG_LOCAL,
+          specval: block_handler_specval,
+@@@ -1284,15 -1269,17 +1261,13 @@@ fn gen_ccall_variadic
+      stack_map.extend(build_stack_map(jit, function, &state.with_stack_size(caller_stack_size)));
+      let jit_frame = gen_write_jit_frame(asm, state);
+      gen_save_sp(asm, caller_stack_size);
+-     asm_comment!(asm, "save SP as the stack map anchor");
+-     asm.mov(Opnd::mem(64, NATIVE_BASE_PTR, jit.base_ptr_slot_native_base_ptr_offset()), SP);
+      asm.stack_map(stack_map, jit_frame, state.depth);
+  
+ -    let block_handler_specval = if let Some(BlockHandler::BlockIseq(blockiseq)) = block {
+ -        gen_block_handler_specval(asm, blockiseq)
+ -    } else {
+ -        VM_BLOCK_HANDLER_NONE.into()
+ -    };
+ +    let block_handler_specval = block.map_or(VM_BLOCK_HANDLER_NONE.into(), |bh| gen_block_handler_opnd(asm, lower_block_handler(jit, bh)));
+  
+-     gen_push_frame(asm, args_with_recv_len, state, ControlFrame {
++     let layout = FrameLayout::for_cfunc(caller_stack_size);
++     gen_push_frame(asm, layout, PushFrameArgs {
+          recv,
+-         iseq: None,
+          cme,
+          frame_type: VM_FRAME_MAGIC_CFUNC | VM_FRAME_FLAG_CFRAME | VM_ENV_FLAG_LOCAL,
+          specval: block_handler_specval,
+diff --cc zjit/src/hir.rs
+index e2c3939a4c,e69605a92f..4c7fe82b98
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@@ -1799,20 -1798,12 +1804,18 @@@ macro_rules! for_each_operand_impl 
+              Insn::CCallWithFrame(insn) => {
+                  $visit_one!(insn.recv);
+                  $visit_many!(insn.args);
+ +                if let Some(BlockHandler::BlockArgSymbol(id)) = &$($mut)? insn.block {
+ +                    $visit_one!(*id);
+ +                }
+                  $visit_one!(insn.state);
+-                 $visit_one!(insn.exit_state);
+              }
+              Insn::CCallVariadic(insn) => {
+                  $visit_one!(insn.recv);
+                  $visit_many!(insn.args);
+ +                if let Some(BlockHandler::BlockArgSymbol(id)) = &$($mut)? insn.block {
+ +                    $visit_one!(*id);
+ +                }
+                  $visit_one!(insn.state);
+-                 $visit_one!(insn.exit_state);
+              }
+              Insn::InvokeBlock { args, state, .. } => {
+                  $visit_many!(args);
+@@@ -5868,11 -5940,10 +5981,10 @@@ impl Function 
+                      args,
+                      cme,
+                      name,
+ -                    state,
+ +                    state: direct_state,
+-                     exit_state: state,
+                      return_type,
+                      elidable,
+ -                    block: blockiseq.map(BlockHandler::BlockIseq),
+ +                    block: send_block,
+                  })));
+                  self.insn_types[ccall] = self.infer_type(ccall);
+                  Ok(ccall)
+@@@ -5920,11 -5990,10 +6032,10 @@@
+                      args,
+                      cme,
+                      name: method_id,
+ -                    state,
+ +                    state: direct_state,
+-                     exit_state: state,
+                      return_type,
+                      elidable,
+ -                    block: blockiseq.map(BlockHandler::BlockIseq),
+ +                    block: send_block,
+                  })));
+                  self.insn_types[ccall] = self.infer_type(ccall);
+                  Ok(ccall)
+diff --cc zjit/src/hir/opt_tests.rs
+index dbdf657782,7e86955976..2e2b91d89a
+--- a/zjit/src/hir/opt_tests.rs
++++ b/zjit/src/hir/opt_tests.rs
+@@@ -13631,15 -13987,15 +13987,15 @@@ mod hir_opt_tests 
+            v13:ArrayExact = NewArray
+            PatchPoint SingleRactorMode
+            PatchPoint StableConstantNames(0x1000, A)
+-           v19:ArrayExact[VALUE(0x1008)] = Const Value(VALUE(0x1008))
+            PatchPoint NoEPEscape(test)
+-           PatchPoint StableConstantNames(0x1010, B)
+-           v25:ArrayExact[VALUE(0x1018)] = Const Value(VALUE(0x1018))
++           PatchPoint StableConstantNames(0x1008, B)
++           PatchPoint NoSingletonClass(Array@0x1010)
++           PatchPoint MethodRedefined(Array@0x1010, zip@0x1018, cme:0x1020)
++           v19:ArrayExact[VALUE(0x1048)] = Const Value(VALUE(0x1048))
++           v25:ArrayExact[VALUE(0x1050)] = Const Value(VALUE(0x1050))
+            v29:CPtr = LoadSP
+-           StoreField v29, :result@0x1020, v13
+-           PatchPoint NoSingletonClass(Array@0x1028)
+-           PatchPoint MethodRedefined(Array@0x1028, zip@0x1030, cme:0x1038)
+-           v47:BasicObject = CCallVariadic v19, :Array#zip@0x1060, v25, block=0x1068
++           StoreField v29, :result@0x1058, v13
+ -          v47:BasicObject = CCallVariadic v19, :Array#zip@0x1059, v25
+++          v47:BasicObject = CCallVariadic v19, :Array#zip@0x1059, v25, block=0x1060
+            PatchPoint NoEPEscape(test)
+            CheckInterrupts
+            Return v13
+@@@ -14234,263 -14583,12 +14583,263 @@@
+            v5:BasicObject = LoadArg :self@0
+            Jump bb3(v5)
+          bb3(v8:BasicObject):
+ -          v27:NilClass = Const Value(nil)
+ -          v13:StaticSymbol[:to_s] = Const Value(VALUE(0x1000))
+ -          v19:BasicObject = Send v8, &block, :foo, v13 # SendFallbackReason: Send: block argument is not nil
+ +          v53:NilClass = Const Value(nil)
+-           v13:StaticSymbol[:to_s] = Const Value(VALUE(0x1000))
+ +          PatchPoint RootBoxOnly
+-           PatchPoint MethodRedefined(Symbol@0x1008, to_proc@0x1010, cme:0x1018)
+++          PatchPoint MethodRedefined(Symbol@0x1000, to_proc@0x1008, cme:0x1010)
+++          PatchPoint MethodRedefined(#<Class:#<Object>>@0x1038, foo@0x1040, cme:0x1048)
+++          v13:StaticSymbol[:to_s] = Const Value(VALUE(0x1070))
+ +          v31:CPtr = GetEP 0
+ +          v32:CPtr = GetCref v31
+-           v33:RubyValue = LoadField v32, :refinements@0x1040
+++          v33:RubyValue = LoadField v32, :refinements@0x1078
+ +          v34:NilClass = GuardBitEquals v33, Value(nil) recompile
+-           PatchPoint MethodRedefined(#<Class:#<Object>>@0x1048, foo@0x1050, cme:0x1058)
+ +          v36:ObjectSubclass[class_exact:#<Class:#<Object>>] = GuardType v8, ObjectSubclass[class_exact:#<Class:#<Object>>] recompile
+ +          PushInlineFrame :foo, v36 (0x1080), num_args=0, block=&v13
+ +          v43:Fixnum[42] = Const Value(42)
+ +          v45:BasicObject = InvokeBlock v43 # SendFallbackReason: InvokeBlock: not yet specialized
+-           PopInlineFrame
+            PatchPoint NoEPEscape(test)
+++          PopInlineFrame
+            CheckInterrupts
+ -          Return v19
+ +          Return v45
+ +        ");
+ +    }
+ +
+ +    #[test]
+ +    fn test_send_with_arbitrary_block_arg_falls_back() {
+ +        eval(r#"
+ +            class BlockargToProc
+ +              def to_proc = proc { |value| value }
+ +            end
+ +
+ +            def foo = yield(42)
+ +
+ +            def test(block)
+ +              foo(&block)
+ +            end
+ +            block = BlockargToProc.new
+ +            test(block); test(block)
+ +        "#);
+ +        assert_snapshot!(hir_string("test"), @"
+ +        fn test@<compiled>:9:
+ +        bb1():
+ +          EntryPoint interpreter
+ +          v1:BasicObject = LoadSelf
+ +          v2:CPtr = LoadSP
+ +          v3:BasicObject = LoadField v2, :block@0x1000
+ +          Jump bb3(v1, v3)
+ +        bb2():
+ +          EntryPoint JIT(0)
+ +          v6:BasicObject = LoadArg :self@0
+ +          v7:BasicObject = LoadArg :block@1
+ +          Jump bb3(v6, v7)
+ +        bb3(v9:BasicObject, v10:BasicObject):
+ +          v16:BasicObject = Send v9, &block, :foo, v10 # SendFallbackReason: Send: block argument is not nil
+ +          PatchPoint NoEPEscape(test)
+ +          CheckInterrupts
+ +          Return v16
+ +        ");
+ +    }
+ +
+ +    #[test]
+ +    fn test_send_with_profiled_symbol_block_arg() {
+ +        eval("
+ +            def foo = yield(42)
+ +            def test(block) = foo(&block)
+ +            test(:to_s); test(:to_s)
+ +        ");
+ +        assert_snapshot!(hir_string("test"), @"
+ +        fn test@<compiled>:3:
+ +        bb1():
+ +          EntryPoint interpreter
+ +          v1:BasicObject = LoadSelf
+ +          v2:CPtr = LoadSP
+ +          v3:BasicObject = LoadField v2, :block@0x1000
+ +          Jump bb3(v1, v3)
+ +        bb2():
+ +          EntryPoint JIT(0)
+ +          v6:BasicObject = LoadArg :self@0
+ +          v7:BasicObject = LoadArg :block@1
+ +          Jump bb3(v6, v7)
+ +        bb3(v9:BasicObject, v10:BasicObject):
+-           v25:StaticSymbol = GuardType v10, StaticSymbol recompile
+ +          PatchPoint RootBoxOnly
+ +          PatchPoint MethodRedefined(Symbol@0x1008, to_proc@0x1010, cme:0x1018)
+++          PatchPoint MethodRedefined(#<Class:#<Object>>@0x1040, foo@0x1048, cme:0x1050)
+++          v25:StaticSymbol = GuardType v10, StaticSymbol recompile
+ +          v29:CPtr = GetEP 0
+ +          v30:CPtr = GetCref v29
+-           v31:RubyValue = LoadField v30, :refinements@0x1040
+++          v31:RubyValue = LoadField v30, :refinements@0x1078
+ +          v32:NilClass = GuardBitEquals v31, Value(nil) recompile
+-           PatchPoint MethodRedefined(#<Class:#<Object>>@0x1048, foo@0x1050, cme:0x1058)
+ +          v34:ObjectSubclass[class_exact:#<Class:#<Object>>] = GuardType v9, ObjectSubclass[class_exact:#<Class:#<Object>>] recompile
+ +          PushInlineFrame :foo, v34 (0x1080), num_args=0, block=&v25
+ +          v41:Fixnum[42] = Const Value(42)
+ +          v43:BasicObject = InvokeBlock v41 # SendFallbackReason: InvokeBlock: not yet specialized
+-           PopInlineFrame
+ +          PatchPoint NoEPEscape(test)
+++          PopInlineFrame
+ +          CheckInterrupts
+ +          Return v43
+ +        ");
+ +    }
+ +
+ +    #[test]
+ +    fn test_send_with_dynamic_symbol_block_arg_falls_back() {
+ +        eval(r#"
+ +            def foo = yield(42)
+ +            def test(block) = foo(&block)
+ +            block = "dynamic_block_arg".to_sym
+ +            2.times { test(block) rescue nil }
+ +        "#);
+ +        assert_snapshot!(hir_string("test"), @"
+ +        fn test@<compiled>:3:
+ +        bb1():
+ +          EntryPoint interpreter
+ +          v1:BasicObject = LoadSelf
+ +          v2:CPtr = LoadSP
+ +          v3:BasicObject = LoadField v2, :block@0x1000
+ +          Jump bb3(v1, v3)
+ +        bb2():
+ +          EntryPoint JIT(0)
+ +          v6:BasicObject = LoadArg :self@0
+ +          v7:BasicObject = LoadArg :block@1
+ +          Jump bb3(v6, v7)
+ +        bb3(v9:BasicObject, v10:BasicObject):
+ +          v16:BasicObject = Send v9, &block, :foo, v10 # SendFallbackReason: Send: block argument is not nil
+ +          PatchPoint NoEPEscape(test)
+ +          CheckInterrupts
+ +          Return v16
+ +        ");
+ +    }
+ +
+ +    #[test]
+ +    fn test_send_to_cfunc_with_symbol_block_arg() {
+ +        eval("
+ +            def test(array) = array.reject(&:odd?)
+ +            test([1, 2]); test([1, 2])
+ +        ");
+ +        assert_snapshot!(hir_string("test"), @"
+ +        fn test@<compiled>:2:
+ +        bb1():
+ +          EntryPoint interpreter
+ +          v1:BasicObject = LoadSelf
+ +          v2:CPtr = LoadSP
+ +          v3:BasicObject = LoadField v2, :array@0x1000
+ +          Jump bb3(v1, v3)
+ +        bb2():
+ +          EntryPoint JIT(0)
+ +          v6:BasicObject = LoadArg :self@0
+ +          v7:BasicObject = LoadArg :array@1
+ +          Jump bb3(v6, v7)
+ +        bb3(v9:BasicObject, v10:BasicObject):
+-           v15:StaticSymbol[:odd?] = Const Value(VALUE(0x1008))
+-           PatchPoint NoSingletonClass(Array@0x1010)
+++          PatchPoint NoSingletonClass(Array@0x1008)
+ +          PatchPoint RootBoxOnly
+-           PatchPoint MethodRedefined(Symbol@0x1018, to_proc@0x1020, cme:0x1028)
+++          PatchPoint MethodRedefined(Symbol@0x1010, to_proc@0x1018, cme:0x1020)
+++          PatchPoint MethodRedefined(Array@0x1008, reject@0x1048, cme:0x1050)
+++          v15:StaticSymbol[:odd?] = Const Value(VALUE(0x1078))
+ +          v30:CPtr = GetEP 0
+ +          v31:CPtr = GetCref v30
+-           v32:RubyValue = LoadField v31, :refinements@0x1050
+++          v32:RubyValue = LoadField v31, :refinements@0x1080
+ +          v33:NilClass = GuardBitEquals v32, Value(nil) recompile
+-           PatchPoint MethodRedefined(Array@0x1010, reject@0x1051, cme:0x1058)
+ +          v36:ArrayExact = GuardType v10, ArrayExact recompile
+-           v37:BasicObject = CCallWithFrame v36, :Array#reject@0x1080, block=&v15
+++          v37:BasicObject = CCallWithFrame v36, :Array#reject@0x1081, block=&v15
+ +          PatchPoint NoEPEscape(test)
+ +          CheckInterrupts
+ +          Return v37
+ +        ");
+ +    }
+ +
+ +    #[test]
+ +    fn test_send_to_cfunc_with_symbol_block_arg_and_splat_falls_back() {
+ +        eval("
+ +            def test(array, args, block) = array.each_slice(*args, &block)
+ +            test([1, 2], [1], :sum); test([1, 2], [1], :sum)
+ +        ");
+ +        assert_snapshot!(hir_string("test"), @"
+ +        fn test@<compiled>:2:
+ +        bb1():
+ +          EntryPoint interpreter
+ +          v1:BasicObject = LoadSelf
+ +          v2:CPtr = LoadSP
+ +          v3:BasicObject = LoadField v2, :array@0x1000
+ +          v4:BasicObject = LoadField v2, :args@0x1001
+ +          v5:BasicObject = LoadField v2, :block@0x1002
+ +          Jump bb3(v1, v3, v4, v5)
+ +        bb2():
+ +          EntryPoint JIT(0)
+ +          v8:BasicObject = LoadArg :self@0
+ +          v9:BasicObject = LoadArg :array@1
+ +          v10:BasicObject = LoadArg :args@2
+ +          v11:BasicObject = LoadArg :block@3
+ +          Jump bb3(v8, v9, v10, v11)
+ +        bb3(v13:BasicObject, v14:BasicObject, v15:BasicObject, v16:BasicObject):
+ +          v22:ArrayExact = ToArray v15
+ +          PatchPoint NoEPEscape(test)
+ +          v27:BasicObject = Send v14, &block, :each_slice, v22, v16 # SendFallbackReason: Complex argument passing
+ +          PatchPoint NoEPEscape(test)
+ +          CheckInterrupts
+ +          Return v27
+ +        ");
+ +    }
+ +
+ +    #[test]
+ +    fn test_send_to_variadic_cfunc_with_symbol_block_arg() {
+ +        eval("
+ +            def test(array) = array.sum(&:succ)
+ +            test([1, 2]); test([1, 2])
+ +        ");
+ +        assert_snapshot!(hir_string("test"), @"
+ +        fn test@<compiled>:2:
+ +        bb1():
+ +          EntryPoint interpreter
+ +          v1:BasicObject = LoadSelf
+ +          v2:CPtr = LoadSP
+ +          v3:BasicObject = LoadField v2, :array@0x1000
+ +          Jump bb3(v1, v3)
+ +        bb2():
+ +          EntryPoint JIT(0)
+ +          v6:BasicObject = LoadArg :self@0
+ +          v7:BasicObject = LoadArg :array@1
+ +          Jump bb3(v6, v7)
+ +        bb3(v9:BasicObject, v10:BasicObject):
+-           v15:StaticSymbol[:succ] = Const Value(VALUE(0x1008))
+-           PatchPoint NoSingletonClass(Array@0x1010)
+++          PatchPoint NoSingletonClass(Array@0x1008)
+ +          PatchPoint RootBoxOnly
+-           PatchPoint MethodRedefined(Symbol@0x1018, to_proc@0x1020, cme:0x1028)
+++          PatchPoint MethodRedefined(Symbol@0x1010, to_proc@0x1018, cme:0x1020)
+++          PatchPoint MethodRedefined(Array@0x1008, sum@0x1048, cme:0x1050)
+++          v15:StaticSymbol[:succ] = Const Value(VALUE(0x1078))
+ +          v30:CPtr = GetEP 0
+ +          v31:CPtr = GetCref v30
+-           v32:RubyValue = LoadField v31, :refinements@0x1050
+++          v32:RubyValue = LoadField v31, :refinements@0x1080
+ +          v33:NilClass = GuardBitEquals v32, Value(nil) recompile
+-           PatchPoint MethodRedefined(Array@0x1010, sum@0x1051, cme:0x1058)
+ +          v36:ArrayExact = GuardType v10, ArrayExact recompile
+-           v37:BasicObject = CCallVariadic v36, :Array#sum@0x1080, block=&v15
+++          v37:BasicObject = CCallVariadic v36, :Array#sum@0x1081, block=&v15
+ +          PatchPoint NoEPEscape(test)
+ +          CheckInterrupts
+ +          Return v37
+ +        ");
+ +    }
+ +
+ +    #[test]
+ +    fn test_send_with_profiled_symbol_block_arg_fallback_has_no_guard() {
+ +        eval("
+ +            def callee = 123
+ +            def test(block) = callee(&block)
+ +            test(:to_s); test(:to_s)
+ +        ");
+ +        assert_snapshot!(hir_string("test"), @"
+ +        fn test@<compiled>:3:
+ +        bb1():
+ +          EntryPoint interpreter
+ +          v1:BasicObject = LoadSelf
+ +          v2:CPtr = LoadSP
+ +          v3:BasicObject = LoadField v2, :block@0x1000
+ +          Jump bb3(v1, v3)
+ +        bb2():
+ +          EntryPoint JIT(0)
+ +          v6:BasicObject = LoadArg :self@0
+ +          v7:BasicObject = LoadArg :block@1
+ +          Jump bb3(v6, v7)
+ +        bb3(v9:BasicObject, v10:BasicObject):
+ +          v16:BasicObject = Send v9, &block, :callee, v10 # SendFallbackReason: Complex argument passing
+ +          PatchPoint NoEPEscape(test)
+ +          CheckInterrupts
+ +          Return v16
+          ");
+      }
+  
+diff --cc zjit/src/invariants.rs
+index 6f0994de2a,f8570ad790..b124ba403a
+--- a/zjit/src/invariants.rs
++++ b/zjit/src/invariants.rs
+@@@ -2,10 -2,10 +2,10 @@@
+  
+  use std::{collections::{HashMap, HashSet}, ffi::c_void, mem, ptr::NonNull};
+  
+- use crate::{backend::lir::{Assembler, asm_comment}, cruby::{ID, IseqPtr, RedefinitionFlag, VALUE, iseq_name, rb_callable_method_entry_t, rb_gc_location, rb_jit_class_set_singleton_class_tracked, ruby_basic_operators, src_loc, with_vm_lock, with_vm_lock_lazy_barrier}, hir::Invariant, options::debug, state::{ZJITState, zjit_enabled_p, trace_invalidation}, virtualmem::CodePtr};
+- use crate::payload::{IseqVersionRef, get_or_create_iseq_payload};
+- use crate::codegen::invalidate_iseq_version;
++ use crate::{asm::CodeBlock, backend::lir::{Assembler, asm_comment}, cruby::{ID, IseqPtr, RedefinitionFlag, VALUE, iseq_name, rb_callable_method_entry_t, rb_gc_location, rb_jit_class_set_singleton_class_tracked, ruby_basic_operators, src_loc, with_vm_lock_lazy_barrier}, hir::Invariant, options::debug, state::{ZJITState, zjit_enabled_p, trace_invalidation}, virtualmem::CodePtr};
++ use crate::payload::{IseqStatus, IseqVersionRef, get_iseq_payload_ptr, get_or_create_iseq_payload, payload_ptr_as_mut};
++ use crate::codegen::{invalidate_compiled_version, invalidate_iseq_version};
+ -use crate::cruby::{rb_iseq_reset_jit_func, rb_jit_iseq_ep_escape_recorded_p, rb_jit_iseq_mark_ep_escape_recorded};
+ +use crate::cruby::{rb_iseq_reset_jit_func, rb_jit_iseq_ep_escape_recorded_p, rb_jit_iseq_mark_ep_escape_recorded, ruby_box_enabled};
+  use crate::cruby::{rb_const_path_t, const_path_ids, const_path_absolute_p};
+  use crate::stats::{Counter, incr_counter, incr_counter_by, with_time_stat};
+  use crate::stats::Counter::invalidation_time_ns;
+diff --cc zjit/src/payload.rs
+index adc46a7bee,466eaf3565..82696cae5c
+--- a/zjit/src/payload.rs
++++ b/zjit/src/payload.rs
+@@@ -17,16 -17,6 +17,8 @@@ pub struct IseqPayload 
+      /// Whether a previous compilation of this ISEQ was invalidated due to
+      /// singleton class creation (violation of [`crate::hir::Invariant::NoSingletonClass`]).
+      pub was_invalidated_for_singleton_class_creation: bool,
+-     /// Whether `self` is guaranteed to be a heap (non-immediate) object for this
+-     /// ISEQ. Set at compile triggers (entry point / function stub hit) where the
+-     /// owning class is known via the method entry, and consumed in `iseq_to_hir`
+-     /// to type the `self`-producing instructions (`LoadSelf` / `SelfParam`
+-     /// `LoadArg`) as `HeapBasicObject`. Defaults to `false` (the conservative
+-     /// `BasicObject`) when the owner is unknown.
+-     /// See [`crate::cruby::iseq_self_is_heap_object`].
+-     pub self_is_heap_object: bool,
+ +    /// Whether a Symbol block arg exited for refinements; next version leaves such sends dynamic.
+ +    pub exited_for_block_arg_refinements: bool,
+      /// Remaining recompile exits before invalidating the current [`IseqVersion`].
+      /// See [`crate::codegen::exit_recompile`].
+      pub num_exits_until_invalidate: NumExits,
+@@@ -40,8 -30,6 +32,7 @@@ impl IseqPayload 
+              profile: IseqProfile::new(),
+              versions: vec![],
+              was_invalidated_for_singleton_class_creation: false,
+-             self_is_heap_object: false,
+ +            exited_for_block_arg_refinements: false,
+              num_exits_until_invalidate: get_option!(num_exits_until_invalidate),
+              may_write_block_code: None,
+          }

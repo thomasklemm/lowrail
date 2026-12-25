@@ -1,0 +1,6 @@
+[zjit-test] Summary [  17.899s] 2300 tests run: 2298 passed, 2 failed, 15 skipped | FAIL [   0.284s] (1977/2300) zjit hir::opt_tests::hir_opt_tests::test_yield_polymorphic_blocks_with_fewer_params_dispatch_directly | FAIL [   0.314s] (1997/2300) zjit hir::opt_tests::hir_opt_tests::test_yield_surplus_arg_to_block_without_params_inlines_invocation | FAIL [   0.284s] (1977/2300) zjit hir::opt_tests::hir_opt_tests::test_yield_polymorphic_blocks_with_fewer_params_dispatch_directly | FAIL [   0.314s] (1997/2300) zjit hir::opt_tests::hir_opt_tests::test_yield_surplus_arg_to_block_without_params_inlines_invocation 
+[cli] 35 tests, 7897 assertions, 0 failures, 0 errors, 0 skips
+[btest ] PASS all 2163 tests
+[btest --yjit] PASS all 2160 tests
+[btest --zjit --zjit-call-threshold=1] PASS all 2163 tests
+ALL_DONE

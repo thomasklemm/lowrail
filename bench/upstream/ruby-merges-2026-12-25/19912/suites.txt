@@ -1,0 +1,17 @@
+[bindgen]  exit done
+     SIGABRT [   1.151s] (1058/2311) zjit codegen::tests::test_profile_frames_during_direct_jit_to_jit_entry
+     Summary [  16.458s] 2311 tests run: 2310 passed, 1 failed, 15 skipped
+[cli] 37 tests, 7922 assertions, 0 failures, 0 errors, 0 skips
+[core ] 542 tests, 6865 assertions, 0 failures, 0 errors, 0 skips
+[core --yjit] 542 tests, 6865 assertions, 0 failures, 0 errors, 0 skips
+[core --zjit-call-threshold=1] 542 tests, 6866 assertions, 0 failures, 0 errors, 0 skips
+[btest ] PASS all 2163 tests
+[btest --yjit] PASS all 2160 tests
+[btest --zjit-call-threshold=1] PASS all 2163 tests
+[alias ] [nil, nil] | lec1 [:a, :p]
+[alias --yjit] [nil, nil] | lec1 [:a, :p]
+[alias --zjit] [nil, nil] | lec1 [:a, :p]
+[alias --zjit --zjit-call-threshold=1] [nil, nil] | lec1 [:a, :p]
+[matrix] differs, see matrix.diff
+[probes] 24 MATCH, 0 other
+ALL_DONE

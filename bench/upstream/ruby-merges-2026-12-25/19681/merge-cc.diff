@@ -1,0 +1,91 @@
+commit f57a4da53fd2d10fb137f34e0fceadb77aa8081f
+Merge: f7ef1c9087 ff05ee2418
+Author: Thomas Klemm <github@tklemm.eu>
+Date:   Fri Dec 25 19:26:27 2026 +0000
+
+    Merge branch 'master' into thomasklemm/zjit-caller-saved-regs-stopgap
+
+diff --cc zjit/src/backend/lir.rs
+index 0c4d84836c,40ac33cfd5..fc89f94130
+--- a/zjit/src/backend/lir.rs
++++ b/zjit/src/backend/lir.rs
+@@@ -5446,50 -5420,32 +5466,79 @@@ mod tests 
+          asm.resolve_parallel_mov_pass();
+      }
+  
+ +    #[test]
+ +    fn test_caller_saved_regs_per_call() {
+ +        let mut asm = Assembler::new();
+ +        let b1 = asm.new_block(hir::BlockId(0), true, 0);
+ +        asm.set_current_block(b1);
+ +        let label = asm.new_label("bb0");
+ +        asm.write_label(label);
+ +        let ccall = |out| Insn::CCall {
+ +            data: Box::new(CCallData {
+ +                opnds: vec![], stack_map: None, fptr: Opnd::UImm(0xF00),
+ +                start_marker: None, end_marker: None, out,
+ +            }),
+ +        };
+ +
+ +        // v1 is live across the first CCall only, v2 across both.
+ +        let v1 = asm.new_vreg(64);
+ +        asm.basic_blocks[b1.0].push_insn(Insn::Load { opnd: Opnd::UImm(5), out: v1 });
+ +        let v2 = asm.new_vreg(64);
+ +        asm.basic_blocks[b1.0].push_insn(Insn::Load { opnd: Opnd::UImm(6), out: v2 });
+ +        let v3 = asm.new_vreg(64);
+ +        asm.basic_blocks[b1.0].push_insn(ccall(v3));
+ +        let v4 = asm.new_vreg(64);
+ +        asm.basic_blocks[b1.0].push_insn(Insn::Add { left: v1, right: v3, out: v4 });
+ +        let v5 = asm.new_vreg(64);
+ +        asm.basic_blocks[b1.0].push_insn(ccall(v5));
+ +        let v6 = asm.new_vreg(64);
+ +        asm.basic_blocks[b1.0].push_insn(Insn::Add { left: v2, right: v5, out: v6 });
+ +        let v7 = asm.new_vreg(64);
+ +        asm.basic_blocks[b1.0].push_insn(Insn::Add { left: v4, right: v6, out: v7 });
+ +        asm.basic_blocks[b1.0].push_insn(Insn::CRet(v7));
+ +
+ +        let live_in = asm.analyze_liveness();
+ +        asm.number_instructions(0);
+ +        let mut intervals = asm.build_intervals(live_in);
+ +        let mut regs = alloc_reg_pool(4);
+ +        asm.preferred_register_assignments(&mut intervals, &mut regs);
+ +        asm.stack_state.num_spill_slots = asm.linear_scan(&intervals, &regs);
+ +        asm.handle_caller_saved_regs(&intervals, &regs, &[]);
+ +
+ +        let reg = |v: Opnd| Opnd::Reg(intervals[v.vreg_idx()].assigned.get().unwrap().assigned_reg(&regs).unwrap());
+ +        let pushes: Vec<(Option<Opnd>, Opnd)> = asm.basic_blocks[b1.0].insns.iter()
+ +            .filter_map(|insn| match *insn { Insn::CPushPair(first, second) => Some((first, second)), _ => None })
+ +            .collect();
+ +        // v4 is defined between the calls and live across the second one.
+ +        assert_eq!(pushes, vec![(Some(reg(v1)), reg(v2)), (Some(reg(v2)), reg(v4))]);
+ +    }
+++
++     #[test]
++     fn test_elide_unused_base_ptr_saves() {
++         let slot = Opnd::mem(64, NATIVE_BASE_PTR, -16);
++         let other = Opnd::mem(64, NATIVE_BASE_PTR, -8);
++         let count_saves = |asm: &Assembler| -> usize {
++             asm.basic_blocks.iter().flat_map(|bb| &bb.insns)
++                 .filter(|insn| matches!(insn, Insn::Mov { dest, src } if *dest == slot && *src == SP))
++                 .count()
++         };
++ 
++         let mut asm = Assembler::new();
++         let bb = asm.new_block(hir::BlockId(0), true, 0);
++         asm.set_current_block(bb);
++         asm.mov(other, SP);
++         asm.mov(slot, SP);
++         asm.stack_map(vec![StackMapEntry::Skip(1)], std::ptr::null(), 0);
++         asm.elide_unused_base_ptr_saves(slot);
++         assert_eq!(0, count_saves(&asm));
++         assert_eq!(1, asm.basic_blocks[bb.0].insns.len());
++ 
++         let mut asm = Assembler::new();
++         let bb = asm.new_block(hir::BlockId(0), true, 0);
++         asm.set_current_block(bb);
++         asm.mov(slot, SP);
++         asm.stack_map(vec![StackMapEntry::BasePtr { slot_index: 2, stack_size: 0 }], std::ptr::null(), 0);
++         asm.elide_unused_base_ptr_saves(slot);
++         assert_eq!(1, count_saves(&asm));
++     }
+  }
