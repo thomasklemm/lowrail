@@ -23,7 +23,7 @@ ruby "$here/rank.rb" "$dir/sites" "$dir/sites2" > "$dir/flat.tsv"
 ruby "$here/matched.rb" "$s/data/release" "$s/data/master" > "$s/data/gates.tsv"
 ```
 
-`matched.tsv` in each directory uses only workloads with identical locks and eight passing windows. Keep failed setups and incomplete pairs separate. For leads 11 and 15a run `readers.rb single` and `mixed` at default thresholds, `loop` and `other` with `--zjit-call-threshold=2 --zjit-max-versions=2`, twice on each binary with `--zjit --zjit-stats-quiet` and the memory flags. Use `--zjit-dump-hir` separately to see the shape branches. `example.rb` in the archive is the unchanged documentation example; `ruby ... -e 'load ARGV.first; p RubyVM::ZJIT.stats' example.rb` reads the whole run.
+`matched.tsv` in each directory uses only workloads with identical locks that passed in all eight runs (two pins × stock and instrumented × twins). Keep failed setups and incomplete pairs separate. For leads 11 and 15a run `readers.rb single` and `mixed` at default thresholds, `loop` and `other` with `--zjit-call-threshold=2 --zjit-max-versions=2`, twice on each binary with `--zjit --zjit-stats-quiet` and the memory flags. Use `--zjit-dump-hir` separately to see the shape branches. `example.rb` in the archive is the unchanged documentation example; `ruby ... -e 'load ARGV.first; p RubyVM::ZJIT.stats' example.rb` reads the whole run.
 
 ## What a site means
 

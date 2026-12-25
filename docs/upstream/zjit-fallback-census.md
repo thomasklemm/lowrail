@@ -1,12 +1,12 @@
 # ZJIT fallbacks by Ruby instruction, 2026-12-25
 
-**Prioritize variable-symbol dispatch in ZJIT.** Arel's visitor falls back 238 times per request on Ruby 4.1.0 across 13 configurations. Association-cache reads rank first at 376, but removing Sure drops them to 135 and puts the visitor first at 208. Master has the same top ten. Both pins already handle the two collector shapes and the known-shape final reader. Leave Rails unchanged.
+**Investigate variable-symbol dispatch in ZJIT first.** Arel's visitor falls back 238 times per request on Ruby 4.1.0 across 13 configurations. Association-cache reads rank first at 376, but removing Sure drops them to 135 and puts the visitor first at 208. Master has the same top ten. Both pins already handle the two collector shapes and the known-shape final reader. Leave Rails unchanged.
 
 [Tool and reproduction](../../bench/upstream/zjit_sites/README.md) · [Raw archive](https://github.com/thomasklemm/lowrail-data/blob/0a4abffa874950fbd7afcd7b95eb93ac84767eb2/bench/upstream/zjit_sites/2026-12-25.tar.xz) · [Lead numbers](zjit-iseq-leads.md)
 
 ## Association lookups account for the first four sites
 
-**85 of 133 HTTP workloads** passed all eight windows with matching locks. Each pin's two instrumented runs cover 850 requests, including zeros. Their `send_count` totals are 111,523,508 on release and 111,726,161 on master. Only send fallbacks are shares of compiled sends. Reads and exits use the same denominator for scale. The archive's `release/matched.tsv` and `master/matched.tsv` list all 9,166 and 9,152 reason/site pairs with both twin rates, full paths and apps. These are workload averages, not production traffic weights.
+**85 of 133 HTTP workloads** passed in all eight runs with matching locks. Each pin's two instrumented runs cover 850 requests, including zeros. Their `send_count` totals are 111,523,508 on release and 111,726,161 on master. Only send fallbacks are shares of compiled sends. Reads and exits use the same denominator for scale. The archive's `release/matched.tsv` and `master/matched.tsv` list all 9,166 and 9,152 reason/site pairs with both twin rates, full paths and apps. These are workload averages, not production traffic weights.
 
 | Release rank and site (line + bytecode offset) | Reason | 4.1 / master per request | Per 100 sends, 4.1 | Configurations | Related work |
 |---|---|---:|---:|---|---|
@@ -38,9 +38,13 @@ These are optimistic **instruction models**, not request speedups. We counted Ca
 | `empty?(...)` → no forwarding, empty arguments | 1,395 → 985 | 135.82 | 55,687 / 55,662 |
 | `UNSET.equal?` with singleton creation during warmup → before warmup | 1,190 → 986 | 224.48 | 45,793 / 45,802 |
 
-For the first row take the smallest of the first four site counts **within each measured window**, including zeros. This limits double counting but cannot establish that the events occurred on the same hit. The control also improves caller dispatch and inlining (master control 4,240). Sure contributes 92% of this proxy and 89% of the Promise fallbacks. The Promise model credits the entire twelve-call change to seven generic calls. The visitor still needs real handler selection and execution. The sentinel control reproduces the reason, not the app's history. See `projections.txt`, `without-sure.tsv` and `by-app.tsv`; run `ruby ARCHIVE/results.rb ARCHIVE` from Lowrail to check raw Ir and recompute the projections.
+For the first row take the smallest of the first four site counts **within each measured window**, including zeros. This limits double counting but cannot establish that the events occurred on the same hit. The control also improves inlining and removes seven caller-loop fallbacks per twelve calls outside those four sites (master control 4,240). The Promise model credits the entire twelve-call change to seven generic calls.
 
-**Decision:** test whether a guarded variable-symbol fast path is worth pursuing alongside the open literal-symbol work in 19583 ([1039](https://github.com/Shopify/ruby/issues/1039), row 11). First check actual target diversity. For associations, check which receivers share a method entry before crediting the open 20877; it cannot by itself remove the ivar read. The open 18326 targets ISEQ callees, whereas the forwarded array predicate is native. The singleton PRs 19658 and 19669 closed unmerged. These are related leads, not claims of coverage or new ownership. `search.tsv` and `ownership.tsv` record open and closed Ruby PR and Shopify issue checks. None of these controls justifies a Rails change without independent interpreter evidence.
+Both base loops change class on every call (owner for the chain, target for the Promise test), forcing repeated interpreter call-cache misses. Requests that process many records of one class can cost less. Sure contributes 92% of the chain proxy and 89% of the Promise fallbacks. The chain's apparent lead over the visitor depends on these assumptions. The sentinel control reproduces the reason, not the app's history. See `projections.txt`, `without-sure.tsv` and `by-app.tsv`; run `ruby ARCHIVE/results.rb ARCHIVE` from Lowrail to check raw Ir and recompute the projections.
+
+**Decision:** test whether a guarded variable-symbol fast path is worth pursuing alongside the open literal-symbol work in 19583 ([1039](https://github.com/Shopify/ruby/issues/1039), row 11). The [Arel replay](../../bench/upstream/arel_dispatch/README.md) found 23 and 22 targets on two pages. Test those sequences: the model collapses two empty targets to one direct call, while a real visitor must select and enter a handler.
+
+For associations, check which receivers share a method entry before crediting the open 20877; it cannot by itself remove the ivar read. The open 18326 targets ISEQ callees, whereas the forwarded array predicate is native. The singleton PRs 19658 and 19669 closed unmerged. These are related leads, not claims of coverage or new ownership. `search.tsv` and `ownership.tsv` record open and closed Ruby PR and Shopify issue checks. None of these controls justifies a Rails change without independent interpreter evidence.
 
 ## Ruby 4.1.0 ships the shape fix for leads 11 and 15a
 
@@ -55,7 +59,7 @@ Rails `24b33779f469e9271d594c8460f24876a6f910c1`, 200 warmups per workload. Each
 
 Both pins recorded **zero generic reads at Composite left and right** in the instrumented app windows, including excluded windows. Count actual helper calls: on release 2,657,521 reads include just 2,162,287 named fallbacks in the matched site runs. The remainder includes `index_for_name` at attribute_set.rb:562+1 (129.20 / 139.82 per request in the twins). Flat compilation does not guarantee identical profiles. Release stock twins saw 1,226,871 / 1,332,818 generic reads, including 422,121 / 522,901 in Sure. Do not interpret small pin differences as regressions or instrumented rates as exact stock counts.
 
-We attempted 21 apps. Fourteen ran, including both Lago configurations. Thinkroom's lock gained a `commonmarker` dependency edge to `rb_sys` on master, excluding nine workloads; another 39 matching-lock workloads failed at least one gate. Site twins alone admitted 105 on release and 103 on master. Rebuilt vendored Prism and Tokenizers per ABI for Loomio and Discourse. Discourse has no Active Job; its Sidekiq test adapter stayed enabled. Docuseal used pypdfium2 5.16.0 with nine missing symbols set to abort (`pdfium.c`); no PDF behavior is covered.
+Of 21 apps attempted, 14 ran in 15 configurations because Lago ran twice. Thinkroom's lock gained a `commonmarker` dependency edge to `rb_sys` on master, excluding nine workloads and leaving the 14 configurations in the legend. Another 39 matching-lock workloads failed at least one gate. Site twins alone admitted 105 on release and 103 on master. We rebuilt vendored Prism and Tokenizers per ABI for Loomio and Discourse. Discourse has no Active Job; its Sidekiq test adapter stayed enabled. Docuseal used pypdfium2 5.16.0 with nine missing symbols set to abort (`pdfium.c`); no PDF behavior is covered.
 
 Seven setups failed: CodeTriage (bluecloth), Chatwoot (vendored commonmarker) and Flow (msgpack) use removed C APIs. Mastodon's flatware-rspec constraints exclude this Ruby. Redprints CFP redirected its edit request (302 instead of 200), Lobsters lacked `prefers_color_scheme` and Fizzy overflowed the stack resolving the primary key. No separate Mastodon without prepared statements or Fizzy MySQL run.
 
@@ -65,7 +69,7 @@ The archive keeps window JSON, build and lock hashes, probes, optimized HIR, own
 
 The most frequent sites were Arel's two collector readers. The less frequent visitor `send` had the larger modeled cost. This older pin predates the shape fix. Its request mix and Rails revision differ from the release run.
 
-## Two reads per append, one dynamic send per visit
+### Two reads per append, one dynamic send per visit
 
 [Tool and reproduction](../../bench/upstream/zjit_sites/README.md) · [raw archive](https://github.com/thomasklemm/lowrail-data/blob/7ba2f115d837fcf9b4e49aa5775aa4fbf7ef0f40/bench/upstream/zjit_sites/master.tar.xz) (`warm.tsv` ranks all 3,627 Rails/gem pairs). Ruby master `9719c12f939489609c5c9254c8dfb56912f34cdd` plus the stats patch, Rails `53dff17f75303299a59be7a974c363e0cd00c530`, blog and Campfire on SQLite, CASA on PostgreSQL. B = blog, F = Campfire, C = CASA. The table shows the first ten, then the highest gem and exit. Numbers after `+` are bytecode offsets. Lead numbers refer to [the queue](zjit-iseq-leads.md).
 
@@ -88,7 +92,7 @@ The most frequent sites were Arel's two collector readers. The less frequent vis
 
 `send_count` = dynamic + optimized sends in ZJIT's accounting, including inline sends. Only send fallback rows are shares of those calls. Reads and exits use the same denominator for scale. These are rates over **all** accepted requests, including zeros, not a traffic mix or shares of CPU. A counter identifies a path, not the receiver history. In particular, `no_profile_missing_ic` does not establish that a site sees multiple shapes.
 
-## Visitor dispatch is worth investigating in ZJIT
+### Visitor dispatch is worth investigating in ZJIT
 
 Fixed-heap Callgrind Ir, GC disabled, `script/upstream-bench` on the same binary without stats, 3,000 warmups and 5,000 minus zero iterations. Both base runs agree and all JIT windows passed. Separate stats twins verify the target events disappear in each control. These are optimistic **models**, not measured request savings or time. No wall or thread CPU claim on this four-CPU orb.
 
@@ -105,7 +109,7 @@ The ranking depends on the app mix. CASA lost four of its ten HTTP workloads but
 
 Checked open and closed ruby/ruby PRs and Shopify/ruby issues on December 21. [18616](https://github.com/ruby/ruby/pull/18616) is open on shape profiles; the related [20359](https://github.com/ruby/ruby/pull/20359) merged, so the old counter name alone cannot price a read. [20877](https://github.com/ruby/ruby/pull/20877) covers polymorphic method entries, not proof of coverage for megamorphic sites. The closed 1039 tracker is historical context, not a claim that a fix shipped. No new ownership claim.
 
-## Six request pairs did not settle
+### Six request pairs did not settle
 
 `warm/` and `warm2/`: 200 warmups per workload, then the [flat gate](../../bench/upstream/zjit_sites/README.md). Of 26 HTTP pairs, 20 passed both sides (200 requests, 11,283,741 compiled sends). Rejected: blog article redirect, Campfire bot messages GET, CASA case, case edit, volunteers and case contacts. Three non-HTTP workloads stay in the raw files. `warm.log` gives the decisions; `warm-screen.tsv` includes rejected requests for diagnosis only. The exclusions matter: the two collector sites each reach 336.46 per request in that screen. All primary reason totals reconcile, including non-Rails locations. Of 10,923 exits in accepted requests, 10 have no Ruby site (stub counters). No out-of-memory compilation errors.
 
