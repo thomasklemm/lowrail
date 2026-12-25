@@ -20,7 +20,7 @@ The first pass ran on master and preview2 before the release; the suites that br
 
 | # | Break | Only on 4.1? | Reach | Fix or owner |
 | ---: | --- | --- | --- | --- |
-| 1 | Template errors in released Rails (7.2.4, 8.0.5.2, 8.1.4.1, development only). On preview2 and master every one showed the generic 500 page; 4.1.0 fixes that with EH1. Still on 4.1.0: (a) with prism below 2.2 in the bundle, the debug page highlights the wrong code (`.append=` for `<%= nil.upcase %>` with prism 1.9.0), and Rails' own suites, which lock prism 1.9.0, get 12 `undefined method '[]' for nil` errors in Action View's render tests; (b) with no prism in the bundle, the generic 500 page is back | yes: 4.0.10 shows the right highlight for the same apps | (a) 17 of 20 census apps lock prism 1.9.0 or 1.4.0; (b) apps whose lock has no prism; current irb, rdoc, minitest, rbs and rubocop-ast all pull it in, so a fresh app has it. Among the census apps, Fizzy's Rails pin is affected (its lock has no prism) | rails/rails#59034 on main, on 8-1-stable, and #60713 on 8-0-stable; both stable branches pass on 4.1.0; unreleased; 7-2-stable not fixed. Workaround: `gem "prism", ">= 2.2"`. The original generic-500 case: our EH1, merged as ruby/error_highlight#90 and in 4.1.0 |
+| 1 | Template errors in released Rails (7.2.4, 8.0.5.2, 8.1.4.1, development only). On preview2 and master every one showed the generic 500 page; 4.1.0 fixes that with EH1. Still on 4.1.0: (a) with prism below 2.2 in the bundle, the debug page highlights the wrong code (`.append=` for `<%= nil.upcase %>` with prism 1.9.0), and Rails' own suites, which lock prism 1.9.0, get 12 `undefined method '[]' for nil` errors in Action View's render tests; (b) with no prism in the bundle, the generic 500 page is back | yes: 4.0.10 shows the right highlight for the same apps | (a) 17 of 20 census apps lock prism 1.9.0 or 1.4.0; (b) apps whose lock has no prism; current irb, rdoc, minitest, rbs and rubocop-ast all pull it in, so a fresh app has it. Among the census apps, Fizzy's Rails pin is affected (its lock has no prism) | rails/rails#59034 on main, on 8-1-stable, and #60713 on 8-0-stable; both stable branches pass on 4.1.0; unreleased. 7-2-stable not fixed and won't be: 7.2 is out of support and gets no new releases. Workaround: `gem "prism", ">= 2.2"`, checked on 8.0 and 8.1, untested on 7.2. The original generic-500 case: our EH1, merged as ruby/error_highlight#90 and in 4.1.0 |
 | 2 | Active Support 8.0.5.2 passes `quirks_mode` to json; json 3 rejects it (`ArgumentError: unknown keyword: quirks_mode`): a new 8.0.5.2 app fails its scaffold tests, `to_json`, `assets:precompile` and every page with JSON | no: on 4.0.10 a fresh `rails new` bundle gets json 3.3.2 through rubocop too. On 4.1 even a production-only bundle breaks, since 4.1.0's default json is 3.3.2. Same failure in a fresh 8.0.5.2 app on 4.1.0 | apps on Rails 8.0.x; no census app runs a released 8.0 | known; fixed on 8-0-stable (`2786de26c6`), in no release. Workaround: `gem "json", "< 3"` (checked: a fresh 8.0.5.2 app passes its tests on master with json 2.21.2) |
 | 3 | Active Model 8.0.5.2 alias-fallback warnings (`the fallback to Object for alias of 'send' … is deprecated`) and Active Support's `Time.rfc3339` redefinition warning | yes | apps on Rails 8.0; warnings only. They break 23 Railties tests that compare command output | Active Model fixed on 8-0-stable (rails/rails#60526), unreleased; rfc3339 silenced on 8-0-stable |
 | 4 | Active Support `Notifications` with a Regexp subscriber (`Ractor::Error: can not copy …Registry`) | preview2 only; passes on 4.1.0 | none on 4.1.0 | Ruby Bug #22267, fixed on master 2026-12-17 and in 4.1.0 |
@@ -73,7 +73,8 @@ prism comes from [noprism_app.sh](../../bench/upstream/ruby-4.1-compat-2026-12/r
 * **Fix:** rails/rails#59034 uses `Ruby::Prism`, which 4.1.0 defines, so neither case reaches the gem. 8-1-stable
   `6349c12a1f` and 8-0-stable `b8895eef98` pass Action View and Action Pack on 4.1.0 with the same prism 1.9.0 lock.
   No release has it; 7-2-stable still requires the gem. Until a release, `gem "prism", ">= 2.2"` in the Gemfile
-  fixes both cases on 8.0 and 8.1. Nothing to build: the fix exists and only needs a Rails release.
+  fixes both cases on 8.0 and 8.1; it is untested on 7.2. Nothing to build: the fix exists and only needs a Rails
+  release.
 
 **Before the release.** `<%= nil.upcase %>` in a view of a fresh 8.1.4.1 app returns the debug page on 4.0.10. On master it
 returns `public/500.html`, with nothing in the log about why
@@ -99,8 +100,8 @@ returns `public/500.html`, with nothing in the log about why
   wrong node. Astra saw `.to_s` highlighted for `1.to_s; nil.upcase` with prism 2.1.0 on master. EH1 brings back the
   page; only Rails' `Ruby::Prism` change makes the highlight exact.
 * **Timing:** error_highlight is a default gem, so EH1 had to reach ruby/ruby before the tag. It did (`df2773e72b`).
-  A 7-2-stable backport of #59034 remains the only Rails-side route for 7.2 apps; it needs Thomas and nothing is
-  opened.
+  We don't build a 7-2-stable backport of #59034: Rails' maintenance policy supports only 8.1.x and 8.0.x and
+  releases no new versions of unsupported series, so a backport would never reach 7.2 apps.
 
 ## Pins and method
 
@@ -188,4 +189,6 @@ returns `public/500.html`, with nothing in the log about why
 ## Next
 
 Nothing to build on the Rails side: every remaining break has a fix on a Rails stable branch and needs a release.
-A 7-2-stable backport of rails/rails#59034 is the only open route for 7.2 apps, and Thomas decides on it.
+No 7-2-stable backport of rails/rails#59034: Rails' maintenance policy lists only 8.1.x and 8.0.x as supported and
+gives unsupported series no new versions, so a backport would not reach 7.2 apps through a release. 7.2 apps on 4.1
+keep break 1; the `gem "prism", ">= 2.2"` workaround is untested on 7.2.
