@@ -1,0 +1,91 @@
+# gem [jit]: run order. Native extensions first (November set and contributed gems,
+# then the most common in the census lockfiles), then pure-Ruby gems in the same order.
+nokogiri jit
+json jit
+puma jit
+bootsnap jit
+sqlite3 jit
+pg jit
+trilogy jit
+prism jit
+strscan jit
+date jit
+bigdecimal jit
+herb jit
+cbor jit
+lago-expression jit
+tiktoken_ruby jit
+rubydex jit
+io-console jit
+nio4r jit
+racc jit
+websocket-driver jit
+erb jit
+ffi jit
+debug jit
+bcrypt jit
+msgpack jit
+rbs jit
+bindex jit
+openssl jit
+stackprof jit
+cgi jit
+google-protobuf jit
+redcarpet jit
+psych jit
+stringio jit
+byebug jit
+digest-crc jit
+ed25519 jit
+oj jit
+bcrypt_pbkdf jit
+commonmarker jit
+datadog jit
+rbtrace jit
+scout_apm jit
+skylight jit
+fast_blank jit
+pg_query jit
+ruby-prof jit
+vernier jit
+unf_ext jit
+concurrent-ruby jit
+i18n jit
+tzinfo
+mail jit
+zeitwerk jit
+globalid
+sprockets jit
+propshaft
+importmap-rails
+turbo-rails
+hashie jit
+inertia_rails
+graphql jit
+ferrum
+rubocop-performance
+rails_vite
+cuprite
+ransack jit
+with_advisory_lock
+rqrcode_core
+cells-rails
+slack-ruby-client
+mobility jit
+duel
+scenic
+uri
+net-http
+rubocop-rails
+lograge
+solid_cable
+scimitar
+connection_pool jit
+cancancan
+active_record-acts_as
+caxlsx
+blind_index
+tapioca jit
+posthog-ruby
+rack-mini-profiler
+thruster
