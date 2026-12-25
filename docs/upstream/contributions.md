@@ -1590,6 +1590,12 @@ None.
 
 ## Investigated, not submitted
 
+- [Mastodon and Lago on PostgreSQL](write-pg.md), 2026-12-25. Close the allocation search for now. Lago's
+  field-name cost falls away with a newer pg driver. Explicit column projections from `ignored_columns` lead
+  Active Record in Lago and Mastodon's DistributionWorker, but caching them would share mutable Arel nodes.
+  Mastodon's preloader builds association state and processes caller-supplied trees. No new small, exact
+  Rails change or queue item.
+
 - [rubygems.org on PostgreSQL](rubygems-pg.md), 2026-12-22. No new queue item. Sharing Arel attributes would
   share mutable state, and skipping empty clause subtraction loses a copy or a caller's method. The largest
   adapter site materializes query results. Keep the expanded workloads from census 16 onward.
