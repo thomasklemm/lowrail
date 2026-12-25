@@ -1,5 +1,7 @@
 # Arel visitor dispatch, 2026-12-21
 
+[December 25 follow-up: guarded dispatch on real target sequences](guarded.md).
+
 **Park the Rails change. Keep the variable-name `send` case with existing ZJIT lead 5.** On the two HTTP workloads with the largest sampled dispatch shares in census 14, removing dispatch and the empty target call in replay models 1.17% and 1.02% of whole-request interpreter instructions. Replay shows no object difference. No branch, patch, upstream action or request speed claim.
 
 ## What runs after warmup
