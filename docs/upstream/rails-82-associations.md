@@ -115,8 +115,8 @@ happen to come back in order.
   the offset fails its record assertion. `test_eager_load_treats_a_negative_offset_as_zero` (SQLite only) fails
   without the negative-offset line. The association scope tests pass on all three (57 / 118 / 56 runs). The
   association, relation and finder tests pass with the change on SQLite and PostgreSQL (3,469 / 3,542 runs) and on
-  MariaDB (3,471 runs) apart from six or seven `find_or_create_by` concurrency failures, which vary between runs and
-  also occur on base.
+  MariaDB (3,471 runs) apart from `find_or_create_by` concurrency failures: the saved run had seven failures or errors
+  on head and six on base, where the new pagination test also failed; isolated base reruns varied down to five.
 * **Differential probe:** on each adapter, the SQL changed in 18 `second_post` cases of the harness with
   `limits_per_record_by_default`. MariaDB also changed the order of values in 11 unrelated `IN` lists; after sorting
   those values, no other SQL differed. The saved
