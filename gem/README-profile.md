@@ -8,7 +8,8 @@ there, and whether an upstream pull request already changes that line.
 It counts objects. It does not measure time, CPU, retained memory or SQL, and it never changes or lowers your app.
 For time, pair it with [vernier](https://github.com/jhawthorn/vernier) or your APM.
 
-Experimental (0.1.2). Supported: Ruby 3.3, 3.4 and 4.0; Rails 7.2, 8.0 and 8.1; Linux and
+Experimental (0.1.2). Supported: Ruby 3.3, 3.4 and 4.0 with Rails 7.2, 8.0 and 8.1; Ruby 4.1 with Rails 7.2 and
+8.1. Rails 8.0 passes `quirks_mode` to Ruby 4.1's default `json`, which rejects it. Supported platforms: Linux and
 macOS. Windows is refused with a message.
 
 ## Install

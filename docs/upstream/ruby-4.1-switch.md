@@ -69,8 +69,8 @@ mise's ruby-build had no 4.1.0 definition yet, so the source build used a hand-w
 and sha, built with step 1's options: `ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM`, YJIT and ZJIT both on.
 
 **CI row applied 2026-12-26.** `ruby/setup-ruby` v1.351.0 (2026-12-25) resolves `4.1` to 4.1.0, so
-[ci-4.1.patch](../../bench/upstream/ruby-4.1-switch/ci-4.1.patch) is applied to `profile.yml`. [README-profile](../../gem/README-profile.md)
-lists 4.1 once the full matrix's 4.1 rows are green.
+[ci-4.1.patch](../../bench/upstream/ruby-4.1-switch/ci-4.1.patch) is applied to `profile.yml`. All three 4.1 rows passed in the full matrix
+on 2026-12-26, and [README-profile](../../gem/README-profile.md) lists 4.1.
 
 **Census** (allocation counts, a1.medium; no wall time). Rails main `24b33779f4`, 4.1.0 against a 4.0.10 control,
 each with its own A/A (all medians 0, no SQL changes). Objects per request,
