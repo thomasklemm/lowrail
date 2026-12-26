@@ -42,4 +42,33 @@ if ENV["TD1_HAL_NOSINGLETON"] == "1" && defined?(HttpAcceptLanguage::Middleware)
   end)
 end
 TD1.install!
-run TD1::Middleware.new(inner)
+app = TD1::Middleware.new(inner)
+# ZSC1 reach: singleton classes made on objects during requests, by the object's class and the calling app or gem
+# frame or its caller. Counts singleton method definitions, extend and singleton_class calls (not `class << obj` without a
+# method, nor C code calling rb_singleton_class). Written to TD1_OUT/sc-trace-PID.json at exit.
+if ENV["TD1_SC_TRACE"] == "1"
+  sc_counts = Hash.new(0)
+  sc_requests = 0
+  in_request = false
+  skip = %r{/td1/|/rack-[\d.]+/lib/rack/builder|<internal:}
+  sc_tp = TracePoint.new(:c_call) do |tp|
+    next unless in_request && %i[singleton_method_added extend singleton_class].include?(tp.method_id)
+    obj = tp.self
+    next if obj.is_a?(Module)
+    site = caller_locations(2, 12).find { !skip.match?(_1.path) }
+    sc_counts[[obj.class.name || obj.class.inspect, tp.method_id.to_s, site ? "#{site.path.sub(%r{.*/gems/}, "")}:#{site.lineno}" : "?"]] += 1
+  end
+  inner_app = app
+  app = lambda do |env|
+    sc_requests += 1
+    in_request = true
+    sc_tp.enable { inner_app.call(env) }
+  ensure
+    in_request = false
+  end
+  at_exit do
+    rows = sc_counts.sort_by { -_2 }.map { |(k, m, s), n| { "class" => k, "via" => m, "site" => s, "per_request" => n.fdiv(sc_requests) } }
+    File.write(File.join(ENV.fetch("TD1_OUT"), "sc-trace-#{Process.pid}.json"), JSON.pretty_generate("requests" => sc_requests, "rows" => rows))
+  end
+end
+run app

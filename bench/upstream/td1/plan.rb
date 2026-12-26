@@ -62,6 +62,25 @@ when "discourse"
   plan["categories"] = Category.where(read_restricted: false).order(:id).map { [_1.slug, _1.id] }
   plan["usernames"] = User.real.where(active: true).order(:id).pluck(:username)
   plan["search"] = %w[rails ruby postgres coffee garden indexes]
+when "loomio"
+  Rack::Attack.enabled = false if defined?(Rack::Attack) # as the census's Loomio workload
+  require "action_dispatch/testing/test_request"
+  user = User.find_by!(email: "ada@census.test")
+  user.update_columns(api_key: SecureRandom.hex(16)) if user.api_key.blank?
+  group = user.groups.order(:id).first!
+  Comment.where(user: user).where("body LIKE 'TD1 comment%'").delete_all
+  user.sessions.where(user_agent: "td1").delete_all
+  plan["cookies"] = 8.times.map do
+    session = user.sessions.create!(user_agent: "td1", ip_address: "127.0.0.1")
+    request = ActionDispatch::TestRequest.create
+    request.env.merge!(Rails.application.env_config)
+    request.cookie_jar.signed[:session_id] = session.id
+    request.cookie_jar.to_header.split(";", 2).first
+  end
+  plan["api_key"] = user.api_key
+  plan["group"] = [group.key, group.id]
+  plan["discussions"] = group.discussions.order(:id).pluck(:key, :id)
+  plan["polls"] = group.polls.order(:id).pluck(:key)
 else
   abort "unknown app #{app}"
 end

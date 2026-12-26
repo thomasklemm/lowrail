@@ -62,6 +62,18 @@ class Client
     res
   end
 
+  def add_cookie(pair)
+    k, v = pair.split("=", 2)
+    @cookies[k] = v
+  end
+
+  # Loomio's Vue client echoes the token from its csrftoken cookie
+  def csrf_from_cookie(path, cookie, name:)
+    res = request(:get, path, name: name)
+    raise "#{path}: #{res.code}" unless res.code == "200"
+    @csrf = URI.decode_www_form_component(@cookies.fetch(cookie) { raise "no #{cookie} cookie from #{path}" })
+  end
+
   def fetch_csrf(path, name:)
     res = request(:get, path, name: name)
     raise "#{path}: #{res.code}" unless res.code == "200"
@@ -162,6 +174,34 @@ module Mix
     ]
     anon + member + writes
   end
+
+  # Loomio: its signed session cookie for HTML pages and the v1 JSON API the Vue client uses, the Bearer user
+  # API, and signed-out pages (after the census's Loomio workload).
+  def loomio(p)
+    js = { "Accept" => "application/json" }
+    g = p["group"]
+    d = ->(r) { pick(r, p["discussions"]) }
+    anon = [
+      [5, "GET dashboard (out)", ->(_) { "/dashboard" }],
+    ].map { |w, n, f| Route.new(w, n, :anon, ->(r) { [:get, f.(r), {}] }) }
+    member = [
+      [6, "GET dashboard", ->(_) { "/dashboard" }, {}], [4, "GET group", ->(_) { "/g/#{g[0]}" }, {}],
+      [6, "GET discussion", ->(r) { "/d/#{d.(r)[0]}" }, {}],
+      [5, "GET boot site", ->(_) { "/api/v1/boot/site" }, js],
+      [8, "GET discussion.json", ->(r) { "/api/v1/discussions/#{d.(r)[0]}" }, js],
+      [5, "GET poll.json", ->(r) { "/api/v1/polls/#{pick(r, p["polls"])}" }, js],
+      [5, "GET notifications", ->(_) { "/api/v1/notifications" }, js],
+    ].map { |w, n, f, h| Route.new(w, n, :member, ->(r) { [:get, f.(r), { headers: h }] }) }
+    api = [
+      Route.new(4, "GET user API discussions", :api, ->(_) { [:get, "/api/user0/discussions?group_id=#{g[1]}", { headers: js }] }),
+    ]
+    writes = [
+      Route.new(3, "POST comment", :member, ->(r) {
+        [:post, "/api/v1/comments", { headers: js, csrf: true,
+          json: { comment: { body: "TD1 comment #{r.rand(1 << 30)}", parent_type: "Discussion", parent_id: d.(r)[1] } } }] }),
+    ]
+    anon + member + api + writes
+  end
 end
 
 class Session
@@ -178,6 +218,12 @@ class Session
       @member.fetch_csrf("/", name: "setup csrf")
     when "mastodon"
       @member = Client.new(port, { "Authorization" => "Bearer #{plan["tokens"][index % plan["tokens"].size]}" }, cookies: false)
+    when "loomio"
+      cookie = plan["cookies"][index % plan["cookies"].size]
+      @member = Client.new(port)
+      @member.add_cookie(cookie)
+      @member.csrf_from_cookie("/dashboard", "csrftoken", name: "setup csrf")
+      @api = Client.new(port, { "Authorization" => "Bearer #{plan["api_key"]}" }, cookies: false)
     when "discourse"
       i = index % plan["keys"].size
       # An API client keeps no cookies; with a session cookie Discourse checks CSRF on writes.
@@ -187,8 +233,9 @@ class Session
 
   def run(route, rng)
     method, path, o = route.build.(rng)
-    client = route.who == :member ? @member : @anon
+    client = { member: @member, api: @api }.fetch(route.who, @anon)
     headers = (o[:headers] || {}).dup
+    headers["X-CSRF-Token"] = client.csrf if o[:csrf]
     if o[:xhr]
       headers["X-Requested-With"] = "XMLHttpRequest"
       headers["X-CSRF-Token"] = client.csrf

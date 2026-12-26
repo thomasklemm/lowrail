@@ -132,9 +132,12 @@ and 1.148 against the changed YJIT run). ZJIT stats on the changed app: side exi
 
 The gem change is iain/http_accept_language#80 (open since 2026-11-03, by another contributor, who reports the same
 Mastodon effect), which adds an opt-out (`define_env_method: false`). On the ZJIT side, ruby/ruby#19658, #19669 and
-#19617 were closed unmerged: XrXr declined the approach and said the speculation is deliberately aggressive. That is
-not a claim to own a fix, but it leaves no ZJIT-side change for us to propose now. There is no queue item; the
-measured number is the contribution.
+#19617 were closed unmerged. On #19658 XrXr agreed the exits are a problem ("This is indeed a problem") and said the
+team would likely tone down the aggressiveness, but not by letting `policy.no_side_exits` decide patch points; the
+aggressive speculation itself is intentional. #19669 (a class-pointer check instead of a dynamic send) was stacked
+on #19658 and closed with no recorded reason; k0kubun closed #19617 because its motivation was gone. A ZJIT-side fix
+in another shape remains open; the follow-up bet ZSC1 ([zjit-singleton-class.md](zjit-singleton-class.md)) compares designs
+and prototypes one.
 
 ### Discourse
 
@@ -414,7 +417,7 @@ before anything is built.
 
 | Rank | Candidate | Owner | Saving per request | Share | Status |
 | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Stop defining `env.http_accept_language` per request (ZJIT side exits on the affected `Hash` sites) | http_accept_language gem; ZJIT | 13.5–15.8 ms | 24–28% of a ZJIT Mastodon request, measured (two pairs); YJIT one pair, no claim | Not ours: gem PR iain/http_accept_language#80 (open, opt-out, by another contributor); ZJIT team declined the approach (ruby/ruby#19658, #19669, #19617, closed unmerged). Recorded by F1. No queue item. |
+| 1 | Stop defining `env.http_accept_language` per request (ZJIT side exits on the affected `Hash` sites) | http_accept_language gem; ZJIT | 13.5–15.8 ms | 24–28% of a ZJIT Mastodon request, measured (two pairs); YJIT one pair, no claim | Not ours: gem PR iain/http_accept_language#80 (open, opt-out, by another contributor); ZJIT team agreed it is a problem and rejected one approach (ruby/ruby#19658, #19669, #19617, closed unmerged); see [ZSC1](zjit-singleton-class.md). Recorded by F1. No queue item. |
 | 2 | Discourse runs a full V8 GC (`low_memory_notification`) after every post cook | Discourse (app default `mini_racer_single_threaded = true`) | about 0.9 ms, ceiling | 4.0% of Discourse | Finding only: a configuration trade-off (memory against time), not an exact fix |
 | 3 | Mastodon reads one column through `attributes['local']` and similar | Mastodon (app) | up to about 1.9 ms, ceiling | 3.4% of Mastodon, from a profile taken with the exits above, so likely smaller after rank 1 | MATR1, held: Mastodon's AI policy |
 | 4 | Lobsters' SQLite statements sent unprepared are parsed on every query | Active Record SQLite adapter, or the app's queries | up to about 0.34 ms, ceiling | 3.4% of Lobsters | Lead: which queries run with `prepare: false` is not yet found; Lobsters bars LLM contributions |

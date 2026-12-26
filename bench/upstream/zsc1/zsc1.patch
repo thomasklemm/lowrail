@@ -1,0 +1,499 @@
+diff --git a/zjit/src/codegen.rs b/zjit/src/codegen.rs
+index 8a5fe37c9e..223afc5096 100644
+--- a/zjit/src/codegen.rs
++++ b/zjit/src/codegen.rs
+@@ -40,6 +40,11 @@ pub fn max_iseq_versions() -> usize {
+         .map_or(DEFAULT_MAX_VERSIONS, |opts| opts.max_versions)
+ }
+ 
++/// Maximum number of compiled versions for this ISEQ: [max_iseq_versions] plus its extra versions.
++pub fn iseq_version_limit(payload: &IseqPayload) -> usize {
++    max_iseq_versions() + payload.extra_versions
++}
++
+ /// Sentinel program counter stored in C frames when runtime checks are enabled.
+ const PC_POISON: Option<*const VALUE> = if cfg!(feature = "runtime_checks") {
+     Some(usize::MAX as *const VALUE)
+@@ -280,7 +285,7 @@ pub fn invalidate_iseq_version(cb: &mut CodeBlock, iseq: IseqPtr, version: &mut
+     // Once the code region is full, a new version can't be compiled, so keep this one as at the
+     // version limit: its patch points exit, but its other paths and callers keep running JIT code.
+     if !unsafe { version.as_ref() }.is_invalidated()
+-        && payload.versions.len() < max_iseq_versions()
++        && payload.versions.len() < iseq_version_limit(payload)
+         && !cb.has_dropped_bytes()
+     {
+         invalidate_compiled_version(cb, iseq, version);
+@@ -360,7 +365,7 @@ fn gen_iseq(lock: &mut VmLock, iseq: IseqPtr) -> Result<IseqCodePtrs, CompileErr
+             _ => {},
+         }
+         // If the ISEQ already has max versions, do not compile a new version.
+-        if payload.versions.len() >= max_iseq_versions() {
++        if payload.versions.len() >= iseq_version_limit(payload) {
+             return Some(Err(CompileError::IseqVersionLimitReached));
+         }
+         None
+@@ -3940,7 +3945,7 @@ fn compile_iseq(iseq: IseqPtr) -> Result<Function, CompileError> {
+         trace_compile_phase("optimize", || function.optimize());
+     }
+     function.dump_hir();
+-    let non_final_version = get_or_create_iseq_payload(iseq).versions.len() + 1 < max_iseq_versions();
++    let non_final_version = { let payload = get_or_create_iseq_payload(iseq); payload.versions.len() + 1 < iseq_version_limit(payload) };
+     if non_final_version {
+         reset_profiles_remaining(iseq);
+     }
+@@ -4016,7 +4021,7 @@ c_callable! {
+             let payload = get_or_create_iseq_payload(compiled_iseq);
+             let already_done = payload.versions.last()
+                 .map_or(false, |v| unsafe { v.as_ref() }.is_invalidated())
+-                || payload.versions.len() >= max_iseq_versions()
++                || payload.versions.len() >= iseq_version_limit(payload)
+                 || ZJITState::get_code_block().has_dropped_bytes();
+             if already_done {
+                 return;
+@@ -4034,7 +4039,7 @@ c_callable! {
+             let needs_invalidation = {
+                 let payload = get_or_create_iseq_payload(compiled_iseq);
+                 payload.versions.last().is_some_and(|v| !unsafe { v.as_ref() }.is_invalidated())
+-                    && payload.versions.len() < max_iseq_versions()
++                    && payload.versions.len() < iseq_version_limit(payload)
+                     && !ZJITState::get_code_block().has_dropped_bytes()
+             };
+             if !needs_invalidation {
+@@ -4126,7 +4131,7 @@ c_callable! {
+                     Some(IseqStatus::Compiled(_)) => None,
+                     Some(IseqStatus::CantCompile(err)) => Some(err),
+                     _ if !can_start_compile() => Some(&CompileError::OutOfMemory),
+-                    _ if payload.versions.len() >= max_iseq_versions() => Some(&CompileError::IseqVersionLimitReached),
++                    _ if payload.versions.len() >= iseq_version_limit(payload) => Some(&CompileError::IseqVersionLimitReached),
+                     _ => None,
+                 }
+             }
+diff --git a/zjit/src/hir.rs b/zjit/src/hir.rs
+index ab1c89ee14..0cc7f5bc66 100644
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@ -6,7 +6,7 @@
+ #![allow(clippy::if_same_then_else)]
+ #![allow(clippy::match_like_matches_macro)]
+ use crate::{
+-    cast::IntoUsize, codegen::{max_iseq_versions, update_cref}, cruby::*, invariants::{self, iseq_seen_ep_escape}, json::Json, options::{DumpHIR, InlineDepth, debug, get_option}, payload::get_or_create_iseq_payload, profile::reset_profiles_remaining, state::{self, ZJITState},
++    cast::IntoUsize, codegen::{iseq_version_limit, update_cref}, cruby::*, invariants::{self, iseq_seen_ep_escape}, json::Json, options::{DumpHIR, InlineDepth, debug, get_option}, payload::get_or_create_iseq_payload, profile::reset_profiles_remaining, state::{self, ZJITState},
+     vm_frame::{ArgumentLayout, ControlFrame, EnvField, LocalEPOffset},
+ };
+ use std::{
+@@ -655,6 +655,7 @@ pub enum SideExitReason {
+     GuardGreaterEq,
+     GuardIOBufferReadable,
+     GuardSuperMethodEntry,
++    GuardNoSingletonClass,
+     PatchPoint(Invariant),
+     CalleeSideExit,
+     Interrupt,
+@@ -833,9 +834,6 @@ pub enum SendFallbackReason {
+     ComplexArgPass,
+     /// Caller has keyword arguments but callee doesn't expect them; need to convert to hash.
+     UnexpectedKeywordArgs,
+-    /// A singleton class has been seen for the receiver class, so we skip the optimization
+-    /// to avoid an invalidation loop.
+-    SingletonClassSeen,
+     /// The super call is passed a block that the optimizer does not support.
+     SuperCallWithBlock,
+     /// When the `super` is in a block, finding the running CME for guarding requires a loop. Not
+@@ -898,7 +896,6 @@ impl Display for SendFallbackReason {
+             ArgcParamMismatch => write!(f, "Argument count does not match parameter count"),
+             ComplexArgPass => write!(f, "Complex argument passing"),
+             UnexpectedKeywordArgs => write!(f, "Unexpected Keyword Args"),
+-            SingletonClassSeen => write!(f, "Singleton class previously created for receiver class"),
+             SuperFromBlock => write!(f, "super: call from within a block"),
+             SuperCallWithBlock => write!(f, "super: call made with a block"),
+             SuperClassNotFound => write!(f, "super: profiled class cannot be found"),
+@@ -943,6 +940,7 @@ pub enum BlockHandler {
+ pub enum FieldName {
+     Env(EnvField),
+     RBASIC_FLAGS,
++    klass,
+     code_iseq,
+     captured_self,
+     shape_id,
+@@ -3092,7 +3090,7 @@ impl CompilePolicy {
+             let payload = get_or_create_iseq_payload(iseq);
+             payload.versions.iter().any(
+                 |v| unsafe { v.as_ref() }.is_invalidated()
+-            ) && payload.versions.len() + 1 >= max_iseq_versions()
++            ) && payload.versions.len() + 1 >= iseq_version_limit(payload)
+         };
+         Self { no_side_exits }
+     }
+@@ -3839,6 +3837,20 @@ impl Function {
+         true
+     }
+ 
++    /// [Self::guard_send_receiver], then, if `guard_singleton`, a check that the receiver's class
++    /// pointer is `klass`, so that only receivers with a singleton class leave the optimized path.
++    /// Unlike a GuardType, it stays when the receiver's type is already known, because the
++    /// receiver can get a singleton class after its type was established.
++    fn guard_send_receiver_singleton(&mut self, block: BlockId, send: &SendSpecialization, klass: VALUE, guard_singleton: bool, state: InsnId) -> InsnId {
++        let recv = self.guard_send_receiver(block, send);
++        if guard_singleton {
++            let recv_class = self.load_field(block, recv, FieldName::klass, RUBY_OFFSET_RBASIC_KLASS, types::Class);
++            self.push_insn(block, Insn::GuardBitEquals { val: recv_class, expected: Const::Value(klass), reason: Box::new(SideExitReason::GuardNoSingletonClass), state, recompile: Some(Recompile) });
++            self.count(block, Counter::singleton_class_seen_guard_count);
++        }
++        recv
++    }
++
+     pub fn assume_bop_not_redefined(&mut self, block: BlockId, klass: RedefinitionFlag, bop: ruby_basic_operators, state: InsnId) -> bool {
+         if !unsafe { rb_BASIC_OP_UNREDEFINED_P(bop, klass) } {
+             return false;
+@@ -5545,10 +5557,8 @@ impl Function {
+                 failure.reason
+             })?;
+ 
+-        // Check singleton class assumption first, before emitting other patchpoints
+-        if !self.assume_no_singleton_classes(block, klass, state) {
+-            return Err(SingletonClassSeen);
+-        }
++        // Check singleton class assumption first, before emitting other patchpoints; else check the class pointer
++        let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
+ 
+         if let Some(caller_splat) = caller_splat {
+             self.emit_caller_splat(block, caller_splat, state);
+@@ -5561,7 +5571,7 @@ impl Function {
+         self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
+ 
+         // Add GuardType for profiled receiver
+-        let recv = self.guard_send_receiver(block, &send);
++        let recv = self.guard_send_receiver_singleton(block, &send, klass, guard_singleton, state);
+ 
+         if let Some(block_arg) = block_specval_arg {
+             let (join_block, specval) = self.emit_block_specval(block, block_arg, state);
+@@ -5602,13 +5612,11 @@ impl Function {
+             // TODO(alan): Turn this into a ractor belonging guard to work better in multi ractor mode.
+             return Err(SingleRactorModeRequired);
+         }
+-        // Check singleton class assumption first, before emitting other patchpoints
+-        if !self.assume_no_singleton_classes(block, klass, state) {
+-            return Err(SingletonClassSeen);
+-        }
++        // Check singleton class assumption first, before emitting other patchpoints; else check the class pointer
++        let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
+         self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
+ 
+-        let recv = self.guard_send_receiver(block, &send);
++        let recv = self.guard_send_receiver_singleton(block, &send, klass, guard_singleton, state);
+ 
+         let SendDirectArgs { state: send_state, args: send_args, jit_entry_idx } =
+             self.emit_send_direct_args(block, call, &send.args, state, state);
+@@ -5689,15 +5697,13 @@ impl Function {
+     /// Specialize a Send to an `attr_reader` method into an ivar read.
+     fn type_specialize_ivar(&mut self, block: BlockId, send: SendSpecialization) -> Result<(BlockId, InsnId), SendFallbackReason> {
+         let SendSpecialization { mid, state, klass, lookup_cme, cme, .. } = send;
+-        // Check singleton class assumption first, before emitting other patchpoints
+-        if !self.assume_no_singleton_classes(block, klass, state) {
+-            return Err(SingletonClassSeen);
+-        }
++        // Check singleton class assumption first, before emitting other patchpoints; else check the class pointer
++        let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
+ 
+         self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
+ 
+         let id = unsafe { get_cme_def_body_attr_id(cme) };
+-        let recv = self.guard_send_receiver(block, &send);
++        let recv = self.guard_send_receiver_singleton(block, &send, klass, guard_singleton, state);
+         // With several profiled shapes, or when we can't side-exit on a shape guard, branch on
+         // the shapes we can load the ivar from and read it generically for any other shape.
+         let mut arms = vec![];
+@@ -5740,13 +5746,11 @@ impl Function {
+             self.count_complex_call_features(block, insn_id, flags, state);
+             return Err(ComplexArgPass);
+         }
+-        // Check singleton class assumption first, before emitting other patchpoints
+-        if !self.assume_no_singleton_classes(block, klass, state) {
+-            return Err(SingletonClassSeen);
+-        }
++        // Check singleton class assumption first, before emitting other patchpoints; else check the class pointer
++        let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
+         self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
+         let id = unsafe { get_cme_def_body_attr_id(cme) };
+-        let recv = self.guard_send_receiver(block, &send);
++        let recv = self.guard_send_receiver_singleton(block, &send, klass, guard_singleton, state);
+         // With several profiled shapes, or when we can't side-exit on a shape guard, branch on
+         // the shapes we can store the ivar to and write it generically for any other shape.
+         let mut arms = vec![];
+@@ -5787,11 +5791,9 @@ impl Function {
+                     return Err(ComplexArgPass);
+                 }
+                 // Check singleton class assumption first, before emitting other patchpoints
+-                if !self.assume_no_singleton_classes(block, klass, state) {
+-                    return Err(SingletonClassSeen);
+-                }
++                let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
+                 self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
+-                let recv = self.guard_send_receiver(block, &send);
++                let recv = self.guard_send_receiver_singleton(block, &send, klass, guard_singleton, state);
+                 Ok(self.push_insn(block, Insn::InvokeProc { recv, args: send.args.clone(), state }))
+             }
+             (OptimizedMethodType::StructAref, &[]) | (OptimizedMethodType::StructAset, &[_]) => {
+@@ -5817,11 +5819,9 @@ impl Function {
+                     return Err(SendNoProfiles);
+                 };
+                 // Check singleton class assumption first, before emitting other patchpoints
+-                if !self.assume_no_singleton_classes(block, klass, state) {
+-                    return Err(SingletonClassSeen);
+-                }
++                let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
+                 self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
+-                let recv = self.guard_send_receiver(block, &send);
++                let recv = self.guard_send_receiver_singleton(block, &send, klass, guard_singleton, state);
+                 // All structs from the same Struct class should have the same
+                 // length. So if our recv is embedded all runtime
+                 // structs of the same class should be as well, and the same is
+@@ -5907,15 +5907,13 @@ impl Function {
+                 }
+ 
+                 // Check singleton class assumption first, before emitting other patchpoints
+-                if !self.assume_no_singleton_classes(block, recv_class, state) {
+-                    return Err(SingletonClassSeen);
+-                }
++                let guard_singleton = !self.assume_no_singleton_classes(block, recv_class, state);
+ 
+                 // Commit to the replacement. Put PatchPoint.
+                 self.gen_patch_points_for_optimized_ccall(block, recv_class, method_id, lookup_cme, state);
+ 
+                 // Guard receiver class
+-                let recv = self.guard_send_receiver(block, &send);
++                let recv = self.guard_send_receiver_singleton(block, &send, recv_class, guard_singleton, state);
+ 
+                 // Try inlining the cfunc into HIR. Only inline if we don't have a block argument
+                 if blockiseq.is_none() {
+@@ -5958,14 +5956,12 @@ impl Function {
+                 // func(int argc, VALUE *argv, VALUE recv)
+ 
+                 // Check singleton class assumption first, before emitting other patchpoints
+-                if !self.assume_no_singleton_classes(block, recv_class, state) {
+-                    return Err(SingletonClassSeen);
+-                }
++                let guard_singleton = !self.assume_no_singleton_classes(block, recv_class, state);
+ 
+                 self.gen_patch_points_for_optimized_ccall(block, recv_class, method_id, lookup_cme, state);
+ 
+                 // Guard receiver class
+-                let recv = self.guard_send_receiver(block, &send);
++                let recv = self.guard_send_receiver_singleton(block, &send, recv_class, guard_singleton, state);
+ 
+                 // Try inlining the cfunc into HIR. Only inline if we don't have a block argument
+                 if blockiseq.is_none() {
+@@ -7403,7 +7399,7 @@ impl Function {
+         // SideExits would just add overhead (the exit fires every time without benefit).
+         // Keep them as Send fallbacks so the interpreter handles them directly.
+         let payload = get_or_create_iseq_payload(self.iseq);
+-        if payload.versions.len() + 1 >= crate::codegen::max_iseq_versions() {
++        if payload.versions.len() + 1 >= iseq_version_limit(payload) {
+             return;
+         }
+         for block in self.reverse_post_order() {
+diff --git a/zjit/src/hir/opt_tests.rs b/zjit/src/hir/opt_tests.rs
+index b3f1beab7b..653c068b92 100644
+--- a/zjit/src/hir/opt_tests.rs
++++ b/zjit/src/hir/opt_tests.rs
+@@ -24831,10 +24831,10 @@ mod hir_opt_tests {
+         ");
+     }
+ 
+-    // Test that when a singleton class has been seen for a class, we skip the
+-    // NoSingletonClass optimization to avoid an invalidation loop.
++    // Test that when a singleton class has been seen for a class, we guard the receiver's
++    // class instead of assuming NoSingletonClass, to avoid an invalidation loop.
+     #[test]
+-    fn test_skip_optimization_after_singleton_class_seen() {
++    fn test_guard_class_after_singleton_class_seen() {
+         // First, compile a function that uses the NoSingletonClass assumption
+         eval(r#"
+             def test(s, proc)
+@@ -24855,7 +24855,7 @@ mod hir_opt_tests {
+         "#);
+ 
+         // The output should NOT have NoSingletonClass patchpoint for String, and should
+-        // fall back to SendWithoutBlock instead of the optimized CCall path.
++        // check the receiver's class before each optimized String#length.
+         let hir = hir_string("test");
+         assert!(! hir.contains("NoSingletonClass(String"), "{hir}");
+         assert_snapshot!(hir, @"
+@@ -24874,17 +24874,22 @@ mod hir_opt_tests {
+           v9:BasicObject = LoadArg :proc@2
+           Jump bb3(v7, v8, v9)
+         bb3(v11:BasicObject, v12:BasicObject, v13:BasicObject):
+-          v19:BasicObject = Send v12, :length # SendFallbackReason: Singleton class previously created for receiver class
+-          PatchPoint NoEPEscape(test)
+-          PatchPoint NoSingletonClass(Proc@0x1008)
+-          PatchPoint MethodRedefined(Proc@0x1008, call@0x1010, cme:0x1018)
+-          v44:ObjectSubclass[class_exact:Proc] = GuardType v13, ObjectSubclass[class_exact:Proc] recompile
+-          v45:BasicObject = InvokeProc v44
++          PatchPoint MethodRedefined(String@0x1008, length@0x1010, cme:0x1018)
+           PatchPoint NoEPEscape(test)
+-          v34:BasicObject = Send v12, :length # SendFallbackReason: Singleton class previously created for receiver class
++          PatchPoint NoSingletonClass(Proc@0x1040)
++          PatchPoint MethodRedefined(Proc@0x1040, call@0x1048, cme:0x1050)
++          v44:StringExact = GuardType v12, StringExact recompile
++          v45:Class = LoadField v44, :klass@0x1078
++          v46:ClassSubclass[String@0x1008] = GuardBitEquals v45, Value(VALUE(0x1008)) recompile
++          v50:ObjectSubclass[class_exact:Proc] = GuardType v13, ObjectSubclass[class_exact:Proc] recompile
++          v51:BasicObject = InvokeProc v50
+           PatchPoint NoEPEscape(test)
++          PatchPoint MethodRedefined(String@0x1008, length@0x1010, cme:0x1018)
++          v55:Class = LoadField v44, :klass@0x1078
++          v56:ClassSubclass[String@0x1008] = GuardBitEquals v55, Value(VALUE(0x1008)) recompile
++          v57:Fixnum = CCall v44, :String#length@0x1079
+           CheckInterrupts
+-          Return v34
++          Return v57
+         ");
+     }
+ 
+diff --git a/zjit/src/invariants.rs b/zjit/src/invariants.rs
+index f8570ad790..724ee103ab 100644
+--- a/zjit/src/invariants.rs
++++ b/zjit/src/invariants.rs
+@@ -40,11 +40,23 @@ macro_rules! compile_patch_points {
+                 let mut version = patch_point.version;
+                 let iseq = unsafe { version.as_ref() }.iseq;
+                 if !iseq.is_null() {
++                    let was_live = !unsafe { version.as_ref() }.is_invalidated();
+                     if invalidate_iseq_version($cb, iseq, &mut version) {
+                         incr_counter!(invalidation_count);
+                         if let Some(counter) = invalidation_counter!($cause) {
+                             incr_counter_by(counter, 1);
+                         }
++                    } else if is_no_singleton_class!($cause) && was_live {
++                        // At the version limit: allow one more version per ISEQ. It is compiled with
++                        // was_invalidated_for_singleton_class_creation, so it backs off for this class.
++                        let payload = get_or_create_iseq_payload(iseq);
++                        if payload.extra_versions == 0 && !$cb.has_dropped_bytes()
++                        {
++                            payload.extra_versions = 1;
++                            invalidate_compiled_version($cb, iseq, &mut version);
++                            incr_counter!(invalidation_count);
++                            incr_counter!(no_singleton_class_extra_version_count);
++                        }
+                     }
+                     // Remember NoSingletonClass busts on the payload
+                     if is_no_singleton_class!($cause) {
+@@ -145,6 +157,9 @@ pub struct Invariants {
+     /// will have no singleton class.
+     no_singleton_class_patch_points: HashMap<VALUE, HashSet<PatchPoint>>,
+ 
++    /// Classes whose instances got a singleton class after ZJIT assumed they wouldn't
++    singleton_class_seen: HashSet<VALUE>,
++
+     /// Set of patch points that assume only the root box is active
+     root_box_patch_points: HashSet<PatchPoint>,
+ 
+@@ -195,6 +210,7 @@ impl Invariants {
+     /// Forget a class when freeing it. See [Self::forget_iseq] for reasoning.
+     pub fn forget_klass(&mut self, klass: VALUE) {
+         self.no_singleton_class_patch_points.remove(&klass);
++        self.singleton_class_seen.remove(&klass);
+     }
+ 
+     /// Update ISEQ references in Invariants::no_ep_escape_iseq_patch_points
+@@ -229,6 +245,10 @@ impl Invariants {
+             })
+             .collect();
+         self.no_singleton_class_patch_points = updated_no_singleton_class_patch_points;
++        self.singleton_class_seen = std::mem::take(&mut self.singleton_class_seen)
++            .into_iter()
++            .map(|klass| unsafe { rb_gc_location(klass) })
++            .collect();
+     }
+ 
+     /// Update crefs in Invariants::constant_state_patch_points. They are all alive since
+@@ -804,10 +824,7 @@ pub extern "C" fn rb_zjit_invalidate_root_box() {
+ /// This is used to avoid an invalidation loop where we repeatedly compile code
+ /// that assumes no singleton class, only to have it invalidated.
+ pub fn has_singleton_class_of(klass: VALUE) -> bool {
+-    ZJITState::get_invariants()
+-        .no_singleton_class_patch_points
+-        .get(&klass)
+-        .map_or(false, |patch_points| patch_points.is_empty())
++    ZJITState::get_invariants().singleton_class_seen.contains(&klass)
+ }
+ 
+ #[unsafe(no_mangle)]
+@@ -826,6 +843,7 @@ pub extern "C" fn rb_zjit_invalidate_no_singleton_class(klass: VALUE) {
+         }
+         lock.barrier();
+         let invariants = ZJITState::get_invariants();
++        invariants.singleton_class_seen.insert(klass);
+         match invariants.no_singleton_class_patch_points.get_mut(&klass) {
+             Some(patch_points) => {
+                 // Invalidate existing patch points and let has_singleton_class_of()
+diff --git a/zjit/src/payload.rs b/zjit/src/payload.rs
+index 466eaf3565..78cdb1b70a 100644
+--- a/zjit/src/payload.rs
++++ b/zjit/src/payload.rs
+@@ -17,6 +17,10 @@ pub struct IseqPayload {
+     /// Whether a previous compilation of this ISEQ was invalidated due to
+     /// singleton class creation (violation of [`crate::hir::Invariant::NoSingletonClass`]).
+     pub was_invalidated_for_singleton_class_creation: bool,
++    /// Versions allowed beyond `--zjit-max-versions`: one, once a singleton class
++    /// invalidated a version at the limit. The recompile does not assume no singleton
++    /// class for that class, so the same class cannot invalidate it again.
++    pub extra_versions: usize,
+     /// Remaining recompile exits before invalidating the current [`IseqVersion`].
+     /// See [`crate::codegen::exit_recompile`].
+     pub num_exits_until_invalidate: NumExits,
+@@ -30,6 +34,7 @@ impl IseqPayload {
+             profile: IseqProfile::new(),
+             versions: vec![],
+             was_invalidated_for_singleton_class_creation: false,
++            extra_versions: 0,
+             num_exits_until_invalidate: get_option!(num_exits_until_invalidate),
+             may_write_block_code: None,
+         }
+diff --git a/zjit/src/stats.rs b/zjit/src/stats.rs
+index 6bd116a283..113d7db35f 100644
+--- a/zjit/src/stats.rs
++++ b/zjit/src/stats.rs
+@@ -170,6 +170,9 @@ make_counters! {
+         invalidation_count,
+         method_invalidation_count,
+         constant_invalidation_count,
++        // Versions allowed past the version limit after a singleton class invalidated them
++        no_singleton_class_extra_version_count,
++        singleton_class_seen_guard_count,
+         // Patch points for folded constant paths that survived a change to one of their constants
+         constant_invalidation_kept,
+         // ISEQs bound to a second cref, e.g. a class body or a method definition that runs twice
+@@ -235,6 +238,7 @@ make_counters! {
+         exit_guard_greater_eq_failure,
+         exit_guard_io_buffer_readable_failure,
+         exit_guard_super_method_entry,
++        exit_guard_no_singleton_class,
+         exit_patchpoint_bop_redefined,
+         exit_patchpoint_method_redefined,
+         exit_patchpoint_stable_constant_names,
+@@ -286,8 +290,6 @@ make_counters! {
+         send_fallback_one_or_more_complex_arg_pass,
+         // Caller has keyword arguments but callee doesn't expect them.
+         send_fallback_unexpected_keyword_args,
+-        // Singleton class previously created for receiver class.
+-        send_fallback_singleton_class_seen,
+         send_fallback_bmethod_non_iseq_proc,
+         send_fallback_obj_to_string_not_string,
+         send_fallback_send_cfunc_variadic,
+@@ -629,6 +631,7 @@ pub fn side_exit_counter(reason: crate::hir::SideExitReason) -> Counter {
+         GuardGreaterEq                => exit_guard_greater_eq_failure,
+         GuardIOBufferReadable         => exit_guard_io_buffer_readable_failure,
+         GuardSuperMethodEntry         => exit_guard_super_method_entry,
++        GuardNoSingletonClass         => exit_guard_no_singleton_class,
+         CalleeSideExit                => exit_callee_side_exit,
+         Interrupt                     => exit_interrupt,
+         StackOverflow                 => exit_stackoverflow,
+@@ -692,7 +695,6 @@ pub fn send_fallback_counter(reason: crate::hir::SendFallbackReason) -> Counter
+         SendCfuncArrayVariadic                    => send_fallback_send_cfunc_array_variadic,
+         ComplexArgPass                            => send_fallback_one_or_more_complex_arg_pass,
+         UnexpectedKeywordArgs                     => send_fallback_unexpected_keyword_args,
+-        SingletonClassSeen                        => send_fallback_singleton_class_seen,
+         ArgcParamMismatch                         => send_fallback_argc_param_mismatch,
+         BmethodNonIseqProc                        => send_fallback_bmethod_non_iseq_proc,
+         SendNotOptimizedMethodType(_)             => send_fallback_send_not_optimized_method_type,
