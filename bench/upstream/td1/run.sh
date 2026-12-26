@@ -10,13 +10,13 @@ repo=$(cd "$(dirname "$0")/../../.." && pwd)
 td1="$repo/bench/upstream/td1"
 app=$1 mode=$2 out=$3
 shift 3
-extra_env=() threads=1 workers=0 conc=1 warmup=5000 requests=3000 wrap=1 gvl=1 vernier="" perf=0 zflags="" port=3900
+think=0 extra_env=() threads=1 workers=0 conc=1 warmup=5000 requests=3000 wrap=1 gvl=1 vernier="" perf=0 zflags="" port=3900
 while (($#)); do
   case $1 in
     --threads) threads=$2; shift 2 ;; --workers) workers=$2; shift 2 ;; --concurrency) conc=$2; shift 2 ;;
     --warmup) warmup=$2; shift 2 ;; --requests) requests=$2; shift 2 ;; --wrap) wrap=$2; shift 2 ;;
     --gvl) gvl=$2; shift 2 ;; --vernier) vernier=$2; shift 2 ;; --perf) perf=1; shift ;;
-    --zjit-flags) zflags=$2; shift 2 ;; --env) extra_env+=("$2"); shift 2 ;; *) echo "unknown $1" >&2; exit 2 ;;
+    --zjit-flags) zflags=$2; shift 2 ;; --env) extra_env+=("$2"); shift 2 ;; --think) think=$2; shift 2 ;; *) echo "unknown $1" >&2; exit 2 ;;
   esac
 done
 [ -e "$out" ] && { echo "fresh output required: $out" >&2; exit 1; }
@@ -46,7 +46,7 @@ puma=$!
 trap 'kill $puma 2>/dev/null || true' EXIT
 for _ in $(seq 120); do curl -sf "localhost:$port/__td1/info" > "$out/info.json" 2>/dev/null && break; sleep 1; done
 [ -s "$out/info.json" ] || { echo "server did not start" >&2; tail -20 "$out/puma.log" >&2; exit 1; }
-drive() { RUBYOPT= taskset -c 8-9 "$driver_ruby" "$td1/driver.rb" "$app" "$out/plan.json" --port "$port" --concurrency "$conc" "$@"; }
+drive() { RUBYOPT= taskset -c 8-9 "$driver_ruby" "$td1/driver.rb" "$app" "$out/plan.json" --port "$port" --concurrency "$conc" --think "$think" "$@"; }
 dump_all() { # every worker holds its own records: dump until each worker answered
   for _ in $(seq $((workers > 0 ? workers * 8 : 1))); do curl -sf "localhost:$port/__td1/dump" > /dev/null; done
 }
@@ -70,7 +70,7 @@ dump_all
 canary_after=$(canary)
 {
   echo "{"
-  echo "  \"app\": \"$app\", \"mode\": \"$mode\", \"threads\": $threads, \"workers\": $workers, \"concurrency\": $conc,"
+  echo "  \"app\": \"$app\", \"mode\": \"$mode\", \"threads\": $threads, \"workers\": $workers, \"concurrency\": $conc, \"think_ms\": $think,"
   echo "  \"warmup\": $warmup, \"requests\": $requests, \"wrap\": $wrap, \"gvl\": $gvl, \"vernier\": \"$vernier\", \"perf\": $perf,"
   echo "  \"rubyopt\": \"$RUBYOPT\", \"rails\": \"$CENSUS_RAILS_SHA\", \"cpu\": \"$(lscpu | sed -n 's/^Model name: *//p')\","
   echo "  \"canary_ms\": [$canary_before, $canary_after], \"env\": \"${extra_env[*]}\","

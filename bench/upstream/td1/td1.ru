@@ -32,5 +32,14 @@ if ENV["TD1_LOG"] == "fatal"
   ActiveRecord::Base.logger = nil
   Lograge.logger.level = :fatal if defined?(Lograge) && Lograge.logger
 end
+# http_accept_language's middleware defines a singleton method on every request's env Hash; this keeps the env key only.
+if ENV["TD1_HAL_NOSINGLETON"] == "1" && defined?(HttpAcceptLanguage::Middleware)
+  HttpAcceptLanguage::Middleware.prepend(Module.new do
+    def call(env)
+      env["http_accept_language.parser"] = HttpAcceptLanguage::Parser.new(env["HTTP_ACCEPT_LANGUAGE"])
+      @app.call(env)
+    end
+  end)
+end
 TD1.install!
 run TD1::Middleware.new(inner)

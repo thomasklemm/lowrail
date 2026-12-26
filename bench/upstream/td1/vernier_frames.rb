@@ -25,6 +25,7 @@ self_w = Hash.new(0)
 incl_w = Hash.new(0)
 owner_w = Hash.new(0)
 caller_owner_w = Hash.new(0)
+core_callers = Hash.new { |h, k| h[k] = Hash.new(0) }
 outside_app = 0
 threads_used = []
 meta_by_key = {}
@@ -60,6 +61,7 @@ prof.threads.each do |th|
     if state == "running" && meta_by_key[leaf]["owner"] == "Ruby core"
       ruby_frame = real.find { meta_by_key[key_of_func[_1]]["owner"] != "Ruby core" }
       caller_owner_w[ruby_frame ? meta_by_key[key_of_func[ruby_frame]]["owner"] : "Ruby core"] += w
+      core_callers[leaf][ruby_frame ? key_of_func[ruby_frame] : leaf] += w
     elsif state == "running"
       caller_owner_w[meta_by_key[leaf]["owner"]] += w
     end
@@ -75,7 +77,8 @@ report = {
   "self" => self_w.sort_by { -_2 }.select { pct.(_2) >= min }.map { |k, w|
     state, key = k.start_with?("[") ? k.split("] ", 2).then { [_1[0][1..], _1[1]] } : ["running", k]
     m = meta_by_key.fetch(key)
-    m.merge("state" => state, "self_pct" => pct.(w).round(2), "incl_pct" => pct.(incl_w[key]).round(2))
+    callers = state == "running" ? core_callers[key].sort_by { -_2 }.first(3).map { |c, cw| "#{meta_by_key[c]["name"]} (#{meta_by_key[c]["owner"]}) #{format("%.1f%%", pct.(cw))}" } : []
+    m.merge("state" => state, "self_pct" => pct.(w).round(2), "incl_pct" => pct.(incl_w[key]).round(2), "callers" => callers)
   },
   "owners_self" => owner_w.sort_by { -_2 }.map { [_1, pct.(_2).round(2)] },
   "owners_caller" => caller_owner_w.sort_by { -_2 }.map { [_1, pct.(_2).round(2)] },
@@ -91,10 +94,10 @@ puts "| State | Share of request time |"
 puts "| --- | ---: |"
 report["states"].sort_by { -_2 }.each { puts "| #{_1} | #{format("%.1f%%", _2)} |" }
 puts
-puts "| Frame (self) | State | Self | Inclusive | Owner | Location |"
-puts "| --- | --- | ---: | ---: | --- | --- |"
+puts "| Frame (self) | State | Self | Inclusive | Owner | Location | Top callers outside Ruby core |"
+puts "| --- | --- | ---: | ---: | --- | --- | --- |"
 report["self"].each do |f|
-  puts "| `#{f["name"]}` | #{f["state"]} | #{format("%.1f%%", f["self_pct"])} | #{format("%.1f%%", f["incl_pct"])} | #{f["owner"]} | #{f["file"]}:#{f["line"]} |"
+  puts "| `#{f["name"]}` | #{f["state"]} | #{format("%.1f%%", f["self_pct"])} | #{format("%.1f%%", f["incl_pct"])} | #{f["owner"]} | #{f["file"]}:#{f["line"]} | #{f["callers"].join("; ")} |"
 end
 puts
 puts "Self time by owner (running and GC): " + report["owners_self"].first(15).map { "#{_1} #{format("%.1f%%", _2)}" }.join(", ")

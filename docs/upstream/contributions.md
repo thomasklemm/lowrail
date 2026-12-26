@@ -1534,6 +1534,14 @@ None.
 
 ## Held
 
+- **TD1, request time division on Ruby 4.1.0 (2026-12-26): four items, none built.** LGS1 (logster builds backtraces for
+  info lines its store drops, about 1.4% of a Discourse request, estimate), MATR1 (Mastodon reads single columns
+  through `attributes`, about 3.4% of a ZJIT request, estimate; held for Mastodon's AI policy), LIAH1 (Active Model
+  `to_hash` double index lookup, 0.6% of one app, parked) and ZGV1 (zlib keeping the GVL for small inputs: helps a
+  saturated process, made requests slower at moderate load, parked). The largest finding is not ours to take:
+  http_accept_language's per-request `def env.http_accept_language` makes ZJIT side-exit on every `Hash` call site in
+  Mastodon; the gem fix (iain/http_accept_language#80) and ZJIT's side (ruby/ruby#19658, closed) have owners.
+  [Record](request-time-division.md).
 - **MOB1, mobility declares tsort (2026-12-25): held, no branch built.** mobility 1.3.2 requires `tsort`, a bundled gem on Ruby 4.1, without declaring it: 59 LoadErrors in its suite outside Rails. No census app locks it, Rails apps get tsort from railties, and its last release is from January 2025. [Ruby 4.1 gem round](ruby-4.1-gems-2026-12.md), [queue item](../../bench/upstream/pr-queue/items/MOB1.md).
 - Arel visitor dispatch (2026-12-21): parked at pricing. An empty visit models 1.17% and 1.02% of interpreter instructions on two CASA pages, zero objects. Keep the dynamic-symbol workload with ZJIT lead 5. [Record and data](../../bench/upstream/arel_dispatch/README.md).
 - ZJIT lead 5 (2026-12-25): [three guards on real Arel sequences](../../bench/upstream/arel_dispatch/guarded.md) saved instructions in replay. Hash lookup variation obscured miss costs. Both request controls compiled, so we parked the lead before a VM prototype.

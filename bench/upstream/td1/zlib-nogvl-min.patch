@@ -1,0 +1,13 @@
+--- a/ext/zlib/zlib.c	2026-12-25 19:22:06.016032673 +0000
++++ b/ext/zlib/zlib.c	2026-12-25 20:43:51.188028762 +0000
+@@ -1128,6 +1128,10 @@
+ zstream_run_once_begin(VALUE _arguments)
+ {
+     struct zstream_run_args *arguments = (struct zstream_run_args *)_arguments;
++    /* TD1 experiment: keep the GVL for small chunks (TD1_ZLIB_NOGVL_MIN bytes of input, default 0 = always release). */
++    static long nogvl_min = -1;
++    if (nogvl_min < 0) { const char *e = getenv("TD1_ZLIB_NOGVL_MIN"); nogvl_min = e ? atol(e) : 0; }
++    if ((long)arguments->z->stream.avail_in < nogvl_min) return (VALUE)zstream_run_once(arguments);
+ 
+ #ifndef RB_NOGVL_UBF_ASYNC_SAFE
+     return (VALUE)rb_thread_call_without_gvl(zstream_run_once, (void *)arguments, zstream_unblock_func, (void *)arguments);
