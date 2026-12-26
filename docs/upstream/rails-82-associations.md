@@ -1,10 +1,9 @@
 # Rails 8.2 differential: associations against real databases (2026-12-26)
 
-**No accidental regression in Active Record associations between 8-1-stable and main.** With default settings,
-main returns the same records in the same order as 8.1 in every case where the order is defined, on SQLite,
-PostgreSQL and MariaDB. Each difference is a fix with a CHANGELOG entry; one fix makes a combination raise that
-8.1 answered wrongly. The one accident is in the new opt-in `limits_per_record`: `eager_load` of a `has_one` whose
-scope has only an `offset` returns wrong owners and records. That is **HOL1**, built and held for Thomas.
+**With default settings, we found no unexplained change to association results in the cases compared** (SQLite,
+PostgreSQL and MariaDB). The differences include intended fixes and one upgrade break: fixing reuse of preloaded
+records exposes an existing exception when a through association orders by the through table. We also found a
+pagination bug in the new opt-in `limits_per_record` feature, recorded as **HOL1** and held for Thomas.
 
 Main gained about 340 association commits since the 8.1 branch point, 172 merged PRs since 2026-12-22 alone, many in
 preloading, joins, `has_one` ordering and `limits_per_record`. Our last differential
@@ -28,7 +27,7 @@ the differences and their commits, HOL1, reach into apps, and what was not cover
   ordered default scope, categorizations with a default `where`, three composite-key tables whose ids repeat across
   tenants). 91 association paths on 8 models (`has_one` with an order, an offset, ties and no order; `has_many :through`
   nested, with `source_type`, `distinct`, scopes on either table, through `has_one`; siblings sharing tables;
-  composite keys; `inverse_of`) × 2–3 owner relations (all, a `limit`/`offset` page, a filtered set) × 7 strategies
+  composite keys; `inverse_of`) × 1–3 owner relations (all, a `limit`/`offset` page, a filtered set) × 7 strategies
   (lazy, `preload`, `includes`, `eager_load`, `includes` + `joins`, `preload` + `joins` + `distinct`, `includes` +
   `left_joins`). Each case prints the owners, every loaded record in order, whether its inverse points back at the
   owner object, the queries while loading and while reading, and the exception. Plus 400 reader calls (`count`,
@@ -36,27 +35,31 @@ the differences and their commits, HOL1, reach into apps, and what was not cover
   20 writes and [127 targeted cases](../../fixtures/corpus/rails-82-diff/assoc/targeted.rb) for the newest commits
   (statement-cache decisions under `unscoped`, `scoping(all_queries:)` and per-request default scopes; through
   scopes that join their source; string foreign keys; `select` without keys; counter caches; join records built
-  from through scopes; new owners; stale targets). 2,263 cases per side and adapter.
+  from through scopes; new owners; stale targets). 2,136 harness cases plus 127 targeted cases per side and adapter.
 * **Comparison:** [cmp.rb](../../fixtures/corpus/rails-82-diff/assoc/cmp.rb) compares the raw outputs.
-  [cmp2.rb](../../fixtures/corpus/rails-82-diff/assoc/cmp2.rb) sorts each list whose order the query doesn't define
-  (rows of a join) and counts a difference only when neither side's A/A run differs on that case.
+  [cmp2.rb](../../fixtures/corpus/rails-82-diff/assoc/cmp2.rb) sorts every list and owner sequence into a canonical
+  form and counts a difference only when neither side's A/A run differs on that case; its separate order check
+  covers lazy loading, `preload` and `includes`, not every defined order.
   [oracle.rb](../../fixtures/corpus/rails-82-diff/assoc/oracle.rb) checks each strategy against loading every
   owner's association on its own, within one run. PostgreSQL's A/A was identical after an `ANALYZE` before the cases;
   MariaDB's still varies wherever row order is undefined. Bisects: [bisect/checks.rb](../../fixtures/corpus/rails-82-diff/assoc/bisect/checks.rb); setup and runners: [env/](../../fixtures/corpus/rails-82-diff/assoc/env/README.md).
 
 ## Every difference is an intended fix
 
-38 differences on SQLite and PostgreSQL, 39 on MariaDB (the extra one is a `has_one` without an order in the join,
-whose picked row moves with predicate order). Query counts changed in 9 cases, all down.
+Of 2,136 harness cases per adapter, 38 had stable canonical result differences on SQLite and PostgreSQL and 39 on
+MariaDB (the extra one is a `has_one` without an order in the join, whose picked row moves with predicate order).
+Nine more had fewer queries with unchanged results. Among 127 additional targeted cases, eight had result
+differences on SQLite and 19 on PostgreSQL and MariaDB, including 11 exceptions that main fixes. Two more targeted
+cases had fewer queries with unchanged results. Cases below are harness + targeted.
 
 | Difference (8.1 → main) | Cases | Commit | CHANGELOG |
 | --- | ---: | --- | --- |
-| `preload` of a scope that `select`s without the key returned every association empty; now returns the records (with the selected columns only) | 12 | `757b00ac6c` | yes |
+| `preload` of a scope that `select`s without the key returned every association empty; now returns the records (with the selected columns only) | 12 + 1 | `757b00ac6c` | yes |
 | `eager_load` of a composite-key model with `limit`/`offset` returned extra owners (8 for `limit(4)`: two independent `IN` lists); now the right ones | 9 | `5998bcd70b` | yes |
-| `preload(:tags, :ordered_tags)` where `ordered_tags` orders by the through table: 8.1 reused `tags`' records and returned the right records in the wrong order; main raises `StatementInvalid`, as `preload(:ordered_tags)` alone raises on both | 12 | `4858525502` | yes (the reuse fix) |
+| `preload(:tags, :ordered_tags)` where `ordered_tags` orders by the through table: 8.1 reused `tags`' records and returned the right records in the wrong order; main raises `StatementInvalid`, as `preload(:ordered_tags)` alone raises on both (78 of 240 posts had the wrong order on 8.1; the exception is exposed, not intended) | 12 | `4858525502` | yes (the reuse fix) |
 | `eager_load(:profile).find_each` stopped at the first batch with an author holding two profiles (27 of 40); now visits all 40 | 1 | `c766e47f2e` | yes |
-| A new owner reads `has_many :through` records built in memory (`[]` before) | 4 | `7044c28909`, `66a63fcd98`, `0d693da280` | yes |
-| Moving a record's `belongs_to` to another owner clears the old owner's `has_one` | 1 | `7396e208af`, `16299cfd9f` | yes |
+| A new owner reads `has_many :through` records built in memory (`[]` before) | 3 + 5 | `7044c28909`, `66a63fcd98`, `0d693da280` | yes |
+| Moving a record's `belongs_to` to another owner clears the old owner's `has_one` | 1 + 1 | `7396e208af`, `16299cfd9f` | yes |
 | `has_many :through` delete of a record that wasn't associated no longer decrements the counter cache | 1 | `3c063bd2a9` | yes |
 | `joins`/`left_joins`/`eager_load` of a through association whose through scope joins its source raised on PostgreSQL and MariaDB; now runs (same rows as SQLite on both versions) | 11 | `16280f9b04`, `aad180e157` | yes |
 | Fewer queries: `Tag.preload(:taggings, :posts)` no longer loads the videos among the taggings (4 → 3); nested preloads under a through association reuse its records (5 → 3); a through scope with a hash condition on the through table joins instead of a second query (3 → 2) | 9 + 2 | `9ae08c3ee0`, `f591377a05`, `1de6e936c5` | yes |
@@ -72,19 +75,22 @@ apps). Lobsters' `includes(:tags, taggings: :tag)` puts `:tags` first, which bot
 order was wrong on 8.1 and is right on main
 ([repro](../../fixtures/corpus/rails-82-diff/assoc/repro/lobsters_story_tags.rb)).
 
-**Allocations fell 30.4%** over the 1,628 measured tree cases on SQLite (median −30.1%). The only increases are the
-`select` cases above, where main builds records 8.1 dropped. Allocation counts, not time.
+**Allocations fell 30.4%** in total across the 1,628 SQLite tree cases measured on both versions (median −30.1%).
+They rose in the 12 `post_titles` cases, where main builds records 8.1 dropped, and in two `Author.page
+:any_published` cases (526 → 534 and 549 → 555), reproducibly in the A/A runs. These are allocation counts, not
+time.
 
-## Pre-existing, the same on 8.1 and main (recorded, no item)
+## Pre-existing, the same on 8.1 and main in the cases compared (recorded, no item)
 
-* `eager_load` and `left_joins` of an association whose scope uses `joins` drop owners without a match: the scope's
-  inner join sits inside the outer join chain. Same for a plain `has_many` with such a scope on every adapter and
-  version; main only stops PostgreSQL and MariaDB raising for the through form.
+* `eager_load` and `left_joins` can drop owners when an association scope joins another table and filters on it. A
+  plain `joins(:comments)` without the condition retained unmatched owners in our control on both versions and all
+  three adapters. Main only stops PostgreSQL and MariaDB raising for the through form.
 * A `has_many :through` an ordered `has_one` (`through: :top_post`) loads the comments of all the owner's posts
   lazily and with `eager_load`, but only the top post's with `preload`. Main's `caf9ec83e8` (after the pin) changes
   this only with `limits_per_record`.
 * `eager_load` drops duplicate through records that lazy loading keeps; `has_one` under `eager_load` takes an
-  arbitrary row; `preload` of a scope ordered or filtered by the through table alone raises.
+  arbitrary row. Preloading a scope ordered by the through table alone raises on both versions. A hash `where` on
+  the through table can work alone.
 
 ## HOL1: `has_one` with an offset under `limits_per_record`
 
@@ -93,29 +99,45 @@ With `limits_per_record` on (`limits_per_record_by_default`, `43e5d1685d` / #610
 subquery or a numbered window with no `LIMIT 1`. The join yields several rows per owner, so
 `Author.order(:id).limit(2).offset(1).eager_load(:second_post)` returns authors 1 and 2 instead of 2 and 3, and
 author 1 gets its third post ([repro](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_offset_lpr.rb), SQLite
-and PostgreSQL). Without owner pagination each owner gets whichever row the join reads first. `preload` is right.
+and PostgreSQL). Five authors have three posts each, numbered 10–12, 20–22 and so on. Without owner pagination each owner gets whichever row the join reads first. `preload` is right.
 #61053's own example (`runner_up_post`) has this shape; its test passes because it loads every owner and the rows
 happen to come back in order.
 
 * **Fix:** the subquery adds `LIMIT 1` for a `has_one` whenever the scope has no `limit`, instead of only when it
-  has neither limit nor offset (one condition,
-  [patch](../../fixtures/corpus/rails-82-diff/patches/hol1-has-one-offset-limits-per-record.patch)). Local branch
-  `thomasklemm/has-one-offset-limits-per-record` @ `e20e8e056c` on `144524e705`, not pushed.
-* **Test:** `test_eager_load_with_an_offset_reads_one_row_for_each_owner` paginates the owners; it fails without
-  the change on SQLite, PostgreSQL and MariaDB (`[1]` instead of `[1, 2]`). The association, relation and finder tests
-  pass on all three with the change (3,468 / 3,542 / 3,471 runs); MariaDB's `create_or_find_by` concurrency failures
+  has neither limit nor offset. With the window function a negative offset is dropped first, since SQLite reads a
+  negative `OFFSET` as zero and `row_number > -1 AND <= 0` would match nothing
+  ([patch](../../fixtures/corpus/rails-82-diff/patches/hol1-has-one-offset-limits-per-record.patch)). `joins` and
+  `left_joins` of the association change the same way: on base all three methods return `[[1, 12], [2, 21]]` for
+  the paginated example, on the fix `[[2, 21], [3, 31]]`, as lazy loading does. Local branch
+  `thomasklemm/has-one-offset-limits-per-record` @ `abc82884b6` on `144524e705`, not pushed.
+* **Tests:** `test_eager_load_with_an_offset_reads_one_row_for_each_owner` paginates the owners; it fails without
+  the change on SQLite, PostgreSQL and MariaDB (`[1]` instead of `[1, 2]`), and a fix that adds `LIMIT 1` but drops
+  the offset fails its record assertion. `test_eager_load_treats_a_negative_offset_as_zero` (SQLite only) fails
+  without the negative-offset line. The association scope tests pass on all three (57 / 118 / 56 runs). The
+  association, relation and finder tests pass with the change on SQLite and PostgreSQL (3,469 / 3,542 runs) and on
+  MariaDB (3,471 runs) apart from six or seven `find_or_create_by` concurrency failures, which vary between runs and
   also occur on base.
-* **Differential probe:** the harness with `limits_per_record_by_default` on base and head changes only the
-  `second_post` cases; every other case sends the same SQL. A
-  [probe](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_offset_probe.rb) of `has_one` shapes around the
-  condition (order only, `limit(1).offset(1)`, `limit(2).offset(1)`, `where` + offset, `has_one :through` with an
-  offset, a `has_many` offset, a `belongs_to`) agrees with lazy loading on head for all of them; base also fails the
-  `has_one :through` with an offset.
-* **Upstream search:** no open issue or PR mentions `limits_per_record` (all 22 hits are the feature's own merged PRs).
+* **Differential probe:** on each adapter, the SQL changed in 18 `second_post` cases of the harness with
+  `limits_per_record_by_default`. MariaDB also changed the order of values in 11 unrelated `IN` lists; after sorting
+  those values, no other SQL differed. The saved
+  [probe](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_offset_probe.rb) (order only, `offset(-1)`,
+  `limit(1).offset(1)`, `limit(2).offset(1)`, `where` + offset, `has_one :through` with an offset, a `has_many`
+  offset, a `belongs_to`) agrees with lazy loading on the fix for all 27 shape and page combinations on SQLite and
+  PostgreSQL; base fails 2 and 1 of them. On MariaDB `offset(-1)` raises when loaded lazily but loads under
+  `eager_load` on base and fix alike (the window function sends no `OFFSET`); every other combination agrees.
+* **Still wrong on base and fix (separate, not in this patch):** an explicit `limit(2).offset(1)` mispages owners
+  with enough records after the offset (three posts each: `[[1, 12], [2, 21]]` instead of `[[2, 21], [3, 31]]`; the
+  probe's owners have too few posts to show it). `limit(0).offset(1)` returns `nil` under `eager_load` and `preload`,
+  while lazy loading ignores the limit and returns the second post. An offset on both the intermediate `has_one`
+  and the outer `has_one :through` raises `NoMethodError` (`undefined method 'right' for nil`) on the window adapters
+  and misses targets on PostgreSQL.
+* **Upstream search:** no open issue or PR mentioned `limits_per_record` in the search. Of 22 hits, 21 were merged
+  PRs and #60605 was closed without merging.
 * Queue item [HOL1](../../bench/upstream/pr-queue/items/HOL1.md), `held`.
 
-With the option on, main otherwise agrees with lazy loading wherever the option claims to apply: 109–151 oracle
-failures per adapter against 220–265 with it off, and none new except MariaDB picks among tied or unordered rows.
+With the option on, main matches lazy loading more often than with it off: 109–151 oracle failures per adapter
+against 220–265 with it off, and none new except MariaDB picks among tied or unordered rows. That does not show
+general parity.
 
 ## Reach into apps
 
@@ -140,3 +162,5 @@ MySQL 8 (its `LATERAL` path), Trilogy, `disable_joins`, `has_and_belongs_to_many
 [`bench/upstream/rails_82_assoc/runs-2026-12-26.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/b48c6948d74f324ab9340662caa799287c07a9ea/bench/upstream/rails_82_assoc/runs-2026-12-26.tar.xz)
 (4.7 MB, [data.tsv](../../data.tsv)): every case output, SQL and allocation file per tree, adapter and configuration,
 the comparisons, probes and the Lobsters logs.
+[`runs-2026-12-26-hol1-v2.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/b0d8a62b37f77cfc2c1a362f8b09da74f0334937/bench/upstream/rails_82_assoc/runs-2026-12-26-hol1-v2.tar.xz)
+(7.6 KB): the HOL1 head `abc82884b6` patch, its probe on base and head, and its test and suite logs.

@@ -1,4 +1,4 @@
-From e20e8e056cdbdb36a1cd5d6a4a96f24a9e4ef164 Mon Sep 17 00:00:00 2001
+From abc82884b6583d6b1001a060086649f5f2e14c8f Mon Sep 17 00:00:00 2001
 From: Thomas Klemm <github@tklemm.eu>
 Date: Sat, 26 Dec 2026 21:48:37 +0000
 Subject: [PATCH] Read one row for each owner of a `has_one` with an offset per
@@ -14,6 +14,7 @@ class Author < ActiveRecord::Base
     limits_per_record: true
 end
 
+# Five authors with three posts each.
 Author.order(:id).limit(2).offset(1).eager_load(:second_post)
 ```
 
@@ -24,32 +25,53 @@ its rows the join read first.
 
 The subquery already adds a `LIMIT` of one for a `has_one` whose scope
 only orders. Add it whenever the scope has no `limit` of its own.
+
+SQLite reads a negative `OFFSET` as zero, so the window function drops
+a negative offset before it limits the rows to one.
 ---
- .../associations/join_dependency/join_association.rb     | 2 +-
- .../cases/associations/association_scope_limit_test.rb   | 9 +++++++++
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ .../join_dependency/join_association.rb         |  5 ++++-
+ .../association_scope_limit_test.rb             | 17 +++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/activerecord/lib/active_record/associations/join_dependency/join_association.rb b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
-index e7bd770b69..54dd828519 100644
+index e7bd770b69..74c199e17b 100644
 --- a/activerecord/lib/active_record/associations/join_dependency/join_association.rb
 +++ b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
-@@ -68,7 +68,7 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+@@ -68,7 +68,10 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
  
              # A `has_one` reads one of the records its scope orders, which the
              # subquery picks with a `LIMIT` of its own.
 -            scope.limit!(1) if partition && !scope.limit_value && !scope.offset_value
-+            scope.limit!(1) if partition && reflection.has_one? && !scope.limit_value
++            if partition && reflection.has_one? && !scope.limit_value
++              scope.offset!(nil) if partition == :row_number && scope.offset_value&.negative?
++              scope.limit!(1)
++            end
  
              # A link of the chain reads one record of its owner's, which the
              # join cannot say: a query of its own matches the one it reads.
 diff --git a/activerecord/test/cases/associations/association_scope_limit_test.rb b/activerecord/test/cases/associations/association_scope_limit_test.rb
-index d33d3196f9..3755628e5f 100644
+index d33d3196f9..5fc6b97872 100644
 --- a/activerecord/test/cases/associations/association_scope_limit_test.rb
 +++ b/activerecord/test/cases/associations/association_scope_limit_test.rb
-@@ -1222,6 +1222,15 @@ def test_eager_load_keeps_the_record_the_offset_leaves_for_each_owner
+@@ -1158,6 +1158,8 @@ class SingularAuthor < ActiveRecord::Base
+       foreign_key: :author_id, limits_per_record: true
+     has_one :second_latest_post, -> { order(id: :desc).offset(1) }, class_name: "Post",
+       foreign_key: :author_id, limits_per_record: true
++    has_one :negative_offset_post, -> { order(:id).offset(-1) }, class_name: "Post",
++      foreign_key: :author_id, limits_per_record: true
+     has_one :batch_latest_post, -> { order(id: :desc).limit(1) }, class_name: "Post",
+       foreign_key: :author_id
+     has_one :newest_post, -> { order(id: :desc) }, class_name: "Post",
+@@ -1222,6 +1224,21 @@ def test_eager_load_keeps_the_record_the_offset_leaves_for_each_owner
        assert_limits_per_record :eager_load, :second_latest_post
      end
  
++    if current_adapter?(:SQLite3Adapter)
++      def test_eager_load_treats_a_negative_offset_as_zero
++        assert_limits_per_record :eager_load, :negative_offset_post
++      end
++    end
++
 +    def test_eager_load_with_an_offset_reads_one_row_for_each_owner
 +      authors = SingularAuthor.eager_load(:second_latest_post).order(:id).limit(2).to_a
 +

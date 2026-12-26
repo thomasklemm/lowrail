@@ -25,6 +25,7 @@ class Author < ActiveRecord::Base
   self.limits_per_record_by_default = true
   belongs_to :address, -> { order(:id).offset(1) }, optional: true, foreign_key: :id, primary_key: :author_id
   has_one :second_post, -> { order(:id).offset(1) }, class_name: "Post"
+  has_one :negative_offset, -> { order(:id).offset(-1) }, class_name: "Post"
   has_one :latest_post, -> { order(id: :desc) }, class_name: "Post"
   has_one :limit1_offset, -> { order(:id).limit(1).offset(1) }, class_name: "Post"
   has_one :limit2_offset, -> { order(:id).limit(2).offset(1) }, class_name: "Post"
@@ -42,11 +43,15 @@ r = Random.new(1)
 end
 
 show = ->(v) { v.respond_to?(:map) ? v.map(&:id) : v&.id }
-%i[second_post latest_post limit1_offset limit2_offset scored_second first_post_second_comment posts_after_first address].each do |name|
+%i[second_post negative_offset latest_post limit1_offset limit2_offset scored_second first_post_second_comment posts_after_first address].each do |name|
   [[nil, nil], [3, 1], [2, 0]].each do |limit, offset|
     base = Author.order(:id)
     base = base.limit(limit).offset(offset) if limit
-    lazy = base.map { |a| [a.id, show.(Author.find(a.id).public_send(name))] }
+    lazy = begin
+      base.map { |a| [a.id, show.(Author.find(a.id).public_send(name))] }
+    rescue => e
+      "#{e.class}"
+    end
     eager = begin
       base.eager_load(name).map { |a| [a.id, show.(a.public_send(name))] }
     rescue => e
