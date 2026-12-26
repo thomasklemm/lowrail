@@ -60,7 +60,7 @@ def divide(rows)
     cats.each { |c, v| sum[c] += v }
     sum["wall"] += wall
     sum["cpu"] += r["cpu"]
-    sum["gvl"] += r["gvl"].to_f
+    sum["gvl_req"] += r["gvl"].to_f
     sum["alloc"] += r["alloc"]
     sum["db_calls"] += r["db_calls"]
     sum["client"] += r["client_lat"].to_f
@@ -83,7 +83,7 @@ if $PROGRAM_NAME == __FILE__
     ms = ->(ns) { format("%.2f", ns / 1e6) }
     puts "## #{dir} (#{overall["n"]} requests)"
     puts
-    puts "Mean server time #{ms.(overall["wall"])} ms, thread CPU #{ms.(overall["cpu"])} ms, GVL wait #{ms.(overall["gvl"])} ms, " \
+    puts "Mean server time #{ms.(overall["wall"])} ms, thread CPU #{ms.(overall["cpu"])} ms, GVL wait #{ms.(overall["gvl_req"])} ms, " \
       "#{overall["alloc"].round} objects, #{format("%.1f", overall["db_calls"])} driver calls, #{format("%.3f", overall["gc_count"])} GCs " \
       "(#{format("%.4f", overall["major"])} major) per request"
     puts

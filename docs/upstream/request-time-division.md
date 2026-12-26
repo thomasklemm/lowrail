@@ -1,13 +1,13 @@
 # Request time division (TD1)
 
-**No Rails frame takes more than 4% of a real request, and apart from one gem line no fix we found would save more
-than about 4% of one.** That line is the largest avoidable cost, in the http_accept_language gem: a singleton method defined on
-every request's env `Hash` makes ZJIT side-exit about 28,000 times per Mastodon request. Without it, ZJIT serves
-Mastodon 24–28% faster (13.5–15.8 ms of 57 ms per request, measured), and YJIT's lead shrinks from 24–38% to
-7–15%. Someone else already owns
-both its fixes: a gem PR, and a ZJIT design question its team has acknowledged. Under multi-threaded Puma, most of
-the time is GVL wait, which is queueing behind other threads' CPU, not a lock held too long. Database wait is 0.2–29%
-of request time and the connection pool under 0.3%.
+**No Rails frame has more than 4% self time in these profiles, and apart from one gem line no candidate we found has
+a ceiling above about 4% of a request.** That line is the largest avoidable cost, in the http_accept_language gem: a
+singleton method defined on every request's env `Hash` makes ZJIT side-exit about 28,000 times per Mastodon request
+(already recorded by the F1 census). Without it, two single-threaded ZJIT pairs took 24–28% less server time
+(13.5–15.8 ms of about 57 ms per request, measured). An open gem PR offers an opt-out, and the ZJIT team declined
+the proposed ZJIT-side approach; neither is ours to take. Under multi-threaded Puma without think time, most of the
+time is GVL wait, which is queueing behind other threads' CPU; we found no lock held too long. Database wait is
+0.2–29% of single-threaded server time, and connection-pool checkout 0.2–0.6%.
 
 TD1 starts from whole requests in Lobsters, Mastodon and Discourse on Ruby 4.1.0 and Rails main, because earlier
 per-call wins (PM3, PCC1, RF1) vanished in whole requests. The sections below divide a single-threaded request into
@@ -20,8 +20,8 @@ no hardware counters (`perf stat -e cycles,instructions` is not supported), so t
 Lobsters, Mastodon and Discourse from the census (`script/census setup`, corpus `censustd41`) on Rails main
 `24b33779f4` and Ruby 4.1.0 `149c31e378` (source build with YJIT and ZJIT), with the overlays in
 [bench/upstream/td1/overlays-4.1.0](../../bench/upstream/td1/overlays-4.1.0). Mastodon and Discourse run on
-PostgreSQL and Redis, Lobsters on SQLite. On top of the census seeds, Mastodon has 1,444 statuses and Discourse 1,071
-posts ([seed_more.rb](../../bench/upstream/td1/seed_more.rb)). The driver replays a weighted mix of each app's routes
+PostgreSQL and Redis, Lobsters on SQLite. On top of the census seeds, Mastodon gets fuller timelines and Discourse
+more topics and posts ([seed_more.rb](../../bench/upstream/td1/seed_more.rb)). The driver replays a weighted mix of each app's routes
 over HTTP: reads and writes, signed in and signed out, after ruby-bench's Lobsters mix
 ([plan.rb](../../bench/upstream/td1/plan.rb), [driver.rb](../../bench/upstream/td1/driver.rb)). Puma serves the app in
 production mode with the probe ([probe.rb](../../bench/upstream/td1/probe.rb)): exclusive category timers around
@@ -37,8 +37,11 @@ its archive and is not mixed in.
 Single-threaded Puma, one closed-loop client, 3,000 warm-up and 2,500 measured requests per run, two runs per mode
 interleaved (ZJIT, YJIT, interpreter, then again), pooled ([tables.rb](../../bench/upstream/td1/tables.rb)).
 Categories are exclusive: time inside Active Record that waits on the database counts as database wait, a view
-calling a URL helper counts as URL generation. Rows sum to server time; the residual is Rack, middleware and Puma's
-app call. Only requests with status below 400 are counted.
+calling a URL helper counts as URL generation. The residual is Rack, middleware and Puma's app call. GC time is moved out
+of the categories in proportion to their allocations and JIT compile in proportion to their time, so how much each
+category gave up to those two rows is an estimate. The full rows sum to server time; the tables leave out rows under 0.1 ms
+(GVL wait on Lobsters and Mastodon, URL generation, Rails.cache and job enqueue on Discourse), so shown rows may sum
+a little short, and cells are rounded. Only requests with status below 400 are counted.
 
 Server time per request, single-threaded, ZJIT: Lobsters 10.0 ms, Mastodon 55.5 ms, Discourse 23.4 ms.
 
@@ -87,41 +90,51 @@ About 11,000 objects, 10.6 database calls and 0.03 GCs per request. A/A (run b o
 | **Server time** | **55.47** | | **42.42** | | **63.97** | |
 
 About 38,400 objects, 82 database calls and 0.08 GCs per request. Mastodon is a JSON API app: serialization is
-more than half of every request. Per run: ZJIT 55.3 and 55.7 ms, YJIT 44.7 and 40.2 ms (still getting faster after
-5,500 requests), interpreter 63.9 and 64.1 ms.
+55.9% of pooled server time. Per run: ZJIT 55.3 and 55.7 ms, YJIT 44.7 and 40.2 ms (A/A 0.899), interpreter 63.9
+and 64.1 ms.
 
-**ZJIT is 24–38% slower than YJIT on Mastodon** (YJIT's slower run against ZJIT's faster one, and the reverse), and
-only 13% faster than the interpreter. The gap is in serialization (31.0 against 21.6 ms) and Active Record (9.4
-against 6.5 ms). On Lobsters, the two JITs are within run-to-run spread. The ZJIT census rounds never ran Mastodon
-(it needs PostgreSQL), so this gap is new to Lowrail.
+**In this division cohort ZJIT took 24–38% more server time than YJIT on Mastodon** (YJIT's slower run against
+ZJIT's faster one, and the reverse), and 13% less than the interpreter. The gap is in serialization (31.0 against
+21.6 ms) and Active Record (9.4 against 6.5 ms). On Lobsters, the two JITs are within run-to-run spread.
 
-**The cause is one line in a gem.** `HttpAcceptLanguage::Middleware#call` runs `def env.http_accept_language` on
-every request, which creates a singleton class on the Rack env `Hash`. ZJIT compiles `Hash` call sites behind a
-`NoSingletonClass(Hash)` patch point. In the ZJIT stats of a Mastodon run, 157M of 157M side exits (98.9%) are that
+**The cause is one line in a gem**, which the F1 census already found on an earlier Ruby pin
+([frontier-census-f1.md](frontier-census-f1.md), F1-f; [zjit-iseq-leads.md](zjit-iseq-leads.md)).
+`HttpAcceptLanguage::Middleware#call` runs `def env.http_accept_language` on every request, which creates a
+singleton class on the Rack env `Hash` and invalidates ZJIT code compiled behind a `NoSingletonClass(Hash)` patch
+point. In the ZJIT stats of one Mastodon run, 155,244,144 of 157,020,883 side exits (98.9%, warmup included) are that
 patch point, about 28,000 per request, against 544k exits in total on Lobsters. A sampled exit trace puts 99.997% of
-them on `Hash`, in `LazyIndexedAttributeSet#index_for_name`, `ActiveModel::Serializer#attributes`, Concurrent::Map
-lookups and Active Record's type map. After each exit the method finishes in the interpreter, which is where the
-perf profile's 11.8% interpreter loop and 6.1% frame materialization come from.
+the sampled singleton-class exits on `Hash`, in `LazyIndexedAttributeSet#index_for_name`,
+`ActiveModel::Serializer#attributes`, Concurrent::Map lookups and Active Record's type map: the affected `Hash`
+sites, consistent with ruby/ruby#19658. After each exit the method continues in the interpreter, which plausibly
+explains much of the perf profile's 11.8% interpreter loop and 6.1% frame materialization (flat symbols, so not
+shown per sample).
 
 With the middleware's `call` replaced by one that sets the same env key without the singleton method
 (`TD1_HAL_NOSINGLETON=1` in [td1.ru](../../bench/upstream/td1/td1.ru); Mastodon never calls `env.http_accept_language`,
 its `Localized` concern parses the header itself), single-threaded ZJIT, two pairs interleaved, same request
-sequence ([compare.rb](../../bench/upstream/td1/compare.rb), 95% bootstrap intervals over 2,500 requests):
+sequence (the HAL cohort; [compare.rb](../../bench/upstream/td1/compare.rb), 95% bootstrap intervals that resample
+requests within each run, so they do not cover run-to-run spread):
 
 | Pair | Baseline | Without the singleton | Ratio (95%) | Serialization | Active Record, Ruby side |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | a | 56.51 ms | 40.67 ms | 0.720 (0.713–0.727) | 33.5 → 23.5 ms | 10.2 → 6.7 ms |
 | b | 56.93 ms | 43.47 ms | 0.764 (0.754–0.774) | 33.7 → 25.4 ms | 10.2 → 7.1 ms |
 | A/A, baseline b over a | | | 1.007 (0.998–1.018) | | |
+| A/A, changed b over a | | | 1.069 (1.054–1.084) | | |
 
-YJIT barely notices: one pair gave 38.7 → 37.9 ms (ratio 0.978, 0.965–0.992), inside YJIT's own A/A spread, so no
-claim. With the change, ZJIT is still 7–15% slower than YJIT on Mastodon (ratios 0.93 and 0.87 against the same YJIT
-run). ZJIT stats on the changed app: side exits 157M → 1.9M per run (`NoSingletonClass` 155M → 209k). The gem change is iain/http_accept_language#80 (open since 2026-11-03, opt-in
-flag, by another contributor, who reports the same Mastodon effect). On the ZJIT side, ruby/ruby#19658 (stop these
-patch points from side-exiting on every call) and #19669 were closed: XrXr agreed it is a problem and that the
-speculation is deliberately aggressive, with no general answer yet. 4.1.0 still has the behaviour #19658 describes:
-`has_singleton_class_of` is true only while a class has no patch points, so ISEQs compiled later re-add the patch
-point. Both fixes have owners, so there is no queue item; the number is the contribution.
+So the change took 24–28% less server time in two ZJIT pairs (13.5–15.8 ms per request). The changed runs differ
+from each other by 6.9%, more than the baselines do, so the size is a range, not a point. Category cells in this
+table are raw probe categories (GC and JIT not moved out), unlike the division tables. In the same cohort, one YJIT
+pair gave 38.7 → 37.9 ms (ratio 0.978, 0.965–0.992); with one pair and no repeat, that is no claim either way.
+Against that YJIT pair, ZJIT took 46–47% more server time at baseline and 7–15% more with the change (ratios 1.074
+and 1.148 against the changed YJIT run). ZJIT stats on the changed app: side exits 157M → 1.9M per run
+(`NoSingletonClass` 155M → 209k).
+
+The gem change is iain/http_accept_language#80 (open since 2026-11-03, by another contributor, who reports the same
+Mastodon effect), which adds an opt-out (`define_env_method: false`). On the ZJIT side, ruby/ruby#19658, #19669 and
+#19617 were closed unmerged: XrXr declined the approach and said the speculation is deliberately aggressive. That is
+not a claim to own a fix, but it leaves no ZJIT-side change for us to propose now. There is no queue item; the
+measured number is the contribution.
 
 ### Discourse
 
@@ -140,7 +153,7 @@ point. Both fixes have owners, so there is no queue item; the number is the cont
 | Logging (logster) | 0.49 | 2.1% | 0.52 | 2.2% | 0.61 | 1.8% |
 | GC | 0.52 | 2.2% | 0.56 | 2.4% | 0.53 | 1.6% |
 | JIT compile | 0.21 | 0.9% | 0.08 | 0.3% | 0 | 0 |
-| GVL wait (Discourse's own background threads) | 0.40 | 1.7% | 0.38 | 1.6% | 0.64 | 1.9% |
+| GVL wait (Discourse's own background threads) | 0.20 | 0.9% | 0.19 | 0.8% | 0.32 | 1.0% |
 | **Server time** | **23.40** | | **23.41** | | **33.52** | |
 
 About 11,100 objects, 77 database calls and 0.03 GCs per request. Thread CPU is 13.6 of 23.4 ms: the rest is
@@ -149,8 +162,9 @@ profile) counts toward whichever category was open when it ran. A/A: ZJIT 0.925,
 that spread. Rows under 0.1 ms (URL generation, Rails.cache, job enqueue) are left out.
 
 The probe's own cost, one run each (outer timer only against the full category timers, ZJIT, GVL hook off): Lobsters
-9.70 → 9.92 ms (+2.2%), Mastodon 53.2 → 52.1 ms (−2.1%), Discourse 21.5 → 22.7 ms (+5.3%). These are within the A/A
-spread above, so the probe costs at most a few percent and the shares stand.
+9.70 → 9.92 ms (+2.2%), Mastodon 53.2 → 52.1 ms (−2.1%), Discourse 21.5 → 22.7 ms (+5.3%). One pair per app with the GVL hook off, and Mastodon's −2.1% lies
+outside ZJIT's 0.7% A/A spread there, so this bounds the probe's cost only loosely: it does not show up as a
+consistent slowdown, but a cost of a few percent is not excluded.
 
 ### What the division says about where to look
 
@@ -158,7 +172,9 @@ The database wait is 0.2% (Lobsters, SQLite), 6.8% (Mastodon) and 29% (Discourse
 Ruby side of Active Record is 16–25% in every app, more than the database itself everywhere but Discourse. The
 biggest single category is the app's output layer: views on Lobsters (41%), serializers on Mastodon (56%), Active
 Record plus serializers on Discourse (42%). Rack, middleware and routing together stay under 5%, GC at 2–5% and JIT
-compile under 2%. A fix that touches only one of the small rows cannot move a request by more than that row.
+compile under 2%. A row's share is not a bound on what a change in that layer can save: the http_accept_language
+middleware sits in the 1.4% Rack row and costs a quarter of a ZJIT Mastodon request through its effect on code
+elsewhere.
 
 ## Frames over 1% of request time
 
@@ -167,7 +183,7 @@ Vernier in wall mode (500 µs), single-threaded Puma, ZJIT, 3,000 requests after
 [vernier_callers.rb](../../bench/upstream/td1/vernier_callers.rb)). Self time, as a share of request time. A C
 function's time is explained by its Ruby callers. Owners: a Rails component, a gem, Ruby, or the app.
 
-**No Ruby-level frame reaches 4% of request time in any app.** The CPU is spread over hundreds of frames in Active
+**No Ruby-level frame has 4% self time in these profiles in any app.** The CPU is spread over hundreds of frames in Active
 Record, Action View, Active Support and the apps' serializers. What reaches 1% is listed in full.
 
 ### Lobsters (96% running, 3.5% off CPU)
@@ -227,7 +243,8 @@ active_model_serializers 3.6%, Active Model 2.8%, Active Support 2.7%, logster 1
 perf (cpu-clock at 1,999 Hz; the orb has no hardware counters) on the same single-threaded setup. The Ruby build has
 no frame pointers, so these are flat symbols without callers.
 
-Groups from [perf_groups.rb](../../bench/upstream/td1/perf_groups.rb), as shares of process CPU:
+Groups from [perf_groups.rb](../../bench/upstream/td1/perf_groups.rb), as shares of process CPU (it reads `perf.data`, or
+replays the archive's `perf-dso.txt` and `perf-sym.txt`, which give the same table):
 
 | | Lobsters | Mastodon | Discourse |
 | --- | ---: | ---: | ---: |
@@ -235,7 +252,7 @@ Groups from [perf_groups.rb](../../bench/upstream/td1/perf_groups.rb), as shares
 | ZJIT-compiled code | 18.5% | 13.2% | 14.6% |
 | libc | 8.7% | 8.2% | 7.2% |
 | kernel | 3.8% | 5.2% | 15.9% |
-| database client (sqlite3_native; libpq and pg_ext) | 4.6% | 0.7% | 2.2% |
+| database client (sqlite3_native; libpq and pg_ext) | 4.6% | 0.8% | 2.1% |
 | sha2 (Rack::ETag) | 1.5% | 0.4% | under 0.1% |
 | mini_racer (V8) | 0 | 0 | 12.5% |
 | Interpreter loop (`vm_exec_core`, `ruby_debug_vm_exec`) | 2.2% | 11.8% | 1.9% |
@@ -254,15 +271,17 @@ plausibly from the forced V8 GC after each cook throwing away compiled regexps; 
 `find_table_entry_ind` 1.1%. Without call
 chains, whether the generic sends come from ZJIT-compiled code (sends ZJIT did not specialize) or from C is inferred,
 not shown. `__malloc_usable_size` (1.3% on both) is Ruby's malloc accounting on glibc. Mastodon's interpreter loop
-and frame materialization are ZJIT side exits from the http_accept_language singleton (see the Mastodon division
-above).
+and frame materialization are consistent with the ZJIT side exits from the http_accept_language singleton (see the
+Mastodon division above); without call chains that is not shown per sample.
 
 ## GVL, database and pool wait under Puma with 5 threads
 
 One Puma process with 5 threads, closed-loop clients without think time (3 and 6 clients), then 2 workers × 5
 threads at 6 clients. ZJIT. Server time is from the app call to the response; GVL wait is the time a request's
-thread was ready to run but waited for the GVL; database and Redis wait are their off-CPU time without the GVL wait
-that follows them.
+thread was ready to run but waited for the GVL; database wait is the database category's off-CPU time without the GVL
+wait that follows it; Redis is the Redis category's time without GVL wait, so it includes the client's CPU. Pool
+checkout is the time spent checking out a connection, not a measure of contention. These tables count every status;
+one signed-out search got a 429 in the Discourse two-worker run and in the Discourse intervention baseline.
 
 | App, clients | req/s | Server time | Thread CPU | GVL wait (p99) | DB wait | Redis | Pool checkout |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -290,18 +309,21 @@ file writes), cache 0.33 (zlib), log 0.16; Mastodon db 10.0, redis 5.9, log 0.35
 
 ### These runs are GVL-saturated, so most of the wait is queueing
 
-At 3 clients without think time, thread CPU × throughput is 98% of one GVL for Lobsters (10.9 ms × 90/s), 99% for
-Mastodon (55 ms × 18/s) and 89% for Discourse (15.8 ms × 56/s). A process cannot run more Ruby than one GVL allows,
+At 3 clients without think time, thread CPU × throughput, a proxy for GVL use, is 98% of one GVL for Lobsters
+(10.9 ms × 90/s), 99% for Mastodon (55 ms × 18/s) and 89% for Discourse (15.8 ms × 56/s). A process cannot run more Ruby than one GVL allows,
 so the throughput ceiling is 1 / thread CPU: 92, 18 and 63 requests per second, which the runs reach. In this state
 most GVL wait is a thread waiting its turn after any blocking call, not a lock held longer than needed: Mastodon's
-wait is filed after PG (67 ms of 101) and Redis (33 ms) because those are where its threads leave the GVL. A second
-worker adds throughput (Lobsters +46%, Mastodon +23%, Discourse +138%) because it adds a GVL. The two workers took
-unequal shares of the requests (1,207 and 2,811; 2,824 and 1,176), so a second worker gives less than it could; we
-did not check why (keep-alive connections staying with one worker is a guess).
+wait is filed after PG (67 ms of 101) and Redis (33 ms) because those are where its threads leave the GVL. Against one
+process at the same 6 clients, a second worker served Lobsters +46% and Mastodon +23% more requests per second, as
+a second GVL would. Discourse's +138% is descriptive only: its POST reply averaged 149.7 driver calls in the
+two-worker run against 255.7 in the one-worker run, so the runs did different work (see the interventions below).
+Two workers still leave 47–72% of server time as GVL wait. The two workers took unequal shares of the requests
+(Lobsters 1,201 and 2,799, Mastodon 2,824 and 1,176, setup requests excluded); we did not check why (keep-alive
+connections staying with one worker is a guess).
 
-Connection-pool checkout costs 0.04–0.4 ms per request in every run, under 0.3% of server time: with 5 threads and
-a pool of 5 no request waited for a connection. Database wait is 0.02 ms on Lobsters (SQLite in process), 4 ms on
-Mastodon (2.6%) and 6–7 ms on Discourse (8–15%).
+Connection-pool checkout costs 0.04–0.4 ms per request, under 0.3% of server time in the nine runs without think
+time and 0.35% (Lobsters) and 0.43% (Mastodon) at moderate load. Database wait is 0.02 ms on Lobsters (SQLite in
+process), 4 ms on Mastodon (2.6%) and 6–7 ms on Discourse (8–15%).
 
 ### Where threads give up the GVL
 
@@ -315,15 +337,16 @@ meanwhile ([gvl_holders.rb](../../bench/upstream/td1/gvl_holders.rb)). Shares ar
 | Discourse | 64% | PG get_result 43.1% (pg); redis-client read 10.0%; Redis#synchronize's Monitor 4.9% (redis); rack-mini-profiler's PG exec 4.9% |
 
 The holders while Mastodon threads wait are Active Record 32%, active_model_serializers 9%, Active Support 8% and
-Active Model 6%: ordinary request CPU. On Mastodon, `Setting.[]` reads go through `Rails.cache` (Redis) and cause
-13.7% of the stalled time; that is the app's design.
+Active Model 6%: ordinary request CPU. On Mastodon, `Setting.[]` reads go through `Rails.cache` (Redis) and are on
+the stack in 13.75% of all request samples and 17.24% of stalled ones; that is the app's design.
 
 ### Interventions: what removing a wait changes
 
 Each intervention ran once at 3 clients without think time (saturated), next to a fresh baseline: a 10 ms thread
 timeslice instead of Ruby's 100 ms (`RUBY_THREAD_TIMESLICE=10`), `Rails.cache` without compression, zlib patched to
-keep the GVL for inputs under 64 KB ([zlib-nogvl-min.patch](../../bench/upstream/td1/zlib-nogvl-min.patch), loaded via
-`RUBYLIB`, confirmed in each app's load path), and logging at `fatal`.
+keep the GVL for inputs under 64 KB ([zlib-nogvl-min.patch](../../bench/upstream/td1/zlib-nogvl-min.patch), put on
+the load path via `RUBYLIB`; the archive records that setting, not a check of the loaded extension, though the cache's
+GVL wait falling to 0.01 ms fits the patch being active), and logging at `fatal`.
 
 | App | Run | req/s | Client latency mean (p99) | Server time | Thread CPU | GVL wait (p99) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -345,30 +368,28 @@ keep the GVL for inputs under 64 KB ([zlib-nogvl-min.patch](../../bench/upstream
 
 In a saturated closed loop, mean client latency is fixed by clients ÷ throughput (3 / 90 per second = 33 ms on
 Lobsters), so an intervention that does not change throughput can only move time between queues and change the
-tail. On Lobsters both zlib changes remove the cache's GVL wait (6.1 → 0.6 and 0.01 ms per request) and cut p99
-client latency from 107.5 to 88–90 ms; throughput stays at 90 per second. The 10 ms timeslice trims Lobsters' p99
-the same way (88.8 ms) by preempting long CPU stretches sooner. Logging off changes neither throughput nor the tail.
-On Mastodon no intervention moves anything beyond run-to-run noise; its cache waits were under 0.5 ms to begin
-with.
+tail. On Lobsters both zlib changes remove most of the cache's GVL wait (6.1 → 0.6 and 0.01 ms per request), but
+total GVL wait falls only 2.5 ms (14.2 → 11.7), and p99 client latency is 88–90 ms against the baseline's 107.5;
+throughput stays at 90 per second. The 10 ms timeslice run also has a lower p99 (88.8 ms). These are single runs, so
+none of the p99 differences is established, and logging off showed no difference. On Mastodon no intervention moved
+anything beyond what one run can resolve; its cache waits were under 0.5 ms to begin with.
 
-Discourse's runs disagree with each other more than the interventions differ: thread CPU per request moved from 12.1
-to 17.1 ms between runs of the same route mix, and the 3-client gvl run of the same configuration gave 56.3 req/s
-against this baseline's 60.4. Two more pairs of baseline and 10 ms timeslice, interleaved, settle it: baseline 60.4,
-78.2 and 80.2 req/s, timeslice 74.5, 65.2 and 62.6. Throughput follows thread CPU per request (11.2 to 14.7 ms),
-which shifts between runs of the same route mix regardless of the timeslice; why it shifts was not found. **The
-timeslice changes nothing on Discourse**, and at moderate load on Mastodon it raised GVL wait from 16.4 to 23.9 ms
-(one run each). Discourse's other single-run interventions cannot be read against this run-to-run spread either.
+**Discourse's runs did different work, so its interventions are inconclusive.** All replies returned 200, but the
+POST reply averaged 247.5, 22.1 and 22.1 driver calls in the three baselines and 22.2, 245.0 and 245.3 in the three
+timeslice runs (245–258 in the division, moderate-load and one-worker GVL runs, 149.7 in the two-worker run). Throughput follows that:
+baselines 60.4, 78.2 and 80.2 req/s, timeslice runs 74.5, 65.2 and 62.6, with thread CPU per request between 11.2
+and 14.7 ms. Why some runs' replies skip most of their work is unknown (a Discourse rate limit or duplicate check is a
+guess). The timeslice result is inconclusive, as are Discourse's other single-run interventions, and the writes have
+to be checked before any Discourse write cost is ranked. At moderate load on Mastodon, one timeslice run had more
+GVL wait than one baseline (23.9 against 16.4 ms); one run each is no claim.
 
-### zlib's GVL release helps only a saturated process
+### zlib's GVL release: no established latency win or loss
 
-Zlib releases the GVL around every `inflate()` call. With five threads competing, giving it up sends the caller to the
-back of the queue: a 2 KB inflate that takes 0.014 ms alone took 0.72 ms of wall time with 2 busy threads and 3.1 ms
-with 5 ([zlib_small.rb](../../bench/upstream/td1/probes/zlib_small.rb)). Keeping the GVL for inputs under 64 KB keeps
-it at 0.014 ms. In saturated Lobsters this removes 6 ms of GVL wait per request and cuts p99 latency by 18 ms (table
-above).
+Zlib releases the GVL around every `inflate()` call, which for a small cache entry gives up the GVL for very little
+work. Keeping it for inputs under 64 KB lowered p99 in one saturated Lobsters pair (107.5 → 89.5 ms, table above).
 
-At moderate load it does the opposite. Lobsters, 5 threads, 3 clients with 50 ms think time, two runs each,
-interleaved:
+At moderate load the direction reverses for GVL wait. Lobsters, 5 threads, 3 clients with 50 ms think time, two runs
+each, interleaved:
 
 | Run | req/s | Client latency mean (p99) | GVL wait, total | under the cache | under the controller |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -377,37 +398,41 @@ interleaved:
 | baseline b | 45.2 | 16.2 (47.5) | 1.61 | 0.45 | 0.92 |
 | zlib keeps the GVL b | 43.7 | 18.4 (54.9) | 2.35 | 0.02 | 2.01 |
 
-The cache wait goes away, but wait under the controller (the page cache's file writes) grows by more, and the total
-grows in both pairs. A held 0.014 ms inflate cannot by itself add 0.5–0.8 ms of wait per request, so the cause is not
-shown; two pairs establish the direction, not the size. Either way, the release costs latency only when every thread
-is runnable, which a well-sized deployment avoids, and the patch does not help at realistic load. The ruby/zlib
-candidate is parked (queue item ZGV1).
+The cache wait goes away, but wait under the controller (the page cache's file writes) grows by more, and total GVL
+wait is higher in both pairs; why is not shown. Mean client latency rose by 0.45 and 2.20 ms, against baselines
+0.64 ms apart, and p99 moved in opposite directions. So: lower p99 in one saturated pair, more GVL wait in both
+moderate pairs, and no established latency win or loss. The probe micro-benchmark
+([zlib_small.rb](../../bench/upstream/td1/probes/zlib_small.rb)) has no kept output or A/A and is not cited. The
+ruby/zlib candidate is parked (queue item ZGV1).
 
 ## Ranked candidates
 
-Saving per request and share of request time, single-threaded ZJIT unless stated. "Measured" means an interleaved
-cohort on this orb; "estimate" means a profile share, unmeasured as a change.
+Ranked by share of the affected app's single-threaded ZJIT server time. "Measured" means an interleaved cohort on
+this orb. "Ceiling" means a profile share: an upper estimate of what removing that work could save, unmeasured as a
+change. Ceilings are not additive (MATR1 and LIAH1 overlap), and each per-call saving is unknown until a micro runs
+before anything is built.
 
 | Rank | Candidate | Owner | Saving per request | Share | Status |
 | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Stop defining `env.http_accept_language` per request (ZJIT side exits on every `Hash` call site) | http_accept_language gem; ZJIT | 13.5–15.8 ms | 24–28% of a ZJIT Mastodon request, measured; YJIT unchanged within noise | Owned: gem PR iain/http_accept_language#80 (open, opt-in flag, by another contributor); ZJIT's side acknowledged and declined for now (ruby/ruby#19658, #19669, closed). No queue item. |
-| 2 | Mastodon reads one column through `attributes['local']` and similar | Mastodon (app) | up to about 1.9 ms | 3.4% of Mastodon, estimate from a profile taken with the exits above, so likely smaller after rank 1 | MATR1, held: Mastodon's AI policy bars it |
-| 3 | Discourse runs a full V8 GC (`low_memory_notification`) after every post cook | Discourse (app default `mini_racer_single_threaded = true`) | about 0.9 ms | 4.0% of Discourse, estimate | Finding only: a configuration trade-off (memory against time), not an exact fix |
-| 4 | Logster builds a full backtrace for info lines its store drops in production | logster | about 0.33 ms | 1.4% of Discourse, estimate | LGS1, held, not built |
-| 5 | Lobsters' SQLite statements sent unprepared are parsed on every query | Active Record SQLite adapter, or the app's queries | up to about 0.34 ms | 3.4% of Lobsters, estimate | Lead: which queries run with `prepare: false` is not yet found |
-| 6 | active_model_serializers 0.10 singularizes and pluralizes the type on every `serializable_hash` (`Fieldset#fields_for`) | active_model_serializers | about 0.8 ms | 1.5% of Mastodon, estimate | Finding only: owned by open PRs rails-api/active_model_serializers#2370 and #2450; a memoization PR (#2474) was closed |
-| 7 | `Rack::ETag` SHA-256 over every response body | rack, Rails default middleware | about 0.16 ms | 1.6% of Lobsters, estimate | Finding only: removing it changes responses |
-| 8 | `LazyIndexedAttributeSet#to_hash` looks each index up twice | Rails (Active Model) | under 0.3 ms | 0.6% of Mastodon, estimate | LIAH1, parked below the bar |
-| 9 | zlib keeps the GVL for small inputs | ruby/zlib | none at moderate load | tail latency at saturation only | ZGV1, parked: worse at moderate load (measured) |
+| 1 | Stop defining `env.http_accept_language` per request (ZJIT side exits on the affected `Hash` sites) | http_accept_language gem; ZJIT | 13.5–15.8 ms | 24–28% of a ZJIT Mastodon request, measured (two pairs); YJIT one pair, no claim | Not ours: gem PR iain/http_accept_language#80 (open, opt-out, by another contributor); ZJIT team declined the approach (ruby/ruby#19658, #19669, #19617, closed unmerged). Recorded by F1. No queue item. |
+| 2 | Discourse runs a full V8 GC (`low_memory_notification`) after every post cook | Discourse (app default `mini_racer_single_threaded = true`) | about 0.9 ms, ceiling | 4.0% of Discourse | Finding only: a configuration trade-off (memory against time), not an exact fix |
+| 3 | Mastodon reads one column through `attributes['local']` and similar | Mastodon (app) | up to about 1.9 ms, ceiling | 3.4% of Mastodon, from a profile taken with the exits above, so likely smaller after rank 1 | MATR1, held: Mastodon's AI policy |
+| 4 | Lobsters' SQLite statements sent unprepared are parsed on every query | Active Record SQLite adapter, or the app's queries | up to about 0.34 ms, ceiling | 3.4% of Lobsters | Lead: which queries run with `prepare: false` is not yet found; Lobsters bars LLM contributions |
+| 5 | active_model_serializers 0.10 singularizes and pluralizes the type on every `serializable_hash` (`Fieldset#fields_for`) | active_model_serializers | up to about 0.94 ms, ceiling | 1.7% of Mastodon (`fields_for` inclusive) | Finding only: open PRs rails-api/active_model_serializers#2370 and #2450 address it for absent fieldsets; a memoization PR (#2474) was closed |
+| 6 | `Rack::ETag` SHA-256 over every response body | rack, Rails default middleware | about 0.16 ms, ceiling | 1.6% of Lobsters | Finding only: removing it changes responses |
+| 7 | Logster builds a full backtrace for info lines its store drops in production | logster | up to about 0.29–0.32 ms, ceiling | 1.26% of Discourse (`to_s` and `join` under INFO lines), about 1.36% with `caller_locations` | LGS1, held, not built |
+| 8 | `LazyIndexedAttributeSet#to_hash` looks each index up twice | Rails (Active Model) | up to about 0.34 ms, ceiling, overlapping MATR1 | 0.6% of Mastodon | LIAH1, parked below the bar |
+| 9 | zlib keeps the GVL for small inputs | ruby/zlib | none established | lower p99 in one saturated pair; more GVL wait in both moderate pairs | ZGV1, parked |
 
-Nothing else in the multi-threaded runs points at a lock held longer than needed. Pool checkout is under 0.3% in
-every run. Most GVL wait is queueing behind other threads' CPU, which only a second process removes. The Logger's
-Monitor and its GVL-releasing `IO#write` are visible stalls on Lobsters, but logging off changed neither throughput
-nor latency. Redis wait on Discourse sits behind `Redis#synchronize`, which serializes a shared connection by design.
+Nothing in the multi-threaded runs points at a lock held longer than needed. Pool checkout stays under 0.5% of
+server time in every run. Most GVL wait in the runs without think time is queueing behind other threads' CPU; a
+second worker adds throughput but still leaves 47–72% of server time as GVL wait. The Logger's Monitor and its
+GVL-releasing `IO#write` are visible stalls on Lobsters; logging off showed no difference in one run. Redis wait on
+Discourse sits behind `Redis#synchronize`, which serializes a shared connection by design.
 
 ## Data
 
 Raw runs (request records, Vernier profiles, perf reports, ZJIT stats and exit-trace summaries; tokens and API keys in
-the plans redacted, `perf.data` replaced by text reports):
+the plans redacted, `perf.data` replaced by the text reports that `perf_groups.rb` replays):
 [runs-2026-12-25-v4.1.0-149c31e378.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/46405d7c1eff89f3f18d107465b0fd329046f100/bench/upstream/td1/runs-2026-12-25-v4.1.0-149c31e378.tar.xz),
 row in [data.tsv](../../data.tsv). Harness and commands: [bench/upstream/td1](../../bench/upstream/td1/README.md).

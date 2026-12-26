@@ -4,7 +4,7 @@
 # frame pointers) into the rows of request-time-division.md, and lists every
 # symbol at or over 1% with its group.
 #
-#   ruby perf_groups.rb RUN_DIR...
+#   ruby perf_groups.rb RUN_DIR...   (perf.data, or the archive's perf-dso.txt and perf-sym.txt)
 GROUPS = {
   "vm_exec_core (interpreter loop)" => /\A(vm_exec_core|ruby_debug_vm_exec)\z/,
   "ZJIT frame materialization and exits" => /\A(zjit_frame_write_stack.*|zjit_materialize_frames|ZJIT: materialize_exit trampoline)\z/,
@@ -15,8 +15,18 @@ GROUPS = {
 }.freeze
 
 def rows(run, sort)
-  `perf report -i #{run}/perf.data --no-children -g none --sort #{sort} --stdio 2>/dev/null`.lines
-    .filter_map { |l| l =~ /\A\s+([\d.]+)%\s+(?:\[[.k]\]\s+)?(.+?)\s*\z/ && [$2, $1.to_f] }
+  if File.exist?("#{run}/perf.data")
+    return `perf report -i #{run}/perf.data --no-children -g none --sort #{sort} --stdio 2>/dev/null`.lines
+      .filter_map { |l| l =~ /\A\s+([\d.]+)%\s+(?:\[[.k]\]\s+)?(.+?)\s*\z/ && [$2, $1.to_f] }
+  end
+  # The archive keeps text reports instead: perf-dso.txt (--sort dso) and
+  # perf-sym.txt (--sort dso,sym), summed here by symbol.
+  sums = Hash.new(0.0)
+  File.foreach("#{run}/perf-#{sort}.txt") do |l|
+    next unless (m = l.match(/\A\s+([\d.]+)%\s+(.+?)\s*\z/))
+    sums[sort == "sym" ? m[2].sub(/\A.*?\[[.k]\]\s+/, "") : m[2]] += m[1].to_f
+  end
+  sums.sort_by { -_2 }
 end
 
 ARGV.each do |run|
