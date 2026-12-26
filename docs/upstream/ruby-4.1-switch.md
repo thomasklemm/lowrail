@@ -15,7 +15,7 @@ each Ruby gets its own labels and its own A/A.
 | Pin | Where | Now | Release day |
 | --- | --- | --- | --- |
 | 4.0.7 | `mise.toml`, `.agents/setup`, `rails-main-census`, `release-profile.yml` (the engine's 4.0.7 pins left main with it on 2026-12-21) | 4.0.7 | **stays** |
-| lowrail-profile support matrix | CI `profile` job: 3.3, 3.4, 4.0 × Rails 7.2.4, 8.0.5.2, 8.1.4.1; macOS 3.3 and 4.0; advisory `head` | 3.3–4.0 | **gains 4.1** × the three Rails versions; the macOS newest row moves from 4.0 to 4.1 (Linux keeps 4.0); `head` stays advisory and becomes 4.2.0dev; [README-profile](../../gem/README-profile.md) lists 4.1 once the rows are green |
+| lowrail-profile support matrix | CI `profile` job: 3.3, 3.4, 4.0 × Rails 7.2.4, 8.0.5.2, 8.1.4.1; macOS 3.3 and 4.0; advisory `head` | 3.3–4.0 | **gains 4.1** × Rails 7.2.4 and 8.1.4.1 (8.0.5.2 excluded for the Active Support quirks_mode failure); the macOS newest row moves from 4.0 to 4.1 (Linux keeps 4.0); `head` stays advisory and becomes 4.2.0dev; [README-profile](../../gem/README-profile.md) lists 4.1 once the rows are green |
 | lowrail-profile floor | `gem/lowrail-profile.gemspec` `>= 3.3` | 3.3 | stays |
 | Census and Rails PR evidence | `Census::RUBY_PIN` (`script/census`, also the default of `cpu-census` and `framework-probe`, which now takes `--ruby`), `script/corpus` `LOWRAIL_CORPUS_RUBY`, `.agents/setup` | **4.0.10** since this change (DECISIONS has named it since 2026-11-27; the tools still said 4.0.9). Rounds already running on 4.0.9 pass `--ruby 4.0.9` | **moved to 4.1.0** on 2026-12-25 (Thomas) after the release baseline: `RUBY_PIN`, `.agents/setup` and the DECISIONS line together, each installing the source build with YJIT and ZJIT through `script/install-ruby`. `LOWRAIL_CORPUS_RUBY` stays 4.0.10: `script/corpus` installs frozen 4.0 locks, which fail on 4.1.0 (blog and Campfire: nokogiri, sqlite3 and ffi binaries exclude 4.1, and Bundler may not re-resolve), while census gives 4.1.0 its own lock variant and passes its Ruby to `script/corpus`. Comparisons already running, apps that don't install on 4.1.0 ([census](census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)) and open bodies keep their Ruby |
 | Weekly boot check | `rails-main-boot`'s own default `RailsMainBoot::RUBY` (its schedule passes no `--ruby`) | 4.0.10 since 2026-12-21 (restarted series; 4.0.9 before) | **stays** on 4.0.10 (Thomas, 2026-12-21): it looks for Rails regressions and compares main against 8.1 on one Ruby, so a 4.1-only break fails both trees and is not reported as a Rails break. 4.1 gets its own census baseline instead |
@@ -68,9 +68,9 @@ uses it. Tarball sha256 `26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec
 mise's ruby-build had no 4.1.0 definition yet, so the source build used a hand-written definition with that tarball
 and sha, built with step 1's options: `ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM`, YJIT and ZJIT both on.
 
-**CI row pending.** Neither `ruby/setup-ruby` nor mise's precompiled builds list 4.1.0 yet, so
-[ci-4.1.patch](../../bench/upstream/ruby-4.1-switch/ci-4.1.patch) is not applied. Apply it once setup-ruby resolves
-`4.1`.
+**CI row applied 2026-12-26.** `ruby/setup-ruby` v1.351.0 (2026-12-25) resolves `4.1` to 4.1.0, so
+[ci-4.1.patch](../../bench/upstream/ruby-4.1-switch/ci-4.1.patch) is applied to `profile.yml`. [README-profile](../../gem/README-profile.md)
+lists 4.1 once the full matrix's 4.1 rows are green.
 
 **Census** (allocation counts, a1.medium; no wall time). Rails main `24b33779f4`, 4.1.0 against a 4.0.10 control,
 each with its own A/A (all medians 0, no SQL changes). Objects per request,

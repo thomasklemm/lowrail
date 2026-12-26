@@ -57,16 +57,18 @@ jobs:
         # A push or pull request runs the oldest and newest Ruby and Rails, one in between and macOS; the full
         # matrix (every Ruby x Rails, both macOS ends, Ruby head) runs weekly, on demand and before every release.
         # NEWOBJ is an internal event: a future Ruby may change when it fires, so head stays in the full matrix.
+        # No Ruby 4.1 x Rails 8.0.5.2: its Active Support passes quirks_mode, which Ruby 4.1's json rejects.
         include: >-
           ${{ fromJSON((github.event_name == 'schedule' || inputs.full) && '[
           {"os":"ubuntu-24.04","ruby":"3.3","rails":"7.2.4"},{"os":"ubuntu-24.04","ruby":"3.3","rails":"8.0.5.2"},
           {"os":"ubuntu-24.04","ruby":"3.3","rails":"8.1.4.1"},{"os":"ubuntu-24.04","ruby":"3.4","rails":"7.2.4"},
           {"os":"ubuntu-24.04","ruby":"3.4","rails":"8.0.5.2"},{"os":"ubuntu-24.04","ruby":"3.4","rails":"8.1.4.1"},
           {"os":"ubuntu-24.04","ruby":"4.0","rails":"7.2.4"},{"os":"ubuntu-24.04","ruby":"4.0","rails":"8.0.5.2"},
-          {"os":"ubuntu-24.04","ruby":"4.0","rails":"8.1.4.1"},{"os":"macos-latest","ruby":"3.3","rails":"7.2.4"},
-          {"os":"macos-latest","ruby":"4.0","rails":"8.1.4.1"},{"os":"ubuntu-24.04","ruby":"head","rails":"8.1.4.1"}]' || '[
+          {"os":"ubuntu-24.04","ruby":"4.0","rails":"8.1.4.1"},{"os":"ubuntu-24.04","ruby":"4.1","rails":"7.2.4"},
+          {"os":"ubuntu-24.04","ruby":"4.1","rails":"8.1.4.1"},{"os":"macos-latest","ruby":"3.3","rails":"7.2.4"},
+          {"os":"macos-latest","ruby":"4.1","rails":"8.1.4.1"},{"os":"ubuntu-24.04","ruby":"head","rails":"8.1.4.1"}]' || '[
           {"os":"ubuntu-24.04","ruby":"3.3","rails":"7.2.4"},{"os":"ubuntu-24.04","ruby":"3.4","rails":"8.0.5.2"},
-          {"os":"ubuntu-24.04","ruby":"4.0","rails":"8.1.4.1"},{"os":"macos-latest","ruby":"4.0","rails":"8.1.4.1"}]') }}
+          {"os":"ubuntu-24.04","ruby":"4.1","rails":"8.1.4.1"},{"os":"macos-latest","ruby":"4.1","rails":"8.1.4.1"}]') }}
     name: profile (${{ matrix.os }}, Ruby ${{ matrix.ruby }}, Rails ${{ matrix.rails }})
     env:
       LOWRAIL_RAILS: ${{ matrix.rails }}
