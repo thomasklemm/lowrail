@@ -8,7 +8,7 @@ require "digest"
 app = ARGV.fetch(0)
 stack = Rails.application.middleware.map(&:name)
 puts "middleware present: #{stack.include?("HttpAcceptLanguage::Middleware")}"
-paths = { "mastodon" => %w[/about /explore /auth/sign_in /api/v2/instance], "loomio" => %w[/ /dashboard /explore /help] }.fetch(app)
+paths = { "mastodon" => %w[/about /explore /auth/sign_in /api/v2/instance], "loomio" => %w[/ /dashboard /g/WA8QCpo0 /d/YR418cL3 /p/U8gSiYKp] }.fetch(app)
 langs = [nil, "de", "fr-CH, fr;q=0.9, en;q=0.8", "ja", "pt-BR,pt;q=0.9", "xx", "*"]
 scrub = ->(b) { b.gsub(/content="[^"]+" name="style-nonce"/, "STYLE_NONCE").gsub(/(csrf-token" content=|nonce=|authenticity_token" value=|"csrf_token":|data-csrf)["']?[^"'\s>]+/, '\1X').gsub(/\b[0-9a-f]{32,}\b/, "H").gsub(/\d{10,}/, "N") }
 paths.product(langs).each_with_index do |(path, lang), n|
@@ -22,5 +22,5 @@ paths.product(langs).each_with_index do |(path, lang), n|
   if (dump = ENV["ZSC_DUMP"])
     File.write(File.join(dump, "#{path.tr("/", "_")}-#{langs.index(lang)}.html"), scrub.(text))
   end
-  puts [path, lang.inspect, status, headers["content-language"], text[/<html[^>]*lang="([^"]+)"/, 1], Digest::SHA256.hexdigest(scrub.(text))[0, 12]].join(" | ")
+  puts [path, lang.inspect, status, headers["location"].to_s, headers["content-language"], text[/<html[^>]*lang="([^"]+)"/, 1], Digest::SHA256.hexdigest(scrub.(text))[0, 12]].join(" | ")
 end

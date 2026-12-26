@@ -1536,15 +1536,16 @@ None.
 
 - **ZSC1, one Hash singleton class per request under ZJIT (2026-12-26): prototype kept as a patch, nothing
   drafted upstream.** ZJIT re-speculates after each per-request singleton class because `has_singleton_class_of`
-  forgets a class once a fresh ISEQ adds a patch point, and the version limit then leaves final versions exiting on
-  every call (Mastodon master: 152M exits, 98.8% of them singleton exits). A three-step patch on master `9f677d0cb5`
-  (sticky seen-set, class-pointer guard instead of a dynamic send, one extra version) recovers 91% of the removable
-  cost in Mastodon (56.2 → 41.2 ms against 39.7 ms with no singleton class, four rounds), matches the interpreter on
-  the correctness suite and is not slower on mixed-instance receivers. The app-side line
-  `config.middleware.delete HttpAcceptLanguage::Middleware` keeps responses identical in Mastodon and Loomio and cuts
-  Loomio's ZJIT server time 23% on 4.1.0. Held for Thomas: the ZJIT design belongs with Shopify/ruby#1120 (open,
-  unassigned); Loomio wants an issue first; Mastodon's AI policy bars us, facts only. No other per-request `Hash`,
-  `Array` or `String` singleton in the four apps. [Record](zjit-singleton-class.md).
+  forgets a class once a fresh ISEQ adds a patch point, and ISEQs at the version limit then exit at each traversal of
+  the patched site (Mastodon master: 152M exits, 98.8% of them singleton exits; inferred from counters and two
+  repros). A three-step patch on master `9f677d0cb5` (sticky seen-set, class-pointer guard instead of a dynamic send,
+  one extra version) closes 91% of the gap that deleting the middleware closes in Mastodon (56.2 → 41.2 ms against
+  39.7 ms, four rounds) and matches the interpreter on a 16-case suite in 30 configurations; an exiting guard in a
+  final version is an open, unmeasured risk. The app-side line `config.middleware.delete HttpAcceptLanguage::Middleware`
+  gave the same signed-out responses in the fields checked in Mastodon and Loomio and cut Loomio's ZJIT server time
+  23% on 4.1.0. Held for Thomas: the ZJIT design fits Shopify/ruby#1120 (open, unclaimed); Loomio wants an issue
+  first; Mastodon's AI policy bars us, facts only. No other per-request `Hash`, `Array` or `String` singleton source on
+  the routes traced in four apps. [Record](zjit-singleton-class.md).
 - **TD1, request time division on Ruby 4.1.0 (2026-12-26): four items, none built.** LGS1 (logster builds backtraces for
   info lines its store drops, up to about 1.3% of a Discourse request, ceiling), MATR1 (Mastodon reads single columns
   through `attributes`, up to about 3.4% of a ZJIT request, ceiling; held for Mastodon's AI policy), LIAH1 (Active

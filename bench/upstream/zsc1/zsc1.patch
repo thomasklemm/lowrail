@@ -69,7 +69,7 @@ index 8a5fe37c9e..223afc5096 100644
                  }
              }
 diff --git a/zjit/src/hir.rs b/zjit/src/hir.rs
-index ab1c89ee14..0cc7f5bc66 100644
+index ab1c89ee14..829162f6d8 100644
 --- a/zjit/src/hir.rs
 +++ b/zjit/src/hir.rs
 @@ -6,7 +6,7 @@
@@ -145,15 +145,13 @@ index ab1c89ee14..0cc7f5bc66 100644
      pub fn assume_bop_not_redefined(&mut self, block: BlockId, klass: RedefinitionFlag, bop: ruby_basic_operators, state: InsnId) -> bool {
          if !unsafe { rb_BASIC_OP_UNREDEFINED_P(bop, klass) } {
              return false;
-@@ -5545,10 +5557,8 @@ impl Function {
-                 failure.reason
+@@ -5546,9 +5558,7 @@ impl Function {
              })?;
  
--        // Check singleton class assumption first, before emitting other patchpoints
+         // Check singleton class assumption first, before emitting other patchpoints
 -        if !self.assume_no_singleton_classes(block, klass, state) {
 -            return Err(SingletonClassSeen);
 -        }
-+        // Check singleton class assumption first, before emitting other patchpoints; else check the class pointer
 +        let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
  
          if let Some(caller_splat) = caller_splat {
@@ -167,15 +165,13 @@ index ab1c89ee14..0cc7f5bc66 100644
  
          if let Some(block_arg) = block_specval_arg {
              let (join_block, specval) = self.emit_block_specval(block, block_arg, state);
-@@ -5602,13 +5612,11 @@ impl Function {
-             // TODO(alan): Turn this into a ractor belonging guard to work better in multi ractor mode.
+@@ -5603,12 +5613,10 @@ impl Function {
              return Err(SingleRactorModeRequired);
          }
--        // Check singleton class assumption first, before emitting other patchpoints
+         // Check singleton class assumption first, before emitting other patchpoints
 -        if !self.assume_no_singleton_classes(block, klass, state) {
 -            return Err(SingletonClassSeen);
 -        }
-+        // Check singleton class assumption first, before emitting other patchpoints; else check the class pointer
 +        let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
          self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
  
@@ -184,15 +180,13 @@ index ab1c89ee14..0cc7f5bc66 100644
  
          let SendDirectArgs { state: send_state, args: send_args, jit_entry_idx } =
              self.emit_send_direct_args(block, call, &send.args, state, state);
-@@ -5689,15 +5697,13 @@ impl Function {
-     /// Specialize a Send to an `attr_reader` method into an ivar read.
+@@ -5690,14 +5698,12 @@ impl Function {
      fn type_specialize_ivar(&mut self, block: BlockId, send: SendSpecialization) -> Result<(BlockId, InsnId), SendFallbackReason> {
          let SendSpecialization { mid, state, klass, lookup_cme, cme, .. } = send;
--        // Check singleton class assumption first, before emitting other patchpoints
+         // Check singleton class assumption first, before emitting other patchpoints
 -        if !self.assume_no_singleton_classes(block, klass, state) {
 -            return Err(SingletonClassSeen);
 -        }
-+        // Check singleton class assumption first, before emitting other patchpoints; else check the class pointer
 +        let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
  
          self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
@@ -203,15 +197,13 @@ index ab1c89ee14..0cc7f5bc66 100644
          // With several profiled shapes, or when we can't side-exit on a shape guard, branch on
          // the shapes we can load the ivar from and read it generically for any other shape.
          let mut arms = vec![];
-@@ -5740,13 +5746,11 @@ impl Function {
-             self.count_complex_call_features(block, insn_id, flags, state);
+@@ -5741,12 +5747,10 @@ impl Function {
              return Err(ComplexArgPass);
          }
--        // Check singleton class assumption first, before emitting other patchpoints
+         // Check singleton class assumption first, before emitting other patchpoints
 -        if !self.assume_no_singleton_classes(block, klass, state) {
 -            return Err(SingletonClassSeen);
 -        }
-+        // Check singleton class assumption first, before emitting other patchpoints; else check the class pointer
 +        let guard_singleton = !self.assume_no_singleton_classes(block, klass, state);
          self.push_insn(block, Insn::PatchPoint { invariant: Invariant::MethodRedefined { klass, method: mid, cme: lookup_cme }, state });
          let id = unsafe { get_cme_def_body_attr_id(cme) };
@@ -351,7 +343,7 @@ index b3f1beab7b..653c068b92 100644
      }
  
 diff --git a/zjit/src/invariants.rs b/zjit/src/invariants.rs
-index f8570ad790..724ee103ab 100644
+index f8570ad790..80784bce52 100644
 --- a/zjit/src/invariants.rs
 +++ b/zjit/src/invariants.rs
 @@ -40,11 +40,23 @@ macro_rules! compile_patch_points {
@@ -419,14 +411,39 @@ index f8570ad790..724ee103ab 100644
  }
  
  #[unsafe(no_mangle)]
-@@ -826,6 +843,7 @@ pub extern "C" fn rb_zjit_invalidate_no_singleton_class(klass: VALUE) {
+@@ -816,8 +833,8 @@ pub extern "C" fn rb_zjit_invalidate_no_singleton_class(klass: VALUE) {
+         return;
+     }
+ 
+-    // Once a class's patch points are invalidated, its entry stays behind empty for
+-    // has_singleton_class_of(), so later singleton classes of it need no barrier.
++    // Once a class's patch points are invalidated, its entry stays behind empty,
++    // so later singleton classes of it need no barrier.
+     with_vm_lock_lazy_barrier(src_loc!(), |lock| {
+         let needs_barrier = ZJITState::get_invariants().no_singleton_class_patch_points.get(&klass)
+             .map_or(true, |patch_points| !patch_points.is_empty());
+@@ -826,10 +843,10 @@ pub extern "C" fn rb_zjit_invalidate_no_singleton_class(klass: VALUE) {
          }
          lock.barrier();
          let invariants = ZJITState::get_invariants();
 +        invariants.singleton_class_seen.insert(klass);
          match invariants.no_singleton_class_patch_points.get_mut(&klass) {
              Some(patch_points) => {
-                 // Invalidate existing patch points and let has_singleton_class_of()
+-                // Invalidate existing patch points and let has_singleton_class_of()
+-                // return true when they are compiled again
++                // Invalidate existing patch points
+                 let patch_points = mem::take(patch_points);
+                 unsafe { rb_jit_class_set_singleton_class_tracked(klass, false) };
+                 if !patch_points.is_empty() {
+@@ -840,7 +857,7 @@ pub extern "C" fn rb_zjit_invalidate_no_singleton_class(klass: VALUE) {
+                 }
+             }
+             None => {
+-                // Let has_singleton_class_of() return true for this class
++                // Keep an empty entry so later singleton classes need no barrier
+                 invariants.no_singleton_class_patch_points.insert(klass, HashSet::new());
+                 unsafe { rb_jit_class_set_singleton_class_tracked(klass, false) };
+             }
 diff --git a/zjit/src/payload.rs b/zjit/src/payload.rs
 index 466eaf3565..78cdb1b70a 100644
 --- a/zjit/src/payload.rs

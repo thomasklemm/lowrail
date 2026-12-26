@@ -25,6 +25,9 @@ module OverrideRead
 end
 module Later; end
 
+# Compile the readers on plain receivers first, so the first singleton classes below invalidate compiled code
+300.times { |i| read({ a: i }); fetch({ a: i }); size_of([i]); keyq({ a: i }); upcase(+"w"); first_of([i]); twice({ a: i }) }
+
 ROUNDS.times do |i|
   plain = { a: i }
   record "plain read", [read(plain), fetch(plain), size_of(plain), keyq(plain)]
@@ -119,6 +122,33 @@ end
   def x.unrelated = nil
   300.times { literal_read(noop) }
   record "known type, singleton made by a callee", [literal_read(noop), literal_read(shadowing), literal_read(noop)]
+end
+
+# Other specializations: attr_reader, attr_writer, a Struct member and Proc#call, warmed on plain receivers,
+# then given receivers whose singleton classes shadow the method
+class Box
+  attr_accessor :v
+  def initialize(v) = @v = v
+end
+Pt = Struct.new(:x)
+def box_read(b) = b.v
+def box_write(b, v) = (b.v = v; b.instance_variable_get(:@v))
+def pt_read(pt) = pt.x
+def pr_call(pr) = pr.call
+3.times do |phase|
+  300.times { |i| box_read(Box.new(i)); box_write(Box.new(i), i); pt_read(Pt.new(i)); pr_call(proc { i }) }
+  b = Box.new(1)
+  def b.v = :box_singleton
+  w = Box.new(1)
+  def w.v=(x)
+    @v = :"written_#{x}"
+  end
+  pt = Pt.new(1)
+  def pt.x = :pt_singleton
+  pr = proc { :proc_plain }
+  def pr.call = :proc_singleton
+  record "attr/struct/proc", [box_read(Box.new(phase)), box_read(b), box_write(w, phase), box_write(Box.new(0), phase),
+    pt_read(Pt.new(phase)), pt_read(pt), pr_call(proc { phase }), pr_call(pr)]
 end
 
 # Refinements: a refined Hash#[] is used only where the refinement is active
