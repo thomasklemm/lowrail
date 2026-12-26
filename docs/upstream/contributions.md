@@ -1534,6 +1534,7 @@ None.
 
 ## Held
 
+- **HOL1, `has_one` with an offset under `limits_per_record` (2026-12-26): built, held for Thomas, not pushed.** With the unreleased option on, `eager_load` of a `has_one` whose scope has only an `offset` joins several rows per owner: paginated owners come back wrong and each owner gets an arbitrary record. One-condition fix plus a regression test on local branch `thomasklemm/has-one-offset-limits-per-record` @ `e20e8e056c`. Found by the 8.2 association differential, which found no accidental 8.1 → main regression. [Record](rails-82-associations.md), [queue item](../../bench/upstream/pr-queue/items/HOL1.md).
 - **ZSC1, one Hash singleton class per request under ZJIT (2026-12-26): prototype kept as a patch, nothing
   drafted upstream.** ZJIT re-speculates after each per-request singleton class because `has_singleton_class_of`
   forgets a class once a fresh ISEQ adds a patch point, and ISEQs at the version limit then exit at each traversal of

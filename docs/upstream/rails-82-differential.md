@@ -1,6 +1,6 @@
 # Rails 8.2 differential: 8-1-stable vs main on generated inputs (2026-11-04)
 
-Rails main ships as 8.2 soon. This round runs the same generated inputs through 8-1-stable and main and diffs every
+Rails main ships as 8.2 soon. Associations against real databases: [rails-82-associations](rails-82-associations.md) (2026-12-26). This round runs the same generated inputs through 8-1-stable and main and diffs every
 output and exception, to find behaviour changes nobody meant to make before they reach users.
 
 **Result.** About 450,000 cases per side; 26 functions differ. Every difference traces to a commit. Two are
