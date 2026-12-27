@@ -1,0 +1,79 @@
+From b4cb008fbcf594af619e4006a4ba09d1509371e7 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Sun, 27 Dec 2026 22:00:24 +0000
+Subject: [PATCH] Read one row for each owner of a `has_one :through` with an
+ offset per record
+
+With `limits_per_record`, a `has_one :through` whose scope has an `offset`
+and no `limit` joins every record past the offset, so eager loading gets
+several rows for an owner:
+
+```ruby
+class Author < ActiveRecord::Base
+  has_one :first_post, -> { order(:id) }, class_name: "Post", limits_per_record: true
+  has_one :second_comment, -> { order(:id).offset(1) }, through: :first_post,
+    source: :comments, limits_per_record: true
+end
+
+# Author 1's first post has three comments.
+Author.order(:id).eager_load(:second_comment).pluck(:id) # => [1, 1, 2, 3]
+```
+
+The owners' `LIMIT` then counts those rows instead of owners, and an owner
+can get the wrong record.
+
+The subquery adds a `LIMIT` of one only where the association reads one
+record by a key of its own, which leaves `has_one :through` out. A
+`has_one` reads one record either way.
+---
+ .../join_dependency/join_association.rb             |  2 +-
+ .../associations/association_scope_limit_test.rb    | 13 +++++++++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/activerecord/lib/active_record/associations/join_dependency/join_association.rb b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+index d7227b9b38..4da67984f0 100644
+--- a/activerecord/lib/active_record/associations/join_dependency/join_association.rb
++++ b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+@@ -76,7 +76,7 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+ 
+             # A `has_one` reads one of the records its scope orders, which the
+             # subquery picks with a `LIMIT` of its own, an `offset` and all.
+-            scope.limit!(1) if partition && !scope.limit_value && reflection.reads_one_record?
++            scope.limit!(1) if partition && !scope.limit_value && reflection.has_one?
+ 
+             # A link of the chain reads one record of its owner's, which the
+             # join cannot say: a query of its own matches the one it reads.
+diff --git a/activerecord/test/cases/associations/association_scope_limit_test.rb b/activerecord/test/cases/associations/association_scope_limit_test.rb
+index d2170eb015..db934ae1e1 100644
+--- a/activerecord/test/cases/associations/association_scope_limit_test.rb
++++ b/activerecord/test/cases/associations/association_scope_limit_test.rb
+@@ -1336,6 +1336,8 @@ class SingularAuthor < ActiveRecord::Base
+       limits_per_record: true
+     has_one :latest_comment, -> { order(id: :desc).limit(1) }, through: :first_post,
+       source: :comments, limits_per_record: true
++    has_one :second_comment, -> { order(:id).offset(1) }, through: :first_post,
++      source: :comments, limits_per_record: true
+     has_many :first_post_comments, through: :first_post, source: :comments
+     belongs_to :ordered_address, -> { order(:id) }, class_name: "AuthorAddress",
+       foreign_key: :author_address_id
+@@ -1486,6 +1488,17 @@ def test_a_limit_through_a_record_in_between_stops_at_it
+           strategy.inspect
+       end
+     end
++
++    def test_eager_load_with_an_offset_through_a_record_in_between_reads_one_row_for_each_owner
++      posts(:welcome).comments.create!(body: "Third")
++      authors = SingularAuthor.order(:id)
++      assert_equal authors.ids, authors.eager_load(:second_comment).pluck(:id)
++
++      expected = authors.map { |author| [author.id, author.second_comment&.id] }
++      assert_predicate expected.filter_map(&:last), :any?
++      loaded = authors.eager_load(:second_comment).map { |author| [author.id, author.second_comment&.id] }
++      assert_equal expected, loaded
++    end
+   end
+ 
+   private
+-- 
+2.55.0
+
