@@ -273,6 +273,11 @@ module RubyDifferential
     if app == "sure" && !File.read(gf).include?("minitest-mock")
       File.write(gf, File.read(gf) + %(gem "minitest-mock", group: :test # rdiff: Minitest 6 split out Minitest::Mock\n))
     end
+    # flatware-rspec declares ruby < 4.1 in every release; the suite runs plain rspec and never loads it
+    # (frontier-master/mastodon.sh drops it from census setups).
+    if app == "mastodon" && File.read(gf).match?(/^ *gem 'flatware-rspec'/)
+      File.write(gf, File.read(gf).gsub(/^ *gem 'flatware-rspec'.*\n/, ""))
+    end
     # Rails main's actionmailer no longer depends on activejob, which Discourse's mailers still load and its
     # Gemfile does not list (it names Rails components one by one).
     if app == "discourse" && !File.read(gf).include?(%(gem "activejob"))
