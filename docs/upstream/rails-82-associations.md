@@ -141,11 +141,14 @@ was never pushed. Main's fix leaves out `has_one :through`, since `reads_one_rec
     it too with nothing newly wrong in the probe and the scope tests green on SQLite and PostgreSQL; it is left for
     Thomas to decide, since it goes beyond the one line.
   * **An ordered `has_one :through` without an offset** (`-> { order(id: :desc) }, through: :first_post`) is wrong
-    under `eager_load`, unpaginated on SQLite and MariaDB and paginated on all three; nested through too. It is never
-    partitioned: `applied_limits` gives a through association a limit only when its scope has a `limit` or `offset`,
-    and `picks_one_record?` takes `reads_one_record?`. Letting both take `has_one?` fixed it but made an offset on
-    the through link raise `NoMethodError` on SQLite, so the fix is larger and goes against the exclusion main
-    built.
+    under `eager_load` on main `e74ea732ce`; nested through too. It is never split per owner. That is **HOL2**,
+    `held`, with no head ready to open. Splitting it per owner (`b495e4bec6`, stacked on HOL1) fixed the probe shapes
+    but hid the link table inside the subquery, so eager loading the link beside it or filtering on the link's table
+    raised `StatementInvalid` on all three databases where main runs. Astra's narrower alternative matches the key of
+    the first record in that order with a correlated `LIMIT 1`, for an ordered `has_one` through one link to a
+    collection. It needs no HOL1, keeps those queries working and fixes most ordered shapes in the probes, but not
+    nested through. It is a new code path, so adopting it waits on a decision
+    ([queue item](../../bench/upstream/pr-queue/items/HOL2.md)).
   * An offset on the through link returns wrong rows under `eager_load`; offsets on both links raise
     `NoMethodError` (`undefined method 'right' for nil`) on the window adapters.
   * `preload` differs from lazy loading for a nested through with an offset, a source that is itself a through,
@@ -192,3 +195,5 @@ plain probe, joins checks, and test and suite logs on head and base.
 [`runs-2026-12-29-hol1-v4.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/d29144cfd9e34d8651f9f032b924f25a15bdcd99/bench/upstream/rails_82_assoc/runs-2026-12-29-hol1-v4.tar.xz)
 (10 KB): the rebuilt HOL1 head `987d2e2434` patch, the 26-shape through probe on main `e74ea732ce` and head, the
 unadopted source variant, and test and suite logs on head and base.
+[`runs-2026-12-29-hol2.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/679a67200ac19b5ddad9b8c17a5344a818f90d74/bench/upstream/rails_82_assoc/runs-2026-12-29-hol2.tar.xz)
+(10 KB): HOL2's rejected head `b495e4bec6` and Astra's alternative, with probes, edge cases and test and suite logs.

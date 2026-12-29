@@ -72,6 +72,7 @@ class Author < ActiveRecord::Base
   has_one :t_source_off, through: :first_post, source: :comments_after_first
   # belongs_to source
   has_one :t_bt_city, through: :address, source: :city
+  has_one :t_bt_city_ordered, -> { order(id: :desc) }, through: :address, source: :city
   has_one :t_bt_city_off, -> { offset(1) }, through: :address, source: :city
   has_one :t_bt_city_link_off, through: :second_address, source: :city
   has_one :t_bt_source_off, through: :address, source: :city_after_first
@@ -86,6 +87,8 @@ class Author < ActiveRecord::Base
   has_one :t_source_has_one_off, through: :first_post, source: :second_comment
   # source_type
   has_one :t_source_type, through: :first_tagging, source: :item, source_type: "Post"
+  has_one :t_source_type_ordered, -> { order(id: :desc) }, through: :first_tagging, source: :item, source_type: "Post"
+  has_one :t_link_off_desc, -> { order(id: :desc) }, through: :second_post, source: :comments
   has_one :t_source_type_off, -> { order(:id).offset(1) }, through: :first_tagging, source: :item, source_type: "Post"
 end
 
