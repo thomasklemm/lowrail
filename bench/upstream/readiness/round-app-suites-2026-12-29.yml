@@ -180,7 +180,9 @@ suites:
       createdb discourse_test && bin/rake db:migrate && $READINESS_MANIFEST_DIR/round-app-suites/discourse-seeded.sh && bin/rake parallel:clone &&
       bin/turbo_rspec --seed $SEED --format progress
     single: "bin/rspec {id}"
-  discourse-shimmed: # DS1, the chat plugin's two-column foreign_key
+  # DS1, and three uses of private methods that fail every logged-in request: predicate_builder.build_bind_attribute
+  # (4f1ff11da), reflection.join_primary_key (4af9822fa) and an override of Parameters#permitted_scalar_filter (25f623d9b)
+  discourse-shimmed:
     <<: *discourse
     share_base: discourse
     shims:
@@ -189,6 +191,7 @@ suites:
       - { tree: cand, run: "sed -i 's/foreign_key: %i\\[chatable_id chatable_type\\],/as: :chatable,/' plugins/chat/lib/chat/category_extension.rb" }
       # Action Mailer no longer loads Active Job (1897e3587), and with it rspec-rails' have_enqueued_mail and this file
       - { tree: cand, run: "sed -i 's#^require .rspec/mocks/syntax.#&\\nrequire \"rspec/mocks/argument_matchers\"#' spec/support/mocks.rb" }
+      - { tree: cand, patch: round-app-suites/discourse-main-shims.patch }
 
   # Community edition, as Chatwoot's CI. It is on Rails 8.0 and Ruby 3.4; uncap-gem.sh lifts the Ruby caps of three
   # gems so it runs on 4.0.10 (commonmarker 0.23 doesn't compile on 4.1).

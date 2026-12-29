@@ -30,3 +30,13 @@ more times on each Rails version: only the two timestamp failures on main, none 
 Astra (T-01a2c399-ecb3-74d9-8889-e95fc2e593f6) approved 2c4cf7a. It ran the job's callbacks with payloads written by
 either Rails version on both versions, with `poll_delivery` absent, true and false: 9 of 9 work with the fix, and 9 of 9 fail
 on main without it.
+
+be7f9aee02 adds a test to `test/jobs/notify_web_hook_job_test.rb`: the job is built with a plain Hash, which carries no flag
+on either Rails version. No real caller does that on 8.1, so nothing closer to one fails there. The file on Ruby 4.1.0:
+
+| | 8-1-stable | Rails main |
+| --- | --- | --- |
+| before the fix | 1 error, the new test | 7 errors, all tests |
+| after | 0 | 0 |
+
+RuboCop with the versions of the app's lockfile has no offenses in the job and the test.

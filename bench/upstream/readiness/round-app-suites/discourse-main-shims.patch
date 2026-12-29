@@ -1,0 +1,62 @@
+diff --git a/app/models/user_auth_token.rb b/app/models/user_auth_token.rb
+index 0d8a3f3d23..59d3618eb3 100644
+--- a/app/models/user_auth_token.rb
++++ b/app/models/user_auth_token.rb
+@@ -15,7 +15,7 @@ class UserAuthToken < ActiveRecord::Base
+         ->(cutoff = SiteSetting.maximum_session_age.hours.ago) do
+           where(
+             arel_table[:rotated_at].gt(
+-              predicate_builder.build_bind_attribute("rotated_at", cutoff),
++              predicate_builder.build_bind_attribute(arel_table[:rotated_at], cutoff),
+             ),
+           )
+         end
+diff --git a/lib/freedom_patches/action_controller_parameters_disable_multiparameter.rb b/lib/freedom_patches/action_controller_parameters_disable_multiparameter.rb
+index f79fe7e27b..0d40052733 100644
+--- a/lib/freedom_patches/action_controller_parameters_disable_multiparameter.rb
++++ b/lib/freedom_patches/action_controller_parameters_disable_multiparameter.rb
+@@ -14,7 +14,7 @@
+ module DisableMultiparameterParameters
+   private
+ 
+-  def permitted_scalar_filter(params, permitted_key)
++  def permitted_scalar_filter(params, permitted_key, *)
+     permitted_key = permitted_key.to_s
+ 
+     if has_key?(permitted_key) && permitted_scalar?(self[permitted_key])
+diff --git a/lib/join_loader.rb b/lib/join_loader.rb
+index 65b282bd2f..56e1189972 100644
+--- a/lib/join_loader.rb
++++ b/lib/join_loader.rb
+@@ -277,9 +277,9 @@ class JoinLoader
+       reflection = validate_reflection!(parent_klass, assoc_name)
+       target_klass = reflection.klass
+       # An outer LIMIT would bound duplicate rows, but costs more planning time than the joins save.
+-      if !unique_key?(connection, target_klass, reflection.join_primary_key)
++      if !unique_key?(connection, target_klass, (reflection.belongs_to? ? reflection.association_primary_key : reflection.foreign_key))
+         raise ArgumentError,
+-              "#{reflection.macro} :#{assoc_name} on #{parent_klass.name} needs a unique index on #{target_klass.table_name}.#{reflection.join_primary_key}"
++              "#{reflection.macro} :#{assoc_name} on #{parent_klass.name} needs a unique index on #{target_klass.table_name}.#{(reflection.belongs_to? ? reflection.association_primary_key : reflection.foreign_key)}"
+       end
+       target_pk = target_klass.primary_key
+       if target_pk.blank? || target_pk.is_a?(Array)
+@@ -291,8 +291,8 @@ class JoinLoader
+       sentinel = "__jl#{index}"
+ 
+       quoted_table = connection.quote_table_name(target_klass.table_name)
+-      quoted_pk = connection.quote_column_name(reflection.join_primary_key)
+-      quoted_fk = connection.quote_column_name(reflection.join_foreign_key)
++      quoted_pk = connection.quote_column_name((reflection.belongs_to? ? reflection.association_primary_key : reflection.foreign_key))
++      quoted_fk = connection.quote_column_name((reflection.belongs_to? ? reflection.foreign_key : reflection.active_record_primary_key))
+ 
+       selects << %Q{, NULL AS "#{sentinel}", #{alias_name}.*}
+       joins << "\nLEFT JOIN #{quoted_table} #{alias_name} ON #{alias_name}.#{quoted_pk} = t#{parent_index}.#{quoted_fk}"
+@@ -344,7 +344,7 @@ class JoinLoader
+       raise ArgumentError,
+             "Scoped association :#{assoc_name} on #{parent_klass.name} is not supported"
+     end
+-    if reflection.join_primary_key.is_a?(Array) || reflection.join_foreign_key.is_a?(Array)
++    if (reflection.belongs_to? ? reflection.association_primary_key : reflection.foreign_key).is_a?(Array) || (reflection.belongs_to? ? reflection.foreign_key : reflection.active_record_primary_key).is_a?(Array)
+       raise ArgumentError,
+             "Composite keys on :#{assoc_name} on #{parent_klass.name} are not supported"
+     end

@@ -253,13 +253,6 @@ findings:
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: Action Mailer no longer loads Active Job (1897e3587), so rspec-rails doesn't load the rspec-mocks file Discourse's spec support expects
-  - id: FO-redis
-    suite: forem-shimmed
-    signature: "private method .eval. called for an instance of RedisClient::Pipeline"
-    status: record-only
-    record: docs/upstream/app-suites-2026-12-29.md
-    checked: round-app-suites-2026-12-29 71e53a6a1e
-    note: "Forem subclasses RedisCacheStore and overrides its private reads; the store now uses redis-client (CHANGELOG)"
   - id: FO-session
     suite: forem-shimmed
     signature: "uninitialized constant ActionDispatch::Request::Session"
