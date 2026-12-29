@@ -260,6 +260,45 @@ findings:
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: "the :nodoc: class is now ActionDispatch::Http::Session (7105d5af0)"
+  - id: SAR1
+    suite: forem-shimmed
+    signature: "undefined method `attribute_name' for nil"
+    status: prepared
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "store_accessor on a loaded model undefines the attribute methods of existing records (a694d7683); fix on the fork, bench/upstream/sar1"
+  - id: FO-verify-token
+    suite: forem-shimmed
+    test: "\\A\\./spec/requests/api/v1/admin/user_identities_spec\\.rb\\["
+    signature: "expected the response to have status code"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "the verify_authenticity_token deprecation raises in Forem's test environment"
+  - id: FO-token-tag
+    suite: forem-shimmed
+    test: "\\A\\./spec/helpers/application_helper_spec\\.rb\\[1:2:2\\]\\z"
+    signature: "Got 2 failures from failure aggregation block"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "the spec stubs protect_against_forgery?; token_tag and csrf_meta_tags ask embed_authenticity_token? since c82ad5f78 (CHANGELOG)"
+  - id: FO-json-escape
+    suite: forem-shimmed
+    test: "\\A\\./spec/requests/search_spec\\.rb\\[1:3:11\\]\\z"
+    signature: "Got 6 failures from failure aggregation block"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "JSON responses are no longer HTML-escaped, also with escape_json_responses = true (1178b2870, CHANGELOG, upgrade guide)"
+  - id: noise-forem-base
+    suite: forem-shimmed
+    class: base-failing
+    signature: ""
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "fails on 8-1 and main alike, mostly BulkSqlDelete::Benchmark"
   # App suites (docs/upstream/app-suites.md), checked against the full run of round-app-suites.yml on main
   # bdb3d96012 (docs/upstream/readiness.md). Suite regexes name the variants a finding shows in.
   - id: S1
@@ -571,6 +610,54 @@ findings:
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: the record's 8-1 failures from the port (super_admin on administrate 1.0, contact_inbox_builder, Slack uploads, confirmation mailer, sassc) and time-of-day ones
+  - id: PLK1
+    suite: discourse-shimmed
+    test: "\\A\\./spec/lib/cooked_post_processor_spec\\.rb\\[1:9:2:6\\]\\z"
+    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected `\\[#<Nokogiri::XML::Element"
+    status: prepared
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "post_revisions.pluck on an unsaved post marks the collection as loaded (cdbac993d); passes with only pluck changed; fix on the fork, bench/upstream/plk1"
+  - id: DS-update-all
+    suite: discourse-shimmed
+    test: "\\A\\./spec/tasks/uploads_spec\\.rb\\["
+    signature: "update_all doesn't support distinct"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "uploads.rake calls update_all on a distinct relation (dd6f4fc2b, CHANGELOG)"
+  - id: DS-savepoint
+    suite: discourse-shimmed
+    test: "\\A\\./spec/services/form_template/translation_saver_spec\\.rb\\[1:2\\]\\z"
+    signature: "expected FormTemplate::TranslationSaver::Outdated, got #<RuntimeError: Locking a record with unpersisted changes"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "update! rolled back in a savepoint leaves the record dirty, as save! did on 8.1 (5d4b65a75), so the next lock! raises"
+  - id: noise-discourse-timeout
+    suite: discourse-shimmed
+    test: "\\A/tmp/ci_example_timeout"
+    signature: "SpecTimeoutError"
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "temporary spec files that Discourse's timeout spec writes and runs; under one seed each, none alone"
+  - id: noise-discourse-gitlab
+    suite: discourse-shimmed
+    test: "\\A\\./spec/lib/onebox/engine/gitlab_blob_onebox_spec\\.rb\\["
+    signature: "to be within 100 of 6404"
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "under one seed; 0 of 5 alone on both trees"
+  - id: noise-discourse-base
+    suite: discourse-shimmed
+    class: base-failing
+    signature: ""
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "fails on 8-1 and main alike, for example Bundler overrides_to_lock and frozen String literals"
   - id: DS1
     suite: discourse
     class: suite-did-not-load
@@ -637,7 +724,7 @@ findings:
     note: precision nil timestamps cast to microseconds in memory (c162370c8f), 10 as in the record (as in Mastodon's M-precision)
   - id: DS-vary
     suite: discourse-(shimmed|prs)
-    test: "\\A\\./spec/requests/(stylesheets_controller_spec\\.rb\\[1:6\\]|theme_javascripts_controller_spec\\.rb\\[1:1:4\\]|application_controller_spec\\.rb\\[1:25:1\\])\\z"
+    test: "\\A\\./spec/requests/(stylesheets_controller_spec\\.rb\\[1:6\\]|theme_javascripts_controller_spec\\.rb\\[1:1:4\\]|application_controller_spec\\.rb\\[1:2[56]:1\\])\\z"
     signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: (nil|\"Accept, X-Requested-With\")\\z"
     status: record-only
     record: docs/upstream/app-suites.md

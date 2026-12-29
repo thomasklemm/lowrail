@@ -1,0 +1,15 @@
+Rails main 71e53a6a1e (jobbase), HMT1 124d3465de..41345cb429 (hmt3), Ruby 4.1.0, 2026-12-29
+association, autosave and nested-attributes tests: jobbase sqlite3_mem: 2518 runs, 9068 assertions, 0 failures, 0 errors, 0 skips
+association, autosave and nested-attributes tests: jobbase postgresql: 2595 runs, 9427 assertions, 0 failures, 0 errors, 0 skips
+association, autosave and nested-attributes tests: jobbase trilogy: 2522 runs, 9086 assertions, 0 failures, 0 errors, 0 skips
+all Active Record tests: jobbase sqlite3_mem: 11198 runs, 39554 assertions, 0 failures, 4 errors, 74 skips
+== hmt3 41345cb42 23:42:41
+hmt3 trilogy: 2857 runs, 10070 assertions, 0 failures, 0 errors, 0 skips
+cand: 22 examples, 2 failures
+rspec ./spec/models/spree/promotion/rules/category_spec.rb:163 # Spree::Promotion::Rules::Category#category_ids_to_add= adds the categories to the rule
+rspec ./spec/models/spree/promotion/rules/category_spec.rb:177 # Spree::Promotion::Rules::Category#category_ids_to_add= does not remove the categories when nil is passed
+fix: 22 examples, 0 failures
+hmt3 sqlite3_mem: 11205 runs, 39616 assertions, 0 failures, 4 errors, 74 skips
+hmt3 postgresql: 12691 runs, 46442 assertions, 0 failures, 0 errors, 32 skips
+hmt3 DONE 23:48:16
+the 4 SQLite errors, on both: SqliteStructureDumpTest (3) and SqliteStructureLoadTest (1), no sqlite3 program

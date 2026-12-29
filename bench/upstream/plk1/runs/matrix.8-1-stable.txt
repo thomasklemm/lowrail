@@ -1,0 +1,21 @@
+8.1.4.1
+notes, nothing, pluck: [], after the save ["inserted"], rows 1
+notes, nothing, ids: [], after the save ["inserted"], rows 1
+notes, build, pluck: [], after the save ["built", "inserted"], rows 2
+notes, build, ids: [], after the save ["built", "inserted"], rows 2
+notes, << saved, pluck: [], after the save ["added"], rows 2
+notes, << saved, ids: ["id"], after the save ["added"], rows 2
+tags, nothing, pluck: [], after the save ["inserted"], rows 1
+tags, nothing, ids: [], after the save ["inserted"], rows 1
+tags, build, pluck: [], after the save ["built", "inserted"], rows 2
+tags, build, ids: [], after the save ["built", "inserted"], rows 2
+tags, << saved, pluck: [], after the save ["added"], rows 2
+tags, << saved, ids: ["id"], after the save ["added"], rows 2
+tags, build on the join model, pluck: [], after the save ["inserted", "joined"], rows 2
+tags, build on the join model, ids: [], after the save ["inserted", "joined"], rows 2
+labels, nothing, pluck: [], after the save ["inserted"], rows 1
+labels, nothing, ids: [], after the save ["inserted"], rows 1
+labels, build, pluck: [], after the save ["built", "inserted"], rows 2
+labels, build, ids: [], after the save ["built", "inserted"], rows 2
+labels, << saved, pluck: [], after the save ["added"], rows 2
+labels, << saved, ids: ["id"], after the save ["added"], rows 2

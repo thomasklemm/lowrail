@@ -1,0 +1,21 @@
+8.2.0.alpha
+notes, nothing, pluck: [], after the save [], rows 1
+notes, nothing, ids: [], after the save [], rows 1
+notes, build, pluck: ["built"], after the save ["built"], rows 2
+notes, build, ids: [nil], after the save ["built"], rows 2
+notes, << saved, pluck: ["added"], after the save ["added"], rows 2
+notes, << saved, ids: ["id"], after the save ["added"], rows 2
+tags, nothing, pluck: [], after the save [], rows 1
+tags, nothing, ids: [], after the save [], rows 1
+tags, build, pluck: ["built"], after the save ["built"], rows 2
+tags, build, ids: [nil], after the save ["built"], rows 2
+tags, << saved, pluck: ["added"], after the save ["added"], rows 2
+tags, << saved, ids: ["id"], after the save ["added"], rows 2
+tags, build on the join model, pluck: ["joined"], after the save ["inserted", "joined"], rows 2
+tags, build on the join model, ids: ["id"], after the save ["inserted", "joined"], rows 2
+labels, nothing, pluck: [], after the save [], rows 1
+labels, nothing, ids: [], after the save [], rows 1
+labels, build, pluck: ["built"], after the save ["built"], rows 2
+labels, build, ids: [nil], after the save ["built"], rows 2
+labels, << saved, pluck: ["added"], after the save ["added"], rows 2
+labels, << saved, ids: ["id"], after the save ["added"], rows 2

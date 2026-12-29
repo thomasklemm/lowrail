@@ -27,3 +27,14 @@ first strict loading, build, read, save, to_a: 1
 first strict loading, <<, read, save, to_a: 1
 first built and saved, read, save with a callback that loads: join rows: 1
 first to_a, through record built, read, save, to_a: []
+to_a, build and save, save with a callback that loads: join rows: 1
+strict loading, to_a, save, to_a: 0
+each, build and save, save with a callback that loads: join rows: 1
+strict loading, each, save, to_a: 0
+map, build and save, save with a callback that loads: join rows: 1
+strict loading, map, save, to_a: 0
+length, build and save, save with a callback that loads: join rows: 1
+strict loading, length, save, to_a: 0
+none, build and save, save with a callback that loads: join rows: 0
+strict loading, none, save, to_a: ActiveRecord::StrictLoadingViolationError
+cleared foreign key: [[], nil]

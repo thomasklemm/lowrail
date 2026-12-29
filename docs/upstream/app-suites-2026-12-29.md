@@ -1,7 +1,9 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
-We confirmed two new Rails regressions in the completed suites. HMT1 is open as rails/rails 61165. AJK1 is fixed in its callers
-instead. DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a deliberate change, a gem, or an app's use of private API.
+The apps' suites found four new Rails regressions, and a review of the first fix found three more cases without an app. HMT1
+is open as rails/rails 61165. SAR1 and PLK1 have reviewed fixes on our fork that are not open. AJK1 is fixed in its callers
+instead. DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a
+deliberate change, a gem, or an app's use of private API.
 
 This repeats [the round of 2026-11-04](app-suites.md) before the 8.2 beta. Rails main `71e53a6a1e` (2,163 commits later)
 runs against 8-1-stable `db792e9640` (8.1.4.1), each app at its default branch's head of 2026-12-29. Both trees use the same
@@ -27,18 +29,34 @@ Shims change only the main tree, so that the suite can show what a boot failure 
 | Spree api, the same commit | 4.0.10 | 8,419 | clean | 4 | SP1, SP2, `bypass_local_cache` |
 | Sure `d10935d839` | 4.1.0 | 26,069 | 14 on both (RuboCop) | doesn't boot (S1); shimmed 1,380; with the SU2 and SU5 shims too 67 | SU2 to SU5, `button_to`, others below |
 | Chatwoot `efb09ab1ba` | 4.0.10 | 9,172 | 14 and 17 | doesn't load (c); shimmed 246; with three more shims 30 | CW2 (145), `rails-ujs.js` (57), SU5, others below |
-LOOMIOROW
-FOREMROW
-DISCOURSEROW
+| Loomio `e644eea096` | 4.0.10 | 4,479 | not run; 7 on both on its own Rails main (below) | the same 7, and 1 under one seed | none |
+| Forem `b0dedf30f1` | 3.3.13 | 17,747 | 34 and 32 | doesn't boot; shimmed 1,851 and 1,849 | deprecations its tests raise (1,703), FO3 (54), SAR1 (37, and 2 under one seed), others below |
+| Discourse `ad9399910c` | 4.1.0 | 34,617 | 85 and 86 | doesn't seed (DS1); shimmed 114 on both | PLK1 (1), timestamps (9), DS3 (5), `update_all` (5), others below |
 | Solidus core `1b847ce6b1` | 4.1.0 | 4,576 | clean | doesn't load (WSR1); clean with `active_support` required first | WSR1 (c, d) |
 | Solidus api, the same commit | 4.1.0 | 753 | clean | 1 | SO1 (b) |
 
 ## Regressions
 
-**HMT1 (a): a `has_many :through` stays empty after an empty read on a new owner.** 66a63fcd9 (rails/rails 60877). Checking
-`size`, `empty?`, `include?` or the ids of an unsaved record's association marks it as loaded, so rows inserted after the
-save are missed until a reload. 2 Spree specs. The fix is open as rails/rails 61165;
+**HMT1 (a): a `has_many :through` stays empty after a check on a new owner.** 66a63fcd9 (rails/rails 60877). Checking `size`,
+`empty?`, `include?` or the ids of an unsaved record's association marks it as loaded, and associations it goes through too,
+so rows inserted after the save are missed until a reload. 2 Spree specs. Open as rails/rails 61165;
 [record](../../bench/upstream/hmt1/README.md), [repro](../../bench/upstream/app_suites/through_loaded_on_new_record.rb).
+
+**PLK1 (a): `pluck` and `ids` do the same to every empty collection of a new owner**, plain `has_many` included. cdbac993d
+(rails/rails 58372) reads them from memory on purpose; that this marks the collection as loaded is a side effect nobody
+mentions. 1 Discourse spec: a post keeps showing an image that one of its editors may not embed. Reviewed fix on the fork,
+on top of HMT1's. [Record](../../bench/upstream/plk1/README.md),
+[repro](../../bench/upstream/app_suites/pluck_on_new_owner.rb).
+
+**SAR1 (a): `store_accessor` on a loaded model removes the attribute methods of existing records.** a694d7683 (rails/rails
+60769). Until the model generates them again, an override that calls `super` raises. 37 Forem specs, and 2 more under one
+seed. Reviewed fix on the fork. [Record](../../bench/upstream/sar1/README.md),
+[repro](../../bench/upstream/app_suites/store_accessor_on_loaded_model.rb).
+
+**HMT2 (a): cleared keys and preset ids.** Also 66a63fcd9; found by review, no app hits it. A new owner's `has_many :through`
+raises `NoMethodError` when a built join record's polymorphic type was cleared, returns the old rows when a `belongs_to` on
+the way was cleared, and queries through a new record that already has an id.
+[Repro](../../bench/upstream/hmt1/stale_keys.rb).
 
 **AJK1 (a): splatting `job.arguments` passes the keyword arguments as a positional Hash.** 9b973bf12 (rails/rails 60468)
 keeps them in a Hash subclass without the `ruby2_keywords` flag. 18 rubygems.org tests, and Solid Queue 1.7.2's concurrency
@@ -70,6 +88,13 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 | Chatwoot | 9 | Overrides the private `ActiveJob::LogSubscriber#args_info`. dbc3a5d6d5 | d |
 | Chatwoot | 6 | Specs stub `GlobalID::Locator.locate`; Active Job calls `Locator.fetch`. 52306a97c (rails/rails 57742, CHANGELOG) | d |
 | Chatwoot | 6 | rspec-rails 8.1.2 looks for the old `connection_class`; fixed on its main | c |
+| Forem | 3 | The `verify_authenticity_token` deprecation raises in its test environment | b |
+| Forem | 1 | A spec stubs `protect_against_forgery?`; `token_tag` and `csrf_meta_tags` ask `embed_authenticity_token?`. c82ad5f78 (CHANGELOG) | b |
+| Forem | 1 | JSON responses are no longer HTML-escaped, even with `escape_json_responses = true`. 1178b2870 (CHANGELOG, upgrade guide) | b |
+| Forem | 6 | Uses the `:nodoc:` session class, now `ActionDispatch::Http::Session`. 7105d5af0 | d |
+| Discourse | 5 | `uploads.rake` calls `update_all` on a distinct relation. dd6f4fc2b (rails/rails 60574, CHANGELOG) | b |
+| Discourse | 1 | `lock!` raises after `update!` was rolled back in a savepoint, because the record stays dirty, as after `save!` on 8.1. 5d4b65a75 | b |
+| Discourse | shimmed | Logged-in requests call the private `build_bind_attribute` (4f1ff11da) and `join_primary_key` (4af9822fa) and override `permitted_scalar_filter` (25f623d9b) | d |
 | Chatwoot | 1 | A spec stubs the connection's `exec_update`, which `update_all` no longer calls (from reading, not bisected) | d |
 
 ## Findings of November
@@ -96,7 +121,7 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 | CW2 `Resolver#_find_all` | Still over 140 in Chatwoot (d); rails/rails 59644 was closed |
 | CW4 params in the query string of a JSON GET | Still 2 in Chatwoot (b) |
 | CW5 polymorphic type written again on save | Still 2 in Chatwoot (b?): nothing documents that it overwrites a type assigned separately |
-| F1 (Forem) | Repro passes; Forem: FOREMF1 |
+| F1 (Forem) | Gone: Forem's schema loads and the repro passes |
 | DS1 (Discourse) a two-column `foreign_key` in the chat plugin | Still stops the seeding (a, held): 8.1 silently returned nothing. Fix open as discourse/discourse 45658; shimmed here |
 | SO1 attachments analyzed before validation | Still 1 in Solidus api (b) |
 | DS2 | Gone: rails/rails 59595 |
@@ -111,3 +136,4 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
   `24b33779f4`, 199 commits before our pin. A regression older than that wouldn't show.
 * **Decidim, Zammad, OpenProject and Lago**, for lack of time. OpenProject's OP1 and OP8 fixes are merged but not rerun there.
 * **System and browser specs** of every app, and Forem on a Ruby 4: its `ddtrace` caps Ruby below 3.4.
+* **What a shim hides.** Shims replace code that fails on main, so a second cause behind the same code wouldn't show.
