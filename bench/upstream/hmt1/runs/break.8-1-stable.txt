@@ -1,0 +1,652 @@
+8.1.4.1
+categories empty? (true) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories empty? before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+categories empty? in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories empty? in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories empty? in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories empty? in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories empty? in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories empty? in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories empty? in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories empty? in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories empty? in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories empty? in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories empty? in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories empty? << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories empty? << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories empty? read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? read, << new, read, save: records [3] rows 1 save_queries 3 read_queries 0 again 0
+categories empty? read, << new, read, save, insert: records [4] rows 2 save_queries 3 read_queries 0 again 0
+categories empty? read, << new, read, reads in before_save and after_create: records [5] rows 1 save_queries 3 read_queries 0 again 0
+categories empty? read, << new, read in before_save: records [6] rows 1 save_queries 3 read_queries 0 again 0
+categories empty? read, build, read, save: records [7] rows 1 save_queries 3 read_queries 1 again 0
+categories empty? read, build, read, save, insert: records [8, 1] rows 2 save_queries 3 read_queries 1 again 0
+categories empty? read, build, read, reads in before_save and after_create: records [9] rows 1 save_queries 3 read_queries 1 again 0
+categories empty? read, build, read in before_save: records [10] rows 1 save_queries 3 read_queries 1 again 0
+categories empty? read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories empty? read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories empty? <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories empty? <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories empty? <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories empty? <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories empty? through record built, save: records [2] rows 1 save_queries 2 read_queries 1 again 0
+categories empty?, through record built, read, save, insert: records [2, 1] rows 2 save_queries 2 read_queries 1 again 0
+categories empty?, save, <<: records [2] rows 1 save_queries 0 read_queries 1 again 0
+categories empty?, save, =: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories empty?, failed save, save, insert: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories empty?, dup: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories size (0) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories size before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+categories size in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories size in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories size in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories size in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories size in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories size in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories size in after_create, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories size in after_create, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+categories size in after_save, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories size in after_save, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+categories size in after_commit, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories size << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories size << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories size read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size read, << new, read, save: records [11] rows 1 save_queries 3 read_queries 0 again 0
+categories size read, << new, read, save, insert: records [12] rows 2 save_queries 3 read_queries 0 again 0
+categories size read, << new, read, reads in before_save and after_create: records [13] rows 1 save_queries 3 read_queries 0 again 0
+categories size read, << new, read in before_save: records [14] rows 1 save_queries 3 read_queries 0 again 0
+categories size read, build, read, save: records [15] rows 1 save_queries 3 read_queries 1 again 0
+categories size read, build, read, save, insert: records [16, 1] rows 2 save_queries 3 read_queries 1 again 0
+categories size read, build, read, reads in before_save and after_create: records [17] rows 1 save_queries 4 read_queries 1 again 0
+categories size read, build, read in before_save: records [18] rows 1 save_queries 3 read_queries 1 again 0
+categories size read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories size read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories size <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories size <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories size <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories size <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories size through record built, save: records [2] rows 1 save_queries 2 read_queries 1 again 0
+categories size, through record built, read, save, insert: records [2, 1] rows 2 save_queries 2 read_queries 1 again 0
+categories size, save, <<: records [2] rows 1 save_queries 0 read_queries 1 again 0
+categories size, save, =: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories size, failed save, save, insert: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories size, dup: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories include? (false) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories include? before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+categories include? in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories include? in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories include? in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories include? in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories include? in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories include? in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories include? in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories include? in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories include? in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories include? in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories include? in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories include? << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories include? << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories include? read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? read, << new, read, save: records [19] rows 1 save_queries 3 read_queries 0 again 0
+categories include? read, << new, read, save, insert: records [20] rows 2 save_queries 3 read_queries 0 again 0
+categories include? read, << new, read, reads in before_save and after_create: records [21] rows 1 save_queries 3 read_queries 0 again 0
+categories include? read, << new, read in before_save: records [22] rows 1 save_queries 3 read_queries 0 again 0
+categories include? read, build, read, save: records [23] rows 1 save_queries 3 read_queries 1 again 0
+categories include? read, build, read, save, insert: records [24, 1] rows 2 save_queries 3 read_queries 1 again 0
+categories include? read, build, read, reads in before_save and after_create: records [25] rows 1 save_queries 4 read_queries 1 again 0
+categories include? read, build, read in before_save: records [26] rows 1 save_queries 3 read_queries 1 again 0
+categories include? read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories include? read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories include? <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories include? <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories include? <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories include? <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories include? through record built, save: records [2] rows 1 save_queries 2 read_queries 1 again 0
+categories include?, through record built, read, save, insert: records [2, 1] rows 2 save_queries 2 read_queries 1 again 0
+categories include?, save, <<: records [2] rows 1 save_queries 0 read_queries 1 again 0
+categories include?, save, =: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories include?, failed save, save, insert: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories include?, dup: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories ids ([]) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories ids before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+categories ids in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories ids in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories ids in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories ids in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories ids in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories ids in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories ids in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories ids in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories ids in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories ids in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories ids in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories ids << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories ids << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories ids read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids read, << new, read, save: records [27] rows 1 save_queries 3 read_queries 0 again 0
+categories ids read, << new, read, save, insert: records [28] rows 2 save_queries 3 read_queries 0 again 0
+categories ids read, << new, read, reads in before_save and after_create: records [29] rows 1 save_queries 3 read_queries 0 again 0
+categories ids read, << new, read in before_save: records [30] rows 1 save_queries 3 read_queries 0 again 0
+categories ids read, build, read, save: records [31] rows 1 save_queries 3 read_queries 0 again 0
+categories ids read, build, read, save, insert: records [32] rows 2 save_queries 3 read_queries 0 again 0
+categories ids read, build, read, reads in before_save and after_create: records [33] rows 1 save_queries 3 read_queries 0 again 0
+categories ids read, build, read in before_save: records [34] rows 1 save_queries 3 read_queries 0 again 0
+categories ids read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories ids read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories ids <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories ids <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories ids <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories ids <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories ids through record built, save: records [2] rows 1 save_queries 2 read_queries 1 again 0
+categories ids, through record built, read, save, insert: records [2, 1] rows 2 save_queries 2 read_queries 1 again 0
+categories ids, save, <<: records [2] rows 1 save_queries 0 read_queries 1 again 0
+categories ids, save, =: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories ids, failed save, save, insert: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories ids, dup: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories pluck ([]) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories pluck before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+categories pluck in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories pluck in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories pluck in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories pluck in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories pluck in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+categories pluck in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories pluck in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories pluck in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories pluck in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories pluck in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories pluck in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories pluck << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories pluck << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories pluck read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck read, << new, read, save: records [35] rows 1 save_queries 3 read_queries 0 again 0
+categories pluck read, << new, read, save, insert: records [36] rows 2 save_queries 3 read_queries 0 again 0
+categories pluck read, << new, read, reads in before_save and after_create: records [37] rows 1 save_queries 3 read_queries 0 again 0
+categories pluck read, << new, read in before_save: records [38] rows 1 save_queries 3 read_queries 0 again 0
+categories pluck read, build, read, save: records [39] rows 1 save_queries 3 read_queries 1 again 0
+categories pluck read, build, read, save, insert: records [40, 1] rows 2 save_queries 3 read_queries 1 again 0
+categories pluck read, build, read, reads in before_save and after_create: records [41] rows 1 save_queries 4 read_queries 1 again 0
+categories pluck read, build, read in before_save: records [42] rows 1 save_queries 3 read_queries 1 again 0
+categories pluck read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories pluck read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories pluck <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories pluck <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories pluck <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories pluck <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories pluck through record built, save: records [2] rows 1 save_queries 2 read_queries 1 again 0
+categories pluck, through record built, read, save, insert: records [2, 1] rows 2 save_queries 2 read_queries 1 again 0
+categories pluck, save, <<: records [2] rows 1 save_queries 0 read_queries 1 again 0
+categories pluck, save, =: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories pluck, failed save, save, insert: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories pluck, dup: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories to_a ([]) before save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories to_a before save, no insert: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories to_a in before_validation, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories to_a in before_validation, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a in before_save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories to_a in before_save, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a in before_create, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories to_a in before_create, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a in after_create, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a in after_create, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+categories to_a in after_save, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a in after_save, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+categories to_a in after_commit, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories to_a << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories to_a read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a read, << new, read, save: records [43] rows 1 save_queries 3 read_queries 0 again 0
+categories to_a read, << new, read, save, insert: records [44] rows 2 save_queries 3 read_queries 0 again 0
+categories to_a read, << new, read, reads in before_save and after_create: records [45] rows 1 save_queries 3 read_queries 0 again 0
+categories to_a read, << new, read in before_save: records [46] rows 1 save_queries 3 read_queries 0 again 0
+categories to_a read, build, read, save: records [47] rows 1 save_queries 3 read_queries 0 again 0
+categories to_a read, build, read, save, insert: records [48] rows 2 save_queries 3 read_queries 0 again 0
+categories to_a read, build, read, reads in before_save and after_create: records [49] rows 1 save_queries 3 read_queries 0 again 0
+categories to_a read, build, read in before_save: records [50] rows 1 save_queries 3 read_queries 0 again 0
+categories to_a read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories to_a read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories to_a <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories to_a <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories to_a <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories to_a through record built, save: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories to_a, through record built, read, save, insert: records [] rows 2 save_queries 2 read_queries 0 again 0
+categories to_a, save, <<: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories to_a, save, =: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories to_a, failed save, save, insert: records [] rows 1 save_queries 0 read_queries 0 again 0
+categories to_a, dup: records [1] rows 1 save_queries 0 read_queries 1 again 0
+categories first (nil) before save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories first before save, no insert: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories first in before_validation, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories first in before_validation, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories first in before_save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories first in before_save, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories first in before_create, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories first in before_create, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories first in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories first in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories first in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories first in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+categories first in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+categories first << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories first << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories first read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first read, << new, read, save: records [51] rows 1 save_queries 3 read_queries 0 again 0
+categories first read, << new, read, save, insert: records [52] rows 2 save_queries 3 read_queries 0 again 0
+categories first read, << new, read, reads in before_save and after_create: records [53] rows 1 save_queries 3 read_queries 0 again 0
+categories first read, << new, read in before_save: records [54] rows 1 save_queries 3 read_queries 0 again 0
+categories first read, build, read, save: records [55] rows 1 save_queries 3 read_queries 0 again 0
+categories first read, build, read, save, insert: records [56] rows 2 save_queries 3 read_queries 0 again 0
+categories first read, build, read, reads in before_save and after_create: records [57] rows 1 save_queries 3 read_queries 0 again 0
+categories first read, build, read in before_save: records [58] rows 1 save_queries 3 read_queries 0 again 0
+categories first read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+categories first read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+categories first <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories first <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+categories first <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories first <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+categories first through record built, save: records [] rows 1 save_queries 2 read_queries 0 again 0
+categories first, through record built, read, save, insert: records [] rows 2 save_queries 2 read_queries 0 again 0
+categories first, save, <<: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories first, save, =: records [2] rows 1 save_queries 0 read_queries 0 again 0
+categories first, failed save, save, insert: records [] rows 1 save_queries 0 read_queries 0 again 0
+categories first, dup: records [1] rows 1 save_queries 0 read_queries 1 again 0
+habtm empty? (true) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm empty? before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+habtm empty? in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm empty? in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm empty? in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm empty? in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm empty? in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm empty? in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm empty? in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm empty? in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm empty? in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm empty? in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm empty? in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm empty? << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm empty? << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm empty? read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? read, << new, read, save: records [59] rows 1 save_queries 3 read_queries 0 again 0
+habtm empty? read, << new, read, save, insert: records [60] rows 2 save_queries 3 read_queries 0 again 0
+habtm empty? read, << new, read, reads in before_save and after_create: records [61] rows 1 save_queries 3 read_queries 0 again 0
+habtm empty? read, << new, read in before_save: records [62] rows 1 save_queries 3 read_queries 0 again 0
+habtm empty? read, build, read, save: records [63] rows 1 save_queries 3 read_queries 1 again 0
+habtm empty? read, build, read, save, insert: records [64, 1] rows 2 save_queries 3 read_queries 1 again 0
+habtm empty? read, build, read, reads in before_save and after_create: records [65] rows 1 save_queries 3 read_queries 1 again 0
+habtm empty? read, build, read in before_save: records [66] rows 1 save_queries 3 read_queries 1 again 0
+habtm empty? read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm empty? read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm empty? <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm empty? <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm empty? <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm empty? <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm size (0) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm size before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+habtm size in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm size in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm size in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm size in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm size in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm size in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm size in after_create, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm size in after_create, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+habtm size in after_save, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm size in after_save, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+habtm size in after_commit, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm size << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm size << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm size read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size read, << new, read, save: records [67] rows 1 save_queries 3 read_queries 0 again 0
+habtm size read, << new, read, save, insert: records [68] rows 2 save_queries 3 read_queries 0 again 0
+habtm size read, << new, read, reads in before_save and after_create: records [69] rows 1 save_queries 3 read_queries 0 again 0
+habtm size read, << new, read in before_save: records [70] rows 1 save_queries 3 read_queries 0 again 0
+habtm size read, build, read, save: records [71] rows 1 save_queries 3 read_queries 1 again 0
+habtm size read, build, read, save, insert: records [72, 1] rows 2 save_queries 3 read_queries 1 again 0
+habtm size read, build, read, reads in before_save and after_create: records [73] rows 1 save_queries 4 read_queries 1 again 0
+habtm size read, build, read in before_save: records [74] rows 1 save_queries 3 read_queries 1 again 0
+habtm size read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm size read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm size <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm size <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm size <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm size <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm include? (false) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm include? before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+habtm include? in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm include? in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm include? in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm include? in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm include? in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm include? in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm include? in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm include? in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm include? in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm include? in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm include? in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm include? << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm include? << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm include? read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? read, << new, read, save: records [75] rows 1 save_queries 3 read_queries 0 again 0
+habtm include? read, << new, read, save, insert: records [76] rows 2 save_queries 3 read_queries 0 again 0
+habtm include? read, << new, read, reads in before_save and after_create: records [77] rows 1 save_queries 3 read_queries 0 again 0
+habtm include? read, << new, read in before_save: records [78] rows 1 save_queries 3 read_queries 0 again 0
+habtm include? read, build, read, save: records [79] rows 1 save_queries 3 read_queries 1 again 0
+habtm include? read, build, read, save, insert: records [80, 1] rows 2 save_queries 3 read_queries 1 again 0
+habtm include? read, build, read, reads in before_save and after_create: records [81] rows 1 save_queries 4 read_queries 1 again 0
+habtm include? read, build, read in before_save: records [82] rows 1 save_queries 3 read_queries 1 again 0
+habtm include? read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm include? read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm include? <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm include? <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm include? <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm include? <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm ids ([]) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm ids before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+habtm ids in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm ids in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm ids in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm ids in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm ids in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm ids in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm ids in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm ids in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm ids in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm ids in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm ids in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm ids << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm ids << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm ids read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids read, << new, read, save: records [83] rows 1 save_queries 3 read_queries 0 again 0
+habtm ids read, << new, read, save, insert: records [84] rows 2 save_queries 3 read_queries 0 again 0
+habtm ids read, << new, read, reads in before_save and after_create: records [85] rows 1 save_queries 3 read_queries 0 again 0
+habtm ids read, << new, read in before_save: records [86] rows 1 save_queries 3 read_queries 0 again 0
+habtm ids read, build, read, save: records [87] rows 1 save_queries 3 read_queries 0 again 0
+habtm ids read, build, read, save, insert: records [88] rows 2 save_queries 3 read_queries 0 again 0
+habtm ids read, build, read, reads in before_save and after_create: records [89] rows 1 save_queries 3 read_queries 0 again 0
+habtm ids read, build, read in before_save: records [90] rows 1 save_queries 3 read_queries 0 again 0
+habtm ids read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm ids read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm ids <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm ids <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm ids <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm ids <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm pluck ([]) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm pluck before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+habtm pluck in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm pluck in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm pluck in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm pluck in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm pluck in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+habtm pluck in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm pluck in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm pluck in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm pluck in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm pluck in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm pluck in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm pluck << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm pluck << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm pluck read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck read, << new, read, save: records [91] rows 1 save_queries 3 read_queries 0 again 0
+habtm pluck read, << new, read, save, insert: records [92] rows 2 save_queries 3 read_queries 0 again 0
+habtm pluck read, << new, read, reads in before_save and after_create: records [93] rows 1 save_queries 3 read_queries 0 again 0
+habtm pluck read, << new, read in before_save: records [94] rows 1 save_queries 3 read_queries 0 again 0
+habtm pluck read, build, read, save: records [95] rows 1 save_queries 3 read_queries 1 again 0
+habtm pluck read, build, read, save, insert: records [96, 1] rows 2 save_queries 3 read_queries 1 again 0
+habtm pluck read, build, read, reads in before_save and after_create: records [97] rows 1 save_queries 4 read_queries 1 again 0
+habtm pluck read, build, read in before_save: records [98] rows 1 save_queries 3 read_queries 1 again 0
+habtm pluck read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm pluck read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm pluck <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm pluck <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm pluck <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm pluck <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm to_a ([]) before save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm to_a before save, no insert: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm to_a in before_validation, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm to_a in before_validation, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a in before_save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm to_a in before_save, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a in before_create, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm to_a in before_create, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a in after_create, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a in after_create, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+habtm to_a in after_save, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a in after_save, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+habtm to_a in after_commit, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm to_a << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm to_a read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a read, << new, read, save: records [99] rows 1 save_queries 3 read_queries 0 again 0
+habtm to_a read, << new, read, save, insert: records [100] rows 2 save_queries 3 read_queries 0 again 0
+habtm to_a read, << new, read, reads in before_save and after_create: records [101] rows 1 save_queries 3 read_queries 0 again 0
+habtm to_a read, << new, read in before_save: records [102] rows 1 save_queries 3 read_queries 0 again 0
+habtm to_a read, build, read, save: records [103] rows 1 save_queries 3 read_queries 0 again 0
+habtm to_a read, build, read, save, insert: records [104] rows 2 save_queries 3 read_queries 0 again 0
+habtm to_a read, build, read, reads in before_save and after_create: records [105] rows 1 save_queries 3 read_queries 0 again 0
+habtm to_a read, build, read in before_save: records [106] rows 1 save_queries 3 read_queries 0 again 0
+habtm to_a read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm to_a read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm to_a <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm to_a <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm to_a <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm to_a <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm first (nil) before save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm first before save, no insert: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm first in before_validation, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm first in before_validation, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm first in before_save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm first in before_save, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm first in before_create, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm first in before_create, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+habtm first in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm first in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm first in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm first in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+habtm first in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+habtm first << then read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first << then read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm first << then read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first << then read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first read then <<, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first read then <<, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm first read then <<, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first read then << in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first read, << new, read, save: records [107] rows 1 save_queries 3 read_queries 0 again 0
+habtm first read, << new, read, save, insert: records [108] rows 2 save_queries 3 read_queries 0 again 0
+habtm first read, << new, read, reads in before_save and after_create: records [109] rows 1 save_queries 3 read_queries 0 again 0
+habtm first read, << new, read in before_save: records [110] rows 1 save_queries 3 read_queries 0 again 0
+habtm first read, build, read, save: records [111] rows 1 save_queries 3 read_queries 0 again 0
+habtm first read, build, read, save, insert: records [112] rows 2 save_queries 3 read_queries 0 again 0
+habtm first read, build, read, reads in before_save and after_create: records [113] rows 1 save_queries 3 read_queries 0 again 0
+habtm first read, build, read in before_save: records [114] rows 1 save_queries 3 read_queries 0 again 0
+habtm first read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
+habtm first read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first read, =, read in before_save: records [2] rows 1 save_queries 2 read_queries 0 again 0
+habtm first <<, delete, read, save: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm first <<, delete, read, save, insert: records [] rows 1 save_queries 1 read_queries 0 again 0
+habtm first <<, delete, read, reads in before_save and after_create: records [] rows 0 save_queries 1 read_queries 0 again 0
+habtm first <<, delete, read in before_save: records [] rows 0 save_queries 1 read_queries 0 again 0
+tags empty? (true) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags empty? before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+tags empty? in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags empty? in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags empty? in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags empty? in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags empty? in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags empty? in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags empty? in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags empty? in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+tags empty? in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags empty? in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+tags empty? in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags size (0) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags size before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+tags size in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags size in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags size in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags size in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags size in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags size in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags size in after_create, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags size in after_create, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+tags size in after_save, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags size in after_save, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+tags size in after_commit, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags include? (false) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags include? before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+tags include? in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags include? in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags include? in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags include? in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags include? in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags include? in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags include? in after_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags include? in after_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags include? in after_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags include? in after_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags include? in after_commit, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags ids ([]) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags ids before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+tags ids in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags ids in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags ids in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags ids in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags ids in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags ids in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags ids in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags ids in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+tags ids in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags ids in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+tags ids in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags pluck ([]) before save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags pluck before save, no insert: records [] rows 0 save_queries 1 read_queries 1 again 0
+tags pluck in before_validation, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags pluck in before_validation, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags pluck in before_save, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags pluck in before_save, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags pluck in before_create, insert after: records [1] rows 1 save_queries 1 read_queries 1 again 0
+tags pluck in before_create, insert in after_save: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags pluck in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags pluck in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+tags pluck in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags pluck in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+tags pluck in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags to_a ([]) before save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+tags to_a before save, no insert: records [] rows 0 save_queries 1 read_queries 0 again 0
+tags to_a in before_validation, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+tags to_a in before_validation, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags to_a in before_save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+tags to_a in before_save, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags to_a in before_create, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+tags to_a in before_create, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags to_a in after_create, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags to_a in after_create, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+tags to_a in after_save, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags to_a in after_save, insert in after_save: records [] rows 1 save_queries 3 read_queries 0 again 0
+tags to_a in after_commit, insert after: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags first (nil) before save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+tags first before save, no insert: records [] rows 0 save_queries 1 read_queries 0 again 0
+tags first in before_validation, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+tags first in before_validation, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags first in before_save, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+tags first in before_save, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags first in before_create, insert after: records [] rows 1 save_queries 1 read_queries 0 again 0
+tags first in before_create, insert in after_save: records [] rows 1 save_queries 2 read_queries 0 again 0
+tags first in after_create, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags first in after_create, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+tags first in after_save, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
+tags first in after_save, insert in after_save: records [1] rows 1 save_queries 3 read_queries 1 again 0
+tags first in after_commit, insert after: records [1] rows 1 save_queries 2 read_queries 1 again 0
