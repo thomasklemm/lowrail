@@ -231,7 +231,7 @@ column, row, link and sentence: would the reader miss it? If not, drop it. Bodie
   three sentences of his own what is wrong, what changes and why it is safe; he gets a short explanation with a
   minimal example. The agentic work comes after that. Open PRs and issues he can't stand behind close with one
   neutral line.
-* **One concern per PR and one PR per finding**; a ruby/ruby PR touches the VM, YJIT or ZJIT, never two (tekknolagi).
+* **One concern per PR**; on ruby/ruby one PR per finding, touching the VM, YJIT or ZJIT, never two (tekknolagi).
 * **Cross-link interlocking changes in the body**, one sentence with owner/repo, updated as the other side moves, never
   as a comment. Every cross-repo reference carries owner/repo; link branches instead of naming them.
 * **ZJIT evidence in the tools' own format** (k0kubun, 2026-11-04): raw `run_benchmarks.rb` output and a stats diff in

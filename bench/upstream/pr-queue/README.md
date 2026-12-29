@@ -43,10 +43,10 @@ to read first ([DECISIONS](../../../docs/DECISIONS.md#upstream-etiquette)).
 
 * `contributing:` is one quoted string with what CONTRIBUTING and the PR template ask of a pull request: tests,
   CHANGELOG, commit format, sign-off, CLA. Without either file, write `"no CONTRIBUTING, no PR template"`.
-* `ci:` has the tested SHA in `head` and, in `ran`, the exact test and lint commands from the repository's CI workflow
+* `ci:` has the tested SHA in `head` and, in `ran`, a list of quoted strings: the exact test and lint commands from the repository's CI workflow
   that we ran on it, or the URL of a green run of that head in our fork. The test file we changed is not enough. List
   jobs we couldn't run in `skipped` with the reason, for example `["Windows: no Windows machine"]`. A new head needs a
-  new run. When the repository has no CI, list its own test command.
+  new run. When the repository has no CI, run and list its own test command.
 
 ## Rebasing a CHANGELOG-only conflict
 

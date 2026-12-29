@@ -1179,7 +1179,8 @@ Every cap and waiting rule we had set ourselves is gone; rails/rails keeps the 1
 still opens only items Thomas names. `script/pr-queue` no longer counts unanswered PRs or reads `cap_exception`.
 
 Dropped with them, because every issue and every ruby/ruby PR needs Thomas's OK anyway: pacing for rubydex issues, the
-list of recorded ruby/ruby slots that don't open, and the ruby/ruby exception for a fix to our own test.
+list of recorded ruby/ruby slots that don't open, and the ruby/ruby exception for a fix to our own test. The general
+closing, follow-up and PR-before-ticket rules replace the ruby/ruby and rubydex instructions on those points.
 
 ### Submission queue: the rubydex cap and pacing
 

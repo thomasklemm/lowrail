@@ -329,7 +329,7 @@ module PrQueue
       return "review: #{gaps.join(', ')} on this head" unless gaps.empty?
       return "push the branch to #{item.fork}" if fact && !fact[:fork_head]
       { "built" => "review", "in-review" => "set state: reviewed", "reviewed" => deps_problem(item, by_id) || contribution_blocker(item.meta, fact&.[](:fork_head) || item["head"]) || ownership_blocker(item.meta) || "open",
-        "draft" => "script/pr-queue ready" }.fetch(item["state"])
+        "draft" => (item["repo"] == "Shopify/rubydex" ? "mark ready" : "Thomas marks ready") }.fetch(item["state"])
     end
   end
 
