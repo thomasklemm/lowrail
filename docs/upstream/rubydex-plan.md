@@ -87,6 +87,10 @@ matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each
    gain for another PR. A fix must also leave out blocks: visiting `Struct.new(:a) { def x; end }` would put `x` on the
    surrounding module, as main already does for `S = Struct.new(:a) { def x; end }`.
 
+3. Doubled `DynamicConstantReference` diagnostics for call receivers and assigned values below a dynamic root: 554 in the
+   20 census apps on main, 563 with RDX13 ([cases](../../bench/upstream/rubydex_census/rdx13/README.md)). Cosmetic, so
+   not before maintainers respond.
+
 Then: the oracle on booted census apps, and random edit sequences comparing an incremental graph with a fresh one.
 
 ## Pacing

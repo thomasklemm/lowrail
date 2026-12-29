@@ -14,6 +14,19 @@ Main b5f102a2 against the fix, Ruby 4.0.9, debug builds. Source files: fork bran
   act on `Host`, and lost the block of `factory::S::Seg = Class.new { ... }`. Main already does both for one-level paths.
   The head fixes both depths, and both backends agree. The corpus output is the same as for ea4a3f2a.
 
+## Diagnostics, checked after Neon's review
+
+`diagnostics.rb`, `diagnostics.txt`: 20 inputs, main against 7e11d475.
+
+* `foo::Bar::Baz.new` and `A = foo::Bar::Baz` now report `DynamicConstantReference` twice, as `foo::Gone.new` and
+  `A = foo::Gone` do on main. In the census corpus, 554 diagnostics are repeated on main and 563 on the head. The cause
+  is shared: the caller visits the node again after a failed lookup. Not fixed here; a fix belongs to both depths. An
+  earlier version of RDX7 (6289fdbfe4) had guards for it.
+* `private_constant` on a dynamic path reports `DynamicConstantReference` but no `InvalidConstantVisibility`, and its
+  block isn't visited. Main does the same. New here: a non-literal argument on such a path is no longer reported too.
+* `foo::Bar, X = 1, 2` has no diagnostic on main either. The `_ => return None` arm for `ConstantPathWriteNode` is
+  reachable: `class K < foo::A = Known; end`.
+
 ## Not done: keep the bodies of classes below a dynamic path
 
 `dynamic-class-bodies.patch` indexes `class foo::Bar` and `class foo::Bar::Baz` as anonymous classes, like `Class.new`
