@@ -27,6 +27,25 @@ Its 36 errors are all `ArgumentError: wrong number of arguments (given 2, expect
 element differs. `Hash.ruby2_keywords_hash` keeps the subclass. A positional Hash stays positional, alone or before
 keywords. The serialized form is the same on all three trees. A `dup` of the last element loses the flag, as on 8.1.
 
+## Which calls and callers break
+
+`KJ` performs `(id, notify: :default)` and was enqueued with `notify: false` ([splat_forms.rb](splat_forms.rb), run on both trees, Ruby 4.0.10):
+
+| Call | main |
+| --- | --- |
+| `KJ.perform_later(*job.arguments)`, `KJ.new(*job.arguments)`, `KJ.perform_now(*job.arguments)` | works, `notify: false` |
+| `job.perform(*job.arguments)`, a method, a lambda | `ArgumentError` |
+| a plain block | silently uses `notify: :default` |
+
+8-1-stable passes the keywords in all of them.
+
+Public callers, from the code search the coordinating thread (T-01a19978-214a-7547-8319-0117b72a0dc7) ran on 2026-12-29:
+
+* Solid Queue concurrency keys that take keywords: 33 repositories, 59 jobs, among the 117 files that
+  `limits_concurrency language:ruby path:app/jobs "**"` returned. A lower bound, because keys without `**` were not searched.
+* gip-inclusion/rdv-insertion splats `job.arguments` into `lock_key(participation_id:, **)` and `job_timestamp(timestamp:, **)`,
+  and its France Travail jobs are enqueued with keywords. Read in the code, not run.
+
 ## Ruby's deprecation
 
 [Feature 22205](https://bugs.ruby-lang.org/issues/22205), accepted by matz on 2026-08-06; read on 2026-12-29:

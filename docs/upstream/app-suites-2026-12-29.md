@@ -1,7 +1,7 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
-Two regressions on main reach real apps' suites. HMT1 is open as rails/rails 61165. AJK1 is fixed in its callers instead.
-Everything else that fails only on main is a deliberate change, a gem, or an app's use of private API.
+We confirmed two Rails regressions in the completed suites. HMT1 is open as rails/rails 61165. AJK1 is fixed in its callers
+instead. We attribute every other main-only failure to a deliberate change, a gem, or an app's use of private API.
 
 This repeats [the round of 2026-11-04](app-suites.md) before the 8.2 beta. Rails main `71e53a6a1e` (2,163 commits later)
 runs against 8-1-stable `db792e9640` (8.1.4.1), each app at its default branch's head of 2026-12-29. Both trees use the same
@@ -15,7 +15,22 @@ use of private API. Compatibility fixes for (b) to (d) wait for the beta and are
 
 ## Results
 
-SUMMARYTABLE
+Shims change only the main tree, so that the suite can show what a boot failure or one large group hides.
+
+| App | Ruby | Tests | 8-1-stable ×2 | main ×2 | Failing only on main |
+|---|---|---|---|---|---|
+| Redmine `f4920e4a71` | 4.0.10 | 6,227 | clean | doesn't boot (S1); shimmed 1 | S1 |
+| Lobsters `3e3dd89f56` | 4.1.0 | 1,091 | clean | doesn't load (activerecord-typedstore 1.6.0); clean with that gem's main | A59-1 (c) |
+| Mastodon `aa681189f3` | 4.1.0 | 8,006 | clean | 255; shimmed 30 | M1, `Vary`, timestamps, enum, `build_batch_orders` |
+| rubygems.org `be33406885` | 4.1.0 | 6,023 | clean | 25, and 2 under one seed | AJK1 (18), assertions, join alias, timestamps |
+| Spree core `c16c104eb5` | 4.0.10 | 13,737 | 1 on both | 74 | SP1 (68), HMT1 (2), 4 others |
+| Spree api, the same commit | 4.0.10 | 8,419 | clean | 4 | SP1, SP2, `bypass_local_cache` |
+| Sure `d10935d839` | 4.1.0 | 26,069 | 14 on both (RuboCop) | doesn't boot (S1); shimmed 1,380; with the SU2 and SU5 shims too 67 | SU2 to SU5, `button_to`, others below |
+| Chatwoot `efb09ab1ba` | 4.0.10 | 9,172 | 14 and 17 | doesn't load (c); shimmed 246; with three more shims 30 | CW2 (145), `rails-ujs.js` (57), SU5, others below |
+LOOMIOROW
+FOREMROW
+DISCOURSEROW
+SOLIDUSROW
 
 ## Regressions
 
@@ -34,20 +49,20 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 
 | App | Failures | Cause on main | Class |
 |---|---|---|---|
-| rubygems.org | 1 | A join gets another alias when `joins` and `references` name the same table; the app's SQL string names the old one. 31de9092c (rails/rails 59782, CHANGELOG), [repro](../../bench/upstream/app_suites/joins_scope_references_alias.rb) | b |
+| rubygems.org | 1 | An unused `includes` no longer takes a table alias, so the join is named `rubygems` instead of `rubygems_dependencies`, which the app's `where(rubygems_dependencies: …)` relies on. 31de9092c (rails/rails 59782, CHANGELOG), [repro](../../bench/upstream/app_suites/joins_scope_references_alias.rb) | b |
 | rubygems.org | 4 | `assert_no_changes` and `assert_no_difference` raise `ArgumentError` for a record or a nested Array, which 8.1 never evaluated as intended. 7d25c6347 (CHANGELOG) | b |
 | Spree core | 1 | `update!` rolled back in a savepoint leaves the record dirty, as `save!` did on 8.1. 5d4b65a75 | b |
 | Spree core | 2 | `Rails.event.debug_mode` follows the log level, so subscribers in test also get SQL events. 166f248c8; the specs pass with it off | b |
 | Spree core | 1 | marcel 2.1.0 identifies the spec's zip as a Word document | c |
 | Spree api, Sure | 1, 2 | Tests call `LocalCache`'s private `bypass_local_cache`. 4f594320e | d |
-| Sure | 40 | `button_to` snapshots: attribute order, no `accept-charset`. 87f14c57f (rails/rails 50312, CHANGELOG) | b |
+| Sure | 40 | `button_to` snapshots: the form gains `accept-charset="UTF-8"`, hidden fields come first, and the attribute order changes. 87f14c57f (rails/rails 50312, CHANGELOG) | b |
 | Sure | 7 | `update_all` raises on a distinct relation. dd6f4fc2b (rails/rails 60574, CHANGELOG) | b |
 | Sure | 2 | `errors.added?(:x, :taken, value:)` is false because the error now carries `existing_id`. rails/rails 55826 (CHANGELOG), [repro](../../bench/upstream/app_suites/uniqueness_added.rb) | b |
 | Sure | 1 | `find_by` on a downcased encrypted attribute finds a legacy plaintext row. The test documents the old miss as a known limitation. 286003ac1 (rails/rails 60329) | b |
 | Sure | 1 | The test expects an empty stderr and gets the `exec_update` deprecation | b |
 | Mastodon | 7 | Calls the private `build_batch_orders`. 557f0a9e4a | d |
 | Chatwoot | boot | Devise 4.9.4 passes positional Hashes to the route methods. 87f3e47cd (rails/rails 60573, CHANGELOG); Devise 5.0.4 is fixed | c |
-| Chatwoot | 57 | The super admin layout loads `rails-ujs.js`, which Action View no longer ships. 6abacb3160 (rails/rails 57157). Neither the CHANGELOG nor the upgrade guide says so | b |
+| Chatwoot | 57 | The super admin layout loads `rails-ujs.js`, which Action View no longer ships. 6abacb3160 (rails/rails 57157). Deliberate per the pull request, but neither the CHANGELOG nor the upgrade guide says so | b |
 | Chatwoot | 2 | administrate 1.0.0's search calls `String#mb_chars`, deprecated in 8.1 and removed in 76f770fd0 (CHANGELOG). Its main is fixed, unreleased | c |
 | Chatwoot | 9 | Overrides the private `ActiveJob::LogSubscriber#args_info`. dbc3a5d6d5 | d |
 | Chatwoot | 6 | Specs stub `GlobalID::Locator.locate`; Active Job calls `Locator.fetch`. 52306a97c (rails/rails 57742, CHANGELOG) | d |
@@ -76,7 +91,8 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 | Enum error lists the valid values | Still 1 in Mastodon (b) |
 | CW1 empty `where` | Gone: rails/rails 59642 |
 | CW2 `Resolver#_find_all` | Still over 140 in Chatwoot (d); rails/rails 59644 was closed |
-| CW4, CW5 | Still 2 and 2 in Chatwoot (b) |
+| CW4 params in the query string of a JSON GET | Still 2 in Chatwoot (b) |
+| CW5 polymorphic type written again on save | Still 2 in Chatwoot (b?): nothing documents that it overwrites a type assigned separately |
 | F1 (Forem) | Repro passes; Forem: FOREMF1 |
 | DS1 (Discourse) | DS1STATE |
 | DS2 | Gone: rails/rails 59595 |
@@ -85,4 +101,7 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 
 ## Not run
 
-NOTRUN
+* **Loomio on 8-1-stable.** Its activestorage-hotcell-client 1.2.0 needs Rails 8.2, so its base is the main its lock names,
+  `24b33779f4`, 199 commits before our pin. A regression older than that wouldn't show.
+* **Decidim, Zammad, OpenProject and Lago**, for lack of time. OpenProject's OP1 and OP8 fixes are merged but not rerun there.
+* **System and browser specs** of every app, and Forem on a Ruby 4: its `ddtrace` caps Ruby below 3.4.

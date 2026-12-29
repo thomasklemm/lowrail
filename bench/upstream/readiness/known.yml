@@ -121,7 +121,7 @@ findings:
     status: record-only
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
-    note: "button_to orders attributes differently and drops accept-charset (87f14c57f, CHANGELOG)"
+    note: "button_to adds accept-charset, puts hidden fields first and orders attributes differently (87f14c57f, CHANGELOG)"
   - id: SU-update-all
     suite: sure-shimmed.*
     signature: "update_all doesn't support distinct"
