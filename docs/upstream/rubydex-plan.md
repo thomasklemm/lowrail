@@ -72,6 +72,19 @@ Not now: incremental redesign (#960, parked by the maintainers), the DSL compile
 dead-code configuration (#1048, "a bit early"), and `self.class::X` through subclasses in the core (needs receiver
 types, #809; the add-on does it, conditional on a live owner).
 
+## Next finds: compare with CRuby (2026-12-29)
+
+The census above looks for unresolved and unused constants, not wrongly resolved ones. The
+[oracle](../../bench/upstream/rubydex_census/oracle/README.md) compares each target with CRuby's. First run: 26,962
+matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each, in this order:
+
+1. RBS class aliases (`class Mutex = Thread::Mutex`): `Mutex`, `Queue`, `SizedQueue` and `ConditionVariable` are never
+   declared. About 280 `.new` calls on these names in 12 of the 20 census apps (text search).
+2. Superclass expressions (`class X < DelegateClass(Type::Value)`): constants inside get no reference. 24 in Rails, none
+   in the 8 census apps scanned.
+
+Then: the oracle on booted census apps, and random edit sequences comparing an incremental graph with a fresh one.
+
 ## Pacing
 
 No external PR opened since early October has a review, including ours. Thomas, 2026-11-30: don't overwhelm the
