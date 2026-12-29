@@ -88,21 +88,26 @@ matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each
    surrounding module, as main already does for `S = Struct.new(:a) { def x; end }`.
 
 3. Doubled `DynamicConstantReference` diagnostics for call receivers and assigned values below a dynamic root: 554 in the
-   20 census apps on main, 563 with RDX13 ([cases](../../bench/upstream/rubydex_census/rdx13/README.md)). Cosmetic, so
-   not before maintainers respond.
+   20 census apps on main, 563 with RDX13 ([cases](../../bench/upstream/rubydex_census/rdx13/README.md)). Cosmetic. Built
+   as RDX15.
 
 Then: the oracle on booted census apps, and random edit sequences comparing an incremental graph with a fresh one.
 
-## Pacing
+## Order
 
-No external PR opened since early October has a review, including ours. Thomas, 2026-11-30: don't overwhelm the
-maintainers (DECISIONS). With 7 PRs and one issue open and no response yet, nothing new is posted. The one exception is RDX13, opened
-2026-12-29 as #1134 because Thomas asked for it, so 8 of 10 are open. Next in line, one
-at a time once a maintainer responds: the alias-order fix (RDX11), then the included-constant issue (approved by thermos-sol and Astra; no RDX12 PR: a fix on main
-conflicts with #1101/#1102, [feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)). The alias-order issue will not be posted: it is already reported as #811
-(open, correctness still under consideration), so its filename-dependent repro goes into RDX11's body, and without a
-fix nothing new is posted. Issue 3 (by-name `expr::NAME`) and RDX10 stay held. Nothing comments on #1091, #1101 or #1102 without
-Thomas.
+Thomas, 2026-12-29: we can keep opening PRs and have more open at once, so there is no wait for a maintainer response
+and no cap (DECISIONS). Each PR still needs an approving review, Neon's review and his OK. Eight are open, none with a
+maintainer response. Next:
+
+1. RDX14, RBS aliases. Astra and Neon approve the slim version; Thomas decides whether its precedence limits are
+   acceptable ([cases](../../bench/upstream/rubydex_census/rdx14/README.md#what-the-slim-version-gets-wrong)).
+2. RDX15, doubled diagnostics, stacked on RDX13. Cosmetic, so after the correctness fixes.
+3. The included-constant issue, approved by thermos-sol and Astra. No RDX12 PR: a fix on main conflicts with
+   #1101/#1102 ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)).
+
+The alias-order case (RDX11) is already reported as #811, open with correctness still under consideration, and has no
+small exact fix. Its filename-dependent repro goes into a PR body if there ever is one. Issue 3 (by-name `expr::NAME`)
+and RDX10 stay held. Nothing comments on #1091, #1101 or #1102 without Thomas.
 
 ## Performance (release build, 2026-11-30)
 
