@@ -96,6 +96,57 @@
     "top": {}
   },
   {
+    "app": "loomio",
+    "mode": "interp",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 interp",
+    "base_tests": 3660,
+    "tests": 3660,
+    "results": {
+      "pass": 3655,
+      "skip": 2,
+      "error": 2,
+      "fail": 1
+    },
+    "exit": 1,
+    "secs": 1146,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "loomio",
+    "mode": "yjit",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 3660,
+    "tests": 3660,
+    "results": {
+      "pass": 3655,
+      "skip": 2,
+      "error": 2,
+      "fail": 1
+    },
+    "exit": 1,
+    "secs": 1030,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "loomio",
+    "mode": "zjit",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 3660,
+    "tests": 3660,
+    "results": {
+      "pass": 3655,
+      "skip": 2,
+      "error": 2,
+      "fail": 1
+    },
+    "exit": 1,
+    "secs": 1109,
+    "differ": 0,
+    "top": {}
+  },
+  {
     "app": "redprints-cfp",
     "mode": "interp",
     "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 interp",
