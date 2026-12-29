@@ -193,6 +193,8 @@ suites:
       cld3: { git: "file:///tmp/readiness-gems/cld3", branch: main }
       commonmarker: { git: "file:///tmp/readiness-gems/commonmarker", branch: main }
       ecma-re-validator: { git: "file:///tmp/readiness-gems/ecma-re-validator", branch: main }
+      omniauth-rails_csrf_protection: "2.0.1" # 1.0.2 requires active_support/configurable, removed on main
+      readline: "0.0.4" # captain_chat.rake; not a default gem since Ruby 4.0
       active_record_query_trace: "1.9"
       redis-client: "0.32.0" # SU4: main's RedisCacheStore needs >= 0.28.0
       rspec-rails: "8.1.2"

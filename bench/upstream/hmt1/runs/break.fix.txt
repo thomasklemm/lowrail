@@ -24,10 +24,10 @@ categories empty? read, << new, read, save: records [3] rows 1 save_queries 3 re
 categories empty? read, << new, read, save, insert: records [4] rows 2 save_queries 3 read_queries 0 again 0
 categories empty? read, << new, read, reads in before_save and after_create: records [5] rows 1 save_queries 3 read_queries 0 again 0
 categories empty? read, << new, read in before_save: records [6] rows 1 save_queries 3 read_queries 0 again 0
-categories empty? read, build, read, save: records [7] rows 1 save_queries 3 read_queries 1 again 0
-categories empty? read, build, read, save, insert: records [8, 1] rows 2 save_queries 3 read_queries 1 again 0
-categories empty? read, build, read, reads in before_save and after_create: records [9] rows 1 save_queries 3 read_queries 1 again 0
-categories empty? read, build, read in before_save: records [10] rows 1 save_queries 3 read_queries 1 again 0
+categories empty? read, build, read, save: records [7] rows 1 save_queries 3 read_queries 0 again 0
+categories empty? read, build, read, save, insert: records [8] rows 2 save_queries 3 read_queries 0 again 0
+categories empty? read, build, read, reads in before_save and after_create: records [9] rows 1 save_queries 3 read_queries 0 again 0
+categories empty? read, build, read in before_save: records [10] rows 1 save_queries 3 read_queries 0 again 0
 categories empty? read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
 categories empty? read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
 categories empty? read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
@@ -67,10 +67,10 @@ categories size read, << new, read, save: records [11] rows 1 save_queries 3 rea
 categories size read, << new, read, save, insert: records [12] rows 2 save_queries 3 read_queries 0 again 0
 categories size read, << new, read, reads in before_save and after_create: records [13] rows 1 save_queries 3 read_queries 0 again 0
 categories size read, << new, read in before_save: records [14] rows 1 save_queries 3 read_queries 0 again 0
-categories size read, build, read, save: records [15] rows 1 save_queries 3 read_queries 1 again 0
-categories size read, build, read, save, insert: records [16, 1] rows 2 save_queries 3 read_queries 1 again 0
-categories size read, build, read, reads in before_save and after_create: records [17] rows 1 save_queries 4 read_queries 1 again 0
-categories size read, build, read in before_save: records [18] rows 1 save_queries 3 read_queries 1 again 0
+categories size read, build, read, save: records [15] rows 1 save_queries 3 read_queries 0 again 0
+categories size read, build, read, save, insert: records [16] rows 2 save_queries 3 read_queries 0 again 0
+categories size read, build, read, reads in before_save and after_create: records [17] rows 1 save_queries 3 read_queries 0 again 0
+categories size read, build, read in before_save: records [18] rows 1 save_queries 3 read_queries 0 again 0
 categories size read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
 categories size read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
 categories size read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
@@ -110,10 +110,10 @@ categories include? read, << new, read, save: records [19] rows 1 save_queries 3
 categories include? read, << new, read, save, insert: records [20] rows 2 save_queries 3 read_queries 0 again 0
 categories include? read, << new, read, reads in before_save and after_create: records [21] rows 1 save_queries 3 read_queries 0 again 0
 categories include? read, << new, read in before_save: records [22] rows 1 save_queries 3 read_queries 0 again 0
-categories include? read, build, read, save: records [23] rows 1 save_queries 3 read_queries 1 again 0
-categories include? read, build, read, save, insert: records [24, 1] rows 2 save_queries 3 read_queries 1 again 0
-categories include? read, build, read, reads in before_save and after_create: records [25] rows 1 save_queries 4 read_queries 1 again 0
-categories include? read, build, read in before_save: records [26] rows 1 save_queries 3 read_queries 1 again 0
+categories include? read, build, read, save: records [23] rows 1 save_queries 3 read_queries 0 again 0
+categories include? read, build, read, save, insert: records [24] rows 2 save_queries 3 read_queries 0 again 0
+categories include? read, build, read, reads in before_save and after_create: records [25] rows 1 save_queries 3 read_queries 0 again 0
+categories include? read, build, read in before_save: records [26] rows 1 save_queries 3 read_queries 0 again 0
 categories include? read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
 categories include? read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
 categories include? read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
@@ -153,10 +153,10 @@ categories ids read, << new, read, save: records [27] rows 1 save_queries 3 read
 categories ids read, << new, read, save, insert: records [28] rows 2 save_queries 3 read_queries 0 again 0
 categories ids read, << new, read, reads in before_save and after_create: records [29] rows 1 save_queries 3 read_queries 0 again 0
 categories ids read, << new, read in before_save: records [30] rows 1 save_queries 3 read_queries 0 again 0
-categories ids read, build, read, save: records [31] rows 1 save_queries 3 read_queries 1 again 0
-categories ids read, build, read, save, insert: records [32, 1] rows 2 save_queries 3 read_queries 1 again 0
-categories ids read, build, read, reads in before_save and after_create: records [33] rows 1 save_queries 4 read_queries 0 again 0
-categories ids read, build, read in before_save: records [34] rows 1 save_queries 3 read_queries 1 again 0
+categories ids read, build, read, save: records [31] rows 1 save_queries 3 read_queries 0 again 0
+categories ids read, build, read, save, insert: records [32] rows 2 save_queries 3 read_queries 0 again 0
+categories ids read, build, read, reads in before_save and after_create: records [33] rows 1 save_queries 3 read_queries 0 again 0
+categories ids read, build, read in before_save: records [34] rows 1 save_queries 3 read_queries 0 again 0
 categories ids read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
 categories ids read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
 categories ids read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
@@ -325,10 +325,10 @@ habtm empty? read, << new, read, save: records [59] rows 1 save_queries 3 read_q
 habtm empty? read, << new, read, save, insert: records [60] rows 2 save_queries 3 read_queries 0 again 0
 habtm empty? read, << new, read, reads in before_save and after_create: records [61] rows 1 save_queries 3 read_queries 0 again 0
 habtm empty? read, << new, read in before_save: records [62] rows 1 save_queries 3 read_queries 0 again 0
-habtm empty? read, build, read, save: records [63] rows 1 save_queries 3 read_queries 1 again 0
-habtm empty? read, build, read, save, insert: records [64, 1] rows 2 save_queries 3 read_queries 1 again 0
-habtm empty? read, build, read, reads in before_save and after_create: records [65] rows 1 save_queries 3 read_queries 1 again 0
-habtm empty? read, build, read in before_save: records [66] rows 1 save_queries 3 read_queries 1 again 0
+habtm empty? read, build, read, save: records [63] rows 1 save_queries 3 read_queries 0 again 0
+habtm empty? read, build, read, save, insert: records [64] rows 2 save_queries 3 read_queries 0 again 0
+habtm empty? read, build, read, reads in before_save and after_create: records [65] rows 1 save_queries 3 read_queries 0 again 0
+habtm empty? read, build, read in before_save: records [66] rows 1 save_queries 3 read_queries 0 again 0
 habtm empty? read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
 habtm empty? read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
 habtm empty? read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
@@ -362,10 +362,10 @@ habtm size read, << new, read, save: records [67] rows 1 save_queries 3 read_que
 habtm size read, << new, read, save, insert: records [68] rows 2 save_queries 3 read_queries 0 again 0
 habtm size read, << new, read, reads in before_save and after_create: records [69] rows 1 save_queries 3 read_queries 0 again 0
 habtm size read, << new, read in before_save: records [70] rows 1 save_queries 3 read_queries 0 again 0
-habtm size read, build, read, save: records [71] rows 1 save_queries 3 read_queries 1 again 0
-habtm size read, build, read, save, insert: records [72, 1] rows 2 save_queries 3 read_queries 1 again 0
-habtm size read, build, read, reads in before_save and after_create: records [73] rows 1 save_queries 4 read_queries 1 again 0
-habtm size read, build, read in before_save: records [74] rows 1 save_queries 3 read_queries 1 again 0
+habtm size read, build, read, save: records [71] rows 1 save_queries 3 read_queries 0 again 0
+habtm size read, build, read, save, insert: records [72] rows 2 save_queries 3 read_queries 0 again 0
+habtm size read, build, read, reads in before_save and after_create: records [73] rows 1 save_queries 3 read_queries 0 again 0
+habtm size read, build, read in before_save: records [74] rows 1 save_queries 3 read_queries 0 again 0
 habtm size read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
 habtm size read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
 habtm size read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
@@ -399,10 +399,10 @@ habtm include? read, << new, read, save: records [75] rows 1 save_queries 3 read
 habtm include? read, << new, read, save, insert: records [76] rows 2 save_queries 3 read_queries 0 again 0
 habtm include? read, << new, read, reads in before_save and after_create: records [77] rows 1 save_queries 3 read_queries 0 again 0
 habtm include? read, << new, read in before_save: records [78] rows 1 save_queries 3 read_queries 0 again 0
-habtm include? read, build, read, save: records [79] rows 1 save_queries 3 read_queries 1 again 0
-habtm include? read, build, read, save, insert: records [80, 1] rows 2 save_queries 3 read_queries 1 again 0
-habtm include? read, build, read, reads in before_save and after_create: records [81] rows 1 save_queries 4 read_queries 1 again 0
-habtm include? read, build, read in before_save: records [82] rows 1 save_queries 3 read_queries 1 again 0
+habtm include? read, build, read, save: records [79] rows 1 save_queries 3 read_queries 0 again 0
+habtm include? read, build, read, save, insert: records [80] rows 2 save_queries 3 read_queries 0 again 0
+habtm include? read, build, read, reads in before_save and after_create: records [81] rows 1 save_queries 3 read_queries 0 again 0
+habtm include? read, build, read in before_save: records [82] rows 1 save_queries 3 read_queries 0 again 0
 habtm include? read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
 habtm include? read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
 habtm include? read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0
@@ -436,10 +436,10 @@ habtm ids read, << new, read, save: records [83] rows 1 save_queries 3 read_quer
 habtm ids read, << new, read, save, insert: records [84] rows 2 save_queries 3 read_queries 0 again 0
 habtm ids read, << new, read, reads in before_save and after_create: records [85] rows 1 save_queries 3 read_queries 0 again 0
 habtm ids read, << new, read in before_save: records [86] rows 1 save_queries 3 read_queries 0 again 0
-habtm ids read, build, read, save: records [87] rows 1 save_queries 3 read_queries 1 again 0
-habtm ids read, build, read, save, insert: records [88, 1] rows 2 save_queries 3 read_queries 1 again 0
-habtm ids read, build, read, reads in before_save and after_create: records [89] rows 1 save_queries 4 read_queries 0 again 0
-habtm ids read, build, read in before_save: records [90] rows 1 save_queries 3 read_queries 1 again 0
+habtm ids read, build, read, save: records [87] rows 1 save_queries 3 read_queries 0 again 0
+habtm ids read, build, read, save, insert: records [88] rows 2 save_queries 3 read_queries 0 again 0
+habtm ids read, build, read, reads in before_save and after_create: records [89] rows 1 save_queries 3 read_queries 0 again 0
+habtm ids read, build, read in before_save: records [90] rows 1 save_queries 3 read_queries 0 again 0
 habtm ids read, =, read, save: records [2] rows 1 save_queries 2 read_queries 0 again 0
 habtm ids read, =, read, save, insert: records [2] rows 2 save_queries 2 read_queries 0 again 0
 habtm ids read, =, read, reads in before_save and after_create: records [2] rows 1 save_queries 2 read_queries 0 again 0

@@ -8,8 +8,8 @@ class Stamp < ActiveRecord::Base; belongs_to :badge; belongs_to :category; end
 class Badge < ActiveRecord::Base; belongs_to :rule; has_one :stamp; has_one :category, through: :stamp; end
 class Rule
   has_many :notes, through: :rule_categories
-  has_one :badge; has_one :stamp, through: :badge; has_many :badge_tags, through: :badge_category, source: :tags
-  has_one :badge_category, through: :stamp, source: :category
+  has_one :badge; has_one :stamp, through: :badge
+  has_one :badge_category, through: :stamp, source: :category; has_many :badge_tags, through: :badge_category, source: :tags
 end
 puts ActiveRecord.gem_version
 R = { size: ->(a) { a.size }, empty?: ->(a) { a.empty? }, include?: ->(a) { a.include?(CAT) }, ids: ->(a) { a.proxy_association.ids_reader }, to_a: ->(a) { a.to_a } }

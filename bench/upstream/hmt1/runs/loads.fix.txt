@@ -1,0 +1,29 @@
+8.2.0.alpha
+empty? strict loading, build, read, save, to_a: 1
+empty? strict loading, <<, read, save, to_a: 1
+empty? built and saved, read, save with a callback that loads: join rows: 1
+empty? to_a, through record built, read, save, to_a: [1]
+size strict loading, build, read, save, to_a: 1
+size strict loading, <<, read, save, to_a: 1
+size built and saved, read, save with a callback that loads: join rows: 1
+size to_a, through record built, read, save, to_a: [1]
+include? strict loading, build, read, save, to_a: 1
+include? strict loading, <<, read, save, to_a: 1
+include? built and saved, read, save with a callback that loads: join rows: 1
+include? to_a, through record built, read, save, to_a: [1]
+ids strict loading, build, read, save, to_a: 1
+ids strict loading, <<, read, save, to_a: 1
+ids built and saved, read, save with a callback that loads: join rows: 1
+ids to_a, through record built, read, save, to_a: [1]
+pluck strict loading, build, read, save, to_a: 1
+pluck strict loading, <<, read, save, to_a: 1
+pluck built and saved, read, save with a callback that loads: join rows: 1
+pluck to_a, through record built, read, save, to_a: [1]
+to_a strict loading, build, read, save, to_a: 1
+to_a strict loading, <<, read, save, to_a: 1
+to_a built and saved, read, save with a callback that loads: join rows: 1
+to_a to_a, through record built, read, save, to_a: [1]
+first strict loading, build, read, save, to_a: 1
+first strict loading, <<, read, save, to_a: 1
+first built and saved, read, save with a callback that loads: join rows: 1
+first to_a, through record built, read, save, to_a: [1]
