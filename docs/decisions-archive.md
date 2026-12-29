@@ -1171,3 +1171,33 @@ Replaced by Thomas's decision of 2026-12-21 to take the engine off main; it is a
 
 The paused-engine layout line and the seven lowering invariants left AGENTS.md; the invariants are kept in
 [prototype.md](prototype.md#lowering-invariants), next to how to restore the engine.
+
+## Limits dropped on 2026-12-29
+
+Thomas, 2026-12-29: "Wir können weiter PRs öffnen, alles in Ordnung, können mehr parallel offen sein, kein Problem".
+Every cap and waiting rule we had set ourselves is gone; rails/rails keeps the 15 that GitHub enforces, and ruby/ruby
+still opens only items Thomas names. `script/pr-queue` no longer counts unanswered PRs or reads `cap_exception`.
+
+### Submission queue: the rubydex cap and pacing
+
+> * **Don't overwhelm the rubydex maintainers** (Thomas, 2026-11-30): the cap of 10 is a ceiling, not a target. While
+>   none of our open rubydex PRs or issues has a maintainer response, nothing new is posted there (no PR, no issue);
+>   reviewed items wait in the queue as `held` with the reason. After a response, at most one new post at a time, the
+>   next only after that one has been answered. Fixes go to our open PRs, and a PR replaces an issue rather than adding
+>   to it.
+
+### Submission queue: the ruby/ruby cap and the gem cap
+
+> * **ruby/ruby: none open unless Thomas names the item** (2026-11-04): we have to get better at ruby/ruby PRs first.
+>   A named item opens once built and reviewed, after "Thomas can explain it first". Named and unopened: ZJIT lead 3
+>   (ZL3; 2026-11-14; held). Earlier exceptions are in the archive. Other recorded slots (GC pool-budget fix, Z13's top lead,
+>   Shopify/ruby#1064, #1065, #1091, #1058) don't open. At most 10 of ours open, all kinds counted. Open ones stay unless
+>   there is a reason to close one and report an issue instead, proposed to Thomas. One-item exceptions are recorded as the item's `cap_exception`. Not covered: ruby/ruby-bench, and a
+>   fix for our own test that turns others' CI red (2026-11-04).
+> * **Gems: at most 2 of our PRs without a maintainer response per repository** (2026-11-04); **ruby/ruby-bench** is
+>   exempt (2026-11-05), and **Shopify/rubydex** has its own cap: at most 10 of our PRs open (Thomas, 2026-11-30).
+
+### Playbook: pace on ruby/ruby
+
+> * **Pace on ruby/ruby** (once new PRs are allowed): at most 2 new a week, the next only after a maintainer responded
+>   to the previous; one PR per finding.

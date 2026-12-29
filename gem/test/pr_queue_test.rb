@@ -47,6 +47,23 @@ class PrQueueTest < Minitest::Test
     assert_equal %w[thermos], PrQueue.missing(item(passes).merge("waived" => [waiver.merge("reason" => "")]), 216)
   end
 
+  def test_opening_needs_the_contribution_rules_and_a_ci_run_on_the_current_head
+    ready = { "head" => "bbbbbbbbbb", "contributing" => "tests, CHANGELOG",
+              "ci" => { "head" => "bbbbbbb", "ran" => ["bundle exec rake test"] } }
+    assert_nil PrQueue.contribution_blocker(ready)
+    assert_match(/contributing:/, PrQueue.contribution_blocker(ready.merge("contributing" => " ")))
+    [nil, "green", { "head" => "aaaaaaaaaa", "ran" => ["bundle exec rake test"] }, { "head" => "bbbbbbbbbb", "ran" => [] }].each do |ci|
+      assert_match(/ci: record on this head/, PrQueue.contribution_blocker(ready.merge("ci" => ci)))
+    end
+  end
+
+  def test_only_rails_has_a_cap_on_open_prs
+    prs = Array.new(15) { { number: _1, draft: false } }
+    assert_equal "15/15 open", PrQueue.room("rails/rails", prs)
+    assert_nil PrQueue.room("rails/rails", prs.drop(1))
+    assert_nil PrQueue.room("ruby/ruby", prs)
+  end
+
   def test_diff_facts_name_the_conflicting_files_and_the_base_commits_on_the_pr_files
     Dir.mktmpdir do |dir|
       git = ->(*args) { PrQueue.run("git", "-C", dir, "-c", "user.name=t", "-c", "user.email=t@t", *args) }

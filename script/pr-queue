@@ -7,7 +7,7 @@
 #   script/pr-queue status         every item by state and rank, with fork head, passes, mergeability and base drift
 #   script/pr-queue next           the highest-ranked reviewed item whose repo has room
 #   script/pr-queue open ID [--draft]
-#   script/pr-queue ready ID       mark a draft ready for review (rails/rails: at most 15 non-draft)
+#   script/pr-queue ready ID       mark a draft ready for review
 #   script/pr-queue sync           pull draft/ready/merged/closed states from GitHub
 #   script/pr-queue rebase ID [--push]  rebuild a branch with only CHANGELOG conflicts on its base; --push force-pushes
 
@@ -34,11 +34,8 @@ module PrQueue
               "reviewer" => MODEL_REVIEWS }.freeze
   VERDICTS = %w[approve nits changes].freeze # approve and nits (no must-fix) count; changes doesn't
   THERMOS_LINES = 200
-  # Our open PRs per repo (DECISIONS, Submission queue). rails/rails: 15 open, drafts included. ruby/ruby: only items
-  # Thomas names, at most 10 open. Other repos: at most GEM_CAP open PRs without a maintainer response; ruby/ruby-bench is exempt; Shopify/rubydex: 10 open.
-  CAPS = { "rails/rails" => { open: 15, ready: 15 }, "ruby/ruby" => { open: 10 }, "ruby/ruby-bench" => {},
-           "Shopify/rubydex" => { open: 10 } }.freeze
-  GEM_CAP = 2
+  # Open PRs per author that GitHub allows on rails/rails, drafts included. No other repo has a cap (DECISIONS, Submission queue).
+  CAPS = { "rails/rails" => 15 }.freeze
   # script/ownership's check must be this recent to open (DECISIONS 2026-11-25, after TA1 duplicated an open PR).
   OWNERSHIP_DAYS = 3
   # /opt/git adds an Amp-Thread-ID trailer to commits and breaks `cat-file commit`.
@@ -120,7 +117,6 @@ module PrQueue
     list << "introduced_by must be a PR number or a quoted SHA" unless m["introduced_by"].nil? || m["introduced_by"].is_a?(Integer) || sha?(m["introduced_by"])
     list << "guard_review must be true or false" unless [nil, true, false].include?(m["guard_review"])
     list << "thread must be an Amp thread ID (T-...)" unless m["thread"].nil? || m["thread"].to_s.match?(THREAD)
-    list << "cap_exception needs by: Thomas, date and reason" unless m["cap_exception"].nil? || cap_exception?(m)
     list << "#{m['state']} needs pr" if %w[draft ready merged].include?(m["state"]) && !m["pr"]
     list << "no title" if item.title.empty?
     Array(m["passes"]).each do |pass|
@@ -192,9 +188,7 @@ module PrQueue
     query = <<~GRAPHQL
       query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
         pageInfo { hasNextPage endCursor }
-        nodes { ... on PullRequest { number isDraft mergeable repository { nameWithOwner }
-        comments(first: 50) { nodes { author { login } } }
-        reviews(first: 50) { nodes { author { login } } } } } } }
+        nodes { ... on PullRequest { number isDraft mergeable repository { nameWithOwner } } } } }
     GRAPHQL
     nodes, after = [], nil
     loop do
@@ -206,25 +200,14 @@ module PrQueue
       after = page.dig("pageInfo", "endCursor")
     end
     nodes.group_by { _1.dig("repository", "nameWithOwner").downcase }.transform_values do |prs|
-      prs.map do |pr|
-        others = (pr["comments"]["nodes"] + pr["reviews"]["nodes"]).map { _1.dig("author", "login") }
-        { number: pr["number"], draft: pr["isDraft"], mergeable: pr["mergeable"],
-          answered: others.any? { _1 && _1 != AUTHOR && !_1.end_with?("[bot]") } }
-      end
+      prs.map { { number: _1["number"], draft: _1["isDraft"], mergeable: _1["mergeable"] } }
     end
   end
 
-  # Nil when the repo has room for another PR (ready: for marking one more draft ready), else the reason.
-  # Drafts count toward the open cap.
-  def room(repo, prs, ready: false)
-    cap = CAPS.fetch(repo, { unanswered: GEM_CAP })
-    if ready
-      n = prs.count { !_1[:draft] }
-      "#{n}/#{cap[:ready]} non-draft" if cap[:ready] && n >= cap[:ready]
-    elsif cap[:open] && prs.size >= cap[:open] then "#{prs.size}/#{cap[:open]} open"
-    elsif cap[:unanswered] && (n = prs.count { !_1[:answered] }) >= cap[:unanswered]
-      "#{n}/#{cap[:unanswered]} without a maintainer response"
-    end
+  # Nil when the repo has room for another PR, else the reason.
+  def room(repo, prs)
+    cap = CAPS[repo]
+    "#{prs.size}/#{cap} open" if cap && prs.size >= cap
   end
 
   # Live facts per item from a blobless bare clone of the upstream repo under .lowrail/pr-queue:
@@ -291,10 +274,13 @@ module PrQueue
     end
   end
 
-  # Thomas's recorded exception to the repo's open cap for this one item (DECISIONS, Submission queue).
-  def cap_exception?(meta)
-    e = meta["cap_exception"]
-    e.is_a?(Hash) && e["by"] == "Thomas" && e["date"].is_a?(Date) && !e["reason"].to_s.empty?
+  # What the repo asks of contributors, and the commands its CI runs, run by us on this head (DECISIONS, Submission queue).
+  def contribution_blocker(meta)
+    return "no contributing: line; read CONTRIBUTING and the PR template and record what they ask for" if meta["contributing"].to_s.strip.empty?
+    ci = meta["ci"]
+    ran = ci.is_a?(Hash) && Array(ci["ran"]).any? { !_1.to_s.strip.empty? }
+    return if ran && same_sha?(ci["head"], meta["head"])
+    "no ci: record on this head; run the commands the repo's CI runs and record them"
   end
 
   def ownership_blocker(meta, today = Date.today)
@@ -323,7 +309,7 @@ module PrQueue
     return "no approving pass on this head from #{gaps.join(', ')}" unless gaps.empty?
     return "conflicts with #{item['base'] || 'main'}" unless fact[:clean]
     return "no body" if item.body.empty?
-    ownership_blocker(item.meta) || deps_problem(item, by_id)
+    contribution_blocker(item.meta) || ownership_blocker(item.meta) || deps_problem(item, by_id)
   end
 
   def next_step(item, fact, by_id)
@@ -342,7 +328,7 @@ module PrQueue
       return conflict if conflict
       return "review: #{gaps.join(', ')} on this head" unless gaps.empty?
       return "push the branch to #{item.fork}" if fact && !fact[:fork_head]
-      { "built" => "review", "in-review" => "set state: reviewed", "reviewed" => deps_problem(item, by_id) || ownership_blocker(item.meta) || "open",
+      { "built" => "review", "in-review" => "set state: reviewed", "reviewed" => deps_problem(item, by_id) || contribution_blocker(item.meta) || ownership_blocker(item.meta) || "open",
         "draft" => "ready when a slot frees" }.fetch(item["state"])
     end
   end
@@ -359,8 +345,7 @@ module PrQueue
       prs = all.fetch(repo.downcase, [])
       prs.each { mergeable[[repo, _1[:number]]] = _1[:mergeable] }
       prs.each { open_prs[[repo, _1[:number]]] = _1 }
-      puts "#{repo}: #{prs.size} open, #{prs.count { !_1[:draft] }} non-draft; " \
-           "room: #{room(repo, prs) || 'yes'}#{", ready: #{room(repo, prs, ready: true) || 'yes'}" if repo == 'rails/rails'}"
+      puts "#{repo}: #{prs.size} open, #{prs.count { !_1[:draft] }} non-draft; room: #{room(repo, prs) || 'yes'}"
     end
     puts
     stale = github_drift(list, open_prs)
@@ -461,7 +446,7 @@ module PrQueue
     # Checked before the PR exists, so a missing line can't leave an opened PR unrecorded.
     front = File.read(item.path).split(/^---\n/, 3)[1]
     abort "#{id}: item needs pr: and state: lines" unless %w[pr state].all? { front.match?(/^#{_1}:/) }
-    full = room(item["repo"], our_open_prs(item["repo"])) unless cap_exception?(item.meta)
+    full = room(item["repo"], our_open_prs(item["repo"]))
     if (blocker = open_blocker(item, live[id], by_id) || full)
       abort "#{id}: #{blocker}"
     end
@@ -491,9 +476,6 @@ module PrQueue
     lines = pr["additions"] + pr["deletions"]
     gaps = missing(item.meta, lines)
     abort "#{id}: no approving pass on this head from #{gaps.join(', ')}" unless gaps.empty?
-    if (full = room(item["repo"], our_open_prs(item["repo"]), ready: true))
-      abort "#{id}: no room, #{full}"
-    end
     mutation = "mutation($id: ID!) { markPullRequestReadyForReview(input: {pullRequestId: $id}) { pullRequest { isDraft } } }"
     gh("graphql", "-f", "query=#{mutation}", "-f", "id=#{pr['node_id']}")
     set(item, "state" => "ready")

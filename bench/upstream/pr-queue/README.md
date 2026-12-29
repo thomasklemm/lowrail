@@ -7,8 +7,8 @@ One file per prepared PR in `items/<ID>.md`: the metadata, the title and the bod
 ```
 script/pr-queue status          every item by state and rank: fork head, passes on it, diff size, mergeability, base drift, next step
 script/pr-queue next            the highest-ranked reviewed item whose repo has room
-script/pr-queue open ID --draft opens it (rails/rails only as draft), records pr and state
-script/pr-queue ready ID        marks a draft ready for review; rails/rails: at most 15 non-draft
+script/pr-queue open ID [--draft]  opens it (rails/rails never as draft), records pr and state
+script/pr-queue ready ID        marks a draft ready for review
 script/pr-queue sync            pulls draft/ready/merged/closed from GitHub
 script/pr-queue rebase ID       rebuilds a branch whose only conflicts are CHANGELOG files on the current base
 script/pr-queue rebase ID --push  ... and force-pushes it with a lease on the old head, updating head, built_on, note
@@ -36,6 +36,16 @@ writes the date, what it checked and the hits into the item's `ownership:` line.
 refuses an item without `thread:` (the owning thread, where reviews and maintainer feedback go) and a repository whose
 AI_POLICY, CONTRIBUTING or PR template bans AI-generated contributions, or can't be read; it prints other mentions of AI
 to read first ([DECISIONS](../../../docs/DECISIONS.md#upstream-etiquette)).
+
+## Contribution rules and CI commands
+
+`open` also refuses a reviewed item without these two lines, and `status` shows what is missing:
+
+* `contributing:` says in one line what the repository's CONTRIBUTING and PR template ask of a pull request: tests,
+  CHANGELOG, commit format, sign-off, CLA. Write "no CONTRIBUTING, no PR template" when there are none.
+* `ci:` lists the commands the repository's CI workflow runs for the changed code, as we ran them on the current
+  `head`, or the link to a green CI run of that head in our fork. Read the workflow file for them; the test file we
+  changed is not enough. A CI job that we couldn't run goes in `skipped` with the reason. A new head needs a new run.
 
 ## Rebasing a CHANGELOG-only conflict
 
@@ -137,7 +147,8 @@ evidence: [bench/upstream/form_helper_stack/body/fb1]  # repo paths with the raw
 rank: 2                       # 1 opens first
 risky: false                  # true: hot path, concurrency, earlier pushback or critical; critical gets Astra's adversarial round (DECISIONS, Required passes)
 guard_review: true            # optional: the change reviews our own safety guards (a record; it gates nothing)
-cap_exception: {by: Thomas, date: 2026-11-30, reason: ...}  # optional: Thomas allowed this item past the repo's open cap; only `open` reads it
+contributing: "tests required; CHANGELOG entry on top; one commit"  # what CONTRIBUTING and the PR template ask for; `open` requires it
+ci: {head: "ab0a99e41a", ran: ["cd actionview && bundle exec rake test", "bundle exec rubocop"], skipped: []}  # the commands the repo's CI runs, run on head; `open` requires it
 state: draft
 pr: 59667
 note:                         # one line: why it is held, superseded, ...
