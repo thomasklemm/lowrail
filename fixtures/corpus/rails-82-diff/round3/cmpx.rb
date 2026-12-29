@@ -8,17 +8,17 @@ show = 2 if show.zero?
 load = ->(name) { File.foreach("#{dir}/#{name}.tsv").to_h { |l| k, v = l.chomp.split("\t", 2); [k, v] } }
 aa, ma, mm, am = %w[81-from-81 main-from-81 main-from-main 81-from-main].map(&load)
 groups = Hash.new { |h, k| h[k] = [] }
-aa.each_key do |k|
+(aa.keys | ma.keys | mm.keys | am.keys).each do |k|
   g = k.sub(%r{/\d+\z}, "")
   if k.include?("-wire/") || k.end_with?("/writes")
     groups[["wire", g]] << [k, aa[k], am[k]] if aa[k] != am[k]
     next
   end
-  groups[["cross 8.1 writes, main reads", g]] << [k, ma[k], mm[k], aa[k]] if ma[k] != mm[k] && ma[k] != aa[k]
-  groups[["cross main writes, 8.1 reads", g]] << [k, am[k], aa[k], mm[k]] if am[k] != aa[k] && am[k] != mm[k]
+  groups[["cross 8.1 writes, main reads", g]] << [k, ma[k], mm[k]] if ma[k] != mm[k]
+  groups[["cross main writes, 8.1 reads", g]] << [k, am[k], aa[k]] if am[k] != aa[k]
   groups[["decode", g]] << [k, aa[k], mm[k]] if aa[k] != mm[k]
 end
-puts "keys: #{aa.size}"
+puts "keys: #{[aa, ma, mm, am].map(&:size).join('/')}"
 groups.sort.each do |(kind, g), rows|
   puts "#{kind}\t#{g}\t#{rows.size}"
   rows.first(show).each do |k, x, y, *|

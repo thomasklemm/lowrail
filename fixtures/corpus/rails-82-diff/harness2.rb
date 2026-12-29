@@ -251,6 +251,9 @@ Country = Struct.new(:id, :name, :cities)
 City = Struct.new(:id, :name)
 COUNTRIES = [Country.new(1, "Österreich", [City.new(10, "Wien")]), Country.new(2, "<Danger>", [City.new(20, "A&B"), City.new(21, "")]), Country.new(nil, "Nil", [])].freeze
 section2("view") do
+  require "active_support/testing/time_helpers"
+  clock = Object.new.extend(ActiveSupport::Testing::TimeHelpers)
+  clock.travel_to(Time.utc(2026, 11, 4, 10, 20, 30))
   I18n.available_locales = [:en]
   av = ActionView::Base.empty
   FORM_CASES.each_with_index do |c, i|
@@ -292,6 +295,7 @@ section2("view") do
     run("#{k}/button/#{i}", html: true) { [f.submit(c[:person][:name], h), f.button(c[:person][:name], h)].join }
     run("#{k}/value/#{i}", html: true) { f.text_field(:age, o.merge(value: c[:person][:score].then { tval(_1) })) }
   end
+  clock.travel_back
   TEXT_CASES.each_with_index do |c, i|
     s = c[:s]; ph = c[:phrase].is_a?(Array) && c[:phrase][0] == :re ? Regexp.new(c[:phrase][1]) : c[:phrase]
     k = "view/text"
