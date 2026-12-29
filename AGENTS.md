@@ -10,7 +10,7 @@ holds the rules for upstream work, and its first section lists what needs Thomas
    on other people's PRs or issues without his approval of that specific comment. Orbs draft and report to the
    coordinating thread; they don't post, ping or notify Thomas.
 2. **Upstream PRs go through the queue.** One file per candidate in `bench/upstream/pr-queue/items/`; open only with
-   `script/pr-queue open ID`, which checks caps, ownership and review passes on the exact head. Never work around a
+   `script/pr-queue open ID`, which checks contribution rules, CI runs, ownership and review passes on the exact head. Never work around a
    refusal.
 3. **Claims need evidence you ran.** Every measured number (allocations, instructions, time) in a body or record comes from a kept
    run with an A/A control

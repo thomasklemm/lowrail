@@ -41,11 +41,12 @@ to read first ([DECISIONS](../../../docs/DECISIONS.md#upstream-etiquette)).
 
 `open` also refuses a reviewed item without these two lines, and `status` shows what is missing:
 
-* `contributing:` says in one line what the repository's CONTRIBUTING and PR template ask of a pull request: tests,
-  CHANGELOG, commit format, sign-off, CLA. Write "no CONTRIBUTING, no PR template" when there are none.
-* `ci:` lists the commands the repository's CI workflow runs for the changed code, as we ran them on the current
-  `head`, or the link to a green CI run of that head in our fork. Read the workflow file for them; the test file we
-  changed is not enough. A CI job that we couldn't run goes in `skipped` with the reason. A new head needs a new run.
+* `contributing:` is one quoted string with what CONTRIBUTING and the PR template ask of a pull request: tests,
+  CHANGELOG, commit format, sign-off, CLA. Without either file, write `"no CONTRIBUTING, no PR template"`.
+* `ci:` has the tested SHA in `head` and, in `ran`, the exact test and lint commands from the repository's CI workflow
+  that we ran on it, or the URL of a green run of that head in our fork. The test file we changed is not enough. List
+  jobs we couldn't run in `skipped` with the reason, for example `["Windows: no Windows machine"]`. A new head needs a
+  new run. When the repository has no CI, list its own test command.
 
 ## Rebasing a CHANGELOG-only conflict
 

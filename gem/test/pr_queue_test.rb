@@ -50,10 +50,15 @@ class PrQueueTest < Minitest::Test
   def test_opening_needs_the_contribution_rules_and_a_ci_run_on_the_current_head
     ready = { "head" => "bbbbbbbbbb", "contributing" => "tests, CHANGELOG",
               "ci" => { "head" => "bbbbbbb", "ran" => ["bundle exec rake test"] } }
-    assert_nil PrQueue.contribution_blocker(ready)
-    assert_match(/contributing:/, PrQueue.contribution_blocker(ready.merge("contributing" => " ")))
-    [nil, "green", { "head" => "aaaaaaaaaa", "ran" => ["bundle exec rake test"] }, { "head" => "bbbbbbbbbb", "ran" => [] }].each do |ci|
-      assert_match(/ci: record on this head/, PrQueue.contribution_blocker(ready.merge("ci" => ci)))
+    fork_head = "bbbbbbbbbb4f1c"
+    assert_nil PrQueue.contribution_blocker(ready, fork_head)
+    [nil, " ", false, []].each do |rules|
+      assert_match(/contributing:/, PrQueue.contribution_blocker(ready.merge("contributing" => rules), fork_head))
+    end
+    [nil, "green", { "head" => "aaaaaaaaaa", "ran" => ["rake"] }, { "head" => "bbbbbbbbbb", "ran" => [] },
+     { "head" => "bbbbbbbbbb", "ran" => "rake" }, { "head" => "bbbbbbbbbb", "ran" => ["rake", nil] },
+     { "head" => "bbbbbbbbbb5555", "ran" => ["rake"] }].each do |ci|
+      assert_match(/ci: record on this head/, PrQueue.contribution_blocker(ready.merge("ci" => ci), fork_head))
     end
   end
 

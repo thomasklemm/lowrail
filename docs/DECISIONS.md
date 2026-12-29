@@ -231,7 +231,7 @@ column, row, link and sentence: would the reader miss it? If not, drop it. Bodie
   three sentences of his own what is wrong, what changes and why it is safe; he gets a short explanation with a
   minimal example. The agentic work comes after that. Open PRs and issues he can't stand behind close with one
   neutral line.
-* **One concern per PR**; a ruby/ruby PR touches the VM, YJIT or ZJIT, never two (tekknolagi).
+* **One concern per PR and one PR per finding**; a ruby/ruby PR touches the VM, YJIT or ZJIT, never two (tekknolagi).
 * **Cross-link interlocking changes in the body**, one sentence with owner/repo, updated as the other side moves, never
   as a comment. Every cross-repo reference carries owner/repo; link branches instead of naming them.
 * **ZJIT evidence in the tools' own format** (k0kubun, 2026-11-04): raw `run_benchmarks.rb` output and a stats diff in
@@ -393,11 +393,11 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   before the next PR, in any repository. Only rails/rails keeps a limit, because GitHub enforces it.
 * **ruby/ruby: none open unless Thomas names the item** (2026-11-04). A named item opens once built and reviewed,
   after "Thomas can explain it first". Named and unopened: ZJIT lead 3 (ZL3; 2026-11-14; held). Not covered:
-  ruby/ruby-bench, and a fix for our own test that turns others' CI red (2026-11-04).
+  ruby/ruby-bench.
 * **Read the repository's rules and run its CI commands before opening** (Thomas, 2026-12-29): record in the item's
   `contributing:` what CONTRIBUTING and the PR template ask for (tests, CHANGELOG, commit format, CLA), and follow it.
   Take the test and lint commands from the repository's CI workflow, run them on the exact head, locally or in our
-  fork, and record them in `ci:`. The test file we changed is not enough: ruby#21295 passed its own test and turned 31
+  fork, and record the commands or the green run's URL in `ci:`, with the jobs we couldn't run. The test file we changed is not enough: ruby#21295 passed its own test and turned 31
   checks red in ruby/spec. `script/pr-queue open` refuses an item without both.
 * **Stacked PRs open right away** (2026-11-05) with the stacked sentence; #N's body links back. Once #N merges, rebase
   the stacked PR to its own change. (GitHub's native stacking needs both branches in the base repo.)
@@ -430,7 +430,8 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   them; performance leads never.
 * **A regression is a claim until its cause is read** (Thomas, 2026-12-29): before a finding is called an upstream
   regression, read the PR that caused it with its description, inline review comments and linked issues, and look for a
-  sentence or test that intends the change. Quote what you found in the item. A reviewer then checks the finding
+  sentence or test that intends the change. Without a PR, read the commit. Quote what you found in the item, or say
+  what you read without finding a stated intent. A reviewer then checks the finding
   itself, before a fix is built. An `active_support` load change looked like a regression and was intended (WSR1).
 * **Raw data is committed or archived before a worker reports done** (2026-11-25), with its paths in the item's
   `evidence:`; `script/pr-queue status` flags a reviewed or later item whose body has numbers and no such path.

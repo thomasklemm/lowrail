@@ -275,11 +275,11 @@ module PrQueue
   end
 
   # What the repo asks of contributors, and the commands its CI runs, run by us on this head (DECISIONS, Submission queue).
-  def contribution_blocker(meta)
-    return "no contributing: line; read CONTRIBUTING and the PR template and record what they ask for" if meta["contributing"].to_s.strip.empty?
-    ci = meta["ci"]
-    ran = ci.is_a?(Hash) && Array(ci["ran"]).any? { !_1.to_s.strip.empty? }
-    return if ran && same_sha?(ci["head"], meta["head"])
+  def contribution_blocker(meta, head)
+    text = ->(value) { value.is_a?(String) && !value.strip.empty? }
+    return "no contributing: text; read CONTRIBUTING and the PR template and record what they ask for" unless text.(meta["contributing"])
+    ci = meta["ci"].is_a?(Hash) ? meta["ci"] : {}
+    return if ci["ran"].is_a?(Array) && ci["ran"].any? && ci["ran"].all?(&text) && same_sha?(ci["head"], head)
     "no ci: record on this head; run the commands the repo's CI runs and record them"
   end
 
@@ -309,7 +309,7 @@ module PrQueue
     return "no approving pass on this head from #{gaps.join(', ')}" unless gaps.empty?
     return "conflicts with #{item['base'] || 'main'}" unless fact[:clean]
     return "no body" if item.body.empty?
-    contribution_blocker(item.meta) || ownership_blocker(item.meta) || deps_problem(item, by_id)
+    contribution_blocker(item.meta, fact[:fork_head]) || ownership_blocker(item.meta) || deps_problem(item, by_id)
   end
 
   def next_step(item, fact, by_id)
@@ -328,8 +328,8 @@ module PrQueue
       return conflict if conflict
       return "review: #{gaps.join(', ')} on this head" unless gaps.empty?
       return "push the branch to #{item.fork}" if fact && !fact[:fork_head]
-      { "built" => "review", "in-review" => "set state: reviewed", "reviewed" => deps_problem(item, by_id) || contribution_blocker(item.meta) || ownership_blocker(item.meta) || "open",
-        "draft" => "ready when a slot frees" }.fetch(item["state"])
+      { "built" => "review", "in-review" => "set state: reviewed", "reviewed" => deps_problem(item, by_id) || contribution_blocker(item.meta, fact&.[](:fork_head) || item["head"]) || ownership_blocker(item.meta) || "open",
+        "draft" => "script/pr-queue ready" }.fetch(item["state"])
     end
   end
 
@@ -406,7 +406,7 @@ module PrQueue
 
   def next_item
     list, live, by_id = candidates
-    rooms = Hash.new { |h, repo| h[repo] = room(repo, our_open_prs(repo)) }
+    rooms = Hash.new { |h, repo| h[repo] = (room(repo, our_open_prs(repo)) if CAPS.key?(repo)) }
     list.each do |item|
       blocker = open_blocker(item, live[item.id], by_id) || rooms[item["repo"]]
       next puts("skip #{item.id}: #{blocker}") if blocker
@@ -446,7 +446,7 @@ module PrQueue
     # Checked before the PR exists, so a missing line can't leave an opened PR unrecorded.
     front = File.read(item.path).split(/^---\n/, 3)[1]
     abort "#{id}: item needs pr: and state: lines" unless %w[pr state].all? { front.match?(/^#{_1}:/) }
-    full = room(item["repo"], our_open_prs(item["repo"]))
+    full = room(item["repo"], our_open_prs(item["repo"])) if CAPS.key?(item["repo"])
     if (blocker = open_blocker(item, live[id], by_id) || full)
       abort "#{id}: #{blocker}"
     end

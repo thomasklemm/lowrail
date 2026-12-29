@@ -1178,6 +1178,9 @@ Thomas, 2026-12-29: "Wir können weiter PRs öffnen, alles in Ordnung, können m
 Every cap and waiting rule we had set ourselves is gone; rails/rails keeps the 15 that GitHub enforces, and ruby/ruby
 still opens only items Thomas names. `script/pr-queue` no longer counts unanswered PRs or reads `cap_exception`.
 
+Dropped with them, because every issue and every ruby/ruby PR needs Thomas's OK anyway: pacing for rubydex issues, the
+list of recorded ruby/ruby slots that don't open, and the ruby/ruby exception for a fix to our own test.
+
 ### Submission queue: the rubydex cap and pacing
 
 > * **Don't overwhelm the rubydex maintainers** (Thomas, 2026-11-30): the cap of 10 is a ceiling, not a target. While
@@ -1201,3 +1204,12 @@ still opens only items Thomas names. `script/pr-queue` no longer counts unanswer
 
 > * **Pace on ruby/ruby** (once new PRs are allowed): at most 2 new a week, the next only after a maintainer responded
 >   to the previous; one PR per finding.
+
+### Other references to room and pacing
+
+>   (not on ruby/ruby), drafts in repos with room, CHANGELOG-only rebases. rails/rails opening:
+
+>   why. A partial fix, or one that only moves the problem, does not qualify. The pacing rules for the repository
+>   still apply.
+
+>   items as drafts where the repo has room, every pass on the exact head.
