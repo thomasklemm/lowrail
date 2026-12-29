@@ -15,7 +15,7 @@ the differences and their commits, HOL1, reach into apps, and what was not cover
 ## Pins and method
 
 * **Rails:** 8-1-stable `0a79505032` (v8.1.4.1-344), main `6bbb7b4a3a` (2026-12-27 04:32 +0900), merge base
-  `8ae3d84277`. HOL1 is built on main `90a920b270` (2026-12-28 05:43 +0900), which still has the `has_one :through` form.
+  `8ae3d84277`. HOL1 is built on main `e74ea732ce` (2026-12-29), which still has the `has_one :through` form.
 * **Ruby 4.1.0** (`149c31e378`, `script/install-ruby`) on both sides; 8-1-stable runs on it. Both bundles pin
   sqlite3 2.10.2 (SQLite 3.54.1), pg 1.6.2, mysql2 0.5.7 and concurrent-ruby 1.3.8 and differ only in Rails and the gems it
   requires (main drops connection_pool, adds ractor-dispatch, psych, date, stringio).
@@ -105,34 +105,41 @@ subquery or a numbered window with no `LIMIT 1`, so the join yielded several row
 was never pushed. Main's fix leaves out `has_one :through`, since `reads_one_record?` is
 `has_one? && !through_reflection?`, and that form is what HOL1 now covers.
 
-* **Bug on main `90a920b270`:** `has_one :second_comment, -> { order(:id).offset(1) }, through: :first_post,
+* **Bug on main `e74ea732ce`:** `has_one :second_comment, -> { order(:id).offset(1) }, through: :first_post,
   source: :comments` under `eager_load`, `joins` or `left_joins` gives an owner a row for every comment past the
   first, so paginated owners come back wrong (author 1 twice in `pluck(:id)`: `[1, 1, 2, 3]`).
-* **Fix:** `reflection.reads_one_record?` → `reflection.has_one?` at the subquery's `limit!(1)`
-  ([patch](../../fixtures/corpus/rails-82-diff/patches/hol1-has-one-through-offset-limits-per-record.patch)). In that
-  loop `reflection` is the chain link, the through reflection itself at index 0. `reads_one_record?` is about reading
-  by a key of its own and stays right for `picks_one_record?`, the preloader and the association scope; the comment
-  above the line already says "A `has_one` reads one of the records its scope orders". Local branch
-  `thomasklemm/has-one-through-offset-limits-per-record` @ `b4cb008fbc` on `90a920b270`. Negative offsets are left alone on
-  purpose (Thomas): with `offset(-1)` on the through scope, `eager_load` returns records on main and nil for every
-  owner on head on SQLite and MariaDB, as main's plain `has_one` already does. `preload` returns records on both;
-  lazy loading returns records on SQLite and raises on MariaDB; PostgreSQL raises for all three on both trees.
-  Astra approved `b4cb008fbc` with that decision taken as given.
+* **Fix:** `reader.reads_one_record?` → `reader.has_one?` at the subquery's `limit!(1)`
+  ([patch](../../fixtures/corpus/rails-82-diff/patches/hol1-has-one-through-offset-limits-per-record.patch)).
+  `reader` is the chain link, the through reflection itself at index 0, or the source where the source picks its
+  records for each record in between. `reads_one_record?` is about reading by a key of its own and stays right for
+  `picks_one_record?`, the preloader and the association scope; the comment above the line already says "A
+  `has_one` reads one of the records its scope orders". Main dropped the `!scope.limit_value` guard on 2026-12-28, so
+  an explicit `limit` no longer keeps the `LIMIT 1` away. Branch `thomasklemm/has-one-through-offset-limits-per-record`
+  @ `987d2e2434` on `e74ea732ce`, pushed to thomasklemm/rails (rebuilt from `b4cb008fbc`, whose test and message it
+  keeps). Negative offsets are left alone on purpose (Thomas): with `offset(-1)` on the through scope, `eager_load`
+  returns records on main and nil for every owner on head on SQLite, as main's plain `has_one` already does. With
+  `limit(0)` and an offset, `eager_load` now matches lazy loading on head while `preload` still returns nil. Astra
+  approved `987d2e2434` with the negative-offset decision taken as given. Draft PR 5 in thomasklemm/rails, against
+  the fork's main.
 * **Test:** `test_eager_load_with_an_offset_through_a_record_in_between_reads_one_row_for_each_owner` gives author
-  1's first post a third comment. It fails without the change on SQLite, PostgreSQL and MariaDB (`[1, 1, 2, 3]`
-  instead of `[1, 2, 3]`), and a fix that adds `LIMIT 1` but drops the offset fails its record assertion. Scope tests
-  with the change: 63 / 130 / 63 runs. Association, relation and finder tests against base `90a920b270`: SQLite
-  3,475 vs 3,474 runs and PostgreSQL 3,554 vs 3,553, all passing; MariaDB 3,478 vs 3,477 with six
-  `find_or_create_by` concurrency failures or errors on each side.
-* **Through shapes** ([probe](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_through_offset_probe.rb), 19
-  shapes × 3 owner pages, `preload` and `eager_load` against lazy loading, owners with zero to four posts): the
-  change fixes `eager_load` in all 7 combinations it touches on each database, with the offset on the through
-  association itself (own order, desc order, unordered link, offset on the source, nested through, a source that is
-  itself a through) and makes nothing newly wrong apart from `offset(-1)` above (MariaDB's picks among unordered rows vary between runs on
-  both trees). `belongs_to` sources, `source_type` with an offset and an
-  explicit `limit(1).offset(1)` agree on base and head. `joins` and `left_joins` agree with lazy loading on every
-  page on head and return duplicate rows on main.
+  1's first post a third comment. It fails on base on SQLite, PostgreSQL and MariaDB (`[1, 1, 2, 3]` instead of
+  `[1, 2, 3]`) and passes on head; a fix that adds `LIMIT 1` but drops the offset fails its record assertion. Scope
+  tests on head: 92 / 162 / 95 runs. Association, relation and finder tests against base `e74ea732ce`: SQLite 3,554
+  vs 3,553 runs and PostgreSQL 3,636 vs 3,635, all passing; MariaDB 3,561 vs 3,560 with six `find_or_create_by`
+  concurrency failures or errors on each side.
+* **Through shapes** ([probe](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_through_offset_probe.rb), 26
+  shapes × 3 owner pages, `preload` and `eager_load` against lazy loading, owners with zero to four posts): on each
+  database the change fixes `eager_load` with the offset on the through association (own order, desc order,
+  unordered link, `limit(2)`, `limit(2).offset(1)`, nested through, a source that is itself a through) and makes
+  nothing newly wrong apart from `offset(-1)` above. MariaDB's picks among unordered rows vary between runs on both
+  trees. `belongs_to` sources, `has_one :through` sources, a `has_one` source with an offset, `source_type` with an
+  offset and an explicit `limit(1).offset(1)` agree on base and head. `joins` and `left_joins` agree with lazy loading
+  on every page on head and returned duplicate rows on main `90a920b270`.
 * **Still wrong on base and head, not in this patch:**
+  * **An offset on a `has_many` source** (`through: :first_post, source: :comments_after_first`) mispages owners
+    under `eager_load`: there `reader` is the `has_many` source. `reader.has_one? || self.reflection.has_one?` fixes
+    it too with nothing newly wrong in the probe and the scope tests green on SQLite and PostgreSQL; it is left for
+    Thomas to decide, since it goes beyond the one line.
   * **An ordered `has_one :through` without an offset** (`-> { order(id: :desc) }, through: :first_post`) is wrong
     under `eager_load`, unpaginated on SQLite and MariaDB and paginated on all three; nested through too. It is never
     partitioned: `applied_limits` gives a through association a limit only when its scope has a `limit` or `offset`,
@@ -143,12 +150,12 @@ was never pushed. Main's fix leaves out `has_one :through`, since `reads_one_rec
     `NoMethodError` (`undefined method 'right' for nil`) on the window adapters.
   * `preload` differs from lazy loading for a nested through with an offset, a source that is itself a through,
     and a polymorphic `source_type` link whose first record is another type.
-  * For the plain `has_one` on main: `eager_load` with `offset(-1)` finds no record on SQLite and MariaDB, an
-    explicit `limit(2).offset(1)` mispages owners with enough records, and `limit(0).offset(1)` returns `nil` where
-    lazy loading returns the second record.
-* **Upstream search (2026-12-27):** no open issue or PR covers it. The only open `limits_per_record` PR, kamipo's
-  composite-key match, changes `match_one_record` only. Merged since 2026-12-27: #61095, #61101, #61082, #61091.
-* Queue item [HOL1](../../bench/upstream/pr-queue/items/HOL1.md), `held` until Thomas has seen the draft in his fork. The draft isn't open yet: the connected GitHub token has only `public_repo` scope, and the fork refuses branches that bring in rails' workflow changes without the `workflow` scope.
+  * For the plain `has_one` on main: `eager_load` with `offset(-1)` finds no record on SQLite and MariaDB. An
+    explicit `limit(2).offset(1)` now agrees with lazy loading on main `e74ea732ce`.
+* **Upstream search (2026-12-29):** no open issue or PR covers it. chaadow's open PR 61138 changes how a
+  `source_type` link picks its records, not this line, and merges cleanly with the head. Merged since 2026-12-27:
+  #61095, #61101, #61082, #61091, #61103, #61106, #61109, #61112, #61127, #61128, #61129, #61130, #61137.
+* Queue item [HOL1](../../bench/upstream/pr-queue/items/HOL1.md), `held` until Thomas has seen the draft in his fork.
 
 With the option on, main matches lazy loading more often than with it off: 109–151 oracle failures per adapter
 against 220–265 with it off, and none new except MariaDB picks among tied or unordered rows. That does not show
@@ -182,3 +189,6 @@ the comparisons, probes and the Lobsters logs.
 [`runs-2026-12-27-hol1-v3.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/13db77c023dbff5388969f52c11cb45d98bec1b4/bench/upstream/rails_82_assoc/runs-2026-12-27-hol1-v3.tar.xz)
 (11 KB): the narrowed HOL1 head `b4cb008fbc` patch, the through probe on main, three candidates and head, the
 plain probe, joins checks, and test and suite logs on head and base.
+[`runs-2026-12-29-hol1-v4.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/d29144cfd9e34d8651f9f032b924f25a15bdcd99/bench/upstream/rails_82_assoc/runs-2026-12-29-hol1-v4.tar.xz)
+(10 KB): the rebuilt HOL1 head `987d2e2434` patch, the 26-shape through probe on main `e74ea732ce` and head, the
+unadopted source variant, and test and suite logs on head and base.

@@ -1,6 +1,6 @@
-From b4cb008fbcf594af619e4006a4ba09d1509371e7 Mon Sep 17 00:00:00 2001
+From 987d2e243490d3d9d9bdf430068600ea29467a42 Mon Sep 17 00:00:00 2001
 From: Thomas Klemm <github@tklemm.eu>
-Date: Sun, 27 Dec 2026 22:00:24 +0000
+Date: Tue, 29 Dec 2026 12:22:28 +0000
 Subject: [PATCH] Read one row for each owner of a `has_one :through` with an
  offset per record
 
@@ -31,32 +31,32 @@ record by a key of its own, which leaves `has_one :through` out. A
  2 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/activerecord/lib/active_record/associations/join_dependency/join_association.rb b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
-index d7227b9b38..4da67984f0 100644
+index a7b8b1c336..3aaa8a8508 100644
 --- a/activerecord/lib/active_record/associations/join_dependency/join_association.rb
 +++ b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
-@@ -76,7 +76,7 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
- 
-             # A `has_one` reads one of the records its scope orders, which the
-             # subquery picks with a `LIMIT` of its own, an `offset` and all.
--            scope.limit!(1) if partition && !scope.limit_value && reflection.reads_one_record?
-+            scope.limit!(1) if partition && !scope.limit_value && reflection.has_one?
+@@ -79,7 +79,7 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+             # source reads it for each record in between.
+             if partition
+               reader = in_between ? self.reflection.source_reflection : reflection
+-              scope.limit!(1) if reader.reads_one_record?
++              scope.limit!(1) if reader.has_one?
+             end
  
              # A link of the chain reads one record of its owner's, which the
-             # join cannot say: a query of its own matches the one it reads.
 diff --git a/activerecord/test/cases/associations/association_scope_limit_test.rb b/activerecord/test/cases/associations/association_scope_limit_test.rb
-index d2170eb015..db934ae1e1 100644
+index 1c858c932d..718efaaf4a 100644
 --- a/activerecord/test/cases/associations/association_scope_limit_test.rb
 +++ b/activerecord/test/cases/associations/association_scope_limit_test.rb
-@@ -1336,6 +1336,8 @@ class SingularAuthor < ActiveRecord::Base
+@@ -1383,6 +1383,8 @@ class SingularAuthor < ActiveRecord::Base
        limits_per_record: true
      has_one :latest_comment, -> { order(id: :desc).limit(1) }, through: :first_post,
        source: :comments, limits_per_record: true
 +    has_one :second_comment, -> { order(:id).offset(1) }, through: :first_post,
 +      source: :comments, limits_per_record: true
      has_many :first_post_comments, through: :first_post, source: :comments
-     belongs_to :ordered_address, -> { order(:id) }, class_name: "AuthorAddress",
-       foreign_key: :author_address_id
-@@ -1486,6 +1488,17 @@ def test_a_limit_through_a_record_in_between_stops_at_it
+     has_many :singular_posts, class_name: "AssociationScopeLimitSingularTest::SingularPost",
+       foreign_key: :author_id
+@@ -1610,6 +1612,17 @@ def test_a_limit_through_a_record_in_between_stops_at_it
            strategy.inspect
        end
      end

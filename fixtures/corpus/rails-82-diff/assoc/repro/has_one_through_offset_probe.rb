@@ -39,6 +39,9 @@ class Post < ActiveRecord::Base
   has_many :comments
   has_many :comments_after_first, -> { order(:id).offset(1) }, class_name: "Comment"
   has_many :replies, through: :comments
+  has_one :first_comment, -> { order(:id) }, class_name: "Comment"
+  has_one :second_comment, -> { order(:id).offset(1) }, class_name: "Comment"
+  has_one :first_comment_first_reply, through: :first_comment, source: :first_reply
 end
 class Author < ActiveRecord::Base
   # Links
@@ -55,6 +58,8 @@ class Author < ActiveRecord::Base
   has_one :t_off_desc, -> { order(rank: :desc, id: :desc).offset(1) }, through: :first_post, source: :comments
   has_one :t_off_unordered_link, -> { order(:id).offset(1) }, through: :any_post, source: :comments
   has_one :t_negative_off, -> { order(:id).offset(-1) }, through: :first_post, source: :comments
+  has_one :t_limit2, -> { order(:id).limit(2) }, through: :first_post, source: :comments
+  has_one :t_limit2_off, -> { order(:id).limit(2).offset(1) }, through: :first_post, source: :comments
   has_one :t_limit_off, -> { order(:id).limit(1).offset(1) }, through: :first_post, source: :comments
   # Ordered, no offset (control: picks one by order)
   has_one :t_ordered, -> { order(id: :desc) }, through: :first_post, source: :comments
@@ -74,6 +79,11 @@ class Author < ActiveRecord::Base
   has_one :t_nested_off, -> { order(:id).offset(1) }, through: :first_comment, source: :replies
   has_one :t_nested_ordered, -> { order(id: :desc) }, through: :first_comment, source: :replies
   has_one :t_source_through_off, -> { order(:id).offset(1) }, through: :first_post, source: :replies
+  # Source that is itself a has_one :through, and a has_one source with an offset
+  has_one :t_source_hot, through: :first_post, source: :first_comment_first_reply
+  has_one :t_source_hot_ordered, -> { order(id: :desc) }, through: :first_post, source: :first_comment_first_reply
+  has_one :t_source_hot_off, -> { order(:id).offset(1) }, through: :first_post, source: :first_comment_first_reply
+  has_one :t_source_has_one_off, through: :first_post, source: :second_comment
   # source_type
   has_one :t_source_type, through: :first_tagging, source: :item, source_type: "Post"
   has_one :t_source_type_off, -> { order(:id).offset(1) }, through: :first_tagging, source: :item, source_type: "Post"
