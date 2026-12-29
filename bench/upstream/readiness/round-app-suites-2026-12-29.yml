@@ -298,3 +298,9 @@ suites:
   solidus-api:
     <<: *solidus
     test: cd api && rspec
+  solidus-core-shimmed: # WSR1 stops core at load
+    <<: *solidus
+    share_base: solidus-core
+    shims:
+      - "sed -i 's/\"< 8.2\"/\"< 8.3\"/' core/solidus_core.gemspec"
+      - { tree: cand, run: "sed -i 's#^require .active_support/core_ext/class/attribute.#require \"active_support\"\\n&#' core/lib/spree/core/search/variant.rb" }
