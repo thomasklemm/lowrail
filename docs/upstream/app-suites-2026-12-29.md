@@ -1,7 +1,7 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
-We confirmed two Rails regressions in the completed suites. HMT1 is open as rails/rails 61165. AJK1 is fixed in its callers
-instead. We attribute every other main-only failure to a deliberate change, a gem, or an app's use of private API.
+We confirmed two new Rails regressions in the completed suites. HMT1 is open as rails/rails 61165. AJK1 is fixed in its callers
+instead. DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a deliberate change, a gem, or an app's use of private API.
 
 This repeats [the round of 2026-11-04](app-suites.md) before the 8.2 beta. Rails main `71e53a6a1e` (2,163 commits later)
 runs against 8-1-stable `db792e9640` (8.1.4.1), each app at its default branch's head of 2026-12-29. Both trees use the same
@@ -30,7 +30,8 @@ Shims change only the main tree, so that the suite can show what a boot failure 
 LOOMIOROW
 FOREMROW
 DISCOURSEROW
-SOLIDUSROW
+| Solidus core `1b847ce6b1` | 4.1.0 | 4,576 | clean | doesn't load (WSR1); clean with `active_support` required first | WSR1 (c, d) |
+| Solidus api, the same commit | 4.1.0 | 753 | clean | 1 | SO1 (b) |
 
 ## Regressions
 
@@ -96,9 +97,12 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 | CW4 params in the query string of a JSON GET | Still 2 in Chatwoot (b) |
 | CW5 polymorphic type written again on save | Still 2 in Chatwoot (b?): nothing documents that it overwrites a type assigned separately |
 | F1 (Forem) | Repro passes; Forem: FOREMF1 |
-| DS1 (Discourse) | DS1STATE |
+| DS1 (Discourse) a two-column `foreign_key` in the chat plugin | Still stops the seeding (a, held): 8.1 silently returned nothing. Fix open as discourse/discourse 45658; shimmed here |
+| SO1 attachments analyzed before validation | Still 1 in Solidus api (b) |
 | DS2 | Gone: rails/rails 59595 |
-| OP1, OP8 (OpenProject) | Merged as rails/rails 59661 and 59662; the suite was not rerun |
+| DC1 (Decidim) `FormTagHelper` without `token_tag` | Repro passes; the suite was not rerun |
+| OP1, OP8 (OpenProject) | Merged as rails/rails 59661 and 59662, OP1's repro passes; the suite was not rerun |
+| PI2, PI3 (private app) | Not rechecked |
 | Positional `Arel::Table.new` | Only warns: rails/rails 59574 |
 
 ## Not run

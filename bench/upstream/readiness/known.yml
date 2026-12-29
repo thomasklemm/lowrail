@@ -245,13 +245,6 @@ findings:
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: Solidus core requires a core extension without active_support first, which main no longer tolerates for class/attribute (dd3407e70)
-  - id: SO1
-    suite: solidus-api
-    signature: "expected.*nil"
-    status: record-only
-    record: docs/upstream/app-suites.md
-    checked: round-app-suites-2026-12-29 71e53a6a1e
-    note: attachments are analyzed before validation under 8.2 defaults
   - id: D-mocks
     suite: discourse-shimmed
     class: suite-did-not-load
@@ -260,6 +253,20 @@ findings:
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: Action Mailer no longer loads Active Job (1897e3587), so rspec-rails doesn't load the rspec-mocks file Discourse's spec support expects
+  - id: FO-redis
+    suite: forem-shimmed
+    signature: "private method .eval. called for an instance of RedisClient::Pipeline"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "Forem subclasses RedisCacheStore and overrides its private reads; the store now uses redis-client (CHANGELOG)"
+  - id: FO-session
+    suite: forem-shimmed
+    signature: "uninitialized constant ActionDispatch::Request::Session"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "the :nodoc: class is now ActionDispatch::Http::Session (7105d5af0)"
   # App suites (docs/upstream/app-suites.md), checked against the full run of round-app-suites.yml on main
   # bdb3d96012 (docs/upstream/readiness.md). Suite regexes name the variants a finding shows in.
   - id: S1
