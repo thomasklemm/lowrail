@@ -1,0 +1,77 @@
+diff --git a/activerecord/lib/active_record/associations/join_dependency/join_association.rb b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+index 3aaa8a8508..ca7a0c9e6c 100644
+--- a/activerecord/lib/active_record/associations/join_dependency/join_association.rb
++++ b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+@@ -86,6 +86,14 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+             # join cannot say: a query of its own matches the one it reads.
+             match_one_record(scope, reflection, table, foreign_table, foreign_klass) if index > 0 && !partition
+ 
++            if index.zero? && !partition && alias_tracker.limits_per_record? && reflection.limits_per_record? &&
++                reflection.has_one? && reflection_chain.size == 2 && reflection.source_reflection.collection? &&
++                !scope.has_limit_or_offset? && own_scope&.order_values&.compact_blank&.any? && !reflection.key_columns.empty?
++              inner = scope.reselect(reflection.key_columns.map { |key| table[key] }).limit(1).except(:lock)
++              inner.drop_global_optimizer_hints!
++              scope.where!(reflection.key_value(table).eq(Arel::Nodes::Grouping.new(inner.arel.ast)))
++            end
++
+             unless scope.references_values.empty?
+               associations = scope.eager_load_values | scope.includes_values
+ 
+@@ -350,7 +358,7 @@ def partition_join(scope, alias_tracker, applies, own:)
+           # the source for each record in between. One further in reaches neither.
+           def applied_limits(link, index, length)
+             if index.zero?
+-              if reflection.limits_per_record? && (!reflection.through_reflection? || own_limits?)
++              if reflection.limits_per_record? && (!reflection.through_reflection? || own_scope&.has_limit_or_offset?)
+                 :own
+               elsif reflection.source_limits_own_records?
+                 :source
+@@ -423,13 +431,10 @@ def untie_from_owner(joins, link, owner_table, owner_klass, within)
+             tie
+           end
+ 
+-          # Whether the `limit` is the association's own. The scope takes no
+-          # argument here: `check_eager_loadable!` has run.
+-          def own_limits?
+-            return @own_limits if defined?(@own_limits)
++          def own_scope
++            return @own_scope if defined?(@own_scope)
+ 
+-            scope = reflection.scope && reflection.scope_for(base_klass.unscoped)
+-            @own_limits = scope&.has_limit_or_offset?
++            @own_scope = reflection.scope && reflection.scope_for(base_klass.unscoped)
+           end
+ 
+           def append_constraints(join, constraints)
+diff --git a/activerecord/test/cases/associations/association_scope_limit_test.rb b/activerecord/test/cases/associations/association_scope_limit_test.rb
+index 718efaaf4a..a7f4282fe2 100644
+--- a/activerecord/test/cases/associations/association_scope_limit_test.rb
++++ b/activerecord/test/cases/associations/association_scope_limit_test.rb
+@@ -1385,6 +1385,8 @@ class SingularAuthor < ActiveRecord::Base
+       source: :comments, limits_per_record: true
+     has_one :second_comment, -> { order(:id).offset(1) }, through: :first_post,
+       source: :comments, limits_per_record: true
++    has_one :newest_comment, -> { order(id: :desc) }, through: :first_post,
++      source: :comments, limits_per_record: true
+     has_many :first_post_comments, through: :first_post, source: :comments
+     has_many :singular_posts, class_name: "AssociationScopeLimitSingularTest::SingularPost",
+       foreign_key: :author_id
+@@ -1623,6 +1625,18 @@ def test_eager_load_with_an_offset_through_a_record_in_between_reads_one_row_for
+       loaded = authors.eager_load(:second_comment).map { |author| [author.id, author.second_comment&.id] }
+       assert_equal expected, loaded
+     end
++
++    def test_eager_load_keeps_the_record_the_order_picks_through_a_record_in_between
++      authors = SingularAuthor.order(:id)
++      assert_equal authors.ids, authors.eager_load(:newest_comment).pluck(:id)
++
++      expected = authors.map { |author| [author.id, author.newest_comment&.id] }
++      assert_predicate expected.filter_map(&:last), :any?
++      loaded = authors.eager_load(:newest_comment).map { |author| [author.id, author.newest_comment&.id] }
++      assert_equal expected, loaded
++      assert_equal expected, authors.eager_load(:newest_comment, :first_post).map { |a| [a.id, a.newest_comment&.id] }
++      assert_equal authors.joins(:first_post).ids, authors.eager_load(:newest_comment).where.not(posts: { id: nil }).pluck(:id)
++    end
+   end
+ 
+   private

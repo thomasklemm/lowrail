@@ -147,8 +147,13 @@ was never pushed. Main's fix leaves out `has_one :through`, since `reads_one_rec
     raised `StatementInvalid` on all three databases where main runs. Astra's narrower alternative matches the key of
     the first record in that order with a correlated `LIMIT 1`, for an ordered `has_one` through one link to a
     collection. It needs no HOL1, keeps those queries working and fixes most ordered shapes in the probes, but not
-    nested through. It is a new code path, so adopting it waits on a decision
-    ([queue item](../../bench/upstream/pr-queue/items/HOL2.md)).
+    nested through. It was not adopted: a seven-part guard that still leaves nested through wrong, in code that
+    changes daily. Both patches are kept:
+    [split per owner](../../fixtures/corpus/rails-82-diff/patches/hol2-has-one-through-order-limits-per-record.patch)
+    and [correlated key](../../fixtures/corpus/rails-82-diff/patches/hol2-alternative-correlated-key.patch). The
+    [queue item](../../bench/upstream/pr-queue/items/HOL2.md) holds an issue draft for Thomas instead, with a
+    [script](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_through_order_issue.rb) that fails on main
+    `e74ea732ce` on SQLite: `eager_load` loads comment 1 where lazy loading and `preload` load comment 2.
   * An offset on the through link returns wrong rows under `eager_load`; offsets on both links raise
     `NoMethodError` (`undefined method 'right' for nil`) on the window adapters.
   * `preload` differs from lazy loading for a nested through with an offset, a source that is itself a through,
