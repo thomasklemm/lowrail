@@ -9,3 +9,13 @@ Main b5f102a2 against the fix, Ruby 4.0.9, debug builds. Source files: fork bran
   references below `described_class::` and similar roots. Six of those had resolved, all wrongly, e.g. Lago's
   `described_class::Sources::BillingSegment` to the `BillingSegment` model. No declaration and no dead-code candidate
   changes. Calls on such a path report the dynamic constant twice, as one-level paths do.
+
+## Not done: keep the bodies of classes below a dynamic path
+
+`dynamic-class-bodies.patch` indexes `class foo::Bar` and `class foo::Bar::Baz` as anonymous classes, like `Class.new`
+without a constant, so their methods, constants and references stay in the index under no wrong name. A five-input
+probe shows that in both backends. It is left out of RDX13 because upstream's `index_class_with_dynamic_names` and
+`index_module_with_dynamic_names` require that nothing is defined, and because the form is not used: a line search over
+the census corpus and the gem sources finds about 14,000 `class`/`module` lines with a qualified name and none with a
+dynamic root, except RuboCop's documentation comment. Without RDX1 these classes would also be dead-code candidates.
+Offer it if a maintainer objects to the lost bodies.
