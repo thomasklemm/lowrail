@@ -52,6 +52,31 @@
     "log": "e118bd6193"
   },
   {
+    "app": "mastodon",
+    "id": "./spec/fabrication/fabricators_spec.rb[20:1]",
+    "modes": [
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "yjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "log": "d7804a41a5"
+  },
+  {
     "app": "sure",
     "id": "Provider::JevTest#test_requires_an_explicit_Jev_key_rather_than_borrowing_an_OpenRouter_one",
     "modes": [

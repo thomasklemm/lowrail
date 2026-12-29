@@ -112,6 +112,22 @@
     "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/flow-zjit/test/integration/runner_protocol_conformance_test.rb:84"
   },
   {
+    "app": "mastodon",
+    "mode": "zjit",
+    "id": "./spec/fabrication/fabricators_spec.rb[20:1]",
+    "base": [
+      "fail",
+      "ActiveRecord::RecordNotUnique",
+      "PG::UniqueViolation: ERROR:  duplicate key value violates unique constraint \"index_admin_server_checks_on_key\""
+    ],
+    "got": [
+      "pass",
+      null,
+      ""
+    ],
+    "loc": "./spec/fabrication/fabricators_spec.rb"
+  },
+  {
     "app": "sure",
     "mode": "interp",
     "id": "Provider::JevTest#test_uses_the_Jev_key_when_one_is_explicitly_set",

@@ -149,6 +149,54 @@
     "top": {}
   },
   {
+    "app": "mastodon",
+    "mode": "interp",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",
+    "base_tests": 7748,
+    "tests": 7748,
+    "results": {
+      "pass": 7725,
+      "skip": 5,
+      "fail": 18
+    },
+    "exit": 1,
+    "secs": 1007,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "mastodon",
+    "mode": "yjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 7748,
+    "tests": 7748,
+    "results": {
+      "pass": 7725,
+      "skip": 5,
+      "fail": 18
+    },
+    "exit": 1,
+    "secs": 917,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "mastodon",
+    "mode": "zjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 7748,
+    "tests": 7748,
+    "results": {
+      "pass": 7725,
+      "skip": 5,
+      "fail": 18
+    },
+    "exit": 1,
+    "secs": 1004,
+    "differ": 1,
+    "top": {}
+  },
+  {
     "app": "redprints-cfp",
     "mode": "interp",
     "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",

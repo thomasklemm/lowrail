@@ -404,7 +404,7 @@ module RubyDifferential
     cmd += args if args
     FileUtils.rm_f([raw, "#{raw}.jit"])
     start = Time.now
-    pid = spawn(e, "timeout", "-k", "10", timeout.to_s, *cmd, chdir: work, out: log, err: %i[child out], unsetenv_others: false)
+    pid = spawn(e, "timeout", "-k", "10", timeout.to_s, *cmd, chdir: work, in: File::NULL, out: log, err: %i[child out], unsetenv_others: false)
     Process.wait(pid)
     jitstate = File.exist?("#{raw}.jit") ? File.read("#{raw}.jit").lines.to_h { _1.chomp.split("=", 2) } : {}
     { "exit" => $?.exitstatus || -$?.termsig.to_i, "secs" => (Time.now - start).round, "jit" => jitstate,
