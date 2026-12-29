@@ -24,9 +24,10 @@ module PrQueue
   AUTHOR = "thomasklemm"
   STATES = %w[built in-review reviewed draft ready merged closed held superseded].freeze
   KINDS = %w[fix perf docs restore feature].freeze
-  REVIEWERS = %w[skeptic claude-code sol astra thermos thermos-sol thermos-opus thermos-astra thermos-fable opus fable thomas].freeze
+  REVIEWERS = %w[skeptic claude-code sol astra thermos thermos-sol thermos-opus thermos-astra thermos-fable opus fable neon thomas].freeze
   # One model review on the other model plus Thomas by hand (DECISIONS, Required passes, 2026-12-21).
-  MODEL_REVIEWS = REVIEWERS - %w[skeptic thomas]
+  # Neon reviews in addition and never counts as that review (DECISIONS, 2026-12-29).
+  MODEL_REVIEWS = REVIEWERS - %w[skeptic neon thomas]
   # Over THERMOS_LINES the review is a thermos review; older items name the model it ran on (thermos-sol was the default).
   THERMOS_REVIEWS = %w[thermos-sol thermos-opus thermos-astra thermos-fable].freeze
   ACCEPTS = { "claude-code" => %w[claude-code] + THERMOS_REVIEWS, "thermos" => %w[thermos] + THERMOS_REVIEWS,

@@ -16,6 +16,10 @@ These hold above everything below.
   afterwards. When Thomas asks for a specific action himself (for example "push the test removal"), that request is
   his review. The etiquette below still decides whether a comment belongs at all (no pings, no burndown data).
   Releases and publishing lowrail-profile still need Thomas.
+* **Neon also reviews every new PR** (Thomas, 2026-12-29): Gemini 4 Neon (`google-vertex/gemini-4-neon`) reviews each
+  upstream PR before it opens, in addition to the review above, never instead of it. A subagent in the lead's orb is
+  enough. The coordinator or lead reproduces its findings before acting on them, because it overstates. It runs only
+  while Amp is open on one of Thomas's devices; when it can't run, the item's note says so and the review follows later.
 * **No comments on other people's PRs or issues** (measurements, reviews, suggestions, thanks) **unless Thomas approved
   that specific comment** ([details](#no-comments-on-others-prs-without-thomass-approval-thomas-2026-11-04)). Orbs
   draft at most and ask the coordinator, who asks Thomas.
@@ -520,8 +524,7 @@ Thomas, 2026-12-21; merges the review and model rules of 2026-11-17 to 2026-12-2
 * **Extra passes are the coordinator's call**, recorded in the item's note with the reason: Opus when OpenAI's checks
   stop a review, for crash and memory-safety fixes and our own safety guards; Fable (`anthropic/claude-fable-5-2`, its
   own quota) for hard investigations, deep design or exactness questions and special reviews; Sol (`openai/gpt-6.2-sol`
-  at `high`) or Gemini 4 Neon (`google-vertex/gemini-4-neon`, planning and debugging; check its claims, it overstates
-  what it finds) where they help.
+  at `high`) where it helps. Neon reviews every new PR ([What needs Thomas](#what-needs-thomas)).
 * **Models:** Claude threads run as plain Opus 5.5, not Claude Code external agents, at `high` for reviews, exactness
   work and hard builds and `medium` for record updates, reruns and small follow-ups. Sonnet 5.5
   (`anthropic/claude-sonnet-5-5`, trial since 2026-11-27, no decision recorded) runs only mechanical threads:
