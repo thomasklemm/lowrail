@@ -1,0 +1,54 @@
+[
+  {
+    "app": "flow",
+    "id": "RunnerProtocolConformanceTest#test_the_timestamp_matcher_takes_only_the_canonical_UTC_form_of_a_real_instant",
+    "modes": [
+      "interp",
+      "yjit",
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "fail:Minitest::Assertion",
+        "fail:Minitest::Assertion",
+        "fail:Minitest::Assertion"
+      ],
+      "yjit": [
+        "fail:Minitest::Assertion",
+        "fail:Minitest::Assertion",
+        "fail:Minitest::Assertion"
+      ],
+      "zjit": [
+        "fail:Minitest::Assertion",
+        "fail:Minitest::Assertion",
+        "fail:Minitest::Assertion"
+      ]
+    },
+    "log": "3d6e98aaf6"
+  },
+  {
+    "app": "flow",
+    "id": "WorkspaceSignupTicketTest#test_what_it_carries_cannot_be_read_from_the_link",
+    "modes": [
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "error:ArgumentError",
+        "pass",
+        "pass"
+      ],
+      "yjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "log": "375f0917b7"
+  }
+]

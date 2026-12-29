@@ -46,5 +46,69 @@
       "Got 6 failures from failure aggregation block:"
     ],
     "loc": "./spec/config/parallel_coverage_spec.rb"
+  },
+  {
+    "app": "flow",
+    "mode": "interp",
+    "id": "RunnerProtocolConformanceTest#test_the_timestamp_matcher_takes_only_the_canonical_UTC_form_of_a_real_instant",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "fail",
+      "Minitest::Assertion",
+      "\"2026-10-31T23:59:60Z\" must not match $type: timestamp"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/flow-interp/test/integration/runner_protocol_conformance_test.rb:84"
+  },
+  {
+    "app": "flow",
+    "mode": "yjit",
+    "id": "RunnerProtocolConformanceTest#test_the_timestamp_matcher_takes_only_the_canonical_UTC_form_of_a_real_instant",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "fail",
+      "Minitest::Assertion",
+      "\"2026-10-31T23:59:60Z\" must not match $type: timestamp"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/flow-yjit/test/integration/runner_protocol_conformance_test.rb:84"
+  },
+  {
+    "app": "flow",
+    "mode": "zjit",
+    "id": "WorkspaceSignupTicketTest#test_what_it_carries_cannot_be_read_from_the_link",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "error",
+      "ArgumentError",
+      "ArgumentError: invalid base64"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/flow-zjit/test/services/workspace_signup_ticket_test.rb:48"
+  },
+  {
+    "app": "flow",
+    "mode": "zjit",
+    "id": "RunnerProtocolConformanceTest#test_the_timestamp_matcher_takes_only_the_canonical_UTC_form_of_a_real_instant",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "fail",
+      "Minitest::Assertion",
+      "\"2026-10-31T23:59:60Z\" must not match $type: timestamp"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/flow-zjit/test/integration/runner_protocol_conformance_test.rb:84"
   }
 ]

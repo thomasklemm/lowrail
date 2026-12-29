@@ -54,6 +54,59 @@
     }
   },
   {
+    "app": "flow",
+    "mode": "interp",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",
+    "base_tests": 9714,
+    "tests": 9714,
+    "results": {
+      "pass": 9712,
+      "fail": 2
+    },
+    "exit": 1,
+    "secs": 1942,
+    "differ": 1,
+    "top": {
+      "Minitest::Assertion": 1
+    }
+  },
+  {
+    "app": "flow",
+    "mode": "yjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 9714,
+    "tests": 9714,
+    "results": {
+      "pass": 9712,
+      "fail": 2
+    },
+    "exit": 1,
+    "secs": 2094,
+    "differ": 1,
+    "top": {
+      "Minitest::Assertion": 1
+    }
+  },
+  {
+    "app": "flow",
+    "mode": "zjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 9714,
+    "tests": 9714,
+    "results": {
+      "pass": 9711,
+      "error": 1,
+      "fail": 2
+    },
+    "exit": 1,
+    "secs": 2124,
+    "differ": 2,
+    "top": {
+      "Minitest::Assertion": 1,
+      "ArgumentError": 1
+    }
+  },
+  {
     "app": "lobsters",
     "mode": "interp",
     "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",

@@ -238,7 +238,7 @@ module RubyDifferential
       File.write(path, text.sub(from, to))
     end
     case app
-    when "mastodon" then edit_file.("spec/rails_helper.rb", "require 'rspec/rails'\n", "require 'rspec/rails'\nrequire #{RSPEC_FIX.inspect} # rdiff\n")
+    when "mastodon", "chatwoot" then edit_file.("spec/rails_helper.rb", "require 'rspec/rails'\n", "require 'rspec/rails'\nrequire #{RSPEC_FIX.inspect} # rdiff\n")
     when "casa", "lobsters", "react-starter-kit", "redprints-cfp" then edit_file.("spec/rails_helper.rb", %(require "rspec/rails"\n), %(require "rspec/rails"\nrequire #{RSPEC_FIX.inspect} # rdiff\n))
     when "rubygems"
       edit_file.("config/environments/test.rb", %(config.cache_store = :mem_cache_store, ENV["MEMCACHED_URL"]\n),
@@ -290,6 +290,10 @@ module RubyDifferential
     # (frontier-master/mastodon.sh drops it from census setups).
     if app == "mastodon" && File.read(gf).match?(/^ *gem 'flatware-rspec'/)
       File.write(gf, File.read(gf).gsub(/^ *gem 'flatware-rspec'.*\n/, ""))
+    end
+    # active_record_query_trace 1.8 calls LogSubscriber.attach_to, which Rails main removed; the app never enables it in tests.
+    if app == "chatwoot" && File.read(gf).match?(/^ *gem 'active_record_query_trace'/)
+      File.write(gf, File.read(gf).gsub(/^ *gem 'active_record_query_trace'.*\n/, ""))
     end
     # Rails main's actionmailer no longer depends on activejob, which Discourse's mailers still load and its
     # Gemfile does not list (it names Rails components one by one).
