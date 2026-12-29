@@ -52,5 +52,89 @@
     "top": {
       "RSpec::Expectations::MultipleExpectationsNotMetError": 1
     }
+  },
+  {
+    "app": "lobsters",
+    "mode": "interp",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",
+    "base_tests": 927,
+    "tests": 927,
+    "results": {
+      "pass": 927
+    },
+    "exit": 0,
+    "secs": 142,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "lobsters",
+    "mode": "yjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 927,
+    "tests": 927,
+    "results": {
+      "pass": 927
+    },
+    "exit": 0,
+    "secs": 119,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "lobsters",
+    "mode": "zjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 927,
+    "tests": 927,
+    "results": {
+      "pass": 927
+    },
+    "exit": 0,
+    "secs": 176,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "interp",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 50
+    },
+    "exit": 0,
+    "secs": 23,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "yjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 50
+    },
+    "exit": 0,
+    "secs": 26,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "zjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 50
+    },
+    "exit": 0,
+    "secs": 32,
+    "differ": 0,
+    "top": {}
   }
 ]

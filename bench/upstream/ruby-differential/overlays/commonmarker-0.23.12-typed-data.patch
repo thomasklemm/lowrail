@@ -1,0 +1,78 @@
+diff --git a/ext/commonmarker/commonmarker.c b/ext/commonmarker/commonmarker.c
+index 300adc7..8ddf33c 100644
+--- a/ext/commonmarker/commonmarker.c
++++ b/ext/commonmarker/commonmarker.c
+@@ -51,10 +51,19 @@ static VALUE commonmarker_cstr_adopt(const char *str, rb_encoding *enc) {
+   return ret;
+ }
+ 
++/* The node and whether this object frees it: Ruby 4.1 has no RDATA(val)->dfree to toggle. */
++typedef struct {
++  cmark_node *node;
++  int owned;
++} cm_box;
++
+ static void rb_mark_c_struct(void *data) {
+-  cmark_node *node = data;
++  cmark_node *node = ((cm_box *)data)->node;
+   cmark_node *child;
+ 
++  if (!node)
++    return;
++
+   /* Mark the parent to make sure that the tree won't be freed as
+      long as a child node is referenced. */
+   cmark_node *parent = cmark_node_parent(node);
+@@ -83,12 +92,25 @@ static void rb_mark_c_struct(void *data) {
+ static void rb_free_c_struct(void *data) {
+   /* It's important that the `free` function does not inspect the
+      node data, as it may be part of a tree that was already freed. */
+-  cmark_node_free(data);
++  cm_box *box = data;
++  if (box->owned)
++    cmark_node_free(box->node);
++  xfree(box);
+ }
+ 
++static const rb_data_type_t cm_node_type = {
++    "CommonMarker::Node", {rb_mark_c_struct, rb_free_c_struct, 0}, 0, 0, 0};
++
++static cm_box *cm_box_get(VALUE val) {
++  return rb_check_typeddata(val, &cm_node_type);
++}
++
++#undef Data_Get_Struct
++#define Data_Get_Struct(obj, type, sval) ((sval) = cm_box_get(obj)->node)
++
+ static VALUE rb_node_to_value(cmark_node *node) {
+   void *user_data;
+-  RUBY_DATA_FUNC free_func;
++  cm_box *box;
+   VALUE val;
+ 
+   if (node == NULL)
+@@ -99,8 +121,9 @@ static VALUE rb_node_to_value(cmark_node *node) {
+     return (VALUE)user_data;
+ 
+   /* Only free tree roots. */
+-  free_func = cmark_node_parent(node) ? NULL : rb_free_c_struct;
+-  val = Data_Wrap_Struct(rb_cNode, rb_mark_c_struct, free_func, node);
++  val = TypedData_Make_Struct(rb_cNode, cm_box, &cm_node_type, box);
++  box->node = node;
++  box->owned = !cmark_node_parent(node);
+   cmark_node_set_user_data(node, (void *)val);
+ 
+   return val;
+@@ -108,10 +131,10 @@ static VALUE rb_node_to_value(cmark_node *node) {
+ 
+ /* If the node structure is changed, the finalizers must be updated. */
+ 
+-static void rb_parent_added(VALUE val) { RDATA(val)->dfree = NULL; }
++static void rb_parent_added(VALUE val) { cm_box_get(val)->owned = 0; }
+ 
+ static void rb_parent_removed(VALUE val) {
+-  RDATA(val)->dfree = rb_free_c_struct;
++  cm_box_get(val)->owned = 1;
+ }
+ 
+ static cmark_parser *prepare_parser(VALUE rb_options, VALUE rb_extensions) {
