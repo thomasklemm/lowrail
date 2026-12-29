@@ -46,5 +46,69 @@
       "Got 6 failures from failure aggregation block:"
     ],
     "loc": "./spec/config/parallel_coverage_spec.rb"
+  },
+  {
+    "app": "chatwoot",
+    "mode": "yjit",
+    "id": "./spec/models/working_hour_spec.rb[1:5:1]",
+    "base": [
+      "pass",
+      null,
+      ""
+    ],
+    "got": [
+      "fail",
+      "RSpec::Expectations::ExpectationNotMetError",
+      ""
+    ],
+    "loc": "./spec/models/working_hour_spec.rb"
+  },
+  {
+    "app": "chatwoot",
+    "mode": "yjit",
+    "id": "./spec/models/working_hour_spec.rb[1:5:2]",
+    "base": [
+      "pass",
+      null,
+      ""
+    ],
+    "got": [
+      "fail",
+      "RSpec::Expectations::ExpectationNotMetError",
+      ""
+    ],
+    "loc": "./spec/models/working_hour_spec.rb"
+  },
+  {
+    "app": "chatwoot",
+    "mode": "zjit",
+    "id": "./spec/models/working_hour_spec.rb[1:5:1]",
+    "base": [
+      "fail",
+      "RSpec::Expectations::ExpectationNotMetError",
+      ""
+    ],
+    "got": [
+      "pass",
+      null,
+      ""
+    ],
+    "loc": "./spec/models/working_hour_spec.rb"
+  },
+  {
+    "app": "chatwoot",
+    "mode": "zjit",
+    "id": "./spec/models/working_hour_spec.rb[1:5:2]",
+    "base": [
+      "fail",
+      "RSpec::Expectations::ExpectationNotMetError",
+      ""
+    ],
+    "got": [
+      "pass",
+      null,
+      ""
+    ],
+    "loc": "./spec/models/working_hour_spec.rb"
   }
 ]
