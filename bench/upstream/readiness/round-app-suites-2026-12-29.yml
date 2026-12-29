@@ -65,6 +65,13 @@ suites:
     shims:
       - { tree: cand, run: "sed -i 's/insert_after Rack::Sendfile, Rack::Deflater/insert_before ActionDispatch::Static, Rack::Deflater/; s/insert_before Rack::Sendfile, AssetCacheControl/insert_before Rack::Deflater, AssetCacheControl/' config/application.rb" }
 
+  sure-shimmed-sql: # SU2 and SU5 fail 1,100 more tests; 8.1's array SQL and validation_context= show what they hide
+    <<: *sure
+    share_base: sure
+    shims:
+      - { tree: cand, run: "sed -i 's/insert_after Rack::Sendfile, Rack::Deflater/insert_before ActionDispatch::Static, Rack::Deflater/; s/insert_before Rack::Sendfile, AssetCacheControl/insert_before Rack::Deflater, AssetCacheControl/' config/application.rb" }
+      - { tree: cand, patch: round-app-suites/sure-sql-shims.patch }
+
   # Notes in round-app-suites.yml.
   spree-core: &spree
     repo: https://github.com/spree/spree
@@ -149,7 +156,7 @@ suites:
     services: [postgres]
     timeout: 5400
     alone_max: 6
-    env: { RAILS_ENV: test, BUNDLE_WITHOUT: development, LD_PRELOAD: /usr/lib/x86_64-linux-gnu/libjemalloc.so.2,
+    env: { RAILS_ENV: test, BUNDLE_VERSION: system, BUNDLE_WITHOUT: development, LD_PRELOAD: /usr/lib/x86_64-linux-gnu/libjemalloc.so.2,
            PGHOST: 127.0.0.1, PGUSER: postgres, DISCOURSE_DEV_DB_USERNAME: postgres, PARALLEL_TEST_PROCESSORS: 8,
            COREPACK_ENABLE_DOWNLOAD_PROMPT: "0", MISE_NODE_VERSION: "24" }
     bumps: { rspec-rails: "8.1.2", google-protobuf: { version: "4.36.2", force_ruby_platform: true } } # no 4.1 binary
@@ -207,6 +214,16 @@ suites:
       - mise exec node@24 -- pnpm install --frozen-lockfile
     setup: ["bin/vite build"]
     test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 8 rr
+  chatwoot-shimmed: # active_record_query_trace 1.9 stops main at load
+    <<: *chatwoot
+    share_base: chatwoot
+    shims:
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh cld3 3.7.0
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh commonmarker 0.23.12
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh ecma-re-validator 0.4.0
+      - rm -rf enterprise spec/enterprise && cp .env.example .env
+      - mise exec node@24 -- pnpm install --frozen-lockfile
+      - { tree: cand, run: "sed -i \"s/^  gem 'active_record_query_trace'$/  gem 'active_record_query_trace', require: false/\" Gemfile" }
 
   # Notes in round-app-suites.yml. A Ruby 3.3 app; cld3 without its Ruby cap lets it run on 4.0.10.
   forem: &forem

@@ -1,0 +1,15 @@
+diff --git a/config/initializers/00_readiness_shims.rb b/config/initializers/00_readiness_shims.rb
+new file mode 100644
+--- /dev/null
++++ b/config/initializers/00_readiness_shims.rb
+@@ -0,0 +1,10 @@
++ActiveRecord::Querying.module_eval do
++  private def _sql_for_find(sql) = sanitize_sql(sql)
++end
++
++ActiveSupport.on_load(:active_record) do
++  private
++    def validation_context=(context)
++      context_for_validation.context = context
++    end
++end
