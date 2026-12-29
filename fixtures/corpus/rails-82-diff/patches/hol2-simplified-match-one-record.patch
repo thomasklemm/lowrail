@@ -1,0 +1,33 @@
+diff --git a/activerecord/lib/active_record/associations/join_dependency/join_association.rb b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+index a7b8b1c336..2596655b63 100644
+--- a/activerecord/lib/active_record/associations/join_dependency/join_association.rb
++++ b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+@@ -84,7 +84,7 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+ 
+             # A link of the chain reads one record of its owner's, which the
+             # join cannot say: a query of its own matches the one it reads.
+-            match_one_record(scope, reflection, table, foreign_table, foreign_klass) if index > 0 && !partition
++            match_one_record(scope, reflection, table, foreign_table, foreign_klass) if (index > 0 || reflection.through_reflection?) && !partition
+ 
+             unless scope.references_values.empty?
+               associations = scope.eager_load_values | scope.includes_values
+@@ -368,7 +368,7 @@ def match_one_record(scope, reflection, table, foreign_table, foreign_klass)
+ 
+             inner_table = reflection.klass.arel_table.alias("#{table.name}_one")
+             inner = reflection.join_scope(inner_table, foreign_table, foreign_klass)
+-            return unless picks_one_record?(reflection, inner)
++            return unless picks_one_record?(reflection, inner, through: reflection.equal?(self.reflection))
+ 
+             # The owner's table is out of reach where this goes in a subquery
+             # of its own, so the keys it is read by are taken off the row.
+@@ -388,8 +388,8 @@ def match_one_record(scope, reflection, table, foreign_table, foreign_klass)
+           end
+ 
+           # A `belongs_to` matches a key, so an order picks nothing there.
+-          def picks_one_record?(reflection, scope)
+-            reflection.limits_per_record? && reflection.reads_one_record? &&
++          def picks_one_record?(reflection, scope, through: false)
++            reflection.limits_per_record? && (through ? reflection.has_one? : reflection.reads_one_record?) &&
+               !scope.effective_order_values.empty?
+           end
+ 

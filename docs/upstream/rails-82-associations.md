@@ -154,6 +154,10 @@ was never pushed. Main's fix leaves out `has_one :through`, since `reads_one_rec
     [queue item](../../bench/upstream/pr-queue/items/HOL2.md) holds an issue draft for Thomas instead, with a
     [script](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_through_order_issue.rb) that fails on main
     `e74ea732ce` on SQLite: `eager_load` loads comment 1 where lazy loading and `preload` load comment 2.
+    A [simplified version](../../fixtures/corpus/rails-82-diff/patches/hol2-simplified-match-one-record.patch)
+    that reuses `match_one_record` for the association itself was tried too and dropped: its aliased subquery loads
+    the wrong comment for an order written as SQL (`order("comments.id DESC")`) on PostgreSQL and for
+    `fallback_order` on SQLite, and nested through stays wrong.
   * An offset on the through link returns wrong rows under `eager_load`; offsets on both links raise
     `NoMethodError` (`undefined method 'right' for nil`) on the window adapters.
   * `preload` differs from lazy loading for a nested through with an offset, a source that is itself a through,
@@ -202,3 +206,5 @@ plain probe, joins checks, and test and suite logs on head and base.
 unadopted source variant, and test and suite logs on head and base.
 [`runs-2026-12-29-hol2.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/679a67200ac19b5ddad9b8c17a5344a818f90d74/bench/upstream/rails_82_assoc/runs-2026-12-29-hol2.tar.xz)
 (10 KB): HOL2's rejected head `b495e4bec6` and Astra's alternative, with probes, edge cases and test and suite logs.
+[`runs-2026-12-29-hol2-simplified.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/f79dcfa4f6cbcc4a3268fc8877e43be9e70d69e2/bench/upstream/rails_82_assoc/runs-2026-12-29-hol2-simplified.tar.xz)
+(5 KB): the simplified HOL2 attempt, with probe and edge-case outputs against main.
