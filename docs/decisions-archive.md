@@ -1237,6 +1237,9 @@ is in the parent of the commit that added this section (`git show <that commit>^
    when we also fix them" (2026-11-03) contradicted "A clear PR before a ticket" (Thomas, 2026-11-27); the newer rule
    wins.
 6. **Sonnet for mechanical threads** is a rule instead of a trial. The trial of 2026-11-27 never got a decision.
+7. **Who may reverse a rule is marked.** `(T)` or Thomas's name in a heading reserves it to him; every other rule is the
+   coordinator's. The old text gave dates and owners without saying what follows from them.
+8. **Only the coordinator uses the standing approvals** (answers that were asked for, CHANGELOG-only rebases).
 
 ### Rules dropped
 

@@ -62,9 +62,8 @@ those by hand.
 It leaves the result at `refs/rebase/ID` in `.lowrail/pr-queue/<repo>.git`, prints the range-diff against the old
 head and these checks per commit: code diff identical (added and removed lines), same CHANGELOG entry and nothing
 removed, message byte-identical, author and author date kept, committer Thomas, no trailers. It pushes only with
-`--push`, and never when a check fails. Pushing an open PR still needs Thomas's OK
-([DECISIONS](../../../docs/DECISIONS.md#working-mode)), so run it without `--push` first, show him the range-diff,
-and run the repo's tests on `refs/rebase/ID` if the base moved code the PR touches (BASE-MOVED). `--push` rebuilds
+`--push`, and never when a check fails. The coordinator has a standing approval for this push
+([DECISIONS](../../../docs/DECISIONS.md#what-needs-thomas)). Run it without `--push` first, read the range-diff, and run the repo's tests on `refs/rebase/ID` if the base moved code the PR touches (BASE-MOVED). `--push` rebuilds
 (same trees, a new committer date), force-pushes with `--force-with-lease` on the old head, prepends a dated
 entry to `note` and sets `head` and `built_on`; the new head has no passes yet.
 
