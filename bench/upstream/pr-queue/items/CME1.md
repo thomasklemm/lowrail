@@ -9,7 +9,7 @@ head: "9a61b0d9e5356193aeb07b921252bcf4a01dc22a"
 base: master
 built_on: "941f90bf95"
 introduced_by:
-tracker: []
+tracker: ["ruby/ruby#21106", "ruby/ruby#17880"]
 depends_on: []
 stacked_on:
 alternative_of:
@@ -18,14 +18,16 @@ evidence: [bench/upstream/cme1]
 impact: "A method removed by Ruby code that runs during its own argument setup (to_hash for **, a Warning.warn override for an ignored block, a c_call hook before an attr or Struct method) is called through a freed method entry: segfaults or garbage arity errors on master and released 4.1.0, RUBY_DEBUG assertion failures for every method kind. Contrived trigger, no known report; found while checking BP2, whose backport makes the iseq case reachable on 4.1."
 rank:
 risky: true
-state: in-review
-pr:
+state: ready
+pr: 21295
 note: "2026-12-29: second design, one commit 9a61b0d9e5 on master 941f90bf95, branch keep-cme-entry-alive (44 changed C lines; keep-cme-super-cc keeps the reviewed c83139a617). Before Ruby code can run during argument setup, the current call's cache is replaced with a new super-type cache, which removal doesn't invalidate and whose entry the GC marks. The first design (branch keep-cme-across-arg-setup, 5294ac893c: read the entry once and pass it to every handler, 186 changed C lines, 162 in vm_insnhelper.c) was dropped after the Opus 5.6 review found two reads it missed (setup_parameters_complex after the warning, VM_CALL_METHOD_ATTR in vm_eval.c after the c_call hook) and the smaller design; that reviewer wrote this design, so a fresh Opus 5.5 thread reviewed it (T-01a2c390-7c94-71df-ac52-0df55dbb0665): changes on c83139a617, because with a c_call hook on, send to an attr_writer dropped the write (VM_CALL_METHOD_ATTR swapped the local on-stack copy for send's cache). 9a61b0d9e5 adopts its guard, test lines and message replacements, and it approved that head in a delta pass; its body pass asked for one replacement sentence, adopted verbatim with its suggested safety sentence. The Neon review of the first design never ran (Gemini needs Amp open on Thomas's device). Record: bench/upstream/cme1/README.md. With this commit the held BP2 backport passes its repros in a RUBY_DEBUG build. Opening needs Thomas to name the item (ruby/ruby)."
+ownership: {date: 2026-12-29, checked: ["ruby/ruby#21106 and what references it","ruby/ruby#17880 and what references it"], hits: ["tracker: ruby/ruby#21106 (merged): Memory leak of callcache in single Ractor mode","tracker: ruby/ruby#17880 (merged): Relax vm_cc_cme/vm_cc_call assertions under multi-ractor, extension-s…"]}
 passes:
   - {reviewer: opus, orb: T-01a2c354-f255-765f-9880-34f48d32d7d5, head: "5294ac893c86e3699654a2aa999dc6ae97445053", date: 2026-12-29, verdict: changes, open: "first design missed vm_args.c:620 and vm_eval.c VM_CALL_METHOD_ATTR; test too slow at -O0; proposed the super-cache design, adopted as c83139a617"}
   - {reviewer: opus, orb: T-01a2c390-7c94-71df-ac52-0df55dbb0665, head: "c83139a6179cb90411b4f71cf76eb0b4c0f113d5", date: 2026-12-29, verdict: changes, open: "send/__send__ to an attr_writer under a c_call hook dropped the write; guard, test and message replacements adopted in 9a61b0d9e5, plus one reworded message sentence and the suggested comment"}
   - {reviewer: opus, orb: T-01a2c390-7c94-71df-ac52-0df55dbb0665, head: "9a61b0d9e5356193aeb07b921252bcf4a01dc22a", date: 2026-12-29, verdict: approve, open: "delta pass: code, test and commit message approved; item body not yet reviewed (text-only pass requested); nit: 'nothing references' could read 'nothing marks' in the message"}
   - {reviewer: opus, orb: T-01a2c390-7c94-71df-ac52-0df55dbb0665, head: "9a61b0d9e5356193aeb07b921252bcf4a01dc22a", date: 2026-12-29, verdict: approve, open: "text-only body pass: changes (warning trigger overclaimed as crashing in release); replacement sentence and the suggested safety sentence adopted verbatim, which keeps the verdict"}
+  - {reviewer: thomas, head: "9a61b0d9e5356193aeb07b921252bcf4a01dc22a", date: 2026-12-29, verdict: approve, open: "saw the explanation, a diff excerpt and links to the commit and PR text; asked to open it on ruby/ruby"}
 ---
 
 # Keep the method entry alive while arguments are set up
