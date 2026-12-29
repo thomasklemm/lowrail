@@ -17,7 +17,7 @@ with `ActiveJob::Arguments::KeywordArguments`. Its parent ff039b8e7 passes
 | Active Job, seven adapters (async, inline, queue_classic, resque, sneakers, backburner, test) | 1 error each, the new test | 0 |
 | Action Mailer, 292 runs | 0 | 0 |
 | rubygems.org webhook tests, 95 runs | 18 errors, 2 failures | 0 errors, the same 2 failures (timestamp precision, unrelated) |
-| Solid Queue 1.7.2 (b9c646a), 402 runs, SQLite | 36 errors in both runs | see below |
+| Solid Queue 1.7.2 (b9c646a), 402 runs, SQLite, run twice | 36 errors in both runs | 0 in both runs |
 
 Solid Queue's dummy app needs one setting changed on both sides to boot on main: `show_exceptions = :none` for `false`.
 Its 36 errors are all `ArgumentError: wrong number of arguments (given 2, expected 1)`.
@@ -47,6 +47,12 @@ has the same two functions without a warning (read in `hash.c`, not run).
 
 **Risk on Ruby 4.4:** if the "plain copy" also drops the subclass, Active Job would no longer recognize the keyword
 arguments, so the flagging has to go before then.
+
+## Review
+
+Astra (T-01a2c399-ecb3-74d9-8889-e95fc2e593f6) approved 82fb4eaf7f; its text nits are adopted. It adds what else the
+flag changes compared with main, each a return to 8.1: a method without keywords gets an unflagged copy instead of the
+same object, a method with `**nil` raises, and keyword arguments cleared to an empty Hash disappear from the splat.
 
 ## Not run
 

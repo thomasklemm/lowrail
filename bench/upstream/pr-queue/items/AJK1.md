@@ -22,12 +22,13 @@ state: in-review
 pr:
 note: "2026-12-29: found by the app-suite round of 2026-12-29 (rubygems.org, 18 tests). Built on main 71e53a6a1e; pushed to the fork only. The flag was removed on purpose, because Ruby is deprecating ruby2_keywords, so whether to restore it is a judgement for Thomas and the maintainers. The splat can't work without the flag: Ruby checks it on the last Hash of the splat."
 ownership: {date: 2026-12-29, checked: ["open PRs cross-referencing #60468","open PRs naming deserialize_hash, initialize that change activejob/lib/active_job/arguments.rb, activejob/lib/active_job/core.rb","rails/solid_queue#850 and what references it"], hits: ["references #60468: rails/solid_queue#850 (PR, open, kylekeesling): Pass keyword arguments to concurrency keys on Rails main"]}
-passes: []
+passes:
+  - {reviewer: astra, orb: T-01a2c399-ecb3-74d9-8889-e95fc2e593f6, head: "82fb4eaf7f804fc67018874e58f09aeeded264c0", date: 2026-12-29, verdict: approve, open: "text nits, all adopted verbatim; no full suite rerun by the reviewer"}
 ---
 
 # Pass a job's keyword arguments as keywords when splatting `arguments`
 
-#60468 keeps a job's keyword arguments in an `ActiveJob::Arguments::KeywordArguments`, so that Active Job no longer depends on `ruby2_keywords`, which [Ruby is deprecating](https://bugs.ruby-lang.org/issues/22205). Code that splats `job.arguments` still depended on the flag and now gets a positional Hash. [Solid Queue's concurrency keys](https://github.com/rails/solid_queue/blob/b9c646a8486ef3e76f70919568cac070276da0e1/lib/active_job/concurrency_controls.rb#L56) do this:
+#60468 keeps a job's keyword arguments in an `ActiveJob::Arguments::KeywordArguments`, so that Active Job no longer depends on `ruby2_keywords`, which [Ruby is deprecating](https://bugs.ruby-lang.org/issues/22205). Code that splats `job.arguments` still depended on the flag and now gets a positional Hash. [Solid Queue 1.7.2's concurrency keys](https://github.com/rails/solid_queue/blob/b9c646a8486ef3e76f70919568cac070276da0e1/lib/active_job/concurrency_controls.rb#L56) do this:
 
 ```ruby
 class SyncJob < ApplicationJob
@@ -41,14 +42,14 @@ SyncJob.perform_later(contact, notify: false)
 # ArgumentError: wrong number of arguments (given 2, expected 1)
 ```
 
-rails/solid_queue#850 fixes that caller.
+The open rails/solid_queue#850 fixes that caller.
 
-This change also flags the `KeywordArguments`, because Ruby passes the last Hash of a splat as keywords only when it has the flag. Active Job itself still goes by the class, so the flag can be removed later without changing how jobs run. `Hash.ruby2_keywords_hash` is deprecated in the documentation of Ruby 4.1; it is planned to warn from Ruby 4.3 and to be removed in 4.5.
+Flag the `KeywordArguments` as well so Ruby passes it as keywords in a splat. Active Job still recognizes it by class. Ruby plans to warn about `Hash.ruby2_keywords_hash` in verbose mode in 4.3, ignore the flag in 4.4 and remove the method in 4.5.
 
 ## For Thomas
 
-What breaks: `job.arguments` is an Array whose last element holds the keyword arguments. In 8.1 that Hash carried a hidden Ruby flag, and `some_method(*job.arguments)` turned it back into keywords. Main replaced the flagged Hash with a Hash subclass, which Active Job recognizes but Ruby doesn't, so the same call now passes a plain Hash as an extra positional argument.
+What breaks: `job.arguments` is an Array whose last element holds the keyword arguments. In 8.1 that Hash carried a hidden Ruby flag, and `some_method(*job.arguments)` turned it back into keywords. Main replaced the flagged Hash with a Hash subclass, which Active Job recognizes but Ruby doesn't, so the same call now passes that subclass as an extra positional argument.
 
-What changes: Active Job sets the flag on the subclass in the two places it creates one, for a new job and for a deserialized one. The class stays, so nothing in Active Job relies on the flag.
+What changes: Active Job sets the flag on the subclass in the two places it creates one, for a new job and for a deserialized one. The class stays, so Active Job still serializes and performs jobs by class.
 
 The open question: the author removed the flag on purpose. Ruby 4.4 is planned to make the flag do nothing, so callers have to move by then anyway. The case for this change is that 8.2 would otherwise break them without a deprecation or a CHANGELOG entry. The alternative is a CHANGELOG entry and a fix in each caller.
