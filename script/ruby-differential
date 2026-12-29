@@ -132,10 +132,12 @@ module RubyDifferential
     "rubygems" => { source: "census", kind: "minitest", cmd: MINITEST, prep: %w[bin/rails db:create db:schema:load],
       db: ->(t) { "rd_rubygems_#{t}" },
       env: ->(t, _r) { { "DATABASE_URL" => "postgres:///rd_rubygems_#{t}", "RDIFF_NAMESPACE" => "rd_#{t}" } } },
-    "chatwoot" => { source: "census", kind: "rspec", cmd: RSPEC, prep: %w[bin/rails db:create db:schema:load],
+    "chatwoot" => { source: "census", kind: "rspec", cmd: RSPEC,
+      prep: ["sh", "-c", "bin/vite build --mode test && bin/rails db:create db:schema:load"],
       db: ->(t) { "rd_chatwoot_#{t}" },
       env: ->(t, r) { { "POSTGRES_HOST" => "/var/run/postgresql", "POSTGRES_USERNAME" => ENV.fetch("USER"), "POSTGRES_PASSWORD" => "",
-        "POSTGRES_DATABASE" => "rd_chatwoot_#{t}", "REDIS_URL" => "redis://localhost:#{r}/1" } } },
+        "POSTGRES_DATABASE" => "rd_chatwoot_#{t}", "REDIS_URL" => "redis://localhost:#{r}/1",
+        "VITE_RUBY_AUTO_BUILD" => "false" } } }, # one build at setup: a build per run needs 2 GB each
   }.freeze
 
   module_function
