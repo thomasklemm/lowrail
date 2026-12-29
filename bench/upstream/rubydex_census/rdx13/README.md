@@ -9,6 +9,10 @@ Main b5f102a2 against the fix, Ruby 4.0.9, debug builds. Source files: fork bran
   references below `described_class::` and similar roots. Six of those had resolved, all wrongly, e.g. Lago's
   `described_class::Sources::BillingSegment` to the `BillingSegment` model. No declaration and no dead-code candidate
   changes. Calls on such a path report the dynamic constant twice, as one-level paths do.
+* `delta.rs`, `delta.diff`: 24 inputs inside `class Host`, main against head 7e11d475 (append the test to
+  `resolution_tests.rs`). The first version, ea4a3f2a, let `factory::S::Gone.private_constant :X` and `.alias_method`
+  act on `Host`, and lost the block of `factory::S::Seg = Class.new { ... }`. Main already does both for one-level paths.
+  The head fixes both depths, and both backends agree. The corpus output is the same as for ea4a3f2a.
 
 ## Not done: keep the bodies of classes below a dynamic path
 
