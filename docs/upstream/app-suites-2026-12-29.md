@@ -61,6 +61,8 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 | Sure | 1 | `find_by` on a downcased encrypted attribute finds a legacy plaintext row. The test documents the old miss as a known limitation. 286003ac1 (rails/rails 60329) | b |
 | Sure | 1 | The test expects an empty stderr and gets the `exec_update` deprecation | b |
 | Mastodon | 7 | Calls the private `build_batch_orders`. 557f0a9e4a | d |
+| Solidus core | load | Requires `active_support/core_ext/class/attribute` without `active_support` first, which worked on 8.1. dd3407e70 (rails/rails 61069) removed the `weak_set` require on purpose, and the guide says to load `active_support` first (61070). The released sucker_punch 3.3.0 and enumerate_it 4.2.1 stop the same way when loaded alone. [Repro](../../bench/upstream/app_suites/class_attribute_alone.rb), queue item WSR1 | c, d |
+| Discourse | load | Action Mailer no longer loads Active Job, so rspec-rails skips its job matchers and the rspec-mocks file that Discourse's spec support expects. 1897e3587 (CHANGELOG, upgrade guide) | b |
 | Chatwoot | boot | Devise 4.9.4 passes positional Hashes to the route methods. 87f3e47cd (rails/rails 60573, CHANGELOG); Devise 5.0.4 is fixed | c |
 | Chatwoot | 57 | The super admin layout loads `rails-ujs.js`, which Action View no longer ships. 6abacb3160 (rails/rails 57157). Deliberate per the pull request, but neither the CHANGELOG nor the upgrade guide says so | b |
 | Chatwoot | 2 | administrate 1.0.0's search calls `String#mb_chars`, deprecated in 8.1 and removed in 76f770fd0 (CHANGELOG). Its main is fixed, unreleased | c |

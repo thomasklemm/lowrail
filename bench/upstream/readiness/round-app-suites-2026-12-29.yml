@@ -187,6 +187,8 @@ suites:
       - mise exec ruby@$ECO_RUBY -- bash $READINESS_MANIFEST_DIR/../ruby-differential/overlays/discourse.sh
       - mise exec node@24 -- pnpm install --frozen-lockfile
       - { tree: cand, run: "sed -i 's/foreign_key: %i\\[chatable_id chatable_type\\],/as: :chatable,/' plugins/chat/lib/chat/category_extension.rb" }
+      # Action Mailer no longer loads Active Job (1897e3587), and with it rspec-rails' have_enqueued_mail and this file
+      - { tree: cand, run: "sed -i 's#^require .rspec/mocks/syntax.#&\\nrequire \"rspec/mocks/argument_matchers\"#' spec/support/mocks.rb" }
 
   # Community edition, as Chatwoot's CI. It is on Rails 8.0 and Ruby 3.4; uncap-gem.sh lifts the Ruby caps of three
   # gems so it runs on 4.0.10 (commonmarker 0.23 doesn't compile on 4.1).
@@ -271,6 +273,8 @@ suites:
       - "echo 3.3.13 > .ruby-version && cp .env_sample .env"
       - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh cld3 3.7.0
       - { patch: round-app-suites/forem-test-deprecations.patch }
+      # its StatementCache#execute override passes allow_retry:, which 8.1 no longer takes (Forem is on 8.0.5)
+      - "sed -i '/StatementCache.prepend(ActiveRecordStatementCacheRetryable)/d' config/initializers/timeout.rb"
       - bash $READINESS_MANIFEST_DIR/round-app-suites/forem-js.sh
     setup:
       - "DATABASE_URL_TEST=postgres://postgres@127.0.0.1:5432/forem_template_$READINESS_TREE bin/rails db:drop db:create db:schema:load"
@@ -284,6 +288,8 @@ suites:
       - "echo 3.3.13 > .ruby-version && cp .env_sample .env"
       - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh cld3 3.7.0
       - { patch: round-app-suites/forem-test-deprecations.patch }
+      # its StatementCache#execute override passes allow_retry:, which 8.1 no longer takes (Forem is on 8.0.5)
+      - "sed -i '/StatementCache.prepend(ActiveRecordStatementCacheRetryable)/d' config/initializers/timeout.rb"
       - bash $READINESS_MANIFEST_DIR/round-app-suites/forem-js.sh
       - { tree: cand, patch: round-app-suites/forem-main-shims.patch }
       - { tree: cand, patch: round-app-suites/routes-hash-shim.patch }

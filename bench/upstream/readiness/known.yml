@@ -237,6 +237,29 @@ findings:
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: administrate 1.0.0's search calls String#mb_chars, deprecated in 8.1 and removed (76f770fd0); fixed on its main, unreleased
+  - id: WSR1
+    suite: solidus-core
+    class: suite-did-not-load
+    signature: "WeakSet"
+    status: gem-side
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: Solidus core requires a core extension without active_support first, which main no longer tolerates for class/attribute (dd3407e70)
+  - id: SO1
+    suite: solidus-api
+    signature: "expected.*nil"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: attachments are analyzed before validation under 8.2 defaults
+  - id: D-mocks
+    suite: discourse-shimmed
+    class: suite-did-not-load
+    signature: "NameError"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: Action Mailer no longer loads Active Job (1897e3587), so rspec-rails doesn't load the rspec-mocks file Discourse's spec support expects
   # App suites (docs/upstream/app-suites.md), checked against the full run of round-app-suites.yml on main
   # bdb3d96012 (docs/upstream/readiness.md). Suite regexes name the variants a finding shows in.
   - id: S1
