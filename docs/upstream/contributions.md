@@ -226,7 +226,7 @@ something:
 | [Shopify/ruby#1101](https://github.com/Shopify/ruby/issues/1101) | 2026-11-03 | open |
 | [rubycdp/ferrum#695](https://github.com/rubycdp/ferrum/issues/695) | 2026-11-03 | closed 2026-11-07 by route (rubycdp/ferrum#696) |
 | [rubycdp/cuprite#359](https://github.com/rubycdp/cuprite/issues/359) | 2026-11-03 | closed 2026-11-08 by route (rubycdp/cuprite#360) |
-| [rails/rails#59622](https://github.com/rails/rails/issues/59622) | 2026-11-04 | open |
+| [rails/rails#59622](https://github.com/rails/rails/issues/59622) | 2026-11-04 | closed 2026-12-29 by thomasklemm (fixed by rails/rails#59530) |
 | [ruby/net-http#362](https://github.com/ruby/net-http/issues/362) | 2026-11-04 | closed 2026-11-10 by hsbt (ruby/rubygems#10026) |
 | [ruby/strscan#223](https://github.com/ruby/strscan/issues/223) | 2026-11-04 | closed 2026-12-11 by kou (ruby/strscan#234, "Raise for broken or incompatible string at non-character boundary") |
 | [scenic-views/scenic#466](https://github.com/scenic-views/scenic/issues/466) | 2026-11-04 | closed 2026-12-17 by calebhearth (no comment) |

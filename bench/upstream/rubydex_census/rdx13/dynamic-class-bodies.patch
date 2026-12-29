@@ -1,0 +1,56 @@
+diff --git a/rust/rubydex/src/indexing/ruby_indexer.rs b/rust/rubydex/src/indexing/ruby_indexer.rs
+index baf69016..01ff7d8c 100644
+--- a/rust/rubydex/src/indexing/ruby_indexer.rs
++++ b/rust/rubydex/src/indexing/ruby_indexer.rs
+@@ -672,7 +672,10 @@ impl<'a> RubyIndexer<'a> {
+                 _ => name_node.location(),
+             };
+             (
+-                self.index_constant_reference(name_node, false),
++                self.index_constant_reference(name_node, false).or_else(|| {
++                    let string_id = self.local_graph.intern_string(format!("{}:{}<anonymous>", self.uri_id, offset.start()));
++                    Some(self.local_graph.add_name(string_id, ParentScope::None, None))
++                }),
+                 Offset::from_prism_location(&name_loc),
+             )
+         } else {
+@@ -733,7 +736,10 @@ impl<'a> RubyIndexer<'a> {
+                 _ => name_node.location(),
+             };
+             (
+-                self.index_constant_reference(name_node, false),
++                self.index_constant_reference(name_node, false).or_else(|| {
++                    let string_id = self.local_graph.intern_string(format!("{}:{}<anonymous>", self.uri_id, offset.start()));
++                    Some(self.local_graph.add_name(string_id, ParentScope::None, None))
++                }),
+                 Offset::from_prism_location(&name_loc),
+             )
+         } else {
+diff --git a/rust/rubydex/src/operation/ruby_builder.rs b/rust/rubydex/src/operation/ruby_builder.rs
+index 800c7cfa..dfcddde4 100644
+--- a/rust/rubydex/src/operation/ruby_builder.rs
++++ b/rust/rubydex/src/operation/ruby_builder.rs
+@@ -678,7 +678,10 @@ impl<'a> RubyOperationBuilder<'a> {
+                 _ => name_node.location(),
+             };
+             (
+-                self.index_constant_reference(name_node, false),
++                self.index_constant_reference(name_node, false).or_else(|| {
++                    let string_id = self.intern_string(format!("{}:{}<anonymous>", self.uri_id, offset.start()));
++                    Some(self.add_name(string_id, ParentScope::None, None))
++                }),
+                 Offset::from_prism_location(&name_loc),
+             )
+         } else {
+@@ -740,7 +743,10 @@ impl<'a> RubyOperationBuilder<'a> {
+                 _ => name_node.location(),
+             };
+             (
+-                self.index_constant_reference(name_node, false),
++                self.index_constant_reference(name_node, false).or_else(|| {
++                    let string_id = self.intern_string(format!("{}:{}<anonymous>", self.uri_id, offset.start()));
++                    Some(self.add_name(string_id, ParentScope::None, None))
++                }),
+                 Offset::from_prism_location(&name_loc),
+             )
+         } else {

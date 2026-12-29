@@ -1,0 +1,63 @@
+# rdx-discourse
+> diag Rubydex::Rules::DynamicConstantReference migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:22:7
+> diag Rubydex::Rules::DynamicConstantReference migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:23:7
+> diag Rubydex::Rules::DynamicConstantReference migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:24:7
+> diag Rubydex::Rules::DynamicConstantReference migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:25:7
+> diag Rubydex::Rules::DynamicConstantReference migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:32:7
+> diag Rubydex::Rules::DynamicConstantReference migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:33:7
+> diag Rubydex::Rules::DynamicConstantReference migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:34:7
+> diag Rubydex::Rules::DynamicConstantReference migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:49:47
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/engine_scanner_spec.rb:845:69 ? SUBSTITUTION_SECONDS_BUDGET
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:22:28 -> Upload
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:22:7 -> Upload::<Upload>
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:23:28 ? UploadUrl
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:23:7 ? <UploadUrl>
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:24:28 ? Quote
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:24:7 ? <Quote>
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:25:28 ? InternalLink
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:25:7 ? <InternalLink>
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:32:28 ? Mention
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:32:7 ? <Mention>
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:33:28 ? Hashtag
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:33:7 ? <Hashtag>
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:34:28 -> Emoji
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:34:7 -> Emoji::<Emoji>
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:49:47 ? <Mention>
+< ref migrations/converters/spec/lib/migrations/converters/discourse/markdown_scanner/tier_gate_spec.rb:49:68 ? Mention
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:11:71 ? ALL
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:12:71 ? ALL
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:17:74 ? HERE
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:23:66 ? HERE
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:24:65 ? USER
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:28:93 ? USER
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:38:73 ? GROUP
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:39:73 ? USER
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:43:67 ? GROUP
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:44:71 ? GROUP
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:48:68 ? USER
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:58:87 ? GROUP
+< ref migrations/converters/spec/lib/migrations/converters/discourse/mention_classifier_spec.rb:7:75 ? USER
+< ref migrations/converters/spec/lib/migrations/converters/discourse/raw_extractor/mentions_spec.rb:114:43 ? USER
+< ref migrations/converters/spec/lib/migrations/converters/discourse/raw_extractor/mentions_spec.rb:115:42 ? GROUP
+< ref migrations/converters/spec/lib/migrations/converters/discourse/raw_extractor/mentions_spec.rb:116:40 ? HERE
+< ref migrations/converters/spec/lib/migrations/converters/discourse/raw_extractor/mentions_spec.rb:139:39 ? HERE
+< ref migrations/converters/spec/lib/migrations/converters/discourse/raw_extractor/mentions_spec.rb:139:83 ? ALL
+< ref migrations/converters/spec/lib/migrations/converters/discourse/steps/posts_spec.rb:115:69 ? POST
+< ref migrations/converters/spec/lib/migrations/converters/discourse/steps/posts_spec.rb:118:69 ? POST
+< ref migrations/converters/spec/lib/migrations/converters/discourse/steps/posts_spec.rb:165:66 ? WHISPER
+< ref migrations/converters/spec/lib/migrations/converters/discourse/steps/posts_spec.rb:170:59 ? REGULAR
+< ref migrations/converters/spec/lib/migrations/converters/discourse/steps/posts_spec.rb:172:59 ? WHISPER
+< ref migrations/importer/spec/support/extraction_round_trip_context.rb:130:41 ? POST
+< ref migrations/importer/spec/support/extraction_round_trip_context.rb:261:65 ? SITE
+< ref spec/lib/json_api_kit/adapters/active_record/pagination_spec.rb:18:40 ? Key
+< ref spec/lib/json_api_kit/adapters/active_record_spec.rb:53:43 ? Requested
+< ref spec/lib/json_api_kit/adapters/active_record_spec.rb:58:37 ? Requested
+# rdx-lago
+> diag Rubydex::Rules::DynamicConstantReference spec/services/fees/charge_service_billing_segment_spec.rb:547:19
+< ref spec/services/fees/charge_service_billing_segment_spec.rb:547:19 -> BillingSegment::<BillingSegment>
+< ref spec/services/fees/charge_service_billing_segment_spec.rb:547:45 -> BillingSegment
+# rdx-mastodon
+< ref spec/models/user_role_spec.rb:174:67 ? NONE
+< ref spec/models/user_role_spec.rb:186:76 ? NONE
+< ref spec/models/user_role_spec.rb:204:76 ? ALL
+< ref spec/models/user_role_spec.rb:245:65 ? NONE

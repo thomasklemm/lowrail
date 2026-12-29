@@ -1,4 +1,109 @@
-# Rails 8.2 differential: 8-1-stable vs main on generated inputs (2026-11-04)
+# Rails 8.2 differential: 8-1-stable vs main on generated inputs
+
+## 2026-12-29: a multi-key cache hit becomes a write
+
+**One new regression confirmed.** After [#60918](https://github.com/rails/rails/pull/60918), asking for two
+names for one cached value can run the miss block and replace the value, even inside a warm local cache.
+F1 and F2 are fixed. No new rolling-deploy failure surfaced in the four November rounds.
+
+### Reproduction and recommendation
+
+```ruby
+require "active_support/all"
+store = ActiveSupport::Cache::RedisCacheStore.new(url: "redis://127.0.0.1:6390/8")
+store.with_local_cache do
+  store.write("city", 42)
+  p store.fetch_multi("city", :city) { :miss }
+end
+p store.read("city")
+```
+
+* On 8.1, November main and parent `06ab372a7a`, both names return 42. The backing store still holds 42.
+  On [`72d77f63e4`](https://github.com/rails/rails/commit/72d77f63e4) and December main, the result is
+  `{"city" => :miss, city: 42}` and the next read returns `:miss`. The parent/commit check used Redis.
+  The three-tree run reproduces this on Redis, the deprecated `redis:` adapter and MemCacheStore.
+* `Cache::Store` documents that `"city"` and `:city` address the same entry. `read_multi` promises a hash
+  keyed by requested names. The new path indexes names by normalized key, so the last name wins. `fetch_multi`
+  looks up the first name, sees no entry and writes the block result. Reversing the names reverses the miss.
+  Cached `nil` and `false` also reproduce it. For objects sharing a `cache_key` but carrying different
+  `cache_version`s, a real hit for the first version can disappear when the second version doesn't match.
+
+| Store | Already affected | What #60918 changed |
+| --- | --- | --- |
+| Default Redis | Cold reads since `5843a7b7f2` (`redis-client`); four warm aliases also fail in November | Two or three warm aliases now fail |
+| Redis via `redis:` | Neither cold nor warm in the two-name probe | Both now fail |
+| MemCacheStore | Cold on 8.1 (the name map already exists at `226b845113`); four warm aliases also fail on 8.1 | Two or three warm aliases now fail |
+
+Independent Opus review confirmed the regression. For the four-name boundary, append `["city"]` and
+`Struct.new(:cache_key).new("city")` to the arguments above. #60918 aimed to populate LocalCache; neither
+the commit nor the PR describes discarding hits. No issue or fix found searching Rails for `read_multi` and
+`fetch_multi` with duplicate, normalized and same-key terms and checking later store changes. Open
+[#59145](https://github.com/rails/rails/pull/59145) touches the same code but still indexes names by key.
+
+**Proposed fix:** keep the original name/key pairs. Fetch each normalized key once, then walk the pairs in
+request order, deserializing separately so mutable values aren't shared and checking each name's version.
+Preserve the existing behavior for two real misses. Test `read_multi`, block calls and an out-of-local-cache
+reread on both stores. No Rails branch or upstream post. Hold for reach: this needs distinct names for one key
+in the same call, not just two calls using different spellings.
+
+### What changed since November
+
+The comparison below uses November **main** on today's Ruby as a control. The tables further down are historical.
+
+| Surface | December result and attribution |
+| --- | --- |
+| F1 and F2 | Both merged (`2750d65efd`, `2b4a97089a`). `{ q: [[]], page: 2 }.to_query` is `"page=2"`, `[1, [[]], 2]` no longer inserts `&&`, and an empty Array alone still gives the bare key. With a host, `post_url("")`, `post_url([])` and the empty record parameter again produce `http://www.example.com/posts/`. Of 4,580 positional calls, 550 changed from November; the 16 remaining differences from stable involve booleans, as before. Named helper error wording also follows the fallback. |
+| Forms | `87f14c57fd` deliberately routes `button_to` through `form_tag`: charset, attribute order, method override and multipart handling. `9ee14c9c14` explicitly looks up `value: false` under `false` (21); testing presence after `to_s` also makes an empty Array label read `[]` (1976, undocumented edge). Only those two labels and their normalized copies differed from November after freezing the form clock. The original archive includes `time_select` defaults that sampled different seconds. |
+| Time and durations | `6b2c1939d2` advances through Lord Howe's gap by 30 minutes rather than an hour. `354c0caf69`/`9ade263e50` carry fractions into smaller units, including the formerly unparseable `P-1.5DT7M`. Stable picked up both that fix and plain decimal output (`7c3e587376`, `2f6d3a2c8f`), so the PG interval spelling and related dirty-tracking difference disappeared. |
+| SQL | `be6b5afb54` replaces tuple ORs with row lists on SQLite and MySQL; `8d6b63b0cd` changes grouping on all three visitors. At `b38d1c5375` the limited-ID query drops unused joins. Replayed 887 and 1942 on its parent and commit: ambiguous `title` now fails later in 887, and 1942 returns `[]` with no matching IDs. Case 1801 still fails on `author.body`, with different SQL. No changed pair of successful SQLite row sets. |
+| Types and records | `f3e71c104c` deliberately sends PG money through Decimal for scale rounding. It also coerces unsupported nonnumeric inputs (even a Date can become its leading year); the CHANGELOG only promises numeric casting. `1b299d2fa2` inspects invalid enum values. First-parent bisection: indexed attributes (`1f32b09101`) change which invalid field raises first in four saves; preserving user assignments on new-record dup (`9a459811cf`) removes three `published_at` discrepancies with nine-digit fractions. Neither changed a valid save into a failure. |
+| Active Job | Four decoded jobs per full configuration differ only in symbol key order. `ac9fe7b775` intentionally restores it from the serialized list. Same wire JSON, including scheduled jobs. |
+| Older findings | Tag changes, `mb_chars` removal, Infinity formatting, ASCII encoding and frozen-string differences (also visible when casting zoned times to strings), empty tuple SQL, join aliases, dynamic segment removal, extra zones, multiple-select `form`, PG integer arrays, ImmutableString mutation detection, schema order, NaN duplicate equality and the boolean URL edge still show up. The old `Date`/NaN exception is gone with date 3.7.1 ([ruby/date#199](https://github.com/ruby/date/pull/199)); `changed?` returns true on both. |
+| D1 and Cable | Dalli 4.3.3 still logs five IO timeouts for five misses on main, none on either stable control; both reread the values. Upgrade Dalli as requested on closed [#59637](https://github.com/rails/rails/pull/59637). With 4.3.10, `write_multi` returns a Hash on stable, nil in November and true now (`72d77f63e4` uses success to populate LocalCache). The stale `ConnectionStub` reference remains in `Channel::TestCase`. |
+
+### Cross-version reads and new generators
+
+The old `cmpx.rb` skipped a difference whenever the cross-read equalled the writer's own read. That hid
+writer-dependent results. It now compares **each reader with itself** across both writers and includes keys
+missing from the stable self-read. Across 1,055,848 round 3 and 196,512 round 4 result lines, the only cross
+differences were already visible in November's decode rows: record attribute order in caches and Marshal
+messages (`61480bf2d1`), and `constant_period` in JSON zone hashes (`fbaf5cd9d0`). These are observable,
+not unreadable payloads. No cross difference in jobs, cookies, sessions, encryption scenarios, storage responses,
+Cable or Turbo. The historical “no cross-version difference” below used the narrower comparator.
+
+Reviewed the 2,165-commit range `6c23cb8f2a..71e53a6a1e`, filtering library changes for public rewrites.
+[rewrites.rb](../../fixtures/corpus/rails-82-diff/rewrites.rb) adds 656 cases per tree, including the cache
+matrix above. Loaded batches now sort and bound aliased cursors correctly (`43047306d4`); physical cursors
+agree even with a reversed Ruby reader, mixed directions and tied values. Action Text list numbering agrees
+across nesting, comments and non-list siblings (`d217b47493`); only `<pre>` separation changes (`bc9acab7ba`).
+`Hash#extract!` (`1bc5b64704`) agrees for frozen and indifferent hashes and overridden `delete`. The new UTC
+fraction path (`610fa0f2c7`) agrees with November. Stable's older `sec: nil` error with zero fractions differs
+since `08ccbcbfbf`. Both main pins use Ruby's own `Time.rfc3339` (`3eaad306ea`): UTC flags, rejection of
+`+24:00` and error wording differ from stable. Ruby 4.1 doesn't exercise Rails' fallback parser.
+
+### Replaying the run
+
+Ruby 4.1.0 `149c31e378`, stable `db792e9640`, main `71e53a6a1e`, control `6c23cb8f2a`. The
+[raw archive](https://github.com/thomasklemm/lowrail-data/blob/df1b31b63114d1c9be536d4b9d6efab0fdf1d565/bench/upstream/rails_82_diff/2026-12-29-71e53a6a1e.tar.xz)
+holds Gemfiles and locks, all new probe outputs, differing rows on every side, PG probes and Dalli control.
+`runs.tsv` gives path, full line count, retained lines and full output SHA-256; compared in sequence with
+matching case IDs before dropping equal lines. No writer databases, cookies or keys needed for replay.
+
+* Use the archived bundles with sibling Rails trees `81`, `main`, `nov` two levels above each Gemfile.
+  Shared versions include rack 3.2.9, pg 1.7.1, mysql2 0.5.7, sqlite3 2.10.2 and Nokogiri 1.20.0.
+  Stable requires Marcel 1.x and main requires 2.x. Only in the disposable stable gemspec, change the Marcel
+  requirement to `~> 2.0` for the aligned 2.1.0 run. All 1,736 Active Storage reads per writer matched again
+  with an unmodified stable reader on Marcel 1.2.1.
+* Run `bundle exec ruby` with `harness.rb`, `harness2.rb` and `round3/sp.rb` and an output path on each tree
+  (449,601, 1,023,415 and 83,517 lines); capture stdout for the positional, PG and rewrite probes. Default seeds
+  and sizes. For the stable/main matrix, put both rounds' scripts together as the drivers expect, point the
+  working directory and Ruby at the above bundles and runtime, and run `all.sh` and `all4.sh` with disposable
+  Redis 8 on 6390 and memcached on 11290. **The round 4 driver flushes both servers.**
+* This samples the harness's serialized results, including its existing truncation and exception formatting.
+  No live PostgreSQL or MySQL execution, no new association or `limits_per_record` sweep, no claim about
+  other adapters, concurrent cache writes, or all public changes. See [associations](rails-82-associations.md).
+
+## November 4, 2026: round 1
 
 Rails main ships as 8.2 soon. Associations against real databases: [rails-82-associations](rails-82-associations.md) (2026-12-26). This round runs the same generated inputs through 8-1-stable and main and diffs every
 output and exception, to find behaviour changes nobody meant to make before they reach users.

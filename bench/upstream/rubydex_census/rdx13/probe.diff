@@ -1,0 +1,62 @@
+1,8c1,8
+< PROBE|factory::Thing::A|refs=[(16, "A")]|defs=[]|diags=["DynamicConstantReference@0", "ParseWarning@0"]
+< PROBE|factory::Thing::A::B|refs=[(16, "A"), (19, "B")]|defs=[]|diags=["DynamicConstantReference@0", "ParseWarning@0"]
+< PROBE|handler.call(factory::Thing::A)|refs=[(29, "A")]|defs=[]|diags=["DynamicConstantReference@13"]
+< PROBE|factory::Thing::A.build|refs=[(0, "<A>"), (16, "A")]|defs=[]|diags=["DynamicConstantReference@0"]
+< PROBE|class C; include factory::Thing::A; end|refs=[(17, "A")]|defs=[(0, "Class:C")]|diags=["DynamicConstantReference@17"]
+< PROBE|class C < factory::Thing::A; end|refs=[(10, "A")]|defs=[(0, "Class:C")]|diags=["DynamicConstantReference@10"]
+< PROBE|class C < factory::Thing::A[1]; end|refs=[(10, "A")]|defs=[(0, "Class:C")]|diags=["DynamicConstantReference@10"]
+< PROBE|class factory::Thing::A; def x; end; K = 1; end|refs=[]|defs=[(0, "Class:A"), (25, "Method:"), (37, "Constant:K")]|diags=["DynamicConstantReference@6"]
+---
+> PROBE|factory::Thing::A|refs=[]|defs=[]|diags=["DynamicConstantReference@0", "ParseWarning@0"]
+> PROBE|factory::Thing::A::B|refs=[]|defs=[]|diags=["DynamicConstantReference@0", "ParseWarning@0"]
+> PROBE|handler.call(factory::Thing::A)|refs=[]|defs=[]|diags=["DynamicConstantReference@13"]
+> PROBE|factory::Thing::A.build|refs=[]|defs=[]|diags=["DynamicConstantReference@0", "DynamicConstantReference@0"]
+> PROBE|class C; include factory::Thing::A; end|refs=[]|defs=[(0, "Class:C")]|diags=["DynamicAncestor@17", "DynamicConstantReference@17"]
+> PROBE|class C < factory::Thing::A; end|refs=[]|defs=[(0, "Class:C")]|diags=["DynamicAncestor@10", "DynamicConstantReference@10"]
+> PROBE|class C < factory::Thing::A[1]; end|refs=[]|defs=[(0, "Class:C")]|diags=["DynamicAncestor@10", "DynamicConstantReference@10"]
+> PROBE|class factory::Thing::A; def x; end; K = 1; end|refs=[]|defs=[]|diags=["DynamicConstantReference@6"]
+10c10
+< PROBE|module factory::Thing::A; def x; end; K = 1; end|refs=[]|defs=[(0, "Module:A"), (26, "Method:"), (38, "Constant:K")]|diags=["DynamicConstantReference@7"]
+---
+> PROBE|module factory::Thing::A; def x; end; K = 1; end|refs=[]|defs=[]|diags=["DynamicConstantReference@7"]
+12c12
+< PROBE|factory::Thing::A = 1|refs=[]|defs=[(16, "Constant:A")]|diags=["DynamicConstantReference@0"]
+---
+> PROBE|factory::Thing::A = 1|refs=[]|defs=[]|diags=["DynamicConstantReference@0"]
+14c14
+< PROBE|factory::Thing::A ||= V|refs=[(16, "A"), (22, "V")]|defs=[(16, "ConstantAlias:A")]|diags=["DynamicConstantReference@0"]
+---
+> PROBE|factory::Thing::A ||= V|refs=[(22, "V")]|defs=[]|diags=["DynamicConstantReference@0"]
+16c16
+< PROBE|factory::Thing::A = Class.new { def x; end }|refs=[(20, "<Class>"), (20, "Class")]|defs=[(0, "Class:A"), (32, "Method:")]|diags=["DynamicConstantReference@0"]
+---
+> PROBE|factory::Thing::A = Class.new { def x; end }|refs=[(20, "<Class>"), (20, "Class")]|defs=[]|diags=["DynamicConstantReference@0"]
+18c18
+< PROBE|factory::Thing::A, Z = 1, 2|refs=[]|defs=[(0, "Constant:A"), (19, "Constant:Z")]|diags=["DynamicConstantReference@0"]
+---
+> PROBE|factory::Thing::A, Z = 1, 2|refs=[]|defs=[(19, "Constant:Z")]|diags=["DynamicConstantReference@0"]
+20c20
+< PROBE|X = factory::Thing::A|refs=[(20, "A")]|defs=[(0, "ConstantAlias:X")]|diags=["DynamicConstantReference@4"]
+---
+> PROBE|X = factory::Thing::A|refs=[]|defs=[(0, "Constant:X")]|diags=["DynamicConstantReference@4", "DynamicConstantReference@4"]
+22c22
+< PROBE|class << factory::Thing::A; def x; end; end|refs=[(25, "A")]|defs=[(0, "SingletonClass:<A>"), (28, "Method:")]|diags=["DynamicConstantReference@9"]
+---
+> PROBE|class << factory::Thing::A; def x; end; end|refs=[]|defs=[]|diags=["DynamicConstantReference@9", "DynamicSingletonDefinition@0"]
+24c24
+< PROBE|class C; self::Thing::A; end|refs=[(22, "A")]|defs=[(0, "Class:C")]|diags=["DynamicConstantReference@9"]
+---
+> PROBE|class C; self::Thing::A; end|refs=[]|defs=[(0, "Class:C")]|diags=["DynamicConstantReference@9"]
+26,27c26,27
+< PROBE|class C; self::Thing::A = 1; end|refs=[]|defs=[(0, "Class:C"), (22, "Constant:A")]|diags=["DynamicConstantReference@9"]
+< PROBE|factory(Q)::Thing::A|refs=[(19, "A")]|defs=[]|diags=["DynamicConstantReference@0", "ParseWarning@0"]
+---
+> PROBE|class C; self::Thing::A = 1; end|refs=[]|defs=[(0, "Class:C")]|diags=["DynamicConstantReference@9"]
+> PROBE|factory(Q)::Thing::A|refs=[]|defs=[]|diags=["DynamicConstantReference@0", "ParseWarning@0"]
+33,34c33,34
+< PROBE|alias_x = factory::Thing::A; factory::Thing::A += 1|refs=[(26, "A"), (45, "A")]|defs=[]|diags=["DynamicConstantReference@10", "DynamicConstantReference@29", "ParseWarning@0"]
+< PROBE|factory::Thing::A::m(R)|refs=[(0, "<A>"), (16, "A"), (21, "R")]|defs=[]|diags=["DynamicConstantReference@0"]
+---
+> PROBE|alias_x = factory::Thing::A; factory::Thing::A += 1|refs=[]|defs=[]|diags=["DynamicConstantReference@10", "DynamicConstantReference@29", "ParseWarning@0"]
+> PROBE|factory::Thing::A::m(R)|refs=[(21, "R")]|defs=[]|diags=["DynamicConstantReference@0", "DynamicConstantReference@0"]
