@@ -512,9 +512,60 @@
   },
   {
     "app": "lago",
+    "id": "./spec/services/events/billing_period_filters/matching_and_ignored_service_spec.rb[1:2:10:1]",
+    "modes": [
+      "yjit"
+    ],
+    "alone": {
+      "interp": [
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "pass",
+        "pass"
+      ],
+      "yjit": [
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "fail:RSpec::Expectations::ExpectationNotMetError"
+      ]
+    },
+    "log": "ff429d640a"
+  },
+  {
+    "app": "lago",
+    "id": "./spec/services/integrations/aggregator/taxes/invoices/void_service_spec.rb[1:1:5:1:1]",
+    "modes": [
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "fail:Integrations::Aggregator::BadGatewayError",
+        "pass"
+      ],
+      "yjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "log": "64bb29a504"
+  },
+  {
+    "app": "lago",
     "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:4:1]",
     "modes": [
-      "interp"
+      "interp",
+      "yjit"
     ],
     "alone": {
       "interp": [
@@ -589,7 +640,8 @@
     "app": "lago",
     "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:6:3:1]",
     "modes": [
-      "interp"
+      "interp",
+      "zjit"
     ],
     "alone": {
       "interp": [
@@ -614,7 +666,9 @@
     "app": "lago",
     "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:6:4:1]",
     "modes": [
-      "interp"
+      "interp",
+      "yjit",
+      "zjit"
     ],
     "alone": {
       "interp": [
@@ -637,9 +691,35 @@
   },
   {
     "app": "lago",
+    "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:6:6:1]",
+    "modes": [
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "yjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "log": "7989a4b45f"
+  },
+  {
+    "app": "lago",
     "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:7:1]",
     "modes": [
-      "interp"
+      "interp",
+      "yjit"
     ],
     "alone": {
       "interp": [

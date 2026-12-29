@@ -1024,6 +1024,134 @@
     "loc": "./spec/views/helpers/credit_note_details_helper_spec.rb"
   },
   {
+    "app": "lago",
+    "mode": "yjit",
+    "id": "./spec/services/events/billing_period_filters/matching_and_ignored_service_spec.rb[1:2:10:1]",
+    "base": [
+      "pass",
+      null,
+      ""
+    ],
+    "got": [
+      "fail",
+      "RSpec::Expectations::ExpectationNotMetError",
+      "Expected [{ \"size\" => [\"512\"], \"steps\" => [\"75\", \"25\"] }]"
+    ],
+    "loc": "./spec/services/events/billing_period_filters/matching_and_ignored_service_spec.rb"
+  },
+  {
+    "app": "lago",
+    "mode": "yjit",
+    "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:4:1]",
+    "base": [
+      "fail",
+      "RSpec::Expectations::ExpectationNotMetError",
+      "Expected [[\"Standalone child\", \"€2.00\"], [\"Usage • Region\", \"€5.00\"]]"
+    ],
+    "got": [
+      "pass",
+      null,
+      ""
+    ],
+    "loc": "./spec/views/helpers/credit_note_details_helper_spec.rb"
+  },
+  {
+    "app": "lago",
+    "mode": "yjit",
+    "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:6:4:1]",
+    "base": [
+      "fail",
+      "RSpec::Expectations::MultipleExpectationsNotMetError",
+      "Got 2 failures from failure aggregation block:"
+    ],
+    "got": [
+      "pass",
+      null,
+      ""
+    ],
+    "loc": "./spec/views/helpers/credit_note_details_helper_spec.rb"
+  },
+  {
+    "app": "lago",
+    "mode": "yjit",
+    "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:7:1]",
+    "base": [
+      "pass",
+      null,
+      ""
+    ],
+    "got": [
+      "fail",
+      "RSpec::Expectations::MultipleExpectationsNotMetError",
+      "Got 2 failures from failure aggregation block:"
+    ],
+    "loc": "./spec/views/helpers/credit_note_details_helper_spec.rb"
+  },
+  {
+    "app": "lago",
+    "mode": "zjit",
+    "id": "./spec/services/integrations/aggregator/taxes/invoices/void_service_spec.rb[1:1:5:1:1]",
+    "base": [
+      "fail",
+      "Integrations::Aggregator::BadGatewayError",
+      "HTTP 502 - URI: ."
+    ],
+    "got": [
+      "pass",
+      null,
+      ""
+    ],
+    "loc": "./spec/services/integrations/aggregator/taxes/invoices/void_service_spec.rb"
+  },
+  {
+    "app": "lago",
+    "mode": "zjit",
+    "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:6:3:1]",
+    "base": [
+      "pass",
+      null,
+      ""
+    ],
+    "got": [
+      "fail",
+      "RSpec::Expectations::MultipleExpectationsNotMetError",
+      "Got 2 failures from failure aggregation block:"
+    ],
+    "loc": "./spec/views/helpers/credit_note_details_helper_spec.rb"
+  },
+  {
+    "app": "lago",
+    "mode": "zjit",
+    "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:6:4:1]",
+    "base": [
+      "fail",
+      "RSpec::Expectations::MultipleExpectationsNotMetError",
+      "Got 2 failures from failure aggregation block:"
+    ],
+    "got": [
+      "pass",
+      null,
+      ""
+    ],
+    "loc": "./spec/views/helpers/credit_note_details_helper_spec.rb"
+  },
+  {
+    "app": "lago",
+    "mode": "zjit",
+    "id": "./spec/views/helpers/credit_note_details_helper_spec.rb[1:1:2:6:6:1]",
+    "base": [
+      "fail",
+      "RSpec::Expectations::MultipleExpectationsNotMetError",
+      "Got 2 failures from failure aggregation block:"
+    ],
+    "got": [
+      "pass",
+      null,
+      ""
+    ],
+    "loc": "./spec/views/helpers/credit_note_details_helper_spec.rb"
+  },
+  {
     "app": "mastodon",
     "mode": "zjit",
     "id": "./spec/fabrication/fabricators_spec.rb[20:1]",

@@ -105,7 +105,8 @@ YJIT, ZJIT and ZJIT call-threshold 1: 0 differences against its own interpreter 
 interpreter and YJIT matched their own modes, and both ZJIT modes used the 4.0.9 interpreter because that run had no
 ZJIT results; see the `cross-*` files). Fizzy (4 errors), Thinkroom (2 failures, 1 error) and Writebook (1 error) fail the same tests in every mode
 and in both bases. Not run: Redprints, whose `config/data/cfps.yml` deadline 2026-12-14 has passed so the `list`
-step redirects (app data, not Ruby), and the `2026-11-27-409-heavy` apps, which don't run on this orb.
+step redirects (app data, not Ruby), and the `2026-11-27-409-heavy` apps, which don't run on this orb. Both were
+done on 2026-12-29: [Ruby 4.1.0 and the heavy census apps](ruby-4.1-heavy-apps.md) covers their lockfiles and suites.
 
 **Bundler `---`.** `bundle _4.0.23_ install` with a `.bundle/config` holding only `---` passes on 4.1.0, and so does
 the default Bundler 4.1.4 switching to the locked 4.0.20.

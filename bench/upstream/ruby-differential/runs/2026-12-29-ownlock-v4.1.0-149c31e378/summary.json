@@ -179,6 +179,43 @@
     }
   },
   {
+    "app": "lago",
+    "mode": "yjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 34944,
+    "tests": 34944,
+    "results": {
+      "pass": 34918,
+      "fail": 25,
+      "skip": 1
+    },
+    "exit": 1,
+    "secs": 4562,
+    "differ": 4,
+    "top": {
+      "RSpec::Expectations::MultipleExpectationsNotMetError": 1,
+      "RSpec::Expectations::ExpectationNotMetError": 1
+    }
+  },
+  {
+    "app": "lago",
+    "mode": "zjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 34944,
+    "tests": 34944,
+    "results": {
+      "pass": 34916,
+      "fail": 27,
+      "skip": 1
+    },
+    "exit": 1,
+    "secs": 6312,
+    "differ": 4,
+    "top": {
+      "RSpec::Expectations::MultipleExpectationsNotMetError": 1
+    }
+  },
+  {
     "app": "lobsters",
     "mode": "interp",
     "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",
