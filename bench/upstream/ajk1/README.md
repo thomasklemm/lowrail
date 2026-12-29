@@ -41,10 +41,13 @@ keywords. The serialized form is the same on all three trees. A `dup` of the las
 
 Public callers, from the code search the coordinating thread (T-01a19978-214a-7547-8319-0117b72a0dc7) ran on 2026-12-29:
 
-* Solid Queue concurrency keys that take keywords: 33 repositories, 59 jobs, among the 117 files that
+* Solid Queue concurrency keys that take keywords: 32 apps, among the 117 files that
   `limits_concurrency language:ruby path:app/jobs "**"` returned. A lower bound, because keys without `**` were not searched.
+  Not all of them raise on main: a key like `->(*args, **kw)` accepts the extra Hash. The search counted 59 jobs in 33
+  repositories, including iheanyi/scanarr, which runs Sidekiq and defines `limits_concurrency` as a no-op.
 * gip-inclusion/rdv-insertion splats `job.arguments` into `lock_key(participation_id:, **)` and `job_timestamp(timestamp:, **)`,
-  and its France Travail jobs are enqueued with keywords. Read in the code, not run.
+  and its France Travail jobs are enqueued with keywords. The coordinating thread confirmed the failure with a simulation on
+  main and 8.1.4.1, not in the app.
 
 ## Ruby's deprecation
 
