@@ -128,6 +128,14 @@ module RubyDifferential
         "DB_PASSWORD" => "", "REDIS_URL" => "redis://localhost:#{r}/1", "SECRET_KEY_BASE" => "census" * 16,
         "CREDENTIALS_SECRET_KEY" => "census-credentials-key-0123456789ab", "CONFIG_ITEMS_SECRET_KEY" => "census-config-items-key-0123456789",
         "INTEGRATIONS_SECRET_KEY" => "census-integrations-key-012345678", "OAUTH_SECRET_KEY" => "census-oauth-secret-key-0123456789ab" } } },
+    # rubygems.org: OpenSearch on localhost:9200 and memcached; edit() gives each run its own index prefix and cache namespace.
+    "rubygems" => { source: "census", kind: "minitest", cmd: MINITEST, prep: %w[bin/rails db:create db:schema:load],
+      db: ->(t) { "rd_rubygems_#{t}" },
+      env: ->(t, _r) { { "DATABASE_URL" => "postgres:///rd_rubygems_#{t}", "RDIFF_NAMESPACE" => "rd_#{t}" } } },
+    "chatwoot" => { source: "census", kind: "rspec", cmd: RSPEC, prep: %w[bin/rails db:create db:schema:load],
+      db: ->(t) { "rd_chatwoot_#{t}" },
+      env: ->(t, r) { { "POSTGRES_HOST" => "/var/run/postgresql", "POSTGRES_USERNAME" => ENV.fetch("USER"), "POSTGRES_PASSWORD" => "",
+        "POSTGRES_DATABASE" => "rd_chatwoot_#{t}", "REDIS_URL" => "redis://localhost:#{r}/1" } } },
   }.freeze
 
   module_function
@@ -232,6 +240,10 @@ module RubyDifferential
     case app
     when "mastodon" then edit_file.("spec/rails_helper.rb", "require 'rspec/rails'\n", "require 'rspec/rails'\nrequire #{RSPEC_FIX.inspect} # rdiff\n")
     when "casa", "lobsters", "react-starter-kit", "redprints-cfp" then edit_file.("spec/rails_helper.rb", %(require "rspec/rails"\n), %(require "rspec/rails"\nrequire #{RSPEC_FIX.inspect} # rdiff\n))
+    when "rubygems"
+      edit_file.("config/environments/test.rb", %(config.cache_store = :mem_cache_store, ENV["MEMCACHED_URL"]\n),
+        %(config.cache_store = :mem_cache_store, ENV["MEMCACHED_URL"], { namespace: ENV["RDIFF_NAMESPACE"] } # rdiff\n))
+      edit_file.("config/initializers/elasticsearch.rb", "options = {}\n", "options = {}\nSearchkick.index_prefix = ENV[\"RDIFF_NAMESPACE\"] # rdiff\n")
     when "discourse"
       edit_file.("spec/rails_helper.rb", %(require "shoulda-matchers"\n), %(require #{RSPEC_FIX.inspect} # rdiff\nrequire "shoulda-matchers"\n))
       # The libvips worker needs libvips >= 8.18; image-processing specs fail in every mode instead.
@@ -483,8 +495,9 @@ module RubyDifferential
 
   # Longest suites first, so the pool's tail is short.
   # Lobsters' suite stops in before(:suite) on Rails main (activerecord-typedstore), and Lago needs ClickHouse;
-  # --apps lobsters,lago still runs them.
-  DEFAULT_APPS = (APPS.keys - %w[lobsters lago docuseal flow]).freeze
+  # rubygems.org needs OpenSearch.
+  # --apps lobsters,lago,rubygems still runs them.
+  DEFAULT_APPS = (APPS.keys - %w[lobsters lago docuseal flow rubygems chatwoot]).freeze
 
   ORDER = %w[discourse lago sure flow docuseal mastodon loomio casa fizzy lobsters hackatime campfire writebook codetriage].freeze
 

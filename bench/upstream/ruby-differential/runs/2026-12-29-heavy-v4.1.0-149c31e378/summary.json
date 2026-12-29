@@ -1,0 +1,98 @@
+[
+  {
+    "app": "casa",
+    "mode": "interp",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 interp",
+    "base_tests": 2992,
+    "tests": 2992,
+    "results": {
+      "skip": 21,
+      "pass": 2747,
+      "fail": 224
+    },
+    "exit": 1,
+    "secs": 240,
+    "differ": 1,
+    "top": {
+      "RSpec::Expectations::MultipleExpectationsNotMetError": 1
+    }
+  },
+  {
+    "app": "casa",
+    "mode": "yjit",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 2992,
+    "tests": 2992,
+    "results": {
+      "skip": 21,
+      "pass": 2747,
+      "fail": 224
+    },
+    "exit": 1,
+    "secs": 201,
+    "differ": 1,
+    "top": {
+      "RSpec::Expectations::MultipleExpectationsNotMetError": 1
+    }
+  },
+  {
+    "app": "casa",
+    "mode": "zjit",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 2992,
+    "tests": 2992,
+    "results": {
+      "skip": 21,
+      "pass": 2747,
+      "fail": 224
+    },
+    "exit": 1,
+    "secs": 252,
+    "differ": 1,
+    "top": {
+      "RSpec::Expectations::MultipleExpectationsNotMetError": 1
+    }
+  },
+  {
+    "app": "lobsters",
+    "mode": "interp",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 interp",
+    "base_tests": 927,
+    "tests": 927,
+    "results": {
+      "pass": 927
+    },
+    "exit": 0,
+    "secs": 108,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "lobsters",
+    "mode": "yjit",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 927,
+    "tests": 927,
+    "results": {
+      "pass": 927
+    },
+    "exit": 0,
+    "secs": 92,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "lobsters",
+    "mode": "zjit",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 927,
+    "tests": 927,
+    "results": {
+      "pass": 927
+    },
+    "exit": 0,
+    "secs": 127,
+    "differ": 0,
+    "top": {}
+  }
+]

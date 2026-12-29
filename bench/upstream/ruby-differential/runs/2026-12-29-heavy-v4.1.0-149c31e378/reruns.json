@@ -1,0 +1,29 @@
+[
+  {
+    "app": "casa",
+    "id": "./spec/config/parallel_coverage_spec.rb[1:1]",
+    "modes": [
+      "interp",
+      "yjit",
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "fail:RSpec::Expectations::ExpectationNotMetError"
+      ],
+      "yjit": [
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "fail:RSpec::Expectations::ExpectationNotMetError"
+      ],
+      "zjit": [
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "fail:RSpec::Expectations::ExpectationNotMetError",
+        "fail:RSpec::Expectations::ExpectationNotMetError"
+      ]
+    },
+    "log": "6f2eff500e"
+  }
+]
