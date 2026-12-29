@@ -123,7 +123,7 @@ Ours, open (watch CI, comments, state):
 - ruby/ruby#21295 (CME1, keep the method entry alive while arguments are set up, head 6492f6ec4b on master since 2026-12-29 22:xx UTC, which fixes 31 red checks the first commit 9a61b0d9e5 caused; opened 2026-12-29): report CI (compare reds with master), comments, reviews, merge or close. Post nothing.
 - rails/rails#60468 (merged 2026-12-18, watched for one thing): an answer to Thomas's question to amatsuda, issuecomment-8200566744 (2026-12-29 21:33 UTC, about `ActiveJob::Arguments::KeywordArguments` and rails/solid_queue#850). Report only replies after that comment; ignore everything else on this PR.
 - rails/rails#61166 (RDL1, fix flaky worker deadline tests in RactorConnectionHandlingTest, head a3f65a8c40, opened 2026-12-29): report comments, reviews and Buildkite failures. Post nothing.
-- rubygems/rubygems.org RGW1 (branch webhook-job-keyword-arguments, from thread T-01a2c362-2473-7447-aa78-eeb6e799bafd): not open yet at 22:30 UTC; when it opens, add it to `watch.txt` (search `gh pr list -R rubygems/rubygems.org --author thomasklemm`) and report comments, reviews and CI failures. Post nothing.
+- rubygems/rubygems.org#7179 (RGW1, "Don't check for the Ruby 2 keywords flag in NotifyWebHookJob", branch webhook-job-keyword-arguments, head be7f9aee02 since 2026-12-29 23:08 UTC, in `watch.txt`): report comments, reviews and CI failures. CodeRabbit's comment (22:26 UTC) and review (22:30 UTC, on the old head 2c4cf7a31d) are the baseline; report new bot findings once, briefly. Post nothing.
 - ruby/ruby#21292 (BP1, backport of the ZJIT attr_writer singleton-class guard to ruby_4_1, head cae35a9bd8, opened 2026-12-29; CI still running 12:55 UTC): report CI (compare reds with ruby_4_1), comments, reviews, merge or close; message the coordinator as soon as a job turns red or someone replies. Post nothing.
 - ruby/ruby#20945 (RUC1, head abf5b51807, opened ready 2026-12-19, thomasklemm:fix-refined-undef-defined-class; touches the same block of resolve_refined_method as #20267): report final CI and any maintainer response. Post nothing.
   d0f0dc2da5), #19912 (ZS1; Rafael França's ported commit is intended).
@@ -149,3 +149,11 @@ team reply.
 
 Known and not waiting on us: nokogiri#3759 conflicts after flavorjones's CHANGELOG push (don't touch);
 rack#2550 approved by jeremyevans.
+
+## Night watch 2026-12-29 to 2026-12-30 (Thomas asleep; temporary schedule every 30 minutes until 06:00 UTC)
+
+A light round, not the full snapshot. Keep the time of the last round in `.amp/in/orb-backup/night-last.txt` (ISO UTC) and look at what is newer.
+- rails/rails#61165 (HMT1, draft on purpose; the coordinator pushes a reworked fix on top of 124d3465de): head change, draft/ready change, comments, reviews and review comments by others, Buildkite on the current head (jobs with `passed==false`; say whether a failure touches our files collection_association.rb, has_many_through_association.rb or the through test, or looks like a flake such as the Ractor jobs fixed by rails#61166).
+- rubygems/rubygems.org#7179 (RGW1, head be7f9aee02): comments, reviews, review comments by others (CodeRabbit counts), check-runs that failed.
+- Competing fix for the same Rails problem (`has_many :through` on a new owner, introduced by rails#60877): open rails/rails PRs updated or created since the last round that touch has_many_through_association.rb, through_association.rb or collection_association.rb or mention the problem; commits on rails/rails main since the last round on those files. rails#58877 (old, last updated 2026-10-22) is a known, different approach: report only if it changes.
+- Report to the coordinator (German, one grouped message) only for a review, comment, failure caused by us or a competing PR. Nothing happened: no message, only a one-line update in this thread. Post nothing upstream.
