@@ -20,7 +20,7 @@ rank: 2
 risky: false
 state: in-review
 pr:
-note: "Prepared 2026-12-29 (Thomas: prioritise yourself). Not to be opened before a rubydex maintainer responds (DECISIONS, pacing). Found by the CRuby oracle. Rust and Ruby suites, clippy and fmt pass. Merges cleanly with #1091, #1101, #1102, #1129, #837 and our open PRs. The branch is not pushed yet."
+note: "Prepared 2026-12-29 (Thomas: prioritise yourself). Thomas, 2026-12-29 22:51 UTC: open right after the review approves, without waiting for a maintainer, an exception to the rubydex pacing rule. Found by the CRuby oracle. Rust and Ruby suites, clippy and fmt pass. Merges cleanly with #1091, #1101, #1102, #1129, #837 and our open PRs. The branch is not pushed yet."
 ownership: {date: 2026-12-29, checked: ["no branch diff (gh api repos/Shopify/rubydex/compare/main...thomasklemm:rbs-class-aliases: gh: N)"], hits: []}
 passes: []
 ---
