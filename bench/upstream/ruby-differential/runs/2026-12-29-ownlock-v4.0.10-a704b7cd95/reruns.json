@@ -50,5 +50,59 @@
       ]
     },
     "log": "e118bd6193"
+  },
+  {
+    "app": "sure",
+    "id": "Provider::JevTest#test_requires_an_explicit_Jev_key_rather_than_borrowing_an_OpenRouter_one",
+    "modes": [
+      "interp",
+      "yjit",
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "yjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "log": "fb640a8582"
+  },
+  {
+    "app": "sure",
+    "id": "Provider::JevTest#test_uses_the_Jev_key_when_one_is_explicitly_set",
+    "modes": [
+      "interp",
+      "yjit",
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "yjit": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "zjit": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "log": "89bf5b6521"
   }
 ]

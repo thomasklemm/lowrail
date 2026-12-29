@@ -110,5 +110,101 @@
       "\"2026-10-31T23:59:60Z\" must not match $type: timestamp"
     ],
     "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/flow-zjit/test/integration/runner_protocol_conformance_test.rb:84"
+  },
+  {
+    "app": "sure",
+    "mode": "interp",
+    "id": "Provider::JevTest#test_uses_the_Jev_key_when_one_is_explicitly_set",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "error",
+      "Ractor::IsolationError",
+      "Ractor::IsolationError: can't modify instance variables of a shareable Object"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/sure-interp/test/models/provider/jev_test.rb:370"
+  },
+  {
+    "app": "sure",
+    "mode": "interp",
+    "id": "Provider::JevTest#test_requires_an_explicit_Jev_key_rather_than_borrowing_an_OpenRouter_one",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "error",
+      "Ractor::IsolationError",
+      "Ractor::IsolationError: can't modify instance variables of a shareable Object"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/sure-interp/test/models/provider/jev_test.rb:358"
+  },
+  {
+    "app": "sure",
+    "mode": "yjit",
+    "id": "Provider::JevTest#test_uses_the_Jev_key_when_one_is_explicitly_set",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "error",
+      "Ractor::IsolationError",
+      "Ractor::IsolationError: can't modify instance variables of a shareable Object"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/sure-yjit/test/models/provider/jev_test.rb:370"
+  },
+  {
+    "app": "sure",
+    "mode": "yjit",
+    "id": "Provider::JevTest#test_requires_an_explicit_Jev_key_rather_than_borrowing_an_OpenRouter_one",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "error",
+      "Ractor::IsolationError",
+      "Ractor::IsolationError: can't modify instance variables of a shareable Object"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/sure-yjit/test/models/provider/jev_test.rb:358"
+  },
+  {
+    "app": "sure",
+    "mode": "zjit",
+    "id": "Provider::JevTest#test_uses_the_Jev_key_when_one_is_explicitly_set",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "error",
+      "Ractor::IsolationError",
+      "Ractor::IsolationError: can't modify instance variables of a shareable Object"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/sure-zjit/test/models/provider/jev_test.rb:370"
+  },
+  {
+    "app": "sure",
+    "mode": "zjit",
+    "id": "Provider::JevTest#test_requires_an_explicit_Jev_key_rather_than_borrowing_an_OpenRouter_one",
+    "base": [
+      "pass",
+      null,
+      null
+    ],
+    "got": [
+      "error",
+      "Ractor::IsolationError",
+      "Ractor::IsolationError: can't modify instance variables of a shareable Object"
+    ],
+    "loc": "/home/user/rdiff/work/2026-12-29-ownlock-v4.1.0-149c31e378/sure-zjit/test/models/provider/jev_test.rb:358"
   }
 ]

@@ -50,5 +50,59 @@
       ]
     },
     "log": "375f0917b7"
+  },
+  {
+    "app": "sure",
+    "id": "Provider::JevTest#test_requires_an_explicit_Jev_key_rather_than_borrowing_an_OpenRouter_one",
+    "modes": [
+      "interp",
+      "yjit",
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError"
+      ],
+      "yjit": [
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError"
+      ],
+      "zjit": [
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError"
+      ]
+    },
+    "log": "5fa3412203"
+  },
+  {
+    "app": "sure",
+    "id": "Provider::JevTest#test_uses_the_Jev_key_when_one_is_explicitly_set",
+    "modes": [
+      "interp",
+      "yjit",
+      "zjit"
+    ],
+    "alone": {
+      "interp": [
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError"
+      ],
+      "yjit": [
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError"
+      ],
+      "zjit": [
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError",
+        "error:Ractor::IsolationError"
+      ]
+    },
+    "log": "c3217661d5"
   }
 ]
