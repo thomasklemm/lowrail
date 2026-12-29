@@ -1,0 +1,80 @@
+1c1
+< PROBE|read|del=None|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=["<Mutex>@0", "<Mutex>@10", "LIMIT@28", "Mutex@0", "Mutex@10", "Mutex@21"]|["ParseWarning: possibly useless use of :: in void context (3:1-3:13)"]
+---
+> PROBE|read|del=None|["Mutex:ConstantAlias=3", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=1", "Thread::Mutex:Class=2", "Thread:Class=2"]|unresolved=[]|["ParseWarning: possibly useless use of :: in void context (3:1-3:13)"]
+3,5c3,5
+< PROBE|read|del=Some(1)|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+< PROBE|ruby first|del=None|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=["<Mutex>@0", "Mutex@0"]|[]
+< PROBE|ruby first|del=Some(0)|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+---
+> PROBE|read|del=Some(1)|["Mutex:ConstantAlias=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+> PROBE|ruby first|del=None|["Mutex:ConstantAlias=1", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+> PROBE|ruby first|del=Some(0)|["Mutex:ConstantAlias=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+7c7
+< PROBE|subclass|del=None|["MyLock:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=["Mutex@15"]|[]
+---
+> PROBE|subclass|del=None|["Mutex:ConstantAlias=1", "MyLock:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+9,10c9,10
+< PROBE|subclass|del=Some(1)|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+< PROBE|reopen method|del=None|["Mutex#extra():Method=0", "Mutex::K:Constant=1", "Mutex:Class=1", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|["ParseWarning: possibly useless use of :: in void context (2:1-2:9)"]
+---
+> PROBE|subclass|del=Some(1)|["Mutex:ConstantAlias=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+> PROBE|reopen method|del=None|["Mutex#extra():Method=0", "Mutex::K:Constant=1", "Mutex:Class=1", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|["ParseWarning: possibly useless use of :: in void context (2:1-2:9)"]
+12,13c12,13
+< PROBE|reopen method|del=Some(1)|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+< PROBE|reopen self method ivar|del=None|["Mutex#z():Method=0", "Mutex::<Mutex>#@a:InstanceVariable=0", "Mutex::<Mutex>#@b:InstanceVariable=0", "Mutex::<Mutex>#x():Method=0", "Mutex:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=["Comparable@72"]|[]
+---
+> PROBE|reopen method|del=Some(1)|["Mutex:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+> PROBE|reopen self method ivar|del=None|["Mutex#z():Method=0", "Mutex::<Mutex>#@a:InstanceVariable=0", "Mutex::<Mutex>#@b:InstanceVariable=0", "Mutex::<Mutex>#x():Method=0", "Mutex:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=["Comparable@72"]|[]
+15,16c15,16
+< PROBE|reopen self method ivar|del=Some(1)|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+< PROBE|reopen a.rb sorts first|del=None|["Mutex#extra():Method=0", "Mutex::<Mutex>#@a:InstanceVariable=0", "Mutex::<Mutex>#x():Method=0", "Mutex:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+---
+> PROBE|reopen self method ivar|del=Some(1)|["Mutex:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+> PROBE|reopen a.rb sorts first|del=None|["Mutex#extra():Method=0", "Mutex::<Mutex>#@a:InstanceVariable=0", "Mutex::<Mutex>#x():Method=0", "Mutex:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+18,19c18,19
+< PROBE|reopen a.rb sorts first|del=Some(1)|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+< PROBE|reopen singleton|del=None|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=["Mutex@9"]|[]
+---
+> PROBE|reopen a.rb sorts first|del=Some(1)|["Mutex:Class=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+> PROBE|reopen singleton|del=None|["Mutex:ConstantAlias=1", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::<Mutex>#y():Method=0", "Thread::Mutex::<Mutex>:SingletonClass=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+21,22c21,22
+< PROBE|reopen singleton|del=Some(1)|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+< PROBE|own Mutex in module|del=None|["App::Mutex#mine():Method=0", "App::Mutex:Class=1", "App:Module=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+---
+> PROBE|reopen singleton|del=Some(1)|["Mutex:ConstantAlias=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+> PROBE|own Mutex in module|del=None|["App::Mutex#mine():Method=0", "App::Mutex:Class=1", "App:Module=0", "Mutex:ConstantAlias=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+24,25c24,25
+< PROBE|own Mutex in module|del=Some(1)|["Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=0", "Thread:Class=0"]|unresolved=[]|[]
+< PROBE|module|del=None|["Psych::<Psych>#load():Method=0", "Psych:Module=0", "YAML::<YAML>#more():Method=0", "YAML:Module=1"]|unresolved=[]|[]
+---
+> PROBE|own Mutex in module|del=Some(1)|["Mutex:ConstantAlias=0", "Thread::Mutex#lock():Method=0", "Thread::Mutex::<Mutex>#make():Method=0", "Thread::Mutex::LIMIT:Constant=0", "Thread::Mutex:Class=1", "Thread:Class=1"]|unresolved=[]|[]
+> PROBE|module|del=None|["Psych::<Psych>#load():Method=0", "Psych:Module=1", "YAML::<YAML>#more():Method=0", "YAML:Module=1"]|unresolved=[]|[]
+27,28c27,28
+< PROBE|module|del=Some(1)|["Psych::<Psych>#load():Method=0", "Psych:Module=0"]|unresolved=[]|[]
+< PROBE|nested|del=None|["Net::SMTP:Class=0", "Net:Module=2"]|unresolved=["<Qual>@29", "<SMTPSession>@0", "<Top>@21", "Qual@34", "SMTPSession@5", "Top@21"]|[]
+---
+> PROBE|module|del=Some(1)|["Psych::<Psych>#load():Method=0", "Psych:Module=1", "YAML:Module=0"]|unresolved=[]|[]
+> PROBE|nested|del=None|["Net::Qual:ConstantAlias=1", "Net::SMTP:Class=3", "Net::SMTPSession:ConstantAlias=1", "Net:Module=5", "Top:ConstantAlias=1"]|unresolved=[]|[]
+30,31c30,31
+< PROBE|nested|del=Some(1)|["Net::SMTP:Class=0", "Net:Module=0"]|unresolved=[]|[]
+< PROBE|ruby alias too|del=None|["Psych::<Psych>#load():Method=0", "Psych:Module=1", "YAML:ConstantAlias=2"]|unresolved=[]|[]
+---
+> PROBE|nested|del=Some(1)|["Net::Qual:ConstantAlias=0", "Net::SMTP:Class=3", "Net::SMTPSession:ConstantAlias=0", "Net:Module=3", "Top:ConstantAlias=0"]|unresolved=[]|[]
+> PROBE|ruby alias too|del=None|["Psych::<Psych>#load():Method=0", "Psych:Module=2", "YAML:ConstantAlias=2"]|unresolved=[]|[]
+33,34c33,34
+< PROBE|ruby alias too|del=Some(1)|["Psych::<Psych>#load():Method=0", "Psych:Module=0"]|unresolved=[]|[]
+< PROBE|missing target|del=None|[]|unresolved=["<A>@0", "A@0"]|[]
+---
+> PROBE|ruby alias too|del=Some(1)|["Psych::<Psych>#load():Method=0", "Psych:Module=1", "YAML:ConstantAlias=0"]|unresolved=[]|[]
+> PROBE|missing target|del=None|["A:ConstantAlias=1"]|unresolved=["<A>@0", "B@10", "Gone@14"]|[]
+36,37c36,37
+< PROBE|missing target|del=Some(1)|[]|unresolved=[]|[]
+< PROBE|self and cycle|del=None|["B#x():Method=0", "B:Class=1"]|unresolved=["<A>@0", "A@0"]|[]
+---
+> PROBE|missing target|del=Some(1)|["A:ConstantAlias=0"]|unresolved=["B@10", "Gone@14"]|[]
+> PROBE|self and cycle|del=None|["A:ConstantAlias=2", "B#x():Method=0", "B:Class=2", "C:ConstantAlias=1"]|unresolved=["<A>@0"]|[]
+39c39
+< PROBE|self and cycle|del=Some(1)|[]|unresolved=[]|[]
+---
+> PROBE|self and cycle|del=Some(1)|["A:ConstantAlias=1", "B:Class=1", "C:ConstantAlias=1"]|unresolved=[]|[]

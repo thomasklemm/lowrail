@@ -80,6 +80,7 @@ matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each
 
 1. RBS class aliases (`class Mutex = Thread::Mutex`): `Mutex`, `Queue`, `SizedQueue` and `ConditionVariable` are never
    declared. About 280 `.new` calls on these names in 12 of the 20 census apps (text search).
+   Built as RDX14: with `YAML`, 486 places in 15 apps resolve ([evidence](../../bench/upstream/rubydex_census/rdx14/README.md)).
 2. Superclass expressions (`class X < DelegateClass(Type::Value)`): constants inside get no reference. 24 in Rails, none
    in the 8 census apps scanned.
 
