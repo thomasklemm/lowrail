@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# script/install-pdfium: Docuseal's libpdfium.so in /usr/local/lib, for the census, the weekly boot check and the Ruby
+# differential (docs/upstream/docuseal-pdfium.md). Docuseal's Dockerfile pins docusealco/pdfium-binaries 20260920, a
+# musl-only build whose nine extra functions no public build has; its only libc dependency is repointed to glibc, with
+# atexit (glibc keeps it in libc_nonshared.a) from a one-line shim. A no-op when the pinned library is in place.
+set -euo pipefail
+release=20260920
+case "$(uname -m)" in
+  x86_64) zip_sha=bbca8a648dbd1ba81f9c6c223f21dc394cf1ad381c6c17d60c6dcc4a7d3a2ae0 ;;
+  aarch64) zip_sha=73b72ed79b9bfdd494dee7e863482c24971a8d4b11f6cd1289aa170d31304a1f ;;
+  *) echo "install-pdfium: no build for $(uname -m)" >&2; exit 1 ;;
+esac
+dest=/usr/local/lib
+marker="$dest/libpdfium-licenses/docuseal-$release.sha256"
+if [ -f "$marker" ] && [ -f "$dest/libpdfium.so" ] && [ -f "$dest/libpdfium-shim.so" ] \
+  && cmp -s "$marker" <(sha256sum "$dest/libpdfium.so" | cut -d' ' -f1); then
+  exit 0
+fi
+if ! command -v patchelf >/dev/null || ! command -v unzip >/dev/null; then
+  sudo apt-get update -qq
+  sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq patchelf unzip
+fi
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+curl -fsSL -o "$work/pdfium.zip" "https://github.com/docusealco/pdfium-binaries/releases/download/$release/pdfium-musl-$(uname -m).zip"
+echo "$zip_sha  $work/pdfium.zip" | sha256sum --check --status
+unzip -q "$work/pdfium.zip" -d "$work/pdfium"
+lib="$work/pdfium/lib/libpdfium.so"
+printf '%s\n' 'extern void *__dso_handle;' 'int __cxa_atexit(void (*)(void *), void *, void *);' \
+  'int atexit(void (*f)(void)) { return __cxa_atexit((void (*)(void *))f, 0, __dso_handle); }' > "$work/shim.c"
+gcc -O2 -shared -fPIC -o "$work/pdfium/lib/libpdfium-shim.so" "$work/shim.c"
+patchelf --replace-needed libc.so libc.so.6 --add-needed libpdfium-shim.so --set-rpath '$ORIGIN' "$lib"
+# Every import must resolve against glibc, or Docuseal would fail later at the first call into a missing symbol.
+LD_BIND_NOW=1 python3 -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1]).FPDF_InitLibrary()' "$lib"
+sudo install -m 0644 "$work/pdfium/lib/libpdfium-shim.so" "$lib" "$dest/"
+sudo mkdir -p "$dest/libpdfium-licenses" && sudo cp -r "$work/pdfium/licenses/." "$dest/libpdfium-licenses/"
+sha256sum "$dest/libpdfium.so" | cut -d' ' -f1 | sudo tee "$marker" >/dev/null
+sudo ldconfig
+echo "install-pdfium: docusealco/pdfium-binaries $release in $dest"

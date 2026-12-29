@@ -432,7 +432,7 @@ rotates the test user's local API key and clears the workload's webhooks.
 | redprints-cfp | `redprints-cfp` | `redprints-cfp.patch` | bun |
 | react-starter-kit | `react-starter-kit` | `react-starter-kit.patch` | npm |
 | lobsters | `lobsters` (`366e211`) | `lobsters.patch` | |
-| docuseal | `docuseal` (`6c416dd`) | `pg-census/docuseal.patch` | PostgreSQL, Redis, yarn, libvips, pdfium, leptonica |
+| docuseal | `docuseal` (`6c416dd`) | `pg-census/docuseal.patch` | PostgreSQL, Redis, yarn, libvips, leptonica, Docuseal's pdfium (`script/install-pdfium`, run by setup) |
 | mastodon | `mastodon` (`5ccbf0e`) | `pg-census/mastodon.patch` | PostgreSQL, Redis, corepack yarn |
 | lago | `lago` (lago-api `b0007bf`) | `pg-census/lago.patch` | PostgreSQL, Redis |
 | discourse | `discourse` (`0f52471`) | `pg-census/discourse.patch` | PostgreSQL with pgvector, Redis, pnpm |

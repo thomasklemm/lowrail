@@ -117,7 +117,7 @@ module RubyDifferential
         "LAGO_KAFKA_API_LOGS_TOPIC" => "api_logs", "LAGO_KAFKA_EVENTS_CHARGED_IN_ADVANCE_TOPIC" => "events_charged_in_advance",
         "LAGO_KAFKA_REALTIME_USAGE_TRIGGERS_TOPIC" => "realtime_usage_triggers", "LAGO_REALTIME_USAGE_ALERTS_ENABLED" => "true",
         "LAGO_KAFKA_SECURITY_LOGS_TOPIC" => "security_logs") } },
-    # Docuseal: libpdfium.so with its fork's nine extra symbols over bblanchon's build (docs/upstream/ruby41-differential-409-heavy.md).
+    # Docuseal: its own libpdfium.so from script/install-pdfium (docs/upstream/docuseal-pdfium.md).
     "docuseal" => { source: "census", kind: "rspec", cmd: RSPEC + NO_SYSTEM, prep: %w[bin/rails db:create db:schema:load],
       db: ->(t) { "rd_docuseal_#{t}" },
       env: ->(t, r) { { "DATABASE_URL" => "postgres:///rd_docuseal_#{t}", "SECRET_KEY_BASE" => "census" * 16,
@@ -488,6 +488,7 @@ module RubyDifferential
   ORDER = %w[discourse lago sure flow docuseal mastodon loomio casa fizzy lobsters hackatime campfire writebook codetriage].freeze
 
   def run(opts)
+    Census.install_native(opts[:apps] & Census::APPS.keys)
     bin = ruby_bin(opts.fetch(:ruby))
     ms = modes(opts[:modes])
     label = opts.fetch(:label)

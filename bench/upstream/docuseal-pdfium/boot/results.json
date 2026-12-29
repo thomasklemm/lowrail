@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "date": "2026-12-29-docuseal",
+  "started": "2026-12-29T12:30:36Z",
+  "seconds": 85,
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+  "base": {
+    "spec": "v8.1.4.1",
+    "source": "github: \"rails/rails\"",
+    "ref": "v8.1.4.1",
+    "sha": "3f290b759c8e2ffe7c257951b1255740751355e4"
+  },
+  "head": {
+    "spec": "main",
+    "source": "github: \"rails/rails\"",
+    "ref": "main",
+    "sha": "e74ea732ce703f13c54667a8408c4674448e9d12"
+  },
+  "merge_base": "8ae3d84277889ec1c718844550e3aa09ce42a58c",
+  "services": {
+    "postgresql": true,
+    "redis": true
+  },
+  "previous": {
+    "date": "2026-12-28",
+    "head": {
+      "spec": "main",
+      "source": "github: \"rails/rails\"",
+      "ref": "main",
+      "sha": "ab36d60247ec45695038a109b860b2f009adcf7d"
+    }
+  },
+  "apps": {
+    "docuseal": {
+      "copy": ".corpus/boot-docuseal",
+      "base": {
+        "bundle": {
+          "ok": true,
+          "seconds": 0.4
+        },
+        "rails": {
+          "version": "8.1.4.1",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/bundler/gems/rails-3f290b759c8e/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 12.2
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 12.2
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 2.3
+        }
+      },
+      "head": {
+        "bundle": {
+          "ok": true,
+          "seconds": 58.9
+        },
+        "rails": {
+          "version": "8.2.0.alpha",
+          "railties": "/home/user/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0/bundler/gems/rails-e74ea732ce70/railties"
+        },
+        "boot": {
+          "ok": true,
+          "seconds": 2.9
+        },
+        "eager_load": {
+          "ok": true,
+          "seconds": 2.9
+        },
+        "runner": {
+          "ok": true,
+          "seconds": 1.9
+        }
+      },
+      "checks": {
+        "bundle": "ok",
+        "boot": "ok",
+        "eager_load": "ok",
+        "runner": "ok",
+        "tests": "skipped"
+      },
+      "breaks": [],
+      "seconds": 19
+    }
+  },
+  "fixed": []
+}

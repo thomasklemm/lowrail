@@ -77,8 +77,9 @@ normal [submission queue](../DECISIONS.md#submission-queue-2026-11-03) rules.
   amp orb service start census-memcached --command 'memcached -u nobody -p 11211'
   ```
 
-  Mastodon needs `libidn-dev` to bundle. Docuseal eager-loads only with its own pdfium fork, which is released for
-  musl only, so on glibc it is checked up to boot.
+  Mastodon needs `libidn-dev` to bundle. Docuseal loads its own pdfium fork, released for musl only; the run installs
+  it adapted to glibc with `script/install-pdfium` ([docuseal-pdfium.md](docuseal-pdfium.md)), so Docuseal gets every
+  check since 2026-12-29.
 * **Apps that already target 8.2** cannot be compared with 8.1: campfire and fizzy set `load_defaults 8.2`, and
   flow's lock needs marcel 2 (Active Storage on main). Their schema loads on main, and from the second run on they
   are compared with the previous run's main.

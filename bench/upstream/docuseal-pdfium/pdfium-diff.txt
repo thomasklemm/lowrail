@@ -1,0 +1,20 @@
+# python3 pdfium_diff.py LIB corpus/*.pdf; corpus: pdfium testing/resources at acf52a0b0 (chromium/8009) plus Docuseal's spec/fixtures/sample-document.pdf
+# patched musl (script/install-pdfium) and bblanchon chromium/8009 pdfium-linux-x64.tgz (sha256 be513e80...4385): identical
+annotation_highlight_long_content.pdf pages=1 p0:612.0x792.0 r0 a1 px=ea740701cbe8 txt=31/2dbaf9a61392
+annots.pdf pages=2 p0:612.0x792.0 r0 a9 px=9aef1d908c58 txt=343/60765cea355b p1:612.0x792.0 r0 a3 px=ee8ef604be1a txt=106/f5d1f1a25618
+bug_1124998.pdf load-error 4
+click_form.pdf pages=1 p0:300.0x300.0 r0 a8 px=a567b7cf9a36 txt=48/4dc4c99c789d
+combobox_form.pdf pages=1 p0:300.0x600.0 r0 a3 px=f811c11a7a36 txt=9/7465a53827ba
+embedded_images.pdf pages=1 p0:612.0x792.0 r0 a0 px=abb89547a22f txt=98/4bccf51b93c8
+font_matrix.pdf pages=1 p0:100.0x200.0 r0 a0 px=1e0265dab6e0 txt=10/bf92e9d26db8
+hello_world.pdf pages=1 p0:200.0x200.0 r0 a0 px=14d4622f27a3 txt=30/d6617f853c44
+jpx_lzw.pdf pages=1 p0:612.0x792.0 r0 a0 px=a08fc0266b11 txt=0/96a296d224f2
+listbox_form.pdf pages=1 p0:300.0x600.0 r0 a7 px=f811c11a7a36 txt=9/7465a53827ba
+multiple_form_types.pdf pages=1 p0:300.0x600.0 r0 a6 px=f811c11a7a36 txt=9/7465a53827ba
+rectangles.pdf pages=1 p0:200.0x300.0 r0 a0 px=d8b6f7add813 txt=0/96a296d224f2
+rotated_text.pdf pages=1 p0:200.0x200.0 r0 a0 px=003fbda4f9d8 txt=31/bf412f200405
+sample-document.pdf pages=1 p0:595.0x842.0 r0 a0 px=ea27272796d1 txt=14/13434fdb3624
+text_form.pdf pages=1 p0:300.0x300.0 r0 a1 px=d9b786be6867 txt=9/7465a53827ba
+text_form_multiple.pdf pages=1 p0:300.0x300.0 r0 a4 px=d9b786be6867 txt=9/7465a53827ba
+two_signatures.pdf pages=1 p0:200.0x300.0 r0 a2 px=d8b6f7add813 txt=0/96a296d224f2
+weblinks.pdf pages=1 p0:600.0x600.0 r0 a0 px=e22447eb74c9 txt=360/88c26f10e510

@@ -70,7 +70,7 @@ module Census
     # PostgreSQL census apps (docs/upstream/pg-census.md). Each takes its
     # overlay from fixtures/corpus/pg-census; the env is throwaway local config.
     # APP-nops reruns APP's copy with prepared statements off (as behind PgBouncer).
-    "docuseal" => { source: "docuseal", overlay: PG_OVERLAYS + "/docuseal.patch", services: %w[postgresql redis],
+    "docuseal" => { source: "docuseal", overlay: PG_OVERLAYS + "/docuseal.patch", services: %w[postgresql redis], native: %w[install-pdfium],
       env: { "DATABASE_URL" => "postgres:///census_docuseal", "SECRET_KEY_BASE" => "census" * 16,
         "REDIS_URL" => "redis://localhost:6379/3", "CENSUS_SIDEKIQ_FAKE" => "1",
         # config/initializers/migrate.rb migrates at boot in production, which
@@ -334,12 +334,16 @@ module Census
     end
   end
 
+  # Native libraries an app loads at boot that Debian does not package (script/install-*; no-ops when present).
+  def install_native(apps) = apps.flat_map { conf(_1).fetch(:native, []) }.uniq.each { system(File.join(ROOT, "script", _1), exception: true) }
+
   def apps_option(value) = value == "all" ? APPS.keys : value.split(",").each { conf(_1) }
 
   def setup(opts)
     rails = resolve_rails(opts.fetch(:rails))
     bin = ruby_bin(opts[:ruby])
     check_services(opts[:apps])
+    install_native(opts[:apps])
     opts[:apps].each do |app|
       conf = APPS.fetch(app)
       next puts("#{app}: runs #{conf[:copy]}'s copy") if conf[:copy]
@@ -410,6 +414,7 @@ module Census
   def list(opts)
     bin = ruby_bin(opts[:ruby])
     check_services(opts[:apps])
+    install_native(opts[:apps])
     opts[:apps].each do |app|
       rails = state(opts[:corpus], app).fetch("base")
       gemfile = variant(opts[:corpus], app, rails, bin)
