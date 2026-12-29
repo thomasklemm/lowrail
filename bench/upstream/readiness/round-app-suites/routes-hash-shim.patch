@@ -1,0 +1,13 @@
+diff --git a/config/initializers/00_readiness_routes.rb b/config/initializers/00_readiness_routes.rb
+new file mode 100644
+--- /dev/null
++++ b/config/initializers/00_readiness_routes.rb
+@@ -0,0 +1,8 @@
++ActionDispatch::Routing::Mapper.prepend(Module.new do
++  %i[match resource resources scope].each do |name|
++    define_method(name) do |*args, **options, &block|
++      options = args.pop.symbolize_keys.merge(options) if args.last.is_a?(Hash)
++      super(*args, **options, &block)
++    end
++  end
++end)

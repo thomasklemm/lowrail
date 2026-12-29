@@ -49,6 +49,7 @@ suites:
   sure: &sure
     repo: https://github.com/we-promise/sure
     ref: d10935d839fabf4f1e11e5a8e84db7d68c3cb175 # main
+    alone_max: 0
     framework: minitest
     services: [postgres18, redis]
     env: { RAILS_ENV: test, BUNDLE_VERSION: system, PARALLEL_WORKERS: 6, PLAID_CLIENT_ID: foo, PLAID_SECRET: bar,
@@ -102,6 +103,7 @@ suites:
   rubygems:
     repo: https://github.com/rubygems/rubygems.org
     ref: be3340688555aced9a7b9e4637f0a4979708f77e # master
+    alone_max: 0 # each alone run takes six minutes
     framework: minitest
     services: [postgres, memcached]
     env: { RAILS_ENV: test, DB_HOST: 127.0.0.1, PARALLEL_WORKERS: 6, BUNDLE_WITHOUT: "avo:development", DISABLE_DATABASE_ENVIRONMENT_CHECK: "1" }
@@ -110,17 +112,21 @@ suites:
     setup: ["bin/rails db:drop db:create db:schema:load && RAILS_GROUPS=assets bin/rails assets:precompile && ls public/assets/tailwind*.css"]
     test: bin/rails db:drop db:create db:schema:load && bin/rails test
 
-  # Loomio's own lock is Rails main; 8-1-stable is still the base here.
+  # Loomio needs Rails main (activestorage-hotcell-client 1.2.0 requires 8.2), so the base is the main its lock names,
+  # 199 commits before the candidate. This is not a comparison with 8-1-stable.
   loomio:
     repo: https://github.com/loomio/loomio
     ref: e644eea096d1edab6d0ad75029c649f2f098772c # master
+    rails: { base: 24b33779f469e9271d594c8460f24876a6f910c1 }
+    bumps: { activestorage-hotcell-client: "1.2.0" }
     framework: minitest
     services: [postgres, redis]
-    env: { RAILS_ENV: test, DATABASE_URL: "postgres://postgres@127.0.0.1:5432/loomio_test", REDIS_URL: "redis://127.0.0.1:6379/3",
+    env: { RAILS_ENV: test, DATABASE_URL: "postgres://postgres@127.0.0.1:5432/loomio_test", REDIS_URL: "redis://127.0.0.1:6379/10",
            CANONICAL_HOST: localhost, DISABLE_DATABASE_ENVIRONMENT_CHECK: "1", MISE_NODE_VERSION: "26" }
     shims:
       - cp config/database.yml.postgresql config/database.yml
-      - cd vue && npx -y npm@11.16.0 ci --no-audit --no-fund && npx -y npm@11.16.0 run build # Node 26, its pin
+      # Node 26 and npm 11.16.0, its pins; npm refuses any other version, also as npx
+      - npm install --prefix /tmp/readiness-npm --no-audit --no-fund npm@11.16.0 && cd vue && PATH=/tmp/readiness-npm/node_modules/.bin:$(mise where node@26)/bin:$PATH && npm ci --no-audit --no-fund && npm run build
     test: bin/rails db:drop db:create db:schema:load && bin/rails test
 
   # Second tranche. Mastodon as its CI runs it; flatware's releases cap Ruby below 4.1, its main branch doesn't.
@@ -214,7 +220,7 @@ suites:
       - mise exec node@24 -- pnpm install --frozen-lockfile
     setup: ["bin/vite build"]
     test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 8 rr
-  chatwoot-shimmed: # active_record_query_trace 1.9 stops main at load
+  chatwoot-shimmed: # active_record_query_trace 1.9 and Devise 4.9.4 stop main at load
     <<: *chatwoot
     share_base: chatwoot
     shims:
@@ -224,6 +230,22 @@ suites:
       - rm -rf enterprise spec/enterprise && cp .env.example .env
       - mise exec node@24 -- pnpm install --frozen-lockfile
       - { tree: cand, run: "sed -i \"s/^  gem 'active_record_query_trace'$/  gem 'active_record_query_trace', require: false/\" Gemfile" }
+      - { tree: cand, patch: round-app-suites/routes-hash-shim.patch } # Devise 4.9.4 passes positional Hashes to routes
+
+  chatwoot-shimmed-views: # and what CW2, the removed rails-ujs.js and SU5 hide
+    <<: *chatwoot
+    share_base: chatwoot
+    shims:
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh cld3 3.7.0
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh commonmarker 0.23.12
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh ecma-re-validator 0.4.0
+      - rm -rf enterprise spec/enterprise && cp .env.example .env
+      - mise exec node@24 -- pnpm install --frozen-lockfile
+      - { tree: cand, run: "sed -i \"s/^  gem 'active_record_query_trace'$/  gem 'active_record_query_trace', require: false/\" Gemfile" }
+      - { tree: cand, patch: round-app-suites/routes-hash-shim.patch }
+      - { tree: cand, run: "sed -i 's/^    _find_all(name, prefix, partial, details, key, locals)/    find_templates(name, prefix, partial, details, locals)/' app/services/email_templates/db_resolver_service.rb" }
+      - { tree: cand, run: "mkdir -p vendor/assets/javascripts && curl -sSf https://raw.githubusercontent.com/rails/rails/db792e9640d3975285b1b8b2a42ab3e0d6e911b6/actionview/app/assets/javascripts/rails-ujs.js -o vendor/assets/javascripts/rails-ujs.js" }
+      - { tree: cand, run: "echo 'ActiveSupport.on_load(:active_record) { define_method(:validation_context=) { |context| context_for_validation.context = context } }' > config/initializers/00_readiness_import.rb" }
 
   # Notes in round-app-suites.yml. A Ruby 3.3 app; cld3 without its Ruby cap lets it run on 4.0.10.
   forem: &forem
@@ -264,3 +286,4 @@ suites:
       - { patch: round-app-suites/forem-test-deprecations.patch }
       - bash $READINESS_MANIFEST_DIR/round-app-suites/forem-js.sh
       - { tree: cand, patch: round-app-suites/forem-main-shims.patch }
+      - { tree: cand, patch: round-app-suites/routes-hash-shim.patch }

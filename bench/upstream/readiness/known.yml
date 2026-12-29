@@ -7,13 +7,243 @@
 # are still "unchecked": their regexes come from the record's wording, and no run has produced the signature yet.
 # Narrow them after the first run that does. IDs with a dash and a name (M-vary, eco1-…) are unnamed in the record.
 findings:
+  # App suites on main 71e53a6a1e (docs/upstream/app-suites-2026-12-29.md).
+  - id: S1
+    suite: sure
+    class: suite-did-not-load
+    signature: "\\ARuntimeError: No such middleware to insert after: Rack::Sendfile\\z"
+    status: merged
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: Sure inserts Rack::Deflater after Rack::Sendfile since November; upgrade guide note merged
+  - id: S1
+    suite: sure-shimmed.*
+    test: "\\AResponseCompressionTest#test_compression_sits_after_Rack::Sendfile"
+    signature: "\\ANoMethodError: undefined method '\\+' for nil"
+    status: merged
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: looks for Rack::Sendfile in the middleware stack
+  - id: A59-1
+    suite: lobsters
+    class: suite-did-not-load
+    signature: "\\AArgumentError: User has no attribute `prefers_color_scheme` to define a reader for\\z"
+    status: gem-side
+    record: docs/upstream/ar-gems-after-59141.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: activerecord-typedstore 1.6.0; fixed on its main, unreleased
+  - id: M-batch-orders
+    suite: mastodon.*
+    signature: "undefined method 'build_batch_orders' for an instance of ActiveRecord::AssociationRelation"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: Mastodon calls the private Batches#build_batch_orders, removed in 557f0a9e4a
+  - id: AJK1
+    suite: rubygems
+    signature: "\\ANoMethodError: undefined method 'fetch' for nil\\z"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: job.arguments' keywords lost the ruby2_keywords flag (9b973bf12); fixed in the caller, queue item RGW1
+  - id: RG-alias
+    suite: rubygems
+    signature: 'missing FROM-clause entry for table "rubygems_dependencies"'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: the app names the join alias that 31de9092c no longer generates
+  - id: RG-assert
+    suite: rubygems
+    signature: "\\AArgumentError: The expression must be a callable object like a Proc, or a String of Ruby code"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: assert_no_changes and assert_no_difference with a record or a nested Array (7d25c6347, CHANGELOG)
+  - id: RG-precision
+    suite: rubygems
+    test: "\\AWebHookTest#test_: #(failure!|success!)"
+    signature: "\\AMinitest::Assertion: --- expected"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: precision nil timestamps cast to microseconds in memory (c162370c8f, CHANGELOG)
+  - id: HMT1
+    suite: spree-core
+    test: "\\A\\./spec/models/spree/promotion/rules/category_spec\\.rb\\[1:2:[13]\\]\\z"
+    signature: "expected collection contained"
+    status: open-pr
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: has_many :through stays empty after an empty read on a new owner (66a63fcd9)
+  - id: SP1
+    suite: spree-(core|api)
+    signature: "expected Net::SMTPServerBusy, got #<FrozenError: can't modify frozen Hash|expected to enqueue Spree::EmailTemplateMailer\\.test_email"
+    status: merged
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: the frozen default_url_options seen through an expectation
+  - id: SP-savepoint
+    suite: spree-core
+    test: "\\A\\./spec/models/spree/api_key_spec\\.rb\\[1:4:12\\]\\z"
+    signature: "expected not to enqueue Spree::ApiKeyMailer"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: update! rolled back in a savepoint stays dirty, as save! did on 8.1 (5d4b65a75)
+  - id: SP-debug-events
+    suite: spree-core
+    test: "\\A\\./spec/(lib/spree/agent_tools/call_log|tools/spree/agent_tools/send_feedback)_spec\\.rb"
+    signature: "Enumerable::SoleItemExpectedError|active_record\\.sql"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: Rails.event.debug_mode follows config.log_level (166f248c8), so subscribers in test also get SQL events
+  - id: SP-marcel
+    suite: spree-core
+    test: "\\A\\./spec/validators/spree/attachment_content_type_validator_spec\\.rb\\[1:3:4\\]\\z"
+    signature: "is not a file type we accept"
+    status: gem-side
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: marcel 2.1.0 names the spec's zip a Word document, 1.2.1 a zip
+  - id: SP-localcache
+    suite: (spree|sure).*
+    signature: "undefined method 'bypass_local_cache' for an instance of"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: specs call LocalCache's private bypass_local_cache, which main no longer has (FO3)
+  - id: SU-button-to
+    suite: sure-shimmed.*
+    test: "\\AProviderItem::"
+    signature: "differs from its snapshot"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "button_to orders attributes differently and drops accept-charset (87f14c57f, CHANGELOG)"
+  - id: SU-update-all
+    suite: sure-shimmed.*
+    signature: "update_all doesn't support distinct"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "update_all raises on a distinct relation (dd6f4fc2b, CHANGELOG)"
+  - id: SU-existing-id
+    suite: sure-shimmed.*
+    test: "\\A(FamilyBenchmarkTest|WatchlistItemTest)#test_a_second_row_for_the_same_family_and_security_is_invalid\\z"
+    signature: "\\AMinitest::Assertion: Expected false to be truthy\\."
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "errors.added?(attribute, :taken, value:) is false since the error carries existing_id (CHANGELOG)"
+  - id: SU-encryption
+    suite: sure-shimmed.*
+    test: "\\AActiveRecordEncryptionInitializerTest#"
+    signature: "\\AMinitest::Assertion: Expected #<User id:"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "find_by on a downcased encrypted attribute now matches a legacy plaintext row; the test documents the old result as a known limitation (286003ac1)"
+  - id: SU-exec-update
+    suite: sure-shimmed.*
+    test: "\\AMakeEntriesExcludedNotNullMigrationTest#"
+    signature: "\\AMinitest::Assertion: In stderr\\."
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "the test expects an empty stderr and gets the exec_update deprecation"
+  - id: SU3
+    suite: sure.*
+    signature: "\\AActiveRecord::InvalidForeignKey: PG::ForeignKeyViolation: ERROR: insert or update on table \\\"\\w+\\\" violates foreign key constraint"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "disable_referential_integrity re-checks foreign keys on PostgreSQL 18.4+; other tables than api_keys"
+  - id: SU-rubocop
+    suite: sure.*
+    test: "\\ARuboCop::Cop::Sure::"
+    signature: "\\AArgumentError: RuboCop supports target Ruby versions"
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "Sure's locked RuboCop doesn't know Ruby 4.1; fails on both trees"
+  - id: CW-rails-ujs
+    suite: chatwoot-shimmed
+    test: "\\A\\./spec/(controllers/super_admin/|requests/search_indexing_spec\\.rb\\[1:3:2\\])"
+    signature: ""
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "the super admin layout loads rails-ujs.js, which Action View no longer ships (6abacb3160); passes in chatwoot-shimmed-views"
+  - id: CW-connection-class
+    suite: chatwoot-shimmed.*
+    signature: "\\ARuntimeError: Described class is not a connection class\\."
+    status: gem-side
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "rspec-rails 8.1.2; fixed on its main (29cad6c9f5)"
+  - id: CW-args-info
+    suite: chatwoot-shimmed.*
+    signature: "undefined method '\\[\\]' for an instance of (WebhookJob|ActionCableBroadcastJob|ActionMailer::MailDeliveryJob)"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "Chatwoot overrides the private ActiveJob::LogSubscriber#args_info, which now gets the job (dbc3a5d6d5)"
+  - id: CW-gid-fetch
+    suite: chatwoot-shimmed.*
+    test: "\\A\\./spec/jobs/data_imports/base_job_connection_retries_spec\\.rb\\["
+    signature: ""
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "the specs stub GlobalID::Locator.locate; Active Job calls Locator.fetch since 52306a97c"
+  - id: CW-exec-update
+    suite: chatwoot-shimmed.*
+    test: "\\A\\./spec/jobs/internal/expire_data_operation_files_job_spec\\.rb\\["
+    signature: "Got 3 failures from failure aggregation block"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "the spec stubs the connection's exec_update, which update_all no longer calls"
+  - id: SU5
+    suite: chatwoot-shimmed.*
+    signature: "undefined method 'validation_context=' for an instance of Contact"
+    status: gem-side
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "activerecord-import 2.1.0 calls the removed private writer"
+  - id: CW-spoof
+    suite: chatwoot-shimmed.*
+    test: "\\A\\./spec/requests/rack_attack_throttled_response_spec\\.rb\\[1:3\\]\\z"
+    signature: "429\\) but it was :bad_request"
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: "fails on both trees; 8-1 raises IpSpoofAttackError, main answers 400 (38ef9a535, CHANGELOG)"
+  - id: SP-error-log
+    suite: spree-core
+    test: "\\A\\./spec/services/spree/diagnostics/error_log_spec\\.rb\\[1:4\\]\\z"
+    signature: ""
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: expects gem paths in the backtrace; Rails is a path gem here, so it fails on both trees
+  - id: CW-mb-chars
+    suite: chatwoot-shimmed-views
+    test: "\\A\\./spec/controllers/super_admin/(agent_bots_controller_spec\\.rb\\[1:1:2:2\\]|account_users_controller_spec\\.rb\\[1:1:2:3\\])\\z"
+    signature: "but it was 500"
+    status: gem-side
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: administrate 1.0.0's search calls String#mb_chars, deprecated in 8.1 and removed (76f770fd0); fixed on its main, unreleased
   # App suites (docs/upstream/app-suites.md), checked against the full run of round-app-suites.yml on main
   # bdb3d96012 (docs/upstream/readiness.md). Suite regexes name the variants a finding shows in.
   - id: S1
     suite: redmine
     class: suite-did-not-load
     signature: "\\ARuntimeError: No such middleware to insert before: Rack::Sendfile \\(prepare\\)\\z"
-    status: prepared
+    status: merged
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: boot failure; upgrade-guide branch thomasklemm/upgrade-guide-rack-sendfile
@@ -21,7 +251,7 @@ findings:
     suite: redmine-shimmed
     test: "\\AAttachmentsTest#test_download_should_set_sendfile_header\\z"
     signature: "\\AMinitest::Assertion: Expected nil to not be nil\\.\\z"
-    status: prepared
+    status: merged
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: the Redmine test that stubs Rack::Sendfile#variation
@@ -109,7 +339,7 @@ findings:
     checked: round-app-suites bdb3d96012
     note: the enum ArgumentError lists the valid values (fcf4393f04, CHANGELOG)
   - id: M-vary
-    suite: mastodon-prs
+    suite: mastodon.*
     test: "\\A\\./spec/requests/(statuses_spec|statuses/embed_spec|well_known/webfinger_spec|activitypub/outboxes_spec)\\.rb\\["
     signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected( \\{\"cache-control\" => |: \"Origin\"\\z|: nil\\z)"
     status: record-only
@@ -219,6 +449,14 @@ findings:
   - id: CW-boot
     suite: chatwoot
     class: suite-did-not-load
+    signature: "\\ABundler::GemRequireError: There was an error while trying to load the gem 'active_record_query_trace'"
+    status: gem-side
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: the same call, wrapped by Bundler
+  - id: CW-boot
+    suite: chatwoot
+    class: suite-did-not-load
     signature: "\\ANoMethodError: undefined method 'attach_to' for class ActiveRecordQueryTrace::CustomLogSubscriber\\z"
     status: gem-side
     record: docs/upstream/app-suites.md
@@ -257,7 +495,7 @@ findings:
     note: precision nil timestamps cast to microseconds; update_last_seen's UpdateMessageStatusJob expectation fails inside the action, so the spec sees a 500
   - id: CW4
     suite: chatwoot.*
-    test: "\\A\\./spec/controllers/api/v1/accounts/companies_controller_spec\\.rb\\[1:1:2:[23]\\]\\z"
+    test: "\\A\\./spec/controllers/api/v1/accounts/companies_controller_spec\\.rb\\[1:[12]:2:[23]\\]\\z"
     signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: [12]\\z"
     status: record-only
     record: docs/upstream/app-suites.md
@@ -266,7 +504,7 @@ findings:
   - id: CW5
     suite: chatwoot.*
     test: "\\A\\./spec/(helpers/billing_helper_spec\\.rb\\[1:1:2\\]|builders/contact_inbox_with_contact_builder_spec\\.rb\\[1:1:8\\])\\z"
-    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: (1|151)\\z"
+    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: (1|1\\d\\d)\\z"
     status: record-only
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
@@ -354,7 +592,7 @@ findings:
     suite: discourse-(shimmed|prs)
     test: "\\A\\./spec/integrity/middleware_order_spec\\.rb\\[1:1\\]\\z"
     signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: \\[MarkdownEndpoint::VaryMiddleware, "
-    status: prepared
+    status: merged
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: test and development set x_sendfile_header = nil, so main drops Rack::Sendfile from the stack
@@ -391,22 +629,22 @@ findings:
     checked: round-app-suites bdb3d96012
     note: ActiveModel::Errors#inspect now lists instance variables (4c0776608a); steps_inspector_spec matches 8.1's form
   - id: SP1
-    suite: spree-(core|api)-prs
+    suite: spree-(core|api).*
     signature: "\\A((Minitest::UnexpectedError: )?FrozenError: can't modify frozen Hash: \\{\\}|NameError: undefined local variable or method 'tagged_logger' for #<RSpec::ExampleGroups::\\w+(::\\w+)*:0xX>)\\z"
-    status: prepared
+    status: merged
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: "Spree::BaseMailer writes ActionMailer::Base.default_url_options[:host] into the frozen default {} (baa1ca5f2f); in subscriber specs it surfaces as RSpec's missing tagged_logger; upgrade-guide branch thomasklemm/upgrade-guide-frozen-default-url-options"
   - id: SP2
-    suite: spree-api-prs
+    suite: spree-api.*
     test: "\\A\\./spec/lib/spree/api/enum_types_spec\\.rb\\[1:1\\]\\z"
-    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: \"// This file is auto-generated from the API serializers by `rake typelizer:generate`"
+    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: \"(// This file is auto-generated from the API serializers by `rake typelizer:generate`|\\[)"
     status: record-only
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: new Canadian TimeZone::MAPPING entries change the generated enums.generated.ts
   - id: SP3
-    suite: spree-api-prs
+    suite: spree-api.*
     test: "\\A\\./spec/controllers/spree/api/v3/store/(categories|products)_controller_spec\\.rb\\["
     signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected the response to have status code :ok \\(200\\) but it was :not_found \\(404\\)\\z"
     status: gem-side
@@ -414,20 +652,20 @@ findings:
     checked: round-app-suites bdb3d96012
     note: mobility 1.3.2's where! override is skipped since where calls _where! (rails/rails#59634); shioyama/mobility#692
   - id: SU1
-    suite: sure
+    suite: sure.*
     signature: "\\ANoMethodError: undefined method 'underscore' for nil"
     status: merged
     record: docs/upstream/app-suites.md
     note: anonymous cache store subclasses; fixed by our rails/rails#59640 (merged 2026-11-05), so main bdb3d96012 no longer shows it (round-app-suites); unchecked
   - id: SU2
-    suite: sure
+    suite: sure.*
     signature: "\\A(ActiveRecord::StatementInvalid: |DRb::DRbRemoteError: |RuntimeError: Neutered Exception ActionView::Template::Error: )PG::(SyntaxError: ERROR: syntax error at or near \"\\$1\"|UndefinedFunction: ERROR: operator does not exist: date >= integer|InFailedSqlTransaction: ERROR: current transaction is aborted, commands ignored until end of transaction block)"
     status: record-only
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: find_by_sql/count_by_sql array arguments are bind parameters, so DATE $1 and date - $1 break with prepared statements; the aborted-transaction rows are the statements after one of those in the same transaction; DRb and Neutered Exception wrap it in parallel workers and views
   - id: SU2
-    suite: sure
+    suite: sure.*
     test: "\\A(Financekit::(Inbox|Diagnostics)Test#|Api::V\\d+::Financekit::\\w+Test#|Transfer::MatcherTest#|Balance::ChartSeriesBuilderTest#|Family::AutoTransferMatchableTest#)"
     signature: "\\A(Minitest::Assertion: Expected nil to not be nil\\.|ActiveRecord::RecordNotFound: Couldn't find DebugLogEntry |DRb::DRbRemoteError: \\[(Transfer::Matcher::Error|Money::ConversionError|ActiveRecord::RecordInvalid)\\] exception expected, not)"
     status: record-only
@@ -435,28 +673,28 @@ findings:
     checked: round-app-suites bdb3d96012
     note: the same error seen through its effects, the transfer matcher's rollback of Financekit's downstream work and assert_raises that get the PG error instead
   - id: SU3
-    suite: sure
+    suite: sure.*
     signature: "\\AActiveRecord::InvalidForeignKey: PG::ForeignKeyViolation: ERROR: insert or update on table \"api_keys\" violates foreign key constraint"
     status: record-only
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: disable_referential_integrity re-checks foreign keys on PostgreSQL 18.4+ (postgres18 service)
   - id: SU4
-    suite: sure
+    suite: sure.*
     signature: "\\ALoadError: The Redis cache store requires the redis-client gem version 0\\.28\\.0 or later\\.\\z"
     status: gem-side
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: Sure locks redis-client 0.25.0
   - id: SU5
-    suite: sure
+    suite: sure.*
     signature: "\\ANoMethodError: undefined method 'validation_context=' for an instance of (Transaction|Trade)\\z"
     status: gem-side
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
     note: activerecord-import 2.2.0 calls the removed private writer (3.0.x no longer does)
   - id: SU5
-    suite: sure
+    suite: sure.*
     test: "\\A(TransactionImportTest|TradeImportTest)#"
     signature: "\\AMinitest::Assertion: `(Entry|Trade)\\.count` didn't change by \\d+, but by 0\\.\\z"
     status: gem-side
@@ -975,3 +1213,19 @@ findings:
     record: docs/upstream/ar-gems-after-59141.md
     checked: round-59141 50c54eed06
     note: lib calls LogSubscriber.attach_to (rails#55900); loads on neither tree, brunofacca/active-record-query-trace#72 closed
+  - id: SU5
+    suite: sure-shimmed
+    test: "\\A(TradeImportTest|TransactionImportTest|PdfImportReconciliationTest|PdfImports::AiProcessingsControllerTest)#"
+    signature: ""
+    status: gem-side
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: imports that activerecord-import 2.2.0 no longer writes; they pass in sure-shimmed-sql
+  - id: SU2
+    suite: sure-shimmed
+    test: "\\A(EnableBankingItem::SyncerTest|Financekit::InboxTest|GenerateInsightsJobTest|MarketDataResetJobTest|SyncConcurrencyTest|SyncTest|TransfersControllerConcurrencyTest)#"
+    signature: ""
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: the same SQL errors seen through mocks, jobs and other processes; they pass in sure-shimmed-sql
