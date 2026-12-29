@@ -88,7 +88,8 @@ Then: the oracle on booted census apps, and random edit sequences comparing an i
 ## Pacing
 
 No external PR opened since early October has a review, including ours. Thomas, 2026-11-30: don't overwhelm the
-maintainers (DECISIONS). With 7 PRs and one issue open and no response yet, nothing new is posted. Next in line, one
+maintainers (DECISIONS). With 7 PRs and one issue open and no response yet, nothing new is posted. The one exception is RDX13, opened
+2026-12-29 as #1134 because Thomas asked for it, so 8 of 10 are open. Next in line, one
 at a time once a maintainer responds: the alias-order fix (RDX11), then the included-constant issue (approved by thermos-sol and Astra; no RDX12 PR: a fix on main
 conflicts with #1101/#1102, [feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)). The alias-order issue will not be posted: it is already reported as #811
 (open, correctness still under consideration), so its filename-dependent repro goes into RDX11's body, and without a

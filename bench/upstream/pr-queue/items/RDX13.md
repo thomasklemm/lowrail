@@ -18,8 +18,8 @@ impact: "a constant two or more levels below a dynamic root (factory::Thing::A) 
 evidence: [bench/upstream/rubydex_census/rdx13]
 rank: 1
 risky: false
-state: reviewed
-pr:
+state: ready
+pr: 1134
 note: "Thomas, 2026-12-29: open right after review, an exception to the rubydex pacing rule. Found by GPT-6.3 Astra while reviewing the open PRs; its patch, extended after its first review: private_constant, alias_method and Class.new/Module.new blocks on a dynamic path, one level or deeper. Each of the six new guards fails a test when removed; the ConstantPathWriteNode `?` in both backends has no test, but Astra showed it is reachable (`class Child < foo::S::A = C`, `include foo::S::A = N`) and right. Rust and Ruby suites, clippy and fmt pass on 7e11d475ab. Text conflict with #1091 in both backends (it re-indents the same lines and keeps the bug); clean with #1074, #1088, #1101, #1102, #1110, #1121, #1127 and our open PRs."
 ownership: {date: 2026-12-29, checked: ["open PRs naming index_constants_defined_below_dynamic_paths that change rust/rubydex/src/indexing/ruby_indexer.rs, rust/rubydex/src/indexing/ruby_indexer_tests.rs, rust/rubydex/src/operation/ruby_builder.rs"], hits: []}
 passes:
