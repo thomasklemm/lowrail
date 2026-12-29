@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
 # script/install-pdfium: Docuseal's libpdfium.so in /usr/local/lib, for the census, the weekly boot check and the Ruby
 # differential (docs/upstream/docuseal-pdfium.md). Docuseal's Dockerfile pins docusealco/pdfium-binaries 20260920, a
-# musl-only build whose nine extra functions no public build has; its only libc dependency is repointed to glibc, with
-# atexit (glibc keeps it in libc_nonshared.a) from a one-line shim. A no-op when the pinned library is in place.
+# musl-only build whose nine extra functions bblanchon's glibc builds lack. Its libc dependency is repointed to glibc
+# (musl's libc also holds libm), with atexit (glibc keeps it in libc_nonshared.a) from a one-line shim. The shim owns
+# atexit registrations, so both stay loaded for the process lifetime. A no-op when this version is in place.
 set -euo pipefail
 release=20260920
-case "$(uname -m)" in
-  x86_64) zip_sha=bbca8a648dbd1ba81f9c6c223f21dc394cf1ad381c6c17d60c6dcc4a7d3a2ae0 ;;
-  aarch64) zip_sha=73b72ed79b9bfdd494dee7e863482c24971a8d4b11f6cd1289aa170d31304a1f ;;
-  *) echo "install-pdfium: no build for $(uname -m)" >&2; exit 1 ;;
-esac
+version=2 # bump when the adaptation changes, so installed copies are redone
+# x86-64 only: the aarch64 build hands pthread_mutex_init a 40-byte mutex, and glibc's aarch64 pthread_mutex_t is 48.
+[ "$(uname -m)" = x86_64 ] || { echo "install-pdfium: x86-64 only (the musl build's aarch64 types differ from glibc's)" >&2; exit 1; }
+zip_sha=bbca8a648dbd1ba81f9c6c223f21dc394cf1ad381c6c17d60c6dcc4a7d3a2ae0
 dest=/usr/local/lib
-marker="$dest/libpdfium-licenses/docuseal-$release.sha256"
-if [ -f "$marker" ] && [ -f "$dest/libpdfium.so" ] && [ -f "$dest/libpdfium-shim.so" ] \
-  && cmp -s "$marker" <(sha256sum "$dest/libpdfium.so" | cut -d' ' -f1); then
+marker="$dest/libpdfium-licenses/docuseal-$release-v$version.sha256"
+if [ -f "$marker" ] && (cd "$dest" && sha256sum --check --status "$marker"); then
   exit 0
 fi
 if ! command -v patchelf >/dev/null || ! command -v unzip >/dev/null; then
@@ -22,18 +21,25 @@ if ! command -v patchelf >/dev/null || ! command -v unzip >/dev/null; then
 fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-curl -fsSL -o "$work/pdfium.zip" "https://github.com/docusealco/pdfium-binaries/releases/download/$release/pdfium-musl-$(uname -m).zip"
+curl -fsSL -o "$work/pdfium.zip" "https://github.com/docusealco/pdfium-binaries/releases/download/$release/pdfium-musl-x86_64.zip"
 echo "$zip_sha  $work/pdfium.zip" | sha256sum --check --status
 unzip -q "$work/pdfium.zip" -d "$work/pdfium"
 lib="$work/pdfium/lib/libpdfium.so"
 printf '%s\n' 'extern void *__dso_handle;' 'int __cxa_atexit(void (*)(void *), void *, void *);' \
   'int atexit(void (*f)(void)) { return __cxa_atexit((void (*)(void *))f, 0, __dso_handle); }' > "$work/shim.c"
 gcc -O2 -shared -fPIC -o "$work/pdfium/lib/libpdfium-shim.so" "$work/shim.c"
-patchelf --replace-needed libc.so libc.so.6 --add-needed libpdfium-shim.so --set-rpath '$ORIGIN' "$lib"
-# Every import must resolve against glibc, or Docuseal would fail later at the first call into a missing symbol.
-LD_BIND_NOW=1 python3 -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1]).FPDF_InitLibrary()' "$lib"
-sudo install -m 0644 "$work/pdfium/lib/libpdfium-shim.so" "$lib" "$dest/"
-sudo mkdir -p "$dest/libpdfium-licenses" && sudo cp -r "$work/pdfium/licenses/." "$dest/libpdfium-licenses/"
-sha256sum "$dest/libpdfium.so" | cut -d' ' -f1 | sudo tee "$marker" >/dev/null
+patchelf --replace-needed libc.so libc.so.6 --add-needed libm.so.6 --add-needed libpdfium-shim.so --set-rpath '$ORIGIN' "$lib"
+# Every strong import must resolve against glibc, or Docuseal would fail later at the first call into a missing symbol.
+check() { ! ldd -r "$1" 2>&1 | grep -q 'undefined symbol' && LD_BIND_NOW=1 python3 -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1]).FPDF_InitLibrary()' "$1"; }
+check "$lib"
+sudo mkdir -p "$dest/libpdfium-licenses"
+sudo cp -r "$work/pdfium/licenses/." "$dest/libpdfium-licenses/"
+sudo rm -f "$dest"/libpdfium-licenses/docuseal-*.sha256
+sudo install -m 0644 "$work/pdfium/lib/libpdfium-shim.so" "$dest/libpdfium-shim.so.new"
+sudo install -m 0644 "$lib" "$dest/libpdfium.so.new"
+sudo mv "$dest/libpdfium-shim.so.new" "$dest/libpdfium-shim.so"
+sudo mv "$dest/libpdfium.so.new" "$dest/libpdfium.so"
 sudo ldconfig
-echo "install-pdfium: docusealco/pdfium-binaries $release in $dest"
+check "$dest/libpdfium.so"
+(cd "$dest" && sha256sum libpdfium.so libpdfium-shim.so) | sudo tee "$marker" >/dev/null
+echo "install-pdfium: docusealco/pdfium-binaries $release (adaptation v$version) in $dest"

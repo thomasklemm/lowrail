@@ -254,6 +254,7 @@ module Census
 
   def env_for(app, bin, rails, gemfile, frozen: true)
     raise "unset database overrides before using disposable copies" if MeasurementEnv.database_override
+    install_native([app])
     { "PATH" => "#{bin}:#{ENV.fetch("PATH")}", "BUNDLE_GEMFILE" => gemfile, "BUNDLE_FROZEN" => frozen.to_s,
       "RAILS_ENV" => "production", "RACK_ENV" => "production", "SECRET_KEY_BASE_DUMMY" => "1",
       "RAILS_LOG_LEVEL" => "fatal", "SKIP_TELEMETRY" => "1", "APP_VERSION" => "census", "APP_HOST" => "localhost",
@@ -334,8 +335,12 @@ module Census
     end
   end
 
-  # Native libraries an app loads at boot that Debian does not package (script/install-*; no-ops when present).
-  def install_native(apps) = apps.flat_map { conf(_1).fetch(:native, []) }.uniq.each { system(File.join(ROOT, "script", _1), exception: true) }
+  # Native libraries an app loads that Debian does not package (script/install-*), once per process. env_for calls it,
+  # so every tool that runs an app installs them, and a failure stays with that app.
+  def install_native(apps)
+    @native ||= {}
+    apps.flat_map { conf(_1).fetch(:native, []) }.uniq.each { @native[_1] ||= system(File.join(ROOT, "script", _1), exception: true) }
+  end
 
   def apps_option(value) = value == "all" ? APPS.keys : value.split(",").each { conf(_1) }
 
@@ -343,7 +348,6 @@ module Census
     rails = resolve_rails(opts.fetch(:rails))
     bin = ruby_bin(opts[:ruby])
     check_services(opts[:apps])
-    install_native(opts[:apps])
     opts[:apps].each do |app|
       conf = APPS.fetch(app)
       next puts("#{app}: runs #{conf[:copy]}'s copy") if conf[:copy]
@@ -414,7 +418,6 @@ module Census
   def list(opts)
     bin = ruby_bin(opts[:ruby])
     check_services(opts[:apps])
-    install_native(opts[:apps])
     opts[:apps].each do |app|
       rails = state(opts[:corpus], app).fetch("base")
       gemfile = variant(opts[:corpus], app, rails, bin)

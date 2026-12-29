@@ -184,6 +184,7 @@ module RubyDifferential
   end
 
   def env(app, bin, token, redis, jit: "", mode: "interp")
+    Census.install_native([app]) if Census::APPS.key?(app)
     path = [bin, node_bin, ENV.fetch("PATH")].compact.join(":")
     { "PATH" => path, "BUNDLE_GEMFILE" => gemfile(app, bin), "RAILS_ENV" => "test", "RACK_ENV" => "test",
       "RUBYOPT" => "#{jit} -r#{RECORDER}".strip, "RDIFF_MODE" => mode, "RDIFF_KIND" => APPS.fetch(app)[:kind],
@@ -488,7 +489,6 @@ module RubyDifferential
   ORDER = %w[discourse lago sure flow docuseal mastodon loomio casa fizzy lobsters hackatime campfire writebook codetriage].freeze
 
   def run(opts)
-    Census.install_native(opts[:apps] & Census::APPS.keys)
     bin = ruby_bin(opts.fetch(:ruby))
     ms = modes(opts[:modes])
     label = opts.fetch(:label)

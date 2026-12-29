@@ -263,7 +263,6 @@ module RailsMainBoot
     services = opts[:apps].flat_map { Census.conf(_1).fetch(:services, []) }.uniq.to_h do |s|
       [s, s == "postgresql" ? system("pg_isready", "-q") : (Socket.tcp("127.0.0.1", Census::SERVICES.fetch(s), connect_timeout: 1).close.nil? rescue false)]
     end
-    Census.install_native(opts[:apps])
     puts "rails-main-boot #{date}: base #{base_ref} #{base["sha"][0, 12]}, head #{head["ref"]} #{head["sha"][0, 12]}, #{opts[:apps].size} apps"
     ctx[:bundled] = {}
     opts[:apps].each do |app|
