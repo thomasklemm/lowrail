@@ -1,0 +1,57 @@
+       probe.rb iseq warn leaf           3 hit=true [42, 1] 
+       probe.rb iseq warn sub            3 hit=true [42, 1] 
+       probe.rb iseq hash leaf           3 hit=true [42, 99] 
+       probe.rb iseq hash sub            3 hit=true [42, 99] 
+       probe.rb iseq_opt warn leaf       3 hit=true [42, 2] 
+       probe.rb iseq_opt hash sub        3 hit=true [42, {a: 99}] 
+       probe.rb tail warn leaf           3 hit=true [42, 1] 
+       probe.rb tail hash sub            3 hit=true [42, 99] 
+       cfunc2.rb leaf                    3 CRASH@ 
+       cfunc2.rb sub                     3 [true, 8] 
+       probe.rb bmethod_sym hash leaf    3 CRASH@vm_call_bmethod_body 
+       probe.rb attrset hash leaf        3 hit=true {a: 99} 
+       attr.rb ivar                      3 [true, :ok] 
+       attr.rb ivar_trace                3 [true, :ok] 
+       attr.rb struct_aref               3 [true, :ok] 
+       attr.rb struct_aset               3 CRASH@vm_call_opt_struct_aset0 
+       trace_attr.rb                     3 [[{a: 1}, [[:c_call, :x=], [:c_return, :x=]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [{a: 1}, [[:c_call, :x=], [:c_return, :x=]]]] 
+       mini.rb                           2 CRASH@ 1 exit1:ArgumentError 
+       regress.rb                        1 CRASH@ 2 exit1:ArgumentError 
+--yjit probe.rb iseq warn leaf           3 hit=false [42, 1] 
+--yjit probe.rb iseq warn sub            3 hit=false [42, 1] 
+--yjit probe.rb iseq hash leaf           3 hit=true [42, 99] 
+--yjit probe.rb iseq hash sub            3 hit=true [42, 99] 
+--yjit probe.rb iseq_opt warn leaf       3 hit=false [42, 2] 
+--yjit probe.rb iseq_opt hash sub        3 hit=true [42, {a: 99}] 
+--yjit probe.rb tail warn leaf           3 hit=false [42, 1] 
+--yjit probe.rb tail hash sub            3 hit=true [42, 99] 
+--yjit cfunc2.rb leaf                    3 CRASH@ 
+--yjit cfunc2.rb sub                     3 [true, 8] 
+--yjit probe.rb bmethod_sym hash leaf    3 CRASH@vm_call_bmethod_body 
+--yjit probe.rb attrset hash leaf        1 hit=false #<Object:0x00007f46c10d6e60> 1 hit=false #<Object:0x00007f52babf6e60> 1 hit=false #<Object:0x00007f6428cd6e60> 
+--yjit attr.rb ivar                      3 [true, :ok] 
+--yjit attr.rb ivar_trace                3 [true, :ok] 
+--yjit attr.rb struct_aref               3 CRASH@vm_call_opt_struct_aref0 
+--yjit attr.rb struct_aset               1 [false, #<Object:0x00007f086c7f6d40>] 1 [false, #<Object:0x00007f3cf4e46d40>] 1 [false, #<Object:0x00007f4100bf6d40>] 
+--yjit trace_attr.rb                     3 CRASH@vm_call_optimized 
+--yjit mini.rb                           3 ok 
+--yjit regress.rb                        3 CRASH@vm_call_opt_struct_aref0 
+--zjit probe.rb iseq warn leaf           3 hit=true [42, 1] 
+--zjit probe.rb iseq warn sub            3 hit=true [42, 1] 
+--zjit probe.rb iseq hash leaf           3 hit=true [42, 99] 
+--zjit probe.rb iseq hash sub            3 hit=true [42, 99] 
+--zjit probe.rb iseq_opt warn leaf       3 hit=true [42, 2] 
+--zjit probe.rb iseq_opt hash sub        3 hit=true [42, {a: 99}] 
+--zjit probe.rb tail warn leaf           3 hit=true [42, 1] 
+--zjit probe.rb tail hash sub            3 hit=true [42, 99] 
+--zjit cfunc2.rb leaf                    3 CRASH@ 
+--zjit cfunc2.rb sub                     3 [true, 8] 
+--zjit probe.rb bmethod_sym hash leaf    3 CRASH@vm_call_bmethod_body 
+--zjit probe.rb attrset hash leaf        3 hit=true {a: 99} 
+--zjit attr.rb ivar                      3 [true, :ok] 
+--zjit attr.rb ivar_trace                3 [true, :ok] 
+--zjit attr.rb struct_aref               3 [true, :ok] 
+--zjit attr.rb struct_aset               3 CRASH@vm_call_opt_struct_aset0 
+--zjit trace_attr.rb                     3 [[{a: 1}, [[:c_call, :x=], [:c_return, :x=]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [{a: 1}, [[:c_call, :x=], [:c_return, :x=]]]] 
+--zjit mini.rb                           1 CRASH@ 2 ok 
+--zjit regress.rb                        3 exit1:ArgumentError 

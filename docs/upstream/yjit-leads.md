@@ -50,6 +50,21 @@ and the RUC1 head. The interpreter and `--zjit-call-threshold=1` raise NoMethodE
 instead. Astra's matrix had 24 such YJIT segfault cases on master; the RUC1 + #20267 combination fixes the 16 with an
 inactive refinement and leaves the 8 with an active undef.
 
+### Attr and Struct writers ignore `to_hash` on a `**` argument; no `strict_unused_block` warning
+
+**Lead only, 2026-12-29**, found while building CME1 ([record](../../bench/upstream/cme1/README.md)). Not
+investigated, not filed, and not caused or changed by CME1. Repro [yjit_side.rb](../../bench/upstream/cme1/yjit_side.rb).
+
+* **Versions:** Ruby master `cb3a5a3d12` (release build with YJIT and ZJIT) and the 4.1.0 source build, both at
+  `--yjit-call-threshold=1`.
+* **Writers:** `obj.foo(**kw)`, where `foo` is an `attr_writer` (aliased) and `kw` is not a Hash but defines
+  `to_hash`, stores and returns `kw` itself under YJIT, without calling `to_hash`. The interpreter and ZJIT call
+  `to_hash` and store the Hash. A Struct writer behaves the same way (CME1's `attr.rb struct_aset`).
+* **Warning:** with `Warning[:strict_unused_block] = true`, a block passed to a method that never uses it gives no
+  "may be ignored" warning under YJIT; the interpreter and ZJIT warn once.
+* **Existing reports:** none found on 2026-12-29 (Shopify/ruby issues and ruby/ruby PRs searched for
+  `strict_unused_block yjit` and `yjit unused block warning`).
+
 ### `super` in a block rebound with `instance_exec` skips the receiver check
 
 **Filed 2026-11-17 as [Shopify/ruby#1131](https://github.com/Shopify/ruby/issues/1131)** (Thomas's approved task of 2026-11-14, the draft below with the recheck added). Rechecked first on the ruby/ruby-dev-builder ruby-head of 2026-11-16 (`3eb1f25fc5`): the interpreter and `--zjit` print `:type_error`, `--yjit` and `--yjit --yjit-call-threshold=1` print `:base`. No duplicate found in Shopify/ruby issues. Parked 2026-11-10 by Thomas; a fix PR on ruby/ruby can follow.

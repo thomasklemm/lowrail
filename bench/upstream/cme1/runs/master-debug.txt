@@ -1,0 +1,57 @@
+       probe.rb iseq warn leaf           1 ASSERT@vm_callee_setup_arg 
+       probe.rb iseq warn sub            1 ASSERT@vm_callee_setup_arg 
+       probe.rb iseq hash leaf           1 ASSERT@vm_call_iseq_setup_2 
+       probe.rb iseq hash sub            1 ASSERT@vm_call_iseq_setup_2 
+       probe.rb iseq_opt warn leaf       1 ASSERT@vm_call_cacheable 
+       probe.rb iseq_opt hash sub        1 ASSERT@vm_call_iseq_setup_2 
+       probe.rb tail warn leaf           1 ASSERT@vm_callee_setup_arg 
+       probe.rb tail hash sub            1 ASSERT@vm_call_iseq_setup_tailcall 
+       cfunc2.rb leaf                    1 ASSERT@vm_call_cfunc_with_frame_ 
+       cfunc2.rb sub                     1 ASSERT@vm_call_cfunc_with_frame_ 
+       probe.rb bmethod_sym hash leaf    1 ASSERT@vm_call_bmethod_body 
+       probe.rb attrset hash leaf        1 ASSERT@vm_call_attrset_direct 
+       attr.rb ivar                      1 ASSERT@vm_call_ivar 
+       attr.rb ivar_trace                1 ASSERT@vm_call_method_each_type 
+       attr.rb struct_aref               1 ASSERT@vm_call_opt_struct_aref0 
+       attr.rb struct_aset               1 ASSERT@vm_call_opt_struct_aset0 
+       trace_attr.rb                     1 ASSERT@vm_call_method_each_type 
+       mini.rb                           1 ASSERT@vm_call_cfunc_with_frame_ 
+       regress.rb                        1 ASSERT@vm_call_iseq_setup_2 
+--yjit probe.rb iseq warn leaf           1 hit=false [42, 1] 
+--yjit probe.rb iseq warn sub            1 hit=false [42, 1] 
+--yjit probe.rb iseq hash leaf           1 ASSERT@vm_call_iseq_setup_2 
+--yjit probe.rb iseq hash sub            1 ASSERT@vm_call_iseq_setup_2 
+--yjit probe.rb iseq_opt warn leaf       1 hit=false [42, 2] 
+--yjit probe.rb iseq_opt hash sub        1 ASSERT@vm_call_iseq_setup_2 
+--yjit probe.rb tail warn leaf           1 hit=false [42, 1] 
+--yjit probe.rb tail hash sub            1 ASSERT@vm_call_iseq_setup_tailcall 
+--yjit cfunc2.rb leaf                    1 ASSERT@vm_call_cfunc_with_frame_ 
+--yjit cfunc2.rb sub                     1 ASSERT@vm_call_cfunc_with_frame_ 
+--yjit probe.rb bmethod_sym hash leaf    1 ASSERT@vm_call_bmethod_body 
+--yjit probe.rb attrset hash leaf        1 hit=false #<Object:0x00007f46123c6280> 
+--yjit attr.rb ivar                      1 ASSERT@vm_call_ivar 
+--yjit attr.rb ivar_trace                1 ASSERT@vm_call_method_each_type 
+--yjit attr.rb struct_aref               1 ASSERT@vm_call_opt_struct_aref0 
+--yjit attr.rb struct_aset               1 [false, #<Object:0x00007fd7e1be6160>] 
+--yjit trace_attr.rb                     1 ASSERT@vm_call_method_each_type 
+--yjit mini.rb                           1 ASSERT@vm_call_cfunc_with_frame_ 
+--yjit regress.rb                        1 ASSERT@vm_call_iseq_setup_2 
+--zjit probe.rb iseq warn leaf           1 ASSERT@vm_callee_setup_arg 
+--zjit probe.rb iseq warn sub            1 ASSERT@vm_callee_setup_arg 
+--zjit probe.rb iseq hash leaf           1 ASSERT@vm_call_iseq_setup_2 
+--zjit probe.rb iseq hash sub            1 ASSERT@vm_call_iseq_setup_2 
+--zjit probe.rb iseq_opt warn leaf       1 ASSERT@vm_call_cacheable 
+--zjit probe.rb iseq_opt hash sub        1 ASSERT@vm_call_iseq_setup_2 
+--zjit probe.rb tail warn leaf           1 ASSERT@vm_callee_setup_arg 
+--zjit probe.rb tail hash sub            1 ASSERT@vm_call_iseq_setup_tailcall 
+--zjit cfunc2.rb leaf                    1 ASSERT@vm_call_cfunc_with_frame_ 
+--zjit cfunc2.rb sub                     1 ASSERT@vm_call_cfunc_with_frame_ 
+--zjit probe.rb bmethod_sym hash leaf    1 ASSERT@vm_call_bmethod_body 
+--zjit probe.rb attrset hash leaf        1 ASSERT@vm_call_attrset_direct 
+--zjit attr.rb ivar                      1 ASSERT@vm_call_ivar 
+--zjit attr.rb ivar_trace                1 ASSERT@vm_call_method_each_type 
+--zjit attr.rb struct_aref               1 ASSERT@vm_call_opt_struct_aref0 
+--zjit attr.rb struct_aset               1 ASSERT@vm_call_opt_struct_aset0 
+--zjit trace_attr.rb                     1 ASSERT@vm_call_method_each_type 
+--zjit mini.rb                           1 ASSERT@vm_call_cfunc_with_frame_ 
+--zjit regress.rb                        1 ASSERT@vm_call_iseq_setup_2 

@@ -1,0 +1,326 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/cme1/cme1_calls.rb",
+  "at": "2026-12-29T14:12:39Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/rubies/master-base/bin/ruby",
+      "tree": null,
+      "description": "ruby 4.2.0dev (2026-12-29T12:41:29Z master cb3a5a3d12) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": null,
+      "dirty": null
+    },
+    "candidate": {
+      "ruby": "/home/user/rubies/master-rel/bin/ruby",
+      "tree": null,
+      "description": "ruby 4.2.0dev (2026-12-29T14:07:11Z keep-cme-across-ar.. 5294ac893c) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": null,
+      "dirty": null
+    }
+  },
+  "objects": {
+    "interp iseq simple": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq optional": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq keyword": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq kw splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc splat": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc kw splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp bmethod block": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp bmethod symbol": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_reader": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_writer": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct reader": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct writer": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_reader splat": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct writer splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    }
+  },
+  "instructions": {
+    "interp iseq simple": {
+      "base": 1130.1035,
+      "base1": 1130.1035,
+      "base2": 1130.1035,
+      "candidate": 1130.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq optional": {
+      "base": 1214.1035,
+      "base1": 1214.1035,
+      "base2": 1214.1035,
+      "candidate": 1214.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq keyword": {
+      "base": 1415.1035,
+      "base1": 1415.1035,
+      "base2": 1415.1035,
+      "candidate": 1415.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq splat": {
+      "base": 1432.1035,
+      "base1": 1432.1035,
+      "base2": 1432.1035,
+      "candidate": 1435.1035,
+      "change": 0.0020948206606574704,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp iseq kw splat": {
+      "base": 1799.1035,
+      "base1": 1798.1035,
+      "base2": 1800.1035,
+      "candidate": 1801.1035,
+      "change": 0.0011116647819315872,
+      "aa": 0.0011116647819316677,
+      "claim": false
+    },
+    "interp cfunc": {
+      "base": 966.1035,
+      "base1": 966.1035,
+      "base2": 966.1035,
+      "candidate": 966.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc splat": {
+      "base": 2690.1765,
+      "base1": 2690.1765,
+      "base2": 2690.1765,
+      "candidate": 2696.1765,
+      "change": 0.0022303369314244925,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp cfunc kw splat": {
+      "base": 1634.1035,
+      "base1": 1634.1035,
+      "base2": 1634.1035,
+      "candidate": 1637.1035,
+      "change": 0.0018358690254320909,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp bmethod block": {
+      "base": 1306.1035,
+      "base1": 1306.1035,
+      "base2": 1306.1035,
+      "candidate": 1306.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp bmethod symbol": {
+      "base": 1676.1035,
+      "base1": 1676.1035,
+      "base2": 1676.1035,
+      "candidate": 1677.1035,
+      "change": 0.000596621867325009,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp attr_reader": {
+      "base": 1042.1035,
+      "base1": 1042.1035,
+      "base2": 1042.1035,
+      "candidate": 1042.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_writer": {
+      "base": 1119.1035,
+      "base1": 1119.1035,
+      "base2": 1119.1035,
+      "candidate": 1119.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct reader": {
+      "base": 999.1035,
+      "base1": 999.1035,
+      "base2": 999.1035,
+      "candidate": 999.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct writer": {
+      "base": 1067.1035,
+      "base1": 1067.1035,
+      "base2": 1067.1035,
+      "candidate": 1069.1035,
+      "change": 0.0018742324432448054,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp attr_reader splat": {
+      "base": 1473.1395,
+      "base1": 1473.1395,
+      "base2": 1473.1395,
+      "candidate": 1456.1395,
+      "change": -0.011539979750729623,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp Struct writer splat": {
+      "base": 1640.1035,
+      "base1": 1640.1035,
+      "base2": 1640.1035,
+      "candidate": 1632.1035,
+      "change": -0.004877740947446307,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "ips": {},
+  "wall": {}
+}
