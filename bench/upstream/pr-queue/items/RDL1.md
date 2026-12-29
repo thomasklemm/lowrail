@@ -25,6 +25,7 @@ ownership: {date: 2026-12-29, checked: ["open PRs cross-referencing #59822"], hi
 passes:
   - {reviewer: astra, orb: TU-035NJKjbUlq1HBfvFdwdln, head: "a3f65a8c40685b67493b086afbc0c68e5992993a", date: 2026-12-29, verdict: approve, open: "asked for an infinite deadline, withdrew it: clamp(nil) would hand Infinity to an adapter; wording adopted"}
   - {reviewer: thomas, head: "a3f65a8c40685b67493b086afbc0c68e5992993a", date: 2026-12-29, verdict: approve, open: "saw the cause, the commit link and what changes; asked to open it"}
+  - {reviewer: neon, orb: TU-035NL5lI6kMNx89Sktjo8g, head: "a3f65a8c40685b67493b086afbc0c68e5992993a", date: 2026-12-29, verdict: approve, open: "after opening; mutations of the deadline forwarding and the commit check fail the tests; nothing to change"}
 ---
 
 # Fix flaky worker deadline tests in RactorConnectionHandlingTest

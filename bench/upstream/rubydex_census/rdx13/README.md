@@ -9,6 +9,23 @@ Main b5f102a2 against the fix, Ruby 4.0.9, debug builds. Source files: fork bran
   references below `described_class::` and similar roots. Six of those had resolved, all wrongly, e.g. Lago's
   `described_class::Sources::BillingSegment` to the `BillingSegment` model. No declaration and no dead-code candidate
   changes. Calls on such a path report the dynamic constant twice, as one-level paths do.
+* `delta.rs`, `delta.diff`: 24 inputs inside `class Host`, main against head 7e11d475 (append the test to
+  `resolution_tests.rs`). The first version, ea4a3f2a, let `factory::S::Gone.private_constant :X` and `.alias_method`
+  act on `Host`, and lost the block of `factory::S::Seg = Class.new { ... }`. Main already does both for one-level paths.
+  The head fixes both depths, and both backends agree. The corpus output is the same as for ea4a3f2a.
+
+## Diagnostics, checked after Neon's review
+
+`diagnostics.rb`, `diagnostics.txt`: 20 inputs, main against 7e11d475.
+
+* `foo::Bar::Baz.new` and `A = foo::Bar::Baz` now report `DynamicConstantReference` twice, as `foo::Gone.new` and
+  `A = foo::Gone` do on main. In the census corpus, 554 diagnostics are repeated on main and 563 on the head. The cause
+  is shared: the caller visits the node again after a failed lookup. Not fixed here; a fix belongs to both depths. An
+  earlier version of RDX7 (6289fdbfe4) had guards for it.
+* `private_constant` on a dynamic path reports `DynamicConstantReference` but no `InvalidConstantVisibility`, and its
+  block isn't visited. Main does the same. New here: a non-literal argument on such a path is no longer reported too.
+* `foo::Bar, X = 1, 2` has no diagnostic on main either. The `_ => return None` arm for `ConstantPathWriteNode` is
+  reachable: `class K < foo::A = Known; end`.
 
 ## Not done: keep the bodies of classes below a dynamic path
 

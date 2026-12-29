@@ -16,12 +16,16 @@ These hold above everything below.
   afterwards. When Thomas asks for a specific action himself (for example "push the test removal"), that request is
   his review. The etiquette below still decides whether a comment belongs at all (no pings, no burndown data).
   Releases and publishing lowrail-profile still need Thomas.
+* **Neon also reviews every new PR** (Thomas, 2026-12-29): Gemini 4 Neon (`google-vertex/gemini-4-neon`) reviews each
+  upstream PR before it opens, in addition to the review above, never instead of it. A subagent in the lead's orb is
+  enough. The coordinator or lead reproduces its findings before acting on them, because it overstates. It runs only
+  while Amp is open on one of Thomas's devices; when it can't run, the item's note says so and the review follows later.
 * **No comments on other people's PRs or issues** (measurements, reviews, suggestions, thanks) **unless Thomas approved
   that specific comment** ([details](#no-comments-on-others-prs-without-thomass-approval-thomas-2026-11-04)). Orbs
   draft at most and ask the coordinator, who asks Thomas.
 * **Upstream posts need Thomas** (2026-11-18, 2026-11-25): posting, opening and pushing to open PRs need his approval
   unless he has approved that action. Standing approvals are stated where they apply: answers that were asked for
-  (not on ruby/ruby), drafts in repos with room, CHANGELOG-only rebases. rails/rails opening:
+  (not on ruby/ruby), drafts, CHANGELOG-only rebases. rails/rails opening:
   [Submission queue](#submission-queue-2026-11-03).
 * **Thomas sees before posting:** replies that push back on a maintainer or answer "is this worth it" (drafted and
   checked once for facts and tone), and reply drafts to a maintainer's review comments (2026-11-18).
@@ -227,7 +231,7 @@ column, row, link and sentence: would the reader miss it? If not, drop it. Bodie
   three sentences of his own what is wrong, what changes and why it is safe; he gets a short explanation with a
   minimal example. The agentic work comes after that. Open PRs and issues he can't stand behind close with one
   neutral line.
-* **One concern per PR**; a ruby/ruby PR touches the VM, YJIT or ZJIT, never two (tekknolagi).
+* **One concern per PR**; on ruby/ruby one PR per finding, touching the VM, YJIT or ZJIT, never two (tekknolagi).
 * **Cross-link interlocking changes in the body**, one sentence with owner/repo, updated as the other side moves, never
   as a comment. Every cross-repo reference carries owner/repo; link branches instead of naming them.
 * **ZJIT evidence in the tools' own format** (k0kubun, 2026-11-04): raw `run_benchmarks.rb` output and a stats diff in
@@ -288,8 +292,6 @@ Evidence per rule: [pr-retrospective](upstream/pr-retrospective.md).
   per-ISEQ state, new HIR instructions, or more than about 150 lines): a Shopify/ruby issue with one concrete ask and
   the data first, the PR once the team says go.
 * **Gems:** check maintainer activity and the repo's idioms before building.
-* **Pace on ruby/ruby** (once new PRs are allowed): at most 2 new a week, the next only after a maintainer responded
-  to the previous; one PR per finding.
 * **ZJIT perf PRs need a run_benchmarks.rb effect outside A/A** unless the team asked or it removes a permanent exit.
   Report `zjit_alloc_bytes` for new per-ISEQ or per-profile state.
 * **Evidence:** one base / A/A / head comparison, only stats that move, under about 120 words of prose. **Show the
@@ -298,8 +300,7 @@ Evidence per rule: [pr-retrospective](upstream/pr-retrospective.md).
   (Thomas, 2026-11-30): a fix that solves the same problem better and completely than an open PR may open as an
   alternative. It counts as better when it covers that PR's cases plus more, or is simpler, and has no regression the
   other lacks. Its body links the other PR first and says in one or two plain sentences what it does differently and
-  why. A partial fix, or one that only moves the problem, does not qualify. The pacing rules for the repository
-  still apply.
+  why. A partial fix, or one that only moves the problem, does not qualify.
 * **Answer review with the change or one named blocker**, not a menu.
 * **Tests test one thing**, plus asserts on the invariants the change relies on.
 * **Rails:** small, obvious, numbers from real apps; drop or simplify L2 candidates and any needing more than two
@@ -385,22 +386,19 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   `--draft`). The waiting line stays in the queue, never as GitHub drafts. Keep each PR small. Open PRs fixing older,
   released bugs aren't closed to free a slot (2026-11-25).
 * **Other repositories open as drafts, and only Thomas marks them ready** (2026-11-05 night). Agents may open reviewed
-  items as drafts where the repo has room, every pass on the exact head.
+  items as drafts, every pass on the exact head.
 * **Shopify/rubydex opens ready** (Thomas, 2026-11-30): once the reviewer and Thomas approve the exact head and body, the
   agent opens it without `--draft`, or marks an existing draft ready with `script/pr-queue ready ID`.
-* **Don't overwhelm the rubydex maintainers** (Thomas, 2026-11-30): the cap of 10 is a ceiling, not a target. While
-  none of our open rubydex PRs or issues has a maintainer response, nothing new is posted there (no PR, no issue);
-  reviewed items wait in the queue as `held` with the reason. After a response, at most one new post at a time, the
-  next only after that one has been answered. Fixes go to our open PRs, and a PR replaces an issue rather than adding
-  to it.
-* **ruby/ruby: none open unless Thomas names the item** (2026-11-04): we have to get better at ruby/ruby PRs first.
-  A named item opens once built and reviewed, after "Thomas can explain it first". Named and unopened: ZJIT lead 3
-  (ZL3; 2026-11-14; held). Earlier exceptions are in the archive. Other recorded slots (GC pool-budget fix, Z13's top lead,
-  Shopify/ruby#1064, #1065, #1091, #1058) don't open. At most 10 of ours open, all kinds counted. Open ones stay unless
-  there is a reason to close one and report an issue instead, proposed to Thomas. One-item exceptions are recorded as the item's `cap_exception`. Not covered: ruby/ruby-bench, and a
-  fix for our own test that turns others' CI red (2026-11-04).
-* **Gems: at most 2 of our PRs without a maintainer response per repository** (2026-11-04); **ruby/ruby-bench** is
-  exempt (2026-11-05), and **Shopify/rubydex** has its own cap: at most 10 of our PRs open (Thomas, 2026-11-30).
+* **Several PRs may be open in parallel** (Thomas, 2026-12-29): no cap and no waiting for a maintainer's response
+  before the next PR, in any repository. Only rails/rails keeps a limit, because GitHub enforces it.
+* **ruby/ruby: none open unless Thomas names the item** (2026-11-04). A named item opens once built and reviewed,
+  after "Thomas can explain it first". Named and unopened: ZJIT lead 3 (ZL3; 2026-11-14; held). Not covered:
+  ruby/ruby-bench.
+* **Read the repository's rules and run its CI commands before opening** (Thomas, 2026-12-29): record in the item's
+  `contributing:` what CONTRIBUTING and the PR template ask for (tests, CHANGELOG, commit format, CLA), and follow it.
+  Take the test and lint commands from the repository's CI workflow, run them on the exact head, locally or in our
+  fork, and record the commands or the green run's URL in `ci:`, with the jobs we couldn't run. The test file we changed is not enough: ruby#21295 passed its own test and turned 31
+  checks red in ruby/spec. `script/pr-queue open` refuses an item without both.
 * **Stacked PRs open right away** (2026-11-05) with the stacked sentence; #N's body links back. Once #N merges, rebase
   the stacked PR to its own change. (GitHub's native stacking needs both branches in the base repo.)
 * **Keep open PRs mergeable:** resolve conflicts promptly, keep CI green where the failure is ours (show unrelated
@@ -430,6 +428,11 @@ which refuses unless the gates pass on the current head. A candidate made moot u
   taken; unmeasured ones marked so. Nothing is posted for it. A lead goes upstream as a PR once built. Only correctness
   bugs (crash, wrong result, interpreter/JIT divergence) become issues, with a minimal repro, even when we also fix
   them; performance leads never.
+* **A regression is a claim until its cause is read** (Thomas, 2026-12-29): before a finding is called an upstream
+  regression, read the PR that caused it with its description, inline review comments and linked issues, and look for a
+  sentence or test that intends the change. Without a PR, read the commit. Quote what you found in the item, or say
+  what you read without finding a stated intent. A reviewer then checks the finding
+  itself, before a fix is built. An `active_support` load change looked like a regression and was intended (WSR1).
 * **Raw data is committed or archived before a worker reports done** (2026-11-25), with its paths in the item's
   `evidence:`; `script/pr-queue status` flags a reviewed or later item whose body has numbers and no such path.
 * **Where claims come from:** Callgrind instruction counts with fixed heap and A/A are primary ([bench.md](bench.md));
@@ -520,8 +523,7 @@ Thomas, 2026-12-21; merges the review and model rules of 2026-11-17 to 2026-12-2
 * **Extra passes are the coordinator's call**, recorded in the item's note with the reason: Opus when OpenAI's checks
   stop a review, for crash and memory-safety fixes and our own safety guards; Fable (`anthropic/claude-fable-5-2`, its
   own quota) for hard investigations, deep design or exactness questions and special reviews; Sol (`openai/gpt-6.2-sol`
-  at `high`) or Gemini 4 Neon (`google-vertex/gemini-4-neon`, planning and debugging; check its claims, it overstates
-  what it finds) where they help.
+  at `high`) where it helps. Neon reviews every new PR ([What needs Thomas](#what-needs-thomas)).
 * **Models:** Claude threads run as plain Opus 5.5, not Claude Code external agents, at `high` for reviews, exactness
   work and hard builds and `medium` for record updates, reruns and small follow-ups. Sonnet 5.5
   (`anthropic/claude-sonnet-5-5`, trial since 2026-11-27, no decision recorded) runs only mechanical threads:

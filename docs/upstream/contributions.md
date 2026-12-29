@@ -211,6 +211,7 @@ something:
 | [Shopify/rubydex#1116](https://github.com/Shopify/rubydex/pull/1116) | RDX8 | 2026-11-30 | 1 d | mergeable | maintainers | head updated 2026-12-29 onto current main; no response |
 | [Shopify/rubydex#1118](https://github.com/Shopify/rubydex/pull/1118) | RDX7 | 2026-11-30 | 1 d | mergeable | maintainers | head updated 2026-12-29 onto current main; no response |
 | [Shopify/rubydex#1119](https://github.com/Shopify/rubydex/pull/1119) | RDX9 | 2026-11-30 | 1 d | mergeable | maintainers | head updated 2026-12-29 onto current main; no response |
+| [Shopify/rubydex#1134](https://github.com/Shopify/rubydex/pull/1134) | RDX13 | 2026-12-29 | 0 d | mergeable | maintainers | opened 2026-12-29 at 7e11d475ab, an exception to the pacing rule (Thomas), Astra approved; text conflict with #1091 |
 | [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | — | 2026-11-30 | 1 d | mergeable | maintainers | no human response (Copilot review approved); queue item [THR167](../../bench/upstream/pr-queue/items/THR167.md) added 2026-12-01 (after-the-fact reviews, description corrected) |
 
 ### Issues (2026-12-01)

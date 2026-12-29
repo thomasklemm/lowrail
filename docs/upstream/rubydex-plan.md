@@ -80,15 +80,24 @@ matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each
 
 1. RBS class aliases (`class Mutex = Thread::Mutex`): `Mutex`, `Queue`, `SizedQueue` and `ConditionVariable` are never
    declared. About 280 `.new` calls on these names in 12 of the 20 census apps (text search).
-2. Superclass expressions (`class X < DelegateClass(Type::Value)`): constants inside get no reference. 24 in Rails, none
-   in the 8 census apps scanned.
+   Built as RDX14: with `YAML`, 486 places in 15 apps resolve ([evidence](../../bench/upstream/rubydex_census/rdx14/README.md)).
+2. Superclass expressions (`class X < DelegateClass(Type::Value)`): constants inside get no reference. 24 in Rails. In all
+   20 census apps (40,044 Ruby files, 6,477 superclass expressions) it misses one constant
+   ([script](../../bench/upstream/rubydex_census/oracle/superclass-expressions.rb)). Dropped 2026-12-29: too little
+   gain for another PR. A fix must also leave out blocks: visiting `Struct.new(:a) { def x; end }` would put `x` on the
+   surrounding module, as main already does for `S = Struct.new(:a) { def x; end }`.
+
+3. Doubled `DynamicConstantReference` diagnostics for call receivers and assigned values below a dynamic root: 554 in the
+   20 census apps on main, 563 with RDX13 ([cases](../../bench/upstream/rubydex_census/rdx13/README.md)). Cosmetic, so
+   not before maintainers respond.
 
 Then: the oracle on booted census apps, and random edit sequences comparing an incremental graph with a fresh one.
 
 ## Pacing
 
 No external PR opened since early October has a review, including ours. Thomas, 2026-11-30: don't overwhelm the
-maintainers (DECISIONS). With 7 PRs and one issue open and no response yet, nothing new is posted. Next in line, one
+maintainers (DECISIONS). With 7 PRs and one issue open and no response yet, nothing new is posted. The one exception is RDX13, opened
+2026-12-29 as #1134 because Thomas asked for it, so 8 of 10 are open. Next in line, one
 at a time once a maintainer responds: the alias-order fix (RDX11), then the included-constant issue (approved by thermos-sol and Astra; no RDX12 PR: a fix on main
 conflicts with #1101/#1102, [feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)). The alias-order issue will not be posted: it is already reported as #811
 (open, correctness still under consideration), so its filename-dependent repro goes into RDX11's body, and without a
