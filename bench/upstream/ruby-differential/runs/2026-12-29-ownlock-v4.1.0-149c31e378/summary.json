@@ -107,6 +107,24 @@
     }
   },
   {
+    "app": "lago",
+    "mode": "interp",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",
+    "base_tests": 34944,
+    "tests": 34944,
+    "results": {
+      "pass": 34916,
+      "fail": 27,
+      "skip": 1
+    },
+    "exit": 1,
+    "secs": 5732,
+    "differ": 6,
+    "top": {
+      "RSpec::Expectations::MultipleExpectationsNotMetError": 2
+    }
+  },
+  {
     "app": "lobsters",
     "mode": "interp",
     "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",
