@@ -220,7 +220,7 @@ read, not of the older ones.
 | `RedisCacheStoreWithDistributedRedisTest` | 140765, 140784, 140791, 140794 | connect timeout too short | rails/rails#61105 merged 2026-12-28 |
 | `ParallelizationTest` work stealing, dead worker | 140939 | worker race | open: rails/rails#61104 |
 | `ReaperTest#test_discard_pool_kills_reaper_thread_when_no_pools_remain` | 140864 | fork while the reaper iterates over the pools | open: rails/rails#61140 |
-| `WorkerRactorTest`, two deadline tests | 140965 | one-second deadline starts before the Ractor | RDL1, reviewed, not opened |
+| `WorkerRactorTest`, two deadline tests | 140965 | one-second deadline starts before the Ractor | open: rails/rails#61166 (RDL1) |
 | `WorkerRactorTest#test_returns_the_connection_of_a_terminated_thread…` | 140784 | not established | not investigated |
 | `ConnectionPoolFiberTest#test_disconnect_and_clear_reloadable_connections…` | 140757 | not established | not investigated |
 | `FileSystemResolverRactorTest`, `NamingUsingRelativeModelNameTest` | 140740 | not established | not investigated |
