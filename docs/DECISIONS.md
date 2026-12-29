@@ -22,9 +22,9 @@ These hold above everything below.
 * **The lowering engine is archived (T)** at the tag `engine-archive-2026-12-21`, together with `bench/request_pairs.rb`. Restoring it needs Thomas ([how](prototype.md#restoring-the-engine)). Advisory types and MCP are parked ([types-usefulness](types-usefulness.md)). lowrail-profile is developed. Not restarted either: interpreter-instruction pricing, the sealed tier, guarded endpoints, Rails 8.2 re-certification, promotion of #22459.
 * **YJIT is the production reference (T).** Interpreter numbers alone don't carry a claim.
 * **Prefer patterns every app runs** (`where`, SELECT compilation, `tag.*`, params) over hotspots of one app. App numbers show breadth; they are not the headline.
-* **Only PRs with large relevance open (T):** the effect reaches many apps or a widely used gem, or moves a whole request, test run or ruby-bench benchmark measurably. Fixes for niche gems and small wins in rare paths are recorded as `held` and not opened later as they are. Every item states its reach in `impact` before review.
-* **Rails, central gems and Ruby (T).** What Rails main breaks in single apps or niche gems goes into the [inventory](upstream/contributions.md), not into a PR, unless Thomas names an exception.
-* **Regressions in Rails main are fixed in Rails (T).** Until the Rails 8.2 beta, breakage in central gems is inventoried too, with callers and a proposed fix, unless Thomas names an exception.
+* **Only PRs with large relevance open (T):** the effect reaches many apps or a widely used gem, or moves a whole request, test run or ruby-bench benchmark measurably. Fixes for niche gems and small wins in niche gems or rare paths are recorded as `held` and not opened later as they are. Every item states its reach in `impact` before review.
+* **Rails, central gems and Ruby (T).** [Inventory](upstream/contributions.md) what Rails main breaks in single apps or niche gems, with callers and a proposed fix; no PR unless Thomas names an exception.
+* **Regressions in Rails main are fixed in Rails (T).** Until the Rails 8.2 beta, the same inventory rule applies to central gems.
 * **Current versions only (T):** no PR for a break that needs a long-superseded dependency version.
 
 ## Bets
