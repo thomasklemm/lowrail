@@ -18,12 +18,14 @@ impact: "a constant two or more levels below a dynamic root (factory::Thing::A) 
 evidence: [bench/upstream/rubydex_census/rdx13]
 rank: 1
 risky: false
-state: in-review
+state: reviewed
 pr:
-note: "Thomas, 2026-12-29: open right after review, an exception to the rubydex pacing rule. Found by GPT-6.3 Astra while reviewing the open PRs; its patch, extended after its first review: private_constant, alias_method and Class.new/Module.new blocks on a dynamic path, one level or deeper. Each of the six new guards fails a test when removed; the ConstantPathWriteNode `?` in both backends is now unreachable for dynamic paths and untested. Rust and Ruby suites, clippy and fmt pass on 7e11d475ab. Text conflict with #1091 in both backends (it re-indents the same lines and keeps the bug); clean with #1074, #1088, #1101, #1102, #1110, #1121, #1127 and our open PRs."
+note: "Thomas, 2026-12-29: open right after review, an exception to the rubydex pacing rule. Found by GPT-6.3 Astra while reviewing the open PRs; its patch, extended after its first review: private_constant, alias_method and Class.new/Module.new blocks on a dynamic path, one level or deeper. Each of the six new guards fails a test when removed; the ConstantPathWriteNode `?` in both backends has no test, but Astra showed it is reachable (`class Child < foo::S::A = C`, `include foo::S::A = N`) and right. Rust and Ruby suites, clippy and fmt pass on 7e11d475ab. Text conflict with #1091 in both backends (it re-indents the same lines and keeps the bug); clean with #1074, #1088, #1101, #1102, #1110, #1121, #1127 and our open PRs."
 ownership: {date: 2026-12-29, checked: ["open PRs naming index_constants_defined_below_dynamic_paths that change rust/rubydex/src/indexing/ruby_indexer.rs, rust/rubydex/src/indexing/ruby_indexer_tests.rs, rust/rubydex/src/operation/ruby_builder.rs"], hits: []}
 passes:
   - {reviewer: astra, orb: "T-01a2c3da-c2e3-767d-8bbe-b1e7a57062d6", head: "ea4a3f2a3e", date: 2026-12-29, verdict: changes, open: "GPT-6.3 Astra; two must-fixes, both reproduced: visibility and alias calls on a dynamic receiver apply to self, Class.new and Module.new blocks assigned to a dynamic path are lost. Fixed in 7e11d475ab, smaller than its patch, delta round requested"}
+  - {reviewer: astra, orb: "T-01a2c3da-c2e3-767d-8bbe-b1e7a57062d6", head: "7e11d475ab", date: 2026-12-29, verdict: approve, open: "GPT-6.3 Astra at thermos depth; code, title, body and commit message, no must-fix. 350 inputs on both pins and backends, Ruby LSP 0.27.0.beta5 rename run on both. Nits not taken: a superclass test for the write arm; the dynamic constant diagnostic is reported twice for `.new` calls and alias values, as one-level paths do on main"}
+  - {reviewer: thomas, orb: "T-01a22bdb-9859-7379-ab61-73a7358cb1c9", head: "7e11d475ab", date: 2026-12-29, verdict: approve, open: "2026-12-29 21:56 UTC in the owning thread: open RDX13 as a PR right after the review"}
 ---
 
 # Don't index a constant below a dynamic path as a lexical one
