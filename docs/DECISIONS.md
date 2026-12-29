@@ -1,592 +1,228 @@
 # Decision register
 
-The rules in force, each stated once, with the date or owner that decides it. Numbers live in the linked docs. The
-incidents behind the rules, superseded wording and one-off exceptions are in [decisions-archive.md](decisions-archive.md);
-its two condensation sections list every rule dropped or merged in the condensations of 2026-11-27 and 2026-12-21, with the
-wording and why. The archived runtime-lowering prototype's decisions are in [decisions-prototype.md](decisions-prototype.md).
+The rules in force, each stated once. **(T)**, or Thomas's name in a heading, marks his decision and covers what stands below it; only he reverses it. The rest are the coordinator's. When a rule changes, replace its text here and move the old wording, with date and reason, to [decisions-archive.md](decisions-archive.md). State, results and incidents belong in the linked docs. The parked lowering prototype has its own file, [decisions-prototype.md](decisions-prototype.md).
 
 ## What needs Thomas
 
 These hold above everything below.
 
-* **One reviewer plus Thomas** (Thomas, 2026-12-01; replaces "Two approvals replace Thomas's" of 2026-11-27): every
-  upstream post (PR, push to an open PR, comment, reply) needs one approving model review on the exact head or text and
-  then Thomas's own review. The coordinator decides as it would recommend, then sends Thomas the links and text to
-  check; once he agrees, it opens, pushes or posts itself, records his OK as a `thomas` pass on that head, and reports
-  afterwards. When Thomas asks for a specific action himself (for example "push the test removal"), that request is
-  his review. The etiquette below still decides whether a comment belongs at all (no pings, no burndown data).
-  Releases and publishing lowrail-profile still need Thomas.
-* **Neon also reviews every new PR** (Thomas, 2026-12-29): Gemini 4 Neon (`google-vertex/gemini-4-neon`) reviews each
-  upstream PR before it opens, in addition to the review above, never instead of it. A subagent in the lead's orb is
-  enough. The coordinator or lead reproduces its findings before acting on them, because it overstates. It runs only
-  while Amp is open on one of Thomas's devices; when it can't run, the item's note says so and the review follows later.
-* **No comments on other people's PRs or issues** (measurements, reviews, suggestions, thanks) **unless Thomas approved
-  that specific comment** ([details](#no-comments-on-others-prs-without-thomass-approval-thomas-2026-11-04)). Orbs
-  draft at most and ask the coordinator, who asks Thomas.
-* **Upstream posts need Thomas** (2026-11-18, 2026-11-25): posting, opening and pushing to open PRs need his approval
-  unless he has approved that action. Standing approvals are stated where they apply: answers that were asked for
-  (not on ruby/ruby), drafts, CHANGELOG-only rebases. rails/rails opening:
-  [Submission queue](#submission-queue-2026-11-03).
-* **Thomas sees before posting:** replies that push back on a maintainer or answer "is this worth it" (drafted and
-  checked once for facts and tone), and reply drafts to a maintainer's review comments (2026-11-18).
-* **Only Thomas writes on ruby/ruby** (Thomas, 2026-12-22): comments, review replies and answers to questions are his,
-  in his own words. Threads and the coordinator give him facts and links, no reply text, and post nothing there.
-* **New issues** need his OK. **ruby/ruby PRs** open only for items he names, after he can retell the change.
-* **Only Thomas marks a draft ready**; neither the coordinator nor W1 runs `script/pr-queue ready`. Exception:
-  Shopify/rubydex (below).
-* **Ask him** for destructive or irreversible actions, releases, visibility changes and reversing his decisions.
+* **Every upstream action needs one approving model review on the exact head or text, then Thomas's OK (T).** This covers opening a PR, pushing to an open one, editing a body, and every comment or reply. The coordinator sends him links, text and a recommendation. After his OK it acts, records a `thomas` pass on that head and reports back. When he asks for a specific action himself, that request is his OK.
+* **Two standing approvals (T), for the coordinator only:** posting an answer, re-test or data point that someone asked us for, if it is reviewed, measured and useful, except on ruby/ruby; and `script/pr-queue rebase ID --push` when only CHANGELOG files conflict.
+* **Unsolicited comments on other people's PRs and issues** need his OK for that exact text ([how](#no-comments-on-others-prs-without-thomass-approval-thomas-2026-11-04)).
+* **Only Thomas writes on ruby/ruby (T).** Give him facts and links, not reply text. PRs open there only for items he names, and he approves body updates after an explanation he can retell.
+* **He sees the text first** when a reply pushes back on a maintainer, answers "is this worth it", or responds to a maintainer's review comments, even if someone asked for it. Check its facts and tone first.
+* **Only Thomas marks an existing draft ready (T)**, except on Shopify/rubydex.
+* **Ask him** before a new issue, a release (lowrail-profile included), any other force-push, a visibility change, anything destructive or irreversible, and before reversing one of his decisions.
+* **Decide, then document (T):** within these rules, act on the recommendation you think is right and record it here with its reason.
 
 ## Lowrail reoriented toward upstream fixes and advisory types (2026-11-02)
 
-**Lowrail is a discovery tool.** It measures real open-source Rails apps on Rails main, finds avoidable work, and
-upstreams small, exact fixes where the work lives: Rails, Ruby/ZJIT, gems. Finding ZJIT leads in those apps is a goal
-of its own. Why: the runtime lowering failed the YJIT gate
-([Bet S](decisions-prototype.md#bet-s-runtime-lowering-parked-2026-10-23)), Feature #22459 was declined, and the
-measurements found fixes maintainers accepted ([ledger](upstream/contributions.md)). Advisory types/MCP are parked
-([types-usefulness](types-usefulness.md)). Stopped: new interpreter-Ir pricing, sealed-tier breadth, guarded endpoints,
-Rails 8.2 sealed re-certification, further promotion of #22459.
+**Lowrail is a discovery tool.** It measures real open-source Rails apps on Rails main, finds avoidable work and wrong results, and upstreams small, exact fixes where the problem lives: Rails, Ruby and ZJIT, central gems. The runtime lowering failed its YJIT gate and Feature #22459 was declined, while the measurements found fixes that maintainers merged ([ledger](upstream/contributions.md)).
 
-**The lowering engine is archived** (Thomas, 2026-12-21; paused since 2026-11-27): the Rust core, the lowering runtime,
-their tests and gates, and the request-pairs driver `bench/request_pairs.rb` (an engine-free version was not
-validated) left main and are at the tag `engine-archive-2026-12-21`; older evidence is reproduced from there.
-Restoring them reverses this decision and needs Thomas ([how](prototype.md#restoring-the-engine)). lowrail-profile is
-developed.
-
-**Prefer broad, idiomatic patterns** that every app runs (`where`, SELECT compilation, `tag.*`, params/enum `fetch`,
-block forwarding) over single-app hotspots. App numbers are breadth evidence, not the headline.
-
-## Performance across the stack, compatibility as inventory (Thomas, 2026-11-05 night)
-
-* **Performance across the whole stack** (Ruby runtime and GC, C extensions and drivers, Rack and Puma, Rails, gems).
-  YJIT is the production reference; interpreter numbers alone don't carry a claim.
-* **No new compatibility PRs for Rails main** (Rails or gems) until the Rails 8.2 beta, since the internal design can
-  still change; findings go into an inventory with callers and proposed fixes. Exceptions: WAL150 (Thomas, 2026-11-26), TSP1 (Thomas, 2026-11-27).
-* **Only PRs with large relevance open:** the effect reaches many apps or a widely used gem, or a whole request, test
-  run or ruby-bench benchmark moves measurably. Small per-call wins in niche gems or rare paths, and fixes for niche gems, are
-  recorded as `held` items ("parked idea") and not opened later as they are. Every item states its reach in `impact` before review.
-* **Rails, central gems and Ruby; no ecosystem fixing** (2026-11-06): no fixes in individual apps or niche gems for
-  Rails-main breakage (recorded in [contributions](upstream/contributions.md)). Upstream work goes where it reaches
-  every Rails app: Rails, central gems (Rack, drivers, Puma and the like), Ruby, ruby-bench.
-* **No upstream reports or fixes for projects with restrictive AI policies** (2026-11-06), e.g. Mastodon; they stay
-  measurement corpus.
-* **Current versions only** (2026-11-06): no PR for a break that only shows with an old, long-superseded dependency
-  version, even inside a declared range.
+* **The lowering engine is archived (T)** at the tag `engine-archive-2026-12-21`, together with `bench/request_pairs.rb`. Restoring it needs Thomas ([how](prototype.md#restoring-the-engine)). Advisory types and MCP are parked ([types-usefulness](types-usefulness.md)). lowrail-profile is developed. Not restarted either: interpreter-instruction pricing, the sealed tier, guarded endpoints, Rails 8.2 re-certification, promotion of #22459.
+* **YJIT is the production reference (T).** Interpreter numbers alone don't carry a claim.
+* **Prefer patterns every app runs** (`where`, SELECT compilation, `tag.*`, params) over hotspots of one app. App numbers show breadth; they are not the headline.
+* **Only PRs with large relevance open (T):** the effect reaches many apps or a widely used gem, or moves a whole request, test run or ruby-bench benchmark measurably. Small wins in niche gems or rare paths are recorded as `held` and not opened later as they are. Every item states its reach in `impact` before review.
+* **Rails, central gems and Ruby (T).** What Rails main breaks in single apps or niche gems goes into the [inventory](upstream/contributions.md), not into a PR.
+* **Regressions in Rails main are fixed in Rails.** Gems and apps that Rails main breaks are only inventoried, with callers and a proposed fix, until the Rails 8.2 beta, unless Thomas names one (T).
+* **Current versions only (T):** no PR for a break that needs a long-superseded dependency version.
 
 ## Bets
 
-Priorities (Thomas, 2026-11-03): Rails and ZJIT first, then gems. Parked: types/MCP, YJIT, ruby/uri, the Campfire
-lead. Each bet's doc is the source of truth for its state.
+Rails and ZJIT come first, then gems (T). Each bet's doc is the source of truth for its goal and state. Parked: types and MCP, YJIT performance, ruby/uri, the Campfire lead.
 
-* **Three big bets in parallel** (Thomas, 2026-11-25): ZJIT gaps on real apps beyond k0kubun's zjit-headline2,
-  unreleased Rails 8.2 regressions (rails-main-census-11), and lowrail-profile for any Rails app. The coordinator runs
-  and reviews them.
-* **Next** (Thomas, 2026-11-25 evening): (a) lowrail-profile on 5–8 unfamiliar open-source apps, costly gem lines
-  turned into upstream fixes; (b) correctness before Ruby 4.1: weekly differential of the census app suites on Ruby
-  master (interpreter, YJIT, ZJIT) and on zjit-headline2, minimized and bisected; (c) a list of our open rails/rails
-  PRs that could close or be bundled, for Thomas; (d) tooling: ownership check before opening, raw-data retention
-  before archiving a thread, a trailer-refusing pre-push hook in fork checkouts. ZJIT performance asks pause:
-  zjit-headline2 is ahead of YJIT on every measured app.
-* **lowrail-profile 0.1** (Thomas, 2026-11-25, all six recommendations of [profile-release-plan](profile-release-plan.md)):
-  its own gemspec in `gem/` without lowering code, for rubygems.org; floor Ruby 3.3 and Rails 7.2 if M2 holds,
-  otherwise 4.0 and 8.1; `--record` and `--workloads` experimental (writes behind `--allow-writes`); a dated ledger
-  snapshot bundled; proof on Campfire, Lobsters, CodeTriage and a floor-version app. M1–M5 run. **No release, not even
-  rc1,** before an intensive field test on all census apps (or a set Thomas agrees to); the release (M6) needs Thomas.
-* **lowrail-profile 0.1 has no gate** (coordinator, delegated, 2026-11-25): `compare` exits 0 whatever it lists, 2 on
-  invalid evidence or multi-process captures, because unchanged heads were flagged too often
-  ([profile-gate-design](profile-gate-design.md)). A gate with a noise model from several base captures may come in 0.2.
+**lowrail-profile 0.1 (T):** its own gemspec in `gem/` without lowering code. No release, not even rc1, before an intensive field test on all census apps or a set Thomas agrees to ([plan](profile-release-plan.md)).
 
-| Bet | Goal | Doc |
-| --- | --- | --- |
-| Z10 | per-ISEQ ZJIT stats on the apps | [zjit-iseq-leads](upstream/zjit-iseq-leads.md) |
-| F1, F2 | frontier census (20 apps, Rails main × master); our merged Rails PRs under ZJIT | [measurement-matrix](upstream/measurement-matrix.md) |
-| C8 | census 8 (CPU, allocations) on 4.0.9 and pinned master | [census](upstream/census.md) |
-| Z5–Z8, Z12 | objtostring, compile speed, cfunc paths, stats correctness, warmup | [zjit-shortlist](upstream/zjit-shortlist.md) |
-| V1, A1, S1 | Action View, Active Record, JSON serialization CPU | [actionview](upstream/actionview-cpu.md) · [activerecord](upstream/activerecord-cpu.md) · [serialization](upstream/serialization-cpu.md) |
-| G1, I18N | gem census, i18n, gem request census | [gem-census](upstream/gem-census.md) · [i18n](upstream/i18n-performance.md) · [requests](upstream/gem-request-census.md) · [round 2](upstream/gem-request-census-2.md) |
-| R6 | relation delegators `...`, `default_scope` owner checks | [rails-r6-leads](upstream/rails-r6-leads.md) |
-| E2 | the 13 census configurations that fail on Ruby master install, via gem fixes | [gems-on-master](upstream/gems-on-master.md) |
-| P-TEST, P-DRV | framework share of whole app suites; database driver result path (planned) | [test-overhead](upstream/test-overhead.md) · [round 2](upstream/test-overhead-2.md) |
-| TD1 | real requests divided by time under ZJIT (Lobsters, Mastodon, Discourse): every frame over 1%, off-CPU and GVL wait under multi-threaded Puma | [request-time-division](upstream/request-time-division.md) |
-| ZSC1 | one `Hash` singleton class per request (http_accept_language) slows ZJIT across the app: mechanism, a ZJIT prototype kept as a patch, the app-side line, reach | [zjit-singleton-class](upstream/zjit-singleton-class.md) |
-| FLK1 | rails/rails CI flakiness: exact fixes in one PR, one commit per cause | [rails-ci-flakiness](upstream/rails-ci-flakiness.md) |
-| done | Z2/Z11, Z13, Z1-2, Z (gap 3), P-MAP, QB1, DEF8, VM1 | [differential](upstream/zjit-app-differential.md) · [gap](upstream/zjit-yjit-gap.md) · [gap 2](upstream/zjit-gap-census-2.md) · [gap 3](upstream/zjit-gap-census-3.md) · [p-map](upstream/p-map.md) · [query-building](upstream/query-building.md) · [defaults](upstream/rails8-defaults.md) · [vm-share](upstream/vm-share.md) |
+**`compare` has no gate:** it exits 0 whatever it lists, and 2 on invalid evidence or multi-process captures, because it flagged unchanged heads too often ([why](profile-gate-design.md)).
 
 ## Working mode
 
-### Measurement secrets
-
-Run measurements without credentials and name methods without inspecting objects. `script/commit` and the pre-push hook check new content, including nested archives. Only the exact all-zero token fixture at `tests/fixtures/zero-token` is exempt.
-
-### Working agreements
-
-* **Decide, then document** (Thomas, 2026-11-03): within these rules, take the recommendation you think is right and
-  record it here with its reason instead of asking. What needs Thomas is at the top.
-* **Orb reports are claims.** Check a decision-bearing fact before relaying it.
-* **Judge today's situation on its merits** (Thomas, 2026-11-27): old maintainer decisions and issues are context,
-  not authority. Where a current case would be better served by a different choice, propose it; argue upstream
-  from current behaviour and evidence rather than from years-old threads.
-* **Child orbs don't notify Thomas** (2026-11-04): they report only to the coordinating thread with
-  send_thread_message, never notify_user, and are snoozed indefinitely. The coordinator relays.
-* **No fixed orb limit** (Thomas, 2026-11-27; replaces "at most 8 working orbs", 2026-11-03): run as many orbs as
-  the work needs in parallel, size each by `amp orb system-metrics` of similar tasks, and archive finished ones.
-* **No upstream references in Lowrail commit messages:** `owner/repo#N` or an issue or PR URL leaves a permanent entry
-  on that upstream thread. Name upstream work in plain words or by queue item ID; numbers and links go in the docs.
-  `script/commit` and `script/hooks/pre-push` refuse them (2026-11-15).
-* **Commit identity.** Author and committer Thomas Klemm `<github@tklemm.eu>`, no Amp or co-author trailer (a plain
-  `git commit` in Amp adds Amp-Thread-ID). Use `script/commit -F msgfile` in Lowrail and upstream checkouts; it
-  verifies the result. `script/hooks/pre-push` (installed by `.agents/setup`) refuses trailers in Lowrail; the ones
-  already on main stay. Run `script/install-fork-hooks DIR` on every fork clone before its first push (2026-11-25), and
-  check `git log --format='%(trailers:only)' base..HEAD` is empty before every fork or upstream push (2026-11-05).
-  Rewrites drop the signature: sync with `script/git-signed pull --rebase origin main`; `script/pr-queue rebase`
-  signs itself. Upstream: one commit per fix on a freshly fetched base.
-* **Fork previews stay invisible upstream.** A preview PR in one of our forks (titles, bodies, commit messages,
-  comments) writes upstream references as plain text, such as `rails/rails 60073` in backticks, never `#60073`,
-  `owner/repo#N`, an issue or PR URL, or an `@`-mention: GitHub shows any of these on the upstream thread, and an
-  edit does not remove the cross-reference (2026-12-01).
-
-### Orbs only, not Thomas's Mac (Thomas, 2026-11-17)
-
-All work runs in orbs; the Mac runner is not used. arm64-only checks are skipped unless Thomas offers the Mac for one
-specific run.
+* **Reports from other threads are claims.** Check a fact that a decision rests on before you relay it.
+* **Judge today's situation on its merits (T).** Old maintainer decisions are context. Argue from current behaviour and evidence.
+* **Child threads report only to the coordinating thread**, with send_thread_message, never with notify_user, and are snoozed indefinitely. The coordinator tells Thomas.
+* **Measure without credentials** and name methods without inspecting objects. `script/commit` and the pre-push hook scan new content, nested archives too; only the exact all-zero token in `tests/fixtures/zero-token` is exempt.
+* **Commit with `script/commit -F MSGFILE`**, in Lowrail and in upstream checkouts: Thomas Klemm `<github@tklemm.eu>` as author and committer, no trailers. A plain `git commit` in Amp adds one. Run `script/install-fork-hooks DIR` on every fork clone before its first push, and check that `git log --format='%(trailers:only)' base..HEAD` is empty before every fork or upstream push. Rebase with `script/git-signed pull --rebase origin main` so signatures survive. Upstream: one commit per fix on a freshly fetched base.
+* **Lowrail commits and fork previews leave no trace upstream.** Lowrail commit messages contain no `owner/repo#N` and no issue or PR URL. PRs in our forks (title, body, commits, comments) also avoid `#N` and `@`-mentions. GitHub shows each on the upstream thread for good. Name upstream work by queue ID or in backticks, such as `rails/rails 60073`.
 
 ### Orb time (Thomas, 2026-11-04)
 
-Orbs bill per running minute by size; a paused orb costs nothing.
-
-* **a1.medium minimum (the project default), a1.large is fine.** Pass `orb_size` on every create_thread: a1.medium for
-  watchers, coordination, reviews, ledger and docs work and light suites; a1.large for Ruby builds, framework, app and
-  gem suites, differential harnesses and benchmarks. Larger only for a short, focused burst (a full Rails matrix, a
-  parallel bisect, timing for a body on a1.xxlarge): say why in the prompt and archive the thread when done.
-* **One central watcher** (W1) checks every open upstream PR every 30 minutes and reports what matters; workers keep
-  no PR watch schedules.
-* **Let orbs pause:** no sleep loops or long polling; stop services when done; batch messages, since each wakes the
-  receiver for at least 5 minutes. **Archive finished orbs**; records live in this repo. Check
-  `amp orb system-metrics <thread>` before sizing a similar task.
+* **All work runs in orbs (T)**, as many as it needs. Thomas's Mac is not used; arm64-only checks are skipped unless he offers it for one run.
+* **Pass `orb_size` on every create_thread:** a1.medium for watching, reviews, records and light suites; a1.large for Ruby builds, app and framework suites, differentials and benchmarks. Use a larger one only for a short burst, say why in the prompt, and archive the thread afterwards. a1.medium is the minimum. Check `amp orb system-metrics` of a similar task before sizing.
+* **One central watcher** checks every open upstream PR every 30 minutes. Other threads keep no PR watch schedules.
+* **Let orbs pause:** no sleep loops or long polling, stop services when done, batch messages, archive finished threads.
 
 ## Upstream etiquette
 
-* **Comment only when the thread needs it:** to answer a question asked there, to report a bug or verified fix that
-  bears on it, or with a change it waits for. Benchmarks of others' PRs, related breadth, overlap with our PRs and
-  claims on issues stay in our docs; our PR is the claim. Never ask anyone to merge, rerun or review faster.
-* **No data comments on others' burndown issues** (Thomas, 2026-11-25), e.g. nothing on Shopify/ruby#1030.
-* **No pings** on open PRs and issues anywhere (Thomas, 2026-11-17). Close only at a maintainer's request or when
-  superseded.
-* **Collaborative, not credit-seeking** (2026-11-03): don't point out overlap, ask who lands what, or offer to close
-  ours for theirs. If someone else's PR covers ours, close ours with one neutral line.
-* **Combined PRs only for one concern** (Thomas, 2026-11-27): build on someone else's open PR, keeping their
-  commits and authorship and putting ours on top, when it makes the maintainers' merge simpler: the changes depend on
-  each other or conflict, they serve the same concern, and the other PR has stalled (no author activity for weeks) or
-  its author agreed. The body names their PR and what ours adds, in one sentence. Never fold separate concerns
-  (a feature and a performance change) into one PR, and never take over an active author's PR; then our change waits
-  for or rebases onto theirs.
-* **Well-reviewed PRs over issue discussions** (2026-11-03): no issues or issue discussions on things Thomas doesn't
-  understand well or where we have little to add; an issue needs a verified bug or a question we can answer. Past
-  mistakes stay as they are.
-* **Thank for something concrete, never as filler** (2026-11-16): one plain sentence when someone did something for
-  the PR; no reflexive "Thanks!" after a reply that only reports what we did. **No standalone thank-you after a plain
-  merge** (2026-11-05) unless worth a notification (real review time, several rounds, their own work); otherwise a 👍
-  on their comment or review if they left one, else nothing.
-* **No "I" or "we" where the sentence works without** (2026-11-16); where a person is needed, "I".
-* **Closing comments:** thank where earned, accept the point, one neutral fact for the record, don't belittle our
-  result, don't reopen the decision.
-* **Respect AI policies** (Thomas, 2026-12-21): before building for a repository, check its CONTRIBUTING, PR
-  template and any AI_POLICY file for rules on AI-generated contributions. If it bans them, we don't open PRs or
-  issues there. If it asks for disclosure, the body says so. After freerange/mocha#814 banned AI-generated
-  contributions regardless of human review, Thomas disclosed our help on mocha#809 and left it to the maintainer.
-* **Search before building:** open, closed and Dependabot PRs, issues, earlier maintainer decisions, and recent
-  maintainer commits and PRs on the same functions.
-* **ZJIT ideas are free to take** (k0kubun, Shopify/ruby#1100) unless the idea's issue has an assignee, an open PR
-  exists, or a tracker table's assignee column names someone.
-* **Rails doesn't take JIT workarounds** (skipkayhil, 2026-11-15): a Rails change whose win comes mainly from how a
-  JIT compiles a construct goes to the JIT; Rails perf PRs need a win in the interpreter or in allocations on their
-  own. Such a pattern becomes a ZJIT PR on ruby/ruby citing the closed Rails PR and the maintainer's comment; it
-  builds on an existing branch with its commits and authorship kept and credits them in the body. No comment on the Rails PR.
-* **YJIT is in maintenance mode** (XrXr, k0kubun): JIT performance and allocation-parity work targets ZJIT; YJIT gets
-  correctness fixes only; YJIT findings go to [yjit-leads](upstream/yjit-leads.md), not built. Our open YJIT PRs stay
-  open and maintained.
+* **Comment only when the thread needs it:** to answer a question asked there, to report a bug or verified fix that bears on it, or with a change it waits for. Benchmarks of others' PRs, related breadth, overlap with ours and data for others' burndown issues (T) stay in our docs. Our PR is the claim on an issue.
+* **No pings (T)** on open PRs or issues, and no request to merge, rerun or review faster.
+* **Collaborative, not credit-seeking:** don't point out overlap, ask who lands what, or offer to close ours for theirs. Close ours only at a maintainer's request, when someone else's PR covers it (T), or when Thomas can't stand behind it, with one neutral line.
+* **No issue or discussion** on things Thomas doesn't understand well or where we have little to add. An issue needs a verified bug or a question we can answer.
+* **Building on someone's PR (T):** keep their commits and authorship and put ours on top, only when all of this holds: it makes the maintainers' merge simpler, both changes serve one concern, they depend on each other or conflict, and the author agreed or has been inactive for weeks. The body names their PR and what ours adds in one sentence. Never take over an active author's PR; rebase onto it or wait.
+* **Thank for something concrete**, in one plain sentence, never as filler. No separate thank-you after a plain merge unless they put real work into it; otherwise a 👍 on their comment or review, or nothing.
+* **Leave out "I" and "we"** where the sentence works without; where a person is needed, write "I".
+* **Closing comments** accept the point and add one neutral fact for the record. They don't belittle our result or reopen the decision.
+* **Respect AI policies (T).** Before building for a repository, read its CONTRIBUTING, PR template and any AI_POLICY file. Where AI-generated contributions are banned, open and report nothing; the project stays measurement corpus. Where disclosure is asked for, the body discloses.
+* **Search before building:** open, closed and Dependabot PRs, issues, earlier maintainer decisions, and recent maintainer commits and PRs on the same functions.
+* **ZJIT ideas are free to take** unless the issue has an assignee, an open PR exists, or a tracker table names someone.
+* **Rails doesn't take JIT workarounds.** A Rails performance PR needs a win of its own in the interpreter or in allocations. When the win comes mainly from how a JIT compiles a construct, it becomes a ZJIT PR that cites the closed Rails PR and the maintainer's comment and keeps the commits and credit of work it builds on. Post nothing on the Rails PR.
+* **YJIT is in maintenance mode:** it gets correctness fixes only. Performance and allocation-parity work targets ZJIT; YJIT findings go to [yjit-leads](upstream/yjit-leads.md) and are not built. Our open YJIT PRs stay open and maintained.
 
 ### No comments on others' PRs without Thomas's approval (Thomas, 2026-11-04)
 
-We don't comment on other people's PRs or issues unless Thomas explicitly approved that specific comment. Their PR
-description is theirs; what we measure about their work stays in our records. Orbs draft at most and ask the
-coordinator, who asks Thomas. Replies on our own PRs and issues are unaffected.
-
-Approved comments open with "Heads-up in case it's useful:", state the effect in one sentence, give the minimal repro,
-name an existing fix or PR if there is one, and stop: no thanks, no judgement, no proposals or numbers nobody asked for.
-
-**Exception: answers that were asked for** (2026-11-05). When someone asks us for an answer, a re-test or a data
-point, post it promptly without asking Thomas, if it is properly reviewed and measured and helps. Everything
-unsolicited still needs his approval.
+Orbs draft at most and ask the coordinator, who asks Thomas. An approved comment opens with "Heads-up in case it's useful:", states the effect in one sentence, gives the minimal repro, names an existing fix or PR, and stops. It has no thanks, judgement, proposals or numbers nobody asked for.
 
 ### Nothing internal upstream (Thomas, 2026-11-14)
 
-Upstream posts contain only what helps people there decide. Lowrail matters stay here: our held or unopened branches
-as comparisons, queue, slots and caps, review passes and reviewer names, internal IDs (census and round numbers too),
-orbs and process. Numbers describe the upstream code, with setup in neutral words ("35 Rails workloads"). Check every
-column, row, link and sentence: would the reader miss it? If not, drop it. Bodies don't mention or link Lowrail.
+Upstream text contains only what helps people there decide (T). It never mentions Lowrail, our queue, held branches, our own reviews and reviewers, internal IDs, census numbers, orbs or process. Describe a setup in neutral words ("35 Rails workloads"). Drop every column, row, link and sentence the reader wouldn't miss.
 
 ## Pull requests
 
-* **Thomas can explain it first** (2026-11-03): before a ruby/ruby PR or any issue opens, Thomas can say in two or
-  three sentences of his own what is wrong, what changes and why it is safe; he gets a short explanation with a
-  minimal example. The agentic work comes after that. Open PRs and issues he can't stand behind close with one
-  neutral line.
-* **One concern per PR**; on ruby/ruby one PR per finding, touching the VM, YJIT or ZJIT, never two (tekknolagi).
-* **Cross-link interlocking changes in the body**, one sentence with owner/repo, updated as the other side moves, never
-  as a comment. Every cross-repo reference carries owner/repo; link branches instead of naming them.
-* **ZJIT evidence in the tools' own format** (k0kubun, 2026-11-04): raw `run_benchmarks.rb` output and a stats diff in
-  diff format without in-noise diffs, not percentage tables.
-* **Restore and compatibility PRs name their callers** (2026-11-04) with line permalinks.
-* **Cite only relevant, current projects, most important first** (Thomas, 2026-11-27). Every gem, app or repo a
-  PR, issue or comment names is checked first: stars, downloads (rubygems.org) and the last push or release. Drop
-  archived, abandoned or niche projects, and gem versions a current release has superseded; permalinks follow
-  [Line permalinks for callers](#line-permalinks-for-callers-thomas-2026-11-04). Order the remaining ones by reach,
-  the most used first, and name a few strong ones rather than a long list.
-* **Maintainers can edit our branches** (2026-11-06): "Allow edits by maintainers" on (`script/pr-queue open` sets
-  it); our forks hold no Actions secrets.
-* **Follow-up commits and inline replies after review** (Thomas, 2026-12-20): once a PR is open and has received a
-  maintainer review, push review fixes as new follow-up commits (fast-forward, no force-push) so reviewers can inspect
-  "Changes since your last review" directly; maintainers can squash on merge. Only force-push when rebasing to resolve
-  conflicts or when a maintainer explicitly asks to squash. Reply directly on each inline review comment thread (1–2
-  short lines citing the follow-up commit SHA), plus a brief top-level comment only if the review summary asks its own
-  question.
-* **A clear PR before a ticket** (Thomas, 2026-11-27): a fix PR whose body carries the repro, actual and expected
-  output and the versions tested replaces a separate issue or Redmine ticket, which only adds mail. Prefer it when the
-  expected behaviour is settled by docs, tests or an earlier ticket, and the fix is small, one concern and verified.
-  Draft a ticket (for Thomas) instead when the right behaviour is a question for the maintainers, the change is a
-  language or API behaviour change (ruby/ruby wants those discussed on Redmine), the fix is large or reaches into the
-  design, or there is no fix yet. A crash goes either way by the same test; anything that could be a security issue
-  follows the project's security policy, never a public PR or ticket. No fixed size limit: record which path each
-  item took and how maintainers answered in the item, and adjust this rule from that.
-* **Fix the shared helper, write code like a person would** (Thomas, 2026-11-27, after ruby/uri#276): when the
-  avoidable work sits in a helper that several callers share, improve the helper so every caller gains, instead of
-  special-casing one public method or copying the helper's checks into it. The result should read like code the
-  maintainers would have written themselves: no duplicated logic, no one-caller fast paths, names and structure
-  that keep it reusable. Measure each caller that changes.
-* **Few, clean commits; the reasoning goes in their messages** (2026-11-06).
-* **Code shape maintainers changed before merging** (merged-PR audit, 2026-11-27): guard a nil once before a loop
-  instead of `&.` per iteration; name a compound guard as private predicates, with one why-line where a reader would
-  otherwise delete the condition (the comment rule below still applies); no conditional modifier inside a literal or
-  argument list, hoist the value to a local; between frameworks use a load hook in the framework that depends on the
-  other, not `rescue LoadError` or `defined?`, and document hook and behaviour; in Rails write `to_s` on Symbols. In
-  gems follow the maintainer's taste (allocation tests, CHANGELOG with credit) seen in earlier merges.
-* **Do less work, don't inline helpers** (Thomas, 2026-11-27, after rails#60016): no performance PR that only
-  inlines small helper methods at their call sites to save method calls; that moves logic into the wrong layer and
-  makes the code worse for a gain JITs mostly remove. Doing it in one place makes no sense, and doing it everywhere
-  is worse: method-call overhead is the JIT compilers' job, so such a finding goes to ZJIT. Rails PRs reduce the
-  work itself (fewer walks, fewer allocations), judged on ZJIT first, then YJIT, not only on interpreter
-  instruction counts.
-* **Tests check behaviour, never implementation** (2026-11-06): no allocation, instruction or call counts or other
-  internal-state asserts in upstream suites. Perf is shown by a benchmark beside the suite, numbers in the body or a
-  linked record, the why in the commit message. Add a test only where a plausible regression would break behaviour.
+* **Thomas can explain it first (T).** Before a ruby/ruby PR or any issue opens, he can say in two or three sentences what is wrong, what changes and why it is safe. Give him a short explanation with a minimal example. Building, measuring and reviewing come after that.
+* **A clear PR before a ticket (T).** A PR whose body has the repro, actual and expected output and the versions tested replaces an issue when the expected behaviour is settled by docs, tests or an earlier ticket, and the fix is small and verified. Draft a ticket for Thomas when the right behaviour is the maintainers' question, a language or API behaviour changes (ruby/ruby wants those on Redmine), the fix is large or reaches into the design, or there is none. A crash is decided the same way. A possible security problem follows the project's security policy, never a public post.
+* **One concern per PR.** On ruby/ruby one PR per finding, touching the VM, YJIT or ZJIT, never two.
+* **Fix the shared helper and write code like a person would (T).** Improve the helper so that every caller gains, instead of special-casing one public method or copying the helper's checks. No duplicated logic and no fast path for one caller. Measure each caller that changes.
+* **Do less work, don't inline helpers (T).** A Rails performance PR reduces the work itself, such as walks or allocations, and is judged on ZJIT first, then YJIT. Method-call overhead alone is the JIT's job and goes to ZJIT.
+* **Code shape maintainers prefer:** guard a nil once before a loop instead of `&.` in it; name a compound guard as a private predicate; hoist a condition out of a literal or argument list into a local; between frameworks, a documented load hook in the one that depends on the other, instead of `rescue LoadError` or `defined?`; `to_s` on Symbols in Rails. In gems, follow earlier merges.
+* **Guards in the target repository's idiom (T).** A guard stays for a real caller, a documented case, or a correctness or safety property, never for "exactly like before for any object". The body names an accepted difference outside the contract in one sentence. A review lists each surviving guard with its reason.
+* **Tests check behaviour, one thing each (T):** no allocation, instruction or call counts and no internal state. Assert the invariants the change relies on. Add one only where a plausible regression would break behaviour.
+* **Few, clean commits;** the reasoning goes in their messages.
+* **After a maintainer review, push fast-forward follow-up commits (T)** and reply on each inline comment in one or two lines with the commit SHA. Add a top-level comment only if the review summary asks its own question. Force-push only to resolve conflicts or when a maintainer asks for a squash. Answer a review with the change or one named blocker, not a menu.
+* **Cite only relevant, current projects, the most used first (T).** Check stars, downloads and the last push or release before naming one. Drop archived, abandoned and niche projects and superseded versions. Restore and compatibility PRs name their callers.
+* **Cross-link interlocking changes in the body**, one sentence, updated as the other side moves, never as a comment. Every cross-repo reference carries owner/repo; link branches.
 * **Unreleased upstream evidence** may be cited when the body says it is unreleased.
 
 ### Playbook from the PR retrospective (2026-11-04)
 
 Evidence per rule: [pr-retrospective](upstream/pr-retrospective.md).
 
-* **Thomas owns the ruby/ruby review conversation:** no LLM attribution, only work he can explain in every detail. He
-  writes every reply himself ([What needs Thomas](#what-needs-thomas)). Body updates need his OK, with an explanation
-  he can retell.
-* **Ask on the tracker before ZJIT design changes** (profiling, speculation, invalidation, recompile policy, new
-  per-ISEQ state, new HIR instructions, or more than about 150 lines): a Shopify/ruby issue with one concrete ask and
-  the data first, the PR once the team says go.
-* **Gems:** check maintainer activity and the repo's idioms before building.
-* **ZJIT perf PRs need a run_benchmarks.rb effect outside A/A** unless the team asked or it removes a permanent exit.
-  Report `zjit_alloc_bytes` for new per-ISEQ or per-profile state.
-* **Evidence:** one base / A/A / head comparison, only stats that move, under about 120 words of prose. **Show the
-  mechanism** (HIR or the changed path) on the real call shape and the smallest common input.
-* **No follow-ups to a fix a maintainer called narrow, nothing in code a maintainer is reworking.** Exception
-  (Thomas, 2026-11-30): a fix that solves the same problem better and completely than an open PR may open as an
-  alternative. It counts as better when it covers that PR's cases plus more, or is simpler, and has no regression the
-  other lacks. Its body links the other PR first and says in one or two plain sentences what it does differently and
-  why. A partial fix, or one that only moves the problem, does not qualify.
-* **Answer review with the change or one named blocker**, not a menu.
-* **Tests test one thing**, plus asserts on the invariants the change relies on.
-* **Rails:** small, obvious, numbers from real apps; drop or simplify L2 candidates and any needing more than two
-  exactness rounds.
+* **ruby/ruby gets no LLM attribution** and only work Thomas can explain in every detail (T).
+* **Ask on the tracker before a ZJIT design change (T)** (profiling, speculation, invalidation, recompile policy, new per-ISEQ state, new HIR instructions, or more than about 150 lines): a Shopify/ruby issue with the data and one concrete ask, then the PR once the team says go.
+* **A ZJIT performance PR needs a `run_benchmarks.rb` effect outside A/A**, unless the team asked for it or it removes a permanent exit. Show one base, A/A and head comparison as raw tool output, a stats diff with only the lines that move beyond the A/A, the mechanism (HIR or the changed path) on the real call shape and the smallest common input, and `zjit_alloc_bytes` for new per-ISEQ or per-profile state, in under about 120 words of prose.
+* **Gems:** check maintainer activity and the repository's idioms before building.
+* **No follow-up to a fix a maintainer called narrow, and nothing in code a maintainer is reworking.** Exception (T): a complete fix of the problem an open PR addresses may open as an alternative when it covers that PR's cases and more, or is simpler, and has no regression the other lacks. A partial fix doesn't qualify. Its body links that PR first and says in one or two sentences what differs and why.
 
 ### PR descriptions (Thomas, 2026-11-03 to 11-05)
 
-A maintainer gets the point in seconds without our notes; if it reads like a report, it is too long.
+A maintainer gets the point in seconds without our notes. If it reads like a report, it is too long.
 
-* **Shape:** the title says what changes; two or three short paragraphs, usually 50–120 words: (1) what breaks or is
-  wasted, where and why, with one concrete example; (2) what the change does and why it is safe for released versions
-  and existing callers, plus the one boundary a reviewer would ask about only if users can hit it; (3) for
-  compatibility and restore PRs only, who is affected, with line permalinks.
-* **Numbers:** a perf PR gets one small before/after table whose heading says what was measured; instructions are
-  never called time; A/A, methodology, ruby-bench placement and other Rubies stay in the record; a correctness PR has
-  no numbers. Cells stay short; explanations go in the prose (2026-11-15).
-* **Leave out:** run and suite counts, commands, SHAs and pins, Rubies or databases tried, review history, rejected
-  variants, differential sizes, private or `:nodoc:` override boundaries, "this is not a speed claim". Answer such
-  questions in a reply.
-* **Language:** full sentences, plain words; no internal labels, arrows, shorthand, stacked qualifiers, headings,
-  checklists or bold.
-* **Fixed parts:** a stacked PR starts "Stacked on #N, which should merge first; only the last commit (`sha`) is new
-  here." No footer and no Lowrail link (2026-11-15); link the record in a reply if asked. How we found it is one
-  clause ("While profiling a few Rails apps, …"). Redmine tickets are links ([Bug #N](https://bugs.ruby-lang.org/issues/N),
-  2026-11-16). No AI disclaimer unless it matters. Cite an earlier PR of ours by reference and what it tried, not
-  "My #N" (2026-11-15).
-* **Review:** the reviewer checks every sentence against the record and reads it as an outsider. Fix by cutting. A body that
-  needs more than about 150 words to be honest means the change should be split or simplified.
-* **Examples:** ankane/blind_index#62, activerecord-hackery/ransack#1795 and rails/rails #59661–#59677 as of 11-05.
+* **Shape:** the title says what changes. Two or three short paragraphs, usually 50 to 120 words in total: what breaks or is wasted, where and why, with one concrete example; what the change does, why it is safe for released versions and existing callers, and the one boundary a reviewer would ask about if users can hit it; for restore and compatibility PRs, who is affected. More than about 150 words means the change should be split or simplified.
+* **Numbers:** a performance PR gets one small before/after table whose heading says what was measured. Instructions are never called time. A correctness PR has no numbers, unless it also closes a performance regression. Then the body names the older release and shows the gain in the project's format when its A/A is clean, otherwise in one Callgrind line with its A/A; wall time only with its full spread and A/A.
+* **Leave out**, unless a rule here asks for it: run and suite counts, commands, SHAs, pins, versions tried, A/A, methodology, ruby-bench placement, differential sizes, review history, rejected variants, boundaries only a private override can hit, footers, an AI disclaimer unless it matters or the project asks for it, and "this is not a speed claim". Answer such questions in a reply.
+* **Language:** full sentences and plain words. No internal labels, arrows, shorthand, stacked qualifiers, headings, checklists or bold.
+* **Fixed parts:** a stacked PR starts "Stacked on #N, which should merge first; only the last commit (`sha`) is new here." Redmine tickets are links ([Bug #N](https://bugs.ruby-lang.org/issues/N)). How we found it is one clause. Cite an earlier PR of ours by reference and what it tried.
+* **Review:** the reviewer checks every sentence against the record and reads it as an outsider. Fix by cutting.
+* **Examples:** ankane/blind_index#62, activerecord-hackery/ransack#1795.
 
-### No unnecessary code comments in upstream PRs (Thomas, 2026-11-10; sharpened 2026-12-21)
+### No unnecessary code comments in upstream PRs (Thomas, 2026-11-10)
 
-Superfluous comments read as AI slop (byroot on #59555). **Default to zero new code comments** in upstream PRs, tests
-and benchmark files; a code comment is a rare exception:
+**Default to zero new code comments (T)** in upstream code, tests and benchmarks.
 
-* **A comment stays only when a reader would otherwise undo or misread the code**, and only where that file's
-  maintainer would keep one (2026-11-18): one short line, why not what, in the file's style, keeping the surrounding
-  comment density.
-* **No comments that** restate the code, narrate the change, mention the PR, benchmark or measurement, or explain what
-  was removed; cost, internals and equivalence go in the commit message, body or record.
-* **No comment above a public or documented method** unless meant as API docs; internal helpers get `# :nodoc:` on the
-  `def` line, unless the enclosing class or module already is `:nodoc:`.
-* A reviewer's "comment so nobody deletes this" doesn't override this: prefer a behaviour test; for a perf-only line
-  the commit message carries the reason.
-* **Don't drag unchanged blocks or existing comments into the diff** (2026-12-21): structure edits (early `return`,
-  guard clauses, inline `var = if ...`) so unchanged lines and pre-existing comments are not re-indented as `+` lines.
-* **Every review pass checks `git diff base..HEAD` for every `+` comment line** (including re-indented ones); a
-  superfluous comment or avoidable re-indentation is `changes`, not a nit. Check before a queued branch opens.
+* A comment stays only when a reader would otherwise undo or misread the code and that file's maintainer would keep one: one short line, why not what, in the file's style and comment density. A reviewer's "comment so nobody deletes this" is no exception; prefer a behaviour test or the commit message.
+* Never restate the code, narrate the change, or mention the PR, a measurement or what was removed.
+* No comment above a public or documented method unless it is API documentation. Internal helpers get `# :nodoc:` on the `def` line unless the enclosing class or module already has it.
+* Structure the edit so that unchanged lines and existing comments don't appear as `+` lines.
+* Every review reads each `+` comment line in `git diff base..HEAD`. A superfluous comment or avoidable re-indentation is a must-fix.
 
 ### Line permalinks for callers (Thomas, 2026-11-04)
 
-Every caller cited in a body, issue or ledger record links to the exact line at a **commit SHA**, never `blob/main`.
-For a gem, the commit behind its **latest released version's** tag, version named in the link text (no tag: the
-release's "Bump to x.y.z" commit or its rubygems.org source); for an app without releases, the default branch's current SHA,
-branch named. Also check a gem's default branch: if it already fixed the call, say "fixed on main, unreleased". Quote the line exactly (or mark
-it shortened), and before posting fetch each file at that SHA and confirm the line.
+Link every cited caller to the exact line at a commit SHA: for a gem, the commit of its latest release (without a tag, the version-bump commit or the rubygems.org source), with the version in the link text; for an app without releases, the default branch's current SHA, with the branch named. Check the gem's default branch too: if it already fixed the call, say "fixed on main, unreleased". Quote the line exactly or mark it shortened. Before posting, open each link and confirm the line.
 
 ## When Rails restores a private API, and other open calls (decided 2026-11-04 at Thomas's request)
 
-* **No deprecation shims for internal API** (matthewd, 2026-11-06; this wins over the restore rule, Thomas,
-  2026-11-25): private or `:nodoc:` breakage is fixed in the gem or app that relies on it; Rails gets a fix only when
-  Rails itself is wrong.
-* **Restores:** public API removed without deprecation is restored, deprecated if the new name is better. Private API
-  only when (1) the removal is unreleased, (2) several real callers break (released gems or apps, with permalinks), or
-  one large one breaks silently or wrongly, and (3) the restore is small and keeps the change's purpose. The PR says
-  the API is private and names the callers. Otherwise record-only, or a fix in the gem or app when small and its
-  maintainers are active.
+* **No deprecation shims for internal API:** private or `:nodoc:` breakage is fixed in the gem or app that relies on it; Rails gets a fix only when Rails itself is wrong. This wins over the next rule (T).
+* **Public API removed without deprecation is restored**, deprecated if the new name is better. Private API only when the removal is unreleased, several real callers break (or one large one breaks silently or wrongly), and the restore is small and keeps the change's purpose. The PR says the API is private and names the callers. Otherwise only record it.
 * **rspec-rails release:** no issue for now; ask once a Rails 8.2 beta is out.
 
 ## Submission queue (2026-11-03)
 
-Every candidate gets one file in [bench/upstream/pr-queue/items](../bench/upstream/pr-queue/items) once its branch and
-body exist ([format](../bench/upstream/pr-queue/README.md)): title, body exactly as posted, impact, rank by effect and breadth, and every
-pass with the head it reviewed. It opens when its repo has room, strongest first, through `script/pr-queue open`,
-which refuses unless the gates pass on the current head. A candidate made moot upstream becomes `superseded` or
-`closed` with a note.
+Every candidate gets one file in [items](../bench/upstream/pr-queue/items) once its branch and body exist: title, exact body, impact, rank by effect and breadth, and every pass with its head ([format and commands](../bench/upstream/pr-queue/README.md)). It opens only through `script/pr-queue open ID`, strongest first. A refusal is fixed, never worked around. A candidate made moot upstream becomes `superseded` or `closed` with a note.
 
-* **Ownership check** (2026-11-25): items record `introduced_by` and `tracker` where they exist and run
-  `script/ownership ID`; `open` refuses without a check from the last 3 days.
-* **rails/rails: at most 15 open, drafts included; opens ready** (Thomas, 2026-11-27; rafaelfranca turned on draft
-  counting and asked not to open PRs that aren't ready, since drafts notify him). A Rails PR opens only when every
-  pass approves the exact head and there is room under 15, ready for review (`script/pr-queue open ID`, no
-  `--draft`). The waiting line stays in the queue, never as GitHub drafts. Keep each PR small. Open PRs fixing older,
-  released bugs aren't closed to free a slot (2026-11-25).
-* **Other repositories open as drafts, and only Thomas marks them ready** (2026-11-05 night). Agents may open reviewed
-  items as drafts, every pass on the exact head.
-* **Shopify/rubydex opens ready** (Thomas, 2026-11-30): once the reviewer and Thomas approve the exact head and body, the
-  agent opens it without `--draft`, or marks an existing draft ready with `script/pr-queue ready ID`.
-* **Several PRs may be open in parallel** (Thomas, 2026-12-29): no cap and no waiting for a maintainer's response
-  before the next PR, in any repository. Only rails/rails keeps a limit, because GitHub enforces it.
-* **ruby/ruby: none open unless Thomas names the item** (2026-11-04). A named item opens once built and reviewed,
-  after "Thomas can explain it first". Named and unopened: ZJIT lead 3 (ZL3; 2026-11-14; held). Not covered:
-  ruby/ruby-bench.
-* **Read the repository's rules and run its CI commands before opening** (Thomas, 2026-12-29): record in the item's
-  `contributing:` what CONTRIBUTING and the PR template ask for (tests, CHANGELOG, commit format, CLA), and follow it.
-  Take the test and lint commands from the repository's CI workflow, run them on the exact head, locally or in our
-  fork, and record the commands or the green run's URL in `ci:`, with the jobs we couldn't run. The test file we changed is not enough: ruby#21295 passed its own test and turned 31
-  checks red in ruby/spec. `script/pr-queue open` refuses an item without both.
-* **Stacked PRs open right away** (2026-11-05) with the stacked sentence; #N's body links back. Once #N merges, rebase
-  the stacked PR to its own change. (GitHub's native stacking needs both branches in the base repo.)
-* **Keep open PRs mergeable:** resolve conflicts promptly, keep CI green where the failure is ours (show unrelated
-  failures fail on base when asked). Force-push only as [Follow-up commits](#pull-requests) allows. When
-  only CHANGELOG files conflict, the coordinator may run `script/pr-queue rebase ID --push` unasked (Thomas, 2026-11-18).
-* **Guards in the target repository's idiom** (Thomas, 2026-11-18): a guard protects the documented contract and real
-  callers, as that file's maintainer would write it; a guard stays only for a real caller, a documented case, or a
-  correctness or safety property, never for "exactly like before for any object". An accepted difference outside the
-  contract gets one sentence in the body; a review lists each surviving guard and its reason
-  ([sweep](upstream/guard-simplification-2026-11-18.md)).
+* **PRs open ready for review (T)**, not as drafts.
+* **Several PRs may be open in parallel (T):** no cap, and no waiting for a maintainer's response before opening another independent PR. Only rails/rails has a limit, 15 including drafts, because GitHub enforces it. Keep Rails PRs small, and don't close a fix for a released bug to free a slot.
+* **ruby/ruby PRs open only for items Thomas names (T).** ruby/ruby-bench isn't covered.
+* **Read the repository's rules and run its CI commands before opening (T).** Record in `contributing:` what CONTRIBUTING and the PR template ask for (tests, CHANGELOG, commit format, CLA), and follow it. Take the test and lint commands from the repository's CI workflow, run them on the exact head, locally or in our fork, and record the commands or the green run's URL in `ci:`, with the jobs we couldn't run. The test file we changed is not enough: ruby#21295 passed its own test and turned 31 checks red.
+* **Check ownership** with `script/ownership ID` within three days before opening, and read the hits. Record `introduced_by` and `tracker` where they exist.
+* **Stacked PRs open right away**, and the lower one links back. Once the lower one merges, rebase the upper one to its own change.
+* **Keep open PRs mergeable:** resolve conflicts promptly and fix CI failures that are ours. When asked, show that an unrelated failure also fails on base. Our forks hold no Actions secrets, because maintainers can edit our branches.
 
 ## Evidence and measurement
 
-* **Ruby pin 4.1.0** (Thomas, 2026-12-25; 4.0.10 from 2026-11-27, 4.0.9 from 2026-11-03) for census, Rails PR
-  evidence and new bets, or pinned Ruby master where that fits better. Every tool's 4.1.0 is the source build with
-  YJIT and ZJIT (`script/install-ruby`). New measurements start on 4.1.0 with their own A/A. Comparisons already
-  running stay on 4.0.10, as do apps that don't install on 4.1.0 ([census](upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010))
-  and the weekly boot check. Never compare across pins; every A/A and main-versus-branch pair runs on one pin. Open
-  bodies with older numbers stay; they name their Ruby.
-* **Ruby master is measured pinned, SHA recorded**, not previews: boot, interpreter, YJIT and ZJIT allocations with
-  A/A on the ZJIT pass's build. It stays the frontier, and ZJIT micros of candidates stay on it
-  ([measurement-matrix](upstream/measurement-matrix.md)).
-* **Every census adds a ZJIT stats pass on master** with `--zjit-exec-mem-size=512 --zjit-mem-size=1024`;
-  `compile_error_out_of_memory` must be 0 in every run before a counter is reported.
-* **Every new ZJIT lead is written down** (2026-11-03) in the [lead queue](upstream/zjit-iseq-leads.md#queue-which-leads-are-free-2026-11-03),
-  wherever found: fallback reason or exit, repro or app and site, counts per op and on ruby-bench where known, free or
-  taken; unmeasured ones marked so. Nothing is posted for it. A lead goes upstream as a PR once built. Only correctness
-  bugs (crash, wrong result, interpreter/JIT divergence) become issues, with a minimal repro, even when we also fix
-  them; performance leads never.
-* **A regression is a claim until its cause is read** (Thomas, 2026-12-29): before a finding is called an upstream
-  regression, read the PR that caused it with its description, inline review comments and linked issues, and look for a
-  sentence or test that intends the change. Without a PR, read the commit. Quote what you found in the item, or say
-  what you read without finding a stated intent. A reviewer then checks the finding
-  itself, before a fix is built. An `active_support` load change looked like a regression and was intended (WSR1).
-* **Raw data is committed or archived before a worker reports done** (2026-11-25), with its paths in the item's
-  `evidence:`; `script/pr-queue status` flags a reviewed or later item whose body has numbers and no such path.
-* **Where claims come from:** Callgrind instruction counts with fixed heap and A/A are primary ([bench.md](bench.md));
-  body numbers come from `script/upstream-bench` ([body-numbers](upstream/body-numbers.md)). App pages find sites but
-  can't price them (A/A up to ±7%). ZJIT speed claims come from ruby-bench with A/A.
-* **Every candidate also reports its micro on master × ZJIT** (Rails, Ruby and gems; pinned build, `--wall` with
-  A/A), or says its path doesn't run on 4.1 (Thomas, 2026-11-27: ZJIT is tested and weighed wherever it can be;
-  census rounds, field tests and reviews include a ZJIT pass too). In the record; in the body as one sentence when
-  the ZJIT result adds something, such as a win that holds or differs under ZJIT. A ZJIT or YJIT wall-time loss blocks it only when `script/upstream-bench --wall` (≥ 30 rounds) claims
-  it: an A/A interval containing 0 and a change interval excluding 0. A loss inside that cohort's intervals is noise, not
-  an unexplained cost; a claimed loss blocks until explained or accepted (2026-11-27, wall_noise study). Rails changes made only for ZJIT need a
-  win of their own on the pin.
-* **`--wall` stays GC off; allocations are claimed as objects** (2026-11-27,
-  [gc_jit_windows](../bench/upstream/gc_jit_windows/README.md)): an allocation-reducing change claims its objects
-  per call. A GC figure (Δobjects × a named heap's average GC time per object) is illustrative and stays in the
-  record, never time in a body. Wall time with GC is claimed only from a GC-on cohort whose A/A passes and whose
-  interval excludes 0 (on E2's micro such a cohort resolved about 3–4%). Timed windows read no files and create no
-  finalizable objects: GC-time finalization can make JIT code exit and lead to YJIT
-  interpreter-entry compilation once the entry threshold is reached.
-* **Does it matter, before building** (Thomas, 2026-12-01, after PM3 and PCC1: large per-call wins, whole requests in
-  noise): an
-  item states, before any code, its saving per call (µs or Ir) and its estimated share of a realistic request in a
-  census app with database, views and rendering, from an existing profile or a time-division estimate. A small share
-  parks the item until something changes (Method R); the coordinator decides. A body's whole-request number says what
-  the measured action does (for example "a minimal JSON action, no database").
+* **Does it matter, before building (T).** Before any code, state the saving per call (µs or instructions) and its estimated share of a realistic census-app request with database, views and rendering, from an existing profile or a time-division estimate. A small share parks the item until something changes; the coordinator decides. A whole-request number in a body says what the measured action does.
+* **A regression is a claim until its cause is read (T).** Before calling a finding an upstream regression, read the PR that caused it with its description, inline review comments and linked issues, and look for a sentence or test that intends the change. Without a PR, read the commit. Quote what you found in the item, or say what you read without finding a stated intent. A reviewer checks the finding itself before a fix is built.
+* **Ruby 4.1.0 (T)**, the source build with YJIT and ZJIT from `script/install-ruby`, for census, evidence and new bets; pinned Ruby master with its SHA where that fits better. On master, measure boot and the interpreter, YJIT and ZJIT allocations with A/A on the stats build. Comparisons already running on 4.0.10, the weekly boot check and the apps that don't install on 4.1.0 stay on 4.0.10 ([list](upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)). Every A/A and before/after pair runs on one Ruby. Never compare across pins. Open bodies with older numbers stay; they name their Ruby.
+* **Where claims come from:** Callgrind instruction counts with a fixed heap and an A/A are primary ([bench.md](bench.md)). Body numbers come from `script/upstream-bench` ([body-numbers](upstream/body-numbers.md)). App pages find sites but can't price them. ZJIT speed claims come from ruby-bench with an A/A.
+* **Always test ZJIT (T).** Every candidate reports its micro on master with ZJIT (`--wall`, with A/A), or says that its path doesn't run on 4.1. Census rounds, field tests and reviews include a ZJIT pass too. The body mentions ZJIT only when it adds something. A Rails change made only for ZJIT needs a win of its own on the Ruby pin. A JIT wall-time loss blocks the change when `script/upstream-bench --wall` with at least 30 rounds claims it: A/A interval containing 0, change interval excluding 0. It blocks until explained or accepted.
+* **Census rounds add a ZJIT stats pass on master** with `--zjit-exec-mem-size=512 --zjit-mem-size=1024`. No counter is reported unless `compile_error_out_of_memory` is 0 in every run.
+* **Allocations are claimed as objects per call.** `--wall` runs with GC off. A GC time stays in the record; wall time with GC needs its own GC-on cohort with a passing A/A and a change interval excluding 0 ([why](../bench/upstream/gc_jit_windows/README.md)). Timed windows read no files and create no finalizable objects.
+* **Write down every ZJIT lead** in the [lead queue](upstream/zjit-iseq-leads.md#queue-which-leads-are-free-2026-11-03) with fallback or exit reason, repro or app and site, counts per operation and on ruby-bench where known, and whether it is free or taken; mark unmeasured ones. Don't post a lead. Performance leads go upstream only as a built PR. A crash, wrong result or interpreter/JIT divergence without a fix becomes an issue with a minimal repro, after Thomas's OK.
+* **Raw data is committed or archived before a worker reports done** ([how](data.md)), with its paths in the item's `evidence:`.
 
 ### Benchmark tables in the project's own format (Thomas, 2026-11-14)
 
-Bodies lead with the project's own benchmark and tool. ruby/ruby: a `benchmark/*.yml` (existing or new and small)
-through `make benchmark ITEM=… COMPARE_RUBY=… OPTS="--repeat-count 10"`, with both version lines and
-benchmark-driver's table, and the older release in one sentence when it shows a regression closing. Rails and gems: a
-short benchmark-ips (or benchmark-driver) script with its before/after output. One pinned core, best of N; the record
-keeps raw output and an A/A. Callgrind finds and attributes; in a body it is one supporting line or a small table only
-when it shows what wall time can't (objects, a JIT-only path). Wall time is measured on orbs.
-Timing that goes into a body or a record runs on an a1.xxlarge orb (Thomas, 2026-11-27): on a1.large
-BT1's `make benchmark` A/A varied too much to show a result, on a1.xxlarge it stayed 1.00x–1.06x. Hand the
-measurement to such an orb when the working orb is smaller. A serial wall cohort on a1.large (pinned core, nothing
-else on the orb, A/A and JIT-flat passing) counts for records and triage at effects of 3% or more; it matched xxlarge
-within about 1 pp (bench/upstream/timing_a1_large). Bodies, effects under 3%, benchmark-ips and `make benchmark` stay
-on a1.xxlarge. Timing records name the CPU model from `lscpu`.
+Bodies lead with the project's own benchmark tool (T): for ruby/ruby a small `benchmark/*.yml` through `make benchmark ITEM=… COMPARE_RUBY=… OPTS="--repeat-count 10"`, with both version lines and benchmark-driver's table; for Rails and gems a short benchmark-ips or benchmark-driver script with its output. Use one pinned core and the best of N, and keep the raw output and an A/A in the record. Callgrind is at most one supporting line or small table, for what wall time can't show.
+
+Timing for a body, benchmark-ips, `make benchmark` and effects under 3% run on an a1.xxlarge orb (T). A serial wall cohort on a1.large (pinned core, nothing else running, A/A and JIT-flat passing) counts for records and triage at 3% or more. Timing records name the CPU model.
 
 ### Realistic sizes upstream (Thomas, 2026-11-14)
 
-Bodies and comments cite only sizes an app plausibly has: a few to about 20 params, tens to about 100 columns,
-ordinary values. The size sweep stays in the record; the body may say in one clause that larger inputs were checked,
-with no unrealistic row or number.
+Bodies and comments cite only sizes an app plausibly has: up to about 20 params, tens to about 100 columns, ordinary values. The size sweep stays in the record.
 
 ### Learnings from byroot's follow-ups (2026-11-10)
 
-From the revert of #59584 and the simplification of #59640 (story in the archive):
-
-* **Size sweep** for work proportional to input length (scans, escaping, parsing, encoding, copying): small, typical,
-  and one input past the last-level cache (≥ 1 MB), each with the match absent, early and late. The worst row is
-  reported, and a change adding passes over the input shows the large row; in the body only within realistic sizes.
-* **Lifetime and reach in `impact`:** does the path still run on Ruby master and Rails main? If not, open only with a
-  large measured win on current releases.
-* **Every perf review prompt asks for the input that makes the change slowest**, and to measure it.
-* **Before patching a failing piece, ask whether it can go**; when we keep the conservative fix, name the smaller
-  option in the body.
+* **Sweep sizes** for work proportional to input length: small, typical, and one input larger than the last-level cache (at least 1 MB), each with the match absent, early and late. Record the worst row, and the large row for a change that adds a pass over the input.
+* **Ask every performance reviewer for the input that makes the change slowest**, and to measure it.
+* **Check in `impact` that the path still runs** on Ruby master and Rails main. If not, open only with a large measured win on current releases.
+* **Before patching a failing piece, ask whether it can go.** When we keep the conservative fix, the body names the smaller option.
 
 ## Review gates
 
 ### Required passes
 
-Thomas, 2026-12-21; merges the review and model rules of 2026-11-17 to 2026-12-21, which the archive lists.
+These are Thomas's rules (T).
 
-* **One review on the other model, in its own thread, then Thomas.** Leads run on Opus 5.5
-  (`anthropic/claude-opus-5-5`) or Astra (`openai/gpt-6.3-astra`). An Astra-led thread starts exactly one Opus review
-  thread with create_thread; an Opus-led thread starts one Astra review thread. Subagents run on the lead's own model,
-  so they can't give that review. Then Thomas reviews by hand: an item is `reviewed`, and `script/pr-queue open` and
-  `ready` work, only when an approving model pass and a `thomas` pass are on the current `head`. The lead waits for
-  the verdict on the exact SHA before pushing or posting, except for the verbatim replacements below. Fix and
-  re-review confirmed findings until no must-fix remains; a head change means another pass. The coordinator reviews
-  only when a thread asks it to, and a force-push still needs Thomas's OK.
-* **Over 200 changed lines, several files or a new mechanism, that review is a thermos review** on the other model
-  (`thermos-opus` or `thermos-astra`): correctness, exactness probe, maintainability, and the body, comments and
-  commit message sentence by sentence.
-* **The brief** names the exact head or commit, the body, the raw-data paths, the change's risk in one or two
-  sentences and the questions, keeps the relevance and currency check of every project the text cites
-  ([Pull requests](#pull-requests)), and asks for a verdict with send_thread_message to the lead within about 45
-  minutes (longer only when the reviewer must build Ruby or Rust). The builder runs the exactness checklist, probe and
-  suites first and hands over their receipts; the reviewer checks them and attacks the risky parts.
-* **Rounds:** one round finds the whole class of a bug. Must-fixes come with exact replacement code or text; a head
-  that differs from the reviewed one only by those replacements, adopted verbatim, keeps the verdict, and the lead
-  records both SHAs. Any other change is a delta round in the same review thread, which stays unarchived until the
-  item opens or the text is posted. Nits never block. Text-only reviews check claims against the kept data and the
-  text rules, nothing else.
-* **Extra passes are the coordinator's call**, recorded in the item's note with the reason: Opus when OpenAI's checks
-  stop a review, for crash and memory-safety fixes and our own safety guards; Fable (`anthropic/claude-fable-5-2`, its
-  own quota) for hard investigations, deep design or exactness questions and special reviews; Sol (`openai/gpt-6.2-sol`
-  at `high`) where it helps. Neon reviews every new PR ([What needs Thomas](#what-needs-thomas)).
-* **Models:** Claude threads run as plain Opus 5.5, not Claude Code external agents, at `high` for reviews, exactness
-  work and hard builds and `medium` for record updates, reruns and small follow-ups. Sonnet 5.5
-  (`anthropic/claude-sonnet-5-5`, trial since 2026-11-27, no decision recorded) runs only mechanical threads:
-  watchers, ledger and inventory updates, scripted reruns and fixed-recipe measurements, CI follow-ups, rebases
-  without logic conflicts; a Sonnet thread whose task stops being mechanical hands it to Opus. What it produces for
-  upstream or a decision also gets an `opus` review, and its report says whether the result needed corrections.
-* **Active Record adapter or schema changes run `script/min-versions` before review** (2026-11-25): their tests on the
-  oldest supported SQLite (and a middle one), PostgreSQL, MySQL and Ruby, base versus head
-  ([usage](upstream/ar-adapter-suite.md#oldest-supported-versions-2026-11-25)).
+* **One review by the other model, then Thomas.** Opus (`anthropic/claude-opus-5-6`) or Astra (`openai/gpt-6.3-astra`) leads, and the other one reviews, as a subagent in the same orb or in its own thread. An approving pass and a `thomas` pass on the exact head make an item `reviewed`. Wait for the verdict on that head before pushing or posting; the coordinator reviews only when a thread asks. Fix confirmed findings and have the new head reviewed until no must-fix remains.
+* **Neon also reviews every new PR** (`google-vertex/gemini-4-neon`) before it opens, never instead of the review above. Reproduce its findings before acting on them, because it overstates. It runs only while Amp is open on one of Thomas's devices; when it can't run, note that in the item and review later.
+* **Over 200 changed lines, several files or a new mechanism,** the review is a thermos review (`thermos-opus` or `thermos-astra`): correctness, exactness probe, maintainability, and every sentence of body, comments and commit message.
+* **The brief** names the exact head, the body, the raw-data paths, the change's main risk and the questions, has every project the text cites checked for relevance and currency, and asks for a verdict. The builder first runs the exactness checklist, the probe and the suites and hands over the results; the reviewer checks them and attacks the risky parts.
+* **One round finds the whole class of a bug.** Must-fixes come with exact replacement code or text. A head that adopts only those replacements word for word keeps the verdict; record both SHAs. Any other change goes back to the same subagent or thread, which stays available until the item opens or the text is posted. Nits never block. Text-only reviews check claims against the data and the text rules, nothing else.
+* **Extra passes are the coordinator's call**, noted in the item with the reason: Opus when OpenAI's checks stop a review, and for crash and memory-safety fixes and our own safety guards; Fable (`anthropic/claude-fable-5-2`) for hard investigations and design questions; Sol (`openai/gpt-6.2-sol`, `high`) where it helps.
+* **Effort:** `high` for reviews, exactness work and hard builds, `medium` for records, reruns and small follow-ups. Sonnet (`anthropic/claude-sonnet-5-5`) runs only mechanical threads, such as watching, scripted reruns and rebases without logic conflicts. A task that stops being mechanical goes to Opus, which also reviews what Sonnet produces for upstream or a decision. Claude threads run as plain Amp threads, not Claude Code external agents.
+* **Active Record adapter or schema changes run `script/min-versions` before review** ([usage](upstream/ar-adapter-suite.md#oldest-supported-versions-2026-11-25)).
 
 ### Exactness checklist
 
-Every orb runs this against its candidate with a differential harness before review and reports which items it checked:
+Before review, the builder runs this against the candidate with a differential harness and reports which items it checked:
 
-1. Singleton methods on arguments and intermediate results, private ones too, `extend`, prepended modules,
-   `method_missing`/`respond_to_missing?`; `instance_of?` doesn't exclude them.
-2. Subclasses of Hash, Array and String with their own `to_a`, `each`, `map`, `merge`, `[]=`, `include?`, `gsub!`;
-   `Arel::Nodes::SqlLiteral` is such a String, with Arel's own `count`.
-   Override the method being replaced, too. For example, a `HashWithIndifferentAccess` subclass can reverse
-   predicate order in `flat_map` while inheriting `each` unchanged.
+1. Singleton methods on arguments and intermediate results, private ones too, `extend`, prepended modules, `method_missing`/`respond_to_missing?`; `instance_of?` doesn't exclude them.
+2. Subclasses of Hash, Array and String with their own `to_a`, `each`, `map`, `merge`, `[]=`, `include?`, `gsub!`, and with the method being replaced; `Arel::Nodes::SqlLiteral` is such a String, with Arel's own `count`.
 3. Implicit conversions (`to_ary`, `to_a`, `to_s`, `to_hash`), public and private, with call counts.
-4. Every call the change adds on a user-supplied object (even `equal?`, `force_encoding`) and every call base made that
-   it skips (e.g. a `gsub!` that raises on a frozen String).
+4. Every call the change adds on a user-supplied object (even `equal?`, `force_encoding`) and every call base made that it skips, such as a `gsub!` that raises on a frozen String.
 5. Results from user code are copied as base did, never adopted as an accumulator.
-6. Mutation during conversion or iteration (live Hash vs snapshot), and fibers suspended there.
+6. Mutation during conversion or iteration (live Hash or snapshot), and fibers suspended there.
 7. Frozen receivers, arguments and results; exception class and message.
-8. Load order and standalone `require`; configuration read before vs after the work, as in base.
+8. Load order and standalone `require`; configuration read before or after the work, as in base.
 
-Accepted without a fix, except for escaping or SQL safety: global redefinition of core methods, overrides of private
-(nodoc) methods, internal Arrays reached through ObjectSpace.
+Accepted without a fix, except for escaping or SQL safety: global redefinition of core methods, overrides of private (nodoc) methods, internal Arrays reached through ObjectSpace.
 
 ### Claims are checked, behaviour changes are probed (Thomas, 2026-11-14)
 
-* **Every factual claim in a body or comment is backed by a command the reviewer ran or a link it opened**, recorded
-  in the pass. An unchecked claim is cut, not softened.
-* **A pass on a behaviour change includes a differential probe of old against new** across input types, subclasses and
-  duck-typed objects included, and checks the documented return contract (`<=>` returns -1, 0, 1 or nil).
+* **Every factual claim in a body or comment is backed by a command the reviewer ran or a link it opened (T)**, recorded in the pass. An unchecked claim is cut, not softened.
+* **A pass on a behaviour change includes a differential probe of old against new (T)** across input types, subclasses and duck-typed objects, and checks the documented return contract.
 
 ### Readability gate (L0–L3)
 
-Thomas, 2026-11-03; part of the detailed review's maintainability rubric. L0: no harder to read; opens if exact and
-measurable. L1: slightly unusual but clear at once; needs a per-call CPU gain outside the A/A. L2: noticeably more
-complex (new helper, lazy arrays, copied internals); needs an effect measurable in an app or on ruby-bench. L3: a
-duplicated method, a Ruby-version branch, index loops, or code needing comments; don't open. ruby/ruby also needs a
-measurable ruby-bench effect or a correctness repro.
+Thomas's gate (T), part of every review.
 
-* **Describe it out loud first** (2026-11-04): before review the author writes the changed code as plain sentences, one
-  per line or branch. If one is awkward, needs "except" or "unless also", or names a variable twice, refactor and
-  measure again; a readable form keeping most of the gain wins. The description goes in the review record and,
-  shortened, in the body.
-* **Cold read:** a reviewer new to the change says in one sentence what each branch does and why each condition is
-  there; if that takes two tries, rewrite before opening.
-* **Shape checklist:** each case its own branch, no reassignment inside a conditional modifier, no ternary beyond one
-  short line, a one-line why on sentinel or identity checks, no new name used once, the diff reads like its
-  surroundings.
-* **Numbers as a signal:** record `flog` and RuboCop `Metrics/*` per touched method before and after; a rise needs a
-  sentence in the review. They never replace the cold read.
+* **L0**, no harder to read: opens if exact and measurable.
+* **L1**, slightly unusual but clear at once: needs a CPU gain per call outside the A/A.
+* **L2**, noticeably more complex (new helper, lazy arrays, copied internals): needs an effect measurable in an app or on ruby-bench. In Rails, simplify or drop L2 changes and any change that needs more than two exactness rounds.
+* **L3**, a duplicated method, a Ruby-version branch, index loops, or code that needs comments: doesn't open.
+
+ruby/ruby also needs a measurable ruby-bench effect or a correctness repro. Two checks decide the level:
+
+* **Describe it out loud:** before review, the author writes the changed code as plain sentences, one per line or branch, for the record and, shortened, for the body. If one is awkward, needs "except" or "unless also", or names a variable twice, refactor and measure again. A readable form that keeps most of the gain wins.
+* **Cold read:** a reviewer new to the change says in one sentence what each branch does and why each condition is there. If that takes two tries, rewrite it. Each case has its own branch, no reassignment in a conditional modifier, no ternary beyond one short line, no new name used once, one why-line on a sentinel or identity check, and the diff reads like its surroundings. Record `flog` and RuboCop `Metrics/*` per touched method before and after; a rise needs a sentence in the review.
 
 ### Correctness fixes: readable first (2026-11-04)
 
-No code golf: as readable and idiomatic as a maintainer would write it. Measure only to rule out a clear slowdown on a
-common path, never to choose between correct shapes; no numbers in the body. The L0–L3 performance bars don't apply;
-the cold read and shape checklist do. Correctness findings along the way get their own PRs.
-* **A fix that also closes a performance regression shows it with numbers** (Thomas, 2026-11-27, BT1): the body says
-  clearly that it is faster again, in the project's own format when a clean A/A allows it, otherwise one Callgrind line
-  with its A/A; the older release in one sentence. Wall-time numbers only with their full spread and A/A.
+Write it as a maintainer would. Measure only to rule out a clear slowdown on a common path, never to choose between correct shapes. The L0 to L3 performance bars don't apply; the cold read with its shape rules does. A correctness bug found along the way gets its own PR.

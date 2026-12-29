@@ -21,7 +21,7 @@ live in the linked docs; numbers come from executed runs, dated.
 
 ## Next
 
-The three bets and Next (a)–(d), as set by Thomas on 2026-11-25 ([DECISIONS, Bets](DECISIONS.md#bets), the source of truth):
+The three bets and Next (a)–(d), as set by Thomas on 2026-11-25 (kept in the [archive](decisions-archive.md#bets-as-of-2026-12-29)):
 
 * **Three bets in parallel:** ZJIT gaps on real apps beyond k0kubun's zjit-headline2; unreleased Rails 8.2 regressions
   (rails-main-census-11); lowrail-profile for any Rails app. The coordinator runs and reviews them.

@@ -7,8 +7,8 @@ One file per prepared PR in `items/<ID>.md`: the metadata, the title and the bod
 ```
 script/pr-queue status          every item by state and rank: fork head, passes on it, diff size, mergeability, base drift, next step
 script/pr-queue next            the highest-ranked reviewed item whose repo has room
-script/pr-queue open ID [--draft]  opens it (rails/rails never as draft), records pr and state
-script/pr-queue ready ID        marks a draft ready for review
+script/pr-queue open ID         opens it ready for review, records pr and state
+script/pr-queue ready ID        marks an existing draft ready (only Thomas, except on Shopify/rubydex)
 script/pr-queue sync            pulls draft/ready/merged/closed from GitHub
 script/pr-queue rebase ID       rebuilds a branch whose only conflicts are CHANGELOG files on the current base
 script/pr-queue rebase ID --push  ... and force-pushes it with a lease on the old head, updating head, built_on, note
@@ -146,11 +146,11 @@ alternative_of:               # ID this competes with; only one of them opens
 impact: one line, the effect a maintainer cares about
 evidence: [bench/upstream/form_helper_stack/body/fb1]  # repo paths with the raw data behind the body's numbers
 rank: 2                       # 1 opens first
-risky: false                  # true: hot path, concurrency, earlier pushback or critical; critical gets Astra's adversarial round (DECISIONS, Required passes)
+risky: false                  # true: hot path, concurrency, earlier pushback or critical; name the risk in the review brief
 guard_review: true            # optional: the change reviews our own safety guards (a record; it gates nothing)
 contributing: "tests required; CHANGELOG entry on top; one commit"  # what CONTRIBUTING and the PR template ask for; `open` requires it
 ci: {head: "ab0a99e41a", ran: ["cd actionview && bundle exec rake test", "bundle exec rubocop"], skipped: []}  # the commands the repo's CI runs, run on head; `open` requires it
-state: draft
+state: ready
 pr: 59667
 note:                         # one line: why it is held, superseded, ...
 passes:                       # oldest first
@@ -169,8 +169,8 @@ Optional, last: what Thomas needs to retell the change. Everything from this hea
 `reviewer` in a pass: the model review on the other model is `opus` or `astra`, or `thermos-opus` or `thermos-astra`
 for a thermos review, which a diff over 200 lines needs ([DECISIONS](../../../docs/DECISIONS.md#required-passes)).
 `fable`, `sol`, `thermos-fable` and `thermos-sol` are extra passes, `claude-code` and `thermos` older names, `skeptic` a
-subagent pass kept as a record (it fills no slot) and `thomas` Thomas's own review. `opus` and `fable` passes record the
-review thread's ID in `orb`.
+same-model pass kept as a record (it fills no slot) and `thomas` Thomas's own review. `opus` and `fable` passes record the
+review thread's or subagent's ID in `orb`.
 `verdict`:
 `approve`, `nits` (no must-fix, optional points listed in `open`) or `changes` (must-fix). Every pass checks each
 added code comment, tests and benchmarks included, against [DECISIONS](../../../docs/DECISIONS.md#no-unnecessary-code-comments-in-upstream-prs-thomas-2026-11-10);
@@ -183,7 +183,7 @@ and stop counting. A body-only change keeps the head, so it needs no new code pa
 whichever pass is listed.
 
 A thermos pass can be waived on one head: `waived: [{reviewer: thermos, head: "…", by: coordinator, reason: …}]`.
-It counts like an approving pass on that head only; claude-code, Sol and Astra can't be waived.
+It counts like an approving pass on that head only.
 
 Items that are already open and ready may have no body.
 
@@ -192,16 +192,16 @@ Migrated passes whose head the old ledger didn't record have `head: unrecorded`;
 ## States
 
 ```
-built -> in-review -> reviewed -> draft -> ready -> merged
-                                                  -> closed
+built -> in-review -> reviewed -> ready -> merged
+                                          -> closed
 any state -> held | superseded
 ```
 
 * **built:** branch pushed, body drafted, no pass yet on this head.
 * **in-review:** passes are being run on this head.
 * **reviewed:** every required pass approves on the current `head` (latest pass per reviewer counts), no
-  must-fix. Required: the detailed review (thermos-sol; thermos-opus, thermos-fable or a recorded claude-code pass also count) and Astra on every item ([DECISIONS](../../../docs/DECISIONS.md#required-passes)), thermos when the diff against the base has
-  more than 200 changed lines. `open` refuses otherwise.
+  must-fix. Required: one model review, a thermos review when the diff against the base has more than 200 changed
+  lines, and Thomas ([DECISIONS](../../../docs/DECISIONS.md#required-passes)). `open` refuses otherwise.
 * **draft**, **ready**, **merged**, **closed:** the PR's state on GitHub; `sync` keeps them current.
 * **held:** not to open now; `note` says why and what unblocks it. **superseded:** replaced by another item or PR.
 

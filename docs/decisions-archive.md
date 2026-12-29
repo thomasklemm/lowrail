@@ -1214,3 +1214,91 @@ closing, follow-up and PR-before-ticket rules replace the ruby/ruby and rubydex 
 >   still apply.
 
 >   items as drafts where the repo has room, every pass on the exact head.
+
+## Condensation of 2026-12-29
+
+Thomas asked on 2026-12-29 to improve and slim the rules. DECISIONS went from about 7,800 to 5,400 words: dates,
+incidents and examples that only explained a rule are gone, and each rule stands in one place. The full text before it
+is in the parent of the commit that added this section (`git show <that commit>^:docs/DECISIONS.md`).
+
+### Rules whose meaning changed
+
+1. **The review may run as a subagent.** The old rule asked for a separate thread because "subagents run on the lead's
+   own model". They can run on any model, as the Astra, Opus and Neon reviews of 2026-12-29 did.
+2. **Opus is 5.6**, was 5.5.
+3. **PRs open ready everywhere.** Before, every repository except rails/rails and Shopify/rubydex opened as a draft and
+   only Thomas marked it ready. Since 2026-12-01 nothing opens without his OK, so the draft step asked him twice; on
+   2026-12-29 no queue item was in state `draft`. The standing approval for drafts went with it. Only Thomas still
+   marks an existing draft ready, except on Shopify/rubydex.
+4. **Regressions in Rails main are fixed in Rails now.** "No new compatibility PRs for Rails main (Rails or gems) until
+   the Rails 8.2 beta" named Rails too, while the bet on unreleased 8.2 regressions fixed them there. The rule now
+   covers only gems and apps, and Thomas can name exceptions. Under the old rule he named WAL150 and TSP1; RGW1 opened with his OK on 2026-12-29.
+5. **A small, verified correctness fix with settled behaviour needs no separate issue.** "Only correctness bugs become issues, even
+   when we also fix them" (2026-11-03) contradicted "A clear PR before a ticket" (Thomas, 2026-11-27); the newer rule
+   wins.
+6. **Sonnet for mechanical threads** is a rule instead of a trial. The trial of 2026-11-27 never got a decision.
+
+### Rules dropped
+
+* **"Asks for a verdict within about 45 minutes"**: the queue neither tracked nor enforced it.
+* **"Record which path each item took and how maintainers answered, and adjust this rule from that"** (PR or ticket):
+  no longer required. RUD1, RUC1 and SHK1 record it.
+* **"Allow edits by maintainers on"**: `script/pr-queue open` sets it.
+* **"Named and unopened: ZJIT lead 3"**: a state, kept in the ZL3 item.
+* **"Past mistakes stay as they are"** and **"the ones already on main stay"** (trailers): history.
+* **The example range rails/rails #59661–#59677** for PR descriptions: two examples stay.
+* **"Its report says whether the result needed corrections"** (Sonnet threads): belonged to the trial.
+
+### Merged duplicates
+
+* "No comments on others' PRs", "Upstream posts need Thomas", "Only Thomas writes on ruby/ruby" and "Only Thomas marks
+  a draft ready" each stood in two to four sections. What needs Thomas has them once; the comment section keeps the
+  way to ask and the form of an approved comment.
+* "Performance across the stack, compatibility as inventory" moved into the section on Lowrail's direction.
+* "No upstream reports for projects with restrictive AI policies" and "Respect AI policies" are one rule.
+* "No data comments on burndown issues" is part of "Comment only when the thread needs it".
+* "Describe it out loud", "Cold read", "Shape checklist" and "Numbers as a signal" are two checks.
+* "Measurement secrets", "Orbs only" and "Orb time" are bullets under Working mode.
+
+### Bets as of 2026-12-29
+
+The section as it stood; each linked doc holds its current state.
+
+> ## Bets
+>
+> Priorities (Thomas, 2026-11-03): Rails and ZJIT first, then gems. Parked: types/MCP, YJIT, ruby/uri, the Campfire
+> lead. Each bet's doc is the source of truth for its state.
+>
+> * **Three big bets in parallel** (Thomas, 2026-11-25): ZJIT gaps on real apps beyond k0kubun's zjit-headline2,
+>   unreleased Rails 8.2 regressions (rails-main-census-11), and lowrail-profile for any Rails app. The coordinator runs
+>   and reviews them.
+> * **Next** (Thomas, 2026-11-25 evening): (a) lowrail-profile on 5–8 unfamiliar open-source apps, costly gem lines
+>   turned into upstream fixes; (b) correctness before Ruby 4.1: weekly differential of the census app suites on Ruby
+>   master (interpreter, YJIT, ZJIT) and on zjit-headline2, minimized and bisected; (c) a list of our open rails/rails
+>   PRs that could close or be bundled, for Thomas; (d) tooling: ownership check before opening, raw-data retention
+>   before archiving a thread, a trailer-refusing pre-push hook in fork checkouts. ZJIT performance asks pause:
+>   zjit-headline2 is ahead of YJIT on every measured app.
+> * **lowrail-profile 0.1** (Thomas, 2026-11-25, all six recommendations of [profile-release-plan](profile-release-plan.md)):
+>   its own gemspec in `gem/` without lowering code, for rubygems.org; floor Ruby 3.3 and Rails 7.2 if M2 holds,
+>   otherwise 4.0 and 8.1; `--record` and `--workloads` experimental (writes behind `--allow-writes`); a dated ledger
+>   snapshot bundled; proof on Campfire, Lobsters, CodeTriage and a floor-version app. M1–M5 run. **No release, not even
+>   rc1,** before an intensive field test on all census apps (or a set Thomas agrees to); the release (M6) needs Thomas.
+> * **lowrail-profile 0.1 has no gate** (coordinator, delegated, 2026-11-25): `compare` exits 0 whatever it lists, 2 on
+>   invalid evidence or multi-process captures, because unchanged heads were flagged too often
+>   ([profile-gate-design](profile-gate-design.md)). A gate with a noise model from several base captures may come in 0.2.
+>
+> | Bet | Goal | Doc |
+> | --- | --- | --- |
+> | Z10 | per-ISEQ ZJIT stats on the apps | [zjit-iseq-leads](upstream/zjit-iseq-leads.md) |
+> | F1, F2 | frontier census (20 apps, Rails main × master); our merged Rails PRs under ZJIT | [measurement-matrix](upstream/measurement-matrix.md) |
+> | C8 | census 8 (CPU, allocations) on 4.0.9 and pinned master | [census](upstream/census.md) |
+> | Z5–Z8, Z12 | objtostring, compile speed, cfunc paths, stats correctness, warmup | [zjit-shortlist](upstream/zjit-shortlist.md) |
+> | V1, A1, S1 | Action View, Active Record, JSON serialization CPU | [actionview](upstream/actionview-cpu.md) · [activerecord](upstream/activerecord-cpu.md) · [serialization](upstream/serialization-cpu.md) |
+> | G1, I18N | gem census, i18n, gem request census | [gem-census](upstream/gem-census.md) · [i18n](upstream/i18n-performance.md) · [requests](upstream/gem-request-census.md) · [round 2](upstream/gem-request-census-2.md) |
+> | R6 | relation delegators `...`, `default_scope` owner checks | [rails-r6-leads](upstream/rails-r6-leads.md) |
+> | E2 | the 13 census configurations that fail on Ruby master install, via gem fixes | [gems-on-master](upstream/gems-on-master.md) |
+> | P-TEST, P-DRV | framework share of whole app suites; database driver result path (planned) | [test-overhead](upstream/test-overhead.md) · [round 2](upstream/test-overhead-2.md) |
+> | TD1 | real requests divided by time under ZJIT (Lobsters, Mastodon, Discourse): every frame over 1%, off-CPU and GVL wait under multi-threaded Puma | [request-time-division](upstream/request-time-division.md) |
+> | ZSC1 | one `Hash` singleton class per request (http_accept_language) slows ZJIT across the app: mechanism, a ZJIT prototype kept as a patch, the app-side line, reach | [zjit-singleton-class](upstream/zjit-singleton-class.md) |
+> | FLK1 | rails/rails CI flakiness: exact fixes in one PR, one commit per cause | [rails-ci-flakiness](upstream/rails-ci-flakiness.md) |
+> | done | Z2/Z11, Z13, Z1-2, Z (gap 3), P-MAP, QB1, DEF8, VM1 | [differential](upstream/zjit-app-differential.md) · [gap](upstream/zjit-yjit-gap.md) · [gap 2](upstream/zjit-gap-census-2.md) · [gap 3](upstream/zjit-gap-census-3.md) · [p-map](upstream/p-map.md) · [query-building](upstream/query-building.md) · [defaults](upstream/rails8-defaults.md) · [vm-share](upstream/vm-share.md) |

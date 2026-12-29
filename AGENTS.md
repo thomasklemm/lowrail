@@ -7,7 +7,8 @@ holds the rules for upstream work, and its first section lists what needs Thomas
 ## Rules
 
 1. **Nothing goes upstream without Thomas** unless DECISIONS names a standing approval for that action. Never comment
-   on other people's PRs or issues without his approval of that specific comment. Orbs draft and report to the
+   on other people's PRs or issues without his approval of that specific comment, except where DECISIONS allows an
+   answer someone asked for. Orbs draft and report to the
    coordinating thread; they don't post, ping or notify Thomas.
 2. **Upstream PRs go through the queue.** One file per candidate in `bench/upstream/pr-queue/items/`; open only with
    `script/pr-queue open ID`, which checks contribution rules, CI runs, ownership and review passes on the exact head. Never work around a
