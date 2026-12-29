@@ -1,0 +1,90 @@
+       rest_warn.rb rest             1 ASSERT@rb_print_backtrace 
+       rest_warn.rb post             1 ASSERT@rb_print_backtrace 
+       rest_warn.rb kwrest           1 ASSERT@rb_print_backtrace 
+       rest_warn.rb blk              1 ASSERT@rb_print_backtrace 
+       hook_remove.rb reader c       1 ASSERT@rb_print_backtrace 
+       hook_remove.rb reader ruby    1 ASSERT@rb_print_backtrace 
+       hook_remove.rb writer c       1 ASSERT@rb_print_backtrace 
+       hook_remove.rb writer ruby    1 ASSERT@rb_print_backtrace 
+       hook_remove.rb aref c         1 ASSERT@rb_print_backtrace 
+       hook_remove.rb aref ruby      1 ASSERT@rb_print_backtrace 
+       hook_remove.rb aset c         1 ASSERT@rb_print_backtrace 
+       hook_remove.rb aset ruby      1 ASSERT@rb_print_backtrace 
+       more.rb send                  1 ["send", Integer] 
+       more.rb protected             1 ASSERT@rb_print_backtrace 
+       more.rb super                 1 ASSERT@rb_print_backtrace 
+       more.rb alias                 1 ASSERT@rb_print_backtrace 
+       more.rb splatkw               1 ASSERT@rb_print_backtrace 
+       more.rb fwd                   1 ASSERT@rb_print_backtrace 
+       more.rb bmethod               1 ["bmethod", [[1], {z: 1}]] 
+       more.rb arity                 1 ["arity", "wrong number of arguments (given 2, expected 1)"] 
+       more.rb both                  1 ASSERT@rb_print_backtrace 
+       onstack.rb send cfunc         1 ["send", "cfunc", true, :object_id] 
+       onstack.rb send aset          1 ["send", "aset", true, {a: 1}] 
+       onstack.rb send rest          1 ["send", "rest", true, [:rest, [], {}]] 
+       onstack.rb __send__ cfunc     1 ["__send__", "cfunc", true, :object_id] 
+       onstack.rb __send__ aset      1 ["__send__", "aset", true, {a: 1}] 
+       onstack.rb __send__ rest      1 ["__send__", "rest", true, [:rest, [], {}]] 
+       onstack.rb method_call cfunc  1 ["method_call", "cfunc", true, :object_id] 
+       onstack.rb method_call aset   1 ["method_call", "aset", true, {a: 1}] 
+       onstack.rb method_call rest   1 ["method_call", "rest", true, [:rest, [], {}]] 
+--yjit rest_warn.rb rest             1 [false, [:rest, [1, 2]]] 
+--yjit rest_warn.rb post             1 ASSERT@rb_print_backtrace 
+--yjit rest_warn.rb kwrest           1 [false, [[1, 2], {}]] 
+--yjit rest_warn.rb blk              1 [false, [1, 2]] 
+--yjit hook_remove.rb reader c       1 ASSERT@rb_print_backtrace 
+--yjit hook_remove.rb reader ruby    1 ASSERT@rb_print_backtrace 
+--yjit hook_remove.rb writer c       1 ASSERT@rb_print_backtrace 
+--yjit hook_remove.rb writer ruby    1 ASSERT@rb_print_backtrace 
+--yjit hook_remove.rb aref c         1 ASSERT@rb_print_backtrace 
+--yjit hook_remove.rb aref ruby      1 ASSERT@rb_print_backtrace 
+--yjit hook_remove.rb aset c         1 ASSERT@rb_print_backtrace 
+--yjit hook_remove.rb aset ruby      1 ASSERT@rb_print_backtrace 
+--yjit more.rb send                  1 ["send", Integer] 
+--yjit more.rb protected             1 ASSERT@rb_print_backtrace 
+--yjit more.rb super                 1 ASSERT@rb_print_backtrace 
+--yjit more.rb alias                 1 ASSERT@rb_print_backtrace 
+--yjit more.rb splatkw               1 ASSERT@rb_print_backtrace 
+--yjit more.rb fwd                   1 ASSERT@rb_print_backtrace 
+--yjit more.rb bmethod               1 ["bmethod", [[1], {z: 1}]] 
+--yjit more.rb arity                 1 ["arity", "wrong number of arguments (given 2, expected 1)"] 
+--yjit more.rb both                  1 ASSERT@rb_print_backtrace 
+--yjit onstack.rb send cfunc         1 ["send", "cfunc", true, :object_id] 
+--yjit onstack.rb send aset          1 ["send", "aset", true, {a: 1}] 
+--yjit onstack.rb send rest          1 ["send", "rest", true, [:rest, [], {}]] 
+--yjit onstack.rb __send__ cfunc     1 ["__send__", "cfunc", true, :object_id] 
+--yjit onstack.rb __send__ aset      1 ["__send__", "aset", true, {a: 1}] 
+--yjit onstack.rb __send__ rest      1 ["__send__", "rest", true, [:rest, [], {}]] 
+--yjit onstack.rb method_call cfunc  1 ["method_call", "cfunc", true, :object_id] 
+--yjit onstack.rb method_call aset   1 ["method_call", "aset", true, {a: 1}] 
+--yjit onstack.rb method_call rest   1 ["method_call", "rest", true, [:rest, [], {}]] 
+--zjit rest_warn.rb rest             1 ASSERT@rb_print_backtrace 
+--zjit rest_warn.rb post             1 ASSERT@rb_print_backtrace 
+--zjit rest_warn.rb kwrest           1 ASSERT@rb_print_backtrace 
+--zjit rest_warn.rb blk              1 ASSERT@rb_print_backtrace 
+--zjit hook_remove.rb reader c       1 ASSERT@rb_print_backtrace 
+--zjit hook_remove.rb reader ruby    1 ASSERT@rb_print_backtrace 
+--zjit hook_remove.rb writer c       1 ASSERT@rb_print_backtrace 
+--zjit hook_remove.rb writer ruby    1 ASSERT@rb_print_backtrace 
+--zjit hook_remove.rb aref c         1 ASSERT@rb_print_backtrace 
+--zjit hook_remove.rb aref ruby      1 ASSERT@rb_print_backtrace 
+--zjit hook_remove.rb aset c         1 ASSERT@rb_print_backtrace 
+--zjit hook_remove.rb aset ruby      1 ASSERT@rb_print_backtrace 
+--zjit more.rb send                  1 ["send", Integer] 
+--zjit more.rb protected             1 ASSERT@rb_print_backtrace 
+--zjit more.rb super                 1 ASSERT@rb_print_backtrace 
+--zjit more.rb alias                 1 ASSERT@rb_print_backtrace 
+--zjit more.rb splatkw               1 ASSERT@rb_print_backtrace 
+--zjit more.rb fwd                   1 ASSERT@rb_print_backtrace 
+--zjit more.rb bmethod               1 ["bmethod", [[1], {z: 1}]] 
+--zjit more.rb arity                 1 ["arity", "wrong number of arguments (given 2, expected 1)"] 
+--zjit more.rb both                  1 ASSERT@rb_print_backtrace 
+--zjit onstack.rb send cfunc         1 ["send", "cfunc", true, :object_id] 
+--zjit onstack.rb send aset          1 ["send", "aset", true, {a: 1}] 
+--zjit onstack.rb send rest          1 ["send", "rest", true, [:rest, [], {}]] 
+--zjit onstack.rb __send__ cfunc     1 ["__send__", "cfunc", true, :object_id] 
+--zjit onstack.rb __send__ aset      1 ["__send__", "aset", true, {a: 1}] 
+--zjit onstack.rb __send__ rest      1 ["__send__", "rest", true, [:rest, [], {}]] 
+--zjit onstack.rb method_call cfunc  1 ["method_call", "cfunc", true, :object_id] 
+--zjit onstack.rb method_call aset   1 ["method_call", "aset", true, {a: 1}] 
+--zjit onstack.rb method_call rest   1 ["method_call", "rest", true, [:rest, [], {}]] 

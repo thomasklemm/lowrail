@@ -1,0 +1,57 @@
+       probe.rb iseq warn leaf           3 hit=true [42, 1] 
+       probe.rb iseq warn sub            3 hit=true [42, 1] 
+       probe.rb iseq hash leaf           3 hit=true [42, 99] 
+       probe.rb iseq hash sub            3 hit=true [42, 99] 
+       probe.rb iseq_opt warn leaf       3 hit=true [42, 2] 
+       probe.rb iseq_opt hash sub        3 hit=true [42, {a: 99}] 
+       probe.rb tail warn leaf           3 hit=true [42, 1] 
+       probe.rb tail hash sub            3 hit=true [42, 99] 
+       cfunc2.rb leaf                    3 [true, 8] 
+       cfunc2.rb sub                     3 [true, 8] 
+       probe.rb bmethod_sym hash leaf    3 hit=true {a: 99} 
+       probe.rb attrset hash leaf        3 hit=true {a: 99} 
+       attr.rb ivar                      3 [true, :ok] 
+       attr.rb ivar_trace                3 [true, :ok] 
+       attr.rb struct_aref               3 [true, :ok] 
+       attr.rb struct_aset               3 [true, {a: 1}] 
+       trace_attr.rb                     3 [[{a: 1}, [[:c_call, :x=], [:c_return, :x=]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [{a: 1}, [[:c_call, :x=], [:c_return, :x=]]]] 
+       mini.rb                           3 ok 
+       regress.rb                        3 ok 
+--yjit probe.rb iseq warn leaf           3 hit=false [42, 1] 
+--yjit probe.rb iseq warn sub            3 hit=false [42, 1] 
+--yjit probe.rb iseq hash leaf           3 hit=true [42, 99] 
+--yjit probe.rb iseq hash sub            3 hit=true [42, 99] 
+--yjit probe.rb iseq_opt warn leaf       3 hit=false [42, 2] 
+--yjit probe.rb iseq_opt hash sub        3 hit=true [42, {a: 99}] 
+--yjit probe.rb tail warn leaf           3 hit=false [42, 1] 
+--yjit probe.rb tail hash sub            3 hit=true [42, 99] 
+--yjit cfunc2.rb leaf                    3 [true, 8] 
+--yjit cfunc2.rb sub                     3 [true, 8] 
+--yjit probe.rb bmethod_sym hash leaf    3 hit=true {a: 99} 
+--yjit probe.rb attrset hash leaf        1 hit=false #<Object:0x00007f41f66f6e60> 1 hit=false #<Object:0x00007f6003e96e60> 1 hit=false #<Object:0x00007fbec6a26e60> 
+--yjit attr.rb ivar                      3 [true, :ok] 
+--yjit attr.rb ivar_trace                3 [true, :ok] 
+--yjit attr.rb struct_aref               3 [true, :ok] 
+--yjit attr.rb struct_aset               1 [false, #<Object:0x00007f0350ca6d40>] 1 [false, #<Object:0x00007f480c4d6d40>] 1 [false, #<Object:0x00007f7ccb2e6d40>] 
+--yjit trace_attr.rb                     3 [[{a: 1}, [[:c_call, :x=], [:c_return, :x=]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [{a: 1}, [[:c_call, :x=], [:c_return, :x=]]]] 
+--yjit mini.rb                           3 ok 
+--yjit regress.rb                        3 ok 
+--zjit probe.rb iseq warn leaf           3 hit=true [42, 1] 
+--zjit probe.rb iseq warn sub            3 hit=true [42, 1] 
+--zjit probe.rb iseq hash leaf           3 hit=true [42, 99] 
+--zjit probe.rb iseq hash sub            3 hit=true [42, 99] 
+--zjit probe.rb iseq_opt warn leaf       3 hit=true [42, 2] 
+--zjit probe.rb iseq_opt hash sub        3 hit=true [42, {a: 99}] 
+--zjit probe.rb tail warn leaf           3 hit=true [42, 1] 
+--zjit probe.rb tail hash sub            3 hit=true [42, 99] 
+--zjit cfunc2.rb leaf                    3 [true, 8] 
+--zjit cfunc2.rb sub                     3 [true, 8] 
+--zjit probe.rb bmethod_sym hash leaf    3 hit=true {a: 99} 
+--zjit probe.rb attrset hash leaf        3 hit=true {a: 99} 
+--zjit attr.rb ivar                      3 [true, :ok] 
+--zjit attr.rb ivar_trace                3 [true, :ok] 
+--zjit attr.rb struct_aref               3 [true, :ok] 
+--zjit attr.rb struct_aset               3 [true, {a: 1}] 
+--zjit trace_attr.rb                     3 [[{a: 1}, [[:c_call, :x=], [:c_return, :x=]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [nil, [[:c_call, :foo], [:c_return, :foo]]], [{a: 1}, [[:c_call, :x=], [:c_return, :x=]]]] 
+--zjit mini.rb                           3 ok 
+--zjit regress.rb                        3 ok 
