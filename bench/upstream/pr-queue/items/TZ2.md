@@ -15,7 +15,7 @@ alternative_of:
 impact: "whole synthetic TZif reads save 128 objects for 32 negative transitions and 12 for six signed boundaries; simpler decoder, no speed claim"
 rank: 2
 risky: false
-state: ready
+state: closed
 pr: 171
 note: "2026-11-18 (rules review): body cleaned per Leave out, thermos-sol body-only approve (a26f9b16), PATCHed live. 2026-11-18 (rules review, docs/upstream/rules-review-2026-11-18-ecosystem.md): body without the fork-CI line, unposted; code unchanged. posted 2026-11-05: PR branch moved 57c9c3ad35 -> 57056ddd7f (rebase onto master 1207d6098d, same patch) and body replaced; Thomas allowed the update"
 passes:
