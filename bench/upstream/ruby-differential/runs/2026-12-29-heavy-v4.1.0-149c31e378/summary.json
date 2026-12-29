@@ -94,5 +94,50 @@
     "secs": 127,
     "differ": 0,
     "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "interp",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 interp",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 47,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 29,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "yjit",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 47,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 36,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "redprints-cfp",
+    "mode": "zjit",
+    "base": "2026-12-29-heavy-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 50,
+    "tests": 50,
+    "results": {
+      "pass": 47,
+      "fail": 3
+    },
+    "exit": 1,
+    "secs": 42,
+    "differ": 0,
+    "top": {}
   }
 ]
