@@ -136,5 +136,53 @@
     "secs": 32,
     "differ": 0,
     "top": {}
+  },
+  {
+    "app": "rubygems",
+    "mode": "interp",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 interp",
+    "base_tests": 6005,
+    "tests": 6005,
+    "results": {
+      "pass": 5777,
+      "skip": 226,
+      "error": 2
+    },
+    "exit": 1,
+    "secs": 1161,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "rubygems",
+    "mode": "yjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 yjit",
+    "base_tests": 6005,
+    "tests": 6005,
+    "results": {
+      "pass": 5777,
+      "skip": 226,
+      "error": 2
+    },
+    "exit": 1,
+    "secs": 1142,
+    "differ": 0,
+    "top": {}
+  },
+  {
+    "app": "rubygems",
+    "mode": "zjit",
+    "base": "2026-12-29-ownlock-v4.0.10-a704b7cd95 zjit",
+    "base_tests": 6005,
+    "tests": 6005,
+    "results": {
+      "pass": 5777,
+      "skip": 226,
+      "error": 2
+    },
+    "exit": 1,
+    "secs": 1301,
+    "differ": 0,
+    "top": {}
   }
 ]
