@@ -1,0 +1,13 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux] 8.2.0.alpha
+subclass kept: ActiveJob::Arguments::KeywordArguments, flag: true
+:kw "new" [[1, {k: 2}], {}] "restored" [[1, {k: 2}], {}] "perform_now" [[1], {k: 2}] "last" ActiveJob::Arguments::KeywordArguments "wire" [1, {"k" => 2, "_aj_ruby2_keywords" => ["k"]}] "again" true "extract_options!" {k: 2} "dup/merge" [[1, {k: 2}], {}]
+:positional_hash "new" [[1, {k: 2}], {}] "restored" [[1, {k: 2}], {}] "perform_now" [[1, {k: 2}], {}] "last" Hash "wire" [1, {"k" => 2, "_aj_symbol_keys" => ["k"]}] "again" true "extract_options!" {k: 2} "dup/merge" [[1, {k: 2}], {}]
+:positional_only_hash "new" [[{k: 2}], {}] "restored" [[{k: 2}], {}] "perform_now" [[{k: 2}], {}] "last" Hash "wire" [{"k" => 2, "_aj_symbol_keys" => ["k"]}] "again" true "extract_options!" {k: 2} "dup/merge" [[{k: 2}], {}]
+:hash_and_kw "new" [[{a: 1}, {k: 2}], {}] "restored" [[{a: 1}, {k: 2}], {}] "perform_now" [[{a: 1}], {k: 2}] "last" ActiveJob::Arguments::KeywordArguments "wire" [{"a" => 1, "_aj_symbol_keys" => ["a"]}, {"k" => 2, "_aj_ruby2_keywords" => ["k"]}] "again" true "extract_options!" {k: 2} "dup/merge" [[{a: 1}, {k: 2}], {}]
+:hwia "new" [[1, {"k" => 2}], {}] "restored" [[1, {"k" => 2}], {}] "perform_now" [[1, {"k" => 2}], {}] "last" ActiveSupport::HashWithIndifferentAccess "wire" [1, {"k" => 2, "_aj_hash_with_indifferent_access" => true}] "again" true "extract_options!" {"k" => 2} "dup/merge" [[1, {"k" => 2}], {}]
+:string_kw "new" [[1, {"k" => 2}], {}] "restored" [[1, {"k" => 2}], {}] "perform_now" [[1], {"k" => 2}] "last" ActiveJob::Arguments::KeywordArguments "wire" [1, {"k" => 2, "_aj_ruby2_keywords" => []}] "again" true "extract_options!" {"k" => 2} "dup/merge" [[1, {"k" => 2}], {}]
+:empty_kw "new" [[1], {}] "restored" [[1], {}] "perform_now" [[1], {}] "last" Integer "wire" [1] "again" true "extract_options!" {} "dup/merge" [[1], {}]
+:empty_hash "new" [[1, {}], {}] "restored" [[1, {}], {}] "perform_now" [[1, {}], {}] "last" Hash "wire" [1, {"_aj_symbol_keys" => []}] "again" true "extract_options!" {} "dup/merge" [[1, {}], {}]
+:nested "new" [[[{k: 2}], {k: {z: 1}}], {}] "restored" [[[{k: 2}], {k: {z: 1}}], {}] "perform_now" [[[{k: 2}]], {k: {z: 1}}] "last" ActiveJob::Arguments::KeywordArguments "wire" [[{"k" => 2, "_aj_symbol_keys" => ["k"]}], {"k" => {"z" => 1, "_aj_symbol_keys" => ["z"]}, "_aj_ruby2_keywords" => ["k"]}] "again" true "extract_options!" {k: {z: 1}} "dup/merge" [[[{k: 2}], {k: {z: 1}}], {}]
+:none "new" [[], {}] "restored" [[], {}] "perform_now" [[], {}] "last" NilClass "wire" [] "again" true "extract_options!" {} "dup/merge" [[nil], {}]
+warnings: []

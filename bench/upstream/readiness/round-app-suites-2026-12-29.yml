@@ -1,0 +1,247 @@
+# The app-suite round of 2026-12-29 (docs/upstream/app-suites-2026-12-29.md): round-app-suites.yml's method and apps on
+# today's Rails main against today's 8-1-stable, each app at its default branch's head on 2026-12-29. Ruby 4.1.0
+# where the app runs on it, else 4.0.10, the same on both trees. NAME runs main as it is; NAME-shimmed adds app-side
+# shims (candidate only) for findings that stop the rest of the suite from running.
+ruby: 4.1.0
+rails:
+  base: db792e9640d3975285b1b8b2a42ab3e0d6e911b6      # 8-1-stable, 2026-12-29
+  candidate: 71e53a6a1e7a2e6fab99f6cf90cecc8cf51cdfe9 # main, 2026-12-29
+seeds: [4242, 1717]
+alone_runs: 5
+alone_max: 20
+timeout: 3600
+
+suites:
+  # Its Gemfile caps Ruby below 4.1.
+  redmine: &redmine
+    repo: https://github.com/redmine/redmine
+    ref: f4920e4a714ba48d1c8d39c598d2adc27693b85c # master
+    ruby: 4.0.10
+    framework: minitest
+    env: { RAILS_ENV: test, BUNDLE_WITHOUT: development }
+    shims:
+      - "printf 'test:\\n  adapter: sqlite3\\n  database: db/redmine_test.sqlite3\\ndevelopment:\\n  adapter: sqlite3\\n  database: db/redmine_dev.sqlite3\\n' > config/database.yml"
+    setup: ["bin/rails db:drop db:create db:migrate"]
+    test: bin/rails test
+  redmine-shimmed: # S1 stops main from booting
+    <<: *redmine
+    share_base: redmine
+    shims:
+      - "printf 'test:\\n  adapter: sqlite3\\n  database: db/redmine_test.sqlite3\\ndevelopment:\\n  adapter: sqlite3\\n  database: db/redmine_dev.sqlite3\\n' > config/database.yml"
+      - { tree: cand, run: "sed -i 's/insert_before Rack::Sendfile, Rack::ContentLength/insert_before ActionDispatch::Static, Rack::ContentLength/' config/application.rb" }
+
+  lobsters: &lobsters
+    repo: https://github.com/lobsters/lobsters
+    ref: 3e3dd89f56a794515c5d1ae2d9c62aa621fce9b9 # main
+    framework: rspec
+    env: { RAILS_ENV: test }
+    bumps: { commonmarker: "~> 2.10", rspec-rails: "8.1.2" } # 2.6.3 doesn't build on 4.1; rspec-rails 8.1.2 has the 8.2 fixes
+    shims: ["cp .github/workflows/check/* config/ && cp config/database.yml.sample config/database.yml"]
+    setup: ["bin/rails db:schema:load db:migrate"]
+    test: rspec
+  lobsters-typedstore-main: # A59-1 stops main at load; fixed on the gem's main, unreleased
+    <<: *lobsters
+    bumps:
+      commonmarker: "~> 2.10"
+      rspec-rails: "8.1.2"
+      activerecord-typedstore: { git: https://github.com/byroot/activerecord-typedstore, ref: 263050a196 }
+
+  sure: &sure
+    repo: https://github.com/we-promise/sure
+    ref: d10935d839fabf4f1e11e5a8e84db7d68c3cb175 # main
+    framework: minitest
+    services: [postgres18, redis]
+    env: { RAILS_ENV: test, BUNDLE_VERSION: system, PARALLEL_WORKERS: 6, PLAID_CLIENT_ID: foo, PLAID_SECRET: bar,
+           DATABASE_URL: "postgres://postgres@127.0.0.1:5418", REDIS_URL: "redis://127.0.0.1:6379/9",
+           DISABLE_DATABASE_ENVIRONMENT_CHECK: "1" }
+    # lookbook: main's marcel ~> 2.0; the rest: a Ruby 3.4 app on 4.1 (docs/upstream/ruby-4.1-heavy-apps.md)
+    bumps: { lookbook: "2.3.17", faraday-retry: "2.4.0", faraday-multipart: "1.2.0", faraday-follow_redirects: "0.5.0", i18n-tasks: "1.3.0",
+             rqrcode: "3.2.0", rqrcode_core: "2.1.0", unicode-emoji: "4.3.0", skylight: "7.2.0", stackprof: "0.2.28" }
+    test: bin/rails db:drop db:create db:schema:load && bin/rails test
+
+  sure-shimmed: # S1 stops main from booting; same middleware order without Rack::Sendfile
+    <<: *sure
+    share_base: sure
+    shims:
+      - { tree: cand, run: "sed -i 's/insert_after Rack::Sendfile, Rack::Deflater/insert_before ActionDispatch::Static, Rack::Deflater/; s/insert_before Rack::Sendfile, AssetCacheControl/insert_before Rack::Deflater, AssetCacheControl/' config/application.rb" }
+
+  # Notes in round-app-suites.yml.
+  spree-core: &spree
+    repo: https://github.com/spree/spree
+    ref: c16c104eb503e62d404252428e88cb5aa487b033 # main
+    ruby: 4.0.10 # mrml 1.10.0 doesn't build on 4.1
+    framework: rspec
+    services: [postgres]
+    gemfile: spree/core/Gemfile
+    alone_max: 10
+    env: { DB: postgres, DB_HOST: 127.0.0.1, DB_USERNAME: postgres, PGHOST: 127.0.0.1, PGUSER: postgres, LIB: core }
+    shims: [{ patch: round-app-suites/spree-readiness.patch }]
+    setup:
+      - >-
+        ruby -rbundler -e 'p = ENV["BUNDLE_PATH"]; Bundler.with_unbundled_env { exit system({ "BUNDLE_PATH" => p }, "bundle", "install", "--quiet", "--gemfile", "spree/Gemfile") }' &&
+        cd spree/$LIB && db=spree_${LIB}_spree_test_$READINESS_TREE && for i in "" 2 3 4; do dropdb --if-exists $db$i; done &&
+        rake test_app && n=$(psql -Atc "select count(*) from information_schema.tables where table_schema='public'" $db) &&
+        { [ "$n" -ge 200 ] || { echo "test_app: $n tables in $db"; cd spec/dummy && RAILS_ENV=test bin/rails db:migrate; exit 1; }; } &&
+        for i in 2 3 4; do createdb -T $db $db$i; done
+    test: cd spree/$LIB && parallel_rspec -n 4 --group-by filesize spec
+    single: cd spree/$LIB && rspec {id}
+  spree-api:
+    <<: *spree
+    gemfile: spree/api/Gemfile
+    env: { DB: postgres, DB_HOST: 127.0.0.1, DB_USERNAME: postgres, PGHOST: 127.0.0.1, PGUSER: postgres, LIB: api }
+
+  # OpenSearch 3.7.0 on 9200, started by hand: docker run -d -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true
+  # -e OPENSEARCH_JAVA_OPTS="-Xms512m -Xmx512m" -e DISABLE_INSTALL_DEMO_CONFIG=true -p 127.0.0.1:9200:9200 opensearchproject/opensearch:3.7.0
+  rubygems:
+    repo: https://github.com/rubygems/rubygems.org
+    ref: be3340688555aced9a7b9e4637f0a4979708f77e # master
+    framework: minitest
+    services: [postgres, memcached]
+    env: { RAILS_ENV: test, DB_HOST: 127.0.0.1, PARALLEL_WORKERS: 6, BUNDLE_WITHOUT: "avo:development", DISABLE_DATABASE_ENVIRONMENT_CHECK: "1" }
+    bumps: { datadog: "2.50.0" } # 2.49 caps Ruby below 4.1
+    shims: ["cp config/database.yml.sample config/database.yml"]
+    setup: ["bin/rails db:drop db:create db:schema:load && RAILS_GROUPS=assets bin/rails assets:precompile && ls public/assets/tailwind*.css"]
+    test: bin/rails db:drop db:create db:schema:load && bin/rails test
+
+  # Loomio's own lock is Rails main; 8-1-stable is still the base here.
+  loomio:
+    repo: https://github.com/loomio/loomio
+    ref: e644eea096d1edab6d0ad75029c649f2f098772c # master
+    framework: minitest
+    services: [postgres, redis]
+    env: { RAILS_ENV: test, DATABASE_URL: "postgres://postgres@127.0.0.1:5432/loomio_test", REDIS_URL: "redis://127.0.0.1:6379/3",
+           CANONICAL_HOST: localhost, DISABLE_DATABASE_ENVIRONMENT_CHECK: "1", MISE_NODE_VERSION: "26" }
+    shims:
+      - cp config/database.yml.postgresql config/database.yml
+      - cd vue && npx -y npm@11.16.0 ci --no-audit --no-fund && npx -y npm@11.16.0 run build # Node 26, its pin
+    test: bin/rails db:drop db:create db:schema:load && bin/rails test
+
+  # Second tranche. Mastodon as its CI runs it; flatware's releases cap Ruby below 4.1, its main branch doesn't.
+  mastodon: &mastodon
+    repo: https://github.com/mastodon/mastodon
+    ref: aa681189f3ef03f319cdb8674c3bdb623f6da4f1 # main
+    framework: rspec
+    services: [postgres, redis]
+    env: { RAILS_ENV: test, DB_HOST: 127.0.0.1, DB_PORT: 5432, DB_USER: postgres, DB_PASS: "", DB_NAME: mastodon,
+           ALLOW_NOPAM: "true", OIDC_ENABLED: "true", OIDC_SCOPE: read, SAML_ENABLED: "true", CAS_ENABLED: "true",
+           BUNDLE_WITH: test, BUNDLE_WITHOUT: "development:pam_authentication", DISABLE_DATABASE_ENVIRONMENT_CHECK: "1",
+           COREPACK_ENABLE_DOWNLOAD_PROMPT: "0", MISE_NODE_VERSION: "24" }
+    bumps:
+      rspec-rails: "8.1.2"
+      flatware-rspec: { git: https://github.com/briandunn/flatware, ref: e0802b8a815e1fc7d17dab9008259b47a5aba5eb }
+    shims: ["mise exec node@24 -- yarn install --immutable"]
+    setup: ["bin/rails assets:precompile"]
+    test: bin/rails db:drop db:create db:schema:load && flatware fan -w 8 bin/rails db:test:prepare && flatware rspec -w 8 </dev/null
+    single: bin/rails db:test:prepare && rspec {id}
+  mastodon-shimmed: # R1 and M1, Mastodon's calls of private methods
+    <<: *mastodon
+    share_base: mastodon
+    shims:
+      - "mise exec node@24 -- yarn install --immutable"
+      - { tree: cand, patch: round-app-suites/mastodon-main-shims.patch }
+
+  # Core backend suite with the bundled plugins loaded; libvips 8.18.7 and pgvector from app-prereqs.sh. tokenizers
+  # 0.6.4 doesn't build on 4.1, so discourse.sh vendors it with a newer magnus (docs/upstream/ruby-4.1-heavy-apps.md).
+  discourse: &discourse
+    repo: https://github.com/discourse/discourse
+    ref: ad9399910cbbbefb4cc25fcfd5563604b72175ec # main
+    framework: rspec
+    services: [postgres]
+    timeout: 5400
+    alone_max: 6
+    env: { RAILS_ENV: test, BUNDLE_WITHOUT: development, LD_PRELOAD: /usr/lib/x86_64-linux-gnu/libjemalloc.so.2,
+           PGHOST: 127.0.0.1, PGUSER: postgres, DISCOURSE_DEV_DB_USERNAME: postgres, PARALLEL_TEST_PROCESSORS: 8,
+           COREPACK_ENABLE_DOWNLOAD_PROMPT: "0", MISE_NODE_VERSION: "24" }
+    bumps: { rspec-rails: "8.1.2", google-protobuf: { version: "4.36.2", force_ruby_platform: true } } # no 4.1 binary
+    shims:
+      - mise exec ruby@$ECO_RUBY -- bash $READINESS_MANIFEST_DIR/../ruby-differential/overlays/discourse.sh
+      - mise exec node@24 -- pnpm install --frozen-lockfile
+    # db:migrate reports a failed seed and still exits 0, so discourse-seeded.sh checks that the categories exist.
+    setup:
+      - >-
+        for db in discourse_test discourse_test_multisite discourse_test_{1..8}; do dropdb --if-exists $db; done &&
+        createdb discourse_test && bin/rake db:migrate && $READINESS_MANIFEST_DIR/round-app-suites/discourse-seeded.sh && bin/rake parallel:clone
+      - bin/rake assets:precompile:asset_processor assets:precompile:pretty_text
+    test: >-
+      for db in discourse_test discourse_test_multisite discourse_test_{1..8}; do dropdb --if-exists $db; done &&
+      createdb discourse_test && bin/rake db:migrate && $READINESS_MANIFEST_DIR/round-app-suites/discourse-seeded.sh && bin/rake parallel:clone &&
+      bin/turbo_rspec --seed $SEED --format progress
+    single: "bin/rspec {id}"
+  discourse-shimmed: # DS1, the chat plugin's two-column foreign_key
+    <<: *discourse
+    share_base: discourse
+    shims:
+      - mise exec ruby@$ECO_RUBY -- bash $READINESS_MANIFEST_DIR/../ruby-differential/overlays/discourse.sh
+      - mise exec node@24 -- pnpm install --frozen-lockfile
+      - { tree: cand, run: "sed -i 's/foreign_key: %i\\[chatable_id chatable_type\\],/as: :chatable,/' plugins/chat/lib/chat/category_extension.rb" }
+
+  # Community edition, as Chatwoot's CI. It is on Rails 8.0 and Ruby 3.4; uncap-gem.sh lifts the Ruby caps of three
+  # gems so it runs on 4.0.10 (commonmarker 0.23 doesn't compile on 4.1).
+  chatwoot: &chatwoot
+    repo: https://github.com/chatwoot/chatwoot
+    ref: efb09ab1ba693857a2554e0f107ae08e8dcfff38 # develop
+    ruby: 4.0.10
+    framework: rspec
+    services: [postgres, redis]
+    alone_max: 10
+    env: { RAILS_ENV: test, BUNDLE_VERSION: system, POSTGRES_HOST: 127.0.0.1, POSTGRES_PORT: 5432, POSTGRES_USERNAME: postgres, POSTGRES_PASSWORD: "",
+           POSTGRES_DATABASE: chatwoot_1, REDIS_URL: "redis://127.0.0.1:6379/1", NODE_OPTIONS: "--openssl-legacy-provider",
+           DISABLE_DATABASE_ENVIRONMENT_CHECK: "1", COREPACK_ENABLE_DOWNLOAD_PROMPT: "0", MISE_NODE_VERSION: "24",
+           WORKER_ENV: "POSTGRES_DATABASE=chatwoot_%n REDIS_URL=redis://127.0.0.1:6379/%n",
+           WORKER_SETUP: "redis-cli -n $TEST_ENV_NUMBER flushdb >/dev/null; bin/rails db:drop db:create db:schema:load" }
+    bumps:
+      cld3: { git: "file:///tmp/readiness-gems/cld3", branch: main }
+      commonmarker: { git: "file:///tmp/readiness-gems/commonmarker", branch: main }
+      ecma-re-validator: { git: "file:///tmp/readiness-gems/ecma-re-validator", branch: main }
+      active_record_query_trace: "1.9"
+      redis-client: "0.32.0" # SU4: main's RedisCacheStore needs >= 0.28.0
+      rspec-rails: "8.1.2"
+      stackprof: "0.2.28"
+    shims: 
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh cld3 3.7.0
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh commonmarker 0.23.12
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh ecma-re-validator 0.4.0
+      - rm -rf enterprise spec/enterprise && cp .env.example .env
+      - mise exec node@24 -- pnpm install --frozen-lockfile
+    setup: ["bin/vite build"]
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 8 rr
+
+  # Notes in round-app-suites.yml. A Ruby 3.3 app; cld3 without its Ruby cap lets it run on 4.0.10.
+  forem: &forem
+    repo: https://github.com/forem/forem
+    ref: b0dedf30f10301ab8c0a65c1ec7e3913439c2bef # main
+    ruby: 4.0.10
+    framework: rspec
+    services: [postgres, redis]
+    timeout: 5400
+    alone_max: 10
+    env: { RAILS_ENV: test, BUNDLE_VERSION: system, RUBY_DEBUG_ENABLE: "0", SKIP_JS_BUILD: "1", MISE_DISABLE_TOOLS: "postgres,redis,node,yarn",
+           ZONEBIE_TZ: "Central Time (US & Canada)", BROWSER_PATH: /usr/bin/google-chrome, DISABLE_DATABASE_ENVIRONMENT_CHECK: "1",
+           DATABASE_URL_TEST: "postgres://postgres@127.0.0.1:5432/forem_1", REDIS_URL: "redis://127.0.0.1:6379/1",
+           WORKER_ENV: "DATABASE_URL_TEST=postgres://postgres@127.0.0.1:5432/forem_%n REDIS_URL=redis://127.0.0.1:6379/%n",
+           WORKER_SETUP: 'redis-cli -n $TEST_ENV_NUMBER flushdb >/dev/null; dropdb -h 127.0.0.1 -U postgres --if-exists forem_$TEST_ENV_NUMBER && createdb -h 127.0.0.1 -U postgres -T forem_template_$READINESS_TREE forem_$TEST_ENV_NUMBER' }
+    bumps:
+      cld3: { git: "file:///tmp/readiness-gems/cld3", branch: main }
+      amazing_print: "3.0.0" # 2.0.0 reads LogSubscriber.colorize_logging at load (E3)
+      bullet: "8.3.1"
+      carrierwave: "3.1.4"   # 3.1.3 pins marcel ~> 1.0
+      rspec-rails: "8.1.2"
+    shims: 
+      - "echo 4.0.10 > .ruby-version && cp .env_sample .env"
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh cld3 3.7.0
+      - { patch: round-app-suites/forem-test-deprecations.patch }
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/forem-js.sh
+    setup:
+      - "DATABASE_URL_TEST=postgres://postgres@127.0.0.1:5432/forem_template_$READINESS_TREE bin/rails db:drop db:create db:schema:load"
+      - "PATH=$PWD/tmp/readiness-bin:$(mise where node@22)/bin:$PATH SKIP_YARN_INSTALL=true env -u SKIP_JS_BUILD bin/rails assets:precompile && ls app/assets/builds/admin.js"
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 4 size
+    single: "createdb -h 127.0.0.1 -U postgres -T forem_template_$READINESS_TREE forem_1 2>/dev/null; rspec {id}"
+  forem-shimmed: # require_dependency, InvalidAuthenticityToken and FO2 stop main at boot
+    <<: *forem
+    share_base: forem
+    shims:
+      - "echo 4.0.10 > .ruby-version && cp .env_sample .env"
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh cld3 3.7.0
+      - { patch: round-app-suites/forem-test-deprecations.patch }
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/forem-js.sh
+      - { tree: cand, patch: round-app-suites/forem-main-shims.patch }

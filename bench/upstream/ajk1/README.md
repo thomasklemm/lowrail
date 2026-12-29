@@ -1,0 +1,53 @@
+# AJK1: a job's keyword arguments when `job.arguments` is splatted
+
+Rails main 71e53a6a1e, 8-1-stable db792e9640, fix 82fb4eaf7f (fork branch `job-arguments-keyword-splat`), 2026-12-29.
+Found by rubygems.org's suite in the [app-suite round](../../../docs/upstream/app-suites.md).
+
+**Cause:** 9b973bf12 (rails/rails 60468) replaced the Hash flagged for `ruby2_keywords` at the end of `job.arguments`
+with `ActiveJob::Arguments::KeywordArguments`. Its parent ff039b8e7 passes
+[job_arguments_splat.rb](../app_suites/job_arguments_splat.rb), 9b973bf12 fails it. The PR names the class of
+`arguments.last` as the only observable difference and doesn't mention splatting.
+
+**Fix:** also flag the `KeywordArguments`, in `Core#initialize` and `Arguments#deserialize_hash`.
+
+## Results
+
+| Suite, Ruby 4.1.0 | main + the new test | fix |
+| --- | --- | --- |
+| Active Job, seven adapters (async, inline, queue_classic, resque, sneakers, backburner, test) | 1 error each, the new test | 0 |
+| Action Mailer, 292 runs | 0 | 0 |
+| rubygems.org webhook tests, 95 runs | 18 errors, 2 failures | 0 errors, the same 2 failures (timestamp precision, unrelated) |
+| Solid Queue 1.7.2 (b9c646a), 402 runs, SQLite | 36 errors in both runs | see below |
+
+Solid Queue's dummy app needs one setting changed on both sides to boot on main: `show_exceptions = :none` for `false`.
+Its 36 errors are all `ArgumentError: wrong number of arguments (given 2, expected 1)`.
+
+[kw_probe.rb](kw_probe.rb) compares new and restored jobs across ten argument shapes on Ruby 4.0.10 and 4.1.0
+([runs](runs)). With the fix every call gets the same arguments as on 8-1-stable, and only the class of the last
+element differs. `Hash.ruby2_keywords_hash` keeps the subclass. A positional Hash stays positional, alone or before
+keywords. The serialized form is the same on all three trees. A `dup` of the last element loses the flag, as on 8.1.
+
+## Ruby's deprecation
+
+[Feature 22205](https://bugs.ruby-lang.org/issues/22205), accepted by matz on 2026-08-06; read on 2026-12-29:
+
+| Ruby | `Module#ruby2_keywords`, `Proc#ruby2_keywords` | `Hash.ruby2_keywords_hash`, `Hash.ruby2_keywords_hash?` |
+| --- | --- | --- |
+| 4.1 | deprecated in the documentation | deprecated in the documentation |
+| 4.2 | warn in verbose mode | no warning |
+| 4.3 | warn | warn in verbose mode |
+| 4.4 | removed | warn; the flag does nothing (`?` returns false, the other returns a plain copy) |
+| 4.5 | | removed |
+
+Neither Hash method warns on 4.0.10 or 4.1.0 with `-w` and `Warning[:deprecated] = true` (run). Ruby master 941f90bf95
+has the same two functions without a warning (read in `hash.c`, not run).
+
+**No way without the flag:** for `method(*array)` Ruby looks only at the flag of the last Hash
+(`RHASH_PASS_AS_KEYWORDS` in `vm_args.c`), not at its class or any method on it.
+
+**Risk on Ruby 4.4:** if the "plain copy" also drops the subclass, Active Job would no longer recognize the keyword
+arguments, so the flagging has to go before then.
+
+## Not run
+
+The Active Job integration tests against real queue servers, and Solid Queue on MySQL and PostgreSQL.

@@ -1,0 +1,12 @@
+source "https://rubygems.org"
+%w[activesupport activemodel activerecord activejob actionview actionpack actionmailer actioncable activestorage actionmailbox actiontext railties].each { gem _1, path: "#{ENV.fetch("RAILS")}/#{_1}" }
+gem "solid_queue", path: ENV.fetch("SQ")
+gem "debug", "~> 1.9"
+gem "async", ">= 2.24"
+gem "minitest", "~> 5.0"
+gem "mocha"
+gem "puma", "~> 7.0"
+gem "sqlite3"
+gem "logger"
+gem "zeitwerk", "2.6.0"
+gem "rdoc"

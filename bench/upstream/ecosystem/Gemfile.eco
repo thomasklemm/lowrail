@@ -7,13 +7,14 @@
 # ECO_BUMPS (a Ruby hash literal, {"gem" => "version" | {"git" => …, "ref" => …}}) replaces or
 # adds those gems' declarations on both trees, so a bump is an explicit, recorded input. Not JSON:
 # requiring json here activates the default json before Bundler resolves, which breaks every
-# suite that locks another json version.
+# suite that locks another json version. A "version" key next to other options sets the version.
 RAILS_COMPONENTS = %w[rails railties activesupport activemodel activerecord actionpack actionview actionmailer
   activejob actioncable activestorage actionmailbox actiontext].freeze
 dsl = self
 requires = {}
 bumps = eval(ENV.fetch("ECO_BUMPS", "{}")).transform_keys(&:to_s)
-bump_args = ->(spec) { spec.is_a?(Hash) ? [[], spec.transform_keys(&:to_sym)] : [Array(spec), {}] }
+bump_args = ->(spec) { spec.is_a?(Hash) ? [Array(spec["version"]), spec.except("version").transform_keys(&:to_sym)] : [Array(spec), {}] }
+define_singleton_method(:ruby) { |*, **| } # ECO_RUBY decides the Ruby, not the app's pin
 define_singleton_method(:gem) do |name, *args, **opts|
   if RAILS_COMPONENTS.include?(name) && !@eco_rails
     requires[name] = opts[:require] if opts.key?(:require)

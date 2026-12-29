@@ -10,7 +10,7 @@ mkdir -p "$build"
 if [ ! -f /etc/apt/sources.list.d/pgdg.list ]; then
   sudo install -d /usr/share/postgresql-common/pgdg
   sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
-  echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt bookworm-pgdg main" |
+  echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(. /etc/os-release; echo "$VERSION_CODENAME")-pgdg main" |
     sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
 fi
 packages=(postgresql-15 postgresql-18 postgresql-server-dev-15 postgresql-contrib redis-server memcached
@@ -39,8 +39,8 @@ if [ "$(/usr/local/bin/vips --version 2>/dev/null)" != "vips-8.18.7" ]; then
     ninja -C build >/dev/null && sudo ninja -C build install >/dev/null && sudo ldconfig)
 fi
 
-for v in 4.0.9 3.4.12 3.4.9 3.4.4 3.3.13; do MISE_RUBY_COMPILE=false mise install -q "ruby@$v"; done
-MISE_NODE_COMPILE=false mise install -q node@22
+for v in 4.0.10 3.4.4 3.3.13; do MISE_RUBY_COMPILE=false mise install -q "ruby@$v"; done
+MISE_NODE_COMPILE=false mise install -q node@22 node@24 node@26
 
 chrome=$(ls -d "$HOME"/.agent-browser/browsers/chrome-*/chrome 2>/dev/null | sort -V | tail -1)
 if [ -n "$chrome" ] && [ "$(readlink -f /usr/bin/google-chrome 2>/dev/null)" != "$chrome" ]; then
