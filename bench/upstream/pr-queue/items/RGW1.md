@@ -17,11 +17,13 @@ evidence: [bench/upstream/rgw1]
 impact: "On Rails main (8.2) every rubygems.org webhook job raises a NoMethodError, so no webhook is delivered; 18 of its tests fail. Production runs 8.1, where nothing changes. Prepares the app for the 8.2 upgrade."
 rank:
 risky: false
-state: in-review
-pr:
-note: "2026-12-29: caller fix instead of AJK1, at Thomas's preference. Open and post nothing until he has seen the diff. AI policy: none against it; the repo has an AGENTS.md for agents and merges commits co-authored by Amp (e.g. be334068). No open PR touches the job or the flag."
+state: ready
+pr: 7179
+note: "2026-12-29: caller fix instead of AJK1, at Thomas's preference. He was given the commit link and approved opening it on 2026-12-29; the title and body went to the coordinating thread, not to him. AI policy: none against it; the repo has an AGENTS.md for agents and merges commits co-authored by Amp (e.g. be334068). No open PR touches the job or the flag."
+ownership: {date: 2026-12-29, checked: ["rubygems/rubygems.org issues and PRs naming NotifyWebHookJob, notify_web_hook_job or ruby2_keywords, open and closed","files of all 59 open PRs","master 5e2322fd1c still has the line"], hits: []}
 passes:
   - {reviewer: astra, orb: T-01a2c399-ecb3-74d9-8889-e95fc2e593f6, head: "2c4cf7a31d2947421cb27e69517752653a88549d", date: 2026-12-29, verdict: approve, open: "two text corrections, both adopted; no full app suite or live GoodJob run by the reviewer"}
+  - {reviewer: thomas, head: "2c4cf7a31d2947421cb27e69517752653a88549d", date: 2026-12-29, verdict: approve, open: "approval to open, given the commit link: 'Ja zu allem oben' in T-01a19978-214a-7547-8319-0117b72a0dc7"}
 ---
 
 # Don't check for the Ruby 2 keywords flag in NotifyWebHookJob
