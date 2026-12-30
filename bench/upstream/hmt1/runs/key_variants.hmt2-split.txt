@@ -1,0 +1,4 @@
+8.2.0.alpha
+1. non-PK query_constraints [:tenant_id, :code]: [before_save, after_save]: [["qc_existing"], ["qc_existing"]]
+2. explicit primary_key: :id on preset id: [empty?, queries, notes_after_save_insert]: [true, 1, []]
+3. explicit primary_key: :id on preset id with strict_loading!: ActiveRecord::StrictLoadingViolationError: `Item` is marked for strict_loading. The ItemNote association named `:explicit_pk_notes` cannot be lazily loaded.

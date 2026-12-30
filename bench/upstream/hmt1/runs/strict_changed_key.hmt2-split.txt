@@ -1,0 +1,5 @@
+8.2.0.alpha
+strict false: people in before_save: [2]
+strict true: people in before_save: ActiveRecord::StrictLoadingViolationError
+strict true: reader.person: ActiveRecord::StrictLoadingViolationError
+strict true: people in before_save, built with only the key: ActiveRecord::StrictLoadingViolationError

@@ -55,7 +55,11 @@ them as on main ([runs](runs)):
 | 34 | `pluck` still marks the association as loaded: cdbac993d, below |
 | 4 | `to_a` and `first` see records built through the join model: the purpose of rails/rails 60877 |
 
-## Also from 66a63fcd9, fixed separately: HMT2
+## Also from 66a63fcd9, fixed separately: HMT2 and HMT3
+
+HMT2 was split on 2026-12-30. It now has only the stale associations, the first two cases below: b2b74af85 (fork branch
+`has-many-through-stale-belongs-to`, one commit on 41345cb429). HMT3, held, has the third, the preset id. The rest of this
+section is about 54ed8a29f, the commit before the split.
 
 [stale_keys.rb](stale_keys.rb) has three more differences from 8.1, found by Neon's review. The parent 7044c2890 behaves like
 8.1. No app hits them.
