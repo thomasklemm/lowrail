@@ -20,7 +20,7 @@ rank: 1
 risky: false
 state: ready
 pr: 1136
-note: "Found 2026-12-30 by random edit sequences (Thomas: start that test). A method or constant name was counted once and released twice; Astra found the constant half while reviewing e2a68c47a7. Thomas, 2026-12-30 08:19 UTC: set the order yourself, RDX15 can open too."
+note: "Small text conflicts in the two Ruby backends with #1134 (and #1137) and #1116 (and #1113, #1118); whichever merges second is rebased. Found 2026-12-30 by random edit sequences (Thomas: start that test). A method or constant name was counted once and released twice; Astra found the constant half while reviewing e2a68c47a7. Thomas, 2026-12-30 08:19 UTC: set the order yourself, RDX15 can open too."
 contributing: "CONTRIBUTING: tests, clippy, rustfmt and rubocop; no CHANGELOG or sign-off asked. No PR template. CLA check on the PR"
 ci: {head: "4470182dc6", ran: ["bundle exec rake lint", "bundle exec rake compile", "bundle exec rdx lint", "bundle exec rake cargo_test", "bundle exec rake test"], skipped: ["macOS and Windows: no such machine", "Ruby 3.3 and 3.4: ran on 4.0.9 only", "license check: not run"]}
 ownership: {date: 2026-12-30, checked: ["open PRs naming retain_name, register_singleton_instance_method, visit_method_definition_node, deleting_document_keeps_names_used_by_others that change rust/rubydex/src/indexing/local_graph.rs, rust/rubydex/src/indexing/rbs_indexer.rs, rust/rubydex/src/indexing/ruby_indexer.rs, rust/rubydex/src/model/graph.rs, rust/rubydex/src/operation/ruby_builder.rs"], hits: []}

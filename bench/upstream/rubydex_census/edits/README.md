@@ -13,30 +13,46 @@ singleton. The control for members never finished, so differences there may incl
 
 ## Result
 
-| Run | Base | Base + RDX17 (fa088e4aa3) |
-| --- | ---: | ---: |
-| core,singleton,members, 500 sequences | 44 differ | 19 differ |
-| core, 400 | 23 | 10 |
-| core,singleton, 400 | 25 | 3 |
-| core,visibility, 400 | 63 | 60 |
-| core,alias, 400 | 91 | 89 |
-| core,compact, 400 | 81 | 78 |
-| 18 apps (discourse and lago left out: slow) | no abort | no abort, 1 to 2 differences fewer in 2 apps |
+| Run | Base | + RDX17 (e79f239746, held) | + RDX18 (03c58cd1f1, held) |
+| --- | ---: | ---: | ---: |
+| core,singleton,members, 500 sequences | 44 differ | 18 differ | 43 differ |
+| core, 400 | 23 | 10 | 23 |
+| core,singleton, 400 | 25 | 3 | 25 |
+| core,visibility, 400 | 63 | 60 | 63 |
+| core,alias, 400 | 91 | 89 | 91 |
+| core,compact, 400 | 81 | 78 | 81 |
 
-No sequence differs with RDX17 that did not differ on base.
+No sequence differs with RDX17 or RDX18 that did not differ on base. 18 apps (discourse and lago left out: slow) run
+without an abort on base and with RDX18, and RDX18 changes none of their differences. `apps.rb` leaves out declarations
+without definitions and references, so it can't show a lost singleton class. The app run with RDX17 was stopped early.
 
-Raw logs: `edits-2026-12-30.tar.xz` in lowrail-data ([data.tsv](../../../../data.tsv)).
+`lost18.rb` edits each file that defines an extended module, in 16 apps (flow and sure left out too). On base one
+singleton class is lost, an anonymous one in chatwoot. With RDX18 none is.
 
-Three findings:
+Raw logs in lowrail-data ([data.tsv](../../../../data.tsv)): `edits-2026-12-30-final.tar.xz` for the table,
+`edits-2026-12-30.tar.xz` for main, #1088 and earlier heads.
+
+Four findings:
 
 * **RDX16**, a process abort: a name was counted once and released twice. `audit-names.rs` over 40,024 files finds 417
   (RubyIndexer) and 312 (OperationBuilder) files on main that undercount method names, 11 per backend that undercount
   constant names, and none with the fix.
-* **RDX17**, singleton ancestors missing after a class is reopened. Two heads were rejected. 2f06ca54f3 left only 7 of
-  44 differences, but it rebuilt the singleton, which turned a redefined `Foo.x` private again after an unrelated edit
-  (`rdx17.rb`). 98ca5af3d8 kept the singleton whenever no definition was detached, so methods stayed on the old owner
-  when an alias moved (`moved17.rb`). fa088e4aa3 marks the refresh in the queue item; main gets both cases right too.
-  The random edits missed both regressions. The reviewer found them.
+* **RDX18**, a class loses its singleton when a module it extends is edited (`livemixin17.rb`). Split off from RDX17.
+  Held: reviewed and working, but rare in real apps. Its limits, all on main too: `limits18.rb`.
+* **RDX17**, singleton ancestors missing after a class is reopened. Held: the last version, e79f239746 on top of RDX16,
+  leaves a deleted superclass or mixin method on the subclass singleton (`held17.rb`). Five earlier versions fell to
+  other regressions, all missed by the random edits:
+  * 2f06ca54f3 rebuilt the singleton, so a redefined `Foo.x` became private again after an unrelated edit (`rdx17.rb`).
+  * 98ca5af3d8 kept the singleton whenever no definition was detached, so methods stayed on the old owner when an alias
+    moved (`moved17.rb`).
+  * 88e8aa233b also kept singletons that descend from the reopened namespace. A deleted mixin method stayed and hid a
+    diagnostic (`stale17.rb`).
+  * 9b66376e31 dropped the singleton of a class when a module it extends was edited. Main has that bug too when both
+    files were indexed together (`livemixin17.rb`), see RDX18.
+  * 5400493438 invalidated the whole class for that, which changed visibility two extends away (`transitive17.rb`).
+
+  fa088e4aa3 without RDX16 loses `Foo.x` after `extend self` is removed (`descendants17.rb`), because of the miscount
+  RDX16 fixes. The other cases in that file match main once the `extend` is indexed from the start (`joint17.rb`).
 * **#1088**, another contributor's open PR, aborts on a plain first index. An earlier base contained it, and that caused
   the aborts in sure and mastodon. Alone on main it aborts on mastodon and on sure without a tenth of its files; main
   doesn't. Two reduced cases: `pr1088.rb`. [Draft comment](pr1088.md), not posted.

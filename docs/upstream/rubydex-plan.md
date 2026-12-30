@@ -92,7 +92,7 @@ matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each
    as RDX15.
 
 4. Random edit sequences comparing an incremental graph with a fresh one, run 2026-12-30: RDX16 (process abort), RDX17
-   (stale singleton ancestors) and an abort in another contributor's PR #1088
+   (stale singleton ancestors, held), RDX18 (lost singleton classes) and an abort in another contributor's PR #1088
    ([evidence](../../bench/upstream/rubydex_census/edits/README.md)).
 
 Then: the oracle on booted census apps.
@@ -109,7 +109,9 @@ maintainer response. Next:
    Once #1134 merges, rebase it to its own commit.
 3. RDX16, names counted once and released twice: aborts the process after an edit. Open as #1136 since
    2026-12-30.
-4. RDX17, singleton ancestors after reopening. Independent of RDX16. Opens once Neon approves.
+4. RDX18, a class keeps its singleton when a module it extends is edited. Reviewed, held: one case in
+   16 census apps.
+   RDX17, singleton ancestors after reopening, is held: every version broke another edit.
 5. The included-constant issue, approved by thermos-sol and Astra. No RDX12 PR: a fix on main conflicts with
    #1101/#1102 ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)).
 
