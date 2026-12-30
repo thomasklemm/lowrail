@@ -107,12 +107,12 @@ from 2012.
 | [Shopify/rubydex#1135](https://github.com/Shopify/rubydex/pull/1135) | RDX14 | 2026-12-30 | awaits approval | Index RBS class and module aliases |
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
-| [rails/rails#61200](https://github.com/rails/rails/pull/61200) | TWG1 | 2026-12-30 | running | Shift a `DateTime` in a DST gap by seconds, not days |
 
 ### Open issues
 
 | Issue | Opened | State |
 | --- | --- | --- |
+| [rails/rails#61208](https://github.com/rails/rails/issues/61208) | 2026-12-30 | No response |
 | [rails/rails#61155](https://github.com/rails/rails/issues/61155) | 2026-12-29 | A contributor is working on the fix |
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | No response |
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | No response |

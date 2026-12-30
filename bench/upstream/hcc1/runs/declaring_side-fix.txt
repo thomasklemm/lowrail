@@ -1,0 +1,81 @@
+bt dep=nil build: unsaved=0 mem=1 db=1 rows=1
+bt dep=nil assign2: unsaved=0 mem=2 db=2 rows=2
+bt dep=nil build_assign: unsaved=0 mem=1 db=1 rows=1
+bt dep=nil build_delete: unsaved=0 mem=0 db=0 rows=0
+bt dep=nil build_clear: unsaved=0 mem=0 db=0 rows=0
+bt dep=nil saved_assign: unsaved=0 mem=1 db=1 rows=1
+bt dep=nil saved_swap: unsaved=0 mem=1 db=1 rows=1
+bt dep=nil saved_delete: unsaved=0 mem=0 db=0 rows=0
+bt dep=nil saved_clear: unsaved=0 mem=0 db=0 rows=0
+bt dep=:destroy build: unsaved=0 mem=1 db=1 rows=1
+bt dep=:destroy assign2: unsaved=0 mem=2 db=2 rows=2
+bt dep=:destroy build_assign: unsaved=0 mem=1 db=1 rows=1
+bt dep=:destroy build_delete: unsaved=0 mem=0 db=0 rows=0
+bt dep=:destroy build_clear: unsaved=0 mem=0 db=0 rows=0
+bt dep=:destroy saved_assign: unsaved=0 mem=1 db=1 rows=1
+bt dep=:destroy saved_swap: unsaved=0 mem=1 db=1 rows=1
+bt dep=:destroy saved_delete: unsaved=0 mem=0 db=0 rows=0
+bt dep=:destroy saved_clear: unsaved=0 mem=0 db=0 rows=0
+bt dep=:delete_all build: unsaved=0 mem=1 db=1 rows=1
+bt dep=:delete_all assign2: unsaved=0 mem=2 db=2 rows=2
+bt dep=:delete_all build_assign: unsaved=0 mem=1 db=1 rows=1
+bt dep=:delete_all build_delete: unsaved=0 mem=0 db=0 rows=0
+bt dep=:delete_all build_clear: unsaved=0 mem=0 db=0 rows=0
+bt dep=:delete_all saved_assign: unsaved=0 mem=1 db=1 rows=1
+bt dep=:delete_all saved_swap: unsaved=0 mem=1 db=1 rows=1
+bt dep=:delete_all saved_delete: unsaved=0 mem=0 db=0 rows=0
+bt dep=:delete_all saved_clear: unsaved=0 mem=0 db=0 rows=0
+hm dep=nil build: unsaved=0 mem=0 db=0 rows=1
+hm dep=nil assign2: unsaved=2 mem=2 db=0 rows=2
+hm dep=nil build_assign: unsaved=1 mem=1 db=0 rows=1
+hm dep=nil build_delete: unsaved=0 mem=0 db=0 rows=0
+hm dep=nil build_clear: unsaved=0 mem=0 db=0 rows=0
+hm dep=nil saved_assign: unsaved=1 mem=1 db=0 rows=1
+hm dep=nil saved_swap: ActiveRecord::ActiveRecordError: cannot update a new record
+hm dep=nil saved_delete: ActiveRecord::ActiveRecordError: cannot update a new record
+hm dep=nil saved_clear: ActiveRecord::ActiveRecordError: cannot update a new record
+hm dep=:destroy build: unsaved=0 mem=0 db=0 rows=1
+hm dep=:destroy assign2: unsaved=2 mem=2 db=0 rows=2
+hm dep=:destroy build_assign: unsaved=1 mem=1 db=0 rows=1
+hm dep=:destroy build_delete: unsaved=0 mem=0 db=0 rows=0
+hm dep=:destroy build_clear: unsaved=0 mem=0 db=0 rows=0
+hm dep=:destroy saved_assign: unsaved=1 mem=1 db=0 rows=1
+hm dep=:destroy saved_swap: ActiveRecord::ActiveRecordError: cannot update a new record
+hm dep=:destroy saved_delete: ActiveRecord::ActiveRecordError: cannot update a new record
+hm dep=:destroy saved_clear: ActiveRecord::ActiveRecordError: cannot update a new record
+hm dep=:delete_all build: unsaved=0 mem=0 db=0 rows=1
+hm dep=:delete_all assign2: unsaved=2 mem=2 db=0 rows=2
+hm dep=:delete_all build_assign: unsaved=1 mem=1 db=0 rows=1
+hm dep=:delete_all build_delete: unsaved=0 mem=0 db=0 rows=0
+hm dep=:delete_all build_clear: unsaved=0 mem=0 db=0 rows=0
+hm dep=:delete_all saved_assign: unsaved=1 mem=1 db=0 rows=1
+hm dep=:delete_all saved_swap: ActiveRecord::ActiveRecordError: cannot update a new record
+hm dep=:delete_all saved_delete: ActiveRecord::ActiveRecordError: cannot update a new record
+hm dep=:delete_all saved_clear: ActiveRecord::ActiveRecordError: cannot update a new record
+both dep=nil build: unsaved=0 mem=1 db=1 rows=1
+both dep=nil assign2: unsaved=0 mem=2 db=2 rows=2
+both dep=nil build_assign: unsaved=0 mem=1 db=1 rows=1
+both dep=nil build_delete: unsaved=0 mem=0 db=0 rows=0
+both dep=nil build_clear: unsaved=0 mem=0 db=0 rows=0
+both dep=nil saved_assign: unsaved=0 mem=1 db=1 rows=1
+both dep=nil saved_swap: unsaved=0 mem=1 db=1 rows=1
+both dep=nil saved_delete: unsaved=0 mem=0 db=0 rows=0
+both dep=nil saved_clear: unsaved=0 mem=0 db=0 rows=0
+both dep=:destroy build: unsaved=0 mem=1 db=1 rows=1
+both dep=:destroy assign2: unsaved=0 mem=2 db=2 rows=2
+both dep=:destroy build_assign: unsaved=0 mem=1 db=1 rows=1
+both dep=:destroy build_delete: unsaved=0 mem=0 db=0 rows=0
+both dep=:destroy build_clear: unsaved=0 mem=0 db=0 rows=0
+both dep=:destroy saved_assign: unsaved=0 mem=1 db=1 rows=1
+both dep=:destroy saved_swap: unsaved=0 mem=1 db=1 rows=1
+both dep=:destroy saved_delete: unsaved=0 mem=0 db=0 rows=0
+both dep=:destroy saved_clear: unsaved=0 mem=0 db=0 rows=0
+both dep=:delete_all build: unsaved=0 mem=1 db=1 rows=1
+both dep=:delete_all assign2: unsaved=0 mem=2 db=2 rows=2
+both dep=:delete_all build_assign: unsaved=0 mem=1 db=1 rows=1
+both dep=:delete_all build_delete: unsaved=0 mem=0 db=0 rows=0
+both dep=:delete_all build_clear: unsaved=0 mem=0 db=0 rows=0
+both dep=:delete_all saved_assign: unsaved=0 mem=1 db=1 rows=1
+both dep=:delete_all saved_swap: unsaved=0 mem=1 db=1 rows=1
+both dep=:delete_all saved_delete: unsaved=0 mem=0 db=0 rows=0
+both dep=:delete_all saved_clear: unsaved=0 mem=0 db=0 rows=0

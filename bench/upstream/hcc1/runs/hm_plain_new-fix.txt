@@ -1,0 +1,120 @@
+nil inverse persisted assign: [0, 0, 1, 1, ["b"], [["a", false], ["b", true]]]
+nil inverse persisted empty: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+nil inverse persisted delete: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+nil inverse persisted clear: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+nil inverse persisted destroy: [0, 0, 0, 0, [], [["b", false]]]
+nil inverse fresh assign: [0, 0, 1, 1, ["b"], [["b", true]]]
+nil inverse fresh empty: [0, 0, 0, 0, [], []]
+nil inverse fresh delete: [0, 0, 0, 0, [], []]
+nil inverse fresh clear: [0, 0, 0, 0, [], []]
+nil inverse fresh destroy: [0, 0, 0, 0, [], []]
+nil own persisted assign: "ActiveRecord::ActiveRecordError: cannot update a new record"
+nil own persisted empty: "ActiveRecord::ActiveRecordError: cannot update a new record"
+nil own persisted delete: "ActiveRecord::ActiveRecordError: cannot update a new record"
+nil own persisted clear: "ActiveRecord::ActiveRecordError: cannot update a new record"
+nil own persisted destroy: "ActiveRecord::ActiveRecordError: cannot update a new record"
+nil own fresh assign: [1, 2, 2, 0, ["b"], [["b", true]]]
+nil own fresh empty: [1, 1, 1, 0, [], []]
+nil own fresh delete: [1, 1, 1, 0, [], []]
+nil own fresh clear: "ActiveRecord::ActiveRecordError: cannot update a new record"
+nil own fresh destroy: [1, 1, 1, 0, [], []]
+nil none persisted assign: [0, 0, 0, 0, ["b"], [["a", false], ["b", true]]]
+nil none persisted empty: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+nil none persisted delete: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+nil none persisted clear: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+nil none persisted destroy: [0, 0, 0, 0, [], [["b", false]]]
+nil none fresh assign: [0, 0, 0, 0, ["b"], [["b", true]]]
+nil none fresh empty: [0, 0, 0, 0, [], []]
+nil none fresh delete: [0, 0, 0, 0, [], []]
+nil none fresh clear: [0, 0, 0, 0, [], []]
+nil none fresh destroy: [0, 0, 0, 0, [], []]
+:destroy inverse persisted assign: [0, 0, 1, 1, ["b"], [["b", true]]]
+:destroy inverse persisted empty: [0, 0, 0, 0, [], [["b", false]]]
+:destroy inverse persisted delete: [0, 0, 0, 0, [], [["b", false]]]
+:destroy inverse persisted clear: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:destroy inverse persisted destroy: [0, 0, 0, 0, [], [["b", false]]]
+:destroy inverse fresh assign: [0, 0, 1, 1, ["b"], [["b", true]]]
+:destroy inverse fresh empty: [0, 0, 0, 0, [], []]
+:destroy inverse fresh delete: [0, 0, 0, 0, [], []]
+:destroy inverse fresh clear: [0, 0, 0, 0, [], []]
+:destroy inverse fresh destroy: [0, 0, 0, 0, [], []]
+:destroy own persisted assign: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:destroy own persisted empty: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:destroy own persisted delete: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:destroy own persisted clear: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:destroy own persisted destroy: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:destroy own fresh assign: [1, 2, 2, 0, ["b"], [["b", true]]]
+:destroy own fresh empty: [1, 1, 1, 0, [], []]
+:destroy own fresh delete: [1, 1, 1, 0, [], []]
+:destroy own fresh clear: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:destroy own fresh destroy: [1, 1, 1, 0, [], []]
+:destroy none persisted assign: [0, 0, 0, 0, ["b"], [["b", true]]]
+:destroy none persisted empty: [0, 0, 0, 0, [], [["b", false]]]
+:destroy none persisted delete: [0, 0, 0, 0, [], [["b", false]]]
+:destroy none persisted clear: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:destroy none persisted destroy: [0, 0, 0, 0, [], [["b", false]]]
+:destroy none fresh assign: [0, 0, 0, 0, ["b"], [["b", true]]]
+:destroy none fresh empty: [0, 0, 0, 0, [], []]
+:destroy none fresh delete: [0, 0, 0, 0, [], []]
+:destroy none fresh clear: [0, 0, 0, 0, [], []]
+:destroy none fresh destroy: [0, 0, 0, 0, [], []]
+:delete_all inverse persisted assign: [0, 0, 1, 1, ["b"], [["a", false], ["b", true]]]
+:delete_all inverse persisted empty: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:delete_all inverse persisted delete: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:delete_all inverse persisted clear: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:delete_all inverse persisted destroy: [0, 0, 0, 0, [], [["b", false]]]
+:delete_all inverse fresh assign: [0, 0, 1, 1, ["b"], [["b", true]]]
+:delete_all inverse fresh empty: [0, 0, 0, 0, [], []]
+:delete_all inverse fresh delete: [0, 0, 0, 0, [], []]
+:delete_all inverse fresh clear: [0, 0, 0, 0, [], []]
+:delete_all inverse fresh destroy: [0, 0, 0, 0, [], []]
+:delete_all own persisted assign: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:delete_all own persisted empty: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:delete_all own persisted delete: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:delete_all own persisted clear: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:delete_all own persisted destroy: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:delete_all own fresh assign: [1, 2, 2, 0, ["b"], [["b", true]]]
+:delete_all own fresh empty: [1, 1, 1, 0, [], []]
+:delete_all own fresh delete: [1, 1, 1, 0, [], []]
+:delete_all own fresh clear: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:delete_all own fresh destroy: [1, 1, 1, 0, [], []]
+:delete_all none persisted assign: [0, 0, 0, 0, ["b"], [["a", false], ["b", true]]]
+:delete_all none persisted empty: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:delete_all none persisted delete: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:delete_all none persisted clear: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:delete_all none persisted destroy: [0, 0, 0, 0, [], [["b", false]]]
+:delete_all none fresh assign: [0, 0, 0, 0, ["b"], [["b", true]]]
+:delete_all none fresh empty: [0, 0, 0, 0, [], []]
+:delete_all none fresh delete: [0, 0, 0, 0, [], []]
+:delete_all none fresh clear: [0, 0, 0, 0, [], []]
+:delete_all none fresh destroy: [0, 0, 0, 0, [], []]
+:nullify inverse persisted assign: [0, 0, 1, 1, ["b"], [["a", false], ["b", true]]]
+:nullify inverse persisted empty: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:nullify inverse persisted delete: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:nullify inverse persisted clear: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:nullify inverse persisted destroy: [0, 0, 0, 0, [], [["b", false]]]
+:nullify inverse fresh assign: [0, 0, 1, 1, ["b"], [["b", true]]]
+:nullify inverse fresh empty: [0, 0, 0, 0, [], []]
+:nullify inverse fresh delete: [0, 0, 0, 0, [], []]
+:nullify inverse fresh clear: [0, 0, 0, 0, [], []]
+:nullify inverse fresh destroy: [0, 0, 0, 0, [], []]
+:nullify own persisted assign: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:nullify own persisted empty: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:nullify own persisted delete: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:nullify own persisted clear: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:nullify own persisted destroy: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:nullify own fresh assign: [1, 2, 2, 0, ["b"], [["b", true]]]
+:nullify own fresh empty: [1, 1, 1, 0, [], []]
+:nullify own fresh delete: [1, 1, 1, 0, [], []]
+:nullify own fresh clear: "ActiveRecord::ActiveRecordError: cannot update a new record"
+:nullify own fresh destroy: [1, 1, 1, 0, [], []]
+:nullify none persisted assign: [0, 0, 0, 0, ["b"], [["a", false], ["b", true]]]
+:nullify none persisted empty: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:nullify none persisted delete: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:nullify none persisted clear: [0, 0, 0, 0, [], [["a", false], ["b", false]]]
+:nullify none persisted destroy: [0, 0, 0, 0, [], [["b", false]]]
+:nullify none fresh assign: [0, 0, 0, 0, ["b"], [["b", true]]]
+:nullify none fresh empty: [0, 0, 0, 0, [], []]
+:nullify none fresh delete: [0, 0, 0, 0, [], []]
+:nullify none fresh clear: [0, 0, 0, 0, [], []]
+:nullify none fresh destroy: [0, 0, 0, 0, [], []]

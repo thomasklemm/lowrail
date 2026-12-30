@@ -1,0 +1,344 @@
+managers read=AO
+managers delete left=GNX ret=Array:1
+managers destroy left=GNX ret=Array:1
+managers = left=GNX ret=Array:0
+managers _ids= left=GNX ret=Array:0
+managers clear left=GNX ret=self
+managers delete_all left=GNX ret=2
+managers destroy_all left=GNX ret=Array:2
+one read=O
+one delete left=AGNX ret=Array:1
+one destroy left=AGNX ret=Array:1
+one = left=AGNX ret=Array:0
+one _ids= left=AGNX ret=Array:0
+one clear left=AGNX ret=self
+one delete_all left=AGNX ret=1
+one destroy_all left=AGNX ret=Array:1
+empty read=
+empty delete left=AGNOX ret=Array:1
+empty destroy left=AGNOX ret=Array:1
+empty = left=AGNOX ret=Array:0
+empty _ids= left=AGNOX ret=Array:0
+empty clear left=AGNOX ret=self
+empty delete_all left=AGNOX ret=0
+empty destroy_all left=AGNOX ret=Array:0
+dupes read=O
+dupes delete left=AGNX ret=Array:1
+dupes destroy left=AGNX ret=Array:1
+dupes = left=AGNX ret=Array:0
+dupes _ids= left=AGNX ret=Array:0
+dupes clear left=AGNX ret=self
+dupes delete_all left=AGNX ret=1
+dupes destroy_all left=AGNX ret=Array:1
+mixed_nil read=ANO
+mixed_nil delete left=X ret=Array:1
+mixed_nil destroy left=X ret=Array:1
+mixed_nil = left=X ret=Array:0
+mixed_nil _ids= left=X ret=Array:0
+mixed_nil clear left=X ret=self
+mixed_nil delete_all left=X ret=4
+mixed_nil destroy_all left=X ret=Array:3
+only_nil read=N
+only_nil delete left=AGOX ret=Array:1
+only_nil destroy left=AGOX ret=Array:1
+only_nil = left=AGOX ret=Array:0
+only_nil _ids= left=AGOX ret=Array:0
+only_nil clear left=AGOX ret=self
+only_nil delete_all left=AGOX ret=1
+only_nil destroy_all left=AGOX ret=Array:1
+subquery read=AO
+subquery delete left=X ret=Array:1
+subquery destroy left=X ret=Array:1
+subquery = left=X ret=Array:0
+subquery _ids= left=X ret=Array:0
+subquery clear left=X ret=self
+subquery delete_all left=X ret=4
+subquery destroy_all left=X ret=Array:2
+subquery_id read=AO
+subquery_id delete left=X ret=Array:1
+subquery_id destroy left=X ret=Array:1
+subquery_id = left=X ret=Array:0
+subquery_id _ids= left=X ret=Array:0
+subquery_id clear left=X ret=self
+subquery_id delete_all left=X ret=4
+subquery_id destroy_all left=X ret=Array:2
+eq_in read=O
+eq_in delete left=AGNX ret=Array:1
+eq_in destroy left=AGNX ret=Array:1
+eq_in = left=AGNX ret=Array:0
+eq_in _ids= left=AGNX ret=Array:0
+eq_in clear left=AGNX ret=self
+eq_in delete_all left=AGNX ret=1
+eq_in destroy_all left=AGNX ret=Array:1
+in_eq read=O
+in_eq delete left=AGNX ret=Array:1
+in_eq destroy left=AGNX ret=Array:1
+in_eq = left=AGNX ret=Array:0
+in_eq _ids= left=AGNX ret=Array:0
+in_eq clear left=AGNX ret=self
+in_eq delete_all left=AGNX ret=1
+in_eq destroy_all left=AGNX ret=Array:1
+double_in read=O
+double_in delete left=AGNX ret=Array:1
+double_in destroy left=AGNX ret=Array:1
+double_in = left=AGNX ret=Array:0
+double_in _ids= left=AGNX ret=Array:0
+double_in clear left=AGNX ret=self
+double_in delete_all left=AGNX ret=1
+double_in destroy_all left=AGNX ret=Array:1
+disjoint read=
+disjoint delete left=AGNOX ret=Array:1
+disjoint destroy left=AGNOX ret=Array:1
+disjoint = left=AGNOX ret=Array:0
+disjoint _ids= left=AGNOX ret=Array:0
+disjoint clear left=AGNOX ret=self
+disjoint delete_all left=AGNOX ret=0
+disjoint destroy_all left=AGNOX ret=Array:0
+via_or read=AO
+via_or delete left=X ret=Array:1
+via_or destroy left=X ret=Array:1
+via_or = left=X ret=Array:0
+via_or _ids= left=X ret=Array:0
+via_or clear left=X ret=self
+via_or delete_all left=X ret=4
+via_or destroy_all left=X ret=Array:2
+via_and read=O
+via_and delete left=AGNX ret=Array:1
+via_and destroy left=AGNX ret=Array:1
+via_and = left=AGNX ret=Array:0
+via_and _ids= left=AGNX ret=Array:0
+via_and clear left=AGNX ret=self
+via_and delete_all left=AGNX ret=1
+via_and destroy_all left=AGNX ret=Array:1
+via_and2 read=O
+via_and2 delete left=AGNX ret=Array:1
+via_and2 destroy left=AGNX ret=Array:1
+via_and2 = left=AGNX ret=Array:0
+via_and2 _ids= left=AGNX ret=Array:0
+via_and2 clear left=AGNX ret=self
+via_and2 delete_all left=AGNX ret=1
+via_and2 destroy_all left=AGNX ret=Array:1
+via_rewhere read=AO
+via_rewhere delete left=GNX ret=Array:1
+via_rewhere destroy left=GNX ret=Array:1
+via_rewhere = left=GNX ret=Array:0
+via_rewhere _ids= left=GNX ret=Array:0
+via_rewhere clear left=GNX ret=self
+via_rewhere delete_all left=GNX ret=2
+via_rewhere destroy_all left=GNX ret=Array:2
+via_merge read=AO
+via_merge delete left=GNX ret=Array:1
+via_merge destroy left=GNX ret=Array:1
+via_merge = left=GNX ret=Array:0
+via_merge _ids= left=GNX ret=Array:0
+via_merge clear left=GNX ret=self
+via_merge delete_all left=GNX ret=2
+via_merge destroy_all left=GNX ret=Array:2
+integer read=AO
+integer delete left=GNX ret=Array:1
+integer destroy left=GNX ret=Array:1
+integer = left=GNX ret=Array:0
+integer _ids= left=GNX ret=Array:0
+integer clear left=GNX ret=self
+integer delete_all left=GNX ret=2
+integer destroy_all left=GNX ret=Array:2
+decimal read=AO
+decimal delete left=GNX ret=Array:1
+decimal destroy left=GNX ret=Array:1
+decimal = left=GNX ret=Array:0
+decimal _ids= left=GNX ret=Array:0
+decimal clear left=GNX ret=self
+decimal delete_all left=GNX ret=2
+decimal destroy_all left=GNX ret=Array:2
+enum read=AO
+enum delete left=GNX ret=Array:1
+enum destroy left=GNX ret=Array:1
+enum = left=GNX ret=Array:0
+enum _ids= left=GNX ret=Array:0
+enum clear left=GNX ret=self
+enum delete_all left=GNX ret=2
+enum destroy_all left=GNX ret=Array:2
+serialized read=AO
+serialized delete left=GNX ret=Array:1
+serialized destroy left=GNX ret=Array:1
+serialized = left=GNX ret=Array:0
+serialized _ids= left=GNX ret=Array:0
+serialized clear left=GNX ret=self
+serialized delete_all left=GNX ret=2
+serialized destroy_all left=GNX ret=Array:2
+serialized_eq read=O
+serialized_eq delete left=AGNX ret=Array:1
+serialized_eq destroy left=AGNX ret=Array:1
+serialized_eq = left=AGNX ret=Array:0
+serialized_eq _ids= left=AGNX ret=Array:0
+serialized_eq clear left=AGNX ret=self
+serialized_eq delete_all left=AGNX ret=1
+serialized_eq destroy_all left=AGNX ret=Array:1
+date read=AO
+date delete left=GNX ret=Array:1
+date destroy left=GNX ret=Array:1
+date = left=GNX ret=Array:0
+date _ids= left=GNX ret=Array:0
+date clear left=GNX ret=self
+date delete_all left=GNX ret=2
+date destroy_all left=GNX ret=Array:2
+time read=AO
+time delete left=GNX ret=Array:1
+time destroy left=GNX ret=Array:1
+time = left=GNX ret=Array:0
+time _ids= left=GNX ret=Array:0
+time clear left=GNX ret=self
+time delete_all left=GNX ret=2
+time destroy_all left=GNX ret=Array:2
+timestamp read=AO
+timestamp delete left=GNX ret=Array:1
+timestamp destroy left=GNX ret=Array:1
+timestamp = left=GNX ret=Array:0
+timestamp _ids= left=GNX ret=Array:0
+timestamp clear left=GNX ret=self
+timestamp delete_all left=GNX ret=2
+timestamp destroy_all left=GNX ret=Array:2
+deterministic read=AO
+deterministic delete left=GNX ret=Array:1
+deterministic destroy left=GNX ret=Array:1
+deterministic = left=GNX ret=Array:0
+deterministic _ids= left=GNX ret=Array:0
+deterministic clear left=GNX ret=self
+deterministic delete_all left=GNX ret=2
+deterministic destroy_all left=GNX ret=Array:2
+prefix read=AO
+prefix delete left=GNX ret=Array:1
+prefix destroy left=GNX ret=Array:1
+prefix = left=GNX ret=Array:0
+prefix _ids= left=GNX ret=Array:0
+prefix clear left=GNX ret=self
+prefix delete_all left=GNX ret=2
+prefix destroy_all left=GNX ret=Array:2
+normalized read=AO
+normalized delete left=GNX ret=Array:1
+normalized destroy left=GNX ret=Array:1
+normalized = left=GNX ret=Array:0
+normalized _ids= left=GNX ret=Array:0
+normalized clear left=GNX ret=self
+normalized delete_all left=GNX ret=2
+normalized destroy_all left=GNX ret=Array:2
+blank read=ANO
+blank delete left=X ret=Array:1
+blank destroy left=X ret=Array:1
+blank = left=X ret=Array:0
+blank _ids= left=X ret=Array:0
+blank clear left=X ret=self
+blank delete_all left=X ret=4
+blank destroy_all left=X ret=Array:3
+subclasses read=AO
+subclasses delete left=GNX ret=Array:1
+subclasses destroy left=GNX ret=Array:1
+subclasses = left=GNX ret=Array:0
+subclasses _ids= left=GNX ret=Array:0
+subclasses clear left=GNX ret=self
+subclasses delete_all left=GNX ret=2
+subclasses destroy_all left=GNX ret=Array:2
+duck read=AO
+duck delete left=GNX ret=Array:1
+duck destroy left=GNX ret=Array:1
+duck = left=GNX ret=Array:0
+duck _ids= left=GNX ret=Array:0
+duck clear left=GNX ret=self
+duck delete_all left=GNX ret=2
+duck destroy_all left=GNX ret=Array:2
+sti_type read=GNO
+sti_type delete left=AX ret=Array:1
+sti_type destroy left=AX ret=Array:1
+sti_type = left=AX ret=Array:0
+sti_type _ids= left=AX ret=Array:0
+sti_type clear left=AX ret=self
+sti_type delete_all left=AX ret=3
+sti_type destroy_all left=AX ret=Array:3
+through_only read=AO
+through_only delete left=GNX ret=Array:1
+through_only destroy left=GNX ret=Array:1
+through_only = left=GNX ret=Array:0
+through_only _ids= left=GNX ret=Array:0
+through_only clear left=GNX ret=self
+through_only delete_all left=GNX ret=2
+through_only destroy_all left=GNX ret=Array:2
+limits read=O
+limits delete left=AGNX ret=Array:1
+limits destroy left=AGNX ret=Array:1
+limits = left=AGNX ret=Array:0
+limits _ids= left=AGNX ret=Array:0
+limits clear left=AGNX ret=self
+limits delete_all left=AGNX ret=1
+limits destroy_all left=AGNX ret=Array:1
+composite read=AO
+composite delete left=GN ret=Array:1
+composite destroy left=GN ret=Array:1
+composite = left=GN ret=Array:0
+composite _ids= left=GN ret=Array:0
+composite clear left=GN ret=self
+composite delete_all left=GN ret=2
+composite destroy_all left=GN ret=Array:2
+nullify read=AO
+nullify delete left=aGNoX ret=Array:1
+nullify destroy left=GNX ret=Array:1
+nullify = left=aGNoX ret=Array:0
+nullify _ids= left=aGNoX ret=Array:0
+nullify clear left=aGNoX ret=self
+nullify delete_all left=aGNoX ret=2
+nullify destroy_all left=GNX ret=Array:2
+poly read=O
+poly delete left=AGNX ret=Array:1
+poly destroy left=AGNX ret=Array:1
+poly = left=AGNX ret=Array:0
+poly _ids= left=AGNX ret=Array:0
+poly clear left=AGNX ret=self
+poly delete_all left=AGNX ret=1
+poly destroy_all left=AGNX ret=Array:1
+sti read=O
+sti delete left=AGNX ret=Array:1
+sti destroy left=AGNX ret=Array:1
+sti = left=AGNX ret=Array:0
+sti _ids= left=AGNX ret=Array:0
+sti clear left=AGNX ret=self
+sti delete_all left=AGNX ret=1
+sti destroy_all left=AGNX ret=Array:1
+through_both read=O
+through_both delete left=AGNX ret=Array:1
+through_both destroy left=AGNX ret=Array:1
+through_both = left=AGNX ret=Array:0
+through_both _ids= left=AGNX ret=Array:0
+through_both clear left=AGNX ret=self
+through_both delete_all left=AGNX ret=1
+through_both destroy_all left=AGNX ret=Array:1
+limits_in read=O
+limits_in delete left=AGNX ret=Array:1
+limits_in destroy left=AGNX ret=Array:1
+limits_in = left=AGNX ret=Array:0
+limits_in _ids= left=AGNX ret=Array:0
+limits_in clear left=AGNX ret=self
+limits_in delete_all left=AGNX ret=1
+limits_in destroy_all left=AGNX ret=Array:1
+members read=AO
+members delete left=GN ret=Array:1
+members destroy left=GN ret=Array:1
+members = left=GN ret=Array:0
+members _ids= left=GN ret=Array:0
+members clear left=GN ret=self
+members delete_all left=GN ret=2
+members destroy_all left=GN ret=Array:2
+friends read=AO
+friends delete left= ret=Array:1
+friends destroy left= ret=Array:1
+friends = left= ret=Array:0
+friends _ids= left= ret=Array:0
+friends clear left= ret=self
+friends delete_all left= ret=4
+friends destroy_all left= ret=Array:2
+active_friends read=AGNO
+active_friends delete left= ret=Array:1
+active_friends destroy left= ret=Array:1
+active_friends = left= ret=Array:0
+active_friends _ids= left= ret=Array:0
+active_friends clear left= ret=self
+active_friends delete_all left= ret=4
+active_friends destroy_all left= ret=Array:4

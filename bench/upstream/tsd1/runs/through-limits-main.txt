@@ -1,0 +1,5 @@
+lim: read=admin,guest left=admin,guest
+off: read=admin,guest left=owner,guest
+limlpr: read= left=admin,guest
+offlpr: read=admin left=owner,guest
+one: read=admin,guest left=admin,guest
