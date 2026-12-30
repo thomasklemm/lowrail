@@ -1,0 +1,62 @@
+ActionMailer::Base.default_url_options[:host] =                    FrozenError: can't modify frozen Hash: {}
+Rails.application.routes.default_url_options[:host] =              ok
+Rails.application.config.action_mailer.default_url_options merge!  ok
+controller default_url_options[:locale] =                          FrozenError: can't modify frozen Hash: {}
+ActionMailer::Base.smtp_settings[:address] =                       ok
+ActionMailer::Base.default_params merge                            ok
+ActionMailer::Base.deliveries <<                                   ok
+field_error_proc                                                   ok
+sanitized_allowed_tags <<                                          ok
+sanitized_allowed_attributes <<                                    ok
+ActionText-free Loofah list                                        ok
+Time::DATE_FORMATS[:x] =                                           ok
+Date::DATE_FORMATS[:x] =                                           ok
+Mime::Type.register                                                ok
+ActionController add_renderer                                      ok
+template handler                                                   ok
+filter_parameters <<                                               ok
+filter_attributes <<                                               ok
+filter_attributes +=                                               ok
+Rails.application.config.x hash                                    ok
+config_for result change                                           ok
+I18n.load_path <<                                                  ok
+backtrace_cleaner.add_silencer                                     ok
+SchemaDumper.ignore_tables <<                                      ok
+query_log_tags <<                                                  ok
+native_database_types[:x] =                                        ok
+native_database_types[:string][:limit]                             ok
+XmlMini::PARSING[x] =                                              ok
+Response.default_charset =                                         ok
+wrap_parameters exclude                                            FrozenError: can't modify frozen Array: ["authenticity_token", "_method",
+always_permitted_parameters <<                                     ok
+ActiveJob custom serializer                                        ok
+ActiveJob.queue_name_prefix <<                                     FrozenError: can't modify frozen String: "a"
+error subscriber                                                   ok
+callback object with state (AR)                                    ok
+callback object with state (controller)                            ok
+validates_with instance state                                      ok
+column default change in place                                     RuntimeError: shared
+attribute default change in place (AR)                             ok
+string attribute default <<                                        ok
+db default <<                                                      ok
+record string <<                                                   ok | ActiveRecord::StatementInvalid: SQLite3::SQLException: no such table: users:
+pluck result change                                                FrozenError: can't modify frozen String: "a"
+select_all rows change                                             FrozenError: can't modify frozen String: "a"
+select_rows change                                                 FrozenError: can't modify frozen Array: ["a"]
+relation to_a <<                                                   ok | ActiveRecord::StatementInvalid: SQLite3::SQLException: no such table: users:
+attribute_names <<                                                 ok
+errors.full_messages <<                                            ok
+session options / cookies hash                                     NoMethodError: undefined method '[]=' for nil | ok
+Time.current with changed zone list                                ok
+tag option hash reuse                                              ok
+helpers cycle/number format options                                I18n::InvalidLocaleData: can not load translations from x.yml: #<Errno::ENOENT: No su
+request params change                                              ok
+controller_name <<                                                 FrozenError: can't modify frozen String: "posts"
+controller_path <<                                                 FrozenError: can't modify frozen String: "posts"
+action_methods <<                                                  FrozenError: can't modify frozen Set: Set[]
+Mime[:html].to_s <<                                                FrozenError: can't modify frozen String: "text/html"
+model_name.human <<                                                I18n::InvalidLocaleData: can not load translations from x.yml: #<Errno::ENOENT: No su
+model_name.plural <<                                               FrozenError: can't modify frozen String: "blog_posts"
+table_name <<                                                      FrozenError: can't modify frozen String: "users"
+to_partial_path <<                                                 FrozenError: can't modify frozen String: "blog_posts/blog_post"
+Rails.env <<                                                       ok

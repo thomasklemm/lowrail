@@ -1,0 +1,63 @@
+Rails 8.1.4.1 production default log file
+ascii_error                  html 500 page=500.html      logged=true  second error=-
+ascii_error                  json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+umlaut_error                 html 500 page=500.html      logged=true  second error=-
+umlaut_error                 json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+ascii_page_binary_message    html 500 page=500.html      logged=true  second error=-
+ascii_page_binary_message    json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+umlaut_page_binary_message   html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_binary_message   json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_latin1_message   html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_latin1_message   json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+json_latin1                  html 500 page=500.html      logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+json_latin1                  json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+file_latin1                  html 500 page=500.html      logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+file_latin1                  json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+controller_binary_message    html 500 page=500.html      logged=true  second error=-
+controller_binary_message    json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+controller_file_latin1       html 500 page=500.html      logged=true  second error=-
+controller_file_latin1       json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+controller_wrapped           html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)
+controller_wrapped           json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)
+Rails 8.1.4.1 development default log file
+ascii_error                  html 500 page=error details logged=true  second error=-
+ascii_error                  json 500 page=error details logged=true  second error=-
+umlaut_error                 html 500 page=error details logged=true  second error=-
+umlaut_error                 json 500 page=error details logged=true  second error=-
+ascii_page_binary_message    html 500 page=error details logged=true  second error=-
+ascii_page_binary_message    json 500 page=error details logged=true  second error=-
+umlaut_page_binary_message   html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_binary_message   json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_latin1_message   html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_latin1_message   json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+json_latin1                  html 500 page=500.html      logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+json_latin1                  json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+file_latin1                  html 500 page=500.html      logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+file_latin1                  json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+controller_binary_message    html 500 page=500.html      logged=true  second error=Encoding::CompatibilityError: incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)
+controller_binary_message    json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=Encoding::CompatibilityError: incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)
+controller_file_latin1       html 500 page=error details logged=true  second error=-
+controller_file_latin1       json 500 page=error details logged=true  second error=-
+controller_wrapped           html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)
+controller_wrapped           json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)
+Rails 8.1.4.1 production stdout
+ascii_error                  html 500 page=500.html      logged=true  second error=-
+ascii_error                  json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+umlaut_error                 html 500 page=500.html      logged=true  second error=-
+umlaut_error                 json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+ascii_page_binary_message    html 500 page=500.html      logged=true  second error=-
+ascii_page_binary_message    json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+umlaut_page_binary_message   html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_binary_message   json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_latin1_message   html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+umlaut_page_latin1_message   json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: BINARY (ASCII-8BIT) and UTF-8
+json_latin1                  html 500 page=500.html      logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+json_latin1                  json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+file_latin1                  html 500 page=500.html      logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+file_latin1                  json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=ArgumentError: invalid byte sequence in UTF-8
+controller_binary_message    html 500 page=500.html      logged=true  second error=-
+controller_binary_message    json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+controller_file_latin1       html 500 page=500.html      logged=true  second error=-
+controller_file_latin1       json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=true  second error=-
+controller_wrapped           html 500 page=500.html      logged=false second error=Encoding::CompatibilityError: incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)
+controller_wrapped           json 500 page=other: "{\"status\":500,\"error\":\"Internal Server Error\"}" logged=false second error=Encoding::CompatibilityError: incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)

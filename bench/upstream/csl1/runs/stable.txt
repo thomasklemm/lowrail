@@ -1,0 +1,8 @@
+base=true controller=false POST ActionController::InvalidAuthenticityToken warnings=0 events=
+base=true controller=false GET ActionController::InvalidCrossOriginRequest warnings=0 events=
+base=true controller=true POST ActionController::InvalidAuthenticityToken warnings=1 events=
+base=true controller=true GET ActionController::InvalidCrossOriginRequest warnings=1 events=
+base=false controller=false POST ActionController::InvalidAuthenticityToken warnings=0 events=
+base=false controller=false GET ActionController::InvalidCrossOriginRequest warnings=0 events=
+base=false controller=true POST ActionController::InvalidAuthenticityToken warnings=1 events=
+base=false controller=true GET ActionController::InvalidCrossOriginRequest warnings=1 events=

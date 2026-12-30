@@ -1,0 +1,4 @@
+Rails 8.2.0.alpha, Ruby 4.0.10
+utf8    status=500 page=error details original error in log=true
+latin1  status=500 page=500.html original error in log=false
+        second error: ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:64:in 'String#split'

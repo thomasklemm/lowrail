@@ -1578,7 +1578,7 @@ None.
 
 - **Nine approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
   approved this order: RIN1 (after RLL1 merges), RHM1, CSL1, FP3, FP5, TEL1, FP1, FP4, FP6. Regressions on main come
-  first. CSL1 opens once both reviewers have confirmed its reworked head.
+  first. All nine have both reviews.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)
