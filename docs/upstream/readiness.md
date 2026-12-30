@@ -138,6 +138,7 @@ as the ledger.
 | --- | --- | --- |
 | [`proof-e64f5a4258.yml`](../../bench/upstream/readiness/proof-e64f5a4258.yml) | the proof round below | in full |
 | [`round-app-suites.yml`](../../bench/upstream/readiness/round-app-suites.yml) | [app-suites](app-suites.md): Redmine, Lobsters, Solidus (core, api), Mastodon, Sure, Writebook, Forem, Chatwoot, Discourse, Spree (core, api), 24 suites with their variants | in full against main `bdb3d96012`, below |
+| [`round-app-suites-2026-12-29.yml`](../../bench/upstream/readiness/round-app-suites-2026-12-29.yml) | [app-suites-2026-12-29](app-suites-2026-12-29.md): Redmine, Lobsters, Mastodon, rubygems.org, Spree (core, api), Sure, Chatwoot, Loomio, Forem, Discourse, Solidus (core, api), 23 suites with their variants | in full against main `71e53a6a1e` |
 | [`round-ecosystem-1.yml`](../../bench/upstream/readiness/round-ecosystem-1.yml) | [ecosystem-tests](ecosystem-tests.md), 24 gems in 29 suites | in full against main `7a78da5a55`, below |
 | [`round-ecosystem-2.yml`](../../bench/upstream/readiness/round-ecosystem-2.yml) | [ecosystem round 2](ecosystem-round-2.md), 26 gems in 49 suites | in full against main `7a78da5a55`, below |
 | [`round-59141.yml`](../../bench/upstream/readiness/round-59141.yml) | [AR gems after #59141](ar-gems-after-59141.md), 22 gems in 33 suites, base #59141's parent `c48c154e3f` | in full against main `50c54eed06` |

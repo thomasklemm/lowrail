@@ -1,0 +1,54 @@
+---
+id: SAR1
+repo: rails/rails
+kind: fix
+area: "Active Record, store_accessor on a loaded model"
+reviewer: kamipo
+branch: store-accessor-keeps-attribute-methods-3
+head: "28ace142f18f65e00eda5b402bf39f439d468d16"
+base: main
+built_on: "71e53a6a1e7a2e6fab99f6cf90cecc8cf51cdfe9"
+introduced_by: 60769
+tracker: []
+depends_on: []
+stacked_on:
+alternative_of:
+thread: T-01a2c362-2473-7447-aa78-eeb6e799bafd
+evidence: [bench/upstream/sar1]
+impact: "Unreleased 8.2 regression since 2026-12-23: calling store_accessor on a loaded model breaks attribute overrides that call super, method(:name) and an app's method_missing on records loaded before. 39 Forem specs fail on it. Main only, no released Rails version."
+rank:
+risky: false
+contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
+ci: {head: "28ace142f18f65e00eda5b402bf39f439d468d16", ran: ["all Active Record tests on sqlite3_mem, Ruby 4.1.0: only the 4 sqlite3 command-line dump tests fail, as on main", "all Active Record tests on postgresql, Ruby 4.1.0", "all Active Model tests, Ruby 4.1.0", "bundle exec rubocop on the changed files"], skipped: ["mysql2 and trilogy", "the other Ruby versions of the CI matrix"]}
+state: reviewed
+pr:
+note: "2026-12-29: found by the app-suite round of 2026-12-29 (Forem). Pushed to the fork only; Thomas has not seen it. A runtime attribute or has_delegated_json call has the same effect since e877f4b3e and 4d2b531e8 and is not covered. Rejected versions: only deleting the reset could store an encrypted value in plaintext; 00200a14d stopped plain Active Model classes from recomputing attributes; 3cba83c60 undefined the methods before recording the declaration, so a concurrent reader could bring back stale ones. Two differences from main remain, both listed in bench/upstream/sar1: a schema cache changed without reset_column_information, and a loaded child with its own attribute of the accessor's name."
+ownership: {date: 2026-12-29, checked: ["open PRs cross-referencing #60769","open PRs naming add_pending_accessor_modifications that change activemodel/lib/active_model/attribute_registration.rb, activerecord/lib/active_record/attributes.rb"], hits: []}
+passes:
+  - {reviewer: astra, orb: T-01a2c399-ecb3-74d9-8889-e95fc2e593f6, head: "28ace142f18f65e00eda5b402bf39f439d468d16", date: 2026-12-29, verdict: approve, open: "the two remaining differences don't block if disclosed; SQLite only, no full suites by the reviewer"}
+  - {reviewer: neon, orb: TU-035NM7WV1QzGAWXmOO68xs, head: "28ace142f18f65e00eda5b402bf39f439d468d16", date: 2026-12-30, verdict: approve, open: "no blockers; a runtime attribute with a default undefines the methods twice, main once, which slightly widens a reader race main already has; SQLite only, no full suites by the reviewer"}
+---
+
+# Keep attribute methods when `store_accessor` is called on a loaded model
+
+Since #60769, `store_accessor` registers its keys like attributes. On a model that is already loaded, that undefines the attribute methods, so a record loaded before the call loses them until they are generated again, for example by the next `new`:
+
+```ruby
+class Profile < ActiveRecord::Base
+  def bio = super&.upcase
+end
+
+profile = Profile.create!(bio: "x")
+Profile.store_accessor :data, :theme
+profile.bio # => NoMethodError: super: no superclass method 'bio', was "X"
+```
+
+An app that keeps its accessor names in the database and adds them at runtime runs into this.
+
+A key isn't an attribute, so this undefines the methods only when an attribute is declared. The schema is still reloaded, so the checks for `normalizes` and `encrypts` on a key still run.
+
+## For Thomas
+
+What breaks: Rails gives each model a method per column. On main, adding a store accessor to a model that is already in use deletes those methods, and records loaded earlier can no longer call them until Rails happens to create them again. Forem adds its profile fields this way.
+
+What changes: Adding an accessor leaves the methods alone. The safety checks for encrypted and normalized attributes still run.

@@ -76,12 +76,12 @@ When a nested `has_many :through` goes through a `has_one :through`, reading it 
 `has_one`s loaded as `nil`, so they stay `nil` after the save until a reload. 8.1 finds the records. Main and the fix
 behave the same.
 
-## Recorded only: `pluck` and `ids`
+## Fixed separately: `pluck` and `ids`
 
 cdbac993d (rails/rails 58372, merged 2026-08-05) makes `pluck` and `ids` on a new owner's collection return the records
 in memory, as its CHANGELOG entry says. They also mark it as loaded, on every kind of collection, plain `has_many`
-included. The parent 6fe06defa behaves like 8.1. [reads.rb](reads.rb) and the repro above show it. No app in the round
-hits it so far, so no fix is built.
+included. The parent 6fe06defa behaves like 8.1. [reads.rb](reads.rb) and the repro above show it. One Discourse
+spec hits it; [PLK1](../plk1/README.md) fixes it.
 
 ## Review
 

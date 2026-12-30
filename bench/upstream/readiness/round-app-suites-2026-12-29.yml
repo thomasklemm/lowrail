@@ -121,6 +121,7 @@ suites:
     bumps: { activestorage-hotcell-client: "1.2.0" }
     framework: minitest
     services: [postgres, redis]
+    alone_max: 0 # its test command has no single-test form, so a repeat is a full suite
     env: { RAILS_ENV: test, DATABASE_URL: "postgres://postgres@127.0.0.1:5432/loomio_test", REDIS_URL: "redis://127.0.0.1:6379/10",
            CANONICAL_HOST: localhost, DISABLE_DATABASE_ENVIRONMENT_CHECK: "1", MISE_NODE_VERSION: "26" }
     shims:

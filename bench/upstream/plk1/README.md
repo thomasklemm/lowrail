@@ -40,7 +40,11 @@ purpose.
 An empty `pluck` now behaves like no read at all. In three cases main's load happened to help, and these behave as on 8.1
 again: a record built and saved on its own after the `pluck` loses its join row when an early `after_create` reads the
 collection, `ids` with an `includes` scope misses a record built after the `pluck`, and a strict-loading owner raises on
-`to_a` after the save.
+`to_a` after the save. For the same reason `pick`, `one?`, `many?`, `include?` and `find` on a plain `has_many` miss a record
+built after an empty `pluck`, as they do on main without the `pluck`. A collection extension that overrides `records` or
+`load_target` is no longer asked by an empty `pluck`, as on 8.1.
+
+`pick` on an empty `has_many :through` still marks it as loaded, as on main; 8.1 doesn't. The fix leaves it.
 
 Rails tests on Ruby 4.1.0: all of Active Record on SQLite, 11,207 runs, with the 4 errors main has too (no `sqlite3` program
 here); all of Active Record on PostgreSQL, 12,693 runs, 0 failures; association, autosave, nested-attributes, calculation and
@@ -55,3 +59,4 @@ tests. It differs in one row above: a `has_many :through` ignores records built 
 ## Review
 
 Astra (T-01a2c399-ecb3-74d9-8889-e95fc2e593f6) rejected 9a44e6a12f and approved 97def3f300, on Ruby 4.0.7 and SQLite.
+Neon approved 97def3f300 on Ruby 4.0.10 and SQLite and found the extension, `pick` and `one?` cases, which we reproduced.

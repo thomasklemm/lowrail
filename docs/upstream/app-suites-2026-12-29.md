@@ -1,7 +1,7 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
 The apps' suites found four new Rails regressions, and a review of the first fix found three more cases without an app. HMT1
-is open as rails/rails 61165. SAR1 and PLK1 have reviewed fixes on our fork that are not open. AJK1 is fixed in its callers
+is open as rails/rails 61165. SAR1, PLK1 and HMT2 have fixes on our fork that are not open. AJK1 is fixed in its callers
 instead. DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a
 deliberate change, a gem, or an app's use of private API.
 
@@ -10,7 +10,8 @@ runs against 8-1-stable `db792e9640` (8.1.4.1), each app at its default branch's
 Ruby and the same bundle, apart from Rails and what it requires. 8-1-stable runs twice as the control. A failure counts if
 it shows in both runs on main and in neither on 8-1-stable. Manifest:
 [round-app-suites-2026-12-29.yml](../../bench/upstream/readiness/round-app-suites-2026-12-29.yml), run with the
-[readiness runner](readiness.md); raw runs: RAWRUNS.
+[readiness runner](readiness.md); raw runs:
+[71e53a6a1e.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/123f9b7a96553774a579cff00f114e2977369ac7/bench/upstream/readiness/round-app-suites-2026-12-29/71e53a6a1e.tar.xz).
 
 Classes, as before: (a) Rails regression, (b) deliberate change, (c) a gem that is incompatible with main, (d) the app's own
 use of private API. Compatibility fixes for (b) to (d) wait for the beta and are only recorded here.
@@ -56,7 +57,8 @@ seed. Reviewed fix on the fork. [Record](../../bench/upstream/sar1/README.md),
 **HMT2 (a): cleared keys and preset ids.** Also 66a63fcd9; found by review, no app hits it. A new owner's `has_many :through`
 raises `NoMethodError` when a built join record's polymorphic type was cleared, returns the old rows when a `belongs_to` on
 the way was cleared, and queries through a new record that already has an id.
-[Repro](../../bench/upstream/hmt1/stale_keys.rb).
+Fix on the fork, on top of HMT1's. Repros: [stale_keys.rb](../../bench/upstream/hmt1/stale_keys.rb),
+[stale_keys_nested.rb](../../bench/upstream/hmt1/stale_keys_nested.rb).
 
 **AJK1 (a): splatting `job.arguments` passes the keyword arguments as a positional Hash.** 9b973bf12 (rails/rails 60468)
 keeps them in a Hash subclass without the `ruby2_keywords` flag. 18 rubygems.org tests, and Solid Queue 1.7.2's concurrency

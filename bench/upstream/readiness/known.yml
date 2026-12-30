@@ -658,6 +658,22 @@ findings:
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: "fails on 8-1 and main alike, for example Bundler overrides_to_lock and frozen String literals"
+  - id: noise-loomio-plan
+    suite: loomio
+    test: "TopicWriteConcurrencyTest#test_overlapping_expiry_jobs_close_once"
+    signature: "PreparedStatementCacheExpired: ERROR: cached plan must not change result type"
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: in 1 of 7 full runs on main; the migration tests change tables while other connections hold prepared statements
+  - id: noise-loomio-base
+    suite: loomio
+    class: base-failing
+    signature: ""
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29 71e53a6a1e
+    note: 7 that fail on both trees here (contact form mail, screenshots, database URL)
   - id: DS1
     suite: discourse
     class: suite-did-not-load

@@ -1,5 +1,8 @@
 # Real Rails apps' own suites on rails main vs 8-1-stable (2026-11-04)
 
+Repeated on 2026-12-29 against main `71e53a6a1e`: [app-suites-2026-12-29](app-suites-2026-12-29.md), which also says which
+findings below still occur.
+
 Goal: unreleased regressions on main that hit real apps. Rails main `8b06b0eb98` against 8-1-stable `6e09124217`
 (both as `path:` gems), Ruby 4.0.9, one app checkout per Rails version. The two bundles differ only in Rails and
 the gems Rails main itself requires (herb, marcel 2.1, ractor-dispatch, psych, stringio). Control: 8-1-stable
