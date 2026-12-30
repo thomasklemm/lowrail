@@ -117,8 +117,8 @@ merges). **Twelve faults, each with a small fix.** Eleven are regressions from 8
 
 | | Merge | What breaks | State |
 | --- | --- | --- | --- |
-| **[TRX1](../../bench/upstream/trx1/README.md)** | 51238 | With two rich text forms on a page, the second editor shows and changes the first form's content | Held |
-| **[SLI1](../../bench/upstream/sli1/README.md)** | 58511 | Editing rich text raises when an attachment's partial has strict locals | Held |
+| **[TRX1](../../bench/upstream/trx1/README.md)** | 51238 | With two rich text forms on a page, the second editor shows and changes the first form's content | Fix open as rails/rails 61251 |
+| **[SLI1](../../bench/upstream/sli1/README.md)** | 58511 | Editing rich text raises when an attachment's partial has strict locals | Fix open as rails/rails 61253 |
 | **[UFC1](../../bench/upstream/ufc1/README.md)** | 54468 | Active Storage rejects unlinked files, such as large request bodies from Puma | rails/rails 61241 |
 | **[AJC1](../../bench/upstream/ajc1/README.md)** | 57140 | Test requests with `as: :json` and no params are sent as form data | rails/rails 61245 |
 | **[RIN1](../../bench/upstream/rin1/README.md)** | 50623 | `render(component)` raises when `render_in` forwards its arguments, as with ViewComponent under New Relic | Reviewed |
