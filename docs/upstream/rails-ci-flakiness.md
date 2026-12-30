@@ -242,6 +242,7 @@ a failure counts as a flake when fewer than half of the sibling jobs of its buil
 | `QueryIntentTest`, backoff past the retry deadline | 2 | 140973, Dec 30 | the first attempt takes longer than the 0.1 s deadline | rails/rails#61203 (QRD1) merged 2026-12-30 |
 | `AdapterThreadSafetyTest#test_#active?_is_synchronized` | 1 on main after rails/rails#61116 | 140978, Dec 30 | not established, see below | open |
 | `ActiveRecordTest`, `.disconnect_all!` | 1 on main's code (postgresql), 3 on backports | 140521, Dec 25 | the backports: rails/rails#60527 explains it; postgresql not established | open |
+| `ForkTrackerTest`, expected "forked", got "" | 2, both Ruby 3.4 (138669 and 141154) | 141154, Dec 30 | probably a callback unregistered during the callback loop, see below | FTK1, in review |
 | `TimeTravelTest#test_time_helper_freeze_time` | 1 | 139164, Dec 16 | reads the clock on both sides of a second | too rare |
 
 `AdapterThreadSafetyTest`: `verify!` reads `active?` before it takes the connection's lock. If another thread
@@ -250,6 +251,15 @@ already sent queries" on a healthy connection. Forcing that order reproduces the
 removes it. **That does not explain the CI failure:** the test opens no transaction, and the fixtures' transaction is gone
 after the first `disconnect!`. 1,800 runs on trilogy with MariaDB and 900 on SQLite did not fail. The change is kept as a
 patch (`flk2/A-verify-under-lock.patch`), not as a queue item.
+
+`ForkTrackerTest`: the child runs the fork callbacks with `@callbacks.each`. `EventedFileUpdateChecker` removes its
+callback in a finalizer. If a checker is collected after its callback ran, the list moves up and the next callback, the
+one the test waits for, is skipped. A probe that places Ruby's own GC at that point loses the callback in 60 of 60 forks on
+Ruby 4.1.0 and 3.4.13, and in 0 of 60 when the loop runs over a copy. In both red builds the checker tests ran shortly
+before. **That a GC ran there on CI is not shown:** without the placed GC, the failure did not occur in 46 runs of the test
+file on 4.1.0 or in 500 forks of an earlier probe. Only checkers without directories get that far: with a listener, the finalizer raises in
+`stop` ("can't be called from trap context") when Ruby starts the GC itself, and never unregisters. Probes: `ftk/` in the
+coordinator's orb backup.
 
 STC1 covers seven more Railties tests that start Chrome without opening a page (four in `test_runner_test.rb`, three in
 `active_job_adapter_test.rb`). They fail the same way when the download is blocked, but were not seen failing on
