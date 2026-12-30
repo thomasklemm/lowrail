@@ -100,16 +100,16 @@ Then: the oracle on booted census apps.
 ## Order
 
 Thomas, 2026-12-29: we can keep opening PRs and have more open at once, so there is no wait for a maintainer response
-and no cap (DECISIONS). Each PR still needs an approving review, Neon's review and his OK. Nine are open, none with a
+and no cap (DECISIONS). Each PR still needs an approving review, Neon's review and his OK. Eleven are open, none with a
 maintainer response. Next:
 
 1. RDX14, RBS aliases, is open as #1135 since 2026-12-30, with its precedence limits in the body
    ([cases](../../bench/upstream/rubydex_census/rdx14/README.md#what-the-slim-version-gets-wrong)).
-2. RDX15, doubled diagnostics, stacked on RDX13. Astra and Neon approve. Cosmetic, so it
-   opens only after #1134 is merged (Thomas, 2026-12-30).
-3. RDX16, names counted once and released twice: aborts the process after an edit. Astra and Neon approve. Waits for
-   Thomas's OK.
-4. RDX17, singleton ancestors after reopening. Independent of RDX16. Waits for Thomas's OK.
+2. RDX15, doubled diagnostics, stacked on RDX13. Open as #1137 since 2026-12-30. Cosmetic.
+   Once #1134 merges, rebase it to its own commit.
+3. RDX16, names counted once and released twice: aborts the process after an edit. Open as #1136 since
+   2026-12-30.
+4. RDX17, singleton ancestors after reopening. Independent of RDX16. Opens once Neon approves.
 5. The included-constant issue, approved by thermos-sol and Astra. No RDX12 PR: a fix on main conflicts with
    #1101/#1102 ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)).
 

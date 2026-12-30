@@ -44,3 +44,5 @@ graph["Segment"].references.count # => 1, expected 0
 Both indexers treated a parent they couldn't index as no parent. This skips the whole path and keeps the dynamic constant diagnostic, as already happens for `described_class::Segment`. `private_constant` and `alias_method` calls on a skipped path no longer apply to `self`.
 
 Like `class foo::Bar`, `class foo::Bar::Baz` and its body are no longer indexed. A `Class.new` or `Module.new` block assigned to a dynamic path is indexed as an anonymous class or module, so its constants still belong to the surrounding scope.
+
+#1137 (reporting a dynamic constant path once) is stacked on this one.

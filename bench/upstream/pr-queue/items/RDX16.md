@@ -18,16 +18,17 @@ impact: "deleting or editing a file with extend self, Foo ||= 1, alias_method, m
 evidence: [bench/upstream/rubydex_census/edits]
 rank: 1
 risky: false
-state: in-review
-pr:
-note: "Found 2026-12-30 by random edit sequences (Thomas: start that test). A method or constant name was counted once and released twice; Astra found the constant half while reviewing e2a68c47a7. No OK from Thomas to open yet. The branch is not pushed."
+state: ready
+pr: 1136
+note: "Found 2026-12-30 by random edit sequences (Thomas: start that test). A method or constant name was counted once and released twice; Astra found the constant half while reviewing e2a68c47a7. Thomas, 2026-12-30 08:19 UTC: set the order yourself, RDX15 can open too."
 contributing: "CONTRIBUTING: tests, clippy, rustfmt and rubocop; no CHANGELOG or sign-off asked. No PR template. CLA check on the PR"
 ci: {head: "4470182dc6", ran: ["bundle exec rake lint", "bundle exec rake compile", "bundle exec rdx lint", "bundle exec rake cargo_test", "bundle exec rake test"], skipped: ["macOS and Windows: no such machine", "Ruby 3.3 and 3.4: ran on 4.0.9 only", "license check: not run"]}
-ownership:
+ownership: {date: 2026-12-30, checked: ["open PRs naming retain_name, register_singleton_instance_method, visit_method_definition_node, deleting_document_keeps_names_used_by_others that change rust/rubydex/src/indexing/local_graph.rs, rust/rubydex/src/indexing/rbs_indexer.rs, rust/rubydex/src/indexing/ruby_indexer.rs, rust/rubydex/src/model/graph.rs, rust/rubydex/src/operation/ruby_builder.rs"], hits: []}
 passes:
   - {reviewer: astra, orb: "T-01a2c3da-c2e3-767d-8bbe-b1e7a57062d6", head: "e2a68c47a7", date: 2026-12-30, verdict: changes, open: "GPT-6.3 Astra; unused import fails clippy. Found the same miscount for constant names (extend self, A ||= 1), fixed in the next head"}
   - {reviewer: astra, orb: "T-01a2c3da-c2e3-767d-8bbe-b1e7a57062d6", head: "4470182dc6", date: 2026-12-30, verdict: approve, open: "GPT-6.3 Astra; head and text, 695 inputs per backend, no new overcount or undercount. Keep one PR"}
   - {reviewer: skeptic, head: "4470182dc6", date: 2026-12-30, verdict: approve, open: "Gemini 4 Neon; matrix of forms in both backends and RBS. Notes, not adopted: existing leaks (parameter names, private_constant targets) and a DefinitionId collision for top-level module_function with def, both on main"}
+  - {reviewer: thomas, orb: "T-01a22bdb-9859-7379-ab61-73a7358cb1c9", head: "4470182dc6", date: 2026-12-30, verdict: approve, open: "asked whether to open it; he answered to prioritise ourselves and that RDX15 can open too"}
 ---
 
 # Count every use of a name in a document
