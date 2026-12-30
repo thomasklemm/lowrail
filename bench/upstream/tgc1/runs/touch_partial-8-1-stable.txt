@@ -1,0 +1,19 @@
+# LOCK=0
+lean touch: changes={} with_lock=ok
+lean belongs_to touch: changes={} with_lock=ok
+lean belongs_to touch tx: changes={} with_lock=ok
+lean update: changes={} with_lock=ok
+other process changed title, belongs_to touch: changes={} with_lock=ok
+fresh touch: changes={} with_lock=ok
+{"title" => ["alpha", "zeta"]}
+dirty title kept: zeta 'zeta':1
+# LOCK=1
+lean touch: changes={} with_lock=ok
+lean belongs_to touch: changes={} with_lock=ok
+lean belongs_to touch tx: changes={} with_lock=ok
+lean update: changes={} with_lock=ok
+#<ActiveRecord::StaleObjectError: Attempted to touch a stale object: Doc.>
+other process changed title, belongs_to touch: changes={} with_lock=ok
+fresh touch: changes={} with_lock=ok
+{"title" => ["alpha", "zeta"]}
+dirty title kept: zeta 'zeta':1

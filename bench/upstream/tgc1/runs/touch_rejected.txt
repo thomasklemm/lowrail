@@ -1,0 +1,45 @@
+=== r81 90d8c33a0b
+deferred touch, then after_touch raises: yr=2001 changes=["updated_at"] database=2001
+touch of a deleted row: false changes={"q" => [2, 9]} saved=[]
+rolled back update, then touch of the deleted row: before=["n", "updated_at"] false changes=["n", "updated_at"] saved=[]
+readonly: update rolled back; touch true
+touch of a deleted row, generated column assigned: false changes={"dbl" => [4, 42]} saved={}
+only deferred, after_touch raises: yr=2001 changes=[] database=2001
+touch_later of a deleted row in a transaction:  changes={"dbl" => [4, 42], "n" => [2, 9]} saved={"dbl" => [nil, 4], "n" => [nil, 2]}
+touch of a deleted row in a transaction: false changes={"dbl" => [4, 42], "n" => [2, 9]} saved={}
+=== rmain c79dafb115
+deferred touch, then after_touch raises: yr=2026 changes=["updated_at", "yr"] database=2001
+touch of a deleted row: false changes={"q" => [2, 9]} saved=[]
+rolled back update, then touch of the deleted row: before=["n", "updated_at", "dbl", "yr"] false changes=["n", "updated_at", "dbl", "yr"] saved=[]
+readonly: update ActiveRecord::ReadonlyAttributeError: dbl; touch "ActiveRecord::ReadonlyAttributeError: dbl"
+touch of a deleted row, generated column assigned: false changes={"dbl" => [4, 42]} saved={}
+only deferred, after_touch raises: yr=2026 changes=["yr"] database=2001
+touch_later of a deleted row in a transaction:  changes={"dbl" => [4, 42], "n" => [2, 9]} saved={"dbl" => [nil, 4], "n" => [nil, 2]}
+touch of a deleted row in a transaction: false changes={"dbl" => [4, 42], "n" => [2, 9]} saved={}
+=== old4765 4765e21e87
+deferred touch, then after_touch raises: yr=2026 changes=["updated_at", "yr"] database=2001
+touch of a deleted row: false changes={"q" => [2, 9]} saved=[]
+rolled back update, then touch of the deleted row: before=["n", "updated_at", "dbl", "yr"] false changes=["n", "updated_at", "dbl", "yr"] saved=[]
+readonly: update ActiveRecord::ReadonlyAttributeError: dbl; touch "ActiveRecord::ReadonlyAttributeError: dbl"
+touch of a deleted row, generated column assigned: false changes={"dbl" => [4, 42]} saved={}
+only deferred, after_touch raises: yr=2026 changes=[] database=2001
+touch_later of a deleted row in a transaction:  changes={"n" => [2, 9]} saved={"dbl" => [nil, 4], "n" => [nil, 2]}
+touch of a deleted row in a transaction: false changes={"n" => [2, 9]} saved={"dbl" => [4, 42]}
+=== c79dafb115 + 4c8ccd95cf + 071c15d6e1
+deferred touch, then after_touch raises: yr=2001 changes=["updated_at"] database=2001
+touch of a deleted row: false changes={"q" => [2, 9]} saved=[]
+rolled back update, then touch of the deleted row: before=["n", "updated_at", "dbl", "yr"] false changes=["n", "updated_at", "dbl", "yr"] saved=[]
+readonly: update rolled back; touch "ActiveRecord::ReadonlyAttributeError: dbl"
+touch of a deleted row, generated column assigned: false changes={"dbl" => [4, 42]} saved={}
+only deferred, after_touch raises: yr=2001 changes=[] database=2001
+touch_later of a deleted row in a transaction:  changes={"dbl" => [4, 42], "n" => [2, 9]} saved={"dbl" => [nil, 4], "n" => [nil, 2]}
+touch of a deleted row in a transaction: false changes={"dbl" => [4, 42], "n" => [2, 9]} saved={}
+=== rev-b 157849aef5
+deferred touch, then after_touch raises: yr=2001 changes=["updated_at"] database=2001
+touch of a deleted row: false changes={"q" => [2, 9]} saved=[]
+rolled back update, then touch of the deleted row: before=["n", "updated_at", "dbl", "yr"] false changes=["n", "updated_at", "dbl", "yr"] saved=[]
+readonly: update rolled back; touch true
+touch of a deleted row, generated column assigned: false changes={"dbl" => [4, 42]} saved={}
+only deferred, after_touch raises: yr=2001 changes=[] database=2001
+touch_later of a deleted row in a transaction:  changes={"dbl" => [4, 42], "n" => [2, 9]} saved={"dbl" => [nil, 4], "n" => [nil, 2]}
+touch of a deleted row in a transaction: false changes={"dbl" => [4, 42], "n" => [2, 9]} saved={}

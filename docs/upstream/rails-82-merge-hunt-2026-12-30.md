@@ -9,6 +9,9 @@ shouldn't, without an error. Two have small fixes, both open upstream. The third
 | **HCC1** | rails/rails 60877, 2026-12-26 | Assigning a `has_many :through` of a new record raises after its join records were built, when the join model counter-caches the owner | Fix open as rails/rails 61222, [record](../../bench/upstream/hcc1/README.md) |
 | Array enums | rails/rails 54605, 2026-12-21 | With `load_defaults 8.2`, `Model.roles` in a class body loads the schema, so eager loading fails without a database | Posted as rails/rails 61208 |
 
+A [second pass](#second-pass-connections-schema-and-writes) over connections, schema and writes found two older ones on PostgreSQL: **GRO1** and **TGC1**.
+Their fixes are held for Thomas.
+
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
 ## Method
@@ -69,13 +72,50 @@ The merge list, probes, reviewer probes and full suite outputs are in
 * A partial record read back from Marshal returns `nil` for a column that wasn't selected. 8.1 does the same with the 7.1 format, and main
   has only that one.
 
+## Second pass: connections, schema, and writes
+
+The coordinating thread asked for the groups the first pass left out. No merge there loses or corrupts data. **Reading generated columns back
+after an `UPDATE` broke two things**, both on PostgreSQL only and since rails/rails 48628 (2026-05-14), before the window; rails/rails 59743
+(2026-12-19) extended them to models with a lock column. Both fixes are on the fork, held.
+
+| | What breaks | Who hits it |
+| --- | --- | --- |
+| **[GRO1](../../bench/upstream/gro1/README.md)** | Any `update` or `touch` of a record with an `attr_readonly` generated column raises | dataCycle-CORE's `Schedule`, from reading its code |
+| **[TGC1](../../bench/upstream/tgc1/README.md)** | After `touch`, a generated column counts as changed: `with_lock` raises, `save` sends an extra `UPDATE`. For a record loaded without a float generated column, `touch` itself raises | No app confirmed; a record loaded without the column is enough |
+
+Trees: 8-1-stable `90d8c33a0b`, main `645b605970` (schema fuzz, test transactions and both fixes: `c79dafb115`); Ruby 4.1.0, PostgreSQL 17, MariaDB 11.8 with trilogy, SQLite.
+
+| Area | Merges | Probe | Verdict |
+| --- | --- | --- | --- |
+| Lost connections, interrupts, restored and aborted transactions | 60105, 60562, 60593, 60594, 60597, 60598, 60608, 60625, 60658, 60673, 60674, 60738, 60742 and others | 10,000 seeds on PostgreSQL, 5,000 on MariaDB, with connections killed and threads interrupted | No row lost without an error on main. `NoMethodError` escapes only on 8.1 |
+| Pools, `load_async`, roles, forks | 60381, 60600, 60648, 60650, 60652, 60672, 60010, 60297 | 41 cases × 2 executors × 3 databases | One difference: main fixes a spurious `FutureResult::Canceled` |
+| Lazy test transactions | 60684 | 22 cases × `lock_threads` × 3 databases, each in its own process | One narrow leak, below. Threads that share a connection with `lock_threads` off fail on both |
+| Migrations of older versions on PostgreSQL | 59262, 60116, 60113, 58448, 57536, 60193 | 66 operations × 10 migration versions, with and without a table prefix | Same tables, except documented changes |
+| Random migrations, reverts, dump and load | about 50 | 299 seeds per database | Fixes and intended changes. On MariaDB, `t.remove` of a foreign key column now works, and `indexes` is sorted by name |
+| Bulk writes through relations | 60726, 60458, 60325, 60507 | 10,000 per database, every row compared | Only the announced errors for `with` and `distinct`, and an 8.1 bug with `where.not(n: [0, nil]).rewhere` that main fixes |
+| Single-record writes | 56714, 60194, 60953, 59440, 59743, 60770, 60380, 56295, 60483, 60827, 59814, 61123 | 2,000 sequences per database, with and without partial inserts, state and stored rows compared | **GRO1, TGC1**; the rest are fixes |
+
+[Probes, outputs, suites and the reviewers' scripts](https://github.com/thomasklemm/lowrail-data/blob/d00461ddc7536b10036472f4f969238c0421aabe/bench/upstream/merge_hunt_2026_12_30/second-pass.tar.xz).
+
+**Already reported:** `add_index` and `t.index` with an array fail for column names with a space or a dash, so an app with such an index can't load
+its `schema.rb`. The cause is rails/rails 55100 (2026-05-14), and the open rails/rails 60919 fixes it.
+
+Not regressions, but they can surprise an app:
+
+* **A raw connection kept from before the test** (`RAW = connection.raw_connection`) and used before any other query writes outside the test's
+  transaction since rails/rails 60684, so the row stays. Asking for `raw_connection` inside the test works. Not reported.
+* **SQLite `change_column` keeps the old default, null and limit** since e5b18066fe, as PostgreSQL and MariaDB do for the default and null. Changing
+  `decimal(10,3)` to `:decimal` without options now raises `ArgumentError`.
+* **`normalizes` on a generated column** also runs on the value an `UPDATE` returns (48628), so the record can differ from what `find` reads.
+* **Explicit `nil`** for a nullable column with a default function is now stored as `NULL` (56714, 60194).
+
 ## Not checked
 
-* **MySQL and MariaDB**, all of it. Most probes ran on SQLite only.
+* **MySQL and MariaDB** in the first pass; the second covers MariaDB with trilogy, not MySQL or mysql2 (such as 60938). Most first-pass probes ran
+  on SQLite only.
 * **ZJIT** ran only on attributes, inline templates, callbacks, the query cache and TSD1's conditions.
-* **Connections and pools:** reconnects, pinned and reaped connections, async queries and `load_async` were read at most, not probed. They are the
-  largest untested group, about 80 merges.
 * **Ractor** changes, and rails/rails 59369 (frozen `Symbol#to_s`), which needs a Ruby below 4.1.
-* **Schema:** migrations, schema dumps and constraints, about 50 merges.
 * `limits_per_record`, `distinct_on` and `has_json`, which are new in 8.2, except where old code reaches them.
-* Many of the 630 merges were ranked by title only; I kept no exact count. TSD1 had a harmless title, so more like it can be left.
+* PostgreSQL below 17 or above it, and the SQL behind schema dumps of extensions, partitions and enums beyond the cases above.
+* Many of the 630 merges were still only ranked by title; I kept no exact count. The second pass read about 110 more diffs. TSD1 had a harmless title,
+  so more like it can be left.

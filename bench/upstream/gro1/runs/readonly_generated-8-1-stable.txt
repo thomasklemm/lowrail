@@ -1,0 +1,18 @@
+# LOCK=0
+raise=true create: "a b" row=[["a", "a b"]]
+raise=true update: ["a b", ["first", "updated_at"]] row=[["z", "z b"]]
+raise=true touch: true row=[["a", "a b"]]
+raise=true assign: !! ActiveRecord::ReadonlyAttributeError: full row=[["a", "a b"]]
+raise=false create: "a b" row=[["a", "a b"]]
+raise=false update: ["a b", ["first", "updated_at"]] row=[["z", "z b"]]
+raise=false touch: true row=[["a", "a b"]]
+raise=false assign: "x" row=[["a", "a b"]]
+# LOCK=1
+raise=true create: "a b" row=[["a", "a b"]]
+raise=true update: ["a b", ["first", "lock_version", "updated_at"]] row=[["z", "z b"]]
+raise=true touch: true row=[["a", "a b"]]
+raise=true assign: !! ActiveRecord::ReadonlyAttributeError: full row=[["a", "a b"]]
+raise=false create: "a b" row=[["a", "a b"]]
+raise=false update: ["a b", ["first", "lock_version", "updated_at"]] row=[["z", "z b"]]
+raise=false touch: true row=[["a", "a b"]]
+raise=false assign: "x" row=[["a", "a b"]]

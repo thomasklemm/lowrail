@@ -1,0 +1,35 @@
+=== pg r81 90d8c33a0b
+partial record, float column: touch true
+partial record, float column: update true
+normalizes: found "RAILS", after update "RAILS", found again "RUBY"
+readonly changed in place: touch "ActiveRecord::ReadonlyAttributeError: code", changes ["updated_at", "code"], database "safe"
+=== pg rmain c79dafb115
+partial record, float column: touch "NoMethodError: undefined method 'to_f' for an instance of Object"
+partial record, float column: update true
+normalizes: found "RAILS", after update "ruby", found again "RUBY"
+readonly changed in place: touch "ActiveRecord::ReadonlyAttributeError: code", changes ["code", "updated_at"], database "safe"
+=== pg rbis cb57b0504f
+partial record, float column: touch "NoMethodError: undefined method 'to_f' for an instance of Object"
+partial record, float column: update true
+normalizes: found "RAILS", after update "ruby", found again "RUBY"
+readonly changed in place: touch true, changes ["code"], database "safe"
+=== pg rpar d0e8ec596c
+partial record, float column: touch true
+partial record, float column: update true
+normalizes: found "RAILS", after update "ruby", found again "RUBY"
+readonly changed in place: touch "ActiveRecord::ReadonlyAttributeError: code", changes ["code", "updated_at"], database "safe"
+=== pg rev-b 157849aef5
+partial record, float column: touch true
+partial record, float column: update true
+normalizes: found "RAILS", after update "ruby", found again "RUBY"
+readonly changed in place: touch true, changes ["code"], database "safe"
+=== sqlite r81 90d8c33a0b
+readonly changed in place: touch "ActiveRecord::ReadonlyAttributeError: code", changes ["updated_at", "code"], database "safe"
+=== sqlite rmain c79dafb115
+readonly changed in place: touch "ActiveRecord::ReadonlyAttributeError: code", changes ["code", "updated_at"], database "safe"
+=== sqlite rbis cb57b0504f
+readonly changed in place: touch true, changes ["code"], database "safe"
+=== sqlite rpar d0e8ec596c
+readonly changed in place: touch "ActiveRecord::ReadonlyAttributeError: code", changes ["code", "updated_at"], database "safe"
+=== sqlite rev-b 157849aef5
+readonly changed in place: touch true, changes ["code"], database "safe"
