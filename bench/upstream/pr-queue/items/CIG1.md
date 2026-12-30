@@ -20,7 +20,7 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; no CHANGELOG for test changes"
 ci: {head: "2aae6a48c1b9ac977e52ae000ca061cbbb9e2743", ran: ["the file on Ruby 4.1.0: 42 runs, no failures", "rubocop on the changed file"], skipped: ["the other Ruby versions of the CI matrix"]}
-state: ready
+state: merged
 pr: 61204
 note: "2026-12-30: found by the second flaky-test survey. Eight processes running the parallel group tests at once: 59 of 60 runs fail before, 0 of 60 after. With both cleanups removed, or the steps run in sequence, the new tests fail. The progress thread sleeps in steps of 0.1 s, so an idle run takes 0.30 s of the old 0.35 s limit and 0.60 s of the new 1 s limit (8 runs each): the room for a slow machine grows from 0.05 to 0.4 s, and CI missed the old limit by 0.003 s at most. Both reviewers first asked for steps that wait for each other; kept the time limit because that needs more code than two rare failures justify."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #56774"], hits: ["references #56774: rails/rails#58463 (PR, open, carldaws): Only generate the CI checks group when it has steps"]}

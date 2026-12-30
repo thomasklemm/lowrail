@@ -20,7 +20,7 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "18cfe032c352ba56c9389f75418f4a45011bcfe3", ran: ["Active Support time_zone, time_with_zone and date_time tests, Ruby 4.1.0: no failures","all Active Support tests except Redis and Memcached in one process: 2 backtrace cleaner failures, which main also has in that setup", "bundle exec rubocop on the changed files"], skipped: ["the full Active Support rake run passed on 47742bd6a7, the same code before the rebase and a comment fix, not rerun","the other Ruby versions of the CI matrix"]}
-state: ready
+state: merged
 pr: 61200
 note: "2026-12-30: Thomas approved opening it once Neon approved. Rebased; the method comment no longer says seconds (Neon), the commit message names the cause by SHA. Neon also found that adding an Integer to a TimeWithZone built from a DateTime adds days; 8.1 does that too, so it is not part of this fix. 2026-12-30: found by the app-suite run of Zammad."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #59475","open PRs naming spring_forward_gap_for_local that change activesupport/lib/active_support/values/time_zone.rb"], hits: []}

@@ -107,10 +107,6 @@ from 2012.
 | [Shopify/rubydex#1135](https://github.com/Shopify/rubydex/pull/1135) | RDX14 | 2026-12-30 | awaits approval | Index RBS class and module aliases |
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
-| [rails/rails#61200](https://github.com/rails/rails/pull/61200) | TWG1 | 2026-12-30 | passed | Shift a `DateTime` in a DST gap by seconds, not days |
-| [rails/rails#61202](https://github.com/rails/rails/pull/61202) | STC1 | 2026-12-30 | passed | Don't download Chrome in Railties tests |
-| [rails/rails#61203](https://github.com/rails/rails/pull/61203) | QRD1 | 2026-12-30 | passed | Fix flaky retry deadline test in `QueryIntentTest` |
-| [rails/rails#61204](https://github.com/rails/rails/pull/61204) | CIG1 | 2026-12-30 | passed | Fix flaky parallel group tests in `ContinuousIntegrationTest` |
 
 ### Open issues
 

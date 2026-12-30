@@ -20,7 +20,7 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; no CHANGELOG for test changes"
 ci: {head: "ef9289c73562153c23f3d993318f8ddfb7d32717", ran: ["the file on sqlite3_mem, sqlite3_ractor and trilogy with MariaDB, Ruby 4.1.0: 18 runs each, no failures", "rubocop on the changed file"], skipped: ["the other Ruby versions of the CI matrix"]}
-state: ready
+state: merged
 pr: 61203
 note: "2026-12-30: found by the second flaky-test survey. A 0.15 s stall in the first attempt reproduces the CI error before and passes after. Giving up after the backoff when the deadline has passed fails the new test."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #60315"], hits: []}
