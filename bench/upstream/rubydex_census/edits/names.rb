@@ -1,0 +1,3 @@
+arg = ARGV.dup; load File.join(__dir__, "edits.rb")
+{ "extend self" => "module A; extend self; end", "extend A" => "module A; extend A; end", "A ||= 1" => "A ||= 1", "A = 1" => "A = 1", "A ||= B" => "A ||= B", "Foo::A ||= 1" => "Foo::A ||= 1", "A += 1" => "A += 1", "A &&= 1" => "A &&= 1", "include self" => "module A; include self; end", "A, B = 1, 2" => "A, B = 1, 2", "class << self" => "class A; class << self; def x; end; end; end", "A.x" => "class A; end; A.x", "def A.x" => "class A; end; def A.x; end", "private_constant" => "A = 1; private_constant :A" }.each { |k, src|
+  r = guarded({ "a.rb" => ["p A, Foo::A"], "b.rb" => [src] }, [["b.rb", nil]], last_only: true); puts "#{k.ljust(18)} #{r ? "DIFF #{r[1].first.inspect[0, 130]}" : "same"}" }

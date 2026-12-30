@@ -91,7 +91,11 @@ matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each
    20 census apps on main, 563 with RDX13 ([cases](../../bench/upstream/rubydex_census/rdx13/README.md)). Cosmetic. Built
    as RDX15.
 
-Then: the oracle on booted census apps, and random edit sequences comparing an incremental graph with a fresh one.
+4. Random edit sequences comparing an incremental graph with a fresh one, run 2026-12-30: RDX16 (process abort), RDX17
+   (stale singleton ancestors) and an abort in another contributor's PR #1088
+   ([evidence](../../bench/upstream/rubydex_census/edits/README.md)).
+
+Then: the oracle on booted census apps.
 
 ## Order
 
@@ -103,7 +107,10 @@ maintainer response. Next:
    ([cases](../../bench/upstream/rubydex_census/rdx14/README.md#what-the-slim-version-gets-wrong)).
 2. RDX15, doubled diagnostics, stacked on RDX13. Astra and Neon approve. Cosmetic, so it
    opens only after #1134 is merged (Thomas, 2026-12-30).
-3. The included-constant issue, approved by thermos-sol and Astra. No RDX12 PR: a fix on main conflicts with
+3. RDX16, names counted once and released twice: aborts the process after an edit. Astra and Neon approve. Waits for
+   Thomas's OK.
+4. RDX17, singleton ancestors after reopening. Independent of RDX16. Waits for Thomas's OK.
+5. The included-constant issue, approved by thermos-sol and Astra. No RDX12 PR: a fix on main conflicts with
    #1101/#1102 ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)).
 
 The alias-order case (RDX11) is already reported as #811, open with correctness still under consideration, and has no
