@@ -20,7 +20,7 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "ac0f7149953e7803fa5ccb51672506c8c514f814", ran: ["all Action Pack tests (bundle exec rake test), Ruby 4.1.0: 4676 runs, no failures", "bundle exec rubocop on the changed files"], skipped: ["the other Ruby versions of the CI matrix"]}
-state: ready
+state: merged
 pr: 61225
 note: "2026-12-30: built at the coordinator's request; Thomas decides whether to open it. The gem's open pull requests 31 and 32 define action_name in the gem instead; the author of 31 wrote that the module is expected to be used in controllers. rails/rails 59715 (byroot, merged) says there is no reason to break the gem. rails/rails 56350, merged the same day as 56355, broke it first, through logger."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #56355","open PRs naming csrf_token_fallback, instrument_csrf_event that change actionpack/lib/action_controller/log_subscriber.rb, actionpack/lib/action_controller/metal/request_forgery_protection.rb"], hits: ["references #56355: cookpad/omniauth-rails_csrf_protection#31 (PR, open, ilianah): Define action_name for OmniAuth::RailsCsrfProtection::TokenVerifier","references #56355: cookpad/omniauth-rails_csrf_protection#32 (PR, open, federico-carrocera): Update invalid authenticity token exceptions"]}
