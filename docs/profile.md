@@ -32,7 +32,7 @@ measured speedup.
 Add the gem to the development and test group, unrequired:
 
 ```ruby
-gem "lowrail-profile", git: "https://github.com/thomasklemm/lowrail", glob: "gem/lowrail-profile.gemspec", group: [:development, :test], require: false
+gem "lowrail-profile", group: [:development, :test], require: false
 ```
 
 `--workloads` in production (below) needs the gem installed there too: list it in a group your production
@@ -492,7 +492,7 @@ the harness left out) are in the profile's top N. The census's own A/A overlap i
 | Campfire, own suite, dev/test lines left out | 666 | 9 | 17 | 37 | 8 | |
 | Blog, the census's 5 GETs replayed in production, vs the census's 5 GET workloads | 100 | 9 | 16 | 45 | 19 | 20 (Rails 19) |
 
-**Where they agree.** Lines both reach have nearly the same cost per request. Replaying the same GETs in production (then `--paths`, now `--workloads`; [below](#workloads-against---paths)), the
+**Where they agree.** Lines both reach have nearly the same cost per request. Replaying the same GETs in production (then `--paths`, now `--workloads`; [below](#--workloads-against---paths)), the
 counts matched the census within about 1% (on these GETs, before the review fixes): `useragent` `browsers/base.rb:120` 32.67 against 33.00,
 `output_safety.rb:245` 30.81 against 31.40, `sqlite3` `statement.rb:143` 18.66 against 19.00. The 1% is the warm
 column leaving out each line's first of 100 requests. On Campfire's suite the same `uri` and `rack` lines lead both

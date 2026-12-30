@@ -33,8 +33,8 @@ A change that makes the code noticeably harder to read is shrunk or dropped, eve
 We choose the measurements that fit the change, always against the same commit without it, and measure that commit
 twice (A/A) to know the noise floor:
 
-* **Per call:** objects, Callgrind instructions with GC disabled, or elapsed time, on Ruby 4.0.10 (interpreter and YJIT)
-  and Ruby master (ZJIT). Wall time on shared machines is noisier than these effects, so instruction counts carry the
+* **Per call:** objects, Callgrind instructions with GC disabled, or elapsed time, on Ruby 4.1.0 (interpreter and YJIT)
+  and Ruby master (ZJIT). Numbers measured before 2026-12-25 name an older Ruby. Wall time on shared machines is noisier than these effects, so instruction counts carry the
   comparison.
 * **ruby-bench:** railsbench, lobsters and shipit, to place the change in a whole benchmark. Most single changes
   are within noise there; those results stay in the measurement record.

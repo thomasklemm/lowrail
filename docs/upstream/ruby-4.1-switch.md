@@ -1,8 +1,8 @@
 # Ruby 4.1.0 switch: pins, dry run and release-day steps
 
-Ruby 4.1.0 is due on 2026-12-25 (4.1.0-preview2 was tagged on 2026-12-08, no RC). On release day the routine
-census cell, CI's lowrail-profile matrix and the Ruby differential gain 4.1.0. The 4.0.7 pins stay. A
-dry run on preview2 passed in the interpreter, YJIT and ZJIT. It turned up four traps, fixed or written into the
+**Done.** Ruby 4.1.0 was released on 2026-12-25 and is the evidence pin since that day
+([baseline](#release-410-baseline-2026-12-25)). CI's lowrail-profile matrix followed on 2026-12-26. The plan below was
+written before the release and is kept as it was. The 4.0.7 pins stay. A dry run on preview2 passed in the interpreter, YJIT and ZJIT. It turned up four traps, fixed or written into the
 steps below: census variants, a census `--aa` bug, a mise build without ZJIT, and builds that can share one
 `RUBY_DESCRIPTION`.
 

@@ -1,17 +1,17 @@
 # Rails allocation census: `script/census`
 
-One command runs the census of censuses 4 and 5: real apps on Rails main (SQLite, PostgreSQL, MySQL), 97
+One command runs the census: real apps on Rails main (SQLite, PostgreSQL, MySQL), their
 request, job and mailer workloads, interpreter and JIT modes, an A/A baseline, allocation sites attributed by file
 and line, a breadth-first ranking, comparisons of patched Rails branches against the base with behavior controls,
 and the open rails/rails PRs that touch the ranked lines. Rails ref, Ruby and mode are parameters. The same steps
 therefore serve a Rails-main round, a Ruby 4.1.0 vs ruby-master comparison (`--ruby`) and a JIT vs interpreter
 comparison (`--modes`, `LABEL:MODE`).
 
-Results are allocation counts only. No timing is inferred from them. Speed claims need `lowrail bench`
-([bench.md](../bench.md)).
+Results are allocation counts only. No timing is inferred from them. Numbers for a pull request come from
+`script/upstream-bench` ([body-numbers.md](body-numbers.md)).
 
-`script/census watch` reruns the census daily at current rails/rails `main` against the last recorded `main`. It
-attributes new allocations and SQL or behavior-control diffs to commits: [rails-main-watch](rails-main-watch/README.md).
+`script/census watch` reruns the census at current rails/rails `main` against the last recorded `main` (last recorded
+run: 2026-11-04). It attributes new allocations and SQL or behavior-control diffs to commits: [rails-main-watch](rails-main-watch/README.md).
 
 `script/rails-main-boot` is the weekly boot check before 8.2: which census apps no longer bundle, boot, eager-load or
 run on `main` compared with the latest 8.1 release, bisected to the introducing PR: [rails-main-boot](rails-main-boot.md).
@@ -609,7 +609,7 @@ Per workload it reports the exact instructions per operation of the measuring th
 its nearest Ruby frame, so C functions count for the Ruby line that called them. `rank --by method` ranks by self
 instructions. `--objects` adds the objects column from a `script/census` label on the same pin. Under YJIT only
 JIT-flat workloads are ranked (the gate is in the [census 8 method](rails-main-census-8.md#pins-and-method)).
-Instruction counts follow invariant 4: a CPU ranking points at candidates, and a candidate's own claim is its
+A CPU ranking only points at candidates: a candidate's own claim is its
 per-call Callgrind micro ([micro.rb](../../bench/upstream/census8/micro.rb), [ir.sh](../../bench/upstream/census8/ir.sh))
 against an A/A.
 

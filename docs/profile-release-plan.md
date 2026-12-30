@@ -10,7 +10,7 @@ M5 Astra pass: [review and adversarial checks](upstream/profile-release-astra-re
 required** (2026-11-25): child exit status, hidden production databases, install paths with spaces, and empty
 measurement validation. Fixes and confirmation are required before M5 can pass; this is not release approval.
 
-[PLAN.md §0.7](PLAN.md#0-what-changed-since-this-plan-2026-10-20) moved Lowrail to discovery first: runtime lowering
+[PLAN.md §0.7](https://github.com/thomasklemm/lowrail/blob/engine-archive-2026-12-21/docs/PLAN.md#0-what-changed-since-this-plan-2026-10-20) moved Lowrail to discovery first: runtime lowering
 is parked, and measurements feed upstream fixes and advisory types/MCP. This is the third bet: make
 [`lowrail-profile`](profile.md) a tool a Rails team installs on its own app to see avoidable work per request, job,
 mail and Action Cable action, in its code and its gems, on the evidence standard Lowrail holds itself to.

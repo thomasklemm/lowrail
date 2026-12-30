@@ -1,4 +1,12 @@
-# Ruby 4.1 preview / ZJIT investigation
+# Ruby 4.1 preview study (October 2026, archived)
+
+> **Ruby 4.1.0 was released on 2026-12-25 and is Lowrail's evidence pin.** Current pages:
+> [the switch to 4.1.0](upstream/ruby-4.1-switch.md), [Rails' own suites](upstream/ruby-4.1-rails-2026-12.md),
+> [gems](upstream/ruby-4.1-gems-2026-12.md), [large apps](upstream/ruby-4.1-heavy-apps.md).
+>
+> This page records how the lowering engine ran on 4.1.0-preview1. The engine left main on 2026-12-21; its commands and
+> paths work only at the tag `engine-archive-2026-12-21` ([restoring it](prototype.md#restoring-the-engine)). "Primary",
+> "preview" and "now" below mean October 2026.
 
 2026-10-20. **Ruby 4.0 and 4.1 are correctness targets; 4.0.7 remains the
 measurement primary while 4.1 is a preview.** Ruby 3.4 is no longer a target.

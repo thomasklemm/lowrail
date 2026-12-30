@@ -6,11 +6,11 @@ script. In every cell it measures base twice as an A/A, and it does not print a 
 
 ```sh
 bash script/bench-valgrind ~/w/valgrind-brk512        # once per orb; the pinned 3.19.0 with the 512 MiB brk
-mise exec ruby@4.0.9 -- script/upstream-bench \
+mise exec ruby@4.1.0 -- script/upstream-bench \
   --out bench/upstream/<topic>/body/<ID> \             # must not exist; commit it with the item
   --base ../rails-main --candidate ../rails-branch \   # worktrees at built_on and head
   --gems activesupport,activemodel,actionview \        # loaded from each tree by path (default: root gemspec)
-  --ruby 4.0.9 --valgrind ~/w/valgrind-brk512 \
+  --ruby 4.1.0 --valgrind ~/w/valgrind-brk512 \
   --ips 3 --names main,branch \                        # optional benchmark-ips; column names
   bench/upstream/<topic>/<ID>_body.rb
 ```
@@ -52,7 +52,7 @@ UpstreamBench.report("errors[:title]") { post.errors[:title] }
 ## What it measures
 
 Each process gets bench.md's fixed heap floors (`RUBY_GC_HEAP_0..4_INIT_SLOTS` 1,000,000 / 250,000 / 100,000 /
-20,000 / 10,000), no `RUBYOPT`, and a Gemfile per side that loads the named gems from that tree. The run refuses
+20,000 / 10,000; Ruby 4.1.0 [ignores them](census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)), no `RUBYOPT`, and a Gemfile per side that loads the named gems from that tree. The run refuses
 when the two sides resolve different third-party gems.
 
 * **Objects per call:** 3,000 warm-up calls, `GC.start`, GC off, then windows of 1,000 and 2,000 calls; the

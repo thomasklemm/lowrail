@@ -1,8 +1,11 @@
-# Upstream findings
+# Upstream findings, October 2026
+
+> **Record of the first upstream findings.** Current state: [every PR with its result](upstream/contributions.md),
+> [open PRs](upstream/inventory.md) and [how we find changes](upstream/method.md). The rules, PR limits and open work
+> named below are those of October 2026.
 
 Profiling findings that are best fixed in the gem that causes them, so every
-user of that gem benefits. Lowrail passes cover apps on older versions; the
-upstream fix removes the cause.
+user of that gem benefits.
 
 What gets merged upstream, and where to bet next: [PR retrospective 2026-11-04](upstream/pr-retrospective.md) (111
 PRs) and [second round 2026-11-17](upstream/pr-retrospective-2026-11-17.md) (105 PRs).
@@ -10,26 +13,11 @@ PRs) and [second round 2026-11-17](upstream/pr-retrospective-2026-11-17.md) (105
 | Finding | Measured | Gem / version | Proposed fix | Status |
 |---|---|---|---|---|
 | Cheap method-lookup assumption checks without suppressible Ruby hooks | Fizzy `/bubbles`: 20 global-epoch bumps/request, zero invalidations of 12 selected held tokens; reviewed token read/guard 184/202 interpreter, 103/106 YJIT Ir; C check 26 Ir | MRI master base `cfa50b0` | Experimental scoped method tokens; global epoch rejected for churn | Owner posted [Feature #22459](https://bugs.ruby-lang.org/issues/22459); mame asked for the concrete use case ([note 2](https://bugs.ruby-lang.org/issues/22459#note-2)), owner answered with the specializer/fallback example ([note 3](https://bugs.ruby-lang.org/issues/22459#note-3), memoization/DI motivation withdrawn); [review fix](https://github.com/thomasklemm/ruby/commit/a30db2f20843940c089bd8247135a7c7cd475ca5), 13 tests/97 assertions on interpreter and YJIT. [Evidence](upstream-drafts/ruby-method-token-evidence.md), unposted [replacement description](upstream-drafts/ruby-method-token-description.md) and [journal note](upstream-drafts/ruby-method-token-journal-note.md); detached pinned cohort passed A/A, heap and JIT gates; first post-fix attempt remains INVALID for harness drift. No upstream PR. **Declined in substance (checked 2026-11-02):** alanwu sees no reason to ship and maintain an experimental internal primitive ([note 4](https://bugs.ruby-lang.org/issues/22459#note-4)); tenderlovemaking calls it the JIT's responsibility and suggests fixing such code upstream in the framework ([note 5](https://bugs.ruby-lang.org/issues/22459#note-5)). Issue still open; do not post the drafts or push further, see [DECISIONS](DECISIONS.md#lowrail-reoriented-toward-upstream-fixes-and-advisory-types-2026-11-02) |
-| `InertiaRails::Configuration` binding re-extracts the option Hash and scans props on every render | Lowrail micro 4.5–5.6 → 2.1–2.3 µs/bind, 5 → 3 objects ([pass](passes/inertia-config.md)); PR's synthetic YJIT pairs −38.6 to −143.3 µs/request | `inertia_rails` 3.21–3.23 | Cheaper configuration binding and plain-data scans | [PR #437](https://github.com/inertiajs/inertia-rails/pull/437) open, upstream CI pending |
-| `Manifest#digest` re-reads and MD5-hashes the Vite manifest on every call; with a lazy Inertia version proc that is every request | ~279 µs/call; 12.8–15.8% self per JSON request in [Private Rails app with Inertia Rails](m0/private-inertia-app.md). Historical version-once-at-boot experiment: two pages −19% and −23%, one within noise (production mode, 5 interleaved pairs); not a general speed claim | `rails_vite` (public gem) | Memoize the digest outside `Rails.env.local?` like `Manifest#data`; do not cache `"no-manifest"` | [issue #56](https://github.com/skryukov/rails_vite/issues/56), [PR #57](https://github.com/skryukov/rails_vite/pull/57) open |
-| CSP importmap processing (`InlineScriptHashes#script_locations`) on every cached page | M0: 34.8% inclusive; 90 joins / request for one location. Method micro: 1265.45 → 26.56 µs; instruction A/A failed, not an accepted request-speed claim | **Campfire app code**, not an uncached importmap-rails 2.2.2 / Propshaft 1.3.2 resolver | Parse the request base once, keep `URI.join` per import (180 → 91 parses); the earlier process-local cache draft was not published | [PR basecamp/once-campfire#374](https://github.com/basecamp/once-campfire/pull/374) open: method 1,682 → 678 µs/call (YJIT), 5,696 → 2,306 allocations; CSP/HTML byte-identical; request medians noisy, no request claim; hosted CI green. [Investigation](passes/importmap.md): whole-method Lowrail reuse refused under Rails' regexp timeout; no new pass or setup hook |
+| `InertiaRails::Configuration` binding re-extracts the option Hash and scans props on every render | Lowrail micro 4.5–5.6 → 2.1–2.3 µs/bind, 5 → 3 objects ([pass](passes/inertia-config.md)); PR's synthetic YJIT pairs −38.6 to −143.3 µs/request | `inertia_rails` 3.21–3.23 | Cheaper configuration binding and plain-data scans | [PR #437](https://github.com/inertiajs/inertia-rails/pull/437) merged 2026-11-18 |
+| `Manifest#digest` re-reads and MD5-hashes the Vite manifest on every call; with a lazy Inertia version proc that is every request | ~279 µs/call; 12.8–15.8% self per JSON request in [Private Rails app with Inertia Rails](m0/private-inertia-app.md). Historical version-once-at-boot experiment: two pages −19% and −23%, one within noise (production mode, 5 interleaved pairs); not a general speed claim | `rails_vite` (public gem) | Memoize the digest outside `Rails.env.local?` like `Manifest#data`; do not cache `"no-manifest"` | [PR #57](https://github.com/skryukov/rails_vite/pull/57) merged 2026-11-12 |
+| CSP importmap processing (`InlineScriptHashes#script_locations`) on every cached page | M0: 34.8% inclusive; 90 joins / request for one location. Method micro: 1265.45 → 26.56 µs; instruction A/A failed, not an accepted request-speed claim | **Campfire app code**, not an uncached importmap-rails 2.2.2 / Propshaft 1.3.2 resolver | Parse the request base once, keep `URI.join` per import (180 → 91 parses); the earlier process-local cache draft was not published | [PR basecamp/once-campfire#374](https://github.com/basecamp/once-campfire/pull/374), closed unmerged 2026-11-18: method 1,682 → 678 µs/call (YJIT), 5,696 → 2,306 allocations; CSP/HTML byte-identical; request medians noisy, no request claim; hosted CI green. [Investigation](passes/importmap.md): whole-method Lowrail reuse refused under Rails' regexp timeout; no new pass or setup hook |
 | `SchemaContext::Attributes#builder` builds a new `AttributeSet::Builder` and a primary-key defaults subset on every `attributes_builder` call (about 4 objects per loaded row) | Campfire `Message` load-only: 60.8 → 37.2 µs at 20 rows with a guarded per-model variant (`+ar_instantiate`) | Rails main at e3d5c569 (Campfire's pin) | none needed | **already fixed upstream**: [rails/rails@f126797d45](https://github.com/rails/rails/commit/f126797d45) (2026-10-15) builds the builder once. Campfire's pin predates it; the pass's alpha gain will disappear on current main |
 | `MessagesHelper#message_fragment_cache_key` serializes live message/room/creator/body/boost dependencies and SHA-256 hashes them during collection cache-key construction | **14.08%** of uncached-room request raw-stack weight allocated exclusively to this helper's subtree (Lowrail absent, production Ruby 4.0.7 +YJIT, StackProf wall, 1,000 requests; response cache off, fragment caches warm). Cost share, not intrinsic self time or removable saving | **Campfire app code**, corpus pin, not an Action View/I18n defect | Investigation only: preserve content-based detection of foreign SQL edits and attachment/direct-room boundaries; timestamp-only memoization is not equivalent | Recorded privately in [the ERB profile](passes/erb.md); **no app change, pass, issue or PR**. No publication or speed claim |
-
-## Leads outside rails/rails (2026-11-17)
-
-[Leads outside rails/rails](upstream/outside-rails-leads.md) ranks request costs in gems whose repos have room,
-with Ruby's default gems counted on their own: rack decoding and escaping through `cgi/escape` (RK3, RK4; −0.6% to
-−5.2% per request with a query, form or cookie), nokogiri's per-call CSS translation (NK2), graphql-ruby's GQ1 (built as a PR 2026-11-18, not opened)
-and ruby/uri underneath (UR1, parked). RK3 and RK4 are built (2026-11-18) as queue item RK3 on the fork,
-not opened: −1.0% to −5.1% per request in the interpreter and −2.8% to −9.8% under YJIT, exact by differential.
-
-## Rails-main census 10 (2026-11-17)
-
-[Census 10](upstream/rails-main-census-10.md) measures Rails main `4500a94c34` against 8-1-stable and census 9's main
-on census 9's 8 apps. Main is −5.95% against 8.1 but +0.42% against census 9, mostly from the owner-condition checks
-that #59825 and #59836 added to every association scope (lead A1, a new regression against 8.1 on association loads
-and joins, with an exact fast path for associations without a scope). Nothing built or posted.
 
 ## General Rails hotspot audit (2026-10-21)
 
