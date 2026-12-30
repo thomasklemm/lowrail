@@ -4,8 +4,8 @@ repo: rails/rails
 kind: fix
 area: "Active Record, attribute methods defined before the schema is loaded"
 reviewer: tenderlove
-branch: define-attribute-method-before-schema-2
-head: "46984ad5841b76cec202b3ef321e6b33eaeb887e"
+branch: define-attribute-method-before-schema-3
+head: "d9cb6f1baa58aaef569961f0762fdfa4d75a02b4"
 base: main
 built_on: "164bb7cc93cc1bd356c16fc455a71142af20aed3"
 introduced_by: 59141
@@ -19,13 +19,14 @@ impact: "Unreleased 8.2 regression since 2026-11-11: define_attribute_method in 
 rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
-ci: {head: "46984ad5841b76cec202b3ef321e6b33eaeb887e", ran: ["all Active Record tests on sqlite3_mem, Ruby 4.1.0: only the 4 tests that need the sqlite3 program fail, as on main", "all Active Record tests on postgresql, Ruby 4.1.0: no failures", "attribute methods, attributes, dirty, enum, store and inheritance tests on sqlite3_mem, Ruby 4.1.0, also merged with rails/rails 61198: no failures", "bundle exec rubocop on the changed files"], skipped: ["MySQL and MariaDB", "the other Ruby versions of the CI matrix"]}
+ci: {head: "d9cb6f1baa58aaef569961f0762fdfa4d75a02b4", ran: ["all Active Record tests on sqlite3_mem, Ruby 4.1.0: only the 4 tests that need the sqlite3 program fail, as on main", "all Active Record tests on postgresql, Ruby 4.1.0: no failures", "attribute methods, attributes, dirty, enum, store and inheritance tests on sqlite3_mem, Ruby 4.1.0, also merged with rails/rails 61198: no failures", "bundle exec rubocop on the changed files"], skipped: ["MySQL and MariaDB", "the other Ruby versions of the CI matrix"]}
 state: held
 pr:
 note: "2026-12-30: built at the coordinator's request; Thomas decides whether to open it. Requiring the slot was deliberate (d74214f745's message names define_attribute_method before the schema is loaded), so don't call it an oversight. Differs from main on an existing table with an explicit or nil primary key: an unknown name is accepted until the schema loads, as on 8.1. rails/rails 61198 (open, kamipo) changes the same file and merges cleanly."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #59141","open PRs naming define_attribute_method_proxy, attribute_slot, define_method_attribute, define_method_attribute= that change activerecord/lib/active_record/attribute_methods.rb, activerecord/lib/active_record/attribute_methods/read.rb, activerecord/lib/active_record/attribute_methods/write.rb"], hits: ["references #59141: ruby/ruby#19434 (PR, open, tenderlove): ZJIT: Inline Array#fetch"]}
 passes:
   - {reviewer: astra, orb: T-01a2c399-ecb3-74d9-8889-e95fc2e593f6, head: "46984ad5841b76cec202b3ef321e6b33eaeb887e", date: 2026-12-30, verdict: approve, open: "no findings; found the double schema check of 8cbc2c8f66; targeted SQLite probes also merged with 61198, no full suites by the reviewer"}
+  - {reviewer: neon, orb: TU-035NfZvjUh5FppDBAcSOKm, head: "46984ad5841b76cec202b3ef321e6b33eaeb887e", date: 2026-12-30, verdict: changes, open: "message overclaimed: with no database at all 8.1 raises too, and the primary key lookup loads the schema; reworded in d9cb6f1baa, the same tree. Declined: a race with another thread changing the model's table, where main loads the schema too. Found RDO1"}
 ---
 
 # Define attribute methods before the table exists again
@@ -40,11 +41,11 @@ class Meeting < ActiveRecord::Base
 end
 ```
 
-OpenProject does this in a class it loads at boot, so it can't create its database.
+An app that loads such a class at boot can't run the migration that creates the table. OpenProject can't even create its database, because it boots with a stand-in adapter that has no tables.
 
 Since d74214f745 (#59141), the methods need the attribute's slot, so defining them loads the schema. Accessors can be defined by name since then, so this does that while the schema isn't loaded. Methods defined one at a time before the model has generated the others already use names, and the others still use slots.
 
-Defining a reader for a name that isn't an attribute still raises `ArgumentError` if the schema is loaded. The schema isn't loaded just to check the name, so before that its methods are defined, as in 8.1, unless looking up the primary key loads it.
+Defining a reader for a name that isn't an attribute still raises `ArgumentError` if the schema is loaded. Looking up the primary key loads it when the table exists, unless the model sets `primary_key` itself. Until then such a name is accepted, as in 8.1.
 
 ## For Thomas
 

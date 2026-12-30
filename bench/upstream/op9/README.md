@@ -1,7 +1,7 @@
 # OP9: `define_attribute_method` before the table exists
 
-Rails main 164bb7cc93, 8-1-stable db792e9640, fix 46984ad584 (fork branch
-`define-attribute-method-before-schema-2`), 2026-12-30. Found by OpenProject in the [app-suite round](../../../docs/upstream/app-suites-2026-12-29.md).
+Rails main 164bb7cc93, 8-1-stable db792e9640, fix d9cb6f1baa (fork branch
+`define-attribute-method-before-schema-3`), 2026-12-30. Found by OpenProject in the [app-suite round](../../../docs/upstream/app-suites-2026-12-29.md).
 
 **Cause:** d74214f745, part of rails/rails 59141. Generated methods read an attribute by its position ("slot"), so
 `define_attribute_method` looks the slot up, which loads the schema. That raises `StatementInvalid` without a table and
@@ -27,6 +27,19 @@ A name accepted early is not checked later, not even if it is defined again once
 
 **Other difference from main:** after `reset_column_information`, on a model with an explicit primary key,
 `define_attribute_method` defines the methods by name, where main defines them by slot. They return the same values.
+
+**Limits**, found in review:
+
+* If the database itself is missing, a model with an inferred primary key still raises `NoDatabaseError`, as on 8.1.
+  OpenProject avoids that with its null database adapter.
+* A late `attribute` on an abstract class removes the methods it defined early once a subclass has been used, so a `super` in the
+  abstract class raises `NoMethodError`. 8.1 keeps them; main raises when the class is defined.
+* If another thread changes the model's table while its methods are defined, the schema is loaded again, as on main.
+
+**A separate regression, RDO1, not fixed:** if a class calls `define_attribute_method :title` and then `attr_readonly :title`,
+assigning `title` on a saved record no longer raises `ReadonlyAttributeError`; the new value is dropped on save. 8.1 raises. It comes
+from 0f6c0a05e2 (rails/rails 59191), whose parent 1d11045254 raises, and happens on main without this fix. Repro:
+[readonly.rb](readonly.rb). On main it needs an existing table; with the fix it also happens where main raised earlier.
 
 **Not changed:** a late `attribute` on a loaded model breaks `super` and aliases of its existing records, as on main.
 rails/rails 61198 fixes that.

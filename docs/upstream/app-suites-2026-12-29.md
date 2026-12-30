@@ -90,10 +90,15 @@ looks up the attribute's position in the schema before it defines the methods. I
 does this at boot for its virtual attributes, so on main it can't create a new database. The commit's message says that such a call has no
 slot yet and that it now waits for the schema, so needing the slot is deliberate. It doesn't mention that this raises without a
 table. The `ArgumentError` for a name that isn't an attribute is deliberate too (A59-1). Main has since gained methods that
-define accessors by name, so a missing slot no longer has to load the schema. Our fix, 46984ad584 on Thomas's
+define accessors by name, so a missing slot no longer has to load the schema. Our fix, d9cb6f1baa on Thomas's
 fork, defines the methods by name while the schema isn't loaded; the same change as a shim gives OpenProject its database. Until
 the schema loads, an unknown name is then accepted in some cases, as on 8.1. [Record](../../bench/upstream/op9/README.md),
 [repro](../../bench/upstream/app_suites/define_attribute_method_without_table.rb).
+
+**RDO1 (a, no fix built): `attr_readonly` after `define_attribute_method` no longer raises on assignment.** 0f6c0a05e2
+(rails/rails 59191) builds the check into the generated writer, and a writer defined before `attr_readonly` stays without it. The
+assignment is accepted and dropped on save, where 8.1 raises `ReadonlyAttributeError`. Found by OP9's review; no app in the round
+hits it. [Repro](../../bench/upstream/op9/readonly.rb).
 
 **LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc
 (rails/rails 55912, CHANGELOG and upgrade guide) makes `not_paid` include rows with NULL: its SQL went from `!= 1` to
