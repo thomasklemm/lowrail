@@ -41,15 +41,15 @@ findings:
     suite: openproject.*
     test: '\A\./spec/requests/api/v3/projects/copy/copy_form_resource_spec\.rb'
     signature: 'cannot update a new record'
-    status: record-only
+    status: merged
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29-four 71e53a6a1e
-    note: "pluck on a new owner with built records still marks the collection as loaded (cdbac993d), so find_each yields them"
+    note: "pluck on a new owner's empty collection marks it as loaded (cdbac993d), so find_each yields records built later; passes with the rule of rails/rails 61185 as a shim"
   - id: CSR1
     suite: openproject.*
     test: '\A\./spec/requests/auth/omniauth_request_phase_spec\.rb'
     signature: 'status code :ok'
-    status: issue
+    status: record-only
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29-four 71e53a6a1e
     note: "the CSRF token fallback calls action_name outside a controller (f5a1915f1d, daa6fae399); gem pull request 31"

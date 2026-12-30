@@ -21,6 +21,10 @@ puts ActiveRecord.gem_version
 reads = { "nothing" => ->(p) {}, "field_ids" => ->(p) { p.field_ids }, "fields.pluck" => ->(p) { p.fields.pluck(:id) },
   "mappings.pluck" => ->(p) { p.mappings.pluck(:flag) }, "fields.size" => ->(p) { p.fields.size }, "fields.to_a" => ->(p) { p.fields.to_a },
   "mappings.size" => ->(p) { p.mappings.size } }
+project = Project.new
+project.mappings.pluck(:flag)
+project.field_ids = [Field.create!.id]
+puts "mappings.pluck before field_ids=: loaded #{project.mappings.loaded?}, find_each yields #{project.mappings.find_each.to_a.size}"
 reads.each do |label, read|
   project = Project.new
   project.field_ids = [Field.create!.id]

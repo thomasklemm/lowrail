@@ -55,9 +55,11 @@ so rows inserted after the save are missed until a reload. 2 Spree specs. Merged
 **PLK1 (a): `pluck` and `ids` do the same to every empty collection of a new owner**, plain `has_many` included. cdbac993d
 (rails/rails 58372) reads them from memory on purpose; that this marks the collection as loaded is a side effect nobody
 mentions. 1 Discourse spec: a post keeps showing an image that one of its editors may not embed. Merged as d9dbdddcbe
-(rails/rails 61185). The fix covers empty collections only. With built records `pluck` still marks the collection as loaded,
-and then `find_each` yields the unsaved records, where 8.1 yields none. 3 OpenProject specs fail on that: its project copy
-form calls `update_column` on such a record and raises ([repro](../../bench/upstream/app_suites/find_each_on_new_owner.rb)).
+(rails/rails 61185). 3 OpenProject specs fail on it too: its project copy form plucks an empty collection, then builds
+records, and `find_each` yields those unsaved records, where 8.1 yields none; `update_column` on one raises
+([repro](../../bench/upstream/app_suites/find_each_on_new_owner.rb)). The three pass on our pin when a shim applies the
+merged fix's rule; we didn't run OpenProject on a commit that contains the fix. If the records are built before the `pluck`,
+main still marks the collection as loaded and yields them. We leave that alone: 58372 reads built records on purpose.
 [Record](../../bench/upstream/plk1/README.md), [repro](../../bench/upstream/app_suites/pluck_on_new_owner.rb).
 
 **SAR1 (a): `store_accessor` on a loaded model removes the attribute methods of existing records.** a694d7683 (rails/rails
@@ -107,13 +109,15 @@ does `record[:title] =`. Astra confirmed it as a regression: 59191 accepts only 
 effect. Found by OP9's review; no app in the round hits it. [Repro](../../bench/upstream/op9/readonly.rb).
 
 **CSR1 (a, no fix built): omniauth-rails_csrf_protection raises `NameError` when it checks a token.** Its verifier includes
-`ActionController::RequestForgeryProtection` in a class that isn't a controller. Since f5a1915f1d (rails/rails 56350) a
-request without a `Sec-Fetch-Site` header is checked by its token, and that path first logged through `logger` and, since
-daa6fae399 (56355), reports an event with `action_name`; the class has neither. OmniAuth then rejects a sign-in with a valid
-token. It needs the `:header_or_legacy_token` strategy, the default until an app loads the 8.2 defaults, and a request
-without the header, such as from an older browser or a test. 49a01061fb (rails/rails 59715) repaired another break of the
-same gem with "no reason to break that", so we class it (a). The gem's open pull request 31 defines `action_name`. 1
-OpenProject spec fails; six other apps here lock the gem's 2.0.1.
+`ActionController::RequestForgeryProtection` in a class that isn't a controller. On a protected POST, the token fallback
+raises before it checks the token if `Sec-Fetch-Site` is missing or `none`, so OmniAuth rejects a sign-in with a valid
+token. Since f5a1915f1d (rails/rails 56350) that path logged through `logger`, and since daa6fae399 (56355) it reports an
+event with `action_name`; the class has neither. Rails defaults to the fallback, `:header_or_legacy_token`, before
+`load_defaults 8.2` and to `:header_only` with it. These are defaults, not a guarantee: an app that requires the verifier
+after it set `:header_only` gets the token strategy back. With `:header_only`, a request over HTTPS without the header is
+rejected without a `NameError`. 49a01061fb (rails/rails 59715) repaired another break of the same gem and explicitly
+supports this verifier outside a controller, so we class it (a). The gem's open pull request 31 works around it by defining
+`action_name`. 1 OpenProject spec fails; six other apps here lock the gem's 2.0.1.
 [Repro](../../bench/upstream/app_suites/csrf_token_outside_controller.rb).
 
 **LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc

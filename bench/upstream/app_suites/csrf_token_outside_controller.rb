@@ -13,7 +13,9 @@ require "omniauth/rails_csrf_protection/token_verifier"
 config = ActionController::Base.config
 config.allow_forgery_protection = true
 if ActionController::Base.respond_to?(:forgery_protection_verification_strategy=)
-  ActionController::Base.forgery_protection_verification_strategy = :header_or_legacy_token
+  # f5a1915f1d called the token fallback :token_fallback and defaulted to :fetch_metadata.
+  ActionController::Base.forgery_protection_verification_strategy =
+    config.forgery_protection_verification_strategy == :fetch_metadata ? :token_fallback : :header_or_legacy_token
 end
 class PagesController < ActionController::Base
   def token = render(plain: form_authenticity_token)
@@ -25,7 +27,7 @@ _, _, body = PagesController.action(:token).call(page)
 ActionDispatch::Request.new(page).commit_csrf_token # what the session middleware does
 token = +""
 body.each { token << _1 }
-[["no header", {}], ["same-origin", { "HTTP_SEC_FETCH_SITE" => "same-origin" }]].map { |label, headers|
+[["no header", {}], ["none", { "HTTP_SEC_FETCH_SITE" => "none" }], ["same-origin", { "HTTP_SEC_FETCH_SITE" => "same-origin" }]].map { |label, headers|
   env = Rack::MockRequest.env_for("/auth/developer", base.merge(headers).merge(method: "POST", params: { authenticity_token: token }))
   begin
     OmniAuth::RailsCsrfProtection::TokenVerifier.new.call(env)
