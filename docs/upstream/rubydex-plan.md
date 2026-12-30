@@ -101,7 +101,7 @@ maintainer response. Next:
 
 1. RDX14, RBS aliases. Astra and Neon approve the slim version; Thomas decides whether its precedence limits are
    acceptable ([cases](../../bench/upstream/rubydex_census/rdx14/README.md#what-the-slim-version-gets-wrong)).
-2. RDX15, doubled diagnostics, stacked on RDX13. Cosmetic, so after the correctness fixes.
+2. RDX15, doubled diagnostics, stacked on RDX13. Astra and Neon approve; Thomas decides when to open it. Cosmetic.
 3. The included-constant issue, approved by thermos-sol and Astra. No RDX12 PR: a fix on main conflicts with
    #1101/#1102 ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)).
 

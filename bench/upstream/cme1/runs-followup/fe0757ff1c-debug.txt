@@ -1,0 +1,27 @@
+       eql_call.rb                       1 [1, 1] 
+       eql_lookup_true.rb                1 42 
+       eql_req.rb                        1 42 
+       eql_prepend.rb                    1 [1, 1] 
+       hook_direct_attr.rb               1 nil 
+       hook_chilled.rb                   1 :ok 
+       refine_warn.rb                    1 CRASH@def_iseq_ptr 
+       refine_to_hash.rb                 1 CRASH@def_iseq_ptr 
+       refine_more.rb                    1 CRASH@ 
+--yjit eql_call.rb                       1 [1, 1] 
+--yjit eql_lookup_true.rb                1 42 
+--yjit eql_req.rb                        1 42 
+--yjit eql_prepend.rb                    1 [1, 1] 
+--yjit hook_direct_attr.rb               1 nil 
+--yjit hook_chilled.rb                   1 :ok 
+--yjit refine_warn.rb                    1 {second: [:orig, 2]} 
+--yjit refine_to_hash.rb                 1 CRASH@def_iseq_ptr 
+--yjit refine_more.rb                    1 CRASH@ 
+--zjit eql_call.rb                       1 [1, 1] 
+--zjit eql_lookup_true.rb                1 42 
+--zjit eql_req.rb                        1 42 
+--zjit eql_prepend.rb                    1 [1, 1] 
+--zjit hook_direct_attr.rb               1 nil 
+--zjit hook_chilled.rb                   1 :ok 
+--zjit refine_warn.rb                    1 CRASH@def_iseq_ptr 
+--zjit refine_to_hash.rb                 1 CRASH@def_iseq_ptr 
+--zjit refine_more.rb                    1 CRASH@ 
