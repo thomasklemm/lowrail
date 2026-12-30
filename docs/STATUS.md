@@ -18,16 +18,12 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 
 ## Running now
 
-* **Regressions in recent Rails merges.** We look for behavior that changed by accident on Rails main before 8.2 is
-  released.
-* **App suites on Rails main.** Lago and OpenProject are left in this round.
+* **All our open Rails fixes together.** 15 open PRs and 13 reviewed fixes run on one tree against real apps' suites, to
+  see whether they break anything in combination.
+* **More regressions in Rails main.** The search covers changed method signatures, cache stores, route helper names,
+  `render` with a component and JSON integration tests ([what was searched before](../bench/upstream/siblings_1230/README.md)).
+* **Rails slots.** GitHub allows 15 open Rails PRs. The next reviewed fix opens whenever one merges.
 * **Rubydex.** Eleven PRs are open and wait for a first review ([plan](upstream/rubydex-plan.md)).
-* **Flaky Rails tests.** A new survey of which Rails tests fail at random in CI, and why
-  ([earlier survey](upstream/rails-ci-flakiness.md)).
-* **Performance.** The round on code that defeats the JITs is done ([record](upstream/runtime-classes.md)). The
-  Loofah patch was rejected in review. Its replacement in rails-html-sanitizer is built and held, because hardly any
-  app page gets faster. One for active_model_serializers is held.
-* **Leads.** Every recorded lead and held item is being checked again, to close the dead ones and rank the rest.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
 ledger under [Held](upstream/contributions.md#held).
