@@ -18,7 +18,7 @@ evidence: [docs/upstream/rails-ci-flakiness.md]
 impact: "Two timing-dependent tests that turned one build red (Buildkite 140965, sqlite3:ractor on Ruby 4.1, on our HMT1 pull request). Tests only."
 rank:
 risky: false
-state: ready
+state: merged
 pr: 61166
 note: "2026-12-29: cause read from the CI trace (deadline exceeded in the checkout) and reproduced by starting the Ractor 1.1 s late: the same two errors before, none after. 48 busy processes on 8 cores did not reproduce it in 4 runs. With the deadline no longer forwarded to the main Ractor, the old and the new tests fail alike. The three deadline tests take 0.05 s instead of 1 s. Pushed to the fork only."
 ownership: {date: 2026-12-29, checked: ["open PRs cross-referencing #59822"], hits: []}
