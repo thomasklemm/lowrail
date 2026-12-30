@@ -8,6 +8,115 @@
 # Narrow them after the first run that does. IDs with a dash and a name (M-vary, eco1-…) are unnamed in the record.
 findings:
   # App suites on main 71e53a6a1e (docs/upstream/app-suites-2026-12-29.md).
+  - id: OP9
+    suite: openproject.*
+    signature: 'cannot load such file -- db/schema\.rb'
+    status: prepared
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "define_attribute_method before the table exists (d74214f745); fork branch define-attribute-method-before-schema-4"
+  - id: OP10
+    suite: openproject.*
+    signature: 'wrong number of arguments \(given 2, expected 0\.\.1\)'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "the app overrides the private build_arel(aliases), which takes the tables too (f00a804cf7)"
+  - id: OP-test-adapter
+    suite: openproject.*
+    signature: 'does not implement: _test_adapter|undefined method ''enable_test_adapter'''
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "with_good_job support uses Active Job's removed nodoc test hooks (77b6966720)"
+  - id: OP-test-adapter
+    suite: openproject.*
+    test: '\A\./spec/workers/copy_project_job_spec\.rb'
+    signature: 'failure aggregation block'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "the same, in an aggregated failure"
+  - id: PLK1
+    suite: openproject.*
+    test: '\A\./spec/requests/api/v3/projects/copy/copy_form_resource_spec\.rb'
+    signature: 'cannot update a new record'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "pluck on a new owner with built records still marks the collection as loaded (cdbac993d), so find_each yields them"
+  - id: CSR1
+    suite: openproject.*
+    test: '\A\./spec/requests/auth/omniauth_request_phase_spec\.rb'
+    signature: 'status code :ok'
+    status: issue
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "the CSRF token fallback calls action_name outside a controller (f5a1915f1d, daa6fae399); gem pull request 31"
+  - id: OP-job-super
+    suite: openproject.*
+    test: '\A\./spec/(services/scm/delete_managed_repository_service|workers/application_job)_spec\.rb'
+    signature: 'undefined method ''last'' for nil'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "jobs whose initialize skips super have nil arguments (9b973bf12)"
+  - id: OP-AJ-1
+    suite: openproject.*
+    test: '\A\./(spec/workers/mails/mailer_job|modules/storages/spec/workers/storages/automatically_managed_storage_sync_job)_spec\.rb'
+    signature: 'expected \{args|expected: 5\b'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "a retry or perform no longer changes the job data the test adapter holds (f5097cf946)"
+  - id: OP-AJ-2
+    suite: openproject.*
+    test: '\A\./spec/models/repository/(git|subversion)_spec\.rb'
+    signature: 'expected: (1234|>=)'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "specs stub Repository.find for job arguments (52306a97c)"
+  - id: CW3
+    suite: openproject.*
+    test: '\A\./(spec/models/token/api|spec/services/api_tokens/set_attributes_service|spec/services/scim_clients/generate_static_token_service|modules/storages/spec/services/storages/file_links/file_link_sync_service)_spec\.rb'
+    signature: 'expected: 20'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "precision: nil timestamps"
+  - id: SU-existing-id
+    suite: openproject.*
+    test: '\A\./spec/(models/push_subscription|contracts/work_package_types/(update_details|create)_contract)_spec\.rb'
+    signature: ':taken'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "uniqueness errors carry existing_id (rails/rails 55826)"
+  - id: DC4
+    suite: openproject.*
+    test: '\A\./modules/backlogs/spec/models/sprints/work_package_breakdown_spec\.rb'
+    signature: 'Cannot proxy frozen objects'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "Time.zone is frozen"
+  - id: op-enum-message
+    suite: openproject.*
+    test: '\A\./modules/meeting/spec/services/all_meetings/handle_ical_response_service_spec\.rb'
+    signature: 'Valid values are'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "the enum error lists the valid values (fcf4393f04)"
+  - id: op-association-name
+    suite: openproject.*
+    test: '\A\./modules/resource_management/spec/models/placeholder_user_spec\.rb'
+    signature: 'association_name'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "restrict_with_error adds association_name (55c4e31168)"
   - id: LA2
     suite: lago.*
     signature: 'undefined method ''(set|get|incrby|exists\?|ttl)'' for an instance of RedisClient'
@@ -1108,12 +1217,6 @@ findings:
     status: gem-side
     record: docs/upstream/app-suites.md
     note: with_advisory_lock 7.6.0 transaction try-locks no longer materialize the transaction; unchecked
-  - id: OP-test-adapter
-    suite: openproject.*
-    signature: "undefined method 'enable_test_adapter'"
-    status: record-only
-    record: docs/upstream/app-suites.md
-    note: OpenProject's with_good_job support calls the removed nodoc helper; unchecked
 
   # Ecosystem round 1 (docs/upstream/ecosystem-tests.md)
   - id: E1

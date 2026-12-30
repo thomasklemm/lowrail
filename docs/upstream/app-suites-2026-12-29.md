@@ -1,10 +1,10 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
-The apps' suites found six new Rails regressions, and a review of the first fix found three more cases without an app. HMT1,
+The apps' suites found seven new Rails regressions, and reviews of our fixes found four more cases that no app hits. HMT1,
 SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change is
-fixing it himself in rails/rails 61168. OP9, found by OpenProject, has a fix that is held. DS1 from November still stops
-Discourse, and its fix is open there. We attribute every other main-only failure to a deliberate change, a gem, or an app's
-use of private API.
+fixing it himself in rails/rails 61168. OP9 has a fix that is held. CSR1, HMT3 and RDO1 are recorded without a fix of ours.
+DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a
+deliberate change, a gem, or an app's use of private API.
 
 This repeats [the round of 2026-11-04](app-suites.md) before the 8.2 beta. Rails main `71e53a6a1e` (2,163 commits later)
 runs against 8-1-stable `db792e9640` (8.1.4.1), each app at its default branch's head of 2026-12-29. Both trees use the same
@@ -18,7 +18,8 @@ Classes, as before: (a) Rails regression, (b) deliberate change, (c) a gem that 
 use of private API. Compatibility fixes for (b) to (d) wait for the beta and are only recorded here.
 
 Decidim, Zammad, Lago and OpenProject ran a day later on the same two Rails commits, each at its head of 2026-12-30. Manifest:
-[round-app-suites-2026-12-29-four.yml](../../bench/upstream/readiness/round-app-suites-2026-12-29-four.yml).
+[round-app-suites-2026-12-29-four.yml](../../bench/upstream/readiness/round-app-suites-2026-12-29-four.yml); raw runs:
+[71e53a6a1e.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/1e5460d26085891f0f608b800f299dffbbdf8638/bench/upstream/readiness/round-app-suites-2026-12-29-four/71e53a6a1e.tar.xz).
 
 ## Results
 
@@ -42,6 +43,7 @@ Shims change only the main tree, so that the suite can show what a boot failure 
 | Decidim `82cb47d039` | 4.0.10 | 11,743 | 22 on both (browser specs) | 50 on both, the same 22 included | DC4 (14), DC5, DC6, CW3, CW5, others below |
 | Zammad `f24e1084e2` | 4.0.10 | 25,478 | 18 on both | doesn't boot; shimmed 40 on both | TWG1 (1), ZM2 (16), ZM3 to ZM5, CW3 |
 | Lago `39073b4bb0` | 4.0.10 | 55,914 | 148 and 172 (with the savepoint shim below) | doesn't load; shimmed 275 and 300 | LA2 (79), ZM2 (27), timestamps (9, and 2 under one seed), LA3 (5), others below |
+| OpenProject `e2a9a564fc` | 4.0.10 | 68,409 | 64 and 28 | doesn't boot (OP9); shimmed 686 and 652 | OP10 (411), removed test hooks (180), OP-AJ-2 (6), timestamps (5), AR-3 (4), PLK1 (3), CSR1 (1), others below |
 
 ## Regressions
 
@@ -52,9 +54,11 @@ so rows inserted after the save are missed until a reload. 2 Spree specs. Merged
 
 **PLK1 (a): `pluck` and `ids` do the same to every empty collection of a new owner**, plain `has_many` included. cdbac993d
 (rails/rails 58372) reads them from memory on purpose; that this marks the collection as loaded is a side effect nobody
-mentions. 1 Discourse spec: a post keeps showing an image that one of its editors may not embed. Merged as
-d9dbdddcbe (rails/rails 61185). [Record](../../bench/upstream/plk1/README.md),
-[repro](../../bench/upstream/app_suites/pluck_on_new_owner.rb).
+mentions. 1 Discourse spec: a post keeps showing an image that one of its editors may not embed. Merged as d9dbdddcbe
+(rails/rails 61185). The fix covers empty collections only. With built records `pluck` still marks the collection as loaded,
+and then `find_each` yields the unsaved records, where 8.1 yields none. 3 OpenProject specs fail on that: its project copy
+form calls `update_column` on such a record and raises ([repro](../../bench/upstream/app_suites/find_each_on_new_owner.rb)).
+[Record](../../bench/upstream/plk1/README.md), [repro](../../bench/upstream/app_suites/pluck_on_new_owner.rb).
 
 **SAR1 (a): `store_accessor` on a loaded model removes the attribute methods of existing records.** a694d7683 (rails/rails
 60769). Until the model generates them again, an override that calls `super` raises. 37 Forem specs, and 2 more under one
@@ -86,20 +90,31 @@ right. icalendar uses this constructor for local date-times with a TZID, and 1 Z
 
 **OP9 (a, fix held): `define_attribute_method` in a class body needs the model's table.** d74214f745, in rails/rails 59141,
 looks up the attribute's position in the schema before it defines the methods. If the table doesn't exist yet it raises
-`StatementInvalid`, and in an abstract class without one `TableNotSpecified`; 8.1 and the commit's parent define the methods. OpenProject
-does this at boot for its virtual attributes, so on main it can't create a new database. The commit's message says that such a call has no
-slot yet and that it now waits for the schema, so needing the slot is deliberate. It doesn't mention that this raises without a
-table. The `ArgumentError` for a name that isn't an attribute is deliberate too (A59-1). Main has since gained methods that
-define accessors by name, so a missing slot no longer has to load the schema. Our fix, 7098b890b4 on Thomas's
-fork, defines the methods by name while the schema isn't loaded; the same change as a shim gives OpenProject its database. Until
-the schema loads, an unknown name is then accepted in some cases, as on 8.1. [Record](../../bench/upstream/op9/README.md),
+`StatementInvalid`, and in an abstract class without one `TableNotSpecified`; 8.1 and the commit's parent define the methods.
+OpenProject does this at boot for its virtual attributes, so on main it can't create a new database. The commit's message
+says that such a call has no slot yet and that it now waits for the schema, so needing the slot is deliberate. It doesn't
+mention that this raises without a table. The `ArgumentError` for a name that isn't an attribute is deliberate too (A59-1).
+Main has since gained methods that define accessors by name, so a missing slot no longer has to load the schema. Our fix,
+7098b890b4 on Thomas's fork, defines the methods by name while the schema isn't loaded; the same change as a shim gives
+OpenProject its database. Until the schema loads, an unknown name is then accepted in some cases, as on 8.1.
+[Record](../../bench/upstream/op9/README.md),
 [repro](../../bench/upstream/app_suites/define_attribute_method_without_table.rb).
 
 **RDO1 (a, recorded only): `attr_readonly` after `define_attribute_method` no longer raises on assignment.** 0f6c0a05e2
-(rails/rails 59191) builds the check into the generated writer, and a writer defined before `attr_readonly` stays without it. The
-assignment is accepted and dropped on save, where 8.1 raises `ReadonlyAttributeError`. The other order raises, and so does
-`record[:title] =`. Astra confirmed it as a regression: 59191 accepts only that a later change of the setting has no effect. Found by OP9's review; no app in the round
-hits it. [Repro](../../bench/upstream/op9/readonly.rb).
+(rails/rails 59191) builds the check into the generated writer, and a writer defined before `attr_readonly` stays without it.
+The assignment is accepted and dropped on save, where 8.1 raises `ReadonlyAttributeError`. The other order raises, and so
+does `record[:title] =`. Astra confirmed it as a regression: 59191 accepts only that a later change of the setting has no
+effect. Found by OP9's review; no app in the round hits it. [Repro](../../bench/upstream/op9/readonly.rb).
+
+**CSR1 (a, no fix built): omniauth-rails_csrf_protection raises `NameError` when it checks a token.** Its verifier includes
+`ActionController::RequestForgeryProtection` in a class that isn't a controller. Since f5a1915f1d (rails/rails 56350) a
+request without a `Sec-Fetch-Site` header is checked by its token, and that path first logged through `logger` and, since
+daa6fae399 (56355), reports an event with `action_name`; the class has neither. OmniAuth then rejects a sign-in with a valid
+token. It needs the `:header_or_legacy_token` strategy, the default until an app loads the 8.2 defaults, and a request
+without the header, such as from an older browser or a test. 49a01061fb (rails/rails 59715) repaired another break of the
+same gem with "no reason to break that", so we class it (a). The gem's open pull request 31 defines `action_name`. 1
+OpenProject spec fails; six other apps here lock the gem's 2.0.1.
+[Repro](../../bench/upstream/app_suites/csrf_token_outside_controller.rb).
 
 **LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc
 (rails/rails 55912, CHANGELOG and upgrade guide) makes `not_paid` include rows with NULL: its SQL went from `!= 1` to
@@ -112,16 +127,16 @@ the scope matches through a left join, so it needs a maintainer's decision. An a
 DISTINCT FROM`. [Repro](../../bench/upstream/app_suites/enum_not_scope_partial_index.rb).
 
 **LA2 (b, not announced): `Rails.cache.redis` is another client.** 5843a7b7f2 (rails/rails 57004) moved `RedisCacheStore`
-from the redis gem to redis-client, on purpose. Its public but undocumented reader `redis` used to give a `Redis` client, or a
-pool of them. It now gives a `RedisClient`, which has no `get`, `set`, `incrby` or `exists?`, only `call`. The CHANGELOG,
-the upgrade guide and the pull request's discussion don't warn apps that use `Rails.cache.redis` about it; the CHANGELOG says the
-change "shouldn't be noticeable unless the cache is configured with the `:redis` argument". 79 Lago specs fail on it, mostly
-in its wallet reservation counter. GitHub's code search finds `Rails.cache.redis` in 207 Ruby files, Forem, Canvas and
-dd-trace-rb among them. It needs an entry in the upgrade guide, not a change to Rails. An app calls
-`client.call("INCRBY", key, amount)` instead, also on a pipeline; raw `EXPIRE` and `EXISTS` return 1, not true. Passing
-`redis: Redis.new(…)` keeps the old client until Rails 8.3, but gives a `DeprecatedRedisCacheStore`, which fails a check such as
-Lago's `is_a?(ActiveSupport::Cache::RedisCacheStore)`.
-[Repro](../../bench/upstream/app_suites/redis_cache_store_reader.rb), checked on the commit and its parent.
+from the redis gem to redis-client, on purpose. Its public but undocumented reader `redis` used to give a `Redis` client, or
+a pool of them. It now gives a `RedisClient`, which has no `get`, `set`, `incrby` or `exists?`, only `call`. The CHANGELOG,
+the upgrade guide and the pull request's discussion don't warn apps that use `Rails.cache.redis` about it; the CHANGELOG says
+the change "shouldn't be noticeable unless the cache is configured with the `:redis` argument". 79 Lago specs fail on it,
+mostly in its wallet reservation counter. GitHub's code search finds `Rails.cache.redis` in 207 Ruby files, Forem, Canvas and
+dd-trace-rb among them. It needs an entry in the upgrade guide, not a change to Rails. An app calls `client.call("INCRBY",
+key, amount)` instead, also on a pipeline; raw `EXPIRE` and `EXISTS` return 1, not true. Passing `redis: Redis.new(…)` keeps
+the old client until Rails 8.3, but gives a `DeprecatedRedisCacheStore`, which fails a check such as Lago's
+`is_a?(ActiveSupport::Cache::RedisCacheStore)`. [Repro](../../bench/upstream/app_suites/redis_cache_store_reader.rb), checked
+on the commit and its parent.
 
 **On the stable branches: nested transactions skip an adapter's `create_savepoint`.** aaaafbc7ff on 8-1-stable (rails/rails
 60349, backported in 60352) and 3df91bfc9c on 8-0-stable came after the November releases, so no release has them. They send
@@ -172,6 +187,8 @@ specs failed on 8-1. 75a59b3259 (rails/rails 61174) fixed main after our pin. **
 | Lago | 4 | The gem's pull request 259, used as the shim: its `execute` lacks the `format:` and `settings:` of 1.6.7 (3), and it retries a read before Rails does, so a query is sent three times (1) | c |
 | Lago | boot | bullet 8.1.3 refuses 8.2 (8.3.1 accepts it), and awesome_print calls the removed `colorize_logging` | c |
 | Lago | boot | Calls `ActiveJob::LogSubscriber.detach_from`. dbc3a5d6d5 | d |
+| OpenProject | 411 | OP10: overrides the private `build_arel(aliases)`, which now also takes the tables. f00a804cf7. Its historic work package queries all go through it | d |
+| OpenProject | 3 | Jobs whose `initialize` skips `super` have no arguments, and `perform_now` now reads the last one. 9b973bf12 | d |
 | Chatwoot | 1 | A spec stubs the connection's `exec_update`, which `update_all` no longer calls (from reading, not bisected) | d |
 
 ## Findings of November
@@ -192,8 +209,8 @@ specs failed on 8-1. 75a59b3259 (rails/rails 61174) fixed main after our pin. **
 | R1 `GetIp#filter_proxies` | Gone: 0929476d3 |
 | M1 `build_bind_attribute` | Still 226 in Mastodon (d) |
 | `Vary: Sec-Fetch-Site` | Still in Mastodon (b); rails/rails 59500 open |
-| `precision: nil` timestamps | Still in Mastodon, rubygems.org, Chatwoot, Decidim (4), Zammad (1) and Lago (CW3) (b) |
-| Enum error lists the valid values | Still 1 in Mastodon (b) |
+| `precision: nil` timestamps | Still in Mastodon, rubygems.org, Chatwoot, Decidim (4), Zammad (1), Lago and OpenProject (5) (CW3) (b) |
+| Enum error lists the valid values | Still 1 in Mastodon and 2 in OpenProject (b) |
 | CW1 empty `where` | Gone: rails/rails 59642 |
 | CW2 `Resolver#_find_all` | Still over 140 in Chatwoot (d); rails/rails 59644 was closed |
 | CW4 params in the query string of a JSON GET | Still 2 in Chatwoot (b) |
@@ -209,10 +226,14 @@ specs failed on 8-1. 75a59b3259 (rails/rails 61174) fixed main after our pin. **
 | ZM3 `ActionCable::Connection` internals moved to the server | Still 1 in Zammad, now over `TaggedLoggerProxy` (d) |
 | ZM4 retries leave the job data alone | Still 1 in Zammad (b) |
 | ZM5 Active Job's log subscriber hooks | Still 1 in Zammad (d) |
-| DC4 `Time.zone` is frozen and can't be stubbed | Still 14 in Decidim (b) |
+| DC4 `Time.zone` is frozen and can't be stubbed | Still 14 in Decidim and 1 in OpenProject (b) |
 | DC5 `pluck` on a new owner reads the built records | Still 1 in Decidim (b) |
 | DC6 JSON as the message serializer under 8.2 defaults | Still 2 in Decidim (b) |
-| OP1, OP8 (OpenProject) | Merged as rails/rails 59661 and 59662, OP1's repro passes; the suite was not rerun |
+| OP1, OP8 (OpenProject) | Gone: rails/rails 59661 and 59662; the app boots without the OP1 shim and OP8's specs pass |
+| OP2 to OP6, SP1 (OpenProject) | Shimmed, so not counted again (c, d); OP3's `validation_context=` is still missing |
+| OP7 with_advisory_lock's try-locks | Still 2 in OpenProject (c) |
+| Active Job's removed test hooks | Still 180 in OpenProject (d) |
+| OP-AJ-1, OP-AJ-2 | Still 2 and 6 in OpenProject (b) |
 | PI2, PI3 (private app) | Not rechecked |
 | Positional `Arel::Table.new` | Only warns: rails/rails 59574 |
 
@@ -221,4 +242,5 @@ specs failed on 8-1. 75a59b3259 (rails/rails 61174) fixed main after our pin. **
 * **Loomio on 8-1-stable.** Its activestorage-hotcell-client 1.2.0 needs Rails 8.2, so its base is the main its lock names,
   `24b33779f4`, 199 commits before our pin. A regression older than that wouldn't show.
 * **System and browser specs** of every app, and Forem on a Ruby 4: its `ddtrace` caps Ruby below 3.4.
-* **What a shim hides.** Shims replace code that fails on main, so a second cause behind the same code wouldn't show.
+* **What a shim hides.** Shims replace code that fails on main, so a second cause behind the same code wouldn't show. The same goes for a large
+  group: OpenProject's 411 examples stop at `build_arel`, so what they check after it is untested.
