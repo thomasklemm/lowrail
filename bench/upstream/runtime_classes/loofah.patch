@@ -1,0 +1,122 @@
+From 271e10a5bbb6968f0bff288e848d5225e2910602 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Wed, 30 Dec 2026 11:08:06 +0000
+Subject: [PATCH] Include scrub! in Nokogiri's nodes instead of extending each
+ one
+
+Loofah extended the nodes and node sets of its documents with scrub!,
+which gave each one a singleton class.
+
+Include the same modules in Nokogiri::XML::Node and NodeSet once. Plain
+Nokogiri nodes and node sets now respond to scrub! too, and a competing
+scrub! on them can take precedence over Loofah's.
+---
+ CHANGELOG.md                 |  1 +
+ lib/loofah.rb                |  3 +++
+ lib/loofah/concerns.rb       | 13 -------------
+ lib/loofah/html4/document.rb |  1 -
+ lib/loofah/html5/document.rb |  1 -
+ lib/loofah/xml/document.rb   |  3 +--
+ 6 files changed, 5 insertions(+), 17 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 20e236d..466a037 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -4,6 +4,7 @@
+ 
+ ### Improved
+ 
++* Sanitizing no longer extends every node it visits, which gave each one its own singleton class. `#scrub!` is now included in `Nokogiri::XML::Node` and `Nokogiri::XML::NodeSet`, so nodes of plain Nokogiri documents respond to it too. @thomasklemm
+ * `Loofah::HTML5::Scrub.scrub_attribute_value` now removes a `formaction` attribute whose URI is disallowed (e.g. `javascript:alert(1)`), as it does for `action`. `formaction` is not allowed by default, so only applications that allowlist it are affected. #334 @aamachado
+ 
+ ## 2.25.3 / 2026-11-01
+diff --git a/lib/loofah.rb b/lib/loofah.rb
+index adfc591..56a042d 100644
+--- a/lib/loofah.rb
++++ b/lib/loofah.rb
+@@ -32,6 +32,9 @@ if Loofah.html5_support?
+   require_relative "loofah/html5/document_fragment"
+ end
+ 
++Nokogiri::XML::Node.include(Loofah::ScrubBehavior::Node)
++Nokogiri::XML::NodeSet.include(Loofah::ScrubBehavior::NodeSet)
++
+ # == Strings and IO Objects as Input
+ #
+ # The following methods accept any IO object in addition to accepting a string:
+diff --git a/lib/loofah/concerns.rb b/lib/loofah/concerns.rb
+index 9e0f5d7..32679ce 100644
+--- a/lib/loofah/concerns.rb
++++ b/lib/loofah/concerns.rb
+@@ -30,11 +30,6 @@ module Loofah
+   module ScrubBehavior
+     module Node # :nodoc:
+       def scrub!(scrubber)
+-        #
+-        #  yes. this should be three separate methods. but nokogiri decorates (or not) based on
+-        #  whether the module name has already been included. and since documents get decorated just
+-        #  like their constituent nodes, we need to jam all the logic into a single module.
+-        #
+         scrubber = ScrubBehavior.resolve_scrubber(scrubber)
+         case self
+         when Nokogiri::XML::Document
+@@ -122,14 +117,6 @@ module Loofah
+     end
+   end
+ 
+-  module DocumentDecorator # :nodoc:
+-    def initialize(*args, &block)
+-      super
+-      decorators(Nokogiri::XML::Node) << ScrubBehavior::Node
+-      decorators(Nokogiri::XML::NodeSet) << ScrubBehavior::NodeSet
+-    end
+-  end
+-
+   module HtmlDocumentBehavior # :nodoc:
+     module ClassMethods
+       def parse(*args, &block)
+diff --git a/lib/loofah/html4/document.rb b/lib/loofah/html4/document.rb
+index 593380b..a576f50 100644
+--- a/lib/loofah/html4/document.rb
++++ b/lib/loofah/html4/document.rb
+@@ -9,7 +9,6 @@ module Loofah
+     #
+     class Document < Nokogiri::HTML4::Document
+       include Loofah::ScrubBehavior::Node
+-      include Loofah::DocumentDecorator
+       include Loofah::TextBehavior
+       include Loofah::HtmlDocumentBehavior
+     end
+diff --git a/lib/loofah/html5/document.rb b/lib/loofah/html5/document.rb
+index 03d9bc4..563022d 100644
+--- a/lib/loofah/html5/document.rb
++++ b/lib/loofah/html5/document.rb
+@@ -9,7 +9,6 @@ module Loofah
+     #
+     class Document < Nokogiri::HTML5::Document
+       include Loofah::ScrubBehavior::Node
+-      include Loofah::DocumentDecorator
+       include Loofah::TextBehavior
+       include Loofah::HtmlDocumentBehavior
+     end
+diff --git a/lib/loofah/xml/document.rb b/lib/loofah/xml/document.rb
+index cbdc804..f50e163 100644
+--- a/lib/loofah/xml/document.rb
++++ b/lib/loofah/xml/document.rb
+@@ -5,11 +5,10 @@ module Loofah
+     #
+     #  Subclass of Nokogiri::XML::Document.
+     #
+-    #  See Loofah::ScrubBehavior and Loofah::DocumentDecorator for additional methods.
++    #  See Loofah::ScrubBehavior for additional methods.
+     #
+     class Document < Nokogiri::XML::Document
+       include Loofah::ScrubBehavior::Node
+-      include Loofah::DocumentDecorator
+     end
+   end
+ end
+-- 
+2.55.0
+

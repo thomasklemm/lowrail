@@ -1,0 +1,218 @@
+--- a/class.c
++++ b/class.c
+@@ -562,6 +562,7 @@
+  *
+  * @note this function is not Class#allocate.
+  */
++void rb_jit_event_log(const char *kind, VALUE klass, const char *detail, long n);
+ static VALUE
+ class_alloc0(enum ruby_value_type type, VALUE klass, bool boxable, bool struct_inline_field)
+ {
+@@ -624,6 +625,7 @@
+     RCLASS_SET_ORIGIN((VALUE)obj, (VALUE)obj);
+     RCLASS_SET_REFINED_CLASS((VALUE)obj, Qnil);
+ 
++    rb_jit_event_log("class_alloc", 0, type == T_CLASS ? "class" : type == T_ICLASS ? "iclass" : "module", 1);
+     return (VALUE)obj;
+ }
+ 
+@@ -1297,6 +1299,7 @@
+ make_singleton_class_unattached(VALUE obj)
+ {
+     VALUE orig_class = METACLASS_OF(obj);
++    rb_jit_event_log(RB_TYPE_P(obj, T_MODULE) ? "singleton_module" : "singleton_object", orig_class, "", 1);
+     VALUE klass = class_alloc0(T_CLASS, rb_cClass, FL_TEST_RAW(orig_class, RCLASS_BOXABLE), false);
+     FL_SET(klass, FL_SINGLETON);
+     if (RB_TYPE_P(obj, T_MODULE)) {
+--- a/shape.c
++++ b/shape.c
+@@ -788,6 +788,7 @@
+ }
+ #endif
+ 
++void rb_jit_event_log(const char *kind, VALUE klass, const char *detail, long n);
+ static inline rb_shape_t *
+ shape_get_next(rb_shape_t *shape, enum shape_type shape_type, VALUE klass, rb_id_serial_t serial, bool emit_warnings)
+ {
+@@ -811,6 +812,7 @@
+     rb_shape_t *new_shape = get_next_shape_internal(shape, serial, shape_type, &variation_created, allow_new_shape);
+ 
+     if (!new_shape) {
++        rb_jit_event_log("shape_complex", klass, rb_id2name(rb_id_serial_to_id(serial)), 1);
+         // We could create a new variation, transitioning to COMPLEX.
+         return NULL;
+     }
+@@ -821,6 +823,7 @@
+     }
+ 
+     if (variation_created) {
++        rb_jit_event_log("shape_variation", klass, rb_id2name(rb_id_serial_to_id(serial)), 1);
+         RCLASS_VARIATION_COUNT(klass)++;
+ 
+         if (emit_warnings && rb_warning_category_enabled_p(RB_WARN_CATEGORY_PERFORMANCE)) {
+@@ -920,6 +923,7 @@
+     else if (removed_shape) {
+         // We found the shape to remove, but couldn't create a new variation.
+         // We must transition to COMPLEX.
++        rb_jit_event_log("shape_complex_remove", obj_get_owner_class(obj), rb_id2name(id), 1);
+         shape_id_t next_shape_id = rb_shape_transition_complex(original_shape_id);
+         RUBY_ASSERT(rb_shape_has_object_id(next_shape_id) == rb_shape_has_object_id(original_shape_id));
+         return next_shape_id;
+--- a/vm.c
++++ b/vm.c
+@@ -943,6 +943,53 @@
+  *
+  *  This method is only expected to work on C Ruby.
+  */
++/* Measurement only: RubyVM.event_log = "path" appends one line per event that
++ * creates a class, clears a method, constant or refinement cache, adds a shape
++ * variation or invalidates JIT code, with the Ruby frames that caused it. nil stops. */
++#include "ruby/debug.h"
++static FILE *jit_event_file;
++static bool jit_event_busy;
++
++void
++rb_jit_event_log(const char *kind, VALUE klass, const char *detail, long n)
++{
++    if (LIKELY(!jit_event_file) || jit_event_busy) return;
++    jit_event_busy = true;
++    VALUE name = Qnil;
++    const char *prefix = "";
++    if (klass) {
++        VALUE k = klass;
++        if (RB_TYPE_P(k, T_ICLASS)) k = RBASIC_CLASS(k);
++        if (RB_TYPE_P(k, T_CLASS) && RCLASS_SINGLETON_P(k)) {
++            VALUE a = RCLASS_ATTACHED_OBJECT(k);
++            prefix = "#<singleton> ";
++            k = (RB_TYPE_P(a, T_CLASS) || RB_TYPE_P(a, T_MODULE)) ? a : rb_class_real(RCLASS_SUPER(k));
++            if (k == a) prefix = "#<meta> ";
++        }
++        if (k && (RB_TYPE_P(k, T_CLASS) || RB_TYPE_P(k, T_MODULE))) name = RCLASS_CLASSPATH(k);
++    }
++    fprintf(jit_event_file, "%s\t%s%s\t%s\t%ld", kind, prefix, RB_TYPE_P(name, T_STRING) ? RSTRING_PTR(name) : (klass ? "(anon)" : "-"), detail ? detail : "", n);
++    VALUE frames[24];
++    int lines[24];
++    int count = rb_profile_frames(0, 24, frames, lines);
++    for (int i = 0; i < count; i++) {
++        VALUE path = rb_profile_frame_path(frames[i]);
++        if (!RB_TYPE_P(path, T_STRING)) continue;
++        fprintf(jit_event_file, "\t%s:%d", RSTRING_PTR(path), lines[i]);
++    }
++    fputc('\n', jit_event_file);
++    jit_event_busy = false;
++}
++
++static VALUE
++vm_event_log_set(VALUE self, VALUE path)
++{
++    if (jit_event_file) fclose(jit_event_file);
++    jit_event_file = NULL;
++    if (!NIL_P(path)) jit_event_file = fopen(StringValueCStr(path), "a");
++    return path;
++}
++
+ static VALUE
+ vm_stat(int argc, VALUE *argv, VALUE self)
+ {
+@@ -4995,6 +5042,7 @@
+     rb_undef_alloc_func(rb_cRubyVM);
+     rb_undef_method(CLASS_OF(rb_cRubyVM), "new");
+     rb_define_singleton_method(rb_cRubyVM, "stat", vm_stat, -1);
++    rb_define_singleton_method(rb_cRubyVM, "event_log=", vm_event_log_set, 1);
+     rb_define_singleton_method(rb_cRubyVM, "keep_script_lines", vm_keep_script_lines, 0);
+     rb_define_singleton_method(rb_cRubyVM, "keep_script_lines=", vm_keep_script_lines_set, 1);
+ 
+--- a/vm_method.c
++++ b/vm_method.c
+@@ -313,9 +313,11 @@
+     vm_mtbl_dump(klass, target_mid);
+ }
+ 
++void rb_jit_event_log(const char *kind, VALUE klass, const char *detail, long n);
+ static inline void
+ vm_cme_invalidate(rb_callable_method_entry_t *cme)
+ {
++    rb_jit_event_log("cme_invalidate", cme->owner, rb_id2name(cme->called_id), 1);
+     VM_ASSERT(IMEMO_TYPE_P(cme, imemo_ment), "cme: %d", imemo_type((VALUE)cme));
+     VM_ASSERT(callable_method_entry_p(cme));
+     METHOD_ENTRY_INVALIDATED_SET(cme);
+@@ -337,6 +339,7 @@
+ void
+ rb_clear_constant_cache_for_id_in(ID id, VALUE klass)
+ {
++    rb_jit_event_log("constant_clear", klass == Qfalse ? 0 : klass, rb_id2name(id), 1);
+     VALUE lookup_result;
+     rb_vm_t *vm = GET_VM();
+ 
+@@ -398,6 +401,7 @@
+     VALUE ccs_data;
+     if (tbl && rb_managed_id_table_lookup(tbl, mid, &ccs_data)) {
+         struct rb_class_cc_entries *ccs = (struct rb_class_cc_entries *)ccs_data;
++        rb_jit_event_log("ccs_invalidate", ccs->cme->owner, rb_id2name(mid), 1);
+         rb_yjit_cme_invalidate((rb_callable_method_entry_t *)ccs->cme);
+         rb_zjit_cme_invalidate((rb_callable_method_entry_t *)ccs->cme);
+         if (NIL_P(ccs->cme->owner)) invalidate_negative_cache(mid);
+@@ -513,6 +517,7 @@
+ {
+     VM_ASSERT_TYPE2(klass, T_CLASS, T_ICLASS);
+     if (rb_objspace_garbage_object_p(klass)) return;
++    rb_jit_event_log("method_cache_clear", klass, rb_id2name(mid), 1);
+ 
+     RB_VM_LOCKING() {
+         rb_vm_barrier();
+@@ -918,6 +923,7 @@
+ void
+ rb_clear_all_refinement_method_cache(void)
+ {
++    rb_jit_event_log("refinement_clear", 0, "", 1);
+     rb_vm_t *vm = GET_VM();
+ 
+     RB_VM_LOCK_ENTER();
+--- a/yjit/src/core.rs
++++ b/yjit/src/core.rs
+@@ -4136,7 +4136,10 @@
+ }
+ 
+ // Invalidate one specific block version
++unsafe extern "C" { fn rb_jit_event_log(kind: *const std::ffi::c_char, klass: VALUE, detail: *const std::ffi::c_char, n: std::ffi::c_long); }
++
+ pub fn invalidate_block_version(blockref: &BlockRef) {
++    unsafe { rb_jit_event_log(c"yjit_block".as_ptr(), VALUE(0), c"".as_ptr(), 1); }
+     //ASSERT_vm_locking();
+ 
+     // TODO: want to assert that all other ractors are stopped here. Can't patch
+--- a/zjit/src/invariants.rs
++++ b/zjit/src/invariants.rs
+@@ -22,11 +22,15 @@
+ /// because they are keyed by assumption, not by patch address. If another
+ /// assumption is invalidated later, rewriting the jump is idempotent: shared
+ /// patch points have the same address and side exit.
++unsafe extern "C" { fn rb_jit_event_log(kind: *const std::ffi::c_char, klass: VALUE, detail: *const std::ffi::c_char, n: std::ffi::c_long); }
++
+ macro_rules! compile_patch_points {
+     ($lock:expr, $cb:expr, $patch_points:expr, $cause:ident, $($comment_args:tt)*) => {
+         debug_assert!($lock.has_barrier());
+         trace_invalidation($lock, || format!($($comment_args)*), || with_time_stat(invalidation_time_ns, || {
++            let mut ev_points = 0; let mut ev_isqs = 0;
+             for patch_point in $patch_points {
++                ev_points += 1;
+                 let written_range = $cb.with_write_ptr(patch_point.patch_point_ptr, |cb| {
+                     let mut asm = Assembler::new();
+                     asm.new_block_without_id("invalidation");
+@@ -42,6 +46,7 @@
+                 if !iseq.is_null() {
+                     if invalidate_iseq_version($cb, iseq, &mut version) {
+                         incr_counter!(invalidation_count);
++                        ev_isqs += 1;
+                         if let Some(counter) = invalidation_counter!($cause) {
+                             incr_counter_by(counter, 1);
+                         }
+@@ -53,6 +58,8 @@
+                     }
+                 }
+             }
++            let ev_detail = std::ffi::CString::new(format!("{} iseqs={}", stringify!($cause), ev_isqs)).unwrap();
++            unsafe { rb_jit_event_log(c"zjit_patch".as_ptr(), VALUE(0), ev_detail.as_ptr(), ev_points); }
+         }));
+     };
+ }

@@ -1565,6 +1565,14 @@ None.
 
 ## Held
 
+- **AMS1 and LOO1, singleton classes made per serializer and per sanitized node (2026-12-30): built locally, not
+  pushed.** AMS1 (active_model_serializers) cuts Mastodon's public timeline by 8% to 14% under the JITs, but the scope
+  then loses to a module extended onto a built serializer, and serializers without a `scope_name` take about 10% more
+  instructions. LOO1 (Loofah) cuts Campfire's bot message list by 5% to 13%, but gives every Nokogiri node `scrub!`,
+  which the maintainer's own open PR tests against. Astra asked for changes on both first heads; the current heads need
+  a new review. The same sweep of 17 apps found no other source worth a branch.
+  [Record](runtime-classes.md), queue items [AMS1](../../bench/upstream/pr-queue/items/AMS1.md) and
+  [LOO1](../../bench/upstream/pr-queue/items/LOO1.md).
 - **HOL1, `has_one :through` with an offset under `limits_per_record` (2026-12-26, narrowed 2026-12-27): opened 2026-12-29 as [#61153](https://github.com/rails/rails/pull/61153).** Found by the 8.2 association differential, which found no unexplained change to association results with default settings in the cases compared. Rails fixed the plain `has_one` form on 2026-12-27 (`e2a7f9cd91`), superseding our unpushed fix `abc82884b6`. HOL1 now covers the `has_one :through` form main leaves out: with an offset and no `limit`, `joins`, `left_joins` and `eager_load` join several rows per owner. One-line fix plus a test on `thomasklemm/has-one-through-offset-limits-per-record` @ `987d2e2434` on main `e74ea732ce`. [Record](rails-82-associations.md), [queue item](../../bench/upstream/pr-queue/items/HOL1.md).
 - **ZSC1, one Hash singleton class per request under ZJIT (2026-12-26): prototype kept as a patch, nothing
   drafted upstream.** ZJIT re-speculates after each per-request singleton class because `has_singleton_class_of`

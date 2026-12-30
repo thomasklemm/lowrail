@@ -24,7 +24,8 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 * **Rubydex.** Eleven PRs are open and wait for a first review ([plan](upstream/rubydex-plan.md)).
 * **Flaky Rails tests.** A new survey of which Rails tests fail at random in CI, and why
   ([earlier survey](upstream/rails-ci-flakiness.md)).
-* **Performance.** A new round on code that defeats the JITs, meaning code that YJIT or ZJIT can't compile well.
+* **Performance.** The round on code that defeats the JITs is done ([record](upstream/runtime-classes.md)). Two gem
+  fixes are built and held, for active_model_serializers and Loofah. Each narrows what its gem allows today.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
 ledger under [Held](upstream/contributions.md#held).

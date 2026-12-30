@@ -1,0 +1,118 @@
+From bfe662e4df5a151b37aa894198f3bfb184ce05ae Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Wed, 30 Dec 2026 11:07:34 +0000
+Subject: [PATCH] Avoid a singleton class for the usual serializer scope
+
+Controllers default scope_name to :current_user. A serializer that
+doesn't already respond to that name defined it on itself, so each
+instance got its own class for method lookup, and a call site couldn't
+reuse its inline cache for the next serializer.
+
+Answer the scope name in method_missing instead. Serializer classes with
+a non-public method of that name, or with their own method_missing, still
+get the singleton method, so the scope keeps taking precedence there.
+---
+ CHANGELOG.md                                  |  1 +
+ lib/active_model/serializer.rb                | 18 +++++++++--
+ .../serialization_scope_name_test.rb          | 31 +++++++++++++++++++
+ 3 files changed, 48 insertions(+), 2 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 34543ac7..39c78828 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -9,6 +9,7 @@ Features:
+ Fixes:
+ 
+ Misc:
++- Avoid creating a singleton class for each serializer instance with a `scope_name` (@thomasklemm)
+ 
+ ### [v0.10.16 (2025-12-05)](https://github.com/rails-api/active_model_serializers/compare/v0.10.15...v0.10.16)
+ 
+diff --git a/lib/active_model/serializer.rb b/lib/active_model/serializer.rb
+index 90c75597..db704041 100644
+--- a/lib/active_model/serializer.rb
++++ b/lib/active_model/serializer.rb
+@@ -318,7 +318,7 @@ module ActiveModel
+ 
+     # `scope_name` is set as :current_user by default in the controller.
+     # If the instance does not have a method named `scope_name`, it
+-    # defines the method so that it calls the +scope+.
++    # answers that name with the +scope+.
+     def initialize(object, options = {})
+       self.object = object
+       self.instance_options = options
+@@ -327,7 +327,11 @@ module ActiveModel
+ 
+       return if !(scope_name = instance_options[:scope_name]) || respond_to?(scope_name)
+ 
+-      define_singleton_method scope_name, -> { scope }
++      if respond_to?(scope_name, true) || self.class.instance_method(:method_missing).owner != ActiveModel::Serializer
++        define_singleton_method scope_name, -> { scope }
++      else
++        @scope_name = scope_name.to_sym
++      end
+     end
+ 
+     def success?
+@@ -426,5 +430,15 @@ module ActiveModel
+     protected
+ 
+     attr_accessor :instance_options, :instance_reflections
++
++    private
++
++    def respond_to_missing?(name, include_private = false)
++      name == @scope_name || super
++    end
++
++    def method_missing(name, *args)
++      name == @scope_name && args.empty? ? scope : super
++    end
+   end
+ end
+diff --git a/test/action_controller/serialization_scope_name_test.rb b/test/action_controller/serialization_scope_name_test.rb
+index 32a04a58..caf79309 100644
+--- a/test/action_controller/serialization_scope_name_test.rb
++++ b/test/action_controller/serialization_scope_name_test.rb
+@@ -74,6 +74,37 @@ module SerializationScopeTesting
+       end
+     end
+   end
++  class ScopeNameTest < ActiveSupport::TestCase
++    def serialize(&block)
++      serializer = Class.new(ActiveModel::Serializer) { attribute(:user) { current_user } }
++      serializer.class_eval(&block)
++      serializer.new(Post.new, scope: 'scope', scope_name: :current_user).serializable_hash
++    end
++
++    def test_scope_name_wins_over_a_private_method
++      hash = serialize do
++        private
++
++        def current_user
++          'private'
++        end
++      end
++      assert_equal({ user: 'scope' }, hash)
++    end
++
++    def test_scope_name_wins_over_method_missing
++      hash = serialize do
++        def method_missing(name, *)
++          object.public_send(name)
++        end
++
++        def respond_to_missing?(name, include_private = false)
++          object.respond_to?(name) || super
++        end
++      end
++      assert_equal({ user: 'scope' }, hash)
++    end
++  end
+   class DefaultScopeTest < ActionController::TestCase
+     tests PostTestController
+ 
+-- 
+2.55.0
+

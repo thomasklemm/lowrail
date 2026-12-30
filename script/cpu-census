@@ -4,7 +4,7 @@
 # Rails CPU census (census 8): the census corpus under an instruction-sampling
 # Callgrind. See docs/upstream/rails-main-census-8.md.
 #   script/cpu-census build  [--prefix DIR]
-#   script/cpu-census run    --label L [--aa] [--modes interp,yjit] [--apps LIST] [--jobs N] [--only W]
+#   script/cpu-census run    --label L [--aa] [--modes interp,yjit] [--gem NAME=SPEC] [--apps LIST] [--jobs N] [--only W]
 #   script/cpu-census rank   --label L [--mode interp] [--objects LABEL] [--by line|method] [--limit N]
 #   script/cpu-census compare --base L --aa L0 [LABEL...]
 #   script/cpu-census prs    --label L [--mode interp] [--limit N] [--refresh]
@@ -60,7 +60,8 @@ module CpuCensus
     bases = opts[:apps].map { Census.state(opts[:corpus], _1).fetch("base") }.uniq { _1.fetch("sha") }
     raise "apps were set up on different Rails bases" unless bases.one?
     rails = opts[:rails] ? Census.resolve_rails(opts[:rails]) : bases.first
-    gemfiles = opts[:apps].to_h { [_1, Census.variant(opts[:corpus], _1, rails, bin)] }
+    gems = opts[:gems].transform_values { |spec| Census.resolve_rails(spec, nil) }
+    gemfiles = opts[:apps].to_h { [_1, Census.variant(opts[:corpus], _1, rails, bin, gems)] }
     tool = File.join(prefix, "bin/valgrind")
     raise "patched Valgrind missing: #{tool} (script/cpu-census build)" unless File.executable?(tool)
     FileUtils.mkdir_p(opts[:out])
@@ -70,9 +71,10 @@ module CpuCensus
       out = File.join(opts[:out], label)
       FileUtils.mkdir_p(out)
       meta_path = File.join(out, "meta.json")
-      meta = File.exist?(meta_path) ? JSON.parse(File.read(meta_path)) : { "label" => label, "rails" => rails, "ruby" => ruby,
+      meta = File.exist?(meta_path) ? JSON.parse(File.read(meta_path)) : { "label" => label, "rails" => rails, "gems" => gems, "ruby" => ruby,
         "valgrind" => Census.capture(tool, "--version"), "patch_sha256" => Digest::SHA256.file(PATCH).hexdigest, "runs" => [] }
       raise "#{label} was run with #{meta["rails"]["sha"]} / #{meta["ruby"]}" unless meta["rails"]["sha"] == rails["sha"] && meta["ruby"] == ruby
+      raise "#{label} was run with gems #{meta["gems"]}" unless meta.fetch("gems", {}).transform_values { _1["sha"] } == gems.transform_values { _1["sha"] }
       jobs = opts[:modes].product(opts[:apps]).reject { |mode, app| File.exist?(File.join(out, "#{app}-#{mode}.json")) }
       queue = Queue.new
       jobs.each { queue << _1 }
@@ -139,12 +141,16 @@ module CpuCensus
   def main(argv)
     command = argv.shift
     opts = { corpus: "census", out: File.join(ROOT, ".lowrail/private/cpu-census"), ruby: Census::RUBY_PIN, apps: Census::APPS.keys,
-      modes: %w[interpreter yjit], mode: "interpreter", jobs: 1, limit: 60, by: "line", tiers: CpuRank::TIERS }
+      modes: %w[interpreter yjit], mode: "interpreter", jobs: 1, limit: 60, by: "line", tiers: CpuRank::TIERS, gems: {} }
     rest = OptionParser.new do |o|
       o.banner = File.read(__FILE__).lines.drop(3).take_while { _1.start_with?("#") }.map { _1.delete_prefix("# ").delete_prefix("#") }.join
       o.on("--label L") { opts[:label] = _1 }
       o.on("--aa [L0]", "run: also run L2, the A/A twin; compare: the A/A twin of --base") { opts[:aa] = _1 || true }
       o.on("--rails SPEC") { opts[:rails] = _1 }
+      o.on("--gem NAME=SPEC", "run: pin gem NAME to OWNER/REPO@REF or /path@REF, as script/census run") do |v|
+        name, spec = v.split("=", 2)
+        opts[:gems][name] = spec
+      end
       o.on("--ruby R") { opts[:ruby] = _1 }
       o.on("--apps LIST") { opts[:apps] = Census.apps_option(_1) }
       o.on("--modes LIST") { |v| opts[:modes] = v.split(",").map { Census::MODES.fetch(_1) } }
