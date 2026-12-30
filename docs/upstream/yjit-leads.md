@@ -21,6 +21,10 @@ These were submitted before the policy. Each has a full record in [contributions
 
 ## Correctness leads (parked)
 
+**Ruby 4.1.0, 2026-12-30:** The nested-module repro raises `NoMethodError` instead of crashing and the rebound-block
+repro raises `TypeError` in all three modes ([YJIT fix](https://github.com/ruby/ruby/commit/39d1f76b86d737a02818b108f2f3ed6aef113f62)).
+The [writer repro](../../bench/upstream/cme1/yjit_side.rb) still skips `to_hash` under YJIT. The results below are historical.
+
 ### Segfault for `super` from a nested module after an active refinement undefines the method
 
 **Lead only, 2026-11-27** (Thomas: record it; no PR, since our ruby/ruby PRs are ZJIT-only, and no ticket unless he

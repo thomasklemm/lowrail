@@ -1,11 +1,8 @@
 # Draft: prism shareable constant hash literal with a key after `**`
 
-Status, 2026-11-27: **draft, nothing posted. Approved by thermos-sol and Astra** (report, PR text, commit message and
+**Merged as [SHK1](https://github.com/ruby/ruby/pull/20266).** Ruby 4.1.0 returns `{b: 2, a: 1}` in all three modes. November review by thermos-sol and Astra (report, PR text, commit message and
 head `2bda3f18fa`; Sol thread T-01a21eca-5c03-7779-b80e-e03aef7db05c, Astra T-01a21eca-63e1-76f7-b473-ee3433ea1051).
 Both Sol passes were one reviewer applying both rubrics, not two parallel reviewers.
-Thomas posts the report (or approves posting) and approves opening the
-PR. The PR cites the Redmine ticket, so the ticket goes first; replace `NNNNN` with its number in the PR body and add
-`[Bug #NNNNN]` to the commit subject before opening.
 
 Fix head: [`2bda3f18fa`](https://github.com/thomasklemm/ruby/commit/2bda3f18fa) on
 `thomasklemm/ruby:fix-prism-shareable-hash-merge`, one commit on ruby/ruby master `0d399335b7`. Raw data, repros and

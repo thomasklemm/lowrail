@@ -1,5 +1,8 @@
 # ZJIT shortlist: where we can help (2026-11-17)
 
+**Superseded by the [December audit](lead-round-2026-12-30.md).** ZSV1 merged as ruby/ruby#20169,
+Shopify/ruby#1129 and #1130 closed, and ruby/ruby#19617 closed without merging. The ownership and pacing below are historical.
+
 Refresh of the 2026-11-03 triage on ruby/ruby master `7919a47d46` (2026-11-17 22:17 UTC): 135 open Shopify/ruby
 issues (the ZJIT ones read for assignees and comments), the 71 open ruby/ruby PRs with "ZJIT" in the title, and the
 27 merged since 11-03. Claim status comes from assignees, open PRs and comments only. Nothing was posted upstream.

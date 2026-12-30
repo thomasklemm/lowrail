@@ -55,6 +55,8 @@ structured events (SQL, render) for this app. That is intended and a consequence
 
 ## R1: keep LazyAttributeSet copies marked as materialized (held)
 
+**Superseded:** #59141 merged on November 11 and replaced the lazy set this patch changes. The comparison below is historical.
+
 **Cause.** a19ef01cb3 changed `LazyAttributeSet#map` and `#deep_dup` to return a `LazyAttributeSet`, so the copy has
 the right class. The copy is built from `attributes`, which is fully materialized, but it starts with
 `@materialized = false`. After every save, `forget_attribute_assignments` calls `@attributes.map(&:forgetting_assignment)`.

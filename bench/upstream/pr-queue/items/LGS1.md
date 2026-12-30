@@ -16,9 +16,9 @@ evidence: [docs/upstream/request-time-division.md, bench/upstream/td1/runs-2026-
 impact: "Discourse (census, Rails main 24b33779f4, Ruby 4.1.0 ZJIT, single-threaded Puma, TD1 route mix): Logster::Logger#add_with_opts is 1.8% of request time. Under INFO lines only, Thread::Backtrace::Location#to_s and Array#join take 1,798 of 143,173 request samples (1.26%, about 0.29 ms of 23.4 ms), about 1.36% with caller_locations; in production the Railtie sets the store to WARN, so the store drops those lines. Upper estimate (ceiling), unmeasured as a change; per-call saving unknown until a micro runs."
 rank:
 risky: false
-state: held
+state: closed
 pr:
-note: "2026-12-25 TD1: found, not built. Exactness: subscribers (Logger#subscribe) and chained Logster loggers receive opts[:backtrace]; add_with_opts mutates the caller-supplied opts (logger.rb:85), and the message block and formatter run before the store checks its level. So skip the capture only when severity < store.level, there are no subscribers and no chained Logster::Logger, leave caller-supplied opts as they are today, and verify that store.level cannot change between the check and the store's own check; everything else keeps today's behaviour. Before building: a per-call micro (info line with a 100-frame stack) and an A/A request cohort on Discourse. Ownership: no logster PR or issue about backtrace cost found in a search (2026-12-25; #238 changed chain options, #228 copying); no formal ownership check (DECISIONS) has run, needed before any build. Repo has no AI policy, CONTRIBUTING or PR template (checked 2026-12-25). Not built because the ceiling is about 1.3% of one app's request and logster is used mainly by Discourse; the coordinator decides."
+note: "2026-12-30: even without subscribers or chained loggers, an INFO block can lower store.level from WARN to INFO before report and keep the message with its backtrace (c344dea12478, Ruby 4.1.0 and ZJIT); the early guard would lose it. Discarded lines still mutate caller options, and PR 279 reworks the same method. See TD1."
 passes: []
 ---
 

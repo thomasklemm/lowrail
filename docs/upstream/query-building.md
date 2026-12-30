@@ -1,5 +1,9 @@
 # QB1: how much of query building repeats, and what could be cached
 
+**2026-12-30:** Both association changes landed: [MB1](https://github.com/rails/rails/pull/59810) on November 26
+and [the cached reader](https://github.com/rails/rails/pull/59212) on December 23. The estimates below predate both.
+Neither covers bare `count`, `size` or `exists?`; the old totals include scoped calls that cannot use a shared statement.
+
 Bet QB1, 2026-11-14. P-MAP ([p-map](p-map.md)) found that Active Record query building is 10.9% of real request time
 on average across five apps, with no method above 0.42%. This bet asks how much of that work is repeated identically
 on every request and could be cached: which queries go through `ActiveRecord::StatementCache` and which are built
@@ -21,7 +25,7 @@ of a request on average. Rails has never cached a chained relation; tenderlove's
 Two exact levers exist, both in association scopes:
 
 * **The association reader builds its scope and throws it away when the statement cache serves the read**: up to
-  2.0% of a request (Fizzy 3.7%, Mastodon 3.0%). This is open upstream as
+  2.0% of a request (Fizzy 3.7%, Mastodon 3.0%). Fixed by
   [rails/rails#59212](https://github.com/rails/rails/pull/59212) (bruno-costanzo, with matthewd's
   `global_current_scope` guard). Not ours, not rebuilt.
 * **Every association scope merges a blank relation** (`klass.scope_for_association` for a model without a default
@@ -249,7 +253,7 @@ what an exact change could remove, as a share of a request.
 
 | # | Opportunity | Share (mean; range) | Exact? | Verdict | Would bring |
 |---|---|---|---|---|---|
-| 1 | Association reader: don't build the scope when the statement cache serves the read | 2.0%; 0.3–3.7% | yes, with a `global_current_scope` guard (matthewd's nested-through case) | **covered**: [rails/rails#59212](https://github.com/rails/rails/pull/59212), open since 2026-10-20, our census comment on it | up to 2.0% (upper bound: also counts scope building on the skip path); Fizzy 3.7%, Mastodon 3.0% |
+| 1 | Association reader: don't build the scope when the statement cache serves the read | 2.0%; 0.3–3.7% | yes, with a `global_current_scope` guard (matthewd's nested-through case) | **merged**: [rails/rails#59212](https://github.com/rails/rails/pull/59212) | up to 2.0% (upper bound: also counts scope building on the skip path); Fizzy 3.7%, Mastodon 3.0% |
 | 2 | Skip merging a blank relation into a relation without conditions (`scope_for_association` of a model without a default scope, 39–48% of all merges) | 0.2–0.5% (7–25 merges × 5–6 objects per request) | yes, with two guards: a null relation and a receiver with where or having conditions (whose duplicate predicates `WhereClause#merge` drops) keep going through the merge | **built: MB1** (reviews: nits) | 0.4–1.4% of instructions on association-heavy pages (Fizzy card 1.39%, Campfire message 0.78%, Lobsters story 0.61%, Fizzy card list 0.39%); nothing on list pages that preload; overlaps #59212 on the cached reader path |
 | 3 | A bound relation template per association (build `WHERE fk = ?` once per reflection, bind each owner) | `AssociationScope.scope` 2.3%, `CollectionProxy#scope` 1.6%; after #1 and #2 about 1–1.5% | not as a small change: a Relation is mutable, carries extensions and current scopes, and every proxy method would need the bound copy | structural; a design for a maintainer discussion, not a PR | 1–1.5% |
 | 4 | Statement cache for `exists?`/`count`/`size` on a bare association | count and `exists?` origins 1.0%, proxy predicates (`any?`, `many?`, `include?`) 0.2–0.3% each | partly: the same gates as the reader plus `distinct`, `group`, counter caches and loaded targets | possible follow-up after #59212; most calls come with extra conditions | ≤0.5% |

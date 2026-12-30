@@ -1,5 +1,7 @@
 # Lead sweep (2026-11-27)
 
+For current decisions see the [December 30 ranking](lead-round-2026-12-30.md). This is the November inventory, including then-open PRs and historical submission rules.
+
 Every lead and parked idea in `docs/upstream/*.md`, `bench/upstream/**/README.md` and the held queue items
 (`script/pr-queue status`), with its revisit condition, checked against GitHub and current code today. Leads that
 other threads own today (connection lookup, query-cache key and env_config; UR1 and NK2; ZJIT-vs-YJIT gaps; the Solid

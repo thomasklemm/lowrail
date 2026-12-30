@@ -1,11 +1,8 @@
 # Draft: unused module refinement hides a superclass method from `send` and C calls
 
-Status, 2026-11-27: **draft, nothing posted. Approved by thermos-sol and Astra** (report, PR text, commit message and
+**Open as [URF1](https://github.com/ruby/ruby/pull/20267), checked 2026-12-30.** November review by thermos-sol and Astra (report, PR text, commit message and
 head `151bebd34d`; Sol thread T-01a21eca-5c03-7779-b80e-e03aef7db05c, Astra T-01a21eca-63e1-76f7-b473-ee3433ea1051).
 Both Sol passes were one reviewer applying both rubrics, not two parallel reviewers.
-Thomas posts the report (or approves posting) and approves opening the
-PR. The PR cites the Redmine ticket, so the ticket goes first; replace `NNNNN` with its number in the PR body and add
-`[Bug #NNNNN]` to the commit subject before opening.
 
 Fix head: [`151bebd34d`](https://github.com/thomasklemm/ruby/commit/151bebd34d) on
 `thomasklemm/ruby:fix-unused-module-refinement-funcall`, one commit on ruby/ruby master `0d399335b7`. Raw data, repros

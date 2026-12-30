@@ -65,11 +65,10 @@ worktree of the tag). No rails/rails issue or PR covers either besides our own #
 | PG `find_by_sql`/`count_by_sql` with typed literals (`DATE :d`) or untyped binds (`:x IS NULL`) | Yes: `PG::SyntaxError … at or near "$1"` and `PG::IndeterminateDatatype`; v8.1.4.1 returns `2026-01-02` and `true` ([repro](../../bench/upstream/rails_issue_fixes/repro_find_by_sql_typed_literal.rb)) | #58427 (kamipo, merged by himself) sends array-form values as bind parameters, deliberately, for parity with `where`, which has failed the same way since #51139 (Rails 7.2) | A code fix is a revert of #58427's design or keyword-based interpolation, which our own record found inexact; option 1 there is a CHANGELOG note | **Not built.** It reverses a deliberate design that byroot and matthewd confirmed for `where` (#52643, #55439). Our open #59565 is the mitigation byroot offered (a hint in the error). A CHANGELOG addition to #58427's entry, naming `CAST(:x AS type)`/`:x::type`, is the one small step left; it is documentation, not a bug fix, so it is left for Thomas to decide |
 | `Array#index_with` ignores an overridden `each` on Array subclasses | Yes: `Tens[1, 2].index_with { _1 }` is `{1=>1, 2=>2}` on main, `{10=>10, 20=>20}` on v8.1.4.1 | byroot's 2b88dc1995 (unreleased) switched `index_with` to `to_h`; our merged #59555 (6235de2236) restored `each` for `Enumerable` but kept `to_h` in a new `Array#index_with`, and `Array#to_h` reads the elements directly | +5/−2: subclasses call `super` (Enumerable's `each` loop, identical to 8.1's); test extended | **Built (IW), recommended not to open** (see below) |
 
-**IW and our open #59557.** The regression is not caused by #59557, but #59557 depends on it: it rewrites the same
-`Array#index_with`, says "Ruby 4.0 and Array subclasses keep `to_h`", and adds
-`test_index_with_array_subclass_overriding_each_and_size`, which pins main's behaviour (a `reverse_each`-overriding
-subclass indexes in storage order). IW conflicts with #59557 textually and in that test. If IW were opened and
-merged, #59557 would have to drop its subclass `to_h` branches (which get simpler) and flip that test.
+**IW, 2026-12-30.** #59557 closed unmerged. On Ruby 4.1.0 both a subclass and a plain Array with a singleton
+`each` yielding ten times each element give keys `[10, 20]` on 8.1.4.1 and `[1, 2]` on `8fee28d687`.
+The fork's `instance_of?` guard only covers the subclass. Deleting the Array specialization would undo #59203's
+presizing decision. The November figures below price the rejected head, not today's Ruby.
 
 **Why IW is not recommended.** The `instance_of?(Array)` check runs on every plain-Array `index_with` (column
 indexes of every query result, `serializable_hash`, `attributes_with_values`): Callgrind per `%w[id title body]

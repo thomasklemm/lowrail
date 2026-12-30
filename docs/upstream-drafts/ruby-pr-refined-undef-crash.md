@@ -1,6 +1,6 @@
 # Draft: `send` aborts after an active refinement undefines a module method
 
-Status, 2026-11-27: **draft, nothing opened.** Path: **PR** (DECISIONS, A clear PR before a ticket). A `[BUG]` abort
+**Open as [RUC1](https://github.com/ruby/ruby/pull/20945), checked 2026-12-30.** November rationale: a `[BUG]` abort
 and a result that depends on call order are wrong whatever `send` should return; with this fix `send` matches the
 direct call in the reproducer below. Whether `send` and reflection should honor such an undef in general is RUD1's question
 ([ruby-bug-active-refinement-undef.md](ruby-bug-active-refinement-undef.md)). The fix is three lines, one concern and
