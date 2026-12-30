@@ -1,0 +1,519 @@
+default string record: ["abc!", "abc", true, "abc"]
+default string model: ["abc!", "abc", nil, nil]
+default array default record: [["a", 1], ["a", 1], false, ["a", 1]]
+default array default model: [["a", 1, 1], ["a", 1, 1], nil, nil]
+default hash default record: [{a: 1, z: 1}, {a: 1, z: 1}, false, {a: 1, z: 1}]
+default hash default model: [{a: 1, z: 1}, {a: 1, z: 1}, nil, nil]
+default proc record: [[1], [], false, []]
+default proc model: [[1], [], nil, nil]
+default binary record: ["xy!", "xy", true, "xy"]
+default binary model: ["xy!", "xy", nil, nil]
+default immutable_string record: FrozenError can't modify frozen String: "abc"
+default immutable_string model: FrozenError can't modify frozen String: "abc"
+default nested record: [{a: [1, 2]}, {a: [1, 2]}, false, {a: [1, 2]}]
+default nested model: [{a: [1, 2, 2]}, {a: [1, 2, 2]}, nil, nil]
+default json record: [{"a" => [1, 2]}, {"a" => [1]}, true, {"a" => [1]}]
+default json model: [{"a" => [1, 2]}, {"a" => [1]}, nil, nil]
+default set record: [Set[1, 2], Set[1, 2], false, Set[1, 2]]
+default set model: [Set[1, 2], Set[1, 2], nil, nil]
+default column string: ["abc!", "abc", true, "abc"]
+default column string dup/clone: ["abc", "abc!", "abc"]
+default column string unscoped new: ["abc"]
+default column json: [{"k" => ["v", 1]}, {"k" => ["v"]}, true, {"k" => ["v"]}]
+default column json dup/clone: [{"k" => ["v"]}, {"k" => ["v", 1]}, {"k" => ["v"]}]
+default column json unscoped new: [{"k" => ["v"]}]
+default column binary: FrozenError can't modify frozen String: "xy"
+default column binary dup/clone: FrozenError can't modify frozen String: "xy"
+default column binary unscoped new: FrozenError can't modify frozen String: "xy"
+default serialize: [{"a" => {"b" => [1, 2]}}, {"a" => {"b" => [1]}}, true, {"a" => {"b" => [1]}}]
+default serialize dup/clone: [{"a" => {"b" => [1]}}, {"a" => {"b" => [1, 2]}}, {"a" => {"b" => [1]}}]
+default serialize unscoped new: [{"a" => {"b" => [1]}}]
+default store: [{"a" => {"b" => [1, 2]}}, {"a" => {"b" => [1]}}, true, {"a" => {"b" => [1]}}]
+default store dup/clone: [{"a" => {"b" => [1]}}, {"a" => {"b" => [1, 2]}}, {"a" => {"b" => [1]}}]
+default store unscoped new: [{"a" => {"b" => [1]}}]
+default normalizes: ["abc!", "abc", true, "abc"]
+default normalizes dup/clone: ["abc", "abc!", "abc"]
+default normalizes unscoped new: ["abc"]
+sql where.where: SELECT "items".* FROM "items" WHERE n = 1 OR n = 3 AND "items"."n" IN (2, 3) => 2
+sql where.where count/exists: [2, true]
+sql where.where update/delete: [2, 0]
+sql named: SELECT "items".* FROM "items" WHERE n = 1 OR n = 3 AND "items"."n" = 3 => 2
+sql named count/exists: [2, true]
+sql named update/delete: [2, 0]
+sql not: SELECT "items".* FROM "items" WHERE NOT (n = 1 OR n = 3) AND "items"."n" = 2 => 1
+sql not count/exists: [1, true]
+sql not update/delete: [1, 0]
+sql or: SELECT "items".* FROM "items" WHERE ("items"."n" = 2 OR n = 1 OR n = 3) AND "items"."box_id" = 1 => 1
+sql or count/exists: [1, true]
+sql or update/delete: [1, 0]
+sql and: SELECT "items".* FROM "items" WHERE "items"."n" = 1 AND n = 1 OR n = 3 => 2
+sql and count/exists: [2, true]
+sql and update/delete: [2, 0]
+sql merge: SELECT "items".* FROM "items" WHERE "items"."n" = 2 AND n = 1 OR n = 3 => 1
+sql merge count/exists: [1, true]
+sql merge update/delete: [1, 0]
+sql rewhere: SELECT "items".* FROM "items" WHERE "items"."n" = 3 AND n = 1 OR n = 3 => 1
+sql rewhere count/exists: [1, true]
+sql rewhere update/delete: [1, 0]
+sql invert: SELECT "items".* FROM "items" WHERE NOT (n = 1 OR n = 3 AND "items"."n" = 2) => 5
+sql invert count/exists: [5, true]
+sql invert update/delete: [5, 5]
+sql having: SELECT "items"."n" FROM "items" GROUP BY "items"."n" HAVING n = 1 OR n = 3 AND "items"."n" = 3 => 2
+sql having count/exists: [{1 => 1, 3 => 1}, true]
+sql having update/delete: [2, 0]
+sql scope: SELECT "items".* FROM "items" WHERE n = 1 OR n = 3 AND "items"."n" = 2 => 1
+sql scope count/exists: [1, true]
+sql scope update/delete: [1, 0]
+sql assoc: SELECT "boxes".* FROM "boxes" INNER JOIN "items" ON "items"."box_id" = "boxes"."id" AND items.n = 1 OR items.n = 3 WHERE "boxes"."id" = 1 => 1
+sql assoc count/exists: [1, true]
+sql assoc update/delete: [1, 1]
+sql assoc eager: SELECT "boxes"."id" AS t0_r0, "boxes"."n" AS t0_r1, "boxes"."label" AS t0_r2, "boxes"."items_count" AS t0_r3, "items"."id" AS t1_r0, "items"."n" AS t1_r1, "items"."s" AS t1_r2, "items"."j" AS t1_r3, "items"."b" AS t1_r4, "items"."d" AS t1_r5, "items"."box_id" AS t1_r6, "items"."type" AS t1_r7, "items"."at" AS t1_r8, "items"."js" AS t1_r9 FROM "boxes" LEFT OUTER JOIN "items" ON "items"."box_id" = "boxes"."id" AND items.n = 1 OR items.n = 3 WHERE "boxes"."id" = 1 => 1
+sql assoc eager count/exists: [1, true]
+sql assoc eager update/delete: [1, 1]
+sql assoc left: SELECT "boxes".* FROM "boxes" LEFT OUTER JOIN "items" ON "items"."box_id" = "boxes"."id" AND items.n = 1 OR items.n = 3 WHERE "boxes"."id" = 1 => 1
+sql assoc left count/exists: [1, true]
+sql assoc left update/delete: [1, 1]
+sql missing: ActiveRecord::StatementInvalid SQLite3::SQLException: no such column: items.n:
+sql missing count/exists: ActiveRecord::StatementInvalid SQLite3::SQLException: no such column: items.n:
+sql missing update/delete: ActiveRecord::StatementInvalid SQLite3::SQLException: no such column: items.n:
+sql associated: ActiveRecord::StatementInvalid SQLite3::SQLException: no such column: items.n:
+sql associated count/exists: ActiveRecord::StatementInvalid SQLite3::SQLException: no such column: items.n:
+sql associated update/delete: ActiveRecord::StatementInvalid SQLite3::SQLException: no such column: items.n:
+sql excluding: SELECT "items".* FROM "items" WHERE n = 1 OR n = 3 AND "items"."id" != 1 => 2
+sql excluding count/exists: [2, true]
+sql excluding update/delete: [2, 0]
+sql from: SELECT "items".* FROM (SELECT "items".* FROM "items" WHERE n = 1 OR n = 3) AS items WHERE "items"."n" = 1 => 1
+sql from count/exists: [1, true]
+sql from update/delete: [1, 0]
+sql in subquery: SELECT "items".* FROM "items" WHERE "items"."id" IN (SELECT "items"."id" FROM "items" WHERE n = 1 OR n = 3) AND "items"."n" = 1 => 1
+sql in subquery count/exists: [1, true]
+sql in subquery update/delete: [1, 0]
+sql arel and: SELECT "items".* FROM "items" WHERE "items"."n" = 1 AND n = 1 OR n = 3 => 2
+sql arel and count/exists: [2, true]
+sql arel and update/delete: [2, 0]
+sql arel or: SELECT "items".* FROM "items" WHERE ("items"."n" = 2 OR n = 1 OR n = 3) AND "items"."box_id" = 1 => 1
+sql arel or count/exists: [1, true]
+sql arel or update/delete: [1, 0]
+sql literal and: SELECT "items".* FROM "items" WHERE n = 1 OR n = 3 AND "items"."n" = 1 => 1
+sql literal and count/exists: [1, true]
+sql literal and update/delete: [1, 0]
+sql literal not: SELECT "items".* FROM "items" WHERE NOT (n = 1 OR n = 3) AND "items"."n" = 2 => 1
+sql literal not count/exists: [1, true]
+sql literal not update/delete: [1, 0]
+sql joins on: SELECT "boxes".* FROM "boxes" INNER JOIN "items" ON "items"."box_id" = "boxes"."id" AND items.n = 1 OR items.n = 3 => 4
+sql joins on count/exists: [4, true]
+sql joins on update/delete: [3, 3]
+sql case: SELECT "items".* FROM "items" WHERE CASE WHEN n = 1 OR n = 3 THEN 1 ELSE 0 END = 1 => 2
+sql case count/exists: [2, true]
+sql case update/delete: [2, 0]
+sql order: SELECT "items".* FROM "items" WHERE "items"."n" = 1 ORDER BY n = 1, "items"."id" ASC => 1
+sql order count/exists: [1, true]
+sql order update/delete: [1, 0]
+sql in_order_of: SELECT "items".* FROM "items" WHERE "items"."n" IN (3, 1) ORDER BY CASE WHEN "items"."n" = 3 THEN 1 WHEN "items"."n" = 1 THEN 2 END ASC => 2
+sql in_order_of count/exists: [2, true]
+sql in_order_of update/delete: [2, 0]
+sql select: SELECT n + 1 AS m FROM "items" WHERE "items"."n" = 1 => 1
+sql select count/exists: ActiveRecord::StatementInvalid SQLite3::SQLException: near "AS": syntax error:
+sql select update/delete: [1, 0]
+sql group: SELECT count(*) FROM "items" GROUP BY n + 1 => 7
+sql group count/exists: ActiveRecord::StatementInvalid SQLite3::SQLException: misuse of aggregate function count():
+sql group update/delete: [12, 12]
+sql with: WITH "x" AS (SELECT "items".* FROM "items" WHERE n = 1 OR n = 3) SELECT "items".* FROM x AS items WHERE "items"."n" = 1 => 1
+sql with count/exists: [1, true]
+sql with update/delete: ActiveRecord::ActiveRecordError delete_all doesn't support with
+sql optimizer: SELECT "items".* FROM "items" WHERE n = 1 OR n = 3 /* x */ => 2
+sql optimizer count/exists: [2, true]
+sql optimizer update/delete: [2, 0]
+sql pluck: SELECT "items".* FROM "items" WHERE "items"."n" = 1 AND n = 1 OR n = 3 => 2
+sql pluck count/exists: [2, true]
+sql pluck update/delete: [2, 0]
+sql union: SELECT "items".* FROM "items" WHERE (n = 1 OR n = 3) AND "items"."n" = 2 => 0
+sql union count/exists: [0, false]
+sql union update/delete: [0, 0]
+sql string named: SELECT "items".* FROM "items" WHERE (n = 1 OR n = 3) AND "items"."n" = 2 => 0
+sql string named count/exists: [0, false]
+sql string named update/delete: [0, 0]
+sql blank: SELECT "items".* FROM "items" WHERE "items"."n" = 1 => 1
+sql blank count/exists: [1, true]
+sql blank update/delete: [1, 0]
+sql array: SELECT "items".* FROM "items" WHERE (n = 1 OR n = 3) AND "items"."n" = 2 => 0
+sql array count/exists: [0, false]
+sql array update/delete: [0, 0]
+sql array not: SELECT "items".* FROM "items" WHERE NOT ((n = 1 OR n = 3)) AND "items"."n" = 2 => 1
+sql array not count/exists: [1, true]
+sql array not update/delete: [1, 0]
+range big where: 0
+range big not: 12
+range big or: 1
+range big or same: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range big merge: 0
+range big chain: 0
+range big rewhere: 1
+range big unscope: 12
+range big and: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range big exists?: false
+range big find_by: nil
+range big find: ActiveRecord::RecordNotFound Couldn't find Item with 'id'=1180591620717411303424
+range big find_or_initialize: true
+range big delete_by: 0
+range big join: 0
+range big ids_in: 0
+range big having: 0
+range big eager: 0
+range big excluding hash: 0
+range big structurally ==: true
+range big hash: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range big calc: 0
+range big 17: 12
+range big invert: 12
+range neg big where: 0
+range neg big not: 12
+range neg big or: 1
+range neg big or same: ActiveModel::RangeError -1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range neg big merge: 0
+range neg big chain: 0
+range neg big rewhere: 1
+range neg big unscope: 12
+range neg big and: ActiveModel::RangeError -1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range neg big exists?: false
+range neg big find_by: nil
+range neg big find: ActiveRecord::RecordNotFound Couldn't find Item with 'id'=-1180591620717411303424
+range neg big find_or_initialize: true
+range neg big delete_by: 0
+range neg big join: 0
+range neg big ids_in: 0
+range neg big having: 0
+range neg big eager: 0
+range neg big excluding hash: 0
+range neg big structurally ==: true
+range neg big hash: ActiveModel::RangeError -1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range neg big calc: 0
+range neg big 17: 12
+range neg big invert: 12
+range list where: 1
+range list not: 5
+range list or: 1
+range list or same: 1
+range list merge: 1
+range list chain: 1
+range list rewhere: 1
+range list unscope: 12
+range list and: 1
+range list exists?: true
+range list find_by: 2
+range list find: ActiveRecord::RecordNotFound Couldn't find all Items with 'id': (1, 1180591620717411303424) (found 1 results, but was looking for 2).
+range list find_or_initialize: false
+range list delete_by: 0
+range list join: 1
+range list ids_in: 1
+range list having: 1
+range list eager: 1
+range list excluding hash: 1
+range list structurally ==: true
+range list hash: Integer
+range list calc: 1
+range list 17: 12
+range list invert: 5
+range only big list where: 0
+range only big list not: 12
+range only big list or: 1
+range only big list or same: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range only big list merge: 0
+range only big list chain: 0
+range only big list rewhere: 1
+range only big list unscope: 12
+range only big list and: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range only big list exists?: false
+range only big list find_by: nil
+range only big list find: ActiveRecord::RecordNotFound Couldn't find Item with 'id'=1180591620717411303424
+range only big list find_or_initialize: true
+range only big list delete_by: 0
+range only big list join: 0
+range only big list ids_in: 0
+range only big list having: 0
+range only big list eager: 0
+range only big list excluding hash: 0
+range only big list structurally ==: true
+range only big list hash: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range only big list calc: 0
+range only big list 17: 12
+range only big list invert: 12
+range range where: 5
+range range not: 1
+range range or: 5
+range range or same: 5
+range range merge: 5
+range range chain: 5
+range range rewhere: 1
+range range unscope: 12
+range range and: 1
+range range exists?: true
+range range find_by: 2
+range range find: Item(id: integer, n: integer, s: string, j: text, b: binary, d: decimal, box_id: integer, type: string, at: datetime, js: json)
+range range find_or_initialize: false
+range range delete_by: 0
+range range join: 5
+range range ids_in: 5
+range range having: 5
+range range eager: 3
+range range excluding hash: 5
+range range structurally ==: true
+range range hash: Integer
+range range calc: 15
+range range 17: 12
+range range invert: 1
+range range big where: 0
+range range big not: 12
+range range big or: 1
+range range big or same: 0
+range range big merge: 0
+range range big chain: 0
+range range big rewhere: 1
+range range big unscope: 12
+range range big and: 0
+range range big exists?: false
+range range big find_by: nil
+range range big find: Item(id: integer, n: integer, s: string, j: text, b: binary, d: decimal, box_id: integer, type: string, at: datetime, js: json)
+range range big find_or_initialize: true
+range range big delete_by: 0
+range range big join: 0
+range range big ids_in: 0
+range range big having: 0
+range range big eager: 0
+range range big excluding hash: 0
+range range big structurally ==: true
+range range big hash: Integer
+range range big calc: 0
+range range big 17: 12
+range range big invert: 12
+range endless where: 0
+range endless not: 12
+range endless or: 1
+range endless or same: 0
+range endless merge: 0
+range endless chain: 0
+range endless rewhere: 1
+range endless unscope: 12
+range endless and: 0
+range endless exists?: false
+range endless find_by: nil
+range endless find: Item(id: integer, n: integer, s: string, j: text, b: binary, d: decimal, box_id: integer, type: string, at: datetime, js: json)
+range endless find_or_initialize: true
+range endless delete_by: 0
+range endless join: 0
+range endless ids_in: 0
+range endless having: 0
+range endless eager: 0
+range endless excluding hash: 0
+range endless structurally ==: true
+range endless hash: Integer
+range endless calc: 0
+range endless 17: 12
+range endless invert: 12
+range nan where: 0
+range nan not: 0
+range nan or: 1
+range nan or same: 0
+range nan merge: 0
+range nan chain: 0
+range nan rewhere: 1
+range nan unscope: 12
+range nan and: 0
+range nan exists?: false
+range nan find_by: nil
+range nan find: ActiveRecord::RecordNotFound Couldn't find Item with 'id'=NaN
+range nan find_or_initialize: true
+range nan delete_by: 0
+range nan join: 0
+range nan ids_in: 0
+range nan having: 0
+range nan eager: 0
+range nan excluding hash: 0
+range nan structurally ==: true
+range nan hash: Integer
+range nan calc: 0
+range nan 17: 12
+range nan invert: 0
+range string where: 0
+range string not: 0
+range string or: 1
+range string or same: 0
+range string merge: 0
+range string chain: 0
+range string rewhere: 1
+range string unscope: 12
+range string and: 0
+range string exists?: false
+range string find_by: nil
+range string find: ActiveRecord::RecordNotFound Couldn't find Item with 'id'="x"
+range string find_or_initialize: true
+range string delete_by: 0
+range string join: 0
+range string ids_in: 0
+range string having: 0
+range string eager: 0
+range string excluding hash: 0
+range string structurally ==: true
+range string hash: Integer
+range string calc: 0
+range string 17: 12
+range string invert: 0
+range bigdecimal where: 0
+range bigdecimal not: 12
+range bigdecimal or: 1
+range bigdecimal or same: ActiveModel::RangeError 10000000000000000000000000000000000000000 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer wit
+range bigdecimal merge: 0
+range bigdecimal chain: 0
+range bigdecimal rewhere: 1
+range bigdecimal unscope: 12
+range bigdecimal and: ActiveModel::RangeError 10000000000000000000000000000000000000000 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer wit
+range bigdecimal exists?: false
+range bigdecimal find_by: nil
+range bigdecimal find: ActiveRecord::RecordNotFound Couldn't find Item with 'id'=0.1e41
+range bigdecimal find_or_initialize: true
+range bigdecimal delete_by: 0
+range bigdecimal join: 0
+range bigdecimal ids_in: 0
+range bigdecimal having: 0
+range bigdecimal eager: 0
+range bigdecimal excluding hash: 0
+range bigdecimal structurally ==: true
+range bigdecimal hash: ActiveModel::RangeError 10000000000000000000000000000000000000000 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer wit
+range bigdecimal calc: 0
+range bigdecimal 17: 12
+range bigdecimal invert: 12
+range nil list where: 6
+range nil list not: 6
+range nil list or: 7
+range nil list or same: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range nil list merge: 6
+range nil list chain: 6
+range nil list rewhere: 1
+range nil list unscope: 12
+range nil list and: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range nil list exists?: true
+range nil list find_by: 7
+range nil list find: ActiveRecord::RecordNotFound Couldn't find Item with 'id'=1180591620717411303424
+range nil list find_or_initialize: true
+range nil list delete_by: 0
+range nil list join: 0
+range nil list ids_in: 6
+range nil list having: 1
+range nil list eager: 0
+range nil list excluding hash: 6
+range nil list structurally ==: true
+range nil list hash: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range nil list calc: 0
+range nil list 17: 12
+range nil list invert: 6
+range empty where: 0
+range empty not: 12
+range empty or: 1
+range empty or same: 0
+range empty merge: 0
+range empty chain: 0
+range empty rewhere: 1
+range empty unscope: 12
+range empty and: 0
+range empty exists?: false
+range empty find_by: nil
+range empty find: Array
+range empty find_or_initialize: true
+range empty delete_by: 0
+range empty join: 0
+range empty ids_in: 0
+range empty having: 0
+range empty eager: 0
+range empty excluding hash: 0
+range empty structurally ==: true
+range empty hash: Integer
+range empty calc: 0
+range empty 17: 12
+range empty invert: 12
+range inf where: 5
+range inf not: 1
+range inf or: 5
+range inf or same: 5
+range inf merge: 5
+range inf chain: 5
+range inf rewhere: 1
+range inf unscope: 12
+range inf and: 1
+range inf exists?: true
+range inf find_by: 2
+range inf find: Item(id: integer, n: integer, s: string, j: text, b: binary, d: decimal, box_id: integer, type: string, at: datetime, js: json)
+range inf find_or_initialize: false
+range inf delete_by: 0
+range inf join: 5
+range inf ids_in: 5
+range inf having: 5
+range inf eager: 3
+range inf excluding hash: 5
+range inf structurally ==: true
+range inf hash: Integer
+range inf calc: 15
+range inf 17: 12
+range inf invert: 1
+range float where: 1
+range float not: 5
+range float or: 1
+range float or same: 1
+range float merge: 1
+range float chain: 1
+range float rewhere: 1
+range float unscope: 12
+range float and: 1
+range float exists?: true
+range float find_by: 2
+range float find: Item(id: integer, n: integer, s: string, j: text, b: binary, d: decimal, box_id: integer, type: string, at: datetime, js: json)
+range float find_or_initialize: false
+range float delete_by: 0
+range float join: 1
+range float ids_in: 1
+range float having: 1
+range float eager: 1
+range float excluding hash: 1
+range float structurally ==: true
+range float hash: Integer
+range float calc: 1
+range float 17: 12
+range float invert: 5
+range assoc join: 0
+range assoc eager: 3
+range assoc preload: ActiveModel::RangeError 1180591620717411303424 is out of range for ActiveRecord::ConnectionAdapters::SQLite3Adapter::SQLite3Integer with limit 8 bytes
+range assoc lazy: []
+range assoc build: 1180591620717411303424
+anon controller: [nil, nil, ["index"], 200]
+anon api controller: 200
+anon controller helpers: 418
+anon controller params wrapper: [200, "{\"a\":1}"]
+anon controller layout: x
+anon mailer: s
+anon mailer default i18n: Hi
+anon job: 1
+anon job later: nil
+anon model: [true, nil, 12, "SELECT \"items\".* FROM \"items\" WHERE \"items\".\"n\" = 1"]
+anon model name: ArgumentError Class name cannot be blank. You need to supply a name argument when anonymous class given
+anon model validation: ArgumentError Class name cannot be blank. You need to supply a name argument when anonymous class given
+anon model assoc: NoMethodError undefined method 'demodulize' for nil
+anon model assoc default fk: NoMethodError undefined method 'demodulize' for nil
+anon model callbacks: a
+anon model subclass: ArgumentError Class name cannot be blank. You need to supply a name argument when anonymous class given
+anon model marshal: TypeError can't dump anonymous class #<Class:0x>
+anon model cache_key: ArgumentError Class name cannot be blank. You need to supply a name argument when anonymous class given
+anon model serial: {"n" => 0}
+anon active model: false
+anon active model named: ["A can't be blank"]
+anon current attributes: NoMethodError undefined method 'to_sym' for nil
+anon ActiveSupport::Cache::MemoryStore: NoMethodError undefined method 'underscore' for nil
+anon ActiveSupport::Cache::NullStore: NoMethodError undefined method 'underscore' for nil
+anon file store: NoMethodError undefined method 'with_local_cache' for an instance of #<Class:0x>
+anon view: 1
+anon helper module: 1
+anon log subscriber: :ok
+anon subscriber: :ok
+anon callbacks: 1
+anon rescuable: x
+anon error: #<Class:0x00007f8921a01020> Record invalid
+anon migration: true
+anon serializer: nil

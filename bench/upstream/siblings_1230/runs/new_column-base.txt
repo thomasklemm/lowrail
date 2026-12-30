@@ -1,0 +1,220 @@
+created, untouched before | null | read: NoMethodError undefined method 'role' for an instance of User1
+created, untouched before | default | read: NoMethodError undefined method 'role' for an instance of User2
+created, untouched before | null | write: NoMethodError undefined method 'role=' for an instance of User3
+created, untouched before | default | write: NoMethodError undefined method 'role=' for an instance of User4
+created, untouched before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User5.
+created, untouched before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User6.
+created, untouched before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, untouched before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, untouched before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, untouched before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, untouched before | null | []: nil
+created, untouched before | default | []: nil
+created, untouched before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, untouched before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, untouched before | null | reload, update!: "admin"
+created, untouched before | default | reload, update!: "admin"
+created, untouched before | null | dup: KeyError key not found: "role"
+created, untouched before | default | dup: KeyError key not found: "role"
+created, untouched before | null | dup save: KeyError key not found: "role"
+created, untouched before | default | dup save: KeyError key not found: "role"
+created, untouched before | null | touch other: "n"
+created, untouched before | default | touch other: "n"
+created, read before | null | read: NoMethodError undefined method 'role' for an instance of User23
+created, read before | default | read: NoMethodError undefined method 'role' for an instance of User24
+created, read before | null | write: NoMethodError undefined method 'role=' for an instance of User25
+created, read before | default | write: NoMethodError undefined method 'role=' for an instance of User26
+created, read before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User27.
+created, read before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User28.
+created, read before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, read before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, read before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, read before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, read before | null | []: nil
+created, read before | default | []: nil
+created, read before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, read before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, read before | null | reload, update!: "admin"
+created, read before | default | reload, update!: "admin"
+created, read before | null | dup: KeyError key not found: "role"
+created, read before | default | dup: KeyError key not found: "role"
+created, read before | null | dup save: KeyError key not found: "role"
+created, read before | default | dup save: KeyError key not found: "role"
+created, read before | null | touch other: "n"
+created, read before | default | touch other: "n"
+created, changed before | null | read: NoMethodError undefined method 'role' for an instance of User45
+created, changed before | default | read: NoMethodError undefined method 'role' for an instance of User46
+created, changed before | null | write: NoMethodError undefined method 'role=' for an instance of User47
+created, changed before | default | write: NoMethodError undefined method 'role=' for an instance of User48
+created, changed before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User49.
+created, changed before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User50.
+created, changed before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, changed before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, changed before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, changed before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, changed before | null | []: nil
+created, changed before | default | []: nil
+created, changed before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, changed before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, changed before | null | reload, update!: "admin"
+created, changed before | default | reload, update!: "admin"
+created, changed before | null | dup: KeyError key not found: "role"
+created, changed before | default | dup: KeyError key not found: "role"
+created, changed before | null | dup save: KeyError key not found: "role"
+created, changed before | default | dup save: KeyError key not found: "role"
+created, changed before | null | touch other: "n"
+created, changed before | default | touch other: "n"
+created, saved before | null | read: NoMethodError undefined method 'role' for an instance of User67
+created, saved before | default | read: NoMethodError undefined method 'role' for an instance of User68
+created, saved before | null | write: NoMethodError undefined method 'role=' for an instance of User69
+created, saved before | default | write: NoMethodError undefined method 'role=' for an instance of User70
+created, saved before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User71.
+created, saved before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User72.
+created, saved before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, saved before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, saved before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, saved before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, saved before | null | []: nil
+created, saved before | default | []: nil
+created, saved before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, saved before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, saved before | null | reload, update!: "admin"
+created, saved before | default | reload, update!: "admin"
+created, saved before | null | dup: KeyError key not found: "role"
+created, saved before | default | dup: KeyError key not found: "role"
+created, saved before | null | dup save: KeyError key not found: "role"
+created, saved before | default | dup save: KeyError key not found: "role"
+created, saved before | null | touch other: "n"
+created, saved before | default | touch other: "n"
+created, attributes before | null | read: NoMethodError undefined method 'role' for an instance of User89
+created, attributes before | default | read: NoMethodError undefined method 'role' for an instance of User90
+created, attributes before | null | write: NoMethodError undefined method 'role=' for an instance of User91
+created, attributes before | default | write: NoMethodError undefined method 'role=' for an instance of User92
+created, attributes before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User93.
+created, attributes before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User94.
+created, attributes before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, attributes before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, attributes before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, attributes before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, attributes before | null | []: nil
+created, attributes before | default | []: nil
+created, attributes before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, attributes before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+created, attributes before | null | reload, update!: "admin"
+created, attributes before | default | reload, update!: "admin"
+created, attributes before | null | dup: KeyError key not found: "role"
+created, attributes before | default | dup: KeyError key not found: "role"
+created, attributes before | null | dup save: KeyError key not found: "role"
+created, attributes before | default | dup save: KeyError key not found: "role"
+created, attributes before | null | touch other: "n"
+created, attributes before | default | touch other: "n"
+found, untouched before | null | read: NoMethodError undefined method 'role' for an instance of User111
+found, untouched before | default | read: NoMethodError undefined method 'role' for an instance of User112
+found, untouched before | null | write: NoMethodError undefined method 'role=' for an instance of User113
+found, untouched before | default | write: NoMethodError undefined method 'role=' for an instance of User114
+found, untouched before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User115.
+found, untouched before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User116.
+found, untouched before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, untouched before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, untouched before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, untouched before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, untouched before | null | []: nil
+found, untouched before | default | []: nil
+found, untouched before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, untouched before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, untouched before | null | reload, update!: "admin"
+found, untouched before | default | reload, update!: "admin"
+found, untouched before | null | dup: KeyError key not found: "role"
+found, untouched before | default | dup: KeyError key not found: "role"
+found, untouched before | null | dup save: KeyError key not found: "role"
+found, untouched before | default | dup save: KeyError key not found: "role"
+found, untouched before | null | touch other: "n"
+found, untouched before | default | touch other: "n"
+found, read before | null | read: NoMethodError undefined method 'role' for an instance of User133
+found, read before | default | read: NoMethodError undefined method 'role' for an instance of User134
+found, read before | null | write: NoMethodError undefined method 'role=' for an instance of User135
+found, read before | default | write: NoMethodError undefined method 'role=' for an instance of User136
+found, read before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User137.
+found, read before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User138.
+found, read before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, read before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, read before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, read before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, read before | null | []: nil
+found, read before | default | []: nil
+found, read before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, read before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, read before | null | reload, update!: "admin"
+found, read before | default | reload, update!: "admin"
+found, read before | null | dup: KeyError key not found: "role"
+found, read before | default | dup: KeyError key not found: "role"
+found, read before | null | dup save: KeyError key not found: "role"
+found, read before | default | dup save: KeyError key not found: "role"
+found, read before | null | touch other: "n"
+found, read before | default | touch other: "n"
+found, changed before | null | read: NoMethodError undefined method 'role' for an instance of User155
+found, changed before | default | read: NoMethodError undefined method 'role' for an instance of User156
+found, changed before | null | write: NoMethodError undefined method 'role=' for an instance of User157
+found, changed before | default | write: NoMethodError undefined method 'role=' for an instance of User158
+found, changed before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User159.
+found, changed before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User160.
+found, changed before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, changed before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, changed before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, changed before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, changed before | null | []: nil
+found, changed before | default | []: nil
+found, changed before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, changed before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, changed before | null | reload, update!: "admin"
+found, changed before | default | reload, update!: "admin"
+found, changed before | null | dup: KeyError key not found: "role"
+found, changed before | default | dup: KeyError key not found: "role"
+found, changed before | null | dup save: KeyError key not found: "role"
+found, changed before | default | dup save: KeyError key not found: "role"
+found, changed before | null | touch other: "n"
+found, changed before | default | touch other: "n"
+found, saved before | null | read: NoMethodError undefined method 'role' for an instance of User177
+found, saved before | default | read: NoMethodError undefined method 'role' for an instance of User178
+found, saved before | null | write: NoMethodError undefined method 'role=' for an instance of User179
+found, saved before | default | write: NoMethodError undefined method 'role=' for an instance of User180
+found, saved before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User181.
+found, saved before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User182.
+found, saved before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, saved before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, saved before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, saved before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, saved before | null | []: nil
+found, saved before | default | []: nil
+found, saved before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, saved before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, saved before | null | reload, update!: "admin"
+found, saved before | default | reload, update!: "admin"
+found, saved before | null | dup: KeyError key not found: "role"
+found, saved before | default | dup: KeyError key not found: "role"
+found, saved before | null | dup save: KeyError key not found: "role"
+found, saved before | default | dup save: KeyError key not found: "role"
+found, saved before | null | touch other: "n"
+found, saved before | default | touch other: "n"
+found, attributes before | null | read: NoMethodError undefined method 'role' for an instance of User199
+found, attributes before | default | read: NoMethodError undefined method 'role' for an instance of User200
+found, attributes before | null | write: NoMethodError undefined method 'role=' for an instance of User201
+found, attributes before | default | write: NoMethodError undefined method 'role=' for an instance of User202
+found, attributes before | null | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User203.
+found, attributes before | default | update!: ActiveModel::UnknownAttributeError unknown attribute 'role' for User204.
+found, attributes before | null | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, attributes before | default | update_column: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, attributes before | null | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, attributes before | default | update_columns: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, attributes before | null | []: nil
+found, attributes before | default | []: nil
+found, attributes before | null | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, attributes before | default | []=: ActiveModel::MissingAttributeError can't write unknown attribute `role`
+found, attributes before | null | reload, update!: "admin"
+found, attributes before | default | reload, update!: "admin"
+found, attributes before | null | dup: KeyError key not found: "role"
+found, attributes before | default | dup: KeyError key not found: "role"
+found, attributes before | null | dup save: KeyError key not found: "role"
+found, attributes before | default | dup save: KeyError key not found: "role"
+found, attributes before | null | touch other: "n"
+found, attributes before | default | touch other: "n"

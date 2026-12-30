@@ -1,0 +1,49 @@
+## A=1
+== now
+invalid          html page=RuntimeError log=RuntimeError reported=RuntimeError
+invalid          xhr  page=RuntimeError log=RuntimeError reported=RuntimeError
+view_invalid     html page=public 500 log=nothing reported=RuntimeError,ArgumentError
+view_invalid     xhr  page=public 500 log=nothing reported=RuntimeError,ArgumentError
+plain_route      html page=RoutingError log=ActionController::RoutingError reported=ActionController::RoutingError
+plain_route      xhr  page=Routing log=ActionController::RoutingError reported=ActionController::RoutingError
+plain            html page=RuntimeError log=RuntimeError reported=RuntimeError
+plain            xhr  page=RuntimeError log=RuntimeError reported=RuntimeError
+== tel
+invalid          html page=RuntimeError log=RuntimeError reported=RuntimeError
+invalid          xhr  page=RuntimeError log=RuntimeError reported=RuntimeError
+view_invalid     html page=RuntimeError log=ActionView::Template::Error reported=RuntimeError
+view_invalid     xhr  page=RuntimeError log=ActionView::Template::Error reported=RuntimeError
+plain_route      html page=RoutingError log=ActionController::RoutingError reported=ActionController::RoutingError
+plain_route      xhr  page=Routing log=ActionController::RoutingError reported=ActionController::RoutingError
+plain            html page=RuntimeError log=RuntimeError reported=RuntimeError
+plain            xhr  page=RuntimeError log=RuntimeError reported=RuntimeError
+## HTML4=1
+== now
+invalid          html page=public 500 log=RuntimeError reported=RuntimeError,ArgumentError
+invalid          xhr  page=RuntimeError log=RuntimeError reported=RuntimeError
+view_invalid     html page=public 500 log=nothing reported=RuntimeError,ArgumentError
+view_invalid     xhr  page=public 500 log=nothing reported=RuntimeError,ArgumentError
+plain_route      html page=RoutingError log=ActionController::RoutingError reported=ActionController::RoutingError
+plain_route      xhr  page=Routing log=ActionController::RoutingError reported=ActionController::RoutingError
+plain            html page=RuntimeError log=RuntimeError reported=RuntimeError
+plain            xhr  page=RuntimeError log=RuntimeError reported=RuntimeError
+== tel
+invalid          html page=public 500 log=RuntimeError reported=RuntimeError,ArgumentError
+invalid          xhr  page=RuntimeError log=RuntimeError reported=RuntimeError
+view_invalid     html page=RuntimeError log=ActionView::Template::Error reported=RuntimeError
+view_invalid     xhr  page=RuntimeError log=ActionView::Template::Error reported=RuntimeError
+plain_route      html page=RoutingError log=ActionController::RoutingError reported=ActionController::RoutingError
+plain_route      xhr  page=Routing log=ActionController::RoutingError reported=ActionController::RoutingError
+plain            html page=RuntimeError log=RuntimeError reported=RuntimeError
+plain            xhr  page=RuntimeError log=RuntimeError reported=RuntimeError
+## API=1
+== now
+invalid          json page=public 500 log=RuntimeError reported=RuntimeError,JSON::GeneratorError
+view_invalid     json page=public 500 log=nothing reported=RuntimeError,ArgumentError
+plain_route      json page=ActionController::RoutingError: log=ActionController::RoutingError reported=ActionController::RoutingError
+plain            json page=RuntimeError: log=RuntimeError reported=RuntimeError
+== tel
+invalid          json page=public 500 log=RuntimeError reported=RuntimeError,JSON::GeneratorError
+view_invalid     json page=public 500 log=ActionView::Template::Error reported=RuntimeError,JSON::GeneratorError
+plain_route      json page=ActionController::RoutingError: log=ActionController::RoutingError reported=ActionController::RoutingError
+plain            json page=RuntimeError: log=RuntimeError reported=RuntimeError

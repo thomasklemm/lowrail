@@ -1,0 +1,132 @@
+before any temporary table
+  columns orders: ["id", "note", "total"]
+  primary_key orders: "id"
+  primary_keys orders: ["id"]
+  indexes orders: ["orders_note"]
+  check_constraints orders: ["orders_total_check"]
+  foreign_keys orders: []
+  unique_constraints orders: []
+  exclusion_constraints orders: []
+  table_comment orders: "permanent"
+  table_options orders: {comment: "permanent"}
+  table_exists? orders: true
+  data_source_exists? orders: true
+  columns pg_class: ["oid", "relacl", "relallvisible", "relam", "relchecks", "relfilenode", "relforcerowsecurity", "relfrozenxid", "relhasindex", "relhasrules", "relhassubclass", "relhastriggers", "relispartition", "relispopulated", "relisshared", "relkind", "relminmxid", "relname", "relnamespace", "relnatts", "reloftype", "reloptions", "relowner", "relpages", "relpartbound", "relpersistence", "relreplident", "relrewrite", "relrowsecurity", "reltablespace", "reltoastrelid", "reltuples", "reltype"]
+  primary_key pg_class: nil
+  primary_keys pg_class: []
+  indexes pg_class: []
+  check_constraints pg_class: []
+  foreign_keys pg_class: []
+  unique_constraints pg_class: []
+  exclusion_constraints pg_class: []
+  table_comment pg_class: nil
+  table_options pg_class: {}
+  table_exists? pg_class: false
+  data_source_exists? pg_class: false
+temporary only
+  columns imports: ["id", "name"]
+  primary_key imports: nil
+  primary_keys imports: []
+  indexes imports: []
+  check_constraints imports: []
+  foreign_keys imports: []
+  unique_constraints imports: []
+  exclusion_constraints imports: []
+  table_comment imports: nil
+  table_options imports: {}
+  table_exists? imports: false
+  data_source_exists? imports: false
+  columns codes: ["code", "name"]
+  primary_key codes: nil
+  primary_keys codes: []
+  indexes codes: []
+  check_constraints codes: []
+  foreign_keys codes: []
+  unique_constraints codes: []
+  exclusion_constraints codes: []
+  table_comment codes: nil
+  table_options codes: {}
+  table_exists? codes: false
+  data_source_exists? codes: false
+connection.insert: nil
+connection.insert code: nil
+exec_insert: []
+model create: 2
+model codes: ActiveModel::MissingAttributeError can't write unknown attribute `id`
+model codes explicit: [4, "c"]
+insert_all: ArgumentError No unique index found for code
+reset_pk_sequence!: nil
+fixtures insert: 5
+add_column, change: ["code", "name", "x"]
+add_index: false
+remove_index: ArgumentError No indexes found on codes with the options provided.
+rename_table: nil
+temporary hides permanent
+  columns orders: ["id", "note", "total"]
+  primary_key orders: "id"
+  primary_keys orders: ["id"]
+  indexes orders: ["orders_note"]
+  check_constraints orders: ["orders_total_check"]
+  foreign_keys orders: []
+  unique_constraints orders: []
+  exclusion_constraints orders: []
+  table_comment orders: "permanent"
+  table_options orders: {comment: "permanent"}
+  table_exists? orders: true
+  data_source_exists? orders: true
+  columns public.orders: ["id", "note", "total"]
+  primary_key public.orders: "id"
+  primary_keys public.orders: ["id"]
+  indexes public.orders: ["orders_note"]
+  check_constraints public.orders: ["orders_total_check"]
+  foreign_keys public.orders: []
+  unique_constraints public.orders: []
+  exclusion_constraints public.orders: []
+  table_comment public.orders: "permanent"
+  table_options public.orders: {comment: "permanent"}
+  table_exists? public.orders: true
+  data_source_exists? public.orders: true
+model create: ActiveModel::UnknownAttributeError unknown attribute 'extra' for #<Class:>.
+model where: 0
+model public: {"id" => 1, "total" => 1, "note" => "x"}
+schema cache: [["id", "total", "note"], "id", ["orders_note"]]
+pg_temp on the path
+  columns orders: ["extra", "id", "total"]
+  primary_key orders: "id"
+  primary_keys orders: ["id"]
+  indexes orders: ["index_orders_on_extra"]
+  check_constraints orders: []
+  foreign_keys orders: []
+  unique_constraints orders: []
+  exclusion_constraints orders: []
+  table_comment orders: "permanent"
+  table_options orders: {}
+  table_exists? orders: true
+  data_source_exists? orders: true
+pg_temp last
+  columns orders: ["id", "note", "total"]
+  primary_key orders: "id"
+  primary_keys orders: ["id"]
+  indexes orders: ["orders_note"]
+  check_constraints orders: ["orders_total_check"]
+  foreign_keys orders: []
+  unique_constraints orders: []
+  exclusion_constraints orders: []
+  table_comment orders: "permanent"
+  table_options orders: {comment: "permanent"}
+  table_exists? orders: true
+  data_source_exists? orders: true
+dropped
+  columns orders: ["id", "note", "total"]
+  primary_key orders: "id"
+  primary_keys orders: ["id"]
+  indexes orders: ["orders_note"]
+  check_constraints orders: ["orders_total_check"]
+  foreign_keys orders: []
+  unique_constraints orders: []
+  exclusion_constraints orders: []
+  table_comment orders: "permanent"
+  table_options orders: {comment: "permanent"}
+  table_exists? orders: true
+  data_source_exists? orders: true
+tables: ["orders"]

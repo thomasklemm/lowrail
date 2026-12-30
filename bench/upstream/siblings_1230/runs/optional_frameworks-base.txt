@@ -1,0 +1,143 @@
+action_controller/railtie without activerecord: ok
+action_controller/railtie without activejob: ok
+action_controller/railtie without actionview: railtie: LoadError: cannot load such file -- action_view/railtie at action_controller/railtie.rb:8:in '<top (required)>'
+action_controller/railtie without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+action_controller/railtie without activemodel: ok
+action_controller/railtie without actionmailer: ok
+action_controller/railtie without activestorage: ok
+action_controller/railtie without actioncable: ok
+action_controller/railtie without globalid: ok
+action_controller/railtie without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+action_controller/railtie without minitest: test: LoadError: cannot load such file -- minitest at 
+action_controller/railtie without activerecord,activejob,activemodel: ok
+action_controller/railtie without activerecord,activestorage,activejob: ok
+action_view/railtie without activerecord: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without activejob: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without actionview: railtie: LoadError: cannot load such file -- action_view/railtie at 
+action_view/railtie without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+action_view/railtie without activemodel: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without actionmailer: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without activestorage: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without actioncable: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without globalid: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+action_view/railtie without minitest: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without activerecord,activejob,activemodel: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_view/railtie without activerecord,activestorage,activejob: boot: NoMethodError: undefined method 'action_controller' for an instance of Rails::Application::Configuration at rails/railtie/configuration.rb:121:in 'Rails::Railtie::Configuration#method_missing'
+action_mailer/railtie without activerecord: ok
+action_mailer/railtie without activejob: ok
+action_mailer/railtie without actionview: boot: LoadError: cannot load such file -- action_view at action_dispatch/middleware/debug_exceptions.rb:6:in '<top (required)>'
+action_mailer/railtie without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+action_mailer/railtie without activemodel: ok
+action_mailer/railtie without actionmailer: railtie: LoadError: cannot load such file -- action_mailer/railtie at 
+action_mailer/railtie without activestorage: ok
+action_mailer/railtie without actioncable: ok
+action_mailer/railtie without globalid: ok
+action_mailer/railtie without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+action_mailer/railtie without minitest: test: LoadError: cannot load such file -- minitest at 
+action_mailer/railtie without activerecord,activejob,activemodel: ok
+action_mailer/railtie without activerecord,activestorage,activejob: ok
+active_job/railtie without activerecord: ok
+active_job/railtie without activejob: railtie: LoadError: cannot load such file -- active_job/railtie at 
+active_job/railtie without actionview: boot: LoadError: cannot load such file -- action_view at action_dispatch/middleware/debug_exceptions.rb:6:in '<top (required)>'
+active_job/railtie without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+active_job/railtie without activemodel: ok
+active_job/railtie without actionmailer: ok
+active_job/railtie without activestorage: ok
+active_job/railtie without actioncable: ok
+active_job/railtie without globalid: railtie: Gem::MissingSpecError: Could not find 'activesupport' (>= 6.1) among 296 total gem(s) at active_job/railtie.rb:4:in '<top (required)>'
+active_job/railtie without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+active_job/railtie without minitest: test: LoadError: cannot load such file -- minitest at 
+active_job/railtie without activerecord,activejob,activemodel: railtie: LoadError: cannot load such file -- active_job/railtie at 
+active_job/railtie without activerecord,activestorage,activejob: railtie: LoadError: cannot load such file -- active_job/railtie at 
+active_record/railtie without activerecord: railtie: LoadError: cannot load such file -- active_record/railtie at 
+active_record/railtie without activejob: ok
+active_record/railtie without actionview: railtie: LoadError: cannot load such file -- action_view/railtie at action_controller/railtie.rb:8:in '<top (required)>'
+active_record/railtie without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+active_record/railtie without activemodel: railtie: LoadError: cannot load such file -- active_model at active_record.rb:30:in '<top (required)>'
+active_record/railtie without actionmailer: ok
+active_record/railtie without activestorage: ok
+active_record/railtie without actioncable: ok
+active_record/railtie without globalid: ok
+active_record/railtie without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+active_record/railtie without minitest: test: LoadError: cannot load such file -- minitest at 
+active_record/railtie without activerecord,activejob,activemodel: railtie: LoadError: cannot load such file -- active_record/railtie at 
+active_record/railtie without activerecord,activestorage,activejob: railtie: LoadError: cannot load such file -- active_record/railtie at 
+active_model/railtie without activerecord: ok
+active_model/railtie without activejob: ok
+active_model/railtie without actionview: boot: LoadError: cannot load such file -- action_view at action_dispatch/middleware/debug_exceptions.rb:6:in '<top (required)>'
+active_model/railtie without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+active_model/railtie without activemodel: railtie: LoadError: cannot load such file -- active_model/railtie at 
+active_model/railtie without actionmailer: ok
+active_model/railtie without activestorage: ok
+active_model/railtie without actioncable: ok
+active_model/railtie without globalid: ok
+active_model/railtie without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+active_model/railtie without minitest: test: LoadError: cannot load such file -- minitest at 
+active_model/railtie without activerecord,activejob,activemodel: railtie: LoadError: cannot load such file -- active_model/railtie at 
+active_model/railtie without activerecord,activestorage,activejob: ok
+action_cable/engine without activerecord: ok
+action_cable/engine without activejob: ok
+action_cable/engine without actionview: boot: LoadError: cannot load such file -- action_view at action_dispatch/middleware/debug_exceptions.rb:6:in '<top (required)>'
+action_cable/engine without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+action_cable/engine without activemodel: ok
+action_cable/engine without actionmailer: ok
+action_cable/engine without activestorage: ok
+action_cable/engine without actioncable: railtie: LoadError: cannot load such file -- action_cable/engine at 
+action_cable/engine without globalid: ok
+action_cable/engine without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+action_cable/engine without minitest: test: LoadError: cannot load such file -- minitest at 
+action_cable/engine without activerecord,activejob,activemodel: ok
+action_cable/engine without activerecord,activestorage,activejob: ok
+active_storage/engine without activerecord: railtie: LoadError: cannot load such file -- active_record/railtie at active_storage/engine.rb:6:in '<top (required)>'
+active_storage/engine without activejob: railtie: LoadError: cannot load such file -- active_job/railtie at active_storage/engine.rb:5:in '<top (required)>'
+active_storage/engine without actionview: railtie: LoadError: cannot load such file -- action_view/railtie at action_controller/railtie.rb:8:in '<top (required)>'
+active_storage/engine without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+active_storage/engine without activemodel: railtie: LoadError: cannot load such file -- active_model at active_record.rb:30:in '<top (required)>'
+active_storage/engine without actionmailer: boot: RuntimeError: Couldn't find Active Storage configuration in TMP/config/storage.yml at active_storage/engine.rb:227:in 'block (2 levels) in <class:Engine>'
+active_storage/engine without activestorage: railtie: LoadError: cannot load such file -- active_storage/engine at 
+active_storage/engine without actioncable: boot: RuntimeError: Couldn't find Active Storage configuration in TMP/config/storage.yml at active_storage/engine.rb:227:in 'block (2 levels) in <class:Engine>'
+active_storage/engine without globalid: railtie: Gem::MissingSpecError: Could not find 'activesupport' (>= 6.1) among 296 total gem(s) at active_job/railtie.rb:4:in '<top (required)>'
+active_storage/engine without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+active_storage/engine without minitest: boot: RuntimeError: Couldn't find Active Storage configuration in TMP/config/storage.yml at active_storage/engine.rb:227:in 'block (2 levels) in <class:Engine>'
+active_storage/engine without activerecord,activejob,activemodel: railtie: LoadError: cannot load such file -- active_job/railtie at active_storage/engine.rb:5:in '<top (required)>'
+active_storage/engine without activerecord,activestorage,activejob: railtie: LoadError: cannot load such file -- active_storage/engine at 
+action_text/engine without activerecord: railtie: LoadError: cannot load such file -- active_record/railtie at action_text/engine.rb:5:in '<top (required)>'
+action_text/engine without activejob: railtie: LoadError: cannot load such file -- active_job/railtie at active_storage/engine.rb:5:in '<top (required)>'
+action_text/engine without actionview: railtie: LoadError: cannot load such file -- action_view/railtie at action_controller/railtie.rb:8:in '<top (required)>'
+action_text/engine without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+action_text/engine without activemodel: railtie: LoadError: cannot load such file -- active_model at active_record.rb:30:in '<top (required)>'
+action_text/engine without actionmailer: railtie: Gem::MissingSpecError: Could not find 'railties' (>= 0) among 296 total gem(s) at action_text/engine.rb:9:in '<top (required)>'
+action_text/engine without activestorage: railtie: LoadError: cannot load such file -- active_storage/engine at action_text/engine.rb:6:in '<top (required)>'
+action_text/engine without actioncable: railtie: Gem::MissingSpecError: Could not find 'railties' (>= 0) among 296 total gem(s) at action_text/engine.rb:9:in '<top (required)>'
+action_text/engine without globalid: railtie: Gem::MissingSpecError: Could not find 'activesupport' (>= 6.1) among 296 total gem(s) at active_job/railtie.rb:4:in '<top (required)>'
+action_text/engine without nokogiri: railtie: LoadError: cannot load such file -- nokogiri at action_text.rb:9:in '<top (required)>'
+action_text/engine without minitest: railtie: Gem::MissingSpecError: Could not find 'railties' (>= 0) among 296 total gem(s) at action_text/engine.rb:9:in '<top (required)>'
+action_text/engine without activerecord,activejob,activemodel: railtie: LoadError: cannot load such file -- active_record/railtie at action_text/engine.rb:5:in '<top (required)>'
+action_text/engine without activerecord,activestorage,activejob: railtie: LoadError: cannot load such file -- active_record/railtie at action_text/engine.rb:5:in '<top (required)>'
+action_mailbox/engine without activerecord: railtie: LoadError: cannot load such file -- active_record/railtie at action_mailbox/engine.rb:6:in '<top (required)>'
+action_mailbox/engine without activejob: railtie: LoadError: cannot load such file -- active_job/railtie at action_mailbox/engine.rb:5:in '<top (required)>'
+action_mailbox/engine without actionview: railtie: LoadError: cannot load such file -- action_view/railtie at action_controller/railtie.rb:8:in '<top (required)>'
+action_mailbox/engine without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+action_mailbox/engine without activemodel: railtie: LoadError: cannot load such file -- active_model at active_record.rb:30:in '<top (required)>'
+action_mailbox/engine without actionmailer: boot: RuntimeError: Couldn't find Active Storage configuration in TMP/config/storage.yml at active_storage/engine.rb:227:in 'block (2 levels) in <class:Engine>'
+action_mailbox/engine without activestorage: railtie: LoadError: cannot load such file -- active_storage/engine at action_mailbox/engine.rb:7:in '<top (required)>'
+action_mailbox/engine without actioncable: boot: RuntimeError: Couldn't find Active Storage configuration in TMP/config/storage.yml at active_storage/engine.rb:227:in 'block (2 levels) in <class:Engine>'
+action_mailbox/engine without globalid: railtie: Gem::MissingSpecError: Could not find 'activesupport' (>= 6.1) among 296 total gem(s) at active_job/railtie.rb:4:in '<top (required)>'
+action_mailbox/engine without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+action_mailbox/engine without minitest: boot: RuntimeError: Couldn't find Active Storage configuration in TMP/config/storage.yml at active_storage/engine.rb:227:in 'block (2 levels) in <class:Engine>'
+action_mailbox/engine without activerecord,activejob,activemodel: railtie: LoadError: cannot load such file -- active_job/railtie at action_mailbox/engine.rb:5:in '<top (required)>'
+action_mailbox/engine without activerecord,activestorage,activejob: railtie: LoadError: cannot load such file -- active_job/railtie at action_mailbox/engine.rb:5:in '<top (required)>'
+rails/test_unit/railtie without activerecord: ok
+rails/test_unit/railtie without activejob: ok
+rails/test_unit/railtie without actionview: boot: LoadError: cannot load such file -- action_view at action_dispatch/middleware/debug_exceptions.rb:6:in '<top (required)>'
+rails/test_unit/railtie without actionpack: railtie: LoadError: cannot load such file -- action_dispatch/railtie at rails.rb:17:in '<top (required)>'
+rails/test_unit/railtie without activemodel: ok
+rails/test_unit/railtie without actionmailer: ok
+rails/test_unit/railtie without activestorage: ok
+rails/test_unit/railtie without actioncable: ok
+rails/test_unit/railtie without globalid: ok
+rails/test_unit/railtie without nokogiri: boot: LoadError: cannot load such file -- nokogiri at action_view/helpers/sanitize_helper.rb:4:in '<top (required)>'
+rails/test_unit/railtie without minitest: test: LoadError: cannot load such file -- minitest at 
+rails/test_unit/railtie without activerecord,activejob,activemodel: ok
+rails/test_unit/railtie without activerecord,activestorage,activejob: ok

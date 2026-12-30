@@ -1,0 +1,12 @@
+== stable
+change_column_default: done
+archive: tables [], indexes []
+main: tables ["old_orders", "sqlite_sequence"], indexes ["order_name"]
+== now
+change_column_default: ActiveRecord::StatementInvalid Could not find table 'old_orders'
+archive: tables ["old_orders"], indexes ["order_name"]
+main: tables [], indexes []
+== att
+change_column_default: done
+archive: tables [], indexes []
+main: tables ["old_orders", "sqlite_sequence"], indexes []

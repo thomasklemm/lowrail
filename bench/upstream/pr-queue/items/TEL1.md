@@ -19,10 +19,10 @@ impact: "Old bug, also on 8.1: an error in a template whose message has invalid 
 rank: 7
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
-ci: {head: "8e5d6965edae4987799d325ce4ed0afead34ef8f", ran: ["bundle exec rake test in actionview, Ruby 4.1.0: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
+ci: {head: "8e5d6965edae4987799d325ce4ed0afead34ef8f", ran: ["bundle exec rake test in actionview, Ruby 4.1.0: 3033, 252 and 179 runs, 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
 state: reviewed
 pr:
-note: "2026-12-30: shown in a booted app on 8.1 and main. Independent of DEM1, which fixes the case where line_number works and joining the messages fails. Not covered: a non-ASCII template file name together with a binary message; it fails today too. Accepted: a message of a String subclass with its own scrub or =~ is searched differently. The full Action View suite ran on 7133e206fe; the current head changes only the new test, whose file passes."
+note: "2026-12-30: shown in a booted app on 8.1 and main. Independent of DEM1, which fixes the case where line_number works and joining the messages fails. Not covered: a non-ASCII template file name together with a binary message; it fails today too. Accepted: a message of a String subclass with its own scrub or =~ is searched differently."
 ownership: {date: 2026-12-30, checked: ["open PRs naming line_number that change actionview/lib/action_view/template/error.rb"], hits: ["names line_number, changes its file (1 open PRs name it): rails/rails#59647 (PR, open, IslamElsayed): Stop reporting ERB syntax errors past the end of the template"]}
 passes:
   - {reviewer: thomas, head: "8e5d6965edae4987799d325ce4ed0afead34ef8f", date: 2026-12-30, verdict: approve, open: "approved for opening as Rails slots free up; relayed by the coordinator"}

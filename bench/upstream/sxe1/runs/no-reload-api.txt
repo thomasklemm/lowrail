@@ -1,0 +1,120 @@
+== stable
+Rails 8.1.4.1, Ruby 4.0.7, reloading false
+invalid          json page=public 500 log=RuntimeError reported=JSON::GeneratorError
+view_invalid     json page=public 500 log=nothing reported=ArgumentError
+binary           json page=RuntimeError: log=RuntimeError reported=
+view_binary      json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+binary_route     json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_binary_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain_route      json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_plain_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain            json page=RuntimeError: log=RuntimeError reported=
+view_plain       json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+load_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_load_utf8   json page=SyntaxError: log=SyntaxError reported=
+eval_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_eval_utf8   json page=SyntaxError: log=SyntaxError reported=
+load_latin1      json page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:64:in
+view_load_latin1 json page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:64:in
+eval_latin1      json page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:45:in
+view_eval_latin1 json page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:45:in
+== main
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          json page=public 500 log=RuntimeError reported=JSON::GeneratorError
+view_invalid     json page=public 500 log=nothing reported=ArgumentError
+binary           json page=RuntimeError: log=RuntimeError reported=
+view_binary      json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+binary_route     json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_binary_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain_route      json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_plain_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain            json page=RuntimeError: log=RuntimeError reported=
+view_plain       json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+load_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_load_utf8   json page=SyntaxError: log=SyntaxError reported=
+eval_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_eval_utf8   json page=SyntaxError: log=SyntaxError reported=
+load_latin1      json page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 json page=public 500 log=nothing reported=ArgumentError
+eval_latin1      json page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 json page=public 500 log=nothing reported=ArgumentError
+== sxr
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          json page=public 500 log=RuntimeError reported=JSON::GeneratorError
+view_invalid     json page=public 500 log=nothing reported=ArgumentError
+binary           json page=RuntimeError: log=RuntimeError reported=
+view_binary      json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+binary_route     json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_binary_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain_route      json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_plain_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain            json page=RuntimeError: log=RuntimeError reported=
+view_plain       json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+load_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_load_utf8   json page=SyntaxError: log=SyntaxError reported=
+eval_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_eval_utf8   json page=SyntaxError: log=SyntaxError reported=
+load_latin1      json page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 json page=public 500 log=nothing reported=ArgumentError
+eval_latin1      json page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 json page=public 500 log=nothing reported=ArgumentError
+== sxe
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          json page=public 500 log=RuntimeError reported=JSON::GeneratorError
+view_invalid     json page=public 500 log=nothing reported=ArgumentError
+binary           json page=RuntimeError: log=RuntimeError reported=
+view_binary      json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+binary_route     json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_binary_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain_route      json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_plain_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain            json page=RuntimeError: log=RuntimeError reported=
+view_plain       json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+load_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_load_utf8   json page=SyntaxError: log=SyntaxError reported=
+eval_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_eval_utf8   json page=SyntaxError: log=SyntaxError reported=
+load_latin1      json page=SyntaxError: log=SyntaxError reported=
+view_load_latin1 json page=SyntaxError: log=SyntaxError reported=
+eval_latin1      json page=SyntaxError: log=SyntaxError reported=
+view_eval_latin1 json page=SyntaxError: log=SyntaxError reported=
+== both
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          json page=public 500 log=RuntimeError reported=JSON::GeneratorError
+view_invalid     json page=public 500 log=nothing reported=ArgumentError
+binary           json page=RuntimeError: log=RuntimeError reported=
+view_binary      json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+binary_route     json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_binary_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain_route      json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_plain_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain            json page=RuntimeError: log=RuntimeError reported=
+view_plain       json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+load_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_load_utf8   json page=SyntaxError: log=SyntaxError reported=
+eval_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_eval_utf8   json page=SyntaxError: log=SyntaxError reported=
+load_latin1      json page=SyntaxError: log=SyntaxError reported=
+view_load_latin1 json page=SyntaxError: log=SyntaxError reported=
+eval_latin1      json page=SyntaxError: log=SyntaxError reported=
+view_eval_latin1 json page=SyntaxError: log=SyntaxError reported=
+== dep
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          json page=public 500 log=RuntimeError reported=JSON::GeneratorError
+view_invalid     json page=public 500 log=nothing reported=ArgumentError
+binary           json page=RuntimeError: log=RuntimeError reported=
+view_binary      json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+binary_route     json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_binary_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain_route      json page=ActionController::RoutingError: log=ActionController::RoutingError reported=
+view_plain_route json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+plain            json page=RuntimeError: log=RuntimeError reported=
+view_plain       json page=ActionView::Template::Error: log=ActionView::Template::Error reported=
+load_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_load_utf8   json page=SyntaxError: log=SyntaxError reported=
+eval_utf8        json page=SyntaxError: log=SyntaxError reported=
+view_eval_utf8   json page=SyntaxError: log=SyntaxError reported=
+load_latin1      json page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 json page=public 500 log=nothing reported=ArgumentError
+eval_latin1      json page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 json page=public 500 log=nothing reported=ArgumentError

@@ -1,0 +1,344 @@
+missing table | attribute | ok
+missing table | attribute default | ok
+missing table | attribute default proc | ok
+missing table | attribute block | ok
+missing table | attribute + define_attribute_method | ok
+missing table | define_attribute_method | ok
+missing table | undefine_attribute_methods | ok
+missing table | enum | ok
+missing table | enum with attribute | ok
+missing table | enum validate | ok
+missing table | normalizes | ok
+missing table | encrypts | ok
+missing table | encrypts deterministic | ok
+missing table | serialize | ok
+missing table | store | ok
+missing table | store_accessor | ok
+missing table | alias_attribute | ok
+missing table | alias_attribute then define | ok
+missing table | has_secure_password | LoadError: cannot load such file -- bcrypt
+missing table | has_secure_token | ok
+missing table | has_secure_token on initialize | ok
+missing table | generates_token_for | ok
+missing table | belongs_to | ok
+missing table | belongs_to counter touch | ok
+missing table | belongs_to polymorphic | ok
+missing table | belongs_to composite fk | ok
+missing table | has_many | ok
+missing table | has_many scope | ok
+missing table | has_many as | ok
+missing table | has_one | ok
+missing table | has_many through | ok
+missing table | habtm | ok
+missing table | delegated_type | ok
+missing table | accepts_nested_attributes_for | ok
+missing table | composed_of | ok
+missing table | attr_readonly | ok
+missing table | ignored_columns | ok
+missing table | only_columns | ok
+missing table | query_constraints | ok
+missing table | primary_key= | ok
+missing table | primary_key= composite | ok
+missing table | inheritance_column= | ok
+missing table | locking_column= | ok
+missing table | table_name= | ok
+missing table | implicit_order_column= | ok
+missing table | counter_cache_column? | ok
+missing table | default_scope | ok
+missing table | scope | ok
+missing table | scope order | ok
+missing table | validates uniqueness | ok
+missing table | validates numericality | ok
+missing table | validates_associated | ok
+missing table | attribute_method_suffix | ok
+missing table | attribute_method_prefix | ok
+missing table | table_exists? | ok
+missing table | store_full_sti_class | ok
+missing table | after_save | ok
+missing table | encrypts + alias | ok
+missing table | time_zone aware | ok
+missing table | attribute twice | ok
+missing table | filter_attributes | ok
+missing table | param_encoding n/a / to_param | ok
+missing table | signed_id | RuntimeError: You must set ActiveRecord.message_verifiers to use signed IDs
+missing table | strict_loading | ok
+missing table | destroy_association_async_job | ok
+missing table | inspect | ok
+missing table | columns | ActiveRecord::StatementInvalid: Could not find table 'X'
+missing table | instance_method_already_implemented? | ok
+missing table | dangerous_attribute_method? | ok
+missing table | attribute_method? | ok
+missing table | attribute_alias? | ok
+missing table | unscoped | ok
+missing table | where lambda built | ok
+missing table | where hash built | ActiveRecord::StatementInvalid: Could not find table 'X'
+missing table | order built | ActiveRecord::StatementInvalid: Could not find table 'X'
+missing table | joins built | ok
+missing table | primary_key | ok
+missing table | sti_name | ok
+missing table | finder_needs_type_condition? | ok
+missing table | arel_table | ok
+missing table | reflect | ok
+missing table | reflect klass | ok
+missing table | reflect join pk | ok
+missing table | defined_enums | ok
+missing table | attribute_types | ActiveRecord::StatementInvalid: Could not find table 'X'
+missing table | new | ActiveRecord::StatementInvalid: Could not find table 'X'
+abstract | attribute | ok
+abstract | attribute default | ok
+abstract | attribute default proc | ok
+abstract | attribute block | ok
+abstract | attribute + define_attribute_method | ok
+abstract | define_attribute_method | ok
+abstract | undefine_attribute_methods | ok
+abstract | enum | ok
+abstract | enum with attribute | ok
+abstract | enum validate | ok
+abstract | normalizes | ok
+abstract | encrypts | ok
+abstract | encrypts deterministic | ok
+abstract | serialize | ok
+abstract | store | ok
+abstract | store_accessor | ok
+abstract | alias_attribute | ok
+abstract | alias_attribute then define | ok
+abstract | has_secure_password | LoadError: cannot load such file -- bcrypt
+abstract | has_secure_token | ok
+abstract | has_secure_token on initialize | ok
+abstract | generates_token_for | ok
+abstract | belongs_to | ok
+abstract | belongs_to counter touch | ok
+abstract | belongs_to polymorphic | ok
+abstract | belongs_to composite fk | ok
+abstract | has_many | ok
+abstract | has_many scope | ok
+abstract | has_many as | ok
+abstract | has_one | ok
+abstract | has_many through | ok
+abstract | habtm | ok
+abstract | delegated_type | ok
+abstract | accepts_nested_attributes_for | ok
+abstract | composed_of | ok
+abstract | attr_readonly | ok
+abstract | ignored_columns | ok
+abstract | only_columns | ok
+abstract | query_constraints | ok
+abstract | primary_key= | ok
+abstract | primary_key= composite | ok
+abstract | inheritance_column= | ok
+abstract | locking_column= | ok
+abstract | table_name= | ok
+abstract | implicit_order_column= | ok
+abstract | counter_cache_column? | ok
+abstract | default_scope | ok
+abstract | scope | ok
+abstract | scope order | ok
+abstract | validates uniqueness | ok
+abstract | validates numericality | ok
+abstract | validates_associated | ok
+abstract | attribute_method_suffix | ok
+abstract | attribute_method_prefix | ok
+abstract | table_exists? | ok
+abstract | store_full_sti_class | ok
+abstract | after_save | ok
+abstract | encrypts + alias | ok
+abstract | time_zone aware | ok
+abstract | attribute twice | ok
+abstract | filter_attributes | ok
+abstract | param_encoding n/a / to_param | ok
+abstract | signed_id | RuntimeError: You must set ActiveRecord.message_verifiers to use signed IDs
+abstract | strict_loading | ok
+abstract | destroy_association_async_job | ok
+abstract | inspect | ok
+abstract | columns | ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract | instance_method_already_implemented? | ok
+abstract | dangerous_attribute_method? | ok
+abstract | attribute_method? | ok
+abstract | attribute_alias? | ok
+abstract | unscoped | ok
+abstract | where lambda built | ok
+abstract | where hash built | ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract | order built | ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract | joins built | ok
+abstract | primary_key | ok
+abstract | sti_name | ok
+abstract | finder_needs_type_condition? | ok
+abstract | arel_table | ok
+abstract | reflect | ok
+abstract | reflect klass | ok
+abstract | reflect join pk | ok
+abstract | defined_enums | ok
+abstract | attribute_types | ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract | new | NotImplementedError: X is an abstract class and cannot be instantiated.
+abstract, then subclass with table | attribute | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute default | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute default proc | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute block | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute + define_attribute_method | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | define_attribute_method | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | undefine_attribute_methods | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | enum | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | enum with attribute | ok {"a" => "1", "b" => "2", "status" => "a"}
+abstract, then subclass with table | enum validate | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | normalizes | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | encrypts | use ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract, then subclass with table | encrypts deterministic | use ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract, then subclass with table | serialize | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | store | ok {"a" => "1", "b" => "2", "prefs" => {}}
+abstract, then subclass with table | store_accessor | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | alias_attribute | ok {"a" => "1"}
+abstract, then subclass with table | alias_attribute then define | ok {"a" => "1"}
+abstract, then subclass with table | has_secure_password | LoadError: cannot load such file -- bcrypt
+abstract, then subclass with table | has_secure_token | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | has_secure_token on initialize | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | generates_token_for | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | belongs_to | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | belongs_to counter touch | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | belongs_to polymorphic | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | belongs_to composite fk | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | has_many | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | has_many scope | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | has_many as | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | has_one | use ActiveRecord::StatementInvalid: Could not find table 'things'
+abstract, then subclass with table | has_many through | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | habtm | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | delegated_type | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | accepts_nested_attributes_for | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | composed_of | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attr_readonly | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | ignored_columns | use ActiveModel::UnknownAttributeError: unknown attribute 'a' for X.
+abstract, then subclass with table | only_columns | use ActiveModel::MissingAttributeError: can't write unknown attribute `id`
+abstract, then subclass with table | query_constraints | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | primary_key= | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | primary_key= composite | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | inheritance_column= | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | locking_column= | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | table_name= | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | implicit_order_column= | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | counter_cache_column? | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | default_scope | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | scope | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | scope order | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | validates uniqueness | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | validates numericality | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | validates_associated | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute_method_suffix | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute_method_prefix | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | table_exists? | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | store_full_sti_class | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | after_save | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | encrypts + alias | use ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract, then subclass with table | time_zone aware | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute twice | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | filter_attributes | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | param_encoding n/a / to_param | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | signed_id | RuntimeError: You must set ActiveRecord.message_verifiers to use signed IDs
+abstract, then subclass with table | strict_loading | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | destroy_association_async_job | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | inspect | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | columns | ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract, then subclass with table | instance_method_already_implemented? | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | dangerous_attribute_method? | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute_method? | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute_alias? | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | unscoped | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | where lambda built | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | where hash built | ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract, then subclass with table | order built | ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract, then subclass with table | joins built | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | primary_key | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | sti_name | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | finder_needs_type_condition? | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | arel_table | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | reflect | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | reflect klass | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | reflect join pk | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | defined_enums | ok {"a" => "1", "b" => "2"}
+abstract, then subclass with table | attribute_types | ActiveRecord::TableNotSpecified: X has no table configured. Set one with X.table_name=
+abstract, then subclass with table | new | NotImplementedError: X is an abstract class and cannot be instantiated.
+sti subclass of missing | attribute | ok
+sti subclass of missing | attribute default | ok
+sti subclass of missing | attribute default proc | ok
+sti subclass of missing | attribute block | ok
+sti subclass of missing | attribute + define_attribute_method | ok
+sti subclass of missing | define_attribute_method | ok
+sti subclass of missing | undefine_attribute_methods | ok
+sti subclass of missing | enum | ok
+sti subclass of missing | enum with attribute | ok
+sti subclass of missing | enum validate | ok
+sti subclass of missing | normalizes | ok
+sti subclass of missing | encrypts | ok
+sti subclass of missing | encrypts deterministic | ok
+sti subclass of missing | serialize | ok
+sti subclass of missing | store | ok
+sti subclass of missing | store_accessor | ok
+sti subclass of missing | alias_attribute | ok
+sti subclass of missing | alias_attribute then define | ok
+sti subclass of missing | has_secure_password | LoadError: cannot load such file -- bcrypt
+sti subclass of missing | has_secure_token | ok
+sti subclass of missing | has_secure_token on initialize | ok
+sti subclass of missing | generates_token_for | ok
+sti subclass of missing | belongs_to | ok
+sti subclass of missing | belongs_to counter touch | ok
+sti subclass of missing | belongs_to polymorphic | ok
+sti subclass of missing | belongs_to composite fk | ok
+sti subclass of missing | has_many | ok
+sti subclass of missing | has_many scope | ok
+sti subclass of missing | has_many as | ok
+sti subclass of missing | has_one | ok
+sti subclass of missing | has_many through | ok
+sti subclass of missing | habtm | ok
+sti subclass of missing | delegated_type | ok
+sti subclass of missing | accepts_nested_attributes_for | ok
+sti subclass of missing | composed_of | ok
+sti subclass of missing | attr_readonly | ok
+sti subclass of missing | ignored_columns | ok
+sti subclass of missing | only_columns | ok
+sti subclass of missing | query_constraints | ok
+sti subclass of missing | primary_key= | ok
+sti subclass of missing | primary_key= composite | ok
+sti subclass of missing | inheritance_column= | ok
+sti subclass of missing | locking_column= | ok
+sti subclass of missing | table_name= | ok
+sti subclass of missing | implicit_order_column= | ok
+sti subclass of missing | counter_cache_column? | ok
+sti subclass of missing | default_scope | ok
+sti subclass of missing | scope | ok
+sti subclass of missing | scope order | ok
+sti subclass of missing | validates uniqueness | ok
+sti subclass of missing | validates numericality | ok
+sti subclass of missing | validates_associated | ok
+sti subclass of missing | attribute_method_suffix | ok
+sti subclass of missing | attribute_method_prefix | ok
+sti subclass of missing | table_exists? | ok
+sti subclass of missing | store_full_sti_class | ok
+sti subclass of missing | after_save | ok
+sti subclass of missing | encrypts + alias | ok
+sti subclass of missing | time_zone aware | ok
+sti subclass of missing | attribute twice | ok
+sti subclass of missing | filter_attributes | ok
+sti subclass of missing | param_encoding n/a / to_param | ok
+sti subclass of missing | signed_id | RuntimeError: You must set ActiveRecord.message_verifiers to use signed IDs
+sti subclass of missing | strict_loading | ok
+sti subclass of missing | destroy_association_async_job | ok
+sti subclass of missing | inspect | ok
+sti subclass of missing | columns | ActiveRecord::StatementInvalid: Could not find table 'X'
+sti subclass of missing | instance_method_already_implemented? | ok
+sti subclass of missing | dangerous_attribute_method? | ok
+sti subclass of missing | attribute_method? | ok
+sti subclass of missing | attribute_alias? | ok
+sti subclass of missing | unscoped | ActiveRecord::StatementInvalid: Could not find table 'X'
+sti subclass of missing | where lambda built | ActiveRecord::StatementInvalid: Could not find table 'X'
+sti subclass of missing | where hash built | ActiveRecord::StatementInvalid: Could not find table 'X'
+sti subclass of missing | order built | ActiveRecord::StatementInvalid: Could not find table 'X'
+sti subclass of missing | joins built | ActiveRecord::StatementInvalid: Could not find table 'X'
+sti subclass of missing | primary_key | ok
+sti subclass of missing | sti_name | ok
+sti subclass of missing | finder_needs_type_condition? | ActiveRecord::StatementInvalid: Could not find table 'X'
+sti subclass of missing | arel_table | ok
+sti subclass of missing | reflect | ok
+sti subclass of missing | reflect klass | ok
+sti subclass of missing | reflect join pk | ok
+sti subclass of missing | defined_enums | ok
+sti subclass of missing | attribute_types | ActiveRecord::StatementInvalid: Could not find table 'X'
+sti subclass of missing | new | ActiveRecord::StatementInvalid: Could not find table 'X'

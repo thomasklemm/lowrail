@@ -1,0 +1,31 @@
+columns Orders: [["id", :integer, nil], ["note", :text, nil]]
+pk Orders: "id"
+columns orders: [["id", :integer, nil], ["note", :text, nil]]
+pk orders: "id"
+columns recent: [["id", :integer, nil], ["note", :text, nil]]
+pk recent: nil
+columns Widgets: ActiveRecord::StatementInvalid Could not find table 'Widgets'
+pk Widgets: ActiveRecord::StatementInvalid Could not find table 'Widgets'
+columns widgets: ActiveRecord::StatementInvalid Could not find table 'widgets'
+pk widgets: ActiveRecord::StatementInvalid Could not find table 'widgets'
+columns other.Widgets: ActiveRecord::StatementInvalid Could not find table 'other.Widgets'
+pk other.Widgets: ActiveRecord::StatementInvalid Could not find table 'other.Widgets'
+columns other.orders: ActiveRecord::StatementInvalid Could not find table 'other.orders'
+pk other.orders: ActiveRecord::StatementInvalid Could not find table 'other.orders'
+columns main.orders: ActiveRecord::StatementInvalid Could not find table 'main.orders'
+pk main.orders: ActiveRecord::StatementInvalid Could not find table 'main.orders'
+columns generated: ActiveRecord::StatementInvalid Could not find table 'generated'
+pk generated: ActiveRecord::StatementInvalid Could not find table 'generated'
+columns sqlite_master: ActiveRecord::StatementInvalid Could not find table 'sqlite_master'
+pk sqlite_master: ActiveRecord::StatementInvalid Could not find table 'sqlite_master'
+columns sqlite_schema: ActiveRecord::StatementInvalid Could not find table 'sqlite_schema'
+pk sqlite_schema: ActiveRecord::StatementInvalid Could not find table 'sqlite_schema'
+columns sqlite_temp_master: ActiveRecord::StatementInvalid Could not find table 'sqlite_temp_master'
+pk sqlite_temp_master: ActiveRecord::StatementInvalid Could not find table 'sqlite_temp_master'
+columns missing: ActiveRecord::StatementInvalid Could not find table 'missing'
+pk missing: ActiveRecord::StatementInvalid Could not find table 'missing'
+columns other.missing: ActiveRecord::StatementInvalid Could not find table 'other.missing'
+pk other.missing: ActiveRecord::StatementInvalid Could not find table 'other.missing'
+model: ActiveRecord::StatementInvalid Could not find table 'widgets'
+dump: ActiveRecord::StatementInvalid Could not find table 'Widgets'
+tables: ["Orders", "generated", "Orders", "Widgets"]

@@ -1,0 +1,228 @@
+== stable
+Rails 8.1.4.1, Ruby 4.0.7, reloading false
+invalid          html page=public 500 log=RuntimeError reported=RuntimeError
+invalid          xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_invalid     html page=public 500 log=nothing reported=ArgumentError
+view_invalid     xhr  page=public 500 log=nothing reported=ArgumentError
+binary           html page=public 500 log=RuntimeError reported=RuntimeError
+binary           xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_binary      html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_binary      xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+binary_route     html page=unknown: "" log=ActionController::RoutingError reported=
+binary_route     xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_binary_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_binary_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain_route      html page=unknown: "" log=ActionController::RoutingError reported=
+plain_route      xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_plain_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_plain_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain            html page=public 500 log=RuntimeError reported=RuntimeError
+plain            xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_plain       html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_plain       xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+load_utf8        html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:235:in
+load_utf8        xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:235:in
+view_load_utf8   html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:235:in
+view_load_utf8   xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:235:in
+eval_utf8        html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:235:in
+eval_utf8        xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:235:in
+view_eval_utf8   html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:235:in
+view_eval_utf8   xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:235:in
+load_latin1      html page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:64:in
+load_latin1      xhr  page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:64:in
+view_load_latin1 html page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:64:in
+view_load_latin1 xhr  page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:64:in
+eval_latin1      html page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:45:in
+eval_latin1      xhr  page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:45:in
+view_eval_latin1 html page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:45:in
+view_eval_latin1 xhr  page=RAISES log=nothing reported= | ArgumentError: invalid byte sequence in UTF-8 at syntax_error_proxy.rb:45:in
+== main
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          html page=public 500 log=RuntimeError reported=RuntimeError
+invalid          xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_invalid     html page=public 500 log=nothing reported=ArgumentError
+view_invalid     xhr  page=public 500 log=nothing reported=ArgumentError
+binary           html page=public 500 log=RuntimeError reported=RuntimeError
+binary           xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_binary      html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_binary      xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+binary_route     html page=unknown: "" log=ActionController::RoutingError reported=
+binary_route     xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_binary_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_binary_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain_route      html page=unknown: "" log=ActionController::RoutingError reported=
+plain_route      xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_plain_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_plain_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain            html page=public 500 log=RuntimeError reported=RuntimeError
+plain            xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_plain       html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_plain       xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+load_utf8        html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+load_utf8        xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_load_utf8   html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_load_utf8   xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+eval_utf8        html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+eval_utf8        xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_eval_utf8   html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_eval_utf8   xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+load_latin1      html page=public 500 log=nothing reported=ArgumentError
+load_latin1      xhr  page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 html page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 xhr  page=public 500 log=nothing reported=ArgumentError
+eval_latin1      html page=public 500 log=nothing reported=ArgumentError
+eval_latin1      xhr  page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 html page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 xhr  page=public 500 log=nothing reported=ArgumentError
+== sxr
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          html page=public 500 log=RuntimeError reported=RuntimeError
+invalid          xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_invalid     html page=public 500 log=nothing reported=ArgumentError
+view_invalid     xhr  page=public 500 log=nothing reported=ArgumentError
+binary           html page=public 500 log=RuntimeError reported=RuntimeError
+binary           xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_binary      html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_binary      xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+binary_route     html page=unknown: "" log=ActionController::RoutingError reported=
+binary_route     xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_binary_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_binary_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain_route      html page=unknown: "" log=ActionController::RoutingError reported=
+plain_route      xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_plain_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_plain_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain            html page=public 500 log=RuntimeError reported=RuntimeError
+plain            xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_plain       html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_plain       xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+load_utf8        html page=public 500 log=SyntaxError reported=SyntaxError
+load_utf8        xhr  page=public 500 log=SyntaxError reported=SyntaxError
+view_load_utf8   html page=public 500 log=SyntaxError reported=SyntaxError
+view_load_utf8   xhr  page=public 500 log=SyntaxError reported=SyntaxError
+eval_utf8        html page=public 500 log=SyntaxError reported=SyntaxError
+eval_utf8        xhr  page=public 500 log=SyntaxError reported=SyntaxError
+view_eval_utf8   html page=public 500 log=SyntaxError reported=SyntaxError
+view_eval_utf8   xhr  page=public 500 log=SyntaxError reported=SyntaxError
+load_latin1      html page=public 500 log=nothing reported=ArgumentError
+load_latin1      xhr  page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 html page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 xhr  page=public 500 log=nothing reported=ArgumentError
+eval_latin1      html page=public 500 log=nothing reported=ArgumentError
+eval_latin1      xhr  page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 html page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 xhr  page=public 500 log=nothing reported=ArgumentError
+== sxe
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          html page=public 500 log=RuntimeError reported=RuntimeError
+invalid          xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_invalid     html page=public 500 log=nothing reported=ArgumentError
+view_invalid     xhr  page=public 500 log=nothing reported=ArgumentError
+binary           html page=public 500 log=RuntimeError reported=RuntimeError
+binary           xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_binary      html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_binary      xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+binary_route     html page=unknown: "" log=ActionController::RoutingError reported=
+binary_route     xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_binary_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_binary_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain_route      html page=unknown: "" log=ActionController::RoutingError reported=
+plain_route      xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_plain_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_plain_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain            html page=public 500 log=RuntimeError reported=RuntimeError
+plain            xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_plain       html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_plain       xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+load_utf8        html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+load_utf8        xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_load_utf8   html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_load_utf8   xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+eval_utf8        html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+eval_utf8        xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_eval_utf8   html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_eval_utf8   xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+load_latin1      html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+load_latin1      xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_load_latin1 html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_load_latin1 xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+eval_latin1      html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+eval_latin1      xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_eval_latin1 html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_eval_latin1 xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+== both
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          html page=public 500 log=RuntimeError reported=RuntimeError
+invalid          xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_invalid     html page=public 500 log=nothing reported=ArgumentError
+view_invalid     xhr  page=public 500 log=nothing reported=ArgumentError
+binary           html page=public 500 log=RuntimeError reported=RuntimeError
+binary           xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_binary      html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_binary      xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+binary_route     html page=unknown: "" log=ActionController::RoutingError reported=
+binary_route     xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_binary_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_binary_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain_route      html page=unknown: "" log=ActionController::RoutingError reported=
+plain_route      xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_plain_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_plain_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain            html page=public 500 log=RuntimeError reported=RuntimeError
+plain            xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_plain       html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_plain       xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+load_utf8        html page=public 500 log=SyntaxError reported=SyntaxError
+load_utf8        xhr  page=public 500 log=SyntaxError reported=SyntaxError
+view_load_utf8   html page=public 500 log=SyntaxError reported=SyntaxError
+view_load_utf8   xhr  page=public 500 log=SyntaxError reported=SyntaxError
+eval_utf8        html page=public 500 log=SyntaxError reported=SyntaxError
+eval_utf8        xhr  page=public 500 log=SyntaxError reported=SyntaxError
+view_eval_utf8   html page=public 500 log=SyntaxError reported=SyntaxError
+view_eval_utf8   xhr  page=public 500 log=SyntaxError reported=SyntaxError
+load_latin1      html page=public 500 log=SyntaxError reported=SyntaxError
+load_latin1      xhr  page=public 500 log=SyntaxError reported=SyntaxError
+view_load_latin1 html page=public 500 log=SyntaxError reported=SyntaxError
+view_load_latin1 xhr  page=public 500 log=SyntaxError reported=SyntaxError
+eval_latin1      html page=public 500 log=SyntaxError reported=SyntaxError
+eval_latin1      xhr  page=public 500 log=SyntaxError reported=SyntaxError
+view_eval_latin1 html page=public 500 log=SyntaxError reported=SyntaxError
+view_eval_latin1 xhr  page=public 500 log=SyntaxError reported=SyntaxError
+== dep
+Rails 8.2.0.alpha, Ruby 4.0.7, reloading false
+invalid          html page=public 500 log=RuntimeError reported=RuntimeError
+invalid          xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_invalid     html page=public 500 log=nothing reported=ArgumentError
+view_invalid     xhr  page=public 500 log=nothing reported=ArgumentError
+binary           html page=public 500 log=RuntimeError reported=RuntimeError
+binary           xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_binary      html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_binary      xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+binary_route     html page=unknown: "" log=ActionController::RoutingError reported=
+binary_route     xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_binary_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_binary_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain_route      html page=unknown: "" log=ActionController::RoutingError reported=
+plain_route      xhr  page=unknown: "" log=ActionController::RoutingError reported=
+view_plain_route html page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+view_plain_route xhr  page=unknown: "" log=ActionView::Template::Error reported=ActionController::RoutingError
+plain            html page=public 500 log=RuntimeError reported=RuntimeError
+plain            xhr  page=public 500 log=RuntimeError reported=RuntimeError
+view_plain       html page=public 500 log=ActionView::Template::Error reported=RuntimeError
+view_plain       xhr  page=public 500 log=ActionView::Template::Error reported=RuntimeError
+load_utf8        html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+load_utf8        xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_load_utf8   html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_load_utf8   xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+eval_utf8        html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+eval_utf8        xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_eval_utf8   html page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+view_eval_utf8   xhr  page=RAISES log=SyntaxError reported=ArgumentError | ArgumentError: Reported error must be an Exception, got: #<Syntax at error_reporter.rb:241:in
+load_latin1      html page=public 500 log=nothing reported=ArgumentError
+load_latin1      xhr  page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 html page=public 500 log=nothing reported=ArgumentError
+view_load_latin1 xhr  page=public 500 log=nothing reported=ArgumentError
+eval_latin1      html page=public 500 log=nothing reported=ArgumentError
+eval_latin1      xhr  page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 html page=public 500 log=nothing reported=ArgumentError
+view_eval_latin1 xhr  page=public 500 log=nothing reported=ArgumentError

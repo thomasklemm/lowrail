@@ -1,0 +1,19 @@
+read: NoMethodError super: no superclass method 'name' for an instance of User
+write: NoMethodError super: no superclass method 'email=' for an instance of User
+update: NoMethodError super: no superclass method 'email=' for an instance of User
+update overridden: NoMethodError super: no superclass method 'email=' for an instance of User
+reload, read: "Ann"
+association: "t"
+attributes: 10
+inspect: 114
+as_json: NoMethodError super: no superclass method 'name' for an instance of User
+destroy: nil
+dup: KeyError key not found: "c11"
+in_batches: "Ann"
+respond_to: [true, true]
+method: 1
+plain reader: 1
+via post.user: NoMethodError super: no superclass method 'name' for an instance of User
+STI subclass record: NoMethodError super: no superclass method 'name' for an instance of Admin
+only a subclass was instantiated since: "Ann"
+thread: NoMethodError seen=true

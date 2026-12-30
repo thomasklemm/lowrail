@@ -1,0 +1,19 @@
+read: "Ann"
+write: " b "
+update: true
+update overridden: true
+reload, read: "Bob"
+association: "t"
+attributes: 10
+inspect: 114
+as_json: {"name" => "Bob"}
+destroy: nil
+dup: "Bob"
+in_batches: "Bob"
+respond_to: [true, true]
+method: 1
+plain reader: 1
+via post.user: "Bob"
+STI subclass record: "Root"
+only a subclass was instantiated since: "Bob"
+thread: NoMethodError seen=false

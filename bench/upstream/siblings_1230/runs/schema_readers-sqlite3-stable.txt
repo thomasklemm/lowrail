@@ -1,0 +1,558 @@
+"plain" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, "x", false, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil], ["n", "INTEGER", :integer, "3", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["price", "DECIMAL(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, nil, nil], ["gen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["vgen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["at", "DATETIME(6)", :datetime, nil, true, "CURRENT_TIMESTAMP", nil, nil, nil, 6, nil, nil, false, nil, nil, nil, nil]]
+"plain" primary_key: "id"
+"plain" primary_keys: ["id"]
+"plain" indexes: [["plain", "i1", false, ["name", "n"], {}, {}, {}, "n > 1", nil, nil, nil, nil, nil, true], ["plain", "i2", true, "lower(name), (n + 1)", {}, {}, {}, nil, nil, nil, nil, nil, nil, true]]
+"plain" foreign_keys: []
+"plain" check_constraints: [["plain", "name <> ''", {name: "nm"}]]
+"plain" table_exists: true
+"plain" view_exists: false
+"plain" data_source_exists: true
+"plain" table_comment: nil
+"plain" table_options: nil
+"plain" index_exists: false
+"plain" column_exists: true
+"plain" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, "x", false, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil], ["n", "INTEGER", :integer, "3", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["price", "DECIMAL(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, nil, nil], ["gen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["vgen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["at", "DATETIME(6)", :datetime, nil, true, "CURRENT_TIMESTAMP", nil, nil, nil, 6, nil, nil, false, nil, nil, nil, nil]], "id", ["i1", "i2"], true]
+"plain" model: [["id", "name", "n", "price", "gen", "vgen", "at"], "id", 0]
+"PLAIN" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, "x", false, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil], ["n", "INTEGER", :integer, "3", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["price", "DECIMAL(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, nil, nil], ["gen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["vgen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["at", "DATETIME(6)", :datetime, nil, true, "CURRENT_TIMESTAMP", nil, nil, nil, 6, nil, nil, false, nil, nil, nil, nil]]
+"PLAIN" primary_key: "id"
+"PLAIN" primary_keys: ["id"]
+"PLAIN" indexes: [["PLAIN", "i1", false, ["name", "n"], {}, {}, {}, "n > 1", nil, nil, nil, nil, nil, true], ["PLAIN", "i2", true, "lower(name), (n + 1)", {}, {}, {}, nil, nil, nil, nil, nil, nil, true]]
+"PLAIN" foreign_keys: []
+"PLAIN" check_constraints: []
+"PLAIN" table_exists: false
+"PLAIN" view_exists: false
+"PLAIN" data_source_exists: false
+"PLAIN" table_comment: nil
+"PLAIN" table_options: nil
+"PLAIN" index_exists: false
+"PLAIN" column_exists: true
+"PLAIN" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, "x", false, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil], ["n", "INTEGER", :integer, "3", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["price", "DECIMAL(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, nil, nil], ["gen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["vgen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["at", "DATETIME(6)", :datetime, nil, true, "CURRENT_TIMESTAMP", nil, nil, nil, 6, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"PLAIN" model: [["id", "name", "n", "price", "gen", "vgen", "at"], "id", 0]
+"Mixed" columns: [["Id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["Camel", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["with space", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["co\"l", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"Mixed" primary_key: "Id"
+"Mixed" primary_keys: ["Id"]
+"Mixed" indexes: [["Mixed", "I 6", false, ["Camel", "with space"], {}, {}, {}, nil, nil, nil, nil, nil, nil, true]]
+"Mixed" foreign_keys: []
+"Mixed" check_constraints: []
+"Mixed" table_exists: true
+"Mixed" view_exists: false
+"Mixed" data_source_exists: true
+"Mixed" table_comment: nil
+"Mixed" table_options: nil
+"Mixed" index_exists: false
+"Mixed" column_exists: false
+"Mixed" schema_cache: [[["Id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["Camel", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["with space", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["co\"l", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], "Id", ["I 6"], true]
+"Mixed" model: [["Id", "Camel", "with space", "co\"l"], "Id", 0]
+"mixed" columns: [["Id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["Camel", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["with space", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["co\"l", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"mixed" primary_key: "Id"
+"mixed" primary_keys: ["Id"]
+"mixed" indexes: [["mixed", "I 6", false, ["Camel", "with space"], {}, {}, {}, nil, nil, nil, nil, nil, nil, true]]
+"mixed" foreign_keys: []
+"mixed" check_constraints: []
+"mixed" table_exists: false
+"mixed" view_exists: false
+"mixed" data_source_exists: false
+"mixed" table_comment: nil
+"mixed" table_options: nil
+"mixed" index_exists: false
+"mixed" column_exists: false
+"mixed" schema_cache: [[["Id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["Camel", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["with space", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["co\"l", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"mixed" model: [["Id", "Camel", "with space", "co\"l"], "id", 0]
+"\"Mixed\"" columns: ActiveRecord::StatementInvalid: Could not find table '"Mixed"'
+"\"Mixed\"" primary_key: ActiveRecord::StatementInvalid: Could not find table '"Mixed"'
+"\"Mixed\"" primary_keys: ActiveRecord::StatementInvalid: Could not find table '"Mixed"'
+"\"Mixed\"" indexes: []
+"\"Mixed\"" foreign_keys: []
+"\"Mixed\"" check_constraints: []
+"\"Mixed\"" table_exists: false
+"\"Mixed\"" view_exists: false
+"\"Mixed\"" data_source_exists: false
+"\"Mixed\"" table_comment: nil
+"\"Mixed\"" table_options: nil
+"\"Mixed\"" index_exists: false
+"\"Mixed\"" column_exists: ActiveRecord::StatementInvalid: Could not find table '"Mixed"'
+"\"Mixed\"" schema_cache: ActiveRecord::StatementInvalid: Could not find table '"Mixed"'
+"\"Mixed\"" model: ActiveRecord::StatementInvalid: Could not find table '"Mixed"'
+"main.plain" columns: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.plain" primary_key: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.plain" primary_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.plain" indexes: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.plain" foreign_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.plain" check_constraints: []
+"main.plain" table_exists: false
+"main.plain" view_exists: false
+"main.plain" data_source_exists: false
+"main.plain" table_comment: nil
+"main.plain" table_options: nil
+"main.plain" index_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.plain" column_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.plain" schema_cache: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.plain" model: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"sp ace" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"sp ace" primary_key: nil
+"sp ace" primary_keys: []
+"sp ace" indexes: []
+"sp ace" foreign_keys: []
+"sp ace" check_constraints: []
+"sp ace" table_exists: true
+"sp ace" view_exists: false
+"sp ace" data_source_exists: true
+"sp ace" table_comment: nil
+"sp ace" table_options: nil
+"sp ace" index_exists: false
+"sp ace" column_exists: false
+"sp ace" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], true]
+"sp ace" model: [["id"], nil, 0]
+"do.t" columns: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"do.t" primary_key: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"do.t" primary_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"do.t" indexes: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"do.t" foreign_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"do.t" check_constraints: []
+"do.t" table_exists: true
+"do.t" view_exists: false
+"do.t" data_source_exists: true
+"do.t" table_comment: nil
+"do.t" table_options: nil
+"do.t" index_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"do.t" column_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"do.t" schema_cache: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"do.t" model: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" columns: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" primary_key: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" primary_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" indexes: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" foreign_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" check_constraints: []
+"\"do.t\"" table_exists: false
+"\"do.t\"" view_exists: false
+"\"do.t\"" data_source_exists: false
+"\"do.t\"" table_comment: nil
+"\"do.t\"" table_options: nil
+"\"do.t\"" index_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" column_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" schema_cache: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"\"do.t\"" model: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"qu'ote" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["a", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"qu'ote" primary_key: "id"
+"qu'ote" primary_keys: ["id"]
+"qu'ote" indexes: []
+"qu'ote" foreign_keys: []
+"qu'ote" check_constraints: []
+"qu'ote" table_exists: true
+"qu'ote" view_exists: false
+"qu'ote" data_source_exists: true
+"qu'ote" table_comment: nil
+"qu'ote" table_options: nil
+"qu'ote" index_exists: false
+"qu'ote" column_exists: false
+"qu'ote" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["a", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], "id", [], true]
+"qu'ote" model: [["id", "a"], "id", 0]
+"nopk" columns: [["a", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"nopk" primary_key: nil
+"nopk" primary_keys: []
+"nopk" indexes: [["nopk", "i7", false, ["a"], {}, {}, {}, nil, nil, nil, nil, nil, nil, true]]
+"nopk" foreign_keys: []
+"nopk" check_constraints: []
+"nopk" table_exists: true
+"nopk" view_exists: false
+"nopk" data_source_exists: true
+"nopk" table_comment: nil
+"nopk" table_options: nil
+"nopk" index_exists: false
+"nopk" column_exists: false
+"nopk" schema_cache: [[["a", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, ["i7"], true]
+"nopk" model: [["a"], nil, 0]
+"cpk" columns: [["a", "INT", :integer, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["b", "INT", :integer, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"cpk" primary_key: ["b", "a"]
+"cpk" primary_keys: ["b", "a"]
+"cpk" indexes: []
+"cpk" foreign_keys: []
+"cpk" check_constraints: []
+"cpk" table_exists: true
+"cpk" view_exists: false
+"cpk" data_source_exists: true
+"cpk" table_comment: nil
+"cpk" table_options: nil
+"cpk" index_exists: false
+"cpk" column_exists: false
+"cpk" schema_cache: [[["a", "INT", :integer, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["b", "INT", :integer, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], ["b", "a"], [], true]
+"cpk" model: [["a", "b"], ["b", "a"], 0]
+"strict_t" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["a", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"strict_t" primary_key: "id"
+"strict_t" primary_keys: ["id"]
+"strict_t" indexes: []
+"strict_t" foreign_keys: []
+"strict_t" check_constraints: []
+"strict_t" table_exists: true
+"strict_t" view_exists: false
+"strict_t" data_source_exists: true
+"strict_t" table_comment: nil
+"strict_t" table_options: nil
+"strict_t" index_exists: false
+"strict_t" column_exists: false
+"strict_t" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["a", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], "id", [], true]
+"strict_t" model: [["id", "a"], "id", 0]
+"refs" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["plain_id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["m", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["x", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["y", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"refs" primary_key: "id"
+"refs" primary_keys: ["id"]
+"refs" indexes: []
+"refs" foreign_keys: [["refs", "cpk", {on_delete: nil, on_update: :nullify, deferrable: nil, column: ["x", "y"], primary_key: ["a", "b"]}], ["refs", "mixed", {on_delete: nil, on_update: nil, deferrable: nil, column: "m", primary_key: nil}], ["refs", "plain", {on_delete: :cascade, on_update: nil, deferrable: nil, column: "plain_id", primary_key: nil}]]
+"refs" check_constraints: []
+"refs" table_exists: true
+"refs" view_exists: false
+"refs" data_source_exists: true
+"refs" table_comment: nil
+"refs" table_options: nil
+"refs" index_exists: false
+"refs" column_exists: false
+"refs" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["plain_id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["m", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["x", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["y", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], "id", [], true]
+"refs" model: [["id", "plain_id", "m", "x", "y"], "id", 0]
+"REFS" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["plain_id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["m", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["x", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["y", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"REFS" primary_key: "id"
+"REFS" primary_keys: ["id"]
+"REFS" indexes: []
+"REFS" foreign_keys: [["REFS", "cpk", {on_delete: nil, on_update: :nullify, deferrable: nil, column: ["x", "y"], primary_key: ["a", "b"]}], ["REFS", "mixed", {on_delete: nil, on_update: nil, deferrable: nil, column: "m", primary_key: nil}], ["REFS", "plain", {on_delete: :cascade, on_update: nil, deferrable: nil, column: "plain_id", primary_key: nil}]]
+"REFS" check_constraints: []
+"REFS" table_exists: false
+"REFS" view_exists: false
+"REFS" data_source_exists: false
+"REFS" table_comment: nil
+"REFS" table_options: nil
+"REFS" index_exists: false
+"REFS" column_exists: false
+"REFS" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["plain_id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["m", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["x", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["y", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"REFS" model: [["id", "plain_id", "m", "x", "y"], "id", 0]
+"v" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, nil, true, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil]]
+"v" primary_key: nil
+"v" primary_keys: []
+"v" indexes: []
+"v" foreign_keys: []
+"v" check_constraints: []
+"v" table_exists: false
+"v" view_exists: true
+"v" data_source_exists: true
+"v" table_comment: nil
+"v" table_options: nil
+"v" index_exists: false
+"v" column_exists: true
+"v" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, nil, true, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], true]
+"v" model: [["id", "name"], nil, 0]
+"V" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, nil, true, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil]]
+"V" primary_key: nil
+"V" primary_keys: []
+"V" indexes: []
+"V" foreign_keys: []
+"V" check_constraints: []
+"V" table_exists: false
+"V" view_exists: false
+"V" data_source_exists: false
+"V" table_comment: nil
+"V" table_options: nil
+"V" index_exists: false
+"V" column_exists: true
+"V" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, nil, true, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"V" model: [["id", "name"], "id", 0]
+"v mixed" columns: [["One", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"v mixed" primary_key: nil
+"v mixed" primary_keys: []
+"v mixed" indexes: []
+"v mixed" foreign_keys: []
+"v mixed" check_constraints: []
+"v mixed" table_exists: false
+"v mixed" view_exists: false
+"v mixed" data_source_exists: false
+"v mixed" table_comment: nil
+"v mixed" table_options: nil
+"v mixed" index_exists: false
+"v mixed" column_exists: false
+"v mixed" schema_cache: [[["One", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"v mixed" model: [["One"], "id", 1]
+"fts" columns: [["title", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["body", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["fts", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["rank", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"fts" primary_key: nil
+"fts" primary_keys: []
+"fts" indexes: []
+"fts" foreign_keys: []
+"fts" check_constraints: []
+"fts" table_exists: false
+"fts" view_exists: false
+"fts" data_source_exists: false
+"fts" table_comment: nil
+"fts" table_options: nil
+"fts" index_exists: false
+"fts" column_exists: false
+"fts" schema_cache: [[["title", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["body", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["fts", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["rank", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"fts" model: [["title", "body", "fts", "rank"], "id", 0]
+"FTS" columns: [["title", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["body", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["fts", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["rank", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"FTS" primary_key: nil
+"FTS" primary_keys: []
+"FTS" indexes: []
+"FTS" foreign_keys: []
+"FTS" check_constraints: []
+"FTS" table_exists: false
+"FTS" view_exists: false
+"FTS" data_source_exists: false
+"FTS" table_comment: nil
+"FTS" table_options: nil
+"FTS" index_exists: false
+"FTS" column_exists: false
+"FTS" schema_cache: [[["title", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["body", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["fts", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["rank", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"FTS" model: [["title", "body", "fts", "rank"], "id", 0]
+"fts_data" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["block", "BLOB", :binary, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"fts_data" primary_key: "id"
+"fts_data" primary_keys: ["id"]
+"fts_data" indexes: []
+"fts_data" foreign_keys: []
+"fts_data" check_constraints: []
+"fts_data" table_exists: false
+"fts_data" view_exists: false
+"fts_data" data_source_exists: false
+"fts_data" table_comment: nil
+"fts_data" table_options: nil
+"fts_data" index_exists: false
+"fts_data" column_exists: false
+"fts_data" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["block", "BLOB", :binary, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"fts_data" model: [["id", "block"], "id", 2]
+"shadow" columns: [["z", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"shadow" primary_key: nil
+"shadow" primary_keys: []
+"shadow" indexes: []
+"shadow" foreign_keys: []
+"shadow" check_constraints: []
+"shadow" table_exists: true
+"shadow" view_exists: false
+"shadow" data_source_exists: true
+"shadow" table_comment: nil
+"shadow" table_options: nil
+"shadow" index_exists: false
+"shadow" column_exists: false
+"shadow" schema_cache: [[["z", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], true]
+"shadow" model: [["z"], nil, 0]
+"Shadow" columns: [["z", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"Shadow" primary_key: nil
+"Shadow" primary_keys: []
+"Shadow" indexes: []
+"Shadow" foreign_keys: []
+"Shadow" check_constraints: []
+"Shadow" table_exists: false
+"Shadow" view_exists: false
+"Shadow" data_source_exists: false
+"Shadow" table_comment: nil
+"Shadow" table_options: nil
+"Shadow" index_exists: false
+"Shadow" column_exists: false
+"Shadow" schema_cache: [[["z", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"Shadow" model: [["z"], "id", 0]
+"main.shadow" columns: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.shadow" primary_key: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.shadow" primary_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.shadow" indexes: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.shadow" foreign_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.shadow" check_constraints: []
+"main.shadow" table_exists: false
+"main.shadow" view_exists: false
+"main.shadow" data_source_exists: false
+"main.shadow" table_comment: nil
+"main.shadow" table_options: nil
+"main.shadow" index_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.shadow" column_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.shadow" schema_cache: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"main.shadow" model: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" columns: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" primary_key: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" primary_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" indexes: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" foreign_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" check_constraints: []
+"temp.shadow" table_exists: false
+"temp.shadow" view_exists: false
+"temp.shadow" data_source_exists: false
+"temp.shadow" table_comment: nil
+"temp.shadow" table_options: nil
+"temp.shadow" index_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" column_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" schema_cache: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.shadow" model: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"only_temp" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["q", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"only_temp" primary_key: "id"
+"only_temp" primary_keys: ["id"]
+"only_temp" indexes: [["only_temp", "ot", false, ["q"], {}, {}, {}, nil, nil, nil, nil, nil, nil, true]]
+"only_temp" foreign_keys: []
+"only_temp" check_constraints: []
+"only_temp" table_exists: false
+"only_temp" view_exists: false
+"only_temp" data_source_exists: false
+"only_temp" table_comment: nil
+"only_temp" table_options: nil
+"only_temp" index_exists: false
+"only_temp" column_exists: false
+"only_temp" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["q", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"only_temp" model: [["id", "q"], "id", 0]
+"temp.only_temp" columns: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.only_temp" primary_key: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.only_temp" primary_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.only_temp" indexes: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.only_temp" foreign_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.only_temp" check_constraints: []
+"temp.only_temp" table_exists: false
+"temp.only_temp" view_exists: false
+"temp.only_temp" data_source_exists: false
+"temp.only_temp" table_comment: nil
+"temp.only_temp" table_options: nil
+"temp.only_temp" index_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.only_temp" column_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.only_temp" schema_cache: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"temp.only_temp" model: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"att" columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["w", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"att" primary_key: "id"
+"att" primary_keys: ["id"]
+"att" indexes: []
+"att" foreign_keys: []
+"att" check_constraints: []
+"att" table_exists: true
+"att" view_exists: false
+"att" data_source_exists: true
+"att" table_comment: nil
+"att" table_options: nil
+"att" index_exists: false
+"att" column_exists: false
+"att" schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["w", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], "id", [], true]
+"att" model: [["id", "w"], "id", 0]
+"aux1.att" columns: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.att" primary_key: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.att" primary_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.att" indexes: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.att" foreign_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.att" check_constraints: []
+"aux1.att" table_exists: false
+"aux1.att" view_exists: false
+"aux1.att" data_source_exists: false
+"aux1.att" table_comment: nil
+"aux1.att" table_options: nil
+"aux1.att" index_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.att" column_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.att" schema_cache: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.att" model: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" columns: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" primary_key: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" primary_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" indexes: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" foreign_keys: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" check_constraints: []
+"aux1.plain" table_exists: false
+"aux1.plain" view_exists: false
+"aux1.plain" data_source_exists: false
+"aux1.plain" table_comment: nil
+"aux1.plain" table_options: nil
+"aux1.plain" index_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" column_exists: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" schema_cache: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"aux1.plain" model: ActiveRecord::StatementInvalid: SQLite3::SQLException: near ".": syntax error:
+"missing" columns: ActiveRecord::StatementInvalid: Could not find table 'missing'
+"missing" primary_key: ActiveRecord::StatementInvalid: Could not find table 'missing'
+"missing" primary_keys: ActiveRecord::StatementInvalid: Could not find table 'missing'
+"missing" indexes: []
+"missing" foreign_keys: []
+"missing" check_constraints: []
+"missing" table_exists: false
+"missing" view_exists: false
+"missing" data_source_exists: false
+"missing" table_comment: nil
+"missing" table_options: nil
+"missing" index_exists: false
+"missing" column_exists: ActiveRecord::StatementInvalid: Could not find table 'missing'
+"missing" schema_cache: ActiveRecord::StatementInvalid: Could not find table 'missing'
+"missing" model: ActiveRecord::StatementInvalid: Could not find table 'missing'
+"" columns: ActiveRecord::StatementInvalid: Could not find table ''
+"" primary_key: ActiveRecord::StatementInvalid: Could not find table ''
+"" primary_keys: ActiveRecord::StatementInvalid: Could not find table ''
+"" indexes: []
+"" foreign_keys: []
+"" check_constraints: []
+"" table_exists: nil
+"" view_exists: nil
+"" data_source_exists: nil
+"" table_comment: nil
+"" table_options: nil
+"" index_exists: false
+"" column_exists: ActiveRecord::StatementInvalid: Could not find table ''
+"" schema_cache: ActiveRecord::StatementInvalid: Could not find table ''
+"" model: ActiveRecord::StatementInvalid: Could not find table ''
+:plain columns: [["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, "x", false, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil], ["n", "INTEGER", :integer, "3", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["price", "DECIMAL(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, nil, nil], ["gen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["vgen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["at", "DATETIME(6)", :datetime, nil, true, "CURRENT_TIMESTAMP", nil, nil, nil, 6, nil, nil, false, nil, nil, nil, nil]]
+:plain primary_key: "id"
+:plain primary_keys: ["id"]
+:plain indexes: [[:plain, "i1", false, ["name", "n"], {}, {}, {}, "n > 1", nil, nil, nil, nil, nil, true], [:plain, "i2", true, "lower(name), (n + 1)", {}, {}, {}, nil, nil, nil, nil, nil, nil, true]]
+:plain foreign_keys: []
+:plain check_constraints: [[:plain, "name <> ''", {name: "nm"}]]
+:plain table_exists: true
+:plain view_exists: false
+:plain data_source_exists: true
+:plain table_comment: nil
+:plain table_options: nil
+:plain index_exists: false
+:plain column_exists: true
+:plain schema_cache: [[["id", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "VARCHAR(20)", :string, "x", false, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, nil, nil], ["n", "INTEGER", :integer, "3", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["price", "DECIMAL(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, nil, nil], ["gen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["vgen", "INTEGER", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, true, nil, nil, nil, nil], ["at", "DATETIME(6)", :datetime, nil, true, "CURRENT_TIMESTAMP", nil, nil, nil, 6, nil, nil, false, nil, nil, nil, nil]], "id", ["i1", "i2"], true]
+:plain model: [["id", "name", "n", "price", "gen", "vgen", "at"], "id", 0]
+"sqlite_master" columns: [["type", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["tbl_name", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["rootpage", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["sql", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"sqlite_master" primary_key: nil
+"sqlite_master" primary_keys: []
+"sqlite_master" indexes: []
+"sqlite_master" foreign_keys: []
+"sqlite_master" check_constraints: []
+"sqlite_master" table_exists: false
+"sqlite_master" view_exists: false
+"sqlite_master" data_source_exists: false
+"sqlite_master" table_comment: nil
+"sqlite_master" table_options: nil
+"sqlite_master" index_exists: false
+"sqlite_master" column_exists: true
+"sqlite_master" schema_cache: [[["type", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["name", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["tbl_name", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["rootpage", "INT", :integer, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["sql", "TEXT", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"sqlite_master" model: [["type", "name", "tbl_name", "rootpage", "sql"], "id", 25]
+"sqlite_sequence" columns: [["name", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["seq", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]]
+"sqlite_sequence" primary_key: nil
+"sqlite_sequence" primary_keys: []
+"sqlite_sequence" indexes: []
+"sqlite_sequence" foreign_keys: []
+"sqlite_sequence" check_constraints: []
+"sqlite_sequence" table_exists: false
+"sqlite_sequence" view_exists: false
+"sqlite_sequence" data_source_exists: false
+"sqlite_sequence" table_comment: nil
+"sqlite_sequence" table_options: nil
+"sqlite_sequence" index_exists: false
+"sqlite_sequence" column_exists: true
+"sqlite_sequence" schema_cache: [[["name", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil], ["seq", "", nil, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil]], nil, [], false]
+"sqlite_sequence" model: [["name", "seq"], "id", 0]
+tables: ["Mixed", "att", "cpk", "do.t", "nopk", "plain", "plain", "qu'ote", "refs", "shadow", "sp ace", "strict_t"]
+views: ["V Mixed", "v"]
+data_sources: ["Mixed", "V Mixed", "att", "cpk", "do.t", "nopk", "plain", "plain", "qu'ote", "refs", "shadow", "sp ace", "strict_t", "v"]
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema.define(version: 0) do
+  create_table "Mixed", primary_key: "Id", id: :integer, default: nil, force: :cascade do |t|
+    t.text "Camel"
+    t.integer "with space"
+    t.integer "co\"l"
+    t.index ["Camel", "with space"], name: "I 6"
+  end
+
+  create_table "att", id: :integer, default: nil, force: :cascade do |t|
+    t.text "w"
+  end
+
+  create_table "cpk", primary_key: ["b", "a"], force: :cascade do |t|
+    t.integer "a", null: false
+    t.integer "b", null: false
+  end
+
+ActiveRecord::StatementInvalid

@@ -1,0 +1,31 @@
+columns Orders: [["id", :integer, nil], ["note", :text, nil]]
+pk Orders: "id"
+columns orders: [["id", :integer, nil], ["note", :text, nil]]
+pk orders: "id"
+columns recent: [["id", :integer, nil], ["note", :text, nil]]
+pk recent: nil
+columns Widgets: [["widget_id", :integer, nil], ["name", :text, nil]]
+pk Widgets: "widget_id"
+columns widgets: [["widget_id", :integer, nil], ["name", :text, nil]]
+pk widgets: "widget_id"
+columns other.Widgets: ActiveRecord::StatementInvalid SQLite3::SQLException: near ".": syntax error:
+pk other.Widgets: ActiveRecord::StatementInvalid SQLite3::SQLException: near ".": syntax error:
+columns other.orders: ActiveRecord::StatementInvalid SQLite3::SQLException: near ".": syntax error:
+pk other.orders: ActiveRecord::StatementInvalid SQLite3::SQLException: near ".": syntax error:
+columns main.orders: ActiveRecord::StatementInvalid SQLite3::SQLException: near ".": syntax error:
+pk main.orders: ActiveRecord::StatementInvalid SQLite3::SQLException: near ".": syntax error:
+columns generated: [["a", :integer, nil], ["b", :integer, nil], ["c", :text, "x"]]
+pk generated: nil
+columns sqlite_master: [["type", :text, nil], ["name", :text, nil], ["tbl_name", :text, nil], ["rootpage", :integer, nil], ["sql", :text, nil]]
+pk sqlite_master: nil
+columns sqlite_schema: [["type", :text, nil], ["name", :text, nil], ["tbl_name", :text, nil], ["rootpage", :integer, nil], ["sql", :text, nil]]
+pk sqlite_schema: nil
+columns sqlite_temp_master: [["type", :text, nil], ["name", :text, nil], ["tbl_name", :text, nil], ["rootpage", :integer, nil], ["sql", :text, nil]]
+pk sqlite_temp_master: nil
+columns missing: ActiveRecord::StatementInvalid Could not find table 'missing'
+pk missing: ActiveRecord::StatementInvalid Could not find table 'missing'
+columns other.missing: ActiveRecord::StatementInvalid SQLite3::SQLException: near ".": syntax error:
+pk other.missing: ActiveRecord::StatementInvalid SQLite3::SQLException: near ".": syntax error:
+model: ActiveRecord::StatementInvalid SQLite3::SQLException: no such column: widgets.id:
+dump: ["create_table \"Orders\"", "create_table \"Orders\"", "create_table \"Widgets\"", "create_table \"generated\""]
+tables: ["Orders", "generated", "Orders", "Widgets"]

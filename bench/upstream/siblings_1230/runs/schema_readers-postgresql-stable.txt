@@ -1,0 +1,741 @@
+"plain" columns: [["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, true, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, "cc", 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+"plain" primary_key: "id"
+"plain" primary_keys: ["id"]
+"plain" indexes: [["plain", "i1", false, ["name", "n"], {}, {"n" => "DESC NULLS LAST"}, {}, "(n > 1)", nil, :btree, ["price"], false, "ic", true], ["plain", "i2", true, "lower((name)::text), ((n + 1))", {}, {}, {}, nil, nil, :btree, nil, false, nil, true], ["plain", "i3", false, ["j"], {}, {}, :jsonb_path_ops, nil, nil, :gin, nil, false, nil, true], ["plain", "i4", false, ["tags"], {}, {}, {}, nil, nil, :gin, nil, false, nil, true], ["plain", "i5", true, ["n"], {}, {}, {}, nil, nil, :btree, nil, true, nil, true], ["plain", "uq", true, ["name"], {}, {}, {}, nil, nil, :btree, nil, false, nil, true]]
+"plain" foreign_keys: []
+"plain" check_constraints: [["plain", "name::text <> ''::text", {name: "nm", validate: true}], ["plain", "n > 0", {name: "plain_n_check", validate: true}]]
+"plain" table_exists: true
+"plain" view_exists: false
+"plain" data_source_exists: true
+"plain" table_comment: "tc"
+"plain" table_options: {comment: "tc"}
+"plain" index_exists: true
+"plain" column_exists: true
+"plain" schema_cache: [[["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, true, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, "cc", 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], "id", ["i1", "i2", "i3", "i4", "i5", "uq"], true]
+"plain" model: [["id", "name", "n", "tags", "m", "d", "at", "j", "price", "gen", "u"], "id", 0]
+"plain" unique_constraints: [["plain", ["name"], {name: "uq", nulls_not_distinct: false, deferrable: :immediate}]]
+"plain" exclusion_constraints: []
+"plain" pk_and_sequence_for: ["id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f82055f34a0 @schema="public", @identifier="plain_id_seq">]
+"plain" default_sequence_name: "public.plain_id_seq"
+"plain" serial_sequence: "public.plain_id_seq"
+"plain" inherited: []
+"plain" partition: nil
+"other.plain" columns: [["oid", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["only_other", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["m", "other.mood", :enum, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true]]
+"other.plain" primary_key: "oid"
+"other.plain" primary_keys: ["oid"]
+"other.plain" indexes: [["other.plain", "i1", false, ["only_other"], {}, {}, {}, nil, nil, :btree, nil, false, nil, true]]
+"other.plain" foreign_keys: []
+"other.plain" check_constraints: []
+"other.plain" table_exists: true
+"other.plain" view_exists: false
+"other.plain" data_source_exists: true
+"other.plain" table_comment: nil
+"other.plain" table_options: {}
+"other.plain" index_exists: false
+"other.plain" column_exists: false
+"other.plain" schema_cache: [[["oid", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["only_other", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["m", "other.mood", :enum, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true]], "oid", ["i1"], true]
+"other.plain" model: [["oid", "only_other", "m"], "oid", 0]
+"other.plain" unique_constraints: []
+"other.plain" exclusion_constraints: []
+"other.plain" pk_and_sequence_for: nil
+"other.plain" default_sequence_name: "other.plain_id_seq"
+"other.plain" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedColumn: ERROR:  column "id" of relation "plain" does not exist
+"other.plain" inherited: []
+"other.plain" partition: nil
+"public.plain" columns: [["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, false, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, "cc", 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+"public.plain" primary_key: "id"
+"public.plain" primary_keys: ["id"]
+"public.plain" indexes: [["public.plain", "i1", false, ["name", "n"], {}, {"n" => "DESC NULLS LAST"}, {}, "(n > 1)", nil, :btree, ["price"], false, "ic", true], ["public.plain", "i2", true, "lower((name)::text), ((n + 1))", {}, {}, {}, nil, nil, :btree, nil, false, nil, true], ["public.plain", "i3", false, ["j"], {}, {}, :jsonb_path_ops, nil, nil, :gin, nil, false, nil, true], ["public.plain", "i4", false, ["tags"], {}, {}, {}, nil, nil, :gin, nil, false, nil, true], ["public.plain", "i5", true, ["n"], {}, {}, {}, nil, nil, :btree, nil, true, nil, true], ["public.plain", "uq", true, ["name"], {}, {}, {}, nil, nil, :btree, nil, false, nil, true]]
+"public.plain" foreign_keys: []
+"public.plain" check_constraints: [["public.plain", "name::text <> ''::text", {name: "nm", validate: true}], ["public.plain", "n > 0", {name: "plain_n_check", validate: true}]]
+"public.plain" table_exists: true
+"public.plain" view_exists: false
+"public.plain" data_source_exists: true
+"public.plain" table_comment: "tc"
+"public.plain" table_options: {comment: "tc"}
+"public.plain" index_exists: true
+"public.plain" column_exists: true
+"public.plain" schema_cache: [[["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, false, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, "cc", 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], "id", ["i1", "i2", "i3", "i4", "i5", "uq"], true]
+"public.plain" model: [["id", "name", "n", "tags", "m", "d", "at", "j", "price", "gen", "u"], "id", 0]
+"public.plain" unique_constraints: [["public.plain", ["name"], {name: "uq", nulls_not_distinct: false, deferrable: :immediate}]]
+"public.plain" exclusion_constraints: []
+"public.plain" pk_and_sequence_for: ["id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f82043b1d38 @schema="public", @identifier="plain_id_seq">]
+"public.plain" default_sequence_name: "public.plain_id_seq"
+"public.plain" serial_sequence: "public.plain_id_seq"
+"public.plain" inherited: []
+"public.plain" partition: nil
+"\"plain\"" columns: [["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, false, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, "cc", 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+"\"plain\"" primary_key: "id"
+"\"plain\"" primary_keys: ["id"]
+"\"plain\"" indexes: [["\"plain\"", "i1", false, ["name", "n"], {}, {"n" => "DESC NULLS LAST"}, {}, "(n > 1)", nil, :btree, ["price"], false, "ic", true], ["\"plain\"", "i2", true, "lower((name)::text), ((n + 1))", {}, {}, {}, nil, nil, :btree, nil, false, nil, true], ["\"plain\"", "i3", false, ["j"], {}, {}, :jsonb_path_ops, nil, nil, :gin, nil, false, nil, true], ["\"plain\"", "i4", false, ["tags"], {}, {}, {}, nil, nil, :gin, nil, false, nil, true], ["\"plain\"", "i5", true, ["n"], {}, {}, {}, nil, nil, :btree, nil, true, nil, true], ["\"plain\"", "uq", true, ["name"], {}, {}, {}, nil, nil, :btree, nil, false, nil, true]]
+"\"plain\"" foreign_keys: []
+"\"plain\"" check_constraints: [["\"plain\"", "name::text <> ''::text", {name: "nm", validate: true}], ["\"plain\"", "n > 0", {name: "plain_n_check", validate: true}]]
+"\"plain\"" table_exists: true
+"\"plain\"" view_exists: false
+"\"plain\"" data_source_exists: true
+"\"plain\"" table_comment: "tc"
+"\"plain\"" table_options: {comment: "tc"}
+"\"plain\"" index_exists: true
+"\"plain\"" column_exists: true
+"\"plain\"" schema_cache: [[["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, false, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, "cc", 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], "id", ["i1", "i2", "i3", "i4", "i5", "uq"], true]
+"\"plain\"" model: [["id", "name", "n", "tags", "m", "d", "at", "j", "price", "gen", "u"], "id", 0]
+"\"plain\"" unique_constraints: [["\"plain\"", ["name"], {name: "uq", nulls_not_distinct: false, deferrable: :immediate}]]
+"\"plain\"" exclusion_constraints: []
+"\"plain\"" pk_and_sequence_for: ["id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f82057fee80 @schema="public", @identifier="plain_id_seq">]
+"\"plain\"" default_sequence_name: "public.plain_id_seq"
+"\"plain\"" serial_sequence: "public.plain_id_seq"
+"\"plain\"" inherited: []
+"\"plain\"" partition: nil
+"Mixed" columns: [["Id", "integer", :integer, nil, false, "nextval('\"Mixed_Id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, true, nil, false, false], ["Camel", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["with space", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["dot.col", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]]
+"Mixed" primary_key: "Id"
+"Mixed" primary_keys: ["Id"]
+"Mixed" indexes: [["Mixed", "I 6", false, ["Camel"], {}, {}, :text_pattern_ops, nil, nil, :btree, nil, false, nil, true]]
+"Mixed" foreign_keys: []
+"Mixed" check_constraints: []
+"Mixed" table_exists: true
+"Mixed" view_exists: false
+"Mixed" data_source_exists: true
+"Mixed" table_comment: nil
+"Mixed" table_options: {}
+"Mixed" index_exists: false
+"Mixed" column_exists: false
+"Mixed" schema_cache: [[["Id", "integer", :integer, nil, false, "nextval('\"Mixed_Id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, true, nil, false, false], ["Camel", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["with space", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["dot.col", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]], "Id", ["I 6"], true]
+"Mixed" model: [["Id", "Camel", "with space", "dot.col"], "Id", 0]
+"Mixed" unique_constraints: []
+"Mixed" exclusion_constraints: []
+"Mixed" pk_and_sequence_for: ["Id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f8206088970 @schema="public", @identifier="Mixed_Id_seq">]
+"Mixed" default_sequence_name: "Mixed_id_seq"
+"Mixed" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "mixed" does not exist
+"Mixed" inherited: []
+"Mixed" partition: nil
+"\"Mixed\"" columns: [["Id", "integer", :integer, nil, false, "nextval('\"Mixed_Id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, false, nil, false, false], ["Camel", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["with space", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["dot.col", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]]
+"\"Mixed\"" primary_key: "Id"
+"\"Mixed\"" primary_keys: ["Id"]
+"\"Mixed\"" indexes: [["\"Mixed\"", "I 6", false, ["Camel"], {}, {}, :text_pattern_ops, nil, nil, :btree, nil, false, nil, true]]
+"\"Mixed\"" foreign_keys: []
+"\"Mixed\"" check_constraints: []
+"\"Mixed\"" table_exists: true
+"\"Mixed\"" view_exists: false
+"\"Mixed\"" data_source_exists: true
+"\"Mixed\"" table_comment: nil
+"\"Mixed\"" table_options: {}
+"\"Mixed\"" index_exists: false
+"\"Mixed\"" column_exists: false
+"\"Mixed\"" schema_cache: [[["Id", "integer", :integer, nil, false, "nextval('\"Mixed_Id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, false, nil, false, false], ["Camel", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["with space", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["dot.col", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]], "Id", ["I 6"], true]
+"\"Mixed\"" model: [["Id", "Camel", "with space", "dot.col"], "Id", 0]
+"\"Mixed\"" unique_constraints: []
+"\"Mixed\"" exclusion_constraints: []
+"\"Mixed\"" pk_and_sequence_for: ["Id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f8205f22d10 @schema="public", @identifier="Mixed_Id_seq">]
+"\"Mixed\"" default_sequence_name: "Mixed\"_id_se"
+"\"Mixed\"" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedColumn: ERROR:  column "id" of relation "Mixed" does not exist
+"\"Mixed\"" inherited: []
+"\"Mixed\"" partition: nil
+"mixed" columns: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "mixed" does not exist
+"mixed" primary_key: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "mixed" does not exist
+"mixed" primary_keys: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "mixed" does not exist
+"mixed" indexes: []
+"mixed" foreign_keys: []
+"mixed" check_constraints: []
+"mixed" table_exists: false
+"mixed" view_exists: false
+"mixed" data_source_exists: false
+"mixed" table_comment: nil
+"mixed" table_options: {}
+"mixed" index_exists: false
+"mixed" column_exists: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "mixed" does not exist
+"mixed" schema_cache: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "mixed" does not exist
+"mixed" model: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "mixed" does not exist
+"mixed" unique_constraints: []
+"mixed" exclusion_constraints: []
+"mixed" pk_and_sequence_for: nil
+"mixed" default_sequence_name: "mixed_id_seq"
+"mixed" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "mixed" does not exist
+"mixed" inherited: []
+"mixed" partition: nil
+"public.\"Mixed\"" columns: [["Id", "integer", :integer, nil, false, "nextval('\"Mixed_Id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, false, nil, false, false], ["Camel", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["with space", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["dot.col", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]]
+"public.\"Mixed\"" primary_key: "Id"
+"public.\"Mixed\"" primary_keys: ["Id"]
+"public.\"Mixed\"" indexes: [["public.\"Mixed\"", "I 6", false, ["Camel"], {}, {}, :text_pattern_ops, nil, nil, :btree, nil, false, nil, true]]
+"public.\"Mixed\"" foreign_keys: []
+"public.\"Mixed\"" check_constraints: []
+"public.\"Mixed\"" table_exists: true
+"public.\"Mixed\"" view_exists: false
+"public.\"Mixed\"" data_source_exists: true
+"public.\"Mixed\"" table_comment: nil
+"public.\"Mixed\"" table_options: {}
+"public.\"Mixed\"" index_exists: false
+"public.\"Mixed\"" column_exists: false
+"public.\"Mixed\"" schema_cache: [[["Id", "integer", :integer, nil, false, "nextval('\"Mixed_Id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, false, nil, false, false], ["Camel", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["with space", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["dot.col", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]], "Id", ["I 6"], true]
+"public.\"Mixed\"" model: [["Id", "Camel", "with space", "dot.col"], "Id", 0]
+"public.\"Mixed\"" unique_constraints: []
+"public.\"Mixed\"" exclusion_constraints: []
+"public.\"Mixed\"" pk_and_sequence_for: ["Id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f8205f2aa38 @schema="public", @identifier="Mixed_Id_seq">]
+"public.\"Mixed\"" default_sequence_name: "public.\"Mixed\"_id_seq"
+"public.\"Mixed\"" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedColumn: ERROR:  column "id" of relation "Mixed" does not exist
+"public.\"Mixed\"" inherited: []
+"public.\"Mixed\"" partition: nil
+"\"Odd.Name\".\"Ta.ble\"" columns: [["a", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["b", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]]
+"\"Odd.Name\".\"Ta.ble\"" primary_key: ["b", "a"]
+"\"Odd.Name\".\"Ta.ble\"" primary_keys: ["b", "a"]
+"\"Odd.Name\".\"Ta.ble\"" indexes: []
+"\"Odd.Name\".\"Ta.ble\"" foreign_keys: []
+"\"Odd.Name\".\"Ta.ble\"" check_constraints: []
+"\"Odd.Name\".\"Ta.ble\"" table_exists: true
+"\"Odd.Name\".\"Ta.ble\"" view_exists: false
+"\"Odd.Name\".\"Ta.ble\"" data_source_exists: true
+"\"Odd.Name\".\"Ta.ble\"" table_comment: nil
+"\"Odd.Name\".\"Ta.ble\"" table_options: {}
+"\"Odd.Name\".\"Ta.ble\"" index_exists: false
+"\"Odd.Name\".\"Ta.ble\"" column_exists: false
+"\"Odd.Name\".\"Ta.ble\"" schema_cache: [[["a", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["b", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]], ["b", "a"], [], true]
+"\"Odd.Name\".\"Ta.ble\"" model: [["a", "b"], ["b", "a"], 0]
+"\"Odd.Name\".\"Ta.ble\"" unique_constraints: []
+"\"Odd.Name\".\"Ta.ble\"" exclusion_constraints: []
+"\"Odd.Name\".\"Ta.ble\"" pk_and_sequence_for: nil
+"\"Odd.Name\".\"Ta.ble\"" default_sequence_name: "Odd.Name\".\"Ta.ble\"_id_se"
+"\"Odd.Name\".\"Ta.ble\"" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedColumn: ERROR:  column "id" of relation "Ta.ble" does not exist
+"\"Odd.Name\".\"Ta.ble\"" inherited: []
+"\"Odd.Name\".\"Ta.ble\"" partition: nil
+"sp ace" columns: [["id", "integer", :integer, nil, false, "nextval('\"sp ace_id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, true, nil, false, false]]
+"sp ace" primary_key: nil
+"sp ace" primary_keys: []
+"sp ace" indexes: []
+"sp ace" foreign_keys: []
+"sp ace" check_constraints: []
+"sp ace" table_exists: true
+"sp ace" view_exists: false
+"sp ace" data_source_exists: true
+"sp ace" table_comment: nil
+"sp ace" table_options: {}
+"sp ace" index_exists: false
+"sp ace" column_exists: false
+"sp ace" schema_cache: [[["id", "integer", :integer, nil, false, "nextval('\"sp ace_id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, true, nil, false, false]], nil, [], true]
+"sp ace" model: [["id"], nil, 0]
+"sp ace" unique_constraints: []
+"sp ace" exclusion_constraints: []
+"sp ace" pk_and_sequence_for: nil
+"sp ace" default_sequence_name: "sp ace_id_seq"
+"sp ace" serial_sequence: ActiveRecord::StatementInvalid: PG::InvalidName: ERROR:  invalid name syntax
+"sp ace" inherited: []
+"sp ace" partition: nil
+"\"sp ace\"" columns: [["id", "integer", :integer, nil, false, "nextval('\"sp ace_id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, false, nil, false, false]]
+"\"sp ace\"" primary_key: nil
+"\"sp ace\"" primary_keys: []
+"\"sp ace\"" indexes: []
+"\"sp ace\"" foreign_keys: []
+"\"sp ace\"" check_constraints: []
+"\"sp ace\"" table_exists: true
+"\"sp ace\"" view_exists: false
+"\"sp ace\"" data_source_exists: true
+"\"sp ace\"" table_comment: nil
+"\"sp ace\"" table_options: {}
+"\"sp ace\"" index_exists: false
+"\"sp ace\"" column_exists: false
+"\"sp ace\"" schema_cache: [[["id", "integer", :integer, nil, false, "nextval('\"sp ace_id_seq\"'::regclass)", nil, nil, 4, nil, nil, nil, false, false, nil, false, false]], nil, [], true]
+"\"sp ace\"" model: [["id"], nil, 0]
+"\"sp ace\"" unique_constraints: []
+"\"sp ace\"" exclusion_constraints: []
+"\"sp ace\"" pk_and_sequence_for: nil
+"\"sp ace\"" default_sequence_name: "public.sp ace_id_seq"
+"\"sp ace\"" serial_sequence: "public.\"sp ace_id_seq\""
+"\"sp ace\"" inherited: []
+"\"sp ace\"" partition: nil
+"nopk" columns: [["tmp_col", "text", :text, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+"nopk" primary_key: "tmp_col"
+"nopk" primary_keys: ["tmp_col"]
+"nopk" indexes: []
+"nopk" foreign_keys: []
+"nopk" check_constraints: []
+"nopk" table_exists: true
+"nopk" view_exists: false
+"nopk" data_source_exists: true
+"nopk" table_comment: nil
+"nopk" table_options: {}
+"nopk" index_exists: false
+"nopk" column_exists: false
+"nopk" schema_cache: [[["tmp_col", "text", :text, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], "tmp_col", [], true]
+"nopk" model: [["tmp_col"], "tmp_col", 0]
+"nopk" unique_constraints: []
+"nopk" exclusion_constraints: []
+"nopk" pk_and_sequence_for: nil
+"nopk" default_sequence_name: "nopk_id_seq"
+"nopk" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedColumn: ERROR:  column "id" of relation "nopk" does not exist
+"nopk" inherited: []
+"nopk" partition: nil
+"public.nopk" columns: [["a", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]]
+"public.nopk" primary_key: nil
+"public.nopk" primary_keys: []
+"public.nopk" indexes: []
+"public.nopk" foreign_keys: []
+"public.nopk" check_constraints: []
+"public.nopk" table_exists: true
+"public.nopk" view_exists: false
+"public.nopk" data_source_exists: true
+"public.nopk" table_comment: nil
+"public.nopk" table_options: {}
+"public.nopk" index_exists: false
+"public.nopk" column_exists: false
+"public.nopk" schema_cache: [[["a", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]], nil, [], true]
+"public.nopk" model: [["a"], nil, 0]
+"public.nopk" unique_constraints: []
+"public.nopk" exclusion_constraints: []
+"public.nopk" pk_and_sequence_for: nil
+"public.nopk" default_sequence_name: "public.nopk_id_seq"
+"public.nopk" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedColumn: ERROR:  column "id" of relation "nopk" does not exist
+"public.nopk" inherited: []
+"public.nopk" partition: nil
+"pg_temp.nopk" columns: [["tmp_col", "text", :text, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+"pg_temp.nopk" primary_key: "tmp_col"
+"pg_temp.nopk" primary_keys: ["tmp_col"]
+"pg_temp.nopk" indexes: []
+"pg_temp.nopk" foreign_keys: []
+"pg_temp.nopk" check_constraints: []
+"pg_temp.nopk" table_exists: false
+"pg_temp.nopk" view_exists: false
+"pg_temp.nopk" data_source_exists: false
+"pg_temp.nopk" table_comment: nil
+"pg_temp.nopk" table_options: {}
+"pg_temp.nopk" index_exists: false
+"pg_temp.nopk" column_exists: false
+"pg_temp.nopk" schema_cache: [[["tmp_col", "text", :text, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], nil, [], false]
+"pg_temp.nopk" model: [["tmp_col"], "id", 0]
+"pg_temp.nopk" unique_constraints: []
+"pg_temp.nopk" exclusion_constraints: []
+"pg_temp.nopk" pk_and_sequence_for: nil
+"pg_temp.nopk" default_sequence_name: "pg_temp.nopk_id_seq"
+"pg_temp.nopk" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedColumn: ERROR:  column "id" of relation "nopk" does not exist
+"pg_temp.nopk" inherited: []
+"pg_temp.nopk" partition: nil
+"ident" columns: [["id", "bigint", :integer, nil, false, nil, nil, nil, 8, nil, nil, nil, false, nil, "d", false, false]]
+"ident" primary_key: "id"
+"ident" primary_keys: ["id"]
+"ident" indexes: []
+"ident" foreign_keys: []
+"ident" check_constraints: []
+"ident" table_exists: true
+"ident" view_exists: false
+"ident" data_source_exists: true
+"ident" table_comment: nil
+"ident" table_options: {}
+"ident" index_exists: false
+"ident" column_exists: false
+"ident" schema_cache: [[["id", "bigint", :integer, nil, false, nil, nil, nil, 8, nil, nil, nil, false, nil, "d", false, false]], "id", [], true]
+"ident" model: [["id"], "id", 0]
+"ident" unique_constraints: []
+"ident" exclusion_constraints: []
+"ident" pk_and_sequence_for: ["id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f8205515908 @schema="public", @identifier="ident_id_seq">]
+"ident" default_sequence_name: "public.ident_id_seq"
+"ident" serial_sequence: "public.ident_id_seq"
+"ident" inherited: []
+"ident" partition: nil
+"child" columns: [["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, false, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+"child" primary_key: nil
+"child" primary_keys: []
+"child" indexes: []
+"child" foreign_keys: []
+"child" check_constraints: [["child", "name::text <> ''::text", {name: "nm", validate: true}], ["child", "n > 0", {name: "plain_n_check", validate: true}]]
+"child" table_exists: true
+"child" view_exists: false
+"child" data_source_exists: true
+"child" table_comment: nil
+"child" table_options: {options: "INHERITS (plain)"}
+"child" index_exists: false
+"child" column_exists: true
+"child" schema_cache: [[["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, false, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], nil, [], true]
+"child" model: [["id", "name", "n", "tags", "m", "d", "at", "j", "price", "gen", "u"], nil, 0]
+"child" unique_constraints: []
+"child" exclusion_constraints: []
+"child" pk_and_sequence_for: nil
+"child" default_sequence_name: nil
+"child" serial_sequence: nil
+"child" inherited: ["plain"]
+"child" partition: nil
+"parts" columns: [["id", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["d", "date", :date, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+"parts" primary_key: ["id", "d"]
+"parts" primary_keys: ["id", "d"]
+"parts" indexes: []
+"parts" foreign_keys: []
+"parts" check_constraints: []
+"parts" table_exists: true
+"parts" view_exists: false
+"parts" data_source_exists: true
+"parts" table_comment: nil
+"parts" table_options: {options: "PARTITION BY RANGE (d)"}
+"parts" index_exists: false
+"parts" column_exists: false
+"parts" schema_cache: [[["id", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["d", "date", :date, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], ["id", "d"], [], true]
+"parts" model: [["id", "d"], ["id", "d"], 0]
+"parts" unique_constraints: []
+"parts" exclusion_constraints: []
+"parts" pk_and_sequence_for: nil
+"parts" default_sequence_name: nil
+"parts" serial_sequence: nil
+"parts" inherited: []
+"parts" partition: "RANGE (d)"
+"parts_1" columns: [["id", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["d", "date", :date, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+"parts_1" primary_key: ["id", "d"]
+"parts_1" primary_keys: ["id", "d"]
+"parts_1" indexes: []
+"parts_1" foreign_keys: []
+"parts_1" check_constraints: []
+"parts_1" table_exists: true
+"parts_1" view_exists: false
+"parts_1" data_source_exists: true
+"parts_1" table_comment: nil
+"parts_1" table_options: {options: "INHERITS (parts)"}
+"parts_1" index_exists: false
+"parts_1" column_exists: false
+"parts_1" schema_cache: [[["id", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["d", "date", :date, nil, false, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], ["id", "d"], [], true]
+"parts_1" model: [["id", "d"], ["id", "d"], 0]
+"parts_1" unique_constraints: []
+"parts_1" exclusion_constraints: []
+"parts_1" pk_and_sequence_for: nil
+"parts_1" default_sequence_name: nil
+"parts_1" serial_sequence: nil
+"parts_1" inherited: ["parts"]
+"parts_1" partition: nil
+"refs" columns: [["id", "integer", :integer, nil, false, "nextval('refs_id_seq'::regclass)", nil, nil, 4, nil, nil, nil, false, true, nil, false, false], ["plain_id", "bigint", :integer, nil, true, nil, nil, nil, 8, nil, nil, nil, false, nil, nil, false, false], ["o", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["x", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["y", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]]
+"refs" primary_key: "id"
+"refs" primary_keys: ["id"]
+"refs" indexes: []
+"refs" foreign_keys: [["refs", "other.plain", {column: "o", name: "nv", primary_key: "oid", on_delete: nil, on_update: nil, deferrable: false, validate: false}], ["refs", "other.plain", {column: "o", name: "refs_o_fkey", primary_key: "oid", on_delete: nil, on_update: nil, deferrable: false, validate: true}], ["refs", "plain", {column: "plain_id", name: "refs_plain_id_fkey", primary_key: "id", on_delete: :cascade, on_update: nil, deferrable: :deferred, validate: true}], ["refs", "Odd.Name.Ta.ble", {column: ["x", "y"], name: "refs_x_y_fkey", primary_key: ["a", "b"], on_delete: nil, on_update: nil, deferrable: false, validate: true}]]
+"refs" check_constraints: []
+"refs" table_exists: true
+"refs" view_exists: false
+"refs" data_source_exists: true
+"refs" table_comment: nil
+"refs" table_options: {}
+"refs" index_exists: false
+"refs" column_exists: false
+"refs" schema_cache: [[["id", "integer", :integer, nil, false, "nextval('refs_id_seq'::regclass)", nil, nil, 4, nil, nil, nil, false, true, nil, false, false], ["plain_id", "bigint", :integer, nil, true, nil, nil, nil, 8, nil, nil, nil, false, nil, nil, false, false], ["o", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["x", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["y", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]], "id", [], true]
+"refs" model: [["id", "plain_id", "o", "x", "y"], "id", 0]
+"refs" unique_constraints: []
+"refs" exclusion_constraints: []
+"refs" pk_and_sequence_for: ["id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f820555f4b8 @schema="public", @identifier="refs_id_seq">]
+"refs" default_sequence_name: "public.refs_id_seq"
+"refs" serial_sequence: "public.refs_id_seq"
+"refs" inherited: []
+"refs" partition: nil
+"excl" columns: [["r", "int4range", :int4range, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["k", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]]
+"excl" primary_key: nil
+"excl" primary_keys: []
+"excl" indexes: [["excl", "ex", false, ["r", "k"], {}, {}, {}, "(k > 0)", nil, :gist, nil, false, nil, true]]
+"excl" foreign_keys: []
+"excl" check_constraints: []
+"excl" table_exists: true
+"excl" view_exists: false
+"excl" data_source_exists: true
+"excl" table_comment: nil
+"excl" table_options: {}
+"excl" index_exists: false
+"excl" column_exists: false
+"excl" schema_cache: [[["r", "int4range", :int4range, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["k", "integer", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false]], nil, ["ex"], true]
+"excl" model: [["r", "k"], nil, 0]
+"excl" unique_constraints: []
+"excl" exclusion_constraints: [["excl", "r WITH &&, k WITH =", {name: "ex", using: :gist, where: "k > 0", deferrable: false}]]
+"excl" pk_and_sequence_for: nil
+"excl" default_sequence_name: "excl_id_seq"
+"excl" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedColumn: ERROR:  column "id" of relation "excl" does not exist
+"excl" inherited: []
+"excl" partition: nil
+"v" columns: [["id", "bigint", :integer, nil, true, nil, nil, nil, 8, nil, nil, nil, false, nil, nil, false, false], ["name", "character varying(20)", :string, nil, true, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, false, false]]
+"v" primary_key: nil
+"v" primary_keys: []
+"v" indexes: []
+"v" foreign_keys: []
+"v" check_constraints: []
+"v" table_exists: false
+"v" view_exists: true
+"v" data_source_exists: true
+"v" table_comment: nil
+"v" table_options: {}
+"v" index_exists: false
+"v" column_exists: true
+"v" schema_cache: [[["id", "bigint", :integer, nil, true, nil, nil, nil, 8, nil, nil, nil, false, nil, nil, false, false], ["name", "character varying(20)", :string, nil, true, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, false, false]], nil, [], true]
+"v" model: [["id", "name"], nil, 0]
+"v" unique_constraints: []
+"v" exclusion_constraints: []
+"v" pk_and_sequence_for: nil
+"v" default_sequence_name: nil
+"v" serial_sequence: nil
+"v" inherited: []
+"v" partition: nil
+"mv" columns: [["id", "bigint", :integer, nil, true, nil, nil, nil, 8, nil, nil, nil, false, nil, nil, false, false], ["name", "character varying(20)", :string, nil, true, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, false, false]]
+"mv" primary_key: nil
+"mv" primary_keys: []
+"mv" indexes: [["mv", "mvi", false, ["name"], {}, {}, {}, nil, nil, :btree, nil, false, nil, true]]
+"mv" foreign_keys: []
+"mv" check_constraints: []
+"mv" table_exists: false
+"mv" view_exists: true
+"mv" data_source_exists: true
+"mv" table_comment: nil
+"mv" table_options: {}
+"mv" index_exists: true
+"mv" column_exists: true
+"mv" schema_cache: [[["id", "bigint", :integer, nil, true, nil, nil, nil, 8, nil, nil, nil, false, nil, nil, false, false], ["name", "character varying(20)", :string, nil, true, nil, nil, nil, 20, nil, nil, nil, false, nil, nil, false, false]], nil, ["mvi"], true]
+"mv" model: [["id", "name"], nil, 0]
+"mv" unique_constraints: []
+"mv" exclusion_constraints: []
+"mv" pk_and_sequence_for: nil
+"mv" default_sequence_name: nil
+"mv" serial_sequence: nil
+"mv" inherited: []
+"mv" partition: nil
+"PLAIN" columns: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "PLAIN" does not exist
+"PLAIN" primary_key: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "PLAIN" does not exist
+"PLAIN" primary_keys: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "PLAIN" does not exist
+"PLAIN" indexes: []
+"PLAIN" foreign_keys: []
+"PLAIN" check_constraints: []
+"PLAIN" table_exists: false
+"PLAIN" view_exists: false
+"PLAIN" data_source_exists: false
+"PLAIN" table_comment: nil
+"PLAIN" table_options: {}
+"PLAIN" index_exists: false
+"PLAIN" column_exists: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "PLAIN" does not exist
+"PLAIN" schema_cache: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "PLAIN" does not exist
+"PLAIN" model: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "PLAIN" does not exist
+"PLAIN" unique_constraints: []
+"PLAIN" exclusion_constraints: []
+"PLAIN" pk_and_sequence_for: nil
+"PLAIN" default_sequence_name: "public.plain_id_seq"
+"PLAIN" serial_sequence: "public.plain_id_seq"
+"PLAIN" inherited: []
+"PLAIN" partition: nil
+"missing" columns: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "missing" does not exist
+"missing" primary_key: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "missing" does not exist
+"missing" primary_keys: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "missing" does not exist
+"missing" indexes: []
+"missing" foreign_keys: []
+"missing" check_constraints: []
+"missing" table_exists: false
+"missing" view_exists: false
+"missing" data_source_exists: false
+"missing" table_comment: nil
+"missing" table_options: {}
+"missing" index_exists: false
+"missing" column_exists: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "missing" does not exist
+"missing" schema_cache: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "missing" does not exist
+"missing" model: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "missing" does not exist
+"missing" unique_constraints: []
+"missing" exclusion_constraints: []
+"missing" pk_and_sequence_for: nil
+"missing" default_sequence_name: "missing_id_seq"
+"missing" serial_sequence: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "missing" does not exist
+"missing" inherited: []
+"missing" partition: nil
+"postgres.public.plain" columns: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "postgres.public" does not exist
+"postgres.public.plain" primary_key: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "postgres.public" does not exist
+"postgres.public.plain" primary_keys: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "postgres.public" does not exist
+"postgres.public.plain" indexes: []
+"postgres.public.plain" foreign_keys: []
+"postgres.public.plain" check_constraints: []
+"postgres.public.plain" table_exists: false
+"postgres.public.plain" view_exists: false
+"postgres.public.plain" data_source_exists: false
+"postgres.public.plain" table_comment: nil
+"postgres.public.plain" table_options: {}
+"postgres.public.plain" index_exists: false
+"postgres.public.plain" column_exists: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "postgres.public" does not exist
+"postgres.public.plain" schema_cache: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "postgres.public" does not exist
+"postgres.public.plain" model: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "postgres.public" does not exist
+"postgres.public.plain" unique_constraints: []
+"postgres.public.plain" exclusion_constraints: []
+"postgres.public.plain" pk_and_sequence_for: nil
+"postgres.public.plain" default_sequence_name: "postgres.public.plain_id_seq"
+"postgres.public.plain" serial_sequence: ActiveRecord::StatementInvalid: PG::FeatureNotSupported: ERROR:  cross-database references are not implemented: "postgres.public.plain"
+"postgres.public.plain" inherited: []
+"postgres.public.plain" partition: nil
+"" columns: TypeError: no implicit conversion of nil into String
+"" primary_key: TypeError: no implicit conversion of nil into String
+"" primary_keys: TypeError: no implicit conversion of nil into String
+"" indexes: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"" foreign_keys: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"" check_constraints: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"" table_exists: nil
+"" view_exists: nil
+"" data_source_exists: nil
+"" table_comment: nil
+"" table_options: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"" index_exists: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"" column_exists: TypeError: no implicit conversion of nil into String
+"" schema_cache: TypeError: no implicit conversion of nil into String
+"" model: TypeError: no implicit conversion of nil into String
+"" unique_constraints: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"" exclusion_constraints: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"" pk_and_sequence_for: nil
+"" default_sequence_name: "_id_seq"
+"" serial_sequence: ActiveRecord::StatementInvalid: PG::InvalidName: ERROR:  invalid name syntax
+"" inherited: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"" partition: ActiveRecord::StatementInvalid: PG::SyntaxError: ERROR:  syntax error at or near "AND"
+"readers.public.plain" columns: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "readers.public" does not exist
+"readers.public.plain" primary_key: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "readers.public" does not exist
+"readers.public.plain" primary_keys: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "readers.public" does not exist
+"readers.public.plain" indexes: []
+"readers.public.plain" foreign_keys: []
+"readers.public.plain" check_constraints: []
+"readers.public.plain" table_exists: false
+"readers.public.plain" view_exists: false
+"readers.public.plain" data_source_exists: false
+"readers.public.plain" table_comment: nil
+"readers.public.plain" table_options: {}
+"readers.public.plain" index_exists: false
+"readers.public.plain" column_exists: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "readers.public" does not exist
+"readers.public.plain" schema_cache: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "readers.public" does not exist
+"readers.public.plain" model: ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "readers.public" does not exist
+"readers.public.plain" unique_constraints: []
+"readers.public.plain" exclusion_constraints: []
+"readers.public.plain" pk_and_sequence_for: nil
+"readers.public.plain" default_sequence_name: "public.plain_id_seq"
+"readers.public.plain" serial_sequence: "public.plain_id_seq"
+"readers.public.plain" inherited: []
+"readers.public.plain" partition: nil
+:plain columns: [["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, true, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, "cc", 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]]
+:plain primary_key: "id"
+:plain primary_keys: ["id"]
+:plain indexes: [[:plain, "i1", false, ["name", "n"], {}, {"n" => "DESC NULLS LAST"}, {}, "(n > 1)", nil, :btree, ["price"], false, "ic", true], [:plain, "i2", true, "lower((name)::text), ((n + 1))", {}, {}, {}, nil, nil, :btree, nil, false, nil, true], [:plain, "i3", false, ["j"], {}, {}, :jsonb_path_ops, nil, nil, :gin, nil, false, nil, true], [:plain, "i4", false, ["tags"], {}, {}, {}, nil, nil, :gin, nil, false, nil, true], [:plain, "i5", true, ["n"], {}, {}, {}, nil, nil, :btree, nil, true, nil, true], [:plain, "uq", true, ["name"], {}, {}, {}, nil, nil, :btree, nil, false, nil, true]]
+:plain foreign_keys: []
+:plain check_constraints: [[:plain, "name::text <> ''::text", {name: "nm", validate: true}], [:plain, "n > 0", {name: "plain_n_check", validate: true}]]
+:plain table_exists: true
+:plain view_exists: false
+:plain data_source_exists: true
+:plain table_comment: "tc"
+:plain table_options: {comment: "tc"}
+:plain index_exists: true
+:plain column_exists: true
+:plain schema_cache: [[["id", "bigint", :integer, nil, false, "nextval('plain_id_seq'::regclass)", nil, nil, 8, nil, nil, nil, false, true, nil, false, false], ["name", "character varying(20)", :string, "x", false, nil, nil, "cc", 20, nil, nil, nil, false, nil, nil, false, false], ["n", "integer", :integer, "3", true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["tags", "text", :text, "{a}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, true, false], ["m", "mood", :enum, "a", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true], ["d", "posint", :integer, nil, true, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["at", "timestamp(3) with time zone", :timestamptz, nil, true, "now()", nil, nil, nil, 3, nil, nil, false, nil, nil, false, false], ["j", "jsonb", :jsonb, "{\"a\": 1}", true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["price", "numeric(10,2)", :decimal, "-1.5", true, nil, nil, nil, nil, 10, 2, nil, false, nil, nil, false, false], ["gen", "integer", :integer, nil, true, "(n * 2)", nil, nil, 4, nil, nil, nil, true, nil, nil, false, false], ["u", "uuid", :uuid, nil, true, "gen_random_uuid()", nil, nil, nil, nil, nil, nil, false, nil, nil, false, false]], "id", ["i1", "i2", "i3", "i4", "i5", "uq"], true]
+:plain model: [["id", "name", "n", "tags", "m", "d", "at", "j", "price", "gen", "u"], "id", 0]
+:plain unique_constraints: [[:plain, ["name"], {name: "uq", nulls_not_distinct: false, deferrable: :immediate}]]
+:plain exclusion_constraints: []
+:plain pk_and_sequence_for: ["id", #<ActiveRecord::ConnectionAdapters::PostgreSQL::Name:0x00007f82044002a8 @schema="public", @identifier="plain_id_seq">]
+:plain default_sequence_name: "public.plain_id_seq"
+:plain serial_sequence: "public.plain_id_seq"
+:plain inherited: []
+:plain partition: nil
+tables: ["Mixed", "child", "excl", "ident", "nopk", "parts", "parts_1", "plain", "refs", "sp ace"]
+views: ["mv", "v"]
+data_sources: ["Mixed", "child", "excl", "ident", "mv", "nopk", "parts", "parts_1", "plain", "refs", "sp ace", "v"]
+schema_names: ["Odd.Name", "other", "public"]
+enum_types: [["mood", ["a", "b"]]]
+extensions: ["pg_catalog.plpgsql", "btree_gist"]
+current_schema: "public"
+materialized_views: none
+search path other: [["oid", "integer", :integer, nil, false, nil, nil, nil, 4, nil, nil, nil, false, nil, nil, false, false], ["only_other", "text", :text, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, false], ["m", "mood", :enum, nil, true, nil, nil, nil, nil, nil, nil, nil, false, nil, nil, false, true]] [["plain", "i1", false, ["only_other"], {}, {}, {}, nil, nil, :btree, nil, false, nil, true], ["plain", "i1", false, ["name", "n"], {}, {"n" => "DESC NULLS LAST"}, {}, "(n > 1)", nil, :btree, ["price"], false, "ic", true], ["plain", "i2", true, "lower((name)::text), ((n + 1))", {}, {}, {}, nil, nil, :btree, nil, false, nil, true], ["plain", "i3", false, ["j"], {}, {}, :jsonb_path_ops, nil, nil, :gin, nil, false, nil, true], ["plain", "i4", false, ["tags"], {}, {}, {}, nil, nil, :gin, nil, false, nil, true], ["plain", "i5", true, ["n"], {}, {}, {}, nil, nil, :btree, nil, true, nil, true], ["plain", "uq", true, ["name"], {}, {}, {}, nil, nil, :btree, nil, false, nil, true]] oid
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema.define(version: 0) do
+  create_schema "other"
+
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+  enable_extension "public.btree_gist"
+
+  # Custom types defined in this database.
+  # Note that some types may not work with other database engines. Be careful if changing database.
+  create_enum "other.mood", ["x"]
+
+  # Custom types defined in this database.
+  # Note that some types may not work with other database engines. Be careful if changing database.
+  create_enum "public.mood", ["a", "b"]
+
+  create_table "other.plain", primary_key: "oid", id: :integer, default: nil, force: :cascade do |t|
+    t.text "only_other"
+    t.enum "m", enum_type: "other.mood"
+    t.index ["only_other"], name: "i1"
+  end
+
+  create_table "public.Mixed", primary_key: "Id", id: :serial, force: :cascade do |t|
+    t.text "Camel"
+    t.integer "with space"
+    t.integer "dot.col"
+    t.index ["Camel"], name: "I 6", opclass: :text_pattern_ops
+  end
+
+  create_table "public.child", id: false, options: "INHERITS (plain)", force: :cascade do |t|
+    t.bigint "id", default: -> { "nextval('plain_id_seq'::regclass)" }, null: false
+    t.string "name", limit: 20, default: "x", null: false
+    t.integer "n", default: 3
+    t.text "tags", default: ["a"], array: true
+    t.enum "m", default: "a", enum_type: "public.mood"
+    t.integer "d"
+    t.timestamptz "at", precision: 3, default: -> { "now()" }
+    t.jsonb "j", default: {"a" => 1}
+    t.decimal "price", precision: 10, scale: 2, default: "-1.5"
+    t.virtual "gen", type: :integer, as: "(n * 2)", stored: true
+    t.uuid "u", default: -> { "gen_random_uuid()" }
+    t.check_constraint "n > 0", name: "plain_n_check"
+    t.check_constraint "name::text <> ''::text", name: "nm"
+  end
+
+  create_table "public.excl", id: false, force: :cascade do |t|
+    t.int4range "r"
+    t.integer "k"
+
+    t.exclusion_constraint "r WITH &&, k WITH =", where: "k > 0", using: :gist, name: "ex"
+  end
+
+  create_table "public.ident", id: :bigint, default: nil, force: :cascade do |t|
+  end
+
+  create_table "public.nopk", primary_key: "tmp_col", id: :text, force: :cascade do |t|
+  end
+
+  create_table "public.parts", primary_key: ["id", "d"], options: "PARTITION BY RANGE (d)", force: :cascade do |t|
+    t.integer "id", null: false
+    t.date "d", null: false
+  end
+
+  create_table "public.parts_1", primary_key: ["id", "d"], options: "INHERITS (parts)", force: :cascade do |t|
+    t.integer "id", null: false
+    t.date "d", null: false
+  end
+
+  create_table "public.plain", comment: "tc", force: :cascade do |t|
+    t.string "name", limit: 20, default: "x", null: false, comment: "cc"
+    t.integer "n", default: 3
+    t.text "tags", default: ["a"], array: true
+    t.enum "m", default: "a", enum_type: "public.mood"
+    t.integer "d"
+    t.timestamptz "at", precision: 3, default: -> { "now()" }
+    t.jsonb "j", default: {"a" => 1}
+    t.decimal "price", precision: 10, scale: 2, default: "-1.5"
+    t.virtual "gen", type: :integer, as: "(n * 2)", stored: true
+    t.uuid "u", default: -> { "gen_random_uuid()" }
+    t.index "lower((name)::text), ((n + 1))", name: "i2", unique: true
+    t.index ["j"], name: "i3", opclass: :jsonb_path_ops, using: :gin
+    t.index ["n"], name: "i5", unique: true, nulls_not_distinct: true
+    t.index ["name", "n"], name: "i1", order: { n: "DESC NULLS LAST" }, where: "(n > 1)", include: ["price"], comment: "ic"
+    t.index ["tags"], name: "i4", using: :gin
+    t.check_constraint "n > 0", name: "plain_n_check"
+    t.check_constraint "name::text <> ''::text", name: "nm"
+    t.unique_constraint ["name"], deferrable: :immediate, name: "uq"
+  end
+
+  create_table "public.refs", id: :serial, force: :cascade do |t|
+    t.bigint "plain_id"
+    t.integer "o"
+    t.integer "x"
+    t.integer "y"
+  end
+
+  create_table "public.sp ace", id: false, force: :cascade do |t|
+    t.serial "id", null: false
+  end
+
+  add_foreign_key "public.refs", "Odd.Name.Ta.ble", column: ["x", "y"], primary_key: ["a", "b"], name: "refs_x_y_fkey"
+  add_foreign_key "public.refs", "other.plain", column: "o", primary_key: "oid", name: "nv", validate: false
+  add_foreign_key "public.refs", "other.plain", column: "o", primary_key: "oid", name: "refs_o_fkey"
+  add_foreign_key "public.refs", "public.plain", name: "refs_plain_id_fkey", on_delete: :cascade, deferrable: :deferred
+end
