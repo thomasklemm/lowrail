@@ -1,0 +1,152 @@
+From f33dbc961ab7f0d74ec64c92eb7f8a060feda657 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Wed, 30 Dec 2026 20:26:30 +0000
+Subject: [PATCH] Validate the column size of encrypted attributes once
+
+An encrypted attribute whose column has a limit reported the same length
+error several times in a subclass, or after the schema was loaded again:
+
+```ruby
+class User < ActiveRecord::Base
+  encrypts :phone # string, limit: 255
+end
+
+class Admin < User
+end
+
+admin = Admin.new(phone: "1" * 300)
+admin.valid?
+admin.errors.full_messages
+# => ["Phone is too long (maximum is 255 characters)",
+#     "Phone is too long (maximum is 255 characters)"]
+```
+
+Since f0fe547e20 the length validation is added when a class loads its
+schema, so that `encrypts` doesn't need a database connection. But a
+subclass also inherits the validation of its parent, and every reload
+added one more. When the limit had changed, or the subclass had its own
+table, the old or inherited limit was still enforced too.
+
+Keep the validator that is already there if it has the current limit, and
+remove those with another one. The validator has its own class, so that it
+isn't confused with a length validation declared in the model. It is still
+listed by `validators_on` as a `:length` validator with a `:maximum`.
+---
+ activerecord/CHANGELOG.md                     | 23 ++++++++++++
+ .../encryption/encryptable_record.rb          | 17 +++++++--
+ .../encryption/encryptable_record_test.rb     | 36 +++++++++++++++++++
+ 3 files changed, 74 insertions(+), 2 deletions(-)
+
+diff --git a/activerecord/CHANGELOG.md b/activerecord/CHANGELOG.md
+index efdd48387dd..f9e04c6560e 100644
+--- a/activerecord/CHANGELOG.md
++++ b/activerecord/CHANGELOG.md
+@@ -1,3 +1,26 @@
++*   Validate the column size of an encrypted attribute only once.
++
++    The length validation was added again for each subclass, and each time the
++    schema was loaded again, so the same error was reported several times. The
++    limit of the parent's table, or from before the reload, also still applied.
++
++    ```ruby
++    class User < ActiveRecord::Base
++      encrypts :phone
++    end
++
++    class Admin < User
++    end
++
++    admin = Admin.new(phone: "1" * 300)
++    admin.valid?
++    admin.errors.full_messages
++    # Before: ["Phone is too long (maximum is 255 characters)", "Phone is too long (maximum is 255 characters)"]
++    # After:  ["Phone is too long (maximum is 255 characters)"]
++    ```
++
++    *Thomas Klemm*
++
+ *   Leave unreferenced joins out of `distinct.sum`, `distinct.average`, and
+     `count`, `maximum` and `minimum` with `group` on relations with `eager_load`,
+     if they only use columns of the model's own table.
+diff --git a/activerecord/lib/active_record/encryption/encryptable_record.rb b/activerecord/lib/active_record/encryption/encryptable_record.rb
+index 90662aee380..76ca81f4546 100644
+--- a/activerecord/lib/active_record/encryption/encryptable_record.rb
++++ b/activerecord/lib/active_record/encryption/encryptable_record.rb
+@@ -2,6 +2,10 @@
+ 
+ module ActiveRecord
+   module Encryption
++    class ColumnSizeValidator < Validations::LengthValidator # :nodoc:
++      def self.kind = :length
++    end
++
+     # This is the concern mixed in Active Record models to make them encryptable. It adds the `encrypts`
+     # attribute declaration, as well as the API to encrypt and decrypt records.
+     module EncryptableRecord
+@@ -204,8 +208,17 @@ def add_length_validation_for_encrypted_columns
+           end
+ 
+           def validate_column_size(attribute_name)
+-            if limit = columns_hash[attribute_name.to_s]&.limit
+-              validates_length_of attribute_name, maximum: limit
++            limit = columns_hash[attribute_name.to_s]&.limit
++            validators = _validate_callbacks.map(&:filter).grep(ColumnSizeValidator).select { |validator| validator.attributes == [attribute_name] }
++            current = validators.find { |validator| validator.options[:maximum] == limit }
++
++            validators.without(current).each { |validator| skip_callback(:validate, :before, validator, raise: false) }
++            _validators[attribute_name].reject! { |validator| validator.is_a?(ColumnSizeValidator) && validator != current }
++
++            if current
++              _validators[attribute_name] |= [current]
++            elsif limit
++              validates_with ColumnSizeValidator, attributes: [attribute_name], maximum: limit
+             end
+           end
+       end
+diff --git a/activerecord/test/cases/encryption/encryptable_record_test.rb b/activerecord/test/cases/encryption/encryptable_record_test.rb
+index 768179a5a5d..2018569bbda 100644
+--- a/activerecord/test/cases/encryption/encryptable_record_test.rb
++++ b/activerecord/test/cases/encryption/encryptable_record_test.rb
+@@ -497,6 +497,42 @@ def name
+     end
+   end
+ 
++  test "validate column sizes once in a subclass and when the schema is loaded again" do
++    parent = Class.new(ActiveRecord::Base) do
++      self.table_name = "encrypted_books"
++      def self.name = "Book"
++      encrypts :name
++    end
++    child = Class.new(parent)
++
++    2.times do
++      [child, parent].each do |book_class|
++        book = book_class.new(name: "a" * 1025)
++        assert_not_predicate book, :valid?
++        assert_equal [{ error: :too_long, count: 1024 }], book.errors.details[:name]
++        assert_equal [[:length, 1024]], book_class.validators_on(:name).map { |validator| [validator.kind, validator.options[:maximum]] }
++      end
++
++      parent.reset_column_information
++    end
++  end
++
++  test "validate column sizes with the limit of the subclass's own table" do
++    parent = Class.new(ActiveRecord::Base) do
++      self.table_name = "topics"
++      def self.name = "Topic"
++      encrypts :title
++    end
++    child = Class.new(parent) { self.table_name = "events" }
++
++    { child => 5, parent => 250 }.each do |topic_class, limit|
++      topic = topic_class.new(title: "a" * 251)
++      assert_not_predicate topic, :valid?
++      assert_equal [{ error: :too_long, count: limit }], topic.errors.details[:title]
++      assert_equal [limit], topic_class.validators_on(:title).map { |validator| validator.options[:maximum] }
++    end
++  end
++
+   test "track previous changes properly for encrypted attributes" do
+     ActiveRecord::Encryption.config.support_unencrypted_data = true
+ 
