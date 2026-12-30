@@ -1,8 +1,8 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
 The apps' suites found seven new Rails regressions, and reviews of our fixes found four more cases that no app hits. HMT1,
-SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change is
-fixing it himself in rails/rails 61168. OP9's fix is open as rails/rails 61221, and
+SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change
+fixed it himself in rails/rails 61168, merged on 2026-12-30. OP9's fix is open as rails/rails 61221, and
 CSR1's is held. HMT3 and RDO1 are recorded without a fix of ours.
 DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a
 deliberate change, a gem, or an app's use of private API.
@@ -80,7 +80,7 @@ rails/rails 58877 (open) fixes the strict-loading half.
 
 **AJK1 (a): splatting `job.arguments` passes the keyword arguments as a positional Hash.** 9b973bf12 (rails/rails 60468)
 keeps them in a Hash subclass without the `ruby2_keywords` flag. 18 rubygems.org tests, and Solid Queue 1.7.2's concurrency
-keys. The author of that change is fixing it in rails/rails 61168 (open), which sets the flag again while Ruby honors it; our
+keys. The author of that change fixed it in rails/rails 61168 (merged on 2026-12-30), which sets the flag again while Ruby honors it; our
 own fix is held. rubygems.org's caller also has an open pull request of ours (queue item RGW1).
 [Record](../../bench/upstream/ajk1/README.md), [repro](../../bench/upstream/app_suites/job_arguments_splat.rb).
 
