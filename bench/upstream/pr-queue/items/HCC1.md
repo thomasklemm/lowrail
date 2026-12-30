@@ -20,7 +20,8 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "774bc87b3bfbcdb29d4490718f610555711975a6", ran: ["all Active Record tests on sqlite3_mem, Ruby 4.1.0: 10989 runs, 0 failures", "all Active Record tests on PostgreSQL 17: 12730 runs, 0 failures", "nine association, counter cache and where files on trilogy with MariaDB, merged with the other fix: 1,210 runs, 0 failures", "bundle exec rubocop on the changed files"], skipped: ["MySQL", "the other Ruby versions of the CI matrix"]}
-state: held
+state: ready
+pr: 61222
 note: "2026-12-30 (coordinator): reproduced on 8-1-stable, main and the fix with a separate script. Held for Thomas to approve opening. 2026-12-30: found by checking recent merges against 8-1-stable, not by an app. Two earlier heads were rejected in review: 727cef7935 skipped every new owner and could corrupt the count of an existing row, 810f6a7155 skipped every zero and could save a stale count for a polymorphic counter."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #60877","open PRs naming update_counter that change activerecord/lib/active_record/associations/has_many_association.rb"], hits: []}
 passes:
@@ -30,6 +31,7 @@ passes:
   - {reviewer: astra, orb: TU-035Ne0YQPIDgc5rsHhAekd, head: "810f6a7155ae0f71201047f6e771d23d5c9b179f", date: 2026-12-30, verdict: changes, open: "a stale polymorphic count could be saved with partial_inserts = false, and saved owners changed; reproduced, head dropped"}
   - {reviewer: astra, orb: TU-035Ne0YQPIDgc5rsHhAekd, head: "774bc87b3bfbcdb29d4490718f610555711975a6", date: 2026-12-30, verdict: approve, open: "no findings on code, tests or text; two wording corrections in the evidence README, applied; SQLite only, no full suite by the reviewer"}
   - {reviewer: neon, orb: TU-035Ne0agmIxvG5ra7Ciaoa, head: "774bc87b3bfbcdb29d4490718f610555711975a6", date: 2026-12-30, verdict: approve, open: "no findings; SQLite only, 2470 association, counter-cache and autosave tests, no full suite by the reviewer"}
+  - {reviewer: thomas, head: "774bc87b3bfbcdb29d4490718f610555711975a6", date: 2026-12-30, verdict: approve, open: "saw the cause, the commit link and the recommendation; asked to open it"}
 ---
 
 # Skip a zero counter update on a new owner with an empty counter
