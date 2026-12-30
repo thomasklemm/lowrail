@@ -57,8 +57,8 @@ seed. Reviewed fix on the fork. [Record](../../bench/upstream/sar1/README.md),
 **HMT2 (a): cleared keys and preset ids.** Also 66a63fcd9; found by review, no app hits it. A new owner's `has_many :through`
 raises `NoMethodError` when a built join record's polymorphic type was cleared, returns the old rows when a `belongs_to` on
 the way was cleared, and queries through a new record that already has an id.
-Fix on the fork, on top of HMT1's. Repros: [stale_keys.rb](../../bench/upstream/hmt1/stale_keys.rb),
-[stale_keys_nested.rb](../../bench/upstream/hmt1/stale_keys_nested.rb).
+Reviewed fix on the fork, on top of HMT1's. Repros: [stale_keys.rb](../../bench/upstream/hmt1/stale_keys.rb),
+[stale_keys_nested.rb](../../bench/upstream/hmt1/stale_keys_nested.rb); [record](../../bench/upstream/hmt1/README.md).
 
 **AJK1 (a): splatting `job.arguments` passes the keyword arguments as a positional Hash.** 9b973bf12 (rails/rails 60468)
 keeps them in a Hash subclass without the `ruby2_keywords` flag. 18 rubygems.org tests, and Solid Queue 1.7.2's concurrency

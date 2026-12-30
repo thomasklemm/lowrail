@@ -69,7 +69,7 @@ them as on main ([runs](runs)):
 ([runs](runs)). It calls the reader of a stale association first, which reloads it, and reads the associations of a new
 record from memory even when it has a key, unless they use a custom `primary_key:` or go through another association.
 [stale_keys_nested.rb](stale_keys_nested.rb) covers the nested case: a nested association that has only a foreign key is
-still queried, as on main. Astra approved this head; Neon's review is pending.
+still queried, as on main. Astra and Neon approved this head, on SQLite.
 
 Rails tests on 54ed8a29f: all of Active Record on SQLite, 11,211 runs, with the same 4 errors; all of Active Record on
 PostgreSQL, 12,697 runs, 0 failures; association, autosave, nested-attributes, calculation and strict-loading tests on
@@ -92,6 +92,10 @@ each on the first read, as on main.
 New with 54ed8a29f: when the join record is strict-loading and its key changed, reading the outer association raises
 `StrictLoadingViolationError`, also in a `before_save`. Main queries, and 8.1 returns nothing. Reading the `belongs_to` itself
 raises on all of them ([strict_changed_key.rb](strict_changed_key.rb)).
+
+Not covered ([key_variants.rb](key_variants.rb)): when a model's `query_constraints` leave out its primary key, rows already
+stored under that key stay hidden until a reload, as on 8.1; main returns them. An explicit `primary_key: :id` reads as on main,
+so a preset id still has the problem there.
 
 rails/rails 58877 (open) overlaps. It fixes the cleared `belongs_to` and the strict-loading half of the preset id, and
 conflicts with main. rails/rails 60277 (open) makes the association's own reader follow a changed key, which is the `person_ids`
