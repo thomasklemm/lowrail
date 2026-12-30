@@ -18,8 +18,8 @@ impact: "Mutex, Queue, SizedQueue, ConditionVariable and YAML get a declaration 
 evidence: [bench/upstream/rubydex_census/rdx14]
 rank: 2
 risky: false
-state: reviewed
-pr:
+state: ready
+pr: 1135
 note: "Found by the CRuby oracle. Thomas, 2026-12-29 22:51 UTC: open right after approval, without waiting for a maintainer. On 2026-12-30 he approved opening it with the precedence limits below. Two versions. The large one (branch rbs-class-aliases, 8357966666, 273 changed lines) let every Ruby definition win over an RBS alias, with about 85 lines in graph.rs; Neon found wrong results for unrelated classes, so it was dropped. The slim one (rbs-class-aliases-slim) leaves graph.rs alone and only sorts RBS aliases after Ruby definitions of the same depth. Limit: with a chained or qualified Ruby definition of the same name, or after edits, results can be wrong where main is right because main ignores RBS aliases; the PR body says so. The census has no such definition and 101,632 gem files have four, all for YAML (names.rb). Text conflict with #1091 (both take the same definition flag bit)."
 contributing: "CONTRIBUTING: tests, clippy, rustfmt and rubocop; no CHANGELOG or sign-off asked. No PR template. CLA check on the PR"
 ci: {head: "0a4f07ad6b", ran: ["bundle exec rake lint", "bundle exec rake compile", "bundle exec rdx lint", "bundle exec rake cargo_test", "bundle exec rake test"], skipped: ["macOS and Windows: no such machine", "Ruby 3.3 and 3.4: ran on 4.0.9 only", "license check: not run"]}

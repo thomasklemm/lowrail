@@ -96,11 +96,11 @@ Then: the oracle on booted census apps, and random edit sequences comparing an i
 ## Order
 
 Thomas, 2026-12-29: we can keep opening PRs and have more open at once, so there is no wait for a maintainer response
-and no cap (DECISIONS). Each PR still needs an approving review, Neon's review and his OK. Eight are open, none with a
+and no cap (DECISIONS). Each PR still needs an approving review, Neon's review and his OK. Nine are open, none with a
 maintainer response. Next:
 
-1. RDX14, RBS aliases. Astra and Neon approve the slim version; Thomas decides whether its precedence limits are
-   acceptable ([cases](../../bench/upstream/rubydex_census/rdx14/README.md#what-the-slim-version-gets-wrong)).
+1. RDX14, RBS aliases, is open as #1135 since 2026-12-30, with its precedence limits in the body
+   ([cases](../../bench/upstream/rubydex_census/rdx14/README.md#what-the-slim-version-gets-wrong)).
 2. RDX15, doubled diagnostics, stacked on RDX13. Astra and Neon approve; Thomas decides when to open it. Cosmetic.
 3. The included-constant issue, approved by thermos-sol and Astra. No RDX12 PR: a fix on main conflicts with
    #1101/#1102 ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)).
