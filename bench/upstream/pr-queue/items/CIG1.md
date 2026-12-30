@@ -22,10 +22,11 @@ contributing: "Rails: one change per PR; a message that explains what and why; n
 ci: {head: "2aae6a48c1b9ac977e52ae000ca061cbbb9e2743", ran: ["the file on Ruby 4.1.0: 42 runs, no failures", "rubocop on the changed file"], skipped: ["the other Ruby versions of the CI matrix"]}
 state: held
 pr:
-note: "2026-12-30: found by the second flaky-test survey. Eight processes running the parallel group tests at once: 59 of 60 runs fail before, 0 of 60 after. With both cleanups removed, or the steps run in sequence, the new tests fail. Held for Thomas to approve opening."
+note: "2026-12-30: found by the second flaky-test survey. Eight processes running the parallel group tests at once: 59 of 60 runs fail before, 0 of 60 after. With both cleanups removed, or the steps run in sequence, the new tests fail. The progress thread sleeps in steps of 0.1 s, so an idle run takes 0.30 s of the old 0.35 s limit and 0.60 s of the new 1 s limit (8 runs each): the room for a slow machine grows from 0.05 to 0.4 s, and CI missed the old limit by 0.003 s at most. Both reviewers first asked for steps that wait for each other; kept the time limit because that needs more code than two rare failures justify. Held for Thomas to approve opening."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #56774"], hits: ["references #56774: rails/rails#58463 (PR, open, carldaws): Only generate the CI checks group when it has steps"]}
 passes:
-  - {reviewer: astra, orb: TU-035NdARfzdRcAdnxJz749Y, head: "2aae6a48c1b9ac977e52ae000ca061cbbb9e2743", date: 2026-12-30, verdict: approve, open: "first asked for a rendezvous instead of a time limit and for no Dir.tmpdir stub; accepted both after our reasons, since CI missed the limit by 0.15 s and the new margin is 0.5 s, and tests run in forked processes"}
+  - {reviewer: astra, orb: TU-035NdARfzdRcAdnxJz749Y, head: "2aae6a48c1b9ac977e52ae000ca061cbbb9e2743", date: 2026-12-30, verdict: approve, open: "first asked for a rendezvous instead of a time limit and for no Dir.tmpdir stub; accepted both after our reasons, partly on a wrong margin we gave (see note), and since tests run in forked processes"}
+  - {reviewer: neon, orb: TU-035NdAW1okATdJSOJI3mOp, head: "2aae6a48c1b9ac977e52ae000ca061cbbb9e2743", date: 2026-12-30, verdict: changes, open: "wants the two steps to wait for each other instead of a time limit; not taken, see note. The Dir.tmpdir stub is unsafe only when tests run in threads, which Rails does where fork is missing"}
 ---
 
 # Fix flaky parallel group tests in `ContinuousIntegrationTest`

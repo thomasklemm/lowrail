@@ -26,6 +26,7 @@ note: "2026-12-30: found by the second flaky-test survey. A 0.15 s stall in the 
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #60315"], hits: []}
 passes:
   - {reviewer: astra, orb: TU-035NdARfzdRcAdnxJz749Y, head: "ef9289c73562153c23f3d993318f8ddfb7d32717", date: 2026-12-30, verdict: approve, open: "reproduced the CI error with a 0.15 s stall; nothing to change"}
+  - {reviewer: neon, orb: TU-035NdAW1okATdJSOJI3mOp, head: "ef9289c73562153c23f3d993318f8ddfb7d32717", date: 2026-12-30, verdict: approve, open: "nothing to change; suggests an extra assertion that the budget expired, not taken"}
 ---
 
 # Fix flaky retry deadline test in `QueryIntentTest`

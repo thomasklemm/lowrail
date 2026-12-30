@@ -26,6 +26,7 @@ note: "2026-12-30: found by the second flaky-test survey. Replaces fbef978b64, w
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #36741"], hits: []}
 passes:
   - {reviewer: astra, orb: TU-035NdARfzdRcAdnxJz749Y, head: "23397f2ad56afdc609d5a2b2280171bcc6138935", date: 2026-12-30, verdict: approve, open: "reviewed as e2101a241f, same tree; a regression probe fails each of the eight tests; the message now quotes a failed Chrome download instead of a ChromeDriver one"}
+  - {reviewer: neon, orb: TU-035NdAW1okATdJSOJI3mOp, head: "23397f2ad56afdc609d5a2b2280171bcc6138935", date: 2026-12-30, verdict: approve, open: "reviewed as e2101a241f, same tree; all eight fail offline before and pass after; library mutations fail each of the eight"}
 ---
 
 # Don't download Chrome in Railties tests
