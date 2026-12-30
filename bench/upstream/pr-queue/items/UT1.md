@@ -19,9 +19,10 @@ rank:
 risky: false
 state: held
 pr:
-note: "2026-12-30: built and held, local only, nothing pushed. The second pass itself is deliberate (47767) and stays. 1,920-case differential identical in the interpreter, YJIT and ZJIT; SQLite suite 11,550 runs, 0 failures, 5 errors from this machine (no sqlite3 command, no pg gem). Missing before any proposal: independent review, PostgreSQL and MySQL suites. Accepted difference: an override of private should_record_timestamps? is called less often."
+note: "2026-12-30: rejected in review, do not propose. The first scan is observable: with a caller-supplied updated_at and a callback that switches the time zone, main stores 12:00 UTC and the change 16:00 UTC (bench/upstream/ut1/first_scan.rb, reproduced by the coordinator). The second scan alone cannot be dropped exactly either: comparing can raise or report errors. On main fc6a30bd24 the SQLite suite and the PostgreSQL 15 suite had 0 failures and 4 errors each. 2026-12-30: built and held, local only, nothing pushed. The second pass itself is deliberate (47767) and stays. 1,920-case differential identical in the interpreter, YJIT and ZJIT; SQLite suite 11,550 runs, 0 failures, 5 errors from this machine (no sqlite3 command, no pg gem). Missing before any proposal: independent review, PostgreSQL and MySQL suites. Accepted difference: an override of private should_record_timestamps? is called less often."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #47767","no branch diff (gh api repos/rails/rails/compare/main...thomasklemm:thomasklemm/update-timestamp)","open PRs naming _update_record, create_or_update, record_update_timestamps that change activerecord/lib/active_record/callbacks.rb, activerecord/lib/active_record/timestamp.rb"], hits: []}
-passes: []
+passes:
+  - {reviewer: astra, orb: TU-035Nju6A58FESb1BCrLlDD, head: "6f105615ada828c2e7a61369c077623db134ee7b", date: 2026-12-30, verdict: changes, open: "stores another datetime when a callback switches the time zone; reproduced. Two timestamp columns with an overridden should_record_timestamps? save other columns"}
 ---
 
 # Skip the second scan for changes in update timestamps

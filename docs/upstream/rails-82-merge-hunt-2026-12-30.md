@@ -10,7 +10,7 @@ shouldn't, without an error. Two have small fixes, both open upstream. The third
 | Array enums | rails/rails 54605, 2026-12-21 | With `load_defaults 8.2`, `Model.roles` in a class body loads the schema, so eager loading fails without a database | Posted as rails/rails 61208 |
 
 A [second pass](#second-pass-connections-schema-and-writes) over connections, schema and writes found two older ones on PostgreSQL: **GRO1** and **TGC1**.
-Their fixes are held for Thomas.
+Their fixes are open as rails/rails 61228 and 61229.
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 

@@ -27,8 +27,8 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**299 PRs in 48 repositories: 180 merged, 64 closed unmerged, 55 open (no drafts).** rails/rails: 112 merged, 30 closed,
-6 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 15:24 UTC, issues at 10:51 UTC, with the search and exclusions of
+**301 PRs in 48 repositories: 180 merged, 64 closed unmerged, 57 open (no drafts).** rails/rails: 112 merged, 30 closed,
+8 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 15:59 UTC, issues at 10:51 UTC, with the search and exclusions of
 [Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 113, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
@@ -1469,6 +1469,8 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61222](https://github.com/rails/rails/pull/61222) (HCC1), skip a zero counter update on a new owner with an empty counter ([item](../../bench/upstream/pr-queue/items/HCC1.md)). **Ready**, opened 2026-12-30 14:35 UTC, head `774bc87b3b`; CI success.
   - [#61225](https://github.com/rails/rails/pull/61225) (CSR1), verify CSRF tokens outside controllers again ([item](../../bench/upstream/pr-queue/items/CSR1.md)). **Ready**, opened 2026-12-30, head `ac0f714995`.
   - [#61226](https://github.com/rails/rails/pull/61226) (TSD1), keep join-table `IN` conditions when deleting through `has_many :through` ([item](../../bench/upstream/pr-queue/items/TSD1.md)). **Ready**, opened 2026-12-30, head `35b06f1169`. Thomas accepted Astra's open finding as a known limit.
+  - [#61228](https://github.com/rails/rails/pull/61228) (GRO1), fix updating a record with a readonly generated column ([item](../../bench/upstream/pr-queue/items/GRO1.md)). **Ready**, opened 2026-12-30, head `cb57b0504f`.
+  - [#61229](https://github.com/rails/rails/pull/61229) (TGC1), don't reload generated columns on `touch` ([item](../../bench/upstream/pr-queue/items/TGC1.md)). **Ready**, opened 2026-12-30, head `d0e8ec596c`.
 
 ### Importmap — rails/importmap-rails
 
