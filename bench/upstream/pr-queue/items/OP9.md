@@ -19,7 +19,7 @@ impact: "Unreleased 8.2 regression since 2026-11-11: define_attribute_method in 
 rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
-ci: {head: "7098b890b4d3303873b44c9411de45a20a0b9080", ran: ["all Active Record tests on sqlite3_mem, Ruby 4.1.0: only the 4 tests that need the sqlite3 program fail, as on main", "all Active Record tests on postgresql, Ruby 4.1.0: no failures", "attribute methods, attributes, dirty, enum, store and inheritance tests on sqlite3_mem, Ruby 4.1.0, also merged with rails/rails 61198: no failures", "bundle exec rubocop on the changed files"], skipped: ["MySQL and MariaDB", "the other Ruby versions of the CI matrix"]}
+ci: {head: "7098b890b4d3303873b44c9411de45a20a0b9080", ran: ["attribute, dirty, enum, store, inheritance and readonly tests on trilogy with MariaDB, run by the coordinator on d9cb6f1baa, the same tree: 627 runs, 0 failures, 4 skips", "all Active Record tests on sqlite3_mem, Ruby 4.1.0: only the 4 tests that need the sqlite3 program fail, as on main", "all Active Record tests on postgresql, Ruby 4.1.0: no failures", "attribute methods, attributes, dirty, enum, store and inheritance tests on sqlite3_mem, Ruby 4.1.0, also merged with rails/rails 61198: no failures", "bundle exec rubocop on the changed files"], skipped: ["MySQL itself and mysql2", "the other Ruby versions of the CI matrix"]}
 state: held
 pr:
 note: "2026-12-30: built at the coordinator's request; Thomas decides whether to open it. Requiring the slot was deliberate (d74214f745's message names define_attribute_method before the schema is loaded), so don't call it an oversight. Differs from main on an existing table with an explicit or nil primary key: an unknown name is accepted until the schema loads, as on 8.1. rails/rails 61198 (open, kamipo) changes the same file and merges cleanly."
@@ -55,3 +55,9 @@ Defining a reader for a name that isn't an attribute still raises `ArgumentError
 What breaks: an app that defines attribute methods inside a model can't start before its database tables exist. OpenProject can't even create its database.
 
 What changes: Rails defines these methods without looking at the database, as 8.1 does. Models that don't do this keep the new, faster methods.
+
+It isn't exact in three cases:
+
+* A misspelled attribute name is accepted if Rails hasn't read the table yet, and is never checked again. 8.1 accepts it too; main raises an error.
+* If a model names its primary key itself and its column information is reset, methods defined one at a time use the slower form. The values are the same.
+* If an abstract class defines a method early and gets another attribute after a model based on it was used, an override that calls `super` fails. 8.1 works there; main already fails when the class is defined.

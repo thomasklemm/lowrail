@@ -95,10 +95,10 @@ fork, defines the methods by name while the schema isn't loaded; the same change
 the schema loads, an unknown name is then accepted in some cases, as on 8.1. [Record](../../bench/upstream/op9/README.md),
 [repro](../../bench/upstream/app_suites/define_attribute_method_without_table.rb).
 
-**RDO1 (a, no fix built): `attr_readonly` after `define_attribute_method` no longer raises on assignment.** 0f6c0a05e2
+**RDO1 (a, recorded only): `attr_readonly` after `define_attribute_method` no longer raises on assignment.** 0f6c0a05e2
 (rails/rails 59191) builds the check into the generated writer, and a writer defined before `attr_readonly` stays without it. The
 assignment is accepted and dropped on save, where 8.1 raises `ReadonlyAttributeError`. The other order raises, and so does
-`record[:title] =`. The review confirmed it as a regression: 59191 accepts only that a later change of the setting has no effect. Found by OP9's review; no app in the round
+`record[:title] =`. Astra confirmed it as a regression: 59191 accepts only that a later change of the setting has no effect. Found by OP9's review; no app in the round
 hits it. [Repro](../../bench/upstream/op9/readonly.rb).
 
 **LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc

@@ -36,7 +36,7 @@ A name accepted early is not checked later, not even if it is defined again once
   abstract class raises `NoMethodError`. 8.1 keeps them; main raises when the class is defined.
 * If another thread changes the model's table while its methods are defined, the schema is loaded again, as on main.
 
-**A separate regression, RDO1, not fixed:** if a class calls `define_attribute_method :title` and then `attr_readonly :title`,
+**A separate regression, RDO1, recorded without a fix (decided 2026-12-30), confirmed by Astra:** if a class calls `define_attribute_method :title` and then `attr_readonly :title`,
 assigning `title` on a saved record no longer raises `ReadonlyAttributeError`; the new value is dropped on save. 8.1 raises. It comes
 from 0f6c0a05e2 (rails/rails 59191), whose parent 1d11045254 raises, and happens on main without this fix. Repro:
 [readonly.rb](readonly.rb). On main it needs an existing table; with the fix it also happens where main raised earlier.
@@ -59,7 +59,8 @@ gets its 21 methods by name on both.
 | attribute methods (aliases included), attributes, dirty, enum, store, inheritance | 613 runs, 0 failures | 615, 0 | 617, 0 |
 
 All Active Record tests on the fix: SQLite 11,245 runs, 0 failures and the 4 errors of tests that need the `sqlite3` program;
-PostgreSQL 12,733 runs, 0 failures. MySQL and MariaDB were not run.
+PostgreSQL 12,733 runs, 0 failures. The coordinator ran the attribute, dirty, enum, store, inheritance and readonly tests on Trilogy
+with MariaDB on d9cb6f1baa, the same tree: 627 runs, 0 failures, 4 skips. MySQL itself was not run.
 
 Undoing the reader, the writer or the proxy part fails both new tests; dropping the `ArgumentError` fails the existing one.
 
