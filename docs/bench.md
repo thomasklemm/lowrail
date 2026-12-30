@@ -2020,7 +2020,9 @@ ZJIT, master and 4.0.10 for YJIT).
 The census (`script/census`, `script/cpu-census`) runs every app at `:fatal` with the Active Record logger off, so
 its instruction and allocation shares leave out what production logging at `:info` costs: 4.7% of a request on
 average on 26 census workloads, 25–28% of a minimal JSON request
-([rails-request-floor-2026-11-30](upstream/rails-request-floor-2026-11-30.md)). The default stays `:fatal`.
+([rails-request-floor-2026-11-30](upstream/rails-request-floor-2026-11-30.md)). In nine apps measured since, the median
+request pays 0.2–2.0% in the interpreter ([record](upstream/uncovered-areas-2026-12-30.md#logging-costs-larger-apps-less-than-the-earlier-47)).
+The default stays `:fatal`.
 `CENSUS_LOGGING=generated` keeps the app's own production log level and Active Record logger and sends STDOUT to
 `/dev/null` with `sync` on, as under Puma; use it, with its own A/A labels, when a question is about what logging
 costs or a candidate sits on the logging path.

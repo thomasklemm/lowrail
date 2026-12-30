@@ -1,0 +1,40 @@
+From 9da0b4349ebe74029b3bdcd21359363889a09be2 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Wed, 30 Dec 2026 11:34:23 +0000
+Subject: [PATCH] Skip the second scan for changes in update timestamps
+
+An update calls record_update_timestamps before the before_update
+callbacks and again after them. Each call first asked whether the record
+has changes, which compares the attributes already read with their
+original values until it finds a changed one. For JSON, serialized and
+encrypted attributes, and for Action Text content, that means
+deserializing the original again.
+
+Skip timestamp columns that are already changing first. The second call
+then only looks for changes when a callback restored the timestamp or
+when the first call found none.
+---
+ activerecord/lib/active_record/timestamp.rb | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/activerecord/lib/active_record/timestamp.rb b/activerecord/lib/active_record/timestamp.rb
+index 529e4093de..7190030129 100644
+--- a/activerecord/lib/active_record/timestamp.rb
++++ b/activerecord/lib/active_record/timestamp.rb
+@@ -138,11 +138,12 @@ def create_or_update(touch: true, **)
+     end
+ 
+     def record_update_timestamps
+-      if @_touch_record && should_record_timestamps?
++      if @_touch_record
+         current_time = nil
+ 
+         timestamp_attributes_for_update_in_model.each do |column|
+           next if will_save_change_to_attribute?(column)
++          break unless should_record_timestamps?
+           current_time ||= current_time_from_proper_timezone
+           _write_attribute(column, current_time)
+         end
+-- 
+2.55.0
+

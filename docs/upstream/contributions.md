@@ -1662,6 +1662,11 @@ None.
   share mutable state, and skipping empty clause subtraction loses a copy or a caller's method. The largest
   adapter site materializes query results. Keep the expanded workloads from census 16 onward.
 
+- **[Encryption, conditional GET and logging](uncovered-areas-2026-12-30.md), 2026-12-30.** One item built:
+  [UT1](../../bench/upstream/pr-queue/items/UT1.md), held and local, skips the second scan for changes when an update sets
+  its timestamps (Sure's bank import −4 to −6% instructions under the JITs, Campfire's and Fizzy's edits −1 to −2%). Not
+  built: `fresh_when(relation)` asking for `MAX(updated_at)` twice (one Fizzy action), a cipher built per `iv_length` read
+  (0.6 µs), encryption's own cost (spread over many lines) and log lines (known fixes have open PRs).
 - **[Census 16](rails-main-census-2026-12-29.md), 2026-12-29.** Rails main got 0.57% cheaper in the median of 123
   operations; four rose by more than 1%. Lobsters' `story.json` rose with #61076; many small
   association fixes explain the rise on a Casa page and part of two others. [TIS1](../../bench/upstream/pr-queue/items/TIS1.md), held and
