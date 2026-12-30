@@ -20,7 +20,7 @@ rank: 3
 risky: false
 state: in-review
 pr:
-note: "Found by Neon on #1134; one-level paths report twice on main already. Two match arms per backend, using has_dynamic_root from RDX13, replace the scattered guards an earlier RDX7 version (6289fdbfe4) had. After the correctness fixes (coordinator, 2026-12-29). No OK from Thomas yet. The branch is not pushed."
+note: "Found by Neon on #1134; one-level paths report twice on main already. Two match arms per backend, using has_dynamic_root from RDX13, replace the scattered guards an earlier RDX7 version (6289fdbfe4) had. After the correctness fixes (coordinator, 2026-12-29). Thomas, 2026-12-30: open it once #1134 (RDX13) is merged, not before. Then rebase onto main, rerun the CI commands and get the reviews onto the new head. The branch is not pushed."
 contributing: "CONTRIBUTING: tests, clippy, rustfmt and rubocop; no CHANGELOG or sign-off asked. No PR template. CLA check on the PR"
 ci: {head: "a009932a69", ran: ["bundle exec rake lint", "bundle exec rake compile", "bundle exec rdx lint", "bundle exec rake cargo_test", "bundle exec rake test"], skipped: ["macOS and Windows: no such machine", "Ruby 3.3 and 3.4: ran on 4.0.9 only", "license check: not run"]}
 ownership:
