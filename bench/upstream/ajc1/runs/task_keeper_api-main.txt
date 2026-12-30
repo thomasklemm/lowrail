@@ -1,0 +1,9 @@
+38 examples, 8 failures
+rspec ./spec/requests/api/v1/demandas_spec.rb:142 # Api::V1::Demandas DELETE /api/v1/demandas/:id permite que um líder exclua a demanda
+rspec ./spec/requests/api/v1/demandas_spec.rb:153 # Api::V1::Demandas DELETE /api/v1/demandas/:id responde 422 com os erros quando a exclusão é bloqueada
+rspec ./spec/requests/api/v1/demandas_spec.rb:168 # Api::V1::Demandas DELETE /api/v1/demandas/:id devolve uma mensagem genérica quando a exclusão falha sem popular errors
+rspec ./spec/requests/api/v1/demandas_spec.rb:134 # Api::V1::Demandas DELETE /api/v1/demandas/:id bloqueia um executor com 403
+rspec ./spec/requests/api/v1/users_spec.rb:112 # Api::V1::Users DELETE /api/v1/users/:id impede que o líder exclua o próprio usuário
+rspec ./spec/requests/api/v1/users_spec.rb:104 # Api::V1::Users DELETE /api/v1/users/:id permite que um líder exclua outro usuário
+rspec ./spec/requests/api/v1/users_spec.rb:121 # Api::V1::Users DELETE /api/v1/users/:id impede excluir um usuário que já tem demandas cadastradas
+rspec ./spec/requests/api/v1/users_spec.rb:96 # Api::V1::Users DELETE /api/v1/users/:id bloqueia um executor com 403 e não exclui o usuário

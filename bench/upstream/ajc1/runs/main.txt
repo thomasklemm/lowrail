@@ -1,0 +1,20 @@
+get no params: {"m":"GET","media":null,"ct":null,"fmt":"application/json","qp":{},"rp":{},"wrapped":false,"ovr":null}
+get params {}: {"m":"GET","media":null,"ct":null,"fmt":"application/json","qp":{},"rp":{},"wrapped":false,"ovr":null}
+get params {a: 1}: {"m":"GET","media":null,"ct":null,"fmt":"application/json","qp":{"a":"1","b":null,"c":[""],"d":"true"},"rp":{},"wrapped":false,"ovr":null}
+get header ct: {"m":"GET","media":"application/json","ct":"application/json","fmt":"text/html","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
+post no params: {"m":"POST","media":"application/x-www-form-urlencoded","ct":"application/x-www-form-urlencoded","fmt":"application/json","qp":{},"rp":{},"wrapped":false,"ovr":null}
+post params {}: {"m":"POST","media":"application/json","ct":"application/json","fmt":"application/json","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
+post params {a: 1}: {"m":"POST","media":"application/json","ct":"application/json","fmt":"application/json","qp":{},"rp":{"a":1,"b":null,"c":[],"d":true,"user":{"a":1,"b":null,"c":[],"d":true}},"wrapped":true,"ovr":null}
+post header ct: {"m":"POST","media":"application/json","ct":"application/json","fmt":"text/html","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
+put no params: {"m":"PUT","media":"application/x-www-form-urlencoded","ct":"application/x-www-form-urlencoded","fmt":"application/json","qp":{},"rp":{},"wrapped":false,"ovr":null}
+put params {}: {"m":"PUT","media":"application/json","ct":"application/json","fmt":"application/json","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
+put params {a: 1}: {"m":"PUT","media":"application/json","ct":"application/json","fmt":"application/json","qp":{},"rp":{"a":1,"b":null,"c":[],"d":true,"user":{"a":1,"b":null,"c":[],"d":true}},"wrapped":true,"ovr":null}
+put header ct: {"m":"PUT","media":"application/json","ct":"application/json","fmt":"text/html","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
+patch no params: {"m":"PATCH","media":"application/x-www-form-urlencoded","ct":"application/x-www-form-urlencoded","fmt":"application/json","qp":{},"rp":{},"wrapped":false,"ovr":null}
+patch params {}: {"m":"PATCH","media":"application/json","ct":"application/json","fmt":"application/json","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
+patch params {a: 1}: {"m":"PATCH","media":"application/json","ct":"application/json","fmt":"application/json","qp":{},"rp":{"a":1,"b":null,"c":[],"d":true,"user":{"a":1,"b":null,"c":[],"d":true}},"wrapped":true,"ovr":null}
+patch header ct: {"m":"PATCH","media":"application/json","ct":"application/json","fmt":"text/html","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
+delete no params: {"m":"DELETE","media":"application/x-www-form-urlencoded","ct":"application/x-www-form-urlencoded","fmt":"application/json","qp":{},"rp":{},"wrapped":false,"ovr":null}
+delete params {}: {"m":"DELETE","media":"application/json","ct":"application/json","fmt":"application/json","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
+delete params {a: 1}: {"m":"DELETE","media":"application/json","ct":"application/json","fmt":"application/json","qp":{},"rp":{"a":1,"b":null,"c":[],"d":true,"user":{"a":1,"b":null,"c":[],"d":true}},"wrapped":true,"ovr":null}
+delete header ct: {"m":"DELETE","media":"application/json","ct":"application/json","fmt":"text/html","qp":{},"rp":{"user":{}},"wrapped":true,"ovr":null}
