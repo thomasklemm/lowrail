@@ -1,0 +1,28 @@
+filtered delete read=admin,guest left=owner,admin
+filtered destroy read=admin,guest left=owner,admin
+filtered clear read=admin,guest left=owner,admin
+filtered delete_all read=admin,guest left=owner,admin
+filtered destroy_all read=admin,guest left=owner,admin
+filtered assign read=admin,guest left=owner,admin
+filtered ids read=admin,guest left=owner,admin
+filtered_sti delete read=admin,guest left=owner,guest
+filtered_sti destroy read=admin,guest left=owner,guest
+filtered_sti clear read=admin,guest left=owner,guest
+filtered_sti delete_all read=admin,guest left=owner,guest
+filtered_sti destroy_all read=admin,guest left=owner,guest
+filtered_sti assign read=admin,guest left=owner,guest
+filtered_sti ids read=admin,guest left=owner,guest
+enabled_users delete read= NoMethodError undefined method 'fetch_attribute' for an instance of Arel::Attributes::Attribute
+enabled_users destroy read= NoMethodError undefined method 'fetch_attribute' for an instance of Arel::Attributes::Attribute
+enabled_users clear read= NoMethodError undefined method 'fetch_attribute' for an instance of Arel::Attributes::Attribute
+enabled_users delete_all read= NoMethodError undefined method 'fetch_attribute' for an instance of Arel::Attributes::Attribute
+enabled_users destroy_all read= NoMethodError undefined method 'fetch_attribute' for an instance of Arel::Attributes::Attribute
+enabled_users assign read= NoMethodError undefined method 'fetch_attribute' for an instance of Arel::Attributes::Attribute
+enabled_users ids read= NoMethodError undefined method 'fetch_attribute' for an instance of Arel::Attributes::Attribute
+nested delete read=admin,guest NoMethodError undefined method 'equality?' for an instance of Arel::Attributes::Attribute
+nested destroy read=admin,guest NoMethodError undefined method 'equality?' for an instance of Arel::Attributes::Attribute
+nested clear read=admin,guest NoMethodError undefined method 'equality?' for an instance of Arel::Attributes::Attribute
+nested delete_all read=admin,guest NoMethodError undefined method 'equality?' for an instance of Arel::Attributes::Attribute
+nested destroy_all read=admin,guest NoMethodError undefined method 'equality?' for an instance of Arel::Attributes::Attribute
+nested assign read=admin,guest NoMethodError undefined method 'equality?' for an instance of Arel::Attributes::Attribute
+nested ids read=admin,guest NoMethodError undefined method 'equality?' for an instance of Arel::Attributes::Attribute
