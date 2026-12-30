@@ -1611,7 +1611,7 @@ None.
 - **RHS1, sanitizing without Loofah's decorators (2026-12-30): dropped, built locally, not pushed.** It replaces LOO1, which was
   rejected, inside rails-html-sanitizer alone. A comment takes 48% to 58% fewer instructions with the same output, but among whole
   requests only Campfire's message list and message update moved, under ZJIT and in one of two rounds. One review approves its output, the other
-  rates its guards L3. Thomas chooses between a shorter version with more gaps and dropping it.
+  rates its guards L3. A shorter version has more gaps, so it was not pursued.
   [Record](runtime-classes.md#rhs1-the-string-path-without-decorators), [queue item](../../bench/upstream/pr-queue/items/RHS1.md).
 - **ZSC1, one Hash singleton class per request under ZJIT (2026-12-26): prototype kept as a patch, nothing
   drafted upstream.** ZJIT re-speculates after each per-request singleton class because `has_singleton_class_of`
