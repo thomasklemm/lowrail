@@ -27,6 +27,7 @@ ownership:
 passes:
   - {reviewer: astra, orb: "T-01a2c3da-c2e3-767d-8bbe-b1e7a57062d6", head: "88352d8ef1", date: 2026-12-29, verdict: approve, open: "GPT-6.3 Astra; 2,015 inputs per backend, only the repeated diagnostics go. Offered shorter guards and a wording nit, both adopted verbatim in a009932a69"}
   - {reviewer: astra, orb: "T-01a2c3da-c2e3-767d-8bbe-b1e7a57062d6", head: "a009932a69", date: 2026-12-29, verdict: approve, open: "carried over: differs from 88352d8ef1 only by the reviewer's rdx15-small.patch, which it ran with identical probe output"}
+  - {reviewer: skeptic, head: "a009932a69", date: 2026-12-30, verdict: approve, open: "Gemini 4 Neon; 120 inputs in both backends, no graph change. Follow-up outside this change: a constant assignment on the left of and/or is treated as a receiver, on main too"}
 ---
 
 # Report a dynamic constant path once

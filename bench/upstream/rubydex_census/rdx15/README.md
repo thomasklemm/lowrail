@@ -11,3 +11,11 @@ Fork branch `dynamic-path-single-diagnostic` at a009932a69, on RDX13's head 7e11
   every distinct one stays exactly once. The shortened guards gave byte-identical output.
 
 The Linux CI commands pass on a009932a69.
+
+## Not done: constant assignment on the left of `and`/`or`
+
+Neon found that both backends treat the left side of `and`/`or` as a receiver, also when it is a constant assignment.
+With `A = Known and C1`, main and this head lose the definition of `A` and the reference to `Known`. `foo::Bar::Baz = 1
+and C1` still reports its diagnostic twice (`and_or.rb`).
+
+`and_or_scan.rb` finds no such code in the 20 census apps or in 102,820 gem files, so this gets no PR.
