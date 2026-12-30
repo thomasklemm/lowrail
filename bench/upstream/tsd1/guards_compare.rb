@@ -3,7 +3,7 @@ load = ->(v, d) { File.readlines("#{ARGV[0]}/#{v}-#{d}.txt", chomp: true).to_h {
 bad = ->(read, gone) { r, g = read.split(","), gone.split(","); [(g - r).size, (r - g).size] }
 %w[0 1].each do |d|
   main = load.("main", d)
-  %w[guard offset none].each do |v|
+  %w[fix limits_own offset none].each do |v|
     cur = load.(v, d); puts "== default=#{d} #{v}  same reads: #{main.all? { |k, x| cur[k][0] == x[0] }}"
     main.keys.group_by(&:first).each do |n, ks|
       fixed = worse = more_lost = 0; ex = nil
