@@ -30,6 +30,11 @@ still get only the equality conditions.
 * 44b5f929ef and d8b8cd679e asked `limits_own_records?` instead. An ordered `has_one` with `limits_per_record` has no limit in its scope, so
   the list applied, and with a composite primary key a row that main keeps was deleted ([has_one_order.rb](has_one_order.rb), Neon's probe).
 
+**Follow-up by kamipo** (rails/rails 61256, merged 2026-12-30): keeps every condition that is only on the join table, so ranges, `NOT`, `OR` and lists
+with `nil` limit the deletion too. [condition_kinds.rb](condition_kinds.rb) shows that 8.1.4.1 ignores them as well, so this is an old bug, not one of our
+fix. We had listed most of them under Limits and not followed them up. On 512fef722e against main 1e640f764a, guards.rb gives the same
+result in all 28,680 deletions and conditions.rb fixes 21 of 301 cases on SQLite and breaks none. SQL strings and subqueries are still ignored.
+
 ## Results
 
 A deletion is wrong when it leaves a join row that the association reads, or deletes one that it doesn't.
