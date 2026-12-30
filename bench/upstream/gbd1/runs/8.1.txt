@@ -1,0 +1,33 @@
+get body: ArgumentError: unknown keyword: :body
+post body: ArgumentError: unknown keyword: :body
+delete body: ArgumentError: unknown keyword: :body
+get body json: ArgumentError: unknown keyword: :body
+post body json: ArgumentError: unknown keyword: :body
+delete body json: ArgumentError: unknown keyword: :body
+get body String: ArgumentError: unknown keyword: :body
+post body String: ArgumentError: unknown keyword: :body
+delete body String: ArgumentError: unknown keyword: :body
+get body String json: ArgumentError: unknown keyword: :body
+post body String json: ArgumentError: unknown keyword: :body
+delete body String json: ArgumentError: unknown keyword: :body
+get body {}: ArgumentError: unknown keyword: :body
+post body {}: ArgumentError: unknown keyword: :body
+delete body {}: ArgumentError: unknown keyword: :body
+get query+body json: ArgumentError: unknown keywords: :query, :body
+post query+body json: ArgumentError: unknown keywords: :query, :body
+delete query+body json: ArgumentError: unknown keywords: :query, :body
+get params: {"m":"GET","media":null,"q":"a=1","raw":null,"qp":{"a":"1"},"rp":{}}
+post params: {"m":"POST","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+delete params: {"m":"DELETE","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+get params String: {"m":"GET","media":null,"q":"a=1","raw":null,"qp":{"a":"1"},"rp":{}}
+post params String: {"m":"POST","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+delete params String: {"m":"DELETE","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+get params json: {"m":"POST","media":"application/json","q":"","raw":"{\"a\":1}","qp":{},"rp":{"a":1}}
+post params json: {"m":"POST","media":"application/json","q":"","raw":"{\"a\":1}","qp":{},"rp":{"a":1}}
+delete params json: {"m":"DELETE","media":"application/json","q":"","raw":"{\"a\":1}","qp":{},"rp":{"a":1}}
+get body + ct header: ArgumentError: unknown keyword: :body
+post body + ct header: ArgumentError: unknown keyword: :body
+delete body + ct header: ArgumentError: unknown keyword: :body
+get body html: ArgumentError: unknown keyword: :body
+post body html: ArgumentError: unknown keyword: :body
+delete body html: ArgumentError: unknown keyword: :body

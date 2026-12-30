@@ -1,0 +1,14 @@
+C
+render obj: [body title=nil keys=[]]
+render obj, locals: title: [body title=&quot;T&quot; keys=[:title]]
+render renderable:, locals: title: [body title=&quot;T&quot; keys=[:title]]
+render obj, title:: [body title=nil keys=[]]
+helper named template in layout: [body my helper]
+status: [422, "[body title=nil keys=[]]"]
+Old
+render obj: [body title=nil keys=[]]
+render obj, locals: title: [body title=&quot;T&quot; keys=[:title]]
+render renderable:, locals: title: [body title=&quot;T&quot; keys=[:title]]
+render obj, title:: [body title=nil keys=[]]
+helper named template in layout: [body my helper]
+status: [422, "[body title=nil keys=[]]"]

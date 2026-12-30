@@ -1,0 +1,8 @@
+plain www.example.com: 200 edited=www.example.com host=www.example.com header=www.example.com url=http://www.example.com/plain base_url=http://www.example.com
+plain www.example.com:8080: 200 edited=www.example.com host=www.example.com header=www.example.com:8080 url=http://www.example.com:8080/plain base_url=http://www.example.com:8080
+strip www.example.com: 200 edited=example.com host=example.com header=example.com url=http://example.com/plain base_url=http://example.com
+strip www.example.com:8080: 200 edited=example.com host=example.com header=www.example.com:8080 url=http://example.com:8080/plain base_url=http://example.com:8080
+port www.example.com: 200 edited=www.example.com:3000 host=www.example.com:3000 header=www.example.com:3000 url=http://www.example.com:3000/plain base_url=http://www.example.com:3000:3000
+port www.example.com:8080: 200 edited=www.example.com:3000 host=www.example.com:3000 header=www.example.com:8080 url=http://www.example.com:8080/plain base_url=http://www.example.com:3000:8080
+go www.example.com: 302 http://example.com/a
+go www.example.com:8080: 302 http://example.com:8080/a

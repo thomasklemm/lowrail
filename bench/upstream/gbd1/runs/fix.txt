@@ -1,0 +1,33 @@
+get body: {"m":"GET","media":"application/x-www-form-urlencoded","q":"","raw":"a=1&b[]=2","qp":{},"rp":{"a":"1","b":["2"]}}
+post body: {"m":"POST","media":"application/x-www-form-urlencoded","q":"","raw":"a=1&b[]=2","qp":{},"rp":{"a":"1","b":["2"]}}
+delete body: {"m":"DELETE","media":"application/x-www-form-urlencoded","q":"","raw":"a=1&b[]=2","qp":{},"rp":{"a":"1","b":["2"]}}
+get body json: {"m":"GET","media":"application/json","q":"","raw":"{\"a\":1,\"b\":[2]}","qp":{},"rp":{"a":1,"b":[2]}}
+post body json: {"m":"POST","media":"application/json","q":"","raw":"{\"a\":1,\"b\":[2]}","qp":{},"rp":{"a":1,"b":[2]}}
+delete body json: {"m":"DELETE","media":"application/json","q":"","raw":"{\"a\":1,\"b\":[2]}","qp":{},"rp":{"a":1,"b":[2]}}
+get body String: {"m":"GET","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+post body String: {"m":"POST","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+delete body String: {"m":"DELETE","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+get body String json: {"m":"GET","media":"application/json","q":"","raw":"\"a\"","qp":{},"rp":{"_json":"a"}}
+post body String json: {"m":"POST","media":"application/json","q":"","raw":"\"a\"","qp":{},"rp":{"_json":"a"}}
+delete body String json: {"m":"DELETE","media":"application/json","q":"","raw":"\"a\"","qp":{},"rp":{"_json":"a"}}
+get body {}: {"m":"GET","media":"application/json","q":"","raw":"{}","qp":{},"rp":{}}
+post body {}: {"m":"POST","media":"application/json","q":"","raw":"{}","qp":{},"rp":{}}
+delete body {}: {"m":"DELETE","media":"application/json","q":"","raw":"{}","qp":{},"rp":{}}
+get query+body json: {"m":"GET","media":"application/json","q":"q=2","raw":"{\"a\":1}","qp":{"q":"2"},"rp":{"a":1}}
+post query+body json: {"m":"POST","media":"application/json","q":"q=2","raw":"{\"a\":1}","qp":{"q":"2"},"rp":{"a":1}}
+delete query+body json: {"m":"DELETE","media":"application/json","q":"q=2","raw":"{\"a\":1}","qp":{"q":"2"},"rp":{"a":1}}
+get params: {"m":"GET","media":null,"q":"a=1","raw":null,"qp":{"a":"1"},"rp":{}}
+post params: {"m":"POST","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+delete params: {"m":"DELETE","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+get params String: {"m":"GET","media":null,"q":"a=1","raw":null,"qp":{"a":"1"},"rp":{}}
+post params String: {"m":"POST","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+delete params String: {"m":"DELETE","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+get params json: {"m":"GET","media":null,"q":"a=1","raw":null,"qp":{"a":"1"},"rp":{}}
+post params json: {"m":"POST","media":"application/json","q":"","raw":"{\"a\":1}","qp":{},"rp":{"a":1}}
+delete params json: {"m":"DELETE","media":"application/json","q":"","raw":"{\"a\":1}","qp":{},"rp":{"a":1}}
+get body + ct header: {"m":"GET","media":"application/json","q":"","raw":"{\"a\":1}","qp":{},"rp":{"a":1}}
+post body + ct header: {"m":"POST","media":"application/json","q":"","raw":"{\"a\":1}","qp":{},"rp":{"a":1}}
+delete body + ct header: {"m":"DELETE","media":"application/json","q":"","raw":"{\"a\":1}","qp":{},"rp":{"a":1}}
+get body html: {"m":"GET","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+post body html: {"m":"POST","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}
+delete body html: {"m":"DELETE","media":"application/x-www-form-urlencoded","q":"","raw":"a=1","qp":{},"rp":{"a":"1"}}

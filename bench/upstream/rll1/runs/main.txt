@@ -1,0 +1,14 @@
+C
+render obj: [body title=nil keys=[:renderable, :locals, :prefixes, :template, :layout]]
+render obj, locals: title: [body title=nil keys=[:locals, :renderable, :prefixes, :template, :layout]]
+render renderable:, locals: title: [body title=&quot;T&quot; keys=[:title]]
+render obj, title:: [body title=&quot;T&quot; keys=[:title, :renderable, :locals, :prefixes, :template, :layout]]
+helper named template in layout: [body ]
+status: [422, "[body title=nil keys=[:status, :renderable, :locals, :prefixes, :template, :layout]]"]
+Old
+render obj: [body title=nil keys=[:renderable, :locals, :prefixes, :template, :layout]]
+render obj, locals: title: [body title=nil keys=[:locals, :renderable, :prefixes, :template, :layout]]
+render renderable:, locals: title: [body title=&quot;T&quot; keys=[:title]]
+render obj, title:: [body title=&quot;T&quot; keys=[:title, :renderable, :locals, :prefixes, :template, :layout]]
+helper named template in layout: [body ]
+status: [422, "[body title=nil keys=[:status, :renderable, :locals, :prefixes, :template, :layout]]"]
