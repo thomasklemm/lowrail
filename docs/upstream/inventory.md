@@ -112,7 +112,7 @@ from 2012.
 | [rails/rails#61222](https://github.com/rails/rails/pull/61222) | HCC1 | 2026-12-30 | passed | Skip a zero counter update on a new owner with an empty counter |
 | [rails/rails#61225](https://github.com/rails/rails/pull/61225) | CSR1 | 2026-12-30 | passed | Verify CSRF tokens outside controllers again |
 | [rails/rails#61226](https://github.com/rails/rails/pull/61226) | TSD1 | 2026-12-30 | passed | Keep join-table `IN` conditions when deleting through `has_many :through` |
-| [rails/rails#61228](https://github.com/rails/rails/pull/61228) | GRO1 | 2026-12-30 | running | Fix updating a record with a readonly generated column |
+| [rails/rails#61228](https://github.com/rails/rails/pull/61228) | GRO1 | 2026-12-30 | passed | Fix updating a record with a readonly generated column |
 | [rails/rails#61229](https://github.com/rails/rails/pull/61229) | TGC1 | 2026-12-30 | running | Don't reload generated columns on `touch` |
 
 ### Open issues

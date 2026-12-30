@@ -1,5 +1,9 @@
 # Classes made per request, and what they cost under the JITs
 
+**LOO1 was rejected in review on 2026-12-30:** a conflicting `scrub!` makes it return unsanitized markup ([probe](../../bench/upstream/runtime_classes/loofah_conflict.rb)).
+A string-in, string-out path without decorators saves 55–59% of the CPU time of pruning a short comment
+([timing](../../bench/upstream/runtime_classes/loofah_string_time.rb)); it needs the maintainer's view first.
+
 **Warm Rails apps don't keep invalidating compiled code. They make singleton classes, and three gems make most of
 them.** http_accept_language costs rubygems.org 23% of its time under ZJIT, as it does Mastodon and Loomio.
 active_model_serializers costs Mastodon's heavy API pages 5% to 13% under both JITs. Loofah extends every node it sanitizes.

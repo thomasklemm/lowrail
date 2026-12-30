@@ -91,7 +91,7 @@ right. icalendar uses this constructor for local date-times with a TZID, and 1 Z
 (rails/rails 61200).
 [Record](../../bench/upstream/twg1/README.md), [repro](../../bench/upstream/app_suites/time_with_zone_gap_datetime.rb).
 
-**OP9 (a, fix open as rails/rails 61221): `define_attribute_method` in a class body needs the model's table.** d74214f745, in rails/rails 59141,
+**OP9 (a, fixed by rails/rails 61221): `define_attribute_method` in a class body needs the model's table.** d74214f745, in rails/rails 59141,
 looks up the attribute's position in the schema before it defines the methods. If the table doesn't exist yet it raises
 `StatementInvalid`, and in an abstract class without one `TableNotSpecified`; 8.1 and the commit's parent define the methods.
 OpenProject does this at boot for its virtual attributes, so on main it can't create a new database. The commit's message
