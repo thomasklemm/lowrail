@@ -48,7 +48,7 @@ Rails and ZJIT come first, then gems (T). Each bet's doc is the source of truth 
 
 * **All work runs in orbs (T)**, as many as it needs. Thomas's Mac is not used; arm64-only checks are skipped unless he offers it for one run.
 * **Pass `orb_size` on every create_thread:** a1.medium for watching, reviews, records and light suites; a1.large for Ruby builds, app and framework suites, differentials and benchmarks. Use a larger one only for a short burst, say why in the prompt, and archive the thread afterwards. a1.medium is the minimum. Check `amp orb system-metrics` of a similar task before sizing.
-* **One central watcher** checks every open upstream PR every 30 minutes. Other threads keep no PR watch schedules.
+* **One central watcher** checks every open upstream PR at 07:00 and 15:00 UTC. Other threads keep no PR watch schedules.
 * **Let orbs pause:** no sleep loops or long polling, stop services when done, batch messages, archive finished threads.
 
 ## Upstream etiquette
