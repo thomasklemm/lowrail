@@ -1,0 +1,32 @@
+--- a/lib/rails/html/sanitizer.rb
++++ b/lib/rails/html/sanitizer.rb
+@@ -40,7 +40,28 @@ module Rails
+           return unless html
+           return html if html.empty?
+ 
+-          serialize(scrub(parse_fragment(html), options))
++          fragment = parse_fragment(html)
++          fragment.extend(UndecoratedScrub) if default_steps?
++          serialize(scrub(fragment, options))
++        end
++
++        private
++          def default_steps?
++            [:parse_fragment, :scrub, :serialize, :properly_encode].all? do |step|
++              method(step).owner.name&.match?(/\ARails::HTML::(Concern::|Sanitizer\z)/)
++            end
++          end
++      end
++
++      # Loofah's decorators give every node a singleton class. This gem's scrubbers don't need them.
++      module UndecoratedScrub # :nodoc:
++        def scrub!(scrubber)
++          return super unless [PermitScrubber, TargetScrubber, TextOnlyScrubber].include?(scrubber.class)
++
++          document.decorators(Nokogiri::XML::Node).clear
++          document.decorators(Nokogiri::XML::NodeSet).clear
++          children.each { |node| scrubber.traverse(node) }
++          self
+         end
+       end
+ 

@@ -1,16 +1,16 @@
 # Classes made per request, and what they cost under the JITs
 
 **LOO1 was rejected in review on 2026-12-30:** a conflicting `scrub!` makes it return unsanitized markup ([probe](../../bench/upstream/runtime_classes/loofah_conflict.rb)).
-A string-in, string-out path without decorators saves 55–59% of the CPU time of pruning a short comment
-([timing](../../bench/upstream/runtime_classes/loofah_string_time.rb)); it needs the maintainer's view first.
+[RHS1](#rhs1-the-string-path-without-decorators) replaces it: rails-html-sanitizer can skip the decorators by itself. A comment then takes
+48% to 58% fewer instructions, but only Campfire moved, under ZJIT and in one of two rounds. It is held.
 
 **Warm Rails apps don't keep invalidating compiled code. They make singleton classes, and three gems make most of
 them.** http_accept_language costs rubygems.org 23% of its time under ZJIT, as it does Mastodon and Loomio.
 active_model_serializers costs Mastodon's heavy API pages 5% to 13% under both JITs. Loofah extends every node it sanitizes.
 Without that, Campfire's bot message list takes 5% to 13% less time and Writebook's book page 6% to 8%.
 
-Two branches are built, local and held: [AMS1](../../bench/upstream/pr-queue/items/AMS1.md) and
-[LOO1](../../bench/upstream/pr-queue/items/LOO1.md). Neither is fully exact, and the review says so: each narrows what
+Three branches are built, local and held: [AMS1](../../bench/upstream/pr-queue/items/AMS1.md),
+[LOO1](../../bench/upstream/pr-queue/items/LOO1.md) and [RHS1](../../bench/upstream/pr-queue/items/RHS1.md). None is fully exact, and the review says so: each narrows what
 the gem allows today, so its maintainer has to want the change. Nothing was pushed or posted.
 
 This follows [ZSC1](zjit-singleton-class.md), which found the http_accept_language cost, and looks for its relatives.
@@ -56,7 +56,7 @@ repeated with fresh processes, and "first / second" gives both.
 | --- | --- | --- | --- | --- |
 | http_accept_language 2.1.1, singleton method on the Rack env | Mastodon, Loomio, rubygems.org; 29.9M downloads | rubygems.org, ZJIT: −24.2% / −23.0% without it (A/A −2.1% / −0.2%). YJIT: no change outside A/A | no exact gem fix: `env.http_accept_language` is documented. An app can delete the middleware | open gem PR 80 adds an opt-out; ZJIT side is ZSC1 |
 | active_model_serializers 0.10, singleton method per serializer | Mastodon; 145M downloads, 107M of them 0.10 | public timeline: YJIT −11.3% / −13.5%, ZJIT −8.3% / −8.7%, interpreter −6.4% | AMS1, near exact | no PR or issue found |
-| Loofah, `extend` per node and node set | 8 of 17 apps; 799M downloads | Campfire mix: ZJIT −2.1% to −4.2% in four runs, YJIT −1.4% to −3.4%; its bot message list −5% to −13%. Discourse's `ProcessPost` −2.5% to −4.3%. Nothing outside the noise in Loomio, Hackatime, Fizzy and the Discourse mix | LOO1, changes Nokogiri's classes | no PR for the cost; #293 pulls the other way |
+| Loofah, `extend` per node and node set | 8 of 17 apps; 799M downloads | Campfire mix: ZJIT −2.1% to −4.2% in four runs, YJIT −1.4% to −3.4%; its bot message list −5% to −13%. Discourse's `ProcessPost` −2.5% to −4.3%. Nothing outside the noise in Loomio, Hackatime, Fizzy and the Discourse mix | LOO1, rejected; RHS1 covers only calls through rails-html-sanitizer | no PR for the cost; #293 pulls the other way |
 | Discourse's `TopicPoster`, an OpenStruct with one member not declared | Discourse | `latest.json`, ZJIT −5.6% (A/A +0.1%), crawler page −5.0% | one word in the app | a Discourse developer's PR 41396, closed by the stale bot on 2026-09-04 |
 | kt-paperclip 8.0.1, `extend` per attachment | Mastodon; 28.5M | mix, ZJIT −1.5% (A/A −0.5%, patched pair −1.2%): not clearly outside the noise | not small: the module depends on each attachment's options | PR 90, closed unmerged in 2023 |
 | filterrific 5.2.7, `attr_accessor` on a shared class per instance | CASA; 2.0M | mix −0.5% ZJIT, −0.8% YJIT, inside A/A | small | nothing found |
@@ -147,6 +147,61 @@ against it. Two things stand against it:
   reproduced it and found no gem that does this. An app that registers its own Nokogiri decorators on a Loofah
   document can also see them applied in another order. Its verdict on the first head was "changes" for these reasons.
 
+### RHS1, the string path without decorators
+
+`sanitize` takes a string and returns one, so rails-html-sanitizer can drop Loofah's decorators from its private document
+without a change in Loofah. The local branch does that when the scrubber is exactly one of the gem's three, has no
+singleton methods, no step of the sanitizer is overridden outside the gem, and nothing was registered next to Loofah's decorators. Everything
+else keeps today's path. It adds 26 library lines ([patch](../../bench/upstream/runtime_classes/sanitizer.patch)).
+
+Callgrind instructions per call, A/A at most 0.17%, JIT windows flat:
+
+| Call | Interpreter | YJIT | ZJIT | Objects, interpreter |
+| --- | ---: | ---: | ---: | ---: |
+| `sanitize` a comment of three blocks | −48.0% | −57.9% | −58.4% | 749 → 291 |
+| `sanitize` one line | −34.1% | −43.6% | −44.5% | 233 → 130 |
+| `strip_tags` on the comment | −54.4% | −64.3% | −63.8% | 1,057 → 369 |
+| `sanitize` plain text | −15.0% | −21.2% | −22.6% | 121 → 88 |
+| the comment with a custom scrubber | +1.3% | +1.3% | +1.3% | 767 → 778 |
+
+Wall time of whole requests, with the harness above. The quiet round had 200 rounds, the loaded one 50, partly beside Callgrind:
+
+| Operation | Mode | Change | A/A |
+| --- | --- | --- | --- |
+| Campfire bot message list, quiet | ZJIT | **−5.3%** [−6.7, −4.2] | −1.1% [−3.7, +0.6] |
+| | YJIT | −3.2% [−4.5, −1.9] | −0.3% [−1.3, +1.2] |
+| | interpreter | −2.7% [−3.6, −1.9] | −3.2% [−4.4, −2.0] |
+| Campfire `PATCH message`, quiet | ZJIT, YJIT, interpreter | −3.7% [−5.1, −2.3], −2.6%, −1.0% | +0.3% [−2.3, +2.2], +1.5%, −2.3% |
+| Campfire mix, quiet | ZJIT, YJIT, interpreter | −2.2%, −2.6%, −1.3% | −1.6%, +0.5%, −2.3% |
+| Campfire bot message list, loaded | ZJIT, YJIT, interpreter | −2.2% [−6.5, +1.3], −0.9%, −1.2% | +1.9%, −0.4%, +4.5% |
+| Writebook `GET book` | ZJIT, YJIT, interpreter | +0.6%, −0.3%, −0.4% | −0.4%, −2.4%, −0.1% |
+| Discourse `ProcessPost` | ZJIT, YJIT, interpreter | −1.1%, +0.4%, −1.2% | −0.7%, +0.3%, −0.2% |
+
+**Only Campfire's message list and `PATCH message` stand out, under ZJIT and in the quiet round.** The loaded round's
+intervals are wider and include zero for both. Under YJIT, operations that don't sanitize
+(room, sidebar, search) also moved 2.1% to 2.7%, and the two patched processes differ by 2.6%, so its −3.2% isn't clear of process
+differences. Campfire's test messages are plain text with one node each, the case that gains least.
+
+The other two apps mostly miss the path. Writebook passes page bodies through its own `PermitScrubber` subclass, which
+keeps the decorators. None of the Discourse operations measured calls this gem; Discourse uses Loofah directly. That
+cell is a null control.
+
+**Output matches base** in 1,062,696 rows: generated markup and the suites' own strings, for built-in and custom
+scrubbers, run plain and with five kinds of patched process ([probe](../../bench/upstream/runtime_classes/sanitizer_probe.rb)). The one line that differs counts calls into a patched
+`ScrubBehavior`. The differences that remain need code that patches internals:
+
+* An app's patch of `Loofah::ScrubBehavior` is skipped silently.
+* A decorator that replaces Loofah's, or is registered for `Nokogiri::XML::Element`, is skipped silently.
+* Patches of this gem's scrubbers or steps, or of `Loofah::HTML5::Scrub.scrub_attributes`, that call `scrub!` on nodes raise `NoMethodError`. If
+  Nokogiri also has a competing `scrub!`, that one runs instead and the call sanitizes nothing.
+* An app module named under `Rails::HTML::Concern::` that overrides a step raises the same way.
+
+**The two Opus reviews split.** The one on output safety approves the head. The one on shape asks for changes: it rates
+the singleton check L3, and DECISIONS doesn't open L3. Its [shorter version](../../bench/upstream/runtime_classes/sanitizer_short.patch) drops the singleton and decorator checks, adds 22 lines and is L2. It
+gives up more: a scrubber with singleton methods that call `scrub!` raises, and an app's own decorator is skipped silently.
+That reviewer would propose it only if apps show an effect. Astra gave no verdict, because OpenAI's checks refused the
+request, so the review by the other model is still open.
+
 ## Gem fix or ZJIT fix
 
 Only http_accept_language is a ZJIT problem: under YJIT it costs nothing measurable. The ZSC1 prototype addresses it for
@@ -176,7 +231,9 @@ missing.
 * Whole-request instructions for AMS1 under YJIT and ZJIT, and for LOO1 under ZJIT. Campfire's YJIT Callgrind windows
   were still compiling and mostly inside A/A, so they are not reported.
 * Other Ruby and Rails versions, and JRuby and TruffleRuby, which Loofah's CI covers.
-* A review of the current heads. Astra reviewed the first ones.
+* For RHS1: the suite on Ruby 3.2 to 3.4, ruby-head, JRuby, TruffleRuby and Nokogiri 1.19.7, whole-request instructions, and any app
+  whose rich text goes through the built-in scrubbers.
+* A review of AMS1's current head. Astra reviewed the first one.
 * Writebook's first timing cell. Its four processes shared one Redis cache of rendered pages, so it is dropped; the two reported
   cells had a cache per process. Campfire keeps its fragments in the process, so its cells were never affected.
 
@@ -184,7 +241,7 @@ missing.
 
 [Scripts](../../bench/upstream/runtime_classes): `events.patch` applies to Ruby 4.1.0; `events.sh` logs, `rank_events.rb`
 ranks; `time_ab.rb` runs one timing cell; `pricing/` holds the stand-in patches for the sources without a branch;
-`ams_probe.rb` and `loofah_probe.rb` compare two checkouts. App copies come from `script/census setup`.
+`ams_probe.rb`, `loofah_probe.rb` and `sanitizer_probe.rb` compare two checkouts. App copies come from `script/census setup`.
 
 Raw runs of 2026-12-30: [events](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/events-20261230.tar.xz), [timing](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/timing-20261230.tar.xz),
-[Callgrind](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/callgrind-20261230.tar.xz) and [per call](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/percall-20261230.tar.xz). Home paths are shortened in them.
+[Callgrind](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/callgrind-20261230.tar.xz) and [per call](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/percall-20261230.tar.xz), and [RHS1](https://github.com/thomasklemm/lowrail-data/blob/3aedf782b498c2befeec31e66ff303e07869b58e/bench/upstream/runtime_classes/sanitizer-20261230.tar.xz). Home paths are shortened in them.

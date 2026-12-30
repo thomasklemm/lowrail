@@ -1,0 +1,147 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2c2dc0f..ce552e3 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,12 @@
+ ## next / unreleased
+ 
++* Sanitizing markup with the default scrubbers is faster and allocates fewer objects.
++
++  The sanitizers no longer have Loofah add `scrub!` to every node. Custom scrubbers, and sanitizers
++  that override a step, still receive nodes that respond to it.
++
++  *Thomas Klemm*
++
+ 
+ ## v1.7.2 / 2026-11-02
+ 
+diff --git a/lib/rails/html/sanitizer.rb b/lib/rails/html/sanitizer.rb
+index 1365045..75a4ed5 100644
+--- a/lib/rails/html/sanitizer.rb
++++ b/lib/rails/html/sanitizer.rb
+@@ -40,7 +40,32 @@ module Rails
+           return unless html
+           return html if html.empty?
+ 
+-          serialize(scrub(parse_fragment(html), options))
++          fragment = parse_fragment(html)
++          fragment.extend(UndecoratedScrub) if default_steps?
++          serialize(scrub(fragment, options))
++        end
++
++        private
++          def default_steps?
++            [:parse_fragment, :scrub, :serialize, :properly_encode].all? do |step|
++              method(step).owner.name&.match?(/\ARails::HTML::(Concern::|Sanitizer\z)/)
++            end
++          end
++      end
++
++      # Loofah's decorators give every node a singleton class. This gem's scrubbers don't need them.
++      module UndecoratedScrub # :nodoc:
++        def scrub!(scrubber)
++          return super unless [PermitScrubber, TargetScrubber, TextOnlyScrubber].include?(scrubber.class)
++          return super if scrubber.singleton_methods.any? ||
++            scrubber.private_methods(false) != scrubber.class.private_instance_methods(false)
++
++          decorators = [document.decorators(Nokogiri::XML::Node), document.decorators(Nokogiri::XML::NodeSet)]
++          return super if decorators.any? { |modules| modules.size > 1 }
++
++          decorators.each(&:clear)
++          children.each { |node| scrubber.traverse(node) }
++          self
+         end
+       end
+ 
+diff --git a/test/sanitizer_test.rb b/test/sanitizer_test.rb
+index e33c80e..9daee1c 100644
+--- a/test/sanitizer_test.rb
++++ b/test/sanitizer_test.rb
+@@ -483,6 +483,87 @@ module SanitizerTests
+       assert_equal "<h1>hello!</h1>", safe_list_sanitize(html, scrubber: scrubber)
+     end
+ 
++    def test_scrubber_subclass_can_scrub_nodes
++      scrubber = Class.new(Rails::HTML::PermitScrubber) do
++        def scrub(node)
++          node.children.scrub!(:whitewash) if node.name == "div"
++          super
++        end
++      end.new
++      html = %(<blockquote><div><b class="x">a</b></div></blockquote>)
++      assert_equal "<blockquote><div><b>a</b></div></blockquote>", safe_list_sanitize(html, scrubber: scrubber)
++    end
++
++    def test_scrubber_with_a_public_singleton_method_can_scrub_nodes
++      scrubber = Rails::HTML::PermitScrubber.new
++      def scrubber.skip_node?(node)
++        node.scrub!(:whitewash) if node.name == "b"
++        super
++      end
++      assert_equal "<p><b>a</b></p>", safe_list_sanitize(%(<p><b class="x">a</b></p>), scrubber: scrubber)
++    end
++
++    def test_scrubber_with_a_private_singleton_method_can_scrub_nodes
++      scrubber = Rails::HTML::PermitScrubber.new
++      class << scrubber
++        private def skip_node?(node)
++          node.scrub!(:whitewash) if node.name == "b"
++          super
++        end
++      end
++      html = %(<blockquote><div><b class="x">a</b></div></blockquote>)
++      assert_equal "<blockquote><div><b>a</b></div></blockquote>", safe_list_sanitize(html, scrubber: scrubber)
++    end
++
++    def test_sanitizer_subclass_in_the_gem_namespace_can_scrub_nodes
++      Rails::HTML.const_set(:NamespacedSanitizer, Class.new(module_under_test::SafeListSanitizer) do
++        def scrub(fragment, options = {})
++          super.tap { |scrubbed| scrubbed.css("b").scrub!(:whitewash) }
++        end
++      end)
++      sanitizer = Rails::HTML::NamespacedSanitizer.new
++      assert_equal "<p><b>a</b></p>", sanitizer.sanitize(%(<p><b class="x">a</b></p>), tags: %w(p b))
++    ensure
++      Rails::HTML.send(:remove_const, :NamespacedSanitizer)
++    end
++
++    def test_sanitizer_subclass_without_allowed_lists
++      sanitizer = Class.new(module_under_test::SafeListSanitizer).new
++      assert_equal "<p>a</p>", sanitizer.sanitize("<p onclick='b'>a</p>")
++    end
++
++    def test_sanitizer_subclass_can_scrub_nodes_after_the_default_scrub
++      sanitizer = Class.new(module_under_test::SafeListSanitizer) do
++        def scrub(fragment, options = {})
++          super.tap { |scrubbed| scrubbed.css("b").scrub!(:whitewash) }
++        end
++      end.new
++      assert_equal "<p><b>a</b></p>", sanitizer.sanitize(%(<p><b class="x">a</b></p>), tags: %w(p b))
++    end
++
++    def test_sanitizer_subclass_can_scrub_nodes_before_encoding
++      sanitizer = Class.new(module_under_test::SafeListSanitizer) do
++        private def properly_encode(fragment, options)
++          fragment.css("b").scrub!(:whitewash)
++          super
++        end
++      end.new
++      assert_equal "<p><b>a</b></p>", sanitizer.sanitize(%(<p><b class="x">a</b></p>), tags: %w(p b))
++    end
++
++    def test_node_decorators_of_an_application_still_apply
++      decorator = Module.new do
++        def scrub!(scrubber)
++          super.tap { css("b").remove }
++        end
++      end
++      document = module_under_test::SafeListSanitizer.new.parse_fragment("").document
++      document.decorators(Nokogiri::XML::Node) << decorator
++      document.class.stub(:new, document) do
++        assert_equal "<p>a</p>", safe_list_sanitize("<b>x</b><p>a<b>b</b></p>")
++      end
++    end
++
+     def test_custom_scrubber_takes_precedence_over_other_options
+       scrubber = Loofah::Scrubber.new { |node| node.replace("<h1>#{node.inner_html}</h1>") }
+       html = "<script>hello!</script>"

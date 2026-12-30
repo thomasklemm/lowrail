@@ -25,8 +25,8 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 * **Flaky Rails tests.** A new survey of which Rails tests fail at random in CI, and why
   ([earlier survey](upstream/rails-ci-flakiness.md)).
 * **Performance.** The round on code that defeats the JITs is done ([record](upstream/runtime-classes.md)). The
-  Loofah patch was rejected in review; a string-only path for it is being prototyped. One for
-  active_model_serializers is held.
+  Loofah patch was rejected in review. Its replacement in rails-html-sanitizer is built and held, because hardly any
+  app page gets faster. One for active_model_serializers is held.
 * **Leads.** Every recorded lead and held item is being checked again, to close the dead ones and rank the rest.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
