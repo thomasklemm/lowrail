@@ -453,3 +453,17 @@ by this review. Suitable evidence for the limited compilation claim, not exact p
 [`RUBY19681.md`, For Thomas](../../bench/upstream/pr-queue/items/RUBY19681.md#for-thomas). Methodology and receipt
 limitations stay here rather than in the upstream body. Nothing posted or PATCHed; upstream publication still
 requires Thomas's approval.
+
+## 8. The current head against its merge base (RUBY19681, 2026-12-30)
+
+Section 7 and the PR body measured older code. PR head `f57a4da53f` against its merge base `ff05ee2418`, with a second
+build of the merge base as the control, 24 ruby-bench rounds and 30 runs of the 2,000-call method:
+
+* The method compiles in 77 ms instead of 472 ms (−83.7%; with `--zjit-stats` 112 instead of 505 ms).
+* Lobsters `compile_lir_time` is 4.6% shorter [−7.4, −2.8]. Its `compile_time` (−1.8% [−5.5, +0.2]) and both stats on
+  shipit are within the noise. Railsbench shows no change either, and its `compile_time` control fails (A/A −5.4%).
+* Iteration times are within the noise on all three.
+* Callgrind counts 8.5% fewer compile instructions on lobsters and 3.4% fewer on shipit (A/A 0.02% or less).
+
+Tables, raw ruby-bench output, flags and limits:
+[`rerun-2026-12-30`](../../bench/upstream/ruby19681/rerun-2026-12-30/README.md).

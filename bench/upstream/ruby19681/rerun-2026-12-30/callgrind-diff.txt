@@ -1,0 +1,102 @@
+lobsters aa minus master
+       2.6M  gc_sweep_page
+      -1.2M  __memcpy_avx_unaligned_erms
+       0.9M  gc_mark
+      -0.7M  __memset_avx2_unaligned_erms
+      -0.7M  _int_malloc
+       0.4M  gc_mark_children_ctx
+      -0.3M  _int_free_chunk
+      -0.3M  <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&*mut core::ffi::c_void>
+       0.3M  gc_marks_rest
+       0.3M  rb_gc_impl_mark_maybe
+       0.3M  rb_iseq_mark_and_move
+       0.2M  rb_gc_mark_and_move_ctx
+      -0.2M  _int_free_create_chunk
+       0.2M  unlink_chunk.isra.0
+       0.2M  <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+       0.2M  <std::hash::random::DefaultHasher as core::hash::Hasher>::write
+lobsters head minus master
+    -733.2M  <&mut <zjit::backend::lir::Assembler>::handle_caller_saved_regs::{closure#3} as core::ops::function::FnMut<(&&
+    -716.7M  <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+    -224.4M  <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write
+    -119.9M  <alloc::vec::Vec<zjit::backend::lir::VRegId> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<zjit::ba
+      46.7M  <zjit::backend::lir::Assembler>::handle_caller_saved_regs
+      16.8M  <alloc::vec::Vec<usize> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<usize, core::iter::adapters::
+      -9.0M  core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<zjit::backend::lir::BasicBlock, <[zjit
+      -9.0M  __memset_avx2_unaligned_erms
+       8.3M  <alloc::vec::Vec<zjit::backend::parcopy::RegisterCopy<zjit::backend::lir::Opnd>> as alloc::vec::spec_from_iter
+      -8.3M  <alloc::vec::Vec<zjit::backend::parcopy::RegisterCopy<zjit::backend::lir::Opnd>> as alloc::vec::spec_from_iter
+       8.0M  _int_malloc
+       7.8M  <core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::flatten::FlatMap<co
+      -7.6M  <hashbrown::map::HashMap<zjit::backend::lir::VRegId, (), std::hash::random::RandomState> as core::iter::traits
+       7.4M  core::slice::sort::stable::quicksort::quicksort::<zjit::backend::lir::BasicBlock, <[zjit::backend::lir::BasicB
+       5.6M  gc_sweep_page
+      -4.9M  core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<&zjit::backend::lir::Interval, <[&zjit
+shipit aa minus master
+      -6.5M  __memset_avx2_unaligned_erms
+      -5.0M  gc_sweep_page
+       3.4M  __memcpy_avx_unaligned_erms
+       1.2M  _int_malloc
+       0.5M  gc_mark
+       0.4M  rb_gc_mark_and_move_ctx
+       0.3M  rb_iseq_mark_and_move
+       0.3M  malloc
+       0.3M  rb_imemo_mark_and_move
+      -0.3M  rb_gc_obj_free
+       0.3M  <zjit::hir::Function>::reverse_post_order_from
+       0.3M  malloc_consolidate
+       0.2M  unlink_chunk.isra.0
+       0.2M  <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+       0.2M  <zjit::backend::lir::Assembler>::push_insn
+       0.2M  <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write
+shipit head minus master
+    -276.0M  <&mut <zjit::backend::lir::Assembler>::handle_caller_saved_regs::{closure#3} as core::ops::function::FnMut<(&&
+    -238.9M  <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+     -75.3M  <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write
+     -49.0M  <alloc::vec::Vec<zjit::backend::lir::VRegId> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<zjit::ba
+      39.6M  <zjit::backend::lir::Assembler>::handle_caller_saved_regs
+      14.5M  <alloc::vec::Vec<usize> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<usize, core::iter::adapters::
+      10.6M  __memset_avx2_unaligned_erms
+      -8.3M  core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<zjit::backend::lir::BasicBlock, <[zjit
+       7.9M  gc_sweep_page
+      -7.1M  <alloc::vec::Vec<zjit::backend::parcopy::RegisterCopy<zjit::backend::lir::Opnd>> as alloc::vec::spec_from_iter
+       7.1M  <alloc::vec::Vec<zjit::backend::parcopy::RegisterCopy<zjit::backend::lir::Opnd>> as alloc::vec::spec_from_iter
+       7.0M  <core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::flatten::FlatMap<co
+       6.8M  core::slice::sort::stable::quicksort::quicksort::<zjit::backend::lir::BasicBlock, <[zjit::backend::lir::BasicB
+      -5.7M  <hashbrown::map::HashMap<zjit::backend::lir::VRegId, (), std::hash::random::RandomState> as core::iter::traits
+      -4.5M  core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<&zjit::backend::lir::Interval, <[&zjit
+      -4.0M  <alloc::vec::Vec<zjit::backend::lir::Opnd> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<zjit::back
+railsbench aa minus master
+     -34.1M  gc_sweep_page
+     -33.7M  gc_mark
+     -32.5M  __memset_avx2_unaligned_erms
+     -14.5M  gc_mark_children_ctx
+     -10.5M  gc_marks_rest
+      -7.7M  rb_iseq_mark_and_move
+      -6.4M  RVALUE_AGE_SET
+      -6.3M  rb_gc_mark_and_move_ctx
+      -4.3M  free
+      -4.3M  rb_imemo_mark_and_move
+      -3.5M  push_mark_stack
+       3.4M  __memcpy_avx_unaligned_erms
+      -3.3M  rb_gc_mark_movable
+      -3.1M  _int_free_chunk
+      -3.0M  rb_gc_obj_free
+      -2.0M  ruby_xfree_sized
+railsbench head minus master
+     -74.9M  <&mut <zjit::backend::lir::Assembler>::handle_caller_saved_regs::{closure#3} as core::ops::function::FnMut<(&&
+      69.6M  __memset_avx2_unaligned_erms
+      69.4M  gc_sweep_page
+     -66.8M  <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+      21.1M  gc_mark
+     -21.1M  <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write
+     -13.5M  <alloc::vec::Vec<zjit::backend::lir::VRegId> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<zjit::ba
+      13.4M  <zjit::backend::lir::Assembler>::handle_caller_saved_regs
+       9.1M  gc_mark_children_ctx
+       8.0M  gc_marks_rest
+       6.9M  free
+      -6.3M  RVALUE_AGE_SET
+       6.2M  _int_free_chunk
+       6.0M  rb_gc_obj_free
+       5.5M  rb_iseq_mark_and_move
+       4.7M  <alloc::vec::Vec<usize> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<usize, core::iter::adapters::
