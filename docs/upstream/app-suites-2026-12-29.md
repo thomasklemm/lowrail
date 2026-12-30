@@ -2,7 +2,7 @@
 
 The apps' suites found seven new Rails regressions, and reviews of our fixes found four more cases that no app hits. HMT1,
 SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change is
-fixing it himself in rails/rails 61168. OP9 has a fix that is held. CSR1, HMT3 and RDO1 are recorded without a fix of ours.
+fixing it himself in rails/rails 61168. OP9 and CSR1 have fixes that are held. HMT3 and RDO1 are recorded without a fix of ours.
 DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a
 deliberate change, a gem, or an app's use of private API.
 
@@ -108,7 +108,7 @@ The assignment is accepted and dropped on save, where 8.1 raises `ReadonlyAttrib
 does `record[:title] =`. Astra confirmed it as a regression: 59191 accepts only that a later change of the setting has no
 effect. Found by OP9's review; no app in the round hits it. [Repro](../../bench/upstream/op9/readonly.rb).
 
-**CSR1 (a, no fix built): omniauth-rails_csrf_protection raises `NameError` when it checks a token.** Its verifier includes
+**CSR1 (a, fix held): omniauth-rails_csrf_protection raises `NameError` when it checks a token.** Its verifier includes
 `ActionController::RequestForgeryProtection` in a class that isn't a controller. On a protected POST, the token fallback
 raises before it checks the token if `Sec-Fetch-Site` is missing or `none`, so OmniAuth rejects a sign-in with a valid
 token. Since f5a1915f1d (rails/rails 56350) that path logged through `logger`, and since daa6fae399 (56355) it reports an
@@ -118,7 +118,8 @@ after it set `:header_only` gets the token strategy back. With `:header_only`, a
 rejected without a `NameError`. 49a01061fb (rails/rails 59715) repaired another break of the same gem and explicitly
 supports this verifier outside a controller, so we class it (a). The gem's open pull request 31 works around it by defining
 `action_name`. 1 OpenProject spec fails; six other apps here lock the gem's 2.0.1.
-[Repro](../../bench/upstream/app_suites/csrf_token_outside_controller.rb).
+Our fix sends the event without an action name. [Record](../../bench/upstream/csr1/README.md),
+[repro](../../bench/upstream/app_suites/csrf_token_outside_controller.rb).
 
 **LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc
 (rails/rails 55912, CHANGELOG and upgrade guide) makes `not_paid` include rows with NULL: its SQL went from `!= 1` to
@@ -136,7 +137,7 @@ a pool of them. It now gives a `RedisClient`, which has no `get`, `set`, `incrby
 the upgrade guide and the pull request's discussion don't warn apps that use `Rails.cache.redis` about it; the CHANGELOG says
 the change "shouldn't be noticeable unless the cache is configured with the `:redis` argument". 79 Lago specs fail on it,
 mostly in its wallet reservation counter. GitHub's code search finds `Rails.cache.redis` in 207 Ruby files, Forem, Canvas and
-dd-trace-rb among them. It needs an entry in the upgrade guide, not a change to Rails. An app calls `client.call("INCRBY",
+dd-trace-rb among them. It needs an entry in the upgrade guide, not a change to Rails: a documentation lead, not built (decided 2026-12-30). An app calls `client.call("INCRBY",
 key, amount)` instead, also on a pipeline; raw `EXPIRE` and `EXISTS` return 1, not true. Passing `redis: Redis.new(…)` keeps
 the old client until Rails 8.3, but gives a `DeprecatedRedisCacheStore`, which fails a check such as Lago's
 `is_a?(ActiveSupport::Cache::RedisCacheStore)`. [Repro](../../bench/upstream/app_suites/redis_cache_store_reader.rb), checked

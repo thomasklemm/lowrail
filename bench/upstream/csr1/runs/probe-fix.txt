@@ -1,0 +1,1202 @@
+== header_or_legacy_token
+PostsController | site nil, masked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | site nil, unmasked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | site nil, other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | site nil, garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | site nil, none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | site "none", masked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | site "none", unmasked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | site "none", other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | site "none", garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | site "none", none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | site "same-origin", masked | 200
+PostsController | site "same-origin", unmasked | 200
+PostsController | site "same-origin", other | 200
+PostsController | site "same-origin", garbage | 200
+PostsController | site "same-origin", none | 200
+PostsController | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "cross-site", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "cross-site", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "bogus", masked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | site "bogus", unmasked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | site "bogus", other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | site "bogus", none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | X-CSRF-Token masked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+PostsController | origin own, masked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | origin foreign, masked | ActionController::InvalidCrossOriginRequest: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: "HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)"}]
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+PostsController | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+PostsController | per-form on, masked | 200
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PostsController#create
+PostsController | per-form on, other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PostsController#create
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site nil, masked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | site nil, unmasked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | site nil, other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site nil, garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site nil, none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "none", masked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | site "none", unmasked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | site "none", other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "none", garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "none", none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "same-origin", masked | 200
+OverriddenNameController | site "same-origin", unmasked | 200
+OverriddenNameController | site "same-origin", other | 200
+OverriddenNameController | site "same-origin", garbage | 200
+OverriddenNameController | site "same-origin", none | 200
+OverriddenNameController | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "cross-site", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "cross-site", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "bogus", masked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | site "bogus", unmasked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | site "bogus", other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "bogus", none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | X-CSRF-Token masked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | origin own, masked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | origin foreign, masked | ActionController::InvalidCrossOriginRequest: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: "HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)"}]
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+OverriddenNameController | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+OverriddenNameController | per-form on, masked | 200
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+OverriddenNameController | per-form on, other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for OverriddenNameController#overridden
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site nil, masked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | site nil, unmasked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | site nil, other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site nil, garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site nil, none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "none", masked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | site "none", unmasked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | site "none", other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "none", garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "none", none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "same-origin", masked | 200
+PrivateNameController | site "same-origin", unmasked | 200
+PrivateNameController | site "same-origin", other | 200
+PrivateNameController | site "same-origin", garbage | 200
+PrivateNameController | site "same-origin", none | 200
+PrivateNameController | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "cross-site", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "cross-site", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "bogus", masked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | site "bogus", unmasked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | site "bogus", other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "bogus", none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | X-CSRF-Token masked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | origin own, masked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | origin foreign, masked | ActionController::InvalidCrossOriginRequest: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: "HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)"}]
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+PrivateNameController | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+PrivateNameController | per-form on, masked | 200
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+PrivateNameController | per-form on, other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for PrivateNameController#private
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site nil, masked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | site nil, unmasked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | site nil, other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site nil, garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site nil, none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "none", masked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | site "none", unmasked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | site "none", other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "none", garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "none", none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "none", message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "none", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "same-origin", masked | 200
+anonymous PostsController | site "same-origin", unmasked | 200
+anonymous PostsController | site "same-origin", other | 200
+anonymous PostsController | site "same-origin", garbage | 200
+anonymous PostsController | site "same-origin", none | 200
+anonymous PostsController | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "cross-site", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "cross-site", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "bogus", masked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | site "bogus", unmasked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | site "bogus", other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "bogus", none | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: "bogus", message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "bogus", message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | X-CSRF-Token masked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | origin own, masked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | origin foreign, masked | ActionController::InvalidCrossOriginRequest: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: nil, message: "HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)"}]
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+anonymous PostsController | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+anonymous PostsController | per-form on, masked | 200
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for #create
+anonymous PostsController | per-form on, other | ActionController::InvalidCrossOriginRequest: Can't verify CSRF token authenticity.
+    ["csrf_token_fallback", {controller: nil, action: "create", sec_fetch_site: nil, message: nil}]
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: nil, message: "Can't verify CSRF token authenticity."}]
+    log: Falling back to CSRF token verification for #create
+    log: Can't verify CSRF token authenticity.
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, masked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, unmasked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", masked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", unmasked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", unmasked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", other | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", garbage | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", none | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", masked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", unmasked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token masked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin own, masked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, masked | accepted
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "OmniAuth::RailsCsrfProtection::TokenVerifier", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for OmniAuth::RailsCsrfProtection::TokenVerifier
+VerifierWithName | site nil, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site nil, unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site nil, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site nil, garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site nil, none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "none", masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "none", unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "same-origin", masked | accepted
+VerifierWithName | site "same-origin", unmasked | accepted
+VerifierWithName | site "same-origin", other | accepted
+VerifierWithName | site "same-origin", garbage | accepted
+VerifierWithName | site "same-origin", none | accepted
+VerifierWithName | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "bogus", masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "bogus", unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | X-CSRF-Token masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | origin own, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithName | per-form on, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithName | per-form on, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithName", action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithName
+VerifierWithPrivateName | site nil, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site nil, unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site nil, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site nil, garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site nil, none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "none", masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "none", unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "same-origin", masked | accepted
+VerifierWithPrivateName | site "same-origin", unmasked | accepted
+VerifierWithPrivateName | site "same-origin", other | accepted
+VerifierWithPrivateName | site "same-origin", garbage | accepted
+VerifierWithPrivateName | site "same-origin", none | accepted
+VerifierWithPrivateName | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "bogus", masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "bogus", unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | X-CSRF-Token masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | origin own, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithPrivateName | per-form on, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithPrivateName | per-form on, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithPrivateName", action: "request", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithPrivateName#request
+VerifierWithMissing | site nil, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site nil, unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site nil, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site nil, garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site nil, none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "none", masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "none", unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "same-origin", masked | accepted
+VerifierWithMissing | site "same-origin", unmasked | accepted
+VerifierWithMissing | site "same-origin", other | accepted
+VerifierWithMissing | site "same-origin", garbage | accepted
+VerifierWithMissing | site "same-origin", none | accepted
+VerifierWithMissing | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "bogus", masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "bogus", unmasked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | X-CSRF-Token masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | origin own, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithMissing | per-form on, masked | accepted
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+VerifierWithMissing | per-form on, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: "VerifierWithMissing", action: "missing", sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for VerifierWithMissing#missing
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, masked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, unmasked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", masked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", unmasked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "none", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", unmasked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", other | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", garbage | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", none | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", masked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", unmasked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: "bogus", message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token masked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin own, masked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, masked | accepted
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+    ["csrf_token_fallback", {controller: nil, action: nil, sec_fetch_site: nil, message: nil}]
+    log: Falling back to CSRF token verification for 
+== header_only
+PostsController | site nil, masked | 200
+PostsController | site nil, unmasked | 200
+PostsController | site nil, other | 200
+PostsController | site nil, garbage | 200
+PostsController | site nil, none | 200
+PostsController | site "none", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PostsController | site "none", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PostsController | site "none", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PostsController | site "none", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PostsController | site "none", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PostsController | site "same-origin", masked | 200
+PostsController | site "same-origin", unmasked | 200
+PostsController | site "same-origin", other | 200
+PostsController | site "same-origin", garbage | 200
+PostsController | site "same-origin", none | 200
+PostsController | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "cross-site", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "cross-site", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PostsController | site "bogus", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PostsController | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PostsController | site "bogus", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PostsController | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PostsController | site "bogus", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PostsController | X-CSRF-Token masked | 200
+PostsController | X-CSRF-Token other | 200
+PostsController | origin own, masked | 200
+PostsController | origin foreign, masked | ActionController::InvalidCrossOriginRequest: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    ["csrf_request_blocked", {controller: "PostsController", action: "create", sec_fetch_site: nil, message: "HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)"}]
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+PostsController | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+PostsController | per-form on, masked | 200
+PostsController | per-form on, other | 200
+OverriddenNameController | site nil, masked | 200
+OverriddenNameController | site nil, unmasked | 200
+OverriddenNameController | site nil, other | 200
+OverriddenNameController | site nil, garbage | 200
+OverriddenNameController | site nil, none | 200
+OverriddenNameController | site "none", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+OverriddenNameController | site "none", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+OverriddenNameController | site "none", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+OverriddenNameController | site "none", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+OverriddenNameController | site "none", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+OverriddenNameController | site "same-origin", masked | 200
+OverriddenNameController | site "same-origin", unmasked | 200
+OverriddenNameController | site "same-origin", other | 200
+OverriddenNameController | site "same-origin", garbage | 200
+OverriddenNameController | site "same-origin", none | 200
+OverriddenNameController | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "cross-site", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "cross-site", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+OverriddenNameController | site "bogus", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+OverriddenNameController | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+OverriddenNameController | site "bogus", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+OverriddenNameController | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+OverriddenNameController | site "bogus", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+OverriddenNameController | X-CSRF-Token masked | 200
+OverriddenNameController | X-CSRF-Token other | 200
+OverriddenNameController | origin own, masked | 200
+OverriddenNameController | origin foreign, masked | ActionController::InvalidCrossOriginRequest: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    ["csrf_request_blocked", {controller: "OverriddenNameController", action: "overridden", sec_fetch_site: nil, message: "HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)"}]
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+OverriddenNameController | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+OverriddenNameController | per-form on, masked | 200
+OverriddenNameController | per-form on, other | 200
+PrivateNameController | site nil, masked | 200
+PrivateNameController | site nil, unmasked | 200
+PrivateNameController | site nil, other | 200
+PrivateNameController | site nil, garbage | 200
+PrivateNameController | site nil, none | 200
+PrivateNameController | site "none", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PrivateNameController | site "none", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PrivateNameController | site "none", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PrivateNameController | site "none", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PrivateNameController | site "none", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+PrivateNameController | site "same-origin", masked | 200
+PrivateNameController | site "same-origin", unmasked | 200
+PrivateNameController | site "same-origin", other | 200
+PrivateNameController | site "same-origin", garbage | 200
+PrivateNameController | site "same-origin", none | 200
+PrivateNameController | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "cross-site", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "cross-site", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+PrivateNameController | site "bogus", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PrivateNameController | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PrivateNameController | site "bogus", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PrivateNameController | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PrivateNameController | site "bogus", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+PrivateNameController | X-CSRF-Token masked | 200
+PrivateNameController | X-CSRF-Token other | 200
+PrivateNameController | origin own, masked | 200
+PrivateNameController | origin foreign, masked | ActionController::InvalidCrossOriginRequest: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    ["csrf_request_blocked", {controller: "PrivateNameController", action: "private", sec_fetch_site: nil, message: "HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)"}]
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+PrivateNameController | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+PrivateNameController | per-form on, masked | 200
+PrivateNameController | per-form on, other | 200
+anonymous PostsController | site nil, masked | 200
+anonymous PostsController | site nil, unmasked | 200
+anonymous PostsController | site nil, other | 200
+anonymous PostsController | site nil, garbage | 200
+anonymous PostsController | site nil, none | 200
+anonymous PostsController | site "none", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+anonymous PostsController | site "none", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+anonymous PostsController | site "none", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+anonymous PostsController | site "none", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+anonymous PostsController | site "none", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("none")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "none", message: "Sec-Fetch-Site header is missing or invalid (\"none\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("none")
+anonymous PostsController | site "same-origin", masked | 200
+anonymous PostsController | site "same-origin", unmasked | 200
+anonymous PostsController | site "same-origin", other | 200
+anonymous PostsController | site "same-origin", garbage | 200
+anonymous PostsController | site "same-origin", none | 200
+anonymous PostsController | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "cross-site", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "cross-site", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "cross-site", message: "Sec-Fetch-Site header (cross-site) indicates a cross-site request"}]
+    log: Sec-Fetch-Site header (cross-site) indicates a cross-site request
+anonymous PostsController | site "bogus", masked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+anonymous PostsController | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+anonymous PostsController | site "bogus", other | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+anonymous PostsController | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+anonymous PostsController | site "bogus", none | ActionController::InvalidCrossOriginRequest: Sec-Fetch-Site header is missing or invalid ("bogus")
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: "bogus", message: "Sec-Fetch-Site header is missing or invalid (\"bogus\")"}]
+    log: Sec-Fetch-Site header is missing or invalid ("bogus")
+anonymous PostsController | X-CSRF-Token masked | 200
+anonymous PostsController | X-CSRF-Token other | 200
+anonymous PostsController | origin own, masked | 200
+anonymous PostsController | origin foreign, masked | ActionController::InvalidCrossOriginRequest: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    ["csrf_request_blocked", {controller: nil, action: "create", sec_fetch_site: nil, message: "HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)"}]
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+anonymous PostsController | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+anonymous PostsController | per-form on, masked | 200
+anonymous PostsController | per-form on, other | 200
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, unmasked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, other | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, garbage | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, none | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", unmasked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", other | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", garbage | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", none | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token other | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin own, masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, other | accepted
+VerifierWithName | site nil, masked | accepted
+VerifierWithName | site nil, unmasked | accepted
+VerifierWithName | site nil, other | accepted
+VerifierWithName | site nil, garbage | accepted
+VerifierWithName | site nil, none | accepted
+VerifierWithName | site "none", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "none", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "same-origin", masked | accepted
+VerifierWithName | site "same-origin", unmasked | accepted
+VerifierWithName | site "same-origin", other | accepted
+VerifierWithName | site "same-origin", garbage | accepted
+VerifierWithName | site "same-origin", none | accepted
+VerifierWithName | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "bogus", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | X-CSRF-Token masked | accepted
+VerifierWithName | X-CSRF-Token other | accepted
+VerifierWithName | origin own, masked | accepted
+VerifierWithName | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithName | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithName | per-form on, masked | accepted
+VerifierWithName | per-form on, other | accepted
+VerifierWithPrivateName | site nil, masked | accepted
+VerifierWithPrivateName | site nil, unmasked | accepted
+VerifierWithPrivateName | site nil, other | accepted
+VerifierWithPrivateName | site nil, garbage | accepted
+VerifierWithPrivateName | site nil, none | accepted
+VerifierWithPrivateName | site "none", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "none", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "same-origin", masked | accepted
+VerifierWithPrivateName | site "same-origin", unmasked | accepted
+VerifierWithPrivateName | site "same-origin", other | accepted
+VerifierWithPrivateName | site "same-origin", garbage | accepted
+VerifierWithPrivateName | site "same-origin", none | accepted
+VerifierWithPrivateName | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "bogus", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | X-CSRF-Token masked | accepted
+VerifierWithPrivateName | X-CSRF-Token other | accepted
+VerifierWithPrivateName | origin own, masked | accepted
+VerifierWithPrivateName | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithPrivateName | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithPrivateName | per-form on, masked | accepted
+VerifierWithPrivateName | per-form on, other | accepted
+VerifierWithMissing | site nil, masked | accepted
+VerifierWithMissing | site nil, unmasked | accepted
+VerifierWithMissing | site nil, other | accepted
+VerifierWithMissing | site nil, garbage | accepted
+VerifierWithMissing | site nil, none | accepted
+VerifierWithMissing | site "none", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "none", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "same-origin", masked | accepted
+VerifierWithMissing | site "same-origin", unmasked | accepted
+VerifierWithMissing | site "same-origin", other | accepted
+VerifierWithMissing | site "same-origin", garbage | accepted
+VerifierWithMissing | site "same-origin", none | accepted
+VerifierWithMissing | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "bogus", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | X-CSRF-Token masked | accepted
+VerifierWithMissing | X-CSRF-Token other | accepted
+VerifierWithMissing | origin own, masked | accepted
+VerifierWithMissing | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+VerifierWithMissing | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithMissing | per-form on, masked | accepted
+VerifierWithMissing | per-form on, other | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, unmasked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, other | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, garbage | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, none | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", unmasked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", other | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", garbage | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", none | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", unmasked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", other | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", garbage | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", none | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token other | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin own, masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin foreign, masked | ActionController::InvalidCrossOriginRequest: ActionController::InvalidCrossOriginRequest
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin null, masked | ActionController::InvalidCrossOriginRequest: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, other | accepted

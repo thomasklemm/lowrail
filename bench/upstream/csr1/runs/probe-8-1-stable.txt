@@ -1,0 +1,361 @@
+== token (8.1)
+PostsController | site nil, masked | 200
+PostsController | site nil, unmasked | 200
+PostsController | site nil, other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site nil, garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site nil, none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "none", masked | 200
+PostsController | site "none", unmasked | 200
+PostsController | site "none", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "none", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "none", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "same-origin", masked | 200
+PostsController | site "same-origin", unmasked | 200
+PostsController | site "same-origin", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "same-origin", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "cross-site", masked | 200
+PostsController | site "cross-site", unmasked | 200
+PostsController | site "cross-site", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "cross-site", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "bogus", masked | 200
+PostsController | site "bogus", unmasked | 200
+PostsController | site "bogus", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "bogus", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | site "bogus", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | X-CSRF-Token masked | 200
+PostsController | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PostsController | origin own, masked | 200
+PostsController | origin foreign, masked | ActionController::InvalidAuthenticityToken: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+PostsController | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+PostsController | per-form on, masked | 200
+PostsController | per-form on, other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site nil, masked | 200
+OverriddenNameController | site nil, unmasked | 200
+OverriddenNameController | site nil, other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site nil, garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site nil, none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "none", masked | 200
+OverriddenNameController | site "none", unmasked | 200
+OverriddenNameController | site "none", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "none", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "none", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "same-origin", masked | 200
+OverriddenNameController | site "same-origin", unmasked | 200
+OverriddenNameController | site "same-origin", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "same-origin", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "cross-site", masked | 200
+OverriddenNameController | site "cross-site", unmasked | 200
+OverriddenNameController | site "cross-site", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "cross-site", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "bogus", masked | 200
+OverriddenNameController | site "bogus", unmasked | 200
+OverriddenNameController | site "bogus", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "bogus", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | site "bogus", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | X-CSRF-Token masked | 200
+OverriddenNameController | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OverriddenNameController | origin own, masked | 200
+OverriddenNameController | origin foreign, masked | ActionController::InvalidAuthenticityToken: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+OverriddenNameController | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+OverriddenNameController | per-form on, masked | 200
+OverriddenNameController | per-form on, other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site nil, masked | 200
+PrivateNameController | site nil, unmasked | 200
+PrivateNameController | site nil, other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site nil, garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site nil, none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "none", masked | 200
+PrivateNameController | site "none", unmasked | 200
+PrivateNameController | site "none", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "none", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "none", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "same-origin", masked | 200
+PrivateNameController | site "same-origin", unmasked | 200
+PrivateNameController | site "same-origin", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "same-origin", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "cross-site", masked | 200
+PrivateNameController | site "cross-site", unmasked | 200
+PrivateNameController | site "cross-site", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "cross-site", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "bogus", masked | 200
+PrivateNameController | site "bogus", unmasked | 200
+PrivateNameController | site "bogus", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "bogus", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | site "bogus", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | X-CSRF-Token masked | 200
+PrivateNameController | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+PrivateNameController | origin own, masked | 200
+PrivateNameController | origin foreign, masked | ActionController::InvalidAuthenticityToken: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+PrivateNameController | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+PrivateNameController | per-form on, masked | 200
+PrivateNameController | per-form on, other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site nil, masked | 200
+anonymous PostsController | site nil, unmasked | 200
+anonymous PostsController | site nil, other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site nil, garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site nil, none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "none", masked | 200
+anonymous PostsController | site "none", unmasked | 200
+anonymous PostsController | site "none", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "none", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "none", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "same-origin", masked | 200
+anonymous PostsController | site "same-origin", unmasked | 200
+anonymous PostsController | site "same-origin", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "same-origin", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "cross-site", masked | 200
+anonymous PostsController | site "cross-site", unmasked | 200
+anonymous PostsController | site "cross-site", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "cross-site", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "bogus", masked | 200
+anonymous PostsController | site "bogus", unmasked | 200
+anonymous PostsController | site "bogus", other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "bogus", garbage | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | site "bogus", none | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | X-CSRF-Token masked | 200
+anonymous PostsController | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+anonymous PostsController | origin own, masked | 200
+anonymous PostsController | origin foreign, masked | ActionController::InvalidAuthenticityToken: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+    log: HTTP Origin header (http://evil.example) didn't match request.base_url (http://example.com)
+anonymous PostsController | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+anonymous PostsController | per-form on, masked | 200
+anonymous PostsController | per-form on, other | ActionController::InvalidAuthenticityToken: Can't verify CSRF token authenticity.
+    log: Can't verify CSRF token authenticity.
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, unmasked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", unmasked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", unmasked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", unmasked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", unmasked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin own, masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin foreign, masked | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+OmniAuth::RailsCsrfProtection::TokenVerifier | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, masked | accepted
+OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site nil, masked | accepted
+VerifierWithName | site nil, unmasked | accepted
+VerifierWithName | site nil, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site nil, garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site nil, none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "none", masked | accepted
+VerifierWithName | site "none", unmasked | accepted
+VerifierWithName | site "none", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "none", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "none", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "same-origin", masked | accepted
+VerifierWithName | site "same-origin", unmasked | accepted
+VerifierWithName | site "same-origin", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "same-origin", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "cross-site", masked | accepted
+VerifierWithName | site "cross-site", unmasked | accepted
+VerifierWithName | site "cross-site", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "cross-site", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "bogus", masked | accepted
+VerifierWithName | site "bogus", unmasked | accepted
+VerifierWithName | site "bogus", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "bogus", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | site "bogus", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | X-CSRF-Token masked | accepted
+VerifierWithName | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | origin own, masked | accepted
+VerifierWithName | origin foreign, masked | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithName | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithName | per-form on, masked | accepted
+VerifierWithName | per-form on, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site nil, masked | accepted
+VerifierWithPrivateName | site nil, unmasked | accepted
+VerifierWithPrivateName | site nil, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site nil, garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site nil, none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "none", masked | accepted
+VerifierWithPrivateName | site "none", unmasked | accepted
+VerifierWithPrivateName | site "none", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "none", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "none", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "same-origin", masked | accepted
+VerifierWithPrivateName | site "same-origin", unmasked | accepted
+VerifierWithPrivateName | site "same-origin", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "same-origin", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "cross-site", masked | accepted
+VerifierWithPrivateName | site "cross-site", unmasked | accepted
+VerifierWithPrivateName | site "cross-site", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "cross-site", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "bogus", masked | accepted
+VerifierWithPrivateName | site "bogus", unmasked | accepted
+VerifierWithPrivateName | site "bogus", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "bogus", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | site "bogus", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | X-CSRF-Token masked | accepted
+VerifierWithPrivateName | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | origin own, masked | accepted
+VerifierWithPrivateName | origin foreign, masked | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithPrivateName | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithPrivateName | per-form on, masked | accepted
+VerifierWithPrivateName | per-form on, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site nil, masked | accepted
+VerifierWithMissing | site nil, unmasked | accepted
+VerifierWithMissing | site nil, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site nil, garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site nil, none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "none", masked | accepted
+VerifierWithMissing | site "none", unmasked | accepted
+VerifierWithMissing | site "none", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "none", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "none", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "same-origin", masked | accepted
+VerifierWithMissing | site "same-origin", unmasked | accepted
+VerifierWithMissing | site "same-origin", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "same-origin", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "cross-site", masked | accepted
+VerifierWithMissing | site "cross-site", unmasked | accepted
+VerifierWithMissing | site "cross-site", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "cross-site", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "bogus", masked | accepted
+VerifierWithMissing | site "bogus", unmasked | accepted
+VerifierWithMissing | site "bogus", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "bogus", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | site "bogus", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | X-CSRF-Token masked | accepted
+VerifierWithMissing | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | origin own, masked | accepted
+VerifierWithMissing | origin foreign, masked | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+VerifierWithMissing | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+VerifierWithMissing | per-form on, masked | accepted
+VerifierWithMissing | per-form on, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, unmasked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site nil, none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", unmasked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "none", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", unmasked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "same-origin", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", unmasked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "cross-site", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", unmasked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", garbage | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | site "bogus", none | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | X-CSRF-Token other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin own, masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin foreign, masked | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | origin null, masked | ActionController::InvalidAuthenticityToken: The browser returned a 'null' origin for a request with origin-based forgery protection turned on. This usually
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, masked | accepted
+anonymous OmniAuth::RailsCsrfProtection::TokenVerifier | per-form on, other | ActionController::InvalidAuthenticityToken: ActionController::InvalidAuthenticityToken

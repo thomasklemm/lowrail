@@ -1,0 +1,10 @@
+OmniAuth request phase
+  POST /auth/developer with an authenticity token
+    starts the developer request phase
+  POST /auth/developer with the authenticity token from the login page
+    starts the developer request phase
+  POST /auth/developer without an authenticity token
+    rejects the request
+  GET /auth/developer
+    does not start authentication
+4 examples, 0 failures

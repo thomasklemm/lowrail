@@ -1,0 +1,42 @@
+DEPRECATION WARNING: ActionController::InvalidAuthenticityToken has been deprecated and will be removed in Rails 8.3. Use ActionController::InvalidCrossOriginRequest instead. (called from OmniAuth::RailsCsrfProtection::TokenVerifier#_call at ~/src/gems/csr/gem/lib/omniauth/rails_csrf_protection/token_verifier.rb:62)
+Running test on Ruby 4.0.10 against Rails 8.2.0.alpha
+Run options: --seed 1
+
+# Running:
+
+F..DEPRECATION WARNING: ActionController::InvalidAuthenticityToken has been deprecated and will be removed in Rails 8.3. Use ActionController::InvalidCrossOriginRequest instead. (called from OmniAuth::RailsCsrfProtection::TokenVerifier#_call at ~/src/gems/csr/gem/lib/omniauth/rails_csrf_protection/token_verifier.rb:62)
+F
+
+
+  1) Failure:
+ApplicationTest#test_request_phrase_without_token_via_post [test/application_test.rb:16]:
+--- expected
++++ actual
+@@ -1 +1,3 @@
+-"ActionController::InvalidAuthenticityToken"
++# encoding: ASCII-8BIT
++#    valid: true
++"ActionController::InvalidCrossOriginRequest"
+
+
+  2) Failure:
+ApplicationTest#test_request_phrase_with_bad_token_via_post [test/application_test.rb:23]:
+--- expected
++++ actual
+@@ -1 +1,3 @@
+-"ActionController::InvalidAuthenticityToken"
++# encoding: ASCII-8BIT
++#    valid: true
++"ActionController::InvalidCrossOriginRequest"
+
+
+4 runs, 4 assertions, 2 failures, 0 errors, 0 skips
+Running test on Ruby 4.0.10 against Rails 8.2.0.alpha
+Run options: --seed 1
+
+# Running:
+
+.
+
+
+1 runs, 2 assertions, 0 failures, 0 errors, 0 skips
