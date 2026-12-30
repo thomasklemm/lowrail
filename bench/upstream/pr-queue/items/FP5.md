@@ -11,7 +11,7 @@ base: main
 built_on: "d0b049e3135e607a48c359957869917320914601"
 impact: "Only the first redirect sets the shared notice on main and 8-1-stable."
 evidence: [bench/upstream/forgotten-places-1230/reuse.rb, bench/upstream/forgotten-places-1230/redirects.rb, docs/upstream/forgotten-places-1230.md]
-rank: 5
+rank: 6
 risky: false
 contributing: "Read CONTRIBUTING and template. One change, explain why, failing regression test, no CHANGELOG for minor fixes. No CLA, sign-off or AI disclosure requested there. No AI_POLICY found."
 ci: {head: "3ea3b7d732bb350661d702b3ea5238b9185a8ba7", ran: ["cd actionpack && PARALLEL_WORKERS=2 BUNDLE_GEMFILE=$PWD/../../ControllerGemfile bin/test (component bundle, 4689 tests, no skips)", "rubocop _1.90.0_ actionpack/lib/action_controller/metal/{flash,redirecting}.rb actionpack/test/controller/redirect_test.rb"], skipped: ["Full Rails bundle and hosted Buildkite not run."]}

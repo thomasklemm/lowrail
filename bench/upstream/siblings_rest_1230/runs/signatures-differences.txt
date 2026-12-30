@@ -1,0 +1,225 @@
+3477 cases, 112 differ
+8.1:  ActiveSupport::HashWithIndifferentAccess plain fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: ActiveSupport::HashWithIndifferentAccess plain fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys block {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys block {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys! {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys! {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys block {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys block {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys! {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys! {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1, "a" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys block {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys block {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1, "a" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys! {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys! {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1, "a" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 4, "b" => {"c" => [{"d" => 1}]}, 3 => nil} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys block {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys block {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess plain transform_keys! {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: ActiveSupport::HashWithIndifferentAccess plain transform_keys! {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 4, "b" => {"c" => [{"d" => 1}]}, 3 => nil} default=nil
+8.1:  Sub plain fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: Sub plain fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  Sub plain transform_keys {a: :x} => Sub {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: Sub plain transform_keys {a: :x} => Sub {"x" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  Sub plain transform_keys block {a: :x} => Sub {"a!" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+main: Sub plain transform_keys block {a: :x} => Sub {"x" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+8.1:  Sub plain transform_keys! {a: :x} => Sub {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: Sub plain transform_keys! {a: :x} => Sub {"x" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  Sub plain transform_keys {a: "b"} => Sub {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: Sub plain transform_keys {a: "b"} => Sub {"b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  Sub plain transform_keys block {a: "b"} => Sub {"a!" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+main: Sub plain transform_keys block {a: "b"} => Sub {"b" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+8.1:  Sub plain transform_keys! {a: "b"} => Sub {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: Sub plain transform_keys! {a: "b"} => Sub {"b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  Sub plain transform_keys {b: :a, a: :b} => Sub {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: Sub plain transform_keys {b: :a, a: :b} => Sub {"b" => 1, "a" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  Sub plain transform_keys block {b: :a, a: :b} => Sub {"a!" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+main: Sub plain transform_keys block {b: :a, a: :b} => Sub {"b" => 1, "a" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+8.1:  Sub plain transform_keys! {b: :a, a: :b} => Sub {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: Sub plain transform_keys! {b: :a, a: :b} => Sub {"b" => 1, "a" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+8.1:  Sub plain transform_keys {a: nil} => Sub {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: Sub plain transform_keys {a: nil} => Sub {nil => 4, "b" => {"c" => [{"d" => 1}]}, 3 => nil} default=nil
+8.1:  Sub plain transform_keys block {a: nil} => Sub {"a!" => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+main: Sub plain transform_keys block {a: nil} => Sub {nil => 1, "b!" => {"c" => [{"d" => 1}]}, "3!" => nil, "!" => 4} default=nil
+8.1:  Sub plain transform_keys! {a: nil} => Sub {"a" => 1, "b" => {"c" => [{"d" => 1}]}, 3 => nil, nil => 4} default=nil
+main: Sub plain transform_keys! {a: nil} => Sub {nil => 4, "b" => {"c" => [{"d" => 1}]}, 3 => nil} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess empty fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: ActiveSupport::HashWithIndifferentAccess empty fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  Sub empty fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: Sub empty fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  ActiveSupport::HashWithIndifferentAccess default fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: ActiveSupport::HashWithIndifferentAccess default fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys block {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys block {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys! {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=7
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys! {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=7
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys block {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys block {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys! {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=7
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys! {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=7
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys block {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys block {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys! {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=7
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys! {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=7
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys block {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys block {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess default transform_keys! {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=7
+main: ActiveSupport::HashWithIndifferentAccess default transform_keys! {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=7
+8.1:  Sub default fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: Sub default fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  Sub default transform_keys {a: :x} => Sub {"a" => 1} default=nil
+main: Sub default transform_keys {a: :x} => Sub {"x" => 1} default=nil
+8.1:  Sub default transform_keys block {a: :x} => Sub {"a!" => 1} default=nil
+main: Sub default transform_keys block {a: :x} => Sub {"x" => 1} default=nil
+8.1:  Sub default transform_keys! {a: :x} => Sub {"a" => 1} default=7
+main: Sub default transform_keys! {a: :x} => Sub {"x" => 1} default=7
+8.1:  Sub default transform_keys {a: "b"} => Sub {"a" => 1} default=nil
+main: Sub default transform_keys {a: "b"} => Sub {"b" => 1} default=nil
+8.1:  Sub default transform_keys block {a: "b"} => Sub {"a!" => 1} default=nil
+main: Sub default transform_keys block {a: "b"} => Sub {"b" => 1} default=nil
+8.1:  Sub default transform_keys! {a: "b"} => Sub {"a" => 1} default=7
+main: Sub default transform_keys! {a: "b"} => Sub {"b" => 1} default=7
+8.1:  Sub default transform_keys {b: :a, a: :b} => Sub {"a" => 1} default=nil
+main: Sub default transform_keys {b: :a, a: :b} => Sub {"b" => 1} default=nil
+8.1:  Sub default transform_keys block {b: :a, a: :b} => Sub {"a!" => 1} default=nil
+main: Sub default transform_keys block {b: :a, a: :b} => Sub {"b" => 1} default=nil
+8.1:  Sub default transform_keys! {b: :a, a: :b} => Sub {"a" => 1} default=7
+main: Sub default transform_keys! {b: :a, a: :b} => Sub {"b" => 1} default=7
+8.1:  Sub default transform_keys {a: nil} => Sub {"a" => 1} default=nil
+main: Sub default transform_keys {a: nil} => Sub {nil => 1} default=nil
+8.1:  Sub default transform_keys block {a: nil} => Sub {"a!" => 1} default=nil
+main: Sub default transform_keys block {a: nil} => Sub {nil => 1} default=nil
+8.1:  Sub default transform_keys! {a: nil} => Sub {"a" => 1} default=7
+main: Sub default transform_keys! {a: nil} => Sub {nil => 1} default=7
+8.1:  ActiveSupport::HashWithIndifferentAccess proc fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: ActiveSupport::HashWithIndifferentAccess proc fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys block {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys block {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys! {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys! {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys block {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys block {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys! {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys! {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys block {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys block {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys! {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys! {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys block {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys block {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess proc transform_keys! {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess proc transform_keys! {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=nil
+8.1:  Sub proc fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: Sub proc fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  Sub proc transform_keys {a: :x} => Sub {"a" => 1} default=nil
+main: Sub proc transform_keys {a: :x} => Sub {"x" => 1} default=nil
+8.1:  Sub proc transform_keys block {a: :x} => Sub {"a!" => 1} default=nil
+main: Sub proc transform_keys block {a: :x} => Sub {"x" => 1} default=nil
+8.1:  Sub proc transform_keys! {a: :x} => Sub {"a" => 1} default=nil
+main: Sub proc transform_keys! {a: :x} => Sub {"x" => 1} default=nil
+8.1:  Sub proc transform_keys {a: "b"} => Sub {"a" => 1} default=nil
+main: Sub proc transform_keys {a: "b"} => Sub {"b" => 1} default=nil
+8.1:  Sub proc transform_keys block {a: "b"} => Sub {"a!" => 1} default=nil
+main: Sub proc transform_keys block {a: "b"} => Sub {"b" => 1} default=nil
+8.1:  Sub proc transform_keys! {a: "b"} => Sub {"a" => 1} default=nil
+main: Sub proc transform_keys! {a: "b"} => Sub {"b" => 1} default=nil
+8.1:  Sub proc transform_keys {b: :a, a: :b} => Sub {"a" => 1} default=nil
+main: Sub proc transform_keys {b: :a, a: :b} => Sub {"b" => 1} default=nil
+8.1:  Sub proc transform_keys block {b: :a, a: :b} => Sub {"a!" => 1} default=nil
+main: Sub proc transform_keys block {b: :a, a: :b} => Sub {"b" => 1} default=nil
+8.1:  Sub proc transform_keys! {b: :a, a: :b} => Sub {"a" => 1} default=nil
+main: Sub proc transform_keys! {b: :a, a: :b} => Sub {"b" => 1} default=nil
+8.1:  Sub proc transform_keys {a: nil} => Sub {"a" => 1} default=nil
+main: Sub proc transform_keys {a: nil} => Sub {nil => 1} default=nil
+8.1:  Sub proc transform_keys block {a: nil} => Sub {"a!" => 1} default=nil
+main: Sub proc transform_keys block {a: nil} => Sub {nil => 1} default=nil
+8.1:  Sub proc transform_keys! {a: nil} => Sub {"a" => 1} default=nil
+main: Sub proc transform_keys! {a: nil} => Sub {nil => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: ActiveSupport::HashWithIndifferentAccess identity fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys block {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys block {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys! {a: :x} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys! {a: :x} => ActiveSupport::HashWithIndifferentAccess {"x" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys block {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys block {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys! {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys! {a: "b"} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys block {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys block {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys! {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys! {b: :a, a: :b} => ActiveSupport::HashWithIndifferentAccess {"b" => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys block {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a!" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys block {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess identity transform_keys! {a: nil} => ActiveSupport::HashWithIndifferentAccess {"a" => 1} default=nil
+main: ActiveSupport::HashWithIndifferentAccess identity transform_keys! {a: nil} => ActiveSupport::HashWithIndifferentAccess {nil => 1} default=nil
+8.1:  Sub identity fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: Sub identity fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  Sub identity transform_keys {a: :x} => Sub {"a" => 1} default=nil
+main: Sub identity transform_keys {a: :x} => Sub {"x" => 1} default=nil
+8.1:  Sub identity transform_keys block {a: :x} => Sub {"a!" => 1} default=nil
+main: Sub identity transform_keys block {a: :x} => Sub {"x" => 1} default=nil
+8.1:  Sub identity transform_keys! {a: :x} => Sub {"a" => 1} default=nil
+main: Sub identity transform_keys! {a: :x} => Sub {"x" => 1} default=nil
+8.1:  Sub identity transform_keys {a: "b"} => Sub {"a" => 1} default=nil
+main: Sub identity transform_keys {a: "b"} => Sub {"b" => 1} default=nil
+8.1:  Sub identity transform_keys block {a: "b"} => Sub {"a!" => 1} default=nil
+main: Sub identity transform_keys block {a: "b"} => Sub {"b" => 1} default=nil
+8.1:  Sub identity transform_keys! {a: "b"} => Sub {"a" => 1} default=nil
+main: Sub identity transform_keys! {a: "b"} => Sub {"b" => 1} default=nil
+8.1:  Sub identity transform_keys {b: :a, a: :b} => Sub {"a" => 1} default=nil
+main: Sub identity transform_keys {b: :a, a: :b} => Sub {"b" => 1} default=nil
+8.1:  Sub identity transform_keys block {b: :a, a: :b} => Sub {"a!" => 1} default=nil
+main: Sub identity transform_keys block {b: :a, a: :b} => Sub {"b" => 1} default=nil
+8.1:  Sub identity transform_keys! {b: :a, a: :b} => Sub {"a" => 1} default=nil
+main: Sub identity transform_keys! {b: :a, a: :b} => Sub {"b" => 1} default=nil
+8.1:  Sub identity transform_keys {a: nil} => Sub {"a" => 1} default=nil
+main: Sub identity transform_keys {a: nil} => Sub {nil => 1} default=nil
+8.1:  Sub identity transform_keys block {a: nil} => Sub {"a!" => 1} default=nil
+main: Sub identity transform_keys block {a: nil} => Sub {nil => 1} default=nil
+8.1:  Sub identity transform_keys! {a: nil} => Sub {"a" => 1} default=nil
+main: Sub identity transform_keys! {a: nil} => Sub {nil => 1} default=nil
+8.1:  ActiveSupport::HashWithIndifferentAccess like fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: ActiveSupport::HashWithIndifferentAccess like fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  Sub like fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: Sub like fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  ActiveSupport::HashWithIndifferentAccess array fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: ActiveSupport::HashWithIndifferentAccess array fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  Sub array fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: Sub array fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  ActiveSupport::HashWithIndifferentAccess nil fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: ActiveSupport::HashWithIndifferentAccess nil fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)
+8.1:  Sub nil fetch none => ArgumentError: wrong number of arguments (given 0, expected 1+)
+main: Sub nil fetch none => ArgumentError: wrong number of arguments (given 0, expected 1..2)

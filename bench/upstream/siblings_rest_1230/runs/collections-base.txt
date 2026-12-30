@@ -1,0 +1,244 @@
+plain each => "<li>i1</li>\n<li>i2</li>\n<li>i3</li>\n" safe=false
+plain collection => "<li>i1</li>\n<li>i2</li>\n<li>i3</li>\n" safe=true
+plain collection spacer => "<li>i1</li>\n<hr><li>i2</li>\n<hr><li>i3</li>\n" safe=true
+plain collection layout => "{<li>i1</li>\n}{<li>i2</li>\n}{<li>i3</li>\n}" safe=true
+plain collection block => "<li>i1</li>\n<li>i2</li>\n<li>i3</li>\n" safe=true
+plain inside template => "A<li>i1</li>\n<li>i2</li>\n<li>i3</li>\nB" safe=true
+plain hidden only => "<li>i2</li>\n" safe=true
+return_first each => "<li>i1</li>\n<li>i3</li>\n" safe=false
+return_first collection => "<li>i1</li>\n<li>i3</li>\n" safe=true
+return_first collection spacer => "<li>i1</li>\n<hr><hr><li>i3</li>\n" safe=true
+return_first collection layout => "{<li>i1</li>\n}{}{<li>i3</li>\n}" safe=true
+return_first collection block => "<li>i1</li>\n<li>i3</li>\n" safe=true
+return_first inside template => "A<li>i1</li>\n<li>i3</li>\nB" safe=true
+return_first hidden only => "" safe=true
+return_after_markup each => "<li>i1</li>\n<li>i3</li>\n" safe=false
+return_after_markup collection => "<li>i1</li>\n<li><li>i3</li>\n" safe=true
+return_after_markup collection spacer => "<li>i1</li>\n<hr><li><hr><li>i3</li>\n" safe=true
+return_after_markup collection layout => "{<li>i1</li>\n}{}{<li>i3</li>\n}" safe=true
+return_after_markup collection block => "<li>i1</li>\n<li><li>i3</li>\n" safe=true
+return_after_markup inside template => "A<li>i1</li>\n<li><li>i3</li>\nB" safe=true
+return_after_markup hidden only => "<li>" safe=true
+return_after_text each => "<h2>Item</h2>\n<p>i1</p>\n<h2>Item</h2>\n<p>i3</p>\n" safe=false
+return_after_text collection => "<h2>Item</h2>\n<p>i1</p>\n<h2>Item</h2>\n<h2>Item</h2>\n<p>i3</p>\n" safe=true
+return_after_text collection spacer => "<h2>Item</h2>\n<p>i1</p>\n<hr><h2>Item</h2>\n<hr><h2>Item</h2>\n<p>i3</p>\n" safe=true
+return_after_text collection layout => "{<h2>Item</h2>\n<p>i1</p>\n}{}{<h2>Item</h2>\n<p>i3</p>\n}" safe=true
+return_after_text collection block => "<h2>Item</h2>\n<p>i1</p>\n<h2>Item</h2>\n<h2>Item</h2>\n<p>i3</p>\n" safe=true
+return_after_text inside template => "A<h2>Item</h2>\n<p>i1</p>\n<h2>Item</h2>\n<h2>Item</h2>\n<p>i3</p>\nB" safe=true
+return_after_text hidden only => "<h2>Item</h2>\n" safe=true
+return_other each => "<li>a</li><li>i2</li>\n<li>a</li>" safe=false
+return_other collection => "<li>a</li><li>a<li>a</li>" safe=true
+return_other collection spacer => "<li>a</li><hr><li>a<hr><li>a</li>" safe=true
+return_other collection layout => "{<li>a</li>}{<li>i2</li>\n}{<li>a</li>}" safe=true
+return_other collection block => "<li>a</li><li>a<li>a</li>" safe=true
+return_other inside template => "A<li>a</li><li>a<li>a</li>B" safe=true
+return_other hidden only => "<li>a" safe=true
+return_string each => "é<u>é" safe=false
+return_string collection => "ééé" safe=true
+return_string collection spacer => "é<hr>é<hr>é" safe=true
+return_string collection layout => "{é}{&lt;u&gt;}{é}" safe=true
+return_string collection block => "ééé" safe=true
+return_string inside template => "AéééB" safe=true
+return_string hidden only => "é" safe=true
+return_empty each => "<li></li><li></li>" safe=false
+return_empty collection => "<li></li><li><li></li>" safe=true
+return_empty collection spacer => "<li></li><hr><li><hr><li></li>" safe=true
+return_empty collection layout => "{<li></li>}{}{<li></li>}" safe=true
+return_empty collection block => "<li></li><li><li></li>" safe=true
+return_empty inside template => "A<li></li><li><li></li>B" safe=true
+return_empty hidden only => "<li>" safe=true
+return_from_capture each => "<li><b>x</b></li><li><b>x</b></li>" safe=false
+return_from_capture collection => "<li><b>x</b></li><li><li><b>x</b></li>" safe=true
+return_from_capture collection spacer => "<li><b>x</b></li><hr><li><hr><li><b>x</b></li>" safe=true
+return_from_capture collection layout => "{<li><b>x</b></li>}{}{<li><b>x</b></li>}" safe=true
+return_from_capture collection block => "<li><b>x</b></li><li><li><b>x</b></li>" safe=true
+return_from_capture inside template => "A<li><b>x</b></li><li><li><b>x</b></li>B" safe=true
+return_from_capture hidden only => "<li>" safe=true
+return_from_yield each => "ézéz" safe=false
+return_from_yield collection => "ActionView::Template::Error: no block given (yield)" safe=false
+return_from_yield collection spacer => "ActionView::Template::Error: no block given (yield)" safe=false
+return_from_yield collection layout => "ActionView::Template::Error: no block given (yield)" safe=false
+return_from_yield collection block => "éYzéYéYz" safe=true
+return_from_yield inside template => "ActionView::Template::Error: no block given (yield)" safe=false
+return_from_yield hidden only => "ActionView::Template::Error: no block given (yield)" safe=false
+return_number each => "ab2ab" safe=false
+return_number collection => "abaab" safe=true
+return_number collection spacer => "ab<hr>a<hr>ab" safe=true
+return_number collection layout => "{ab}{2}{ab}" safe=true
+return_number collection block => "abaab" safe=true
+return_number inside template => "AabaabB" safe=true
+return_number hidden only => "a" safe=true
+next_loop each => "<b>1</b><b>2</b><b>1</b><b>2</b>" safe=false
+next_loop collection => "<b>1</b><b>2</b><b>1</b><b>2</b>" safe=true
+next_loop collection spacer => "<b>1</b><b>2</b><hr><hr><b>1</b><b>2</b>" safe=true
+next_loop collection layout => "{<b>1</b><b>2</b>}{}{<b>1</b><b>2</b>}" safe=true
+next_loop collection block => "<b>1</b><b>2</b><b>1</b><b>2</b>" safe=true
+next_loop inside template => "A<b>1</b><b>2</b><b>1</b><b>2</b>B" safe=true
+next_loop hidden only => "" safe=true
+capture each => "[<i>i1</i>][<i>i2</i>][<i>i3</i>]" safe=false
+capture collection => "[<i>i1</i>][<i>i2</i>][<i>i3</i>]" safe=true
+capture collection spacer => "[<i>i1</i>]<hr>[<i>i2</i>]<hr>[<i>i3</i>]" safe=true
+capture collection layout => "{[<i>i1</i>]}{[<i>i2</i>]}{[<i>i3</i>]}" safe=true
+capture collection block => "[<i>i1</i>][<i>i2</i>][<i>i3</i>]" safe=true
+capture inside template => "A[<i>i1</i>][<i>i2</i>][<i>i3</i>]B" safe=true
+capture hidden only => "[<i>i2</i>]" safe=true
+content_for each => "<p>i1</p><p>i2</p><p>i3</p>" safe=false
+content_for collection => "<p>i1</p><p>i2</p><p>i3</p>" safe=true
+content_for collection spacer => "<p>i1</p><hr><p>i2</p><hr><p>i3</p>" safe=true
+content_for collection layout => "{<p>i1</p>}{<p>i2</p>}{<p>i3</p>}" safe=true
+content_for collection block => "<p>i1</p><p>i2</p><p>i3</p>" safe=true
+content_for inside template => "A<p>i1</p><p>i2</p><p>i3</p>Bi1i2i3" safe=true
+content_for hidden only => "<p>i2</p>" safe=true
+provide each => "..." safe=false
+provide collection => "..." safe=true
+provide collection spacer => ".<hr>.<hr>." safe=true
+provide collection layout => "{.}{.}{.}" safe=true
+provide collection block => "..." safe=true
+provide inside template => "A...B" safe=true
+provide hidden only => "." safe=true
+concat each => "i1&lt;b&gt;i2&lt;b&gt;i3&lt;b&gt;" safe=false
+concat collection => "i1&lt;b&gt;i2&lt;b&gt;i3&lt;b&gt;" safe=true
+concat collection spacer => "i1&lt;b&gt;<hr>i2&lt;b&gt;<hr>i3&lt;b&gt;" safe=true
+concat collection layout => "{i1&lt;b&gt;}{i2&lt;b&gt;}{i3&lt;b&gt;}" safe=true
+concat collection block => "i1&lt;b&gt;i2&lt;b&gt;i3&lt;b&gt;" safe=true
+concat inside template => "Ai1&lt;b&gt;i2&lt;b&gt;i3&lt;b&gt;B" safe=true
+concat hidden only => "i2&lt;b&gt;" safe=true
+buffer each => "0|i10|i20|i3" safe=false
+buffer collection => "0|i14|i28|i3" safe=true
+buffer collection spacer => "0|i1<hr>8|i2<hr>16|i3" safe=true
+buffer collection layout => "{0|i1}{0|i2}{0|i3}" safe=true
+buffer collection block => "0|i14|i28|i3" safe=true
+buffer inside template => "A0|i14|i28|i3B" safe=true
+buffer hidden only => "0|i2" safe=true
+buffer_reset each => "i1i2i3" safe=false
+buffer_reset collection => "i1i2i3" safe=true
+buffer_reset collection spacer => "i1<hr>i2<hr>i3" safe=true
+buffer_reset collection layout => "{i1}{i2}{i3}" safe=true
+buffer_reset collection block => "i1i2i3" safe=true
+buffer_reset inside template => "Ai1i2i3B" safe=true
+buffer_reset hidden only => "i2" safe=true
+nested each => "<ul><li>i1</li>\n<li>i1</li>\n</ul><ul><li>i2</li>\n<li>i2</li>\n</ul><ul><li>i3</li>\n<li>i3</li>\n</ul>" safe=false
+nested collection => "<ul><li>i1</li>\n<li>i1</li>\n</ul><ul><li>i2</li>\n<li>i2</li>\n</ul><ul><li>i3</li>\n<li>i3</li>\n</ul>" safe=true
+nested collection spacer => "<ul><li>i1</li>\n<li>i1</li>\n</ul><hr><ul><li>i2</li>\n<li>i2</li>\n</ul><hr><ul><li>i3</li>\n<li>i3</li>\n</ul>" safe=true
+nested collection layout => "{<ul><li>i1</li>\n<li>i1</li>\n</ul>}{<ul><li>i2</li>\n<li>i2</li>\n</ul>}{<ul><li>i3</li>\n<li>i3</li>\n</ul>}" safe=true
+nested collection block => "<ul><li>i1</li>\n<li>i1</li>\n</ul><ul><li>i2</li>\n<li>i2</li>\n</ul><ul><li>i3</li>\n<li>i3</li>\n</ul>" safe=true
+nested inside template => "A<ul><li>i1</li>\n<li>i1</li>\n</ul><ul><li>i2</li>\n<li>i2</li>\n</ul><ul><li>i3</li>\n<li>i3</li>\n</ul>B" safe=true
+nested hidden only => "<ul><li>i2</li>\n<li>i2</li>\n</ul>" safe=true
+tag_block each => "<p>i1</p><p>i2</p><p>i3</p>" safe=false
+tag_block collection => "<p>i1</p><p>i2</p><p>i3</p>" safe=true
+tag_block collection spacer => "<p>i1</p><hr><p>i2</p><hr><p>i3</p>" safe=true
+tag_block collection layout => "{<p>i1</p>}{<p>i2</p>}{<p>i3</p>}" safe=true
+tag_block collection block => "<p>i1</p><p>i2</p><p>i3</p>" safe=true
+tag_block inside template => "A<p>i1</p><p>i2</p><p>i3</p>B" safe=true
+tag_block hidden only => "<p>i2</p>" safe=true
+content_tag_block each => "<p>x</p><p>x</p>" safe=false
+content_tag_block collection => "<p>x</p><p>x</p>" safe=true
+content_tag_block collection spacer => "<p>x</p><hr><hr><p>x</p>" safe=true
+content_tag_block collection layout => "{<p>x</p>}{}{<p>x</p>}" safe=true
+content_tag_block collection block => "<p>x</p><p>x</p>" safe=true
+content_tag_block inside template => "A<p>x</p><p>x</p>B" safe=true
+content_tag_block hidden only => "" safe=true
+rescue_part each => "<p></p><p>oops<p></p>" safe=false
+rescue_part collection => "<p></p><p>oops<p></p>" safe=true
+rescue_part collection spacer => "<p></p><hr><p>oops<hr><p></p>" safe=true
+rescue_part collection layout => "{<p></p>}{<p>oops}{<p></p>}" safe=true
+rescue_part collection block => "<p></p><p>oops<p></p>" safe=true
+rescue_part inside template => "A<p></p><p>oops<p></p>B" safe=true
+rescue_part hidden only => "<p>oops" safe=true
+raise_all each => "ActionView::Template::Error: boom" safe=false
+raise_all collection => "ActionView::Template::Error: boom" safe=false
+raise_all collection spacer => "ActionView::Template::Error: boom" safe=false
+raise_all collection layout => "ActionView::Template::Error: boom" safe=false
+raise_all collection block => "ActionView::Template::Error: boom" safe=false
+raise_all inside template => "ActionView::Template::Error: boom" safe=false
+raise_all hidden only => "ActionView::Template::Error: boom" safe=false
+yields each => "<p></p><p></p><p></p>" safe=false
+yields collection => "ActionView::Template::Error: no block given (yield)" safe=false
+yields collection spacer => "ActionView::Template::Error: no block given (yield)" safe=false
+yields collection layout => "ActionView::Template::Error: no block given (yield)" safe=false
+yields collection block => "<p>Y</p><p>Y</p><p>Y</p>" safe=true
+yields inside template => "ActionView::Template::Error: no block given (yield)" safe=false
+yields hidden only => "ActionView::Template::Error: no block given (yield)" safe=false
+yields_item each => "<p></p><p></p><p></p>" safe=false
+yields_item collection => "ActionView::Template::Error: no block given (yield)" safe=false
+yields_item collection spacer => "ActionView::Template::Error: no block given (yield)" safe=false
+yields_item collection layout => "ActionView::Template::Error: no block given (yield)" safe=false
+yields_item collection block => "<p>Yi1</p><p>Yi2</p><p>Yi3</p>" safe=true
+yields_item inside template => "ActionView::Template::Error: no block given (yield)" safe=false
+yields_item hidden only => "ActionView::Template::Error: no block given (yield)" safe=false
+empty each => "" safe=false
+empty collection => "" safe=true
+empty collection spacer => "<hr><hr>" safe=true
+empty collection layout => "{}{}{}" safe=true
+empty collection block => "" safe=true
+empty inside template => "AB" safe=true
+empty hidden only => "" safe=true
+blank each => "" safe=false
+blank collection => "" safe=true
+blank collection spacer => "<hr><hr>" safe=true
+blank collection layout => "{}{}{}" safe=true
+blank collection block => "" safe=true
+blank inside template => "AB" safe=true
+blank hidden only => "" safe=true
+counter each => "ActionView::Template::Error: undefined local variable or method 'item_counter' for an instance of #<Class:0x00007fa8768" safe=false
+counter collection => "0/3,1/3,2/3" safe=true
+counter collection spacer => "0/3,<hr>1/3,<hr>2/3" safe=true
+counter collection layout => "{0/3,}{1/3,}{2/3}" safe=true
+counter collection block => "0/3,1/3,2/3" safe=true
+counter inside template => "A0/3,1/3,2/3B" safe=true
+counter hidden only => "0/1" safe=true
+unsafe each => "&lt;b&gt;&lt;b&gt;&lt;b&gt;" safe=false
+unsafe collection => "&lt;b&gt;&lt;b&gt;&lt;b&gt;" safe=true
+unsafe collection spacer => "&lt;b&gt;<hr>&lt;b&gt;<hr>&lt;b&gt;" safe=true
+unsafe collection layout => "{&lt;b&gt;}{&lt;b&gt;}{&lt;b&gt;}" safe=true
+unsafe collection block => "&lt;b&gt;&lt;b&gt;&lt;b&gt;" safe=true
+unsafe inside template => "A&lt;b&gt;&lt;b&gt;&lt;b&gt;B" safe=true
+unsafe hidden only => "&lt;b&gt;" safe=true
+locals_write each => "111" safe=false
+locals_write collection => "111" safe=true
+locals_write collection spacer => "1<hr>1<hr>1" safe=true
+locals_write collection layout => "{1}{1}{1}" safe=true
+locals_write collection block => "111" safe=true
+locals_write inside template => "A111B" safe=true
+locals_write hidden only => "1" safe=true
+strict each => "i1-1i2-1i3-1" safe=false
+strict collection => "i1-1i2-1i3-1" safe=true
+strict collection spacer => "i1-1<hr>i2-1<hr>i3-1" safe=true
+strict collection layout => "{i1-1}{i2-1}{i3-1}" safe=true
+strict collection block => "i1-1i2-1i3-1" safe=true
+strict inside template => "Ai1-1i2-1i3-1B" safe=true
+strict hidden only => "i2-1" safe=true
+frozen each => "xxx" safe=false
+frozen collection => "xxx" safe=true
+frozen collection spacer => "x<hr>x<hr>x" safe=true
+frozen collection layout => "{x}{x}{x}" safe=true
+frozen collection block => "xxx" safe=true
+frozen inside template => "AxxxB" safe=true
+frozen hidden only => "x" safe=true
+instance each => "123" safe=false
+instance collection => "123" safe=true
+instance collection spacer => "1<hr>2<hr>3" safe=true
+instance collection layout => "{1}{2}{3}" safe=true
+instance collection block => "123" safe=true
+instance inside template => "A123B" safe=true
+instance hidden only => "1" safe=true
+raw each => "raw <b>raw <b>raw <b>" safe=false
+raw collection => "raw <b>raw <b>raw <b>" safe=true
+raw collection spacer => "raw <b><hr>raw <b><hr>raw <b>" safe=true
+raw collection layout => "{raw <b>}{raw <b>}{raw <b>}" safe=true
+raw collection block => "raw <b>raw <b>raw <b>" safe=true
+raw inside template => "Araw <b>raw <b>raw <b>B" safe=true
+raw hidden only => "raw <b>" safe=true
+ruby each => "<b>i1<b>i2<b>i3" safe=false
+ruby collection => "<b>i1<b>i2<b>i3" safe=true
+ruby collection spacer => "<b>i1<hr><b>i2<hr><b>i3" safe=true
+ruby collection layout => "{&lt;b&gt;i1}{&lt;b&gt;i2}{&lt;b&gt;i3}" safe=true
+ruby collection block => "<b>i1<b>i2<b>i3" safe=true
+ruby inside template => "A<b>i1<b>i2<b>i3B" safe=true
+ruby hidden only => "<b>i2" safe=true
+objects => "NoMethodError: undefined method 'include?' for nil" safe=false
+objects hidden => "NoMethodError: undefined method 'include?' for nil" safe=false
+object single => "NoMethodError: undefined method 'include?' for nil" safe=false
+empty => "none" safe=false
+spacer return => "NoMethodError: undefined method 'empty?' for nil" safe=false
+text => "<b> & <i>.\n<b> & <i><b> & <i>.\n" safe=true

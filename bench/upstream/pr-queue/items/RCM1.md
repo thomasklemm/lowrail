@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2c800-eee6-7264-8bea-05bdf35b3f0a
 evidence: [bench/upstream/siblings_1230]
 impact: "Unreleased 8.2 regression since 2026-08-12: a record that is in use while reset_column_information runs raises NoMethodError for every attribute override that calls super and for alias_attribute, until another record of the class is instantiated. Ordinary code: a migration or a spec that keeps a record across the reset. No public app confirmed to hit it."
-rank: 3
+rank: 4
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "3680c55a70dd47945097144bbf129110b6824dc7", ran: ["bundle exec rake test:sqlite3_mem in activerecord, Ruby 4.1.0: 11342 runs, 0 failures, 4 errors because this machine has no sqlite3 command", "attributes_test.rb with the lib of main: the new test fails", "bundle exec rubocop on the changed files"], skipped: ["PostgreSQL and MySQL", "the other frameworks", "the other Ruby versions of the CI matrix"]}

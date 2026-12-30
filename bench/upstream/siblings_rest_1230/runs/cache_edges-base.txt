@@ -1,0 +1,409 @@
+redis {} nil write => [true, -1]
+redis {} nil write_multi => [true, -1]
+redis {} nil fetch => ["3", -1]
+redis {} nil fetch_multi => [{"k" => "3"}, -1]
+redis {} nil increment twice => [1, -1, 3, -1]
+redis {} nil write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {} {expires_in: 100} write => [true, 100]
+redis {} {expires_in: 100} write_multi => [true, 100]
+redis {} {expires_in: 100} fetch => ["3", 100]
+redis {} {expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {} {expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {} {expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {} {expires_in: 0.5 seconds} write => [true, 0]
+redis {} {expires_in: 0.5 seconds} write_multi => [true, 0]
+redis {} {expires_in: 0.5 seconds} fetch => ["3", 0]
+redis {} {expires_in: 0.5 seconds} fetch_multi => [{"k" => "3"}, 0]
+redis {} {expires_in: 0.5 seconds} increment twice => [1, -2, 2, -2]
+redis {} {expires_in: 0.5 seconds} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {} {} expires_at write => [true, 100]
+redis {} {} expires_at write_multi => [true, 100]
+redis {} {} expires_at fetch => ["3", 100]
+redis {} {} expires_at fetch_multi => [{"k" => "3"}, 100]
+redis {} {} expires_at increment twice => [1, 100, 3, 100]
+redis {} {} expires_at write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {} {expires_in: 100, race_condition_ttl: 10} write => [true, 400]
+redis {} {expires_in: 100, race_condition_ttl: 10} write_multi => [true, 400]
+redis {} {expires_in: 100, race_condition_ttl: 10} fetch => ["3", 400]
+redis {} {expires_in: 100, race_condition_ttl: 10} fetch_multi => [{"k" => "3"}, 400]
+redis {} {expires_in: 100, race_condition_ttl: 10} increment twice => [1, 100, 3, 100]
+redis {} {expires_in: 100, race_condition_ttl: 10} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {} {raw: true, expires_in: 100} write => [true, 100]
+redis {} {raw: true, expires_in: 100} write_multi => [true, 100]
+redis {} {raw: true, expires_in: 100} fetch => ["3", 100]
+redis {} {raw: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {} {raw: true, expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {} {raw: true, expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {} {expires_in: nil} write => [true, -1]
+redis {} {expires_in: nil} write_multi => [true, -1]
+redis {} {expires_in: nil} fetch => ["3", -1]
+redis {} {expires_in: nil} fetch_multi => [{"k" => "3"}, -1]
+redis {} {expires_in: nil} increment twice => [1, -1, 3, -1]
+redis {} {expires_in: nil} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {} {unless_exist: true, expires_in: 100} write => [true, 100]
+redis {} {unless_exist: true, expires_in: 100} write_multi => [true, 100]
+redis {} {unless_exist: true, expires_in: 100} fetch => ["3", 100]
+redis {} {unless_exist: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {expires_in: 50} nil write => [true, 50]
+redis {expires_in: 50} nil write_multi => [true, 50]
+redis {expires_in: 50} nil fetch => ["3", 50]
+redis {expires_in: 50} nil fetch_multi => [{"k" => "3"}, 50]
+redis {expires_in: 50} nil increment twice => [1, 50, 3, 50]
+redis {expires_in: 50} nil write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {expires_in: 50} {expires_in: 100} write => [true, 100]
+redis {expires_in: 50} {expires_in: 100} write_multi => [true, 100]
+redis {expires_in: 50} {expires_in: 100} fetch => ["3", 100]
+redis {expires_in: 50} {expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {expires_in: 50} {expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {expires_in: 50} {expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {expires_in: 50} {expires_in: 0.5 seconds} write => [true, 0]
+redis {expires_in: 50} {expires_in: 0.5 seconds} write_multi => [true, 0]
+redis {expires_in: 50} {expires_in: 0.5 seconds} fetch => ["3", 0]
+redis {expires_in: 50} {expires_in: 0.5 seconds} fetch_multi => [{"k" => "3"}, 0]
+redis {expires_in: 50} {expires_in: 0.5 seconds} increment twice => [1, -2, 2, -2]
+redis {expires_in: 50} {expires_in: 0.5 seconds} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {expires_in: 50} {} expires_at write => [true, 100]
+redis {expires_in: 50} {} expires_at write_multi => [true, 100]
+redis {expires_in: 50} {} expires_at fetch => ["3", 100]
+redis {expires_in: 50} {} expires_at fetch_multi => [{"k" => "3"}, 100]
+redis {expires_in: 50} {} expires_at increment twice => [1, 100, 3, 100]
+redis {expires_in: 50} {} expires_at write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {expires_in: 50} {expires_in: 100, race_condition_ttl: 10} write => [true, 400]
+redis {expires_in: 50} {expires_in: 100, race_condition_ttl: 10} write_multi => [true, 400]
+redis {expires_in: 50} {expires_in: 100, race_condition_ttl: 10} fetch => ["3", 400]
+redis {expires_in: 50} {expires_in: 100, race_condition_ttl: 10} fetch_multi => [{"k" => "3"}, 400]
+redis {expires_in: 50} {expires_in: 100, race_condition_ttl: 10} increment twice => [1, 100, 3, 100]
+redis {expires_in: 50} {expires_in: 100, race_condition_ttl: 10} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {expires_in: 50} {raw: true, expires_in: 100} write => [true, 100]
+redis {expires_in: 50} {raw: true, expires_in: 100} write_multi => [true, 100]
+redis {expires_in: 50} {raw: true, expires_in: 100} fetch => ["3", 100]
+redis {expires_in: 50} {raw: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {expires_in: 50} {raw: true, expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {expires_in: 50} {raw: true, expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {expires_in: 50} {expires_in: nil} write => [true, -1]
+redis {expires_in: 50} {expires_in: nil} write_multi => [true, -1]
+redis {expires_in: 50} {expires_in: nil} fetch => ["3", -1]
+redis {expires_in: 50} {expires_in: nil} fetch_multi => [{"k" => "3"}, -1]
+redis {expires_in: 50} {expires_in: nil} increment twice => [1, -1, 3, -1]
+redis {expires_in: 50} {expires_in: nil} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {expires_in: 50} {unless_exist: true, expires_in: 100} write => [true, 100]
+redis {expires_in: 50} {unless_exist: true, expires_in: 100} write_multi => [true, 100]
+redis {expires_in: 50} {unless_exist: true, expires_in: 100} fetch => ["3", 100]
+redis {expires_in: 50} {unless_exist: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {race_condition_ttl: 10, expires_in: 50} nil write => [true, 350]
+redis {race_condition_ttl: 10, expires_in: 50} nil write_multi => [true, 350]
+redis {race_condition_ttl: 10, expires_in: 50} nil fetch => ["3", 350]
+redis {race_condition_ttl: 10, expires_in: 50} nil fetch_multi => [{"k" => "3"}, 350]
+redis {race_condition_ttl: 10, expires_in: 50} nil increment twice => [1, 50, 3, 50]
+redis {race_condition_ttl: 10, expires_in: 50} nil write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100} write => [true, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100} write_multi => [true, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100} fetch => ["3", 400]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100} fetch_multi => [{"k" => "3"}, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 0.5 seconds} write => [true, 300]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 0.5 seconds} write_multi => [true, 300]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 0.5 seconds} fetch => ["3", 300]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 0.5 seconds} fetch_multi => [{"k" => "3"}, 300]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 0.5 seconds} increment twice => [1, -2, 2, -2]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 0.5 seconds} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {race_condition_ttl: 10, expires_in: 50} {} expires_at write => [true, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {} expires_at write_multi => [true, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {} expires_at fetch => ["3", 400]
+redis {race_condition_ttl: 10, expires_in: 50} {} expires_at fetch_multi => [{"k" => "3"}, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {} expires_at increment twice => [1, 100, 3, 100]
+redis {race_condition_ttl: 10, expires_in: 50} {} expires_at write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100, race_condition_ttl: 10} write => [true, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100, race_condition_ttl: 10} write_multi => [true, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100, race_condition_ttl: 10} fetch => ["3", 400]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100, race_condition_ttl: 10} fetch_multi => [{"k" => "3"}, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100, race_condition_ttl: 10} increment twice => [1, 100, 3, 100]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: 100, race_condition_ttl: 10} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {race_condition_ttl: 10, expires_in: 50} {raw: true, expires_in: 100} write => [true, 100]
+redis {race_condition_ttl: 10, expires_in: 50} {raw: true, expires_in: 100} write_multi => [true, 100]
+redis {race_condition_ttl: 10, expires_in: 50} {raw: true, expires_in: 100} fetch => ["3", 100]
+redis {race_condition_ttl: 10, expires_in: 50} {raw: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {race_condition_ttl: 10, expires_in: 50} {raw: true, expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {race_condition_ttl: 10, expires_in: 50} {raw: true, expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: nil} write => [true, -1]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: nil} write_multi => [true, -1]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: nil} fetch => ["3", -1]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: nil} fetch_multi => [{"k" => "3"}, -1]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: nil} increment twice => [1, -1, 3, -1]
+redis {race_condition_ttl: 10, expires_in: 50} {expires_in: nil} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {race_condition_ttl: 10, expires_in: 50} {unless_exist: true, expires_in: 100} write => [true, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {unless_exist: true, expires_in: 100} write_multi => [true, 400]
+redis {race_condition_ttl: 10, expires_in: 50} {unless_exist: true, expires_in: 100} fetch => ["3", 400]
+redis {race_condition_ttl: 10, expires_in: 50} {unless_exist: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 400]
+redis {namespace: "n"} nil write => [true, -1]
+redis {namespace: "n"} nil write_multi => [true, -1]
+redis {namespace: "n"} nil fetch => ["3", -1]
+redis {namespace: "n"} nil fetch_multi => [{"k" => "3"}, -1]
+redis {namespace: "n"} nil increment twice => [1, -1, 3, -1]
+redis {namespace: "n"} nil write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {namespace: "n"} {expires_in: 100} write => [true, 100]
+redis {namespace: "n"} {expires_in: 100} write_multi => [true, 100]
+redis {namespace: "n"} {expires_in: 100} fetch => ["3", 100]
+redis {namespace: "n"} {expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {namespace: "n"} {expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {namespace: "n"} {expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {namespace: "n"} {expires_in: 0.5 seconds} write => [true, 0]
+redis {namespace: "n"} {expires_in: 0.5 seconds} write_multi => [true, 0]
+redis {namespace: "n"} {expires_in: 0.5 seconds} fetch => ["3", 0]
+redis {namespace: "n"} {expires_in: 0.5 seconds} fetch_multi => [{"k" => "3"}, 0]
+redis {namespace: "n"} {expires_in: 0.5 seconds} increment twice => [1, -2, 2, -2]
+redis {namespace: "n"} {expires_in: 0.5 seconds} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {namespace: "n"} {} expires_at write => [true, 100]
+redis {namespace: "n"} {} expires_at write_multi => [true, 100]
+redis {namespace: "n"} {} expires_at fetch => ["3", 100]
+redis {namespace: "n"} {} expires_at fetch_multi => [{"k" => "3"}, 100]
+redis {namespace: "n"} {} expires_at increment twice => [1, 100, 3, 100]
+redis {namespace: "n"} {} expires_at write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {namespace: "n"} {expires_in: 100, race_condition_ttl: 10} write => [true, 400]
+redis {namespace: "n"} {expires_in: 100, race_condition_ttl: 10} write_multi => [true, 400]
+redis {namespace: "n"} {expires_in: 100, race_condition_ttl: 10} fetch => ["3", 400]
+redis {namespace: "n"} {expires_in: 100, race_condition_ttl: 10} fetch_multi => [{"k" => "3"}, 400]
+redis {namespace: "n"} {expires_in: 100, race_condition_ttl: 10} increment twice => [1, 100, 3, 100]
+redis {namespace: "n"} {expires_in: 100, race_condition_ttl: 10} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {namespace: "n"} {raw: true, expires_in: 100} write => [true, 100]
+redis {namespace: "n"} {raw: true, expires_in: 100} write_multi => [true, 100]
+redis {namespace: "n"} {raw: true, expires_in: 100} fetch => ["3", 100]
+redis {namespace: "n"} {raw: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {namespace: "n"} {raw: true, expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {namespace: "n"} {raw: true, expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {namespace: "n"} {expires_in: nil} write => [true, -1]
+redis {namespace: "n"} {expires_in: nil} write_multi => [true, -1]
+redis {namespace: "n"} {expires_in: nil} fetch => ["3", -1]
+redis {namespace: "n"} {expires_in: nil} fetch_multi => [{"k" => "3"}, -1]
+redis {namespace: "n"} {expires_in: nil} increment twice => [1, -1, 3, -1]
+redis {namespace: "n"} {expires_in: nil} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {namespace: "n"} {unless_exist: true, expires_in: 100} write => [true, 100]
+redis {namespace: "n"} {unless_exist: true, expires_in: 100} write_multi => [true, 100]
+redis {namespace: "n"} {unless_exist: true, expires_in: 100} fetch => ["3", 100]
+redis {namespace: "n"} {unless_exist: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {pool: false} nil write => [true, -1]
+redis {pool: false} nil write_multi => [true, -1]
+redis {pool: false} nil fetch => ["3", -1]
+redis {pool: false} nil fetch_multi => [{"k" => "3"}, -1]
+redis {pool: false} nil increment twice => [1, -1, 3, -1]
+redis {pool: false} nil write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: false} {expires_in: 100} write => [true, 100]
+redis {pool: false} {expires_in: 100} write_multi => [true, 100]
+redis {pool: false} {expires_in: 100} fetch => ["3", 100]
+redis {pool: false} {expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {pool: false} {expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {pool: false} {expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: false} {expires_in: 0.5 seconds} write => [true, 0]
+redis {pool: false} {expires_in: 0.5 seconds} write_multi => [true, 0]
+redis {pool: false} {expires_in: 0.5 seconds} fetch => ["3", 0]
+redis {pool: false} {expires_in: 0.5 seconds} fetch_multi => [{"k" => "3"}, 0]
+redis {pool: false} {expires_in: 0.5 seconds} increment twice => [1, -2, 2, -2]
+redis {pool: false} {expires_in: 0.5 seconds} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: false} {} expires_at write => [true, 100]
+redis {pool: false} {} expires_at write_multi => [true, 100]
+redis {pool: false} {} expires_at fetch => ["3", 100]
+redis {pool: false} {} expires_at fetch_multi => [{"k" => "3"}, 100]
+redis {pool: false} {} expires_at increment twice => [1, 100, 3, 100]
+redis {pool: false} {} expires_at write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: false} {expires_in: 100, race_condition_ttl: 10} write => [true, 400]
+redis {pool: false} {expires_in: 100, race_condition_ttl: 10} write_multi => [true, 400]
+redis {pool: false} {expires_in: 100, race_condition_ttl: 10} fetch => ["3", 400]
+redis {pool: false} {expires_in: 100, race_condition_ttl: 10} fetch_multi => [{"k" => "3"}, 400]
+redis {pool: false} {expires_in: 100, race_condition_ttl: 10} increment twice => [1, 100, 3, 100]
+redis {pool: false} {expires_in: 100, race_condition_ttl: 10} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: false} {raw: true, expires_in: 100} write => [true, 100]
+redis {pool: false} {raw: true, expires_in: 100} write_multi => [true, 100]
+redis {pool: false} {raw: true, expires_in: 100} fetch => ["3", 100]
+redis {pool: false} {raw: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {pool: false} {raw: true, expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {pool: false} {raw: true, expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: false} {expires_in: nil} write => [true, -1]
+redis {pool: false} {expires_in: nil} write_multi => [true, -1]
+redis {pool: false} {expires_in: nil} fetch => ["3", -1]
+redis {pool: false} {expires_in: nil} fetch_multi => [{"k" => "3"}, -1]
+redis {pool: false} {expires_in: nil} increment twice => [1, -1, 3, -1]
+redis {pool: false} {expires_in: nil} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: false} {unless_exist: true, expires_in: 100} write => [true, 100]
+redis {pool: false} {unless_exist: true, expires_in: 100} write_multi => [true, 100]
+redis {pool: false} {unless_exist: true, expires_in: 100} fetch => ["3", 100]
+redis {pool: false} {unless_exist: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {pool: {size: 2, timeout: 1.0}} nil write => [true, -1]
+redis {pool: {size: 2, timeout: 1.0}} nil write_multi => [true, -1]
+redis {pool: {size: 2, timeout: 1.0}} nil fetch => ["3", -1]
+redis {pool: {size: 2, timeout: 1.0}} nil fetch_multi => [{"k" => "3"}, -1]
+redis {pool: {size: 2, timeout: 1.0}} nil increment twice => [1, -1, 3, -1]
+redis {pool: {size: 2, timeout: 1.0}} nil write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100} write => [true, 100]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100} write_multi => [true, 100]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100} fetch => ["3", 100]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 0.5 seconds} write => [true, 0]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 0.5 seconds} write_multi => [true, 0]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 0.5 seconds} fetch => ["3", 0]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 0.5 seconds} fetch_multi => [{"k" => "3"}, 0]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 0.5 seconds} increment twice => [1, -2, 2, -2]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 0.5 seconds} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: {size: 2, timeout: 1.0}} {} expires_at write => [true, 100]
+redis {pool: {size: 2, timeout: 1.0}} {} expires_at write_multi => [true, 100]
+redis {pool: {size: 2, timeout: 1.0}} {} expires_at fetch => ["3", 100]
+redis {pool: {size: 2, timeout: 1.0}} {} expires_at fetch_multi => [{"k" => "3"}, 100]
+redis {pool: {size: 2, timeout: 1.0}} {} expires_at increment twice => [1, 100, 3, 100]
+redis {pool: {size: 2, timeout: 1.0}} {} expires_at write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100, race_condition_ttl: 10} write => [true, 400]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100, race_condition_ttl: 10} write_multi => [true, 400]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100, race_condition_ttl: 10} fetch => ["3", 400]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100, race_condition_ttl: 10} fetch_multi => [{"k" => "3"}, 400]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100, race_condition_ttl: 10} increment twice => [1, 100, 3, 100]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: 100, race_condition_ttl: 10} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: {size: 2, timeout: 1.0}} {raw: true, expires_in: 100} write => [true, 100]
+redis {pool: {size: 2, timeout: 1.0}} {raw: true, expires_in: 100} write_multi => [true, 100]
+redis {pool: {size: 2, timeout: 1.0}} {raw: true, expires_in: 100} fetch => ["3", 100]
+redis {pool: {size: 2, timeout: 1.0}} {raw: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+redis {pool: {size: 2, timeout: 1.0}} {raw: true, expires_in: 100} increment twice => [1, 100, 3, 100]
+redis {pool: {size: 2, timeout: 1.0}} {raw: true, expires_in: 100} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: nil} write => [true, -1]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: nil} write_multi => [true, -1]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: nil} fetch => ["3", -1]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: nil} fetch_multi => [{"k" => "3"}, -1]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: nil} increment twice => [1, -1, 3, -1]
+redis {pool: {size: 2, timeout: 1.0}} {expires_in: nil} write_counter+increment => "ArgumentError: wrong number of arguments (given 3, expected 2)"
+redis {pool: {size: 2, timeout: 1.0}} {unless_exist: true, expires_in: 100} write => [true, 100]
+redis {pool: {size: 2, timeout: 1.0}} {unless_exist: true, expires_in: 100} write_multi => [true, 100]
+redis {pool: {size: 2, timeout: 1.0}} {unless_exist: true, expires_in: 100} fetch => ["3", 100]
+redis {pool: {size: 2, timeout: 1.0}} {unless_exist: true, expires_in: 100} fetch_multi => [{"k" => "3"}, 100]
+delete_matched => [nil, false, true, true]
+delete_matched regexp => "ArgumentError: Only Redis glob strings are supported: /a/"
+raw read as object => nil
+object read raw => String
+raw multi => {"raw" => String, "obj" => String}
+garbage => [nil, :new, {"junk" => :new}]
+truncated marshal => [nil, :new, {"short" => :new}]
+namespace proc => 1
+counter on object => nil
+redis down local=false write => nil
+redis down local=false read => nil
+redis down local=false read_multi => {}
+redis down local=false write_multi => false
+redis down local=false read after => nil
+redis down local=false fetch => 2
+redis down local=false fetch_multi => {"a" => 2, "b" => 2}
+redis down local=false exist => false
+redis down local=false delete => false
+redis down local=false delete_multi => 0
+redis down local=false increment => nil
+redis down local=false decrement => nil
+redis down local=false read_counter => nil
+redis down local=false clear => nil
+redis down local=false delete_matched => "RedisClient::CannotConnectError: Connection refused - connect(2) for 127.0.0.1:1 (redis://127.0.0.1:1)"
+redis down local=true write => nil
+redis down local=true read => nil
+redis down local=true read_multi => {}
+redis down local=true write_multi => false
+redis down local=true read after => nil
+redis down local=true fetch => 2
+redis down local=true fetch_multi => {"a" => 2, "b" => 2}
+redis down local=true exist => false
+redis down local=true delete => false
+redis down local=true delete_multi => 0
+redis down local=true increment => nil
+redis down local=true decrement => nil
+redis down local=true read_counter => nil
+redis down local=true clear => nil
+redis down local=true delete_matched => "RedisClient::CannotConnectError: Connection refused - connect(2) for 127.0.0.1:1 (redis://127.0.0.1:1)"
+W, [2026-12-30T19:53:14.721445 #77416]  WARN -- : 127.0.0.1:1 failed (count: 0) Errno::ECONNREFUSED: Connection refused - connect(2) for "127.0.0.1" port 1
+W, [2026-12-30T19:53:14.821935 #77416]  WARN -- : 127.0.0.1:1 failed (count: 1) Errno::ECONNREFUSED: Connection refused - connect(2) for "127.0.0.1" port 1
+W, [2026-12-30T19:53:14.821980 #77416]  WARN -- : 127.0.0.1:1 is down
+memcached down local=false write => nil
+memcached down local=false read => nil
+memcached down local=false read_multi => {}
+memcached down local=false write_multi => nil
+memcached down local=false read after => nil
+memcached down local=false fetch => 2
+memcached down local=false fetch_multi => {"a" => 2, "b" => 2}
+memcached down local=false exist => false
+memcached down local=false delete => false
+memcached down local=false delete_multi => 0
+memcached down local=false increment => nil
+memcached down local=false decrement => nil
+memcached down local=false read_counter => nil
+memcached down local=false clear => nil
+memcached down local=false delete_matched => "NotImplementedError: ActiveSupport::Cache::MemCacheStore does not support delete_matched"
+memcached down local=true write => nil
+memcached down local=true read => nil
+memcached down local=true read_multi => {}
+memcached down local=true write_multi => nil
+memcached down local=true read after => nil
+memcached down local=true fetch => 2
+memcached down local=true fetch_multi => {"a" => 2, "b" => 2}
+memcached down local=true exist => false
+memcached down local=true delete => false
+memcached down local=true delete_multi => 0
+memcached down local=true increment => nil
+memcached down local=true decrement => nil
+memcached down local=true read_counter => nil
+memcached down local=true clear => nil
+memcached down local=true delete_matched => "NotImplementedError: ActiveSupport::Cache::MemCacheStore does not support delete_matched"
+  handler write_entry nil
+redis handler local=false write => nil
+  handler read_entry nil
+redis handler local=false read => nil
+  handler read_multi_entries nil
+redis handler local=false read_multi => {}
+  handler write_multi_entries nil
+redis handler local=false write_multi => false
+  handler read_entry nil
+redis handler local=false read after => nil
+  handler read_entry nil
+  handler write_entry nil
+redis handler local=false fetch => 2
+  handler read_multi_entries nil
+  handler write_multi_entries nil
+redis handler local=false fetch_multi => {"a" => 2, "b" => 2}
+  handler read_entry nil
+redis handler local=false exist => false
+  handler delete_entry false
+redis handler local=false delete => false
+  handler delete_multi_entries nil
+redis handler local=false delete_multi => 0
+  handler increment nil
+redis handler local=false increment => nil
+  handler decrement nil
+redis handler local=false decrement => nil
+  handler read_entry nil
+redis handler local=false read_counter => nil
+  handler clear nil
+redis handler local=false clear => nil
+redis handler local=false delete_matched => "RedisClient::CannotConnectError: Connection refused - connect(2) for 127.0.0.1:1 (redis://127.0.0.1:1)"
+  handler write_entry nil
+redis handler local=true write => nil
+  handler read_entry nil
+redis handler local=true read => nil
+  handler read_multi_entries nil
+redis handler local=true read_multi => {}
+  handler write_multi_entries nil
+redis handler local=true write_multi => false
+  handler read_entry nil
+redis handler local=true read after => nil
+  handler write_entry nil
+redis handler local=true fetch => 2
+  handler read_multi_entries nil
+  handler write_multi_entries nil
+redis handler local=true fetch_multi => {"a" => 2, "b" => 2}
+  handler read_entry nil
+redis handler local=true exist => false
+  handler delete_entry false
+redis handler local=true delete => false
+  handler delete_multi_entries nil
+redis handler local=true delete_multi => 0
+  handler increment nil
+redis handler local=true increment => nil
+  handler decrement nil
+redis handler local=true decrement => nil
+  handler read_entry nil
+redis handler local=true read_counter => nil
+  handler clear nil
+redis handler local=true clear => nil
+redis handler local=true delete_matched => "RedisClient::CannotConnectError: Connection refused - connect(2) for 127.0.0.1:1 (redis://127.0.0.1:1)"

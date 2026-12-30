@@ -1,0 +1,35 @@
+5901 cases, 17 differ
+8.1:  control locals => [200, "text/html; charset=utf-8", "L(seen[])hi"]
+main: control locals => [200, "text/html; charset=utf-8", "L(seen[:layout, :locals, :prefixes, :renderable, :template])hi"]
+8.1:  control forwarded => "<b>true|hi</b>"
+main: control forwarded => ArgumentError: wrong number of arguments (given 2, expected 1)
+8.1:  control forwarded controller => [200, "text/html; charset=utf-8", "<b>true|hi</b>"]
+main: control forwarded controller => ArgumentError: wrong number of arguments (given 2, expected 1)
+8.1:  Seen view locals => "seen[]"
+main: Seen view locals => "seen[:a]"
+8.1:  Seen view positional locals => "seen[]"
+main: Seen view positional locals => "seen[:a]"
+8.1:  Seen controller block => [200, "text/html; charset=utf-8", "seen[]"]
+main: Seen controller block => [200, "text/html; charset=utf-8", "seen[:layout, :locals, :prefixes, :renderable, :template]"]
+8.1:  Seen view renderable block => ArgumentError: 'nil' is not an ActiveModel-compatible object. It must implement #to_partial_path.
+main: Seen view renderable block => "seen[]"
+8.1:  Seen view layout block => ActionView::MissingTemplate: Missing partial layouts/_any with {locale: [:en], formats: [:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3
+main: Seen view layout block => "ANY(seen[])"
+8.1:  Kw controller block => [200, "text/html; charset=utf-8", "kw"]
+main: Kw controller block => [200, "text/html; charset=utf-8", "kw[B]"]
+8.1:  Kw controller renderable block => [200, "text/html; charset=utf-8", "kw"]
+main: Kw controller renderable block => [200, "text/html; charset=utf-8", "kw[B]"]
+8.1:  Kw view renderable block => ArgumentError: 'nil' is not an ActiveModel-compatible object. It must implement #to_partial_path.
+main: Kw view renderable block => "kw[B]"
+8.1:  Kw view layout block => ActionView::MissingTemplate: Missing partial layouts/_any with {locale: [:en], formats: [:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3
+main: Kw view layout block => "ANY(kw[B])"
+8.1:  Blk controller block => [200, "text/html; charset=utf-8", "blk"]
+main: Blk controller block => [200, "text/html; charset=utf-8", "blk[B]"]
+8.1:  Blk controller renderable block => [200, "text/html; charset=utf-8", "blk"]
+main: Blk controller renderable block => [200, "text/html; charset=utf-8", "blk[B]"]
+8.1:  Blk view renderable block => ArgumentError: 'nil' is not an ActiveModel-compatible object. It must implement #to_partial_path.
+main: Blk view renderable block => "blk[B]"
+8.1:  Blk view layout block => ActionView::MissingTemplate: Missing partial layouts/_any with {locale: [:en], formats: [:html, :text, :js, :css, :ics, :csv, :vcf, :vtt, :md, :png, :jpeg, :gif, :bmp, :tiff, :svg, :webp, :mpeg, :mp3
+main: Blk view layout block => "ANY(blk[B])"
+8.1:  events => [["!render_template.action_view", "_part.html.erb", nil], ["render_partial.action_view", "_part.html.erb", nil], ["!render_template.action_view", "_part.html.erb", nil], ["render_partial.action_view", "_part.html.erb", nil], ["!render_template.action_view", "inline template", nil], ["render_template.action_view", "inline template", nil]]
+main: events => [["render_template.action_view", "Plain", nil], ["!render_template.action_view", "_part.html.erb", nil], ["render_partial.action_view", "_part.html.erb", nil], ["render_template.action_view", "Tpl", nil], ["render_template.action_view", "Nest", nil], ["!render_template.action_view", "_part.html.erb", nil], ["render_partial.action_view", "_part.html.erb", nil], ["!render_template.action_view", "inline template", nil], ["render_template.action_view", "inline template", nil]]
