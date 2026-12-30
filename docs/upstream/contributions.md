@@ -1629,6 +1629,9 @@ None.
 - [Lead audit, 2026-12-30](lead-round-2026-12-30.md). Closed the rejected heads of CB1 and PI3 (keyword conversion),
   CKS1 (superseded cookie options contract), TE1 (escaping hooks), AMD1 (encoding), EJD1 (missing IDs), PM1b (more work), DV1, MK1 and
   PT1 (no established request or suite win). [R1](main-regressions.md) was superseded by the attribute rewrite in #59141.
+- Closed the [Hashie heads](../../bench/upstream/hashie_perf/round2) after reproducing positional Hash conversion
+  (HM3) and a new warning and Ractor exception (HM4) on Ruby 4.1.0. Closed the [form heads](../../bench/upstream/revive-2026-11-27/README.md):
+  FH2 changes mutable inputs and LBL1 changes translation behavior. Their exact subsets did not justify a change.
 - [DRV7](../../bench/upstream/drv7/README.md) stopped on a real child hang; [sqlite3-ruby#799](https://github.com/sparklemotion/sqlite3-ruby/pull/799)
   now covers Windows 4.1 and skips the affected tests on older Windows Rubies. [RT1](../../bench/upstream/pr-queue/items/RT1.md)
   is superseded on RatatuiRuby's development branch, not yet in the release.
