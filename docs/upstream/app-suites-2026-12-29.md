@@ -1,8 +1,10 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
-The apps' suites found five new Rails regressions, and a review of the first fix found three more cases without an app. HMT1,
-SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change is fixing it himself in rails/rails 61168. DS1 from November still stops Discourse, and its fix is open there.
-We attribute every other main-only failure to a deliberate change, a gem, or an app's use of private API.
+The apps' suites found six new Rails regressions, and a review of the first fix found three more cases without an app. HMT1,
+SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change is
+fixing it himself in rails/rails 61168. OP9, found by OpenProject, has a fix that is held. DS1 from November still stops
+Discourse, and its fix is open there. We attribute every other main-only failure to a deliberate change, a gem, or an app's
+use of private API.
 
 This repeats [the round of 2026-11-04](app-suites.md) before the 8.2 beta. Rails main `71e53a6a1e` (2,163 commits later)
 runs against 8-1-stable `db792e9640` (8.1.4.1), each app at its default branch's head of 2026-12-29. Both trees use the same
@@ -14,6 +16,9 @@ it shows in both runs on main and in neither on 8-1-stable. Manifest:
 
 Classes, as before: (a) Rails regression, (b) deliberate change, (c) a gem that is incompatible with main, (d) the app's own
 use of private API. Compatibility fixes for (b) to (d) wait for the beta and are only recorded here.
+
+Decidim, Zammad, Lago and OpenProject ran a day later on the same two Rails commits, each at its head of 2026-12-30. Manifest:
+[round-app-suites-2026-12-29-four.yml](../../bench/upstream/readiness/round-app-suites-2026-12-29-four.yml).
 
 ## Results
 
@@ -79,16 +84,16 @@ right. icalendar uses this constructor for local date-times with a TZID, and 1 Z
 (rails/rails 61200).
 [Record](../../bench/upstream/twg1/README.md), [repro](../../bench/upstream/app_suites/time_with_zone_gap_datetime.rb).
 
-**OP9 (a, no fix built): `define_attribute_method` in a class body needs the model's table.** d74214f745, in rails/rails 59141,
+**OP9 (a, fix held): `define_attribute_method` in a class body needs the model's table.** d74214f745, in rails/rails 59141,
 looks up the attribute's position in the schema before it defines the methods. If the table doesn't exist yet it raises
 `StatementInvalid`, and in an abstract class `TableNotSpecified`; 8.1 and the commit's parent define the methods. OpenProject
-does this at boot for its virtual attributes, so on main it can't create a new database. The commit removed a guard with the
-comment "Don't load the schema here, methods can be defined on classes without a table", and changed the Rails test that used
-a missing table to use `topics`. Neither its message nor the pull request says that this case should stop working. The
-`ArgumentError` for a name that isn't an attribute is deliberate (A59-1) and a separate matter. A fix would define the methods
-by name while the schema isn't loaded, as main already does when positions differ; as a shim it gives OpenProject its
-database and keeps the `ArgumentError` for a table that exists.
-[Repro](../../bench/upstream/app_suites/define_attribute_method_without_table.rb).
+does this at boot for its virtual attributes, so on main it can't create a new database. The commit's message says that such a call has no
+slot yet and that it now waits for the schema, so needing the slot is deliberate. It doesn't mention that this raises without a
+table. The `ArgumentError` for a name that isn't an attribute is deliberate too (A59-1). Main has since gained methods that
+define accessors by name, so a missing slot no longer has to load the schema. Our fix, 8cbc2c8f66 on Thomas's
+fork, defines the methods by name while the schema isn't loaded; the same change as a shim gives OpenProject its database. Until
+the schema loads, an unknown name is then accepted in some cases, as on 8.1. [Record](../../bench/upstream/op9/README.md),
+[repro](../../bench/upstream/app_suites/define_attribute_method_without_table.rb).
 
 **LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc
 (rails/rails 55912, CHANGELOG and upgrade guide) makes `not_paid` include rows with NULL: its SQL went from `!= 1` to
@@ -209,6 +214,5 @@ specs failed on 8-1. 75a59b3259 (rails/rails 61174) fixed main after our pin. **
 
 * **Loomio on 8-1-stable.** Its activestorage-hotcell-client 1.2.0 needs Rails 8.2, so its base is the main its lock names,
   `24b33779f4`, 199 commits before our pin. A regression older than that wouldn't show.
-* **Decidim, Zammad, OpenProject and Lago**, for lack of time. OpenProject's OP1 and OP8 fixes are merged but not rerun there.
 * **System and browser specs** of every app, and Forem on a Ruby 4: its `ddtrace` caps Ruby below 3.4.
 * **What a shim hides.** Shims replace code that fails on main, so a second cause behind the same code wouldn't show.

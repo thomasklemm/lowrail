@@ -1,0 +1,21 @@
+table created later: ActiveRecord::StatementInvalid: Could not find table 'late'
+unknown name, no table: ActiveRecord::StatementInvalid: Could not find table 'missing'
+unknown name, explicit key, read: ArgumentError: P has no attribute `nick` to define a reader for
+unknown name, explicit key, write: ArgumentError: P has no attribute `nick` to define a reader for
+unknown name, inferred key: ArgumentError: P has no attribute `nick` to define a reader for
+unknown name, schema loaded: ArgumentError: P has no attribute `nick` to define a reader for
+primary key "id", queries in the class body: 1
+primary key nil, queries in the class body: 1
+used: ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]
+used, explicit key: ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]
+attribute declared after: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], 7]
+attribute declared after use: ["x", ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], 7]
+type declared after: "5"
+override with super: ["<B>", "A", ["A", "B"], true, 3, 3, "A", "<A>", [3, 4]]
+alias: ["z", "z", true]
+single table inheritance: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], "e", "a"]
+abstract parent, different positions: ActiveRecord::TableNotSpecified: #<Class:model> has no table configured. Set one with #<Class:model>.table_name=
+parent with a table, subclass with another: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]]
+column moved by reset_column_information: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]]
+partial select: ["s", ActiveModel::MissingAttributeError]
+by slot / by name: ordinary model [79, 0], one attribute defined early [58, 21]

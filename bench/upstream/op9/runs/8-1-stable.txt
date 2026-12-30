@@ -1,0 +1,20 @@
+table created later: ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]
+unknown name, no table: true
+unknown name, explicit key, read: nil
+unknown name, explicit key, write: ActiveModel::MissingAttributeError: can't write unknown attribute `nick`
+unknown name, inferred key: :defined
+unknown name, schema loaded: :defined
+primary key "id", queries in the class body: 0
+primary key nil, queries in the class body: 0
+used: ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]
+used, explicit key: ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]
+attribute declared after: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], 7]
+attribute declared after use: ["x", ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], 7]
+type declared after: "5"
+override with super: ["<B>", "A", ["A", "B"], true, 3, 3, "A", "<A>", [3, 4]]
+alias: ["z", "z", true]
+single table inheritance: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], "e", "a"]
+abstract parent, different positions: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]]
+parent with a table, subclass with another: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]]
+column moved by reset_column_information: [["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]], ["b", "a", ["a", "b"], true, 3, 3, "a", "a", [3, 4]]]
+partial select: ["s", ActiveModel::MissingAttributeError]
