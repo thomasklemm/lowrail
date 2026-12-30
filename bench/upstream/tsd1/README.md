@@ -62,6 +62,11 @@ deletes 8.1's row again ([plain_limit.rb](plain_limit.rb), Astra's probe). `limi
 
 ## Limits
 
+* **Behind a plain limit or a `has_one`, two lists on one column or a list on the STI column delete another wrong row.** The association reads
+  one row; 8.1 and main delete a guest row, the fix deletes an owner row, and none deletes the row read ([limited_lists.rb](limited_lists.rb),
+  Astra's probe). Without a limit the fix is right about the guest row, and 8.1 and main are not.
+* A `belongs_to` with a non-unique key, an order, `limit(1)` and `limits_per_record_by_default` deletes another unread row than main
+  ([belongs_to_nonunique.rb](belongs_to_nonunique.rb), Neon's probe). Rails expects that key to be unique.
 * **A subquery condition still deletes too much.** `where(memberships: { role: Role.select(:name) })` limits nothing on main or with the fix,
   so every join row of the record goes. 8.1 turned it into `IS NULL` and deleted the wrong rows or none.
 * `["owner", nil]`, `or`, `where.not`, equality conditions on the STI column and SQL strings limit nothing, as on 8.1 and main. `IN` lists on the
