@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a19978-214a-7547-8319-0117b72a0dc7
 evidence: [docs/upstream/rails-ci-flakiness.md]
 impact: "Fits two red builds on Ruby 3.4 (138669 and 141154, the second on our own AJC1). In an app a forked child could miss a callback, but only if a file checker whose listener is stopped or missing is finalized during the loop."
-rank: 14
+rank: 15
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; no CHANGELOG for a fix this small"
 ci: {head: "c25e9c9c0dac6a267078961e41c89841f8653ccf", ran: ["fork_tracker_test.rb on Ruby 4.1.0 and 3.4.13: 9 runs, 0 failures; one new test fails with the parent's loop, the other with a plain copy, on both", "145 other Active Support test files on 4.1.0, one process each: 0 failures; event_reporter_assertions_test.rb does not load alone, on main either", "rubocop on the changed files"], skipped: ["the Redis and Memcached tests", "the other Ruby versions of the CI matrix"]}
