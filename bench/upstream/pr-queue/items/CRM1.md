@@ -15,7 +15,7 @@ contributing: "Rails CONTRIBUTING and template: one change, explain why, failing
 ci: {head: "732182701056997db7f07bdb97b875fa17c20e30", ran: ["Ruby 4.1.0, cache tests seed 6432 with a focused bundle, Redis and Memcached: 2358 runs, no failures, errors or skips", "rubocop on changed files", "probe.rb fixed, interpreter, YJIT and ZJIT"], skipped: ["full Rails bundle and CI matrix"]}
 state: held
 pr:
-note: "The shared test fails in all five configurations on base. Copying warm hits too makes isolation independent of cache state. Single reads unchanged. Hold for Thomas. Neon omitted by request."
+note: "2026-12-30, evening, coordinator: recommended NOT to open. Single raw reads already share their string with the local cache on 8.1, so a read followed by an edit gives 7x there too; the fix would make multi reads differ from single reads. The shared test fails in all five configurations on base. Copying warm hits too makes isolation independent of cache state. Single reads unchanged. Hold for Thomas. Neon omitted by request."
 ownership: {date: 2026-12-30, checked: ["Rails raw read_multi mutation and LocalCache changes"], hits: ["60918 populates LocalCache without discussing mutable raw results"]}
 passes:
   - {reviewer: opus, orb: TU-035NlRg5HpFfYHRHFigBA8, head: "732182701056997db7f07bdb97b875fa17c20e30", date: 2026-12-30, verdict: approve, open: "Opus 5.6 verified cold and warm hits, misses, single reads and non-raw values."}
