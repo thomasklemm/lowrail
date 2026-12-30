@@ -1,8 +1,7 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
 The apps' suites found five new Rails regressions, and a review of the first fix found three more cases without an app. HMT1,
-SAR1, HMT2 and PLK1 are merged (rails/rails 61165, 61183, 61184 and 61185). TWG1 is open as rails/rails 61200. The author of
-AJK1's change is fixing it himself in rails/rails 61168. DS1 from November still stops Discourse, and its fix is open there.
+SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change is fixing it himself in rails/rails 61168. DS1 from November still stops Discourse, and its fix is open there.
 We attribute every other main-only failure to a deliberate change, a gem, or an app's use of private API.
 
 This repeats [the round of 2026-11-04](app-suites.md) before the 8.2 beta. Rails main `71e53a6a1e` (2,163 commits later)
@@ -37,6 +36,7 @@ Shims change only the main tree, so that the suite can show what a boot failure 
 | Solidus api, the same commit | 4.1.0 | 753 | clean | 1 | SO1 (b) |
 | Decidim `82cb47d039` | 4.0.10 | 11,743 | 22 on both (browser specs) | 50 on both, the same 22 included | DC4 (14), DC5, DC6, CW3, CW5, others below |
 | Zammad `f24e1084e2` | 4.0.10 | 25,478 | 18 on both | doesn't boot; shimmed 40 on both | TWG1 (1), ZM2 (16), ZM3 to ZM5, CW3 |
+| Lago `39073b4bb0` | 4.0.10 | 55,914 | 148 and 172 (with the savepoint shim below) | doesn't load; shimmed 275 and 300 | LA2 (79), ZM2 (27), timestamps (9, and 2 under one seed), LA3 (5), others below |
 
 ## Regressions
 
@@ -75,7 +75,8 @@ own fix is held. rubygems.org's caller also has an open pull request of ours (qu
 **TWG1 (a): a time in the hour that daylight saving time skips can land ten years later.** 6b2c1939d2 (rails/rails 59475)
 moves such a time by the gap's length as a plain number, and adding 3600 to a `DateTime` adds days.
 `TimeWithZone.new(nil, zone, datetime)` returns 2036 for 2026; the usual methods, such as `in_time_zone` and `change`, are
-right. icalendar uses this constructor for local date-times with a TZID, and 1 Zammad spec fails. The fix is open as rails/rails 61200.
+right. icalendar uses this constructor for local date-times with a TZID, and 1 Zammad spec fails. Merged as acf5ef6405
+(rails/rails 61200).
 [Record](../../bench/upstream/twg1/README.md), [repro](../../bench/upstream/app_suites/time_with_zone_gap_datetime.rb).
 
 **LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc
@@ -87,6 +88,21 @@ parent still uses the index. 1 Lago spec asserts the index of its overdue-invoic
 and the guide don't mention indexes. Rails could keep `!=` for a NOT NULL column, but that would also change which rows
 the scope matches through a left join, so it needs a maintainer's decision. An app can declare its index with `IS
 DISTINCT FROM`. [Repro](../../bench/upstream/app_suites/enum_not_scope_partial_index.rb).
+
+**LA2 (b, with an effect nobody mentions): `Rails.cache.redis` is another client.** 5843a7b7f2 (rails/rails 57004) moved
+`RedisCacheStore` from the redis gem to redis-client. Its public reader `redis` used to give a `Redis` client, or a pool of
+them, and now gives a `RedisClient`, which has no `get`, `set`, `incrby` or `exists?`, only `call`. The rewrite is deliberate.
+The CHANGELOG says it "shouldn't be noticeable unless the cache is configured with the `:redis` argument", and neither the pull
+request, its review nor the upgrade guide mentions the reader. The reader has no documentation of its own. 79 Lago specs fail
+on it: its wallet reservation counter runs `Rails.cache.redis.then { |client| … incrby … }`. GitHub's code search finds
+`Rails.cache.redis` in 207 Ruby files, Forem, Canvas and dd-trace-rb among them. A CHANGELOG and upgrade guide entry would
+cover it. An app can call `client.call("INCRBY", …)`, or keep the old client by passing `redis:`, which is deprecated.
+[Repro](../../bench/upstream/app_suites/redis_cache_store_reader.rb), checked on the commit and its parent.
+
+**On 8-1-stable: nested transactions skip an adapter's `create_savepoint`.** aaaafbc7ff (rails/rails 60349, backported in 60352)
+is on 8-1-stable but in no release. It sends `SAVEPOINT` to the database even when the adapter overrides the method, as
+clickhouse-activerecord does, and over 1,000 Lago specs failed on 8-1. Main is fixed by 75a59b3259 (rails/rails 61174). The
+backports 61181 (8-1) and 61182 (8-0) are open, and **the next 8.1 release needs the first one**. Shimmed here.
 
 ## New since November, not regressions
 
@@ -126,6 +142,11 @@ DISTINCT FROM`. [Repro](../../bench/upstream/app_suites/enum_not_scope_partial_i
 | Lago | load | clickhouse-activerecord 1.6.7 requires `arel/visitors/to_sql` alone, which needs Arel loaded first since it autoloads. d1598cc763 (rails/rails 59468), [repro](../../bench/upstream/app_suites/arel_partial_require.rb). The gem also lacks 8.2's query API; its open pull request 259 ports it | c |
 | Lago | hangs | DatabaseCleaner 2.2.2 rolls back every connection of the pool. When the pool's reaper is using one, main raises, and the example's transaction stays open. 8.1 let it pass. A later cleanup then takes table locks inside it, and the process waits for itself forever: 2 of 6 processes in one run. 654f756d5a (rails/rails 60621, deliberate), [repro](../../bench/upstream/app_suites/database_cleaner_held_connection.rb); shimmed here | c |
 | Lago | 1 | A mail's keyword arguments are enqueued as `kwargs:`, which rspec-rails 8.1.2's `have_enqueued_mail` drops. ff039b8e7f; fixed on rspec-rails' main | c |
+| Lago | 5 | LA3: specs count or filter uniqueness checks by their SQL, which now selects the id instead of `1 AS one`. 03a3ed8397 (rails/rails 55826, CHANGELOG) | b |
+| Lago | 1 | `restrict_with_error` adds `association_name` to the error's details. 55c4e31168 (CHANGELOG) | b |
+| Lago | 4 | The gem's pull request 259, used as the shim: its `execute` lacks the `format:` and `settings:` of 1.6.7 (3), and it retries a read before Rails does, so a query is sent three times (1) | c |
+| Lago | boot | bullet 8.1.3 refuses 8.2 (8.3.1 accepts it), and awesome_print calls the removed `colorize_logging` | c |
+| Lago | boot | Calls `ActiveJob::LogSubscriber.detach_from`. dbc3a5d6d5 | d |
 | Chatwoot | 1 | A spec stubs the connection's `exec_update`, which `update_all` no longer calls (from reading, not bisected) | d |
 
 ## Findings of November
@@ -137,11 +158,11 @@ DISTINCT FROM`. [Repro](../../bench/upstream/app_suites/enum_not_scope_partial_i
 | L1 rspec-rails and the frozen `default_url_options` | Gone with rspec-rails 8.1.2 |
 | L2 empty `to_param` | Gone: rails/rails 59625 |
 | SP1 writing to the frozen `default_url_options` | Still 68 Spree core and 2 api failures; in the upgrade guide |
-| SP2 new Canadian time zones | Still 1 Spree api failure (b) |
+| SP2 new Canadian time zones | Still 1 Spree api and 2 Lago failures (b) |
 | SU1 anonymous cache store | Gone: rails/rails 59640 |
-| SU2 array SQL arguments as binds | Still most of Sure's failures (b) |
+| SU2 array SQL arguments as binds | Still most of Sure's failures, and shimmed in Lago (b) |
 | SU3 foreign keys re-checked on PostgreSQL 18.4+ | Still 3 in Sure (b) |
-| SU4 `redis-client` floor | Still 10 in Sure (c) |
+| SU4 `redis-client` floor | Still 10 in Sure, and stops Lago (c) |
 | SU5 activerecord-import's `validation_context=` | Still in Sure (2.2.0) and Chatwoot (2.1.0) (c) |
 | R1 `GetIp#filter_proxies` | Gone: 0929476d3 |
 | M1 `build_bind_attribute` | Still 226 in Mastodon (d) |
@@ -159,7 +180,7 @@ DISTINCT FROM`. [Repro](../../bench/upstream/app_suites/enum_not_scope_partial_i
 | DC1 (Decidim) `FormTagHelper` without `token_tag` | Gone: the repro and the suite pass |
 | DC2, DC3 (Decidim) | Not in the suite's failures any more |
 | ZM1 (Zammad) `build_bind_attribute` with a column name | Still there (d); shimmed |
-| ZM2 rspec-rails channel specs | Still 16 in Zammad with rspec-rails 8.1.2 (c) |
+| ZM2 rspec-rails channel specs | Still 16 in Zammad and 27 in Lago with rspec-rails 8.1.2 (c) |
 | ZM3 `ActionCable::Connection` internals moved to the server | Still 1 in Zammad, now over `TaggedLoggerProxy` (d) |
 | ZM4 retries leave the job data alone | Still 1 in Zammad (b) |
 | ZM5 Active Job's log subscriber hooks | Still 1 in Zammad (d) |

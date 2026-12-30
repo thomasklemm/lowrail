@@ -8,11 +8,90 @@
 # Narrow them after the first run that does. IDs with a dash and a name (M-vary, eco1-…) are unnamed in the record.
 findings:
   # App suites on main 71e53a6a1e (docs/upstream/app-suites-2026-12-29.md).
+  - id: LA2
+    suite: lago.*
+    signature: 'undefined method ''(set|get|incrby|exists\?|ttl)'' for an instance of RedisClient'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "Rails.cache.redis is a RedisClient, without the redis gem's commands (5843a7b7f2)"
+  - id: ZM2
+    suite: lago.*
+    test: "\\A\\./spec/channels/graphql_channel_spec\\.rb"
+    signature: 'Described class is not a connection class'
+    status: gem-side
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "rspec-rails 8.1.2; fixed on its main"
+  - id: CW3
+    suite: lago.*
+    test: "\\A\\./spec/(models/dunning_campaign|services/(events/create(_batch)?_service|invoices/finalize_service|invoices/preview/(find_subscriptions|subscription_plan_change)_service))_spec\\.rb"
+    signature: 'ActiveSupport::TimeWithZone 20'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "precision: nil timestamps are compared with microseconds"
+  - id: SP2
+    suite: lago.*
+    test: "\\A\\./spec/graphql/lago_api_schema_spec\\.rb"
+    signature: 'Expected ("schema|\{ "data")'
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "new Canadian time zones in the GraphQL enum"
+  - id: LA3
+    suite: lago.*
+    test: "\\A\\./spec/(scenarios/billing_segments/contract_activation_at_scale|services/customers/update_invoice_issuing_date_settings_service)_spec\\.rb"
+    signature: 'failure aggregation block|loads \(excluding uniqueness checks\)|SELECT .*external_id'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "specs match the uniqueness query's text, which selects the id instead of 1 AS one (rails/rails 55826)"
+  - id: LA1
+    suite: lago.*
+    test: "\\A\\./spec/jobs/clock/mark_invoices_as_payment_overdue_job_spec\\.rb"
+    signature: 'Expected EXPLAIN SELECT'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "a negative enum scope no longer matches a partial index declared with <> (d81fbf33bc)"
+  - id: lago-association-name
+    suite: lago.*
+    test: "\\A\\./spec/models/organization_spec\\.rb"
+    signature: 'association_name'
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "restrict_with_error adds association_name to the error details (55c4e31168)"
+  - id: lago-mail-kwargs
+    suite: lago.*
+    test: "\\A\\./spec/services/admin/toggle_feature_service_spec\\.rb"
+    signature: 'undefined method ''\[\]'' for nil'
+    status: gem-side
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "rspec-rails 8.1.2's have_enqueued_mail drops kwargs (ff039b8e7f)"
+  - id: lago-clickhouse-gem
+    suite: lago.*
+    test: "\\A\\./spec/services/events/stores/clickhouse/(clean_duplicated_service|attributed_usage_query)_spec\\.rb"
+    signature: 'unknown keywords: :format, :settings|failure aggregation block'
+    status: gem-side
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "the shimmed clickhouse-activerecord pull request 259 lacks two keywords and retries a read itself"
+  - id: lago-webhook-host
+    suite: lago.*
+    test: "\\A\\./spec/(scenarios/commitments/minimum/in_advance/calendar/monthly|services/invoices/regenerate_from_voided_service)_spec\\.rb"
+    signature: 'WebMock::NetConnectNotAllowedError'
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "an unstubbed webhook to a random host, on both trees"
   - id: TWG1
     suite: zammad.*
     test: "\\A\\./spec/lib/calendar_subscriptions_spec\\.rb\\[1:3:2:1\\]"
     signature: "expected: \"20260906T010000\""
-    status: prepared
+    status: merged
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29-four 71e53a6a1e
     note: "TimeWithZone.new(nil, zone, DateTime) in a DST gap moves 3600 days (6b2c1939d2)"
