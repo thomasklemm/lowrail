@@ -1,7 +1,7 @@
 # OP9: `define_attribute_method` before the table exists
 
-Rails main 164bb7cc93, 8-1-stable db792e9640, fix d9cb6f1baa (fork branch
-`define-attribute-method-before-schema-3`), 2026-12-30. Found by OpenProject in the [app-suite round](../../../docs/upstream/app-suites-2026-12-29.md).
+Rails main 164bb7cc93, 8-1-stable db792e9640, fix 7098b890b4 (fork branch
+`define-attribute-method-before-schema-4`), 2026-12-30. Found by OpenProject in the [app-suite round](../../../docs/upstream/app-suites-2026-12-29.md).
 
 **Cause:** d74214f745, part of rails/rails 59141. Generated methods read an attribute by its position ("slot"), so
 `define_attribute_method` looks the slot up, which loads the schema. That raises `StatementInvalid` without a table and
@@ -20,7 +20,7 @@ name raised `ArgumentError`. [race.rb](race.rb) pauses at each check; the fix pa
 
 * No table, or an abstract class: the methods are defined, as on 8.1.
 * The table exists and the primary key is inferred: still `ArgumentError`, because finding the key loads the schema.
-* The table exists and the class sets `self.primary_key` (nil included): the methods are defined, as on 8.1; main raises. The
+* The table exists and the class sets or inherits a `primary_key` (nil included): the methods are defined, as on 8.1; main raises. The
   reader returns nil on a new record and the writer raises `MissingAttributeError`.
 
 A name accepted early is not checked later, not even if it is defined again once the schema is loaded.
