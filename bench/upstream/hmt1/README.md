@@ -69,7 +69,11 @@ them as on main ([runs](runs)):
 ([runs](runs)). It calls the reader of a stale association first, which reloads it, and reads the associations of a new
 record from memory even when it has a key, unless they use a custom `primary_key:` or go through another association.
 [stale_keys_nested.rb](stale_keys_nested.rb) covers the nested case: a nested association that has only a foreign key is
-still queried, as on main. Astra approved this head; Neon's review and the full Rails suites are pending.
+still queried, as on main. Astra approved this head; Neon's review is pending.
+
+Rails tests on 54ed8a29f: all of Active Record on SQLite, 11,211 runs, with the same 4 errors; all of Active Record on
+PostgreSQL, 12,697 runs, 0 failures; association, autosave, nested-attributes, calculation and strict-loading tests on
+MariaDB 11.8 with Trilogy, 2,721 runs, 0 failures.
 
 Rejected versions:
 
