@@ -12,7 +12,7 @@ built_on: "d0b049e3135e607a48c359957869917320914601"
 introduced_by: "bbbc861f717689a0a28f031fe2176d0f8a6b07c7"
 impact: "A Yes/No collection select can leave No unselected or enabled even though its predicate matches. Direct false works on both main and 8-1-stable."
 evidence: [bench/upstream/forgotten-places-1230/options.rb, docs/upstream/forgotten-places-1230.md]
-rank: 4
+rank: 7
 risky: false
 contributing: "Read CONTRIBUTING and template. One change, explain why, failing regression test, no CHANGELOG for minor fixes. No CLA, sign-off or AI disclosure requested there. No AI_POLICY found."
 ci: {head: "c9ad5566f7adb3db05309883810f7d54c7ebb978", ran: ["cd actionview && PARALLEL_WORKERS=2 BUNDLE_GEMFILE=$PWD/../../Gemfile bin/test (component bundle, 3475 runs, one Ruby 4.1 skip)", "rubocop _1.90.0_ actionview/lib/action_view/helpers/form_options_helper.rb actionview/test/template/form_options_helper_test.rb"], skipped: ["Full Rails bundle and hosted Buildkite not run. FileSystemResolver deliberately skips the non-main Ractor test on Ruby 4.1."]}
