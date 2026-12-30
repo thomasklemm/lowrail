@@ -27,9 +27,9 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**315 PRs in 50 repositories: 184 merged, 65 closed unmerged, 66 open (no drafts).** rails/rails: 116 merged, 31 closed,
+**316 PRs in 50 repositories: 185 merged, 65 closed unmerged, 66 open (no drafts).** rails/rails: 117 merged, 31 closed,
 15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC, issues at 10:51 UTC, with the search and exclusions of
-[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 117, because it includes #7260
+[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 118, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
 
@@ -1470,7 +1470,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61225](https://github.com/rails/rails/pull/61225) (CSR1), verify CSRF tokens outside controllers again ([item](../../bench/upstream/pr-queue/items/CSR1.md)). **Ready**, opened 2026-12-30, head `ac0f714995`.
   - [#61226](https://github.com/rails/rails/pull/61226) (TSD1), keep join-table `IN` conditions when deleting through `has_many :through` ([item](../../bench/upstream/pr-queue/items/TSD1.md)). **Merged** 2026-12-30 by kamipo, opened the same day, head `35b06f1169`. Thomas accepted Astra's open finding as a known limit. kamipo's #61256, merged 19:56 UTC, extends it to ranges, `NOT`, `OR` and lists with `nil`, which 8.1 ignores too.
   - [#61228](https://github.com/rails/rails/pull/61228) (GRO1), fix updating a record with a readonly generated column ([item](../../bench/upstream/pr-queue/items/GRO1.md)). **Merged** 2026-12-30 by kamipo, opened the same day, head `cb57b0504f`.
-  - [#61229](https://github.com/rails/rails/pull/61229) (TGC1), don't load generated columns that were not selected on `update` ([item](../../bench/upstream/pr-queue/items/TGC1.md)). **Ready**, opened 2026-12-30, head `532420cc3c`. kamipo fixed the `touch` part himself in #61254 and cut this PR to the rest.
+  - [#61229](https://github.com/rails/rails/pull/61229) (TGC1), don't load generated columns that were not selected on `update` ([item](../../bench/upstream/pr-queue/items/TGC1.md)). **Merged** 2026-12-30 by kamipo, opened the same day, head `532420cc3c`. kamipo fixed the `touch` part himself in #61254 and cut this PR to the rest.
   - [#61237](https://github.com/rails/rails/pull/61237) (RLC1), restore `reloaders.push`, which flipflop calls on boot ([item](../../bench/upstream/pr-queue/items/RLC1.md)). **Ready**, opened 2026-12-30, head `e7630902ab`.
   - [#61238](https://github.com/rails/rails/pull/61238) (TCB1), escape a tag builder's content and block separately ([item](../../bench/upstream/pr-queue/items/TCB1.md)). **Ready**, opened 2026-12-30, head `890904938a`.
   - [#61239](https://github.com/rails/rails/pull/61239) (FRJ1), call an overridden `attributes=` in `from_json` ([item](../../bench/upstream/pr-queue/items/FRJ1.md)). **Ready**, opened 2026-12-30, head `8ebc9a8b57`.
@@ -1483,6 +1483,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61251](https://github.com/rails/rails/pull/61251) (TRX1), restore record-specific hidden input ids for Trix ([item](../../bench/upstream/pr-queue/items/TRX1.md)). **Ready**, opened 2026-12-30, head `08c635d02a`.
   - [#61252](https://github.com/rails/rails/pull/61252) (RHM1), don't let changes to `request.host` change the request ([item](../../bench/upstream/pr-queue/items/RHM1.md)). **Ready**, opened 2026-12-30, head `9eacc4e125`.
   - [#61253](https://github.com/rails/rails/pull/61253) (SLI1), don't require `in_editor` in Action Text partials with strict locals ([item](../../bench/upstream/pr-queue/items/SLI1.md)). **Ready**, opened 2026-12-30, head `c77ba67184`.
+  - [#61259](https://github.com/rails/rails/pull/61259) (SXR1), report syntax errors as the error that was raised ([item](../../bench/upstream/pr-queue/items/SXR1.md)). **Ready**, opened 2026-12-30, head `c5a6b9f18e`.
 
 ### Importmap — rails/importmap-rails
 
@@ -1585,8 +1586,8 @@ None.
 ## Held
 
 - **Thirteen approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
-  left the order to the coordinator: SXR1, RIN1 (after RLL1 merges), CSL1, FP3, FP5, DEM1, TEL1, FP1, SXE1 (after SXR1
-  merges), DEP1, FP4, FP6, FTK1. SXR1 comes first because every developer on Rails 8.1 can hit it.
+  left the order to the coordinator: RIN1 (after RLL1 merges), CSL1, RCM1, FP3, FP5, DEM1, TEL1, FP1, SXE1 (after SXR1
+  merges), DEP1, FP4, FP6, FTK1.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)

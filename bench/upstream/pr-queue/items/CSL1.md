@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2c800-eee6-7264-8bea-05bdf35b3f0a
 evidence: [bench/upstream/csl1]
 impact: "Unreleased 8.2 regression: a controller's own log_warning_on_csrf_failure is ignored. Hits any app that sets it in one controller, such as a webhook endpoint that turns the warnings off. Only logging is affected; requests are still blocked."
-rank: 3
+rank: 2
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "9abff1724f0aec31f895be719ed54b3d0f738336", ran: ["bundle exec rake test in actionpack, Ruby 4.1.0: 4680 runs, 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}

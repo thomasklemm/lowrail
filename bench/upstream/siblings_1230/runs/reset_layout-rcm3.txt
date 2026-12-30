@@ -1,0 +1,40 @@
+drop middle sti=false after reset: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop middle sti=false after new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+  new: c=N b?=false saved="N"
+drop middle sti=false after two more resets: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop middle sti=false and new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop middle sti=true after reset: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop middle sti=true after new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+  new: c=N b?=false saved="N"
+drop middle sti=true after two more resets: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop middle sti=true and new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop and add sti=false after reset: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop and add sti=false after new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+  new: c=N b?=true saved="N"
+drop and add sti=false after two more resets: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop and add sti=false and new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop and add sti=true after reset: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop and add sti=true after new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+  new: c=N b?=true saved="N"
+drop and add sti=true after two more resets: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+drop and add sti=true and new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+rename sti=false after reset: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+rename sti=false after new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+  new: c=N b?=false saved="N"
+rename sti=false after two more resets: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+rename sti=false and new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+rename sti=true after reset: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+rename sti=true after new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+  new: c=N b?=false saved="N"
+rename sti=true after two more resets: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+rename sti=true and new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+reorder sti=false after reset: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+reorder sti=false after new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+  new: c=N b?=true saved="N"
+reorder sti=false after two more resets: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+reorder sti=false and new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+reorder sti=true after reset: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+reorder sti=true after new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+  new: c=N b?=true saved="N"
+reorder sti=true after two more resets: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false
+reorder sti=true and new: a="a1" b="b1" c="C1" write c={"c" => ["c1", "c2"]} d?=false

@@ -21,6 +21,7 @@ risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "99ed85e9b5d5fda2e318d41fb752757e606971b0", ran: ["bin/test test/dispatch/debug_exceptions_test.rb, Ruby 4.1.0: 65 runs, 0 failures; 2, 1 and 1 errors with the layout, trace and route template of main", "bundle exec rake test in actionpack on c31417ac3b, which has one more test: 4678 runs, 0 failures", "bundle exec rubocop on the changed Ruby test"], skipped: ["memcached tests", "the other frameworks", "the other Ruby versions of the CI matrix"]}
 state: reviewed
+pr:
 note: "2026-12-30: 56692 (commit f2fe0f8802) added the triangle as a cosmetic change; its description and discussion don't mention encodings. Small: development only, and the log still has the error. Errors raised in a controller, and pages with a non-ASCII template, fail on 8.1 too and still do. The pencils, shown only with an editor configured, fail the same way in the trace (also on 8.1) and in the routes table (fbe1dac248, not on 8.1); found by an Opus review of a864dfffc6 and added. Each is needed: with only the trace changed, the routing error page still fails. Earlier heads: error-page-ascii-layout, error-page-css-escape, error-page-ascii-characters."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #56692"], hits: []}
 passes: 

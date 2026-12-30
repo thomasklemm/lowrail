@@ -9,7 +9,7 @@ scripts look for more mistakes of the kinds our merged Rails fixes corrected.
 | `attached_tables.rb` | the batched SQLite schema readers miss a table | ATT1, held: tables of attached databases and `sqlite_master`. `attached_rebuild.rb` shows why the small fix is unsafe |
 | `temporary_tables.rb` | the batched PostgreSQL schema readers miss a table | TPG1, held: temporary tables; the small fix would make schema dumps worse. `temporary_tables_alternative.rb` is the reviewer's tested start of a complete one. Recorded: `connection.insert` into one returns nil |
 | `schema_readers.rb` | other names and types in the schema readers | nothing beyond ATT1 and TPG1 |
-| `loaded_model.rb`, `reset_columns.rb`, `new_column.rb` | a macro or a column reset breaks records in use | RCM1. Recorded: `dup` of such a record raises `KeyError` once a column was added |
+| `loaded_model.rb`, `reset_columns.rb`, `new_column.rb` | a macro or a column reset breaks records in use; `reset_layout.rb` moves the columns meanwhile, runs named rcm3 are the rebuilt fix | RCM1. Recorded: `dup` of such a record raises `KeyError` once a column was added |
 | `partial_records.rb` | attributes missing from a `select` | nothing new |
 | `associations.rb` | association rows and in-memory records, 2,964 cases | the join-table lists that TSD1 covers, and building through a new owner |
 | `queries_and_defaults.rb`, `class_body.rb` | settings read too early or from the wrong class | `primary_key=` on an abstract class, deliberate and in the CHANGELOG |

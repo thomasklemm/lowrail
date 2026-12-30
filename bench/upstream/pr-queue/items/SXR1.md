@@ -20,7 +20,8 @@ rank: 1
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "c5a6b9f18e88ae5098e6d921c0d0bfe98bd65edb", ran: ["bundle exec rake test in actionpack on 3803bd6002, which has the same tree, Ruby 4.1.0: 4677 runs, 0 failures", "executor_test.rb with the lib of main: both new tests fail", "bundle exec rubocop on the changed files"], skipped: ["memcached tests", "railties and the other frameworks", "the other Ruby versions of the CI matrix"]}
-state: reviewed
+state: ready
+pr: 61259
 note: "2026-12-30: found while checking SXE1 in a booted app. Three changes met: e91271a639 (2024-12-17) made the executor report unwrapped_exception, ae5145793a (2025-01-22, 54330) made the reporter reject what is not an Exception, and 9ea2930c26 (54455) made the executor rescue Exception, which adds the development case. linyiru opened the same fix as 59653 on 2026-11-05 and closed it on 2026-11-27 without a comment or a review; it describes production only, not that development is affected. Decided: open ours and name 59653 in the body. Ours also unwraps a proxy that is the cause of a wrapper exception; SyntaxErrorInTemplate has one, and matters once an app adds it to wrapper_exceptions. rescue_response? still reads the proxy class name, so rescue_responses for SyntaxError sets the status but not that check; 59653 changed that too."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #54330","open PRs naming unwrapped_exception that change actionpack/lib/action_dispatch/middleware/exception_wrapper.rb"], hits: []}
 passes:

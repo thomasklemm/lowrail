@@ -20,7 +20,7 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "532420cc3c4f673d39cbb200d3a063fff2e41ddc", ran: ["dirty_test.rb on PostgreSQL 15 on main 1e640f764a, Ruby 4.1.0: 74 runs, 0 failures; without the filter both new tests fail", "the probes in bench/upstream/tgc1: only the update of a partial record differs from main"], skipped: ["the full suites on this head; Buildkite runs them", "MySQL and MariaDB"]}
-state: ready
+state: merged
 pr: 61229
 note: "2026-12-30, 19:49 UTC: kamipo merged his own 61254, which keeps the reload in touch and clears the change, the opposite of our touch part. He then rebased this PR, cut it to the filter in _update_row_with_constraints, and rewrote its title, message and description. We pushed nothing. Before that: Found by a random test of single-record writes against 8-1-stable. Tradeoff to accept: a column computed from updated_at stays old in the record after touch, as on 8.1; main refreshes it. An earlier head, 4765e21e87, kept the reload and counted those columns as touched, which was wrong after a rolled back deferred touch and for a deleted row."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #48628","open PRs naming _update_row, _update_row_with_constraints that change activerecord/lib/active_record/locking/optimistic.rb, activerecord/lib/active_record/persistence.rb"], hits: ["references #48628: rails/rails#48434 (PR, open, abaldwin88): Add `ActiveRecord.reload_attributes`","references #48628: rsim/oracle-enhanced#2941 (PR, open, yahonda): Refresh virtual columns on update with RETURNING ... INTO"]}
