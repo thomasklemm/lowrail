@@ -14,9 +14,9 @@ alternative_of: PM1
 impact: separates compiled query data from execution state and reuses the request across the Ractor boundary; snapshot allocation and interpreter instructions increase
 rank: 11
 risky: true
-state: held
+state: closed
 pr:
-note: "2026-11-30 (census 14, docs/upstream/rails-main-census-2026-11-30.md): DROP. Architectural prototype that adds allocations and instructions; not a performance change and nothing in census 14 calls for it. Architectural prototype, not a performance improvement. Frozen snapshot churn needs a better lifecycle before proposing it; final independent Claude Code review is pending with the coordinator. No PR or comments. Record: docs/upstream/perf-round-main.md#pm1b-queryrequest-holds-query-data-2026-11-06"
+note: "Closed: copying frozen snapshots adds allocations and instructions (docs/upstream/perf-round-main.md#pm1b-queryrequest-holds-query-data-2026-11-06, census 14)."
 passes:
   - {reviewer: skeptic, head: "691ed26986d692a4866991a97f73d8159cf0dd24", date: 2026-11-06, verdict: nits, open: "P3: with loses binds after transport, unreachable through current public paths; fixed in 3510f6e151"}
   - {reviewer: skeptic, head: "3510f6e1513ce9315795d5fda0b70c7ca6042583", date: 2026-11-06, verdict: approve, open: "Code review and real-worker retry/warning probes; one-line fix verified; no remaining findings. Body and final review remain for Claude Code."}

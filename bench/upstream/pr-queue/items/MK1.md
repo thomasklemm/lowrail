@@ -14,7 +14,7 @@ alternative_of:
 impact: "-2,447 Ir and -2 objects per key_len call (5,833 -> 3,386, Ruby 4.0, no JIT); one call per request with an encrypted cookie jar, below request-level A/A noise"
 rank: 24
 risky: false
-state: held
+state: closed
 pr:
 note: "2026-11-30 (census 14, docs/upstream/rails-main-census-2026-11-30.md): DROP. MessageEncryptor#key_len is 0.064% mean, max 0.21%; the whole encryptor cluster is 0.55% but key_len is not where it goes (Rotator#read_message and commit are). P-MAP prototype. Held: on a Blog article request the change is inside Callgrind A/A noise (interpreter: base 8,874,970, A/A +0.08%, MK1 +0.11%; YJIT: base 5,164,117, A/A -0.18%, MK1 -0.19%; -2 objects). Open only together with other cookie-jar work."
 passes: []

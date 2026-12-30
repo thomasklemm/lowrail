@@ -15,7 +15,7 @@ alternative_of:
 impact: "Transactional examples using ActiveRecord::TestFixtures, including rspec-rails integrations, scan all pool configs after every example even when no saved role/shard mapping disappeared. The guard saves 1.23% of an empty Campfire model test's interpreter instructions and 1.90% under YJIT, with 14 fewer objects; max paired A/A 0.113%/0.117%. No accepted whole-suite benefit: all three full-suite arms fail the same checkpoint test and same-base instruction drift is 7.50%. Broad reach alone does not clear the impact gate."
 rank: 25
 risky: true
-state: held
+state: closed
 pr:
 note: "2026-11-30 (census 14, docs/upstream/rails-main-census-2026-11-30.md): DROP. Test-only path, not in request workloads; no accepted whole-suite benefit (test-overhead), and census 14 adds nothing new. parked idea; branch kept, not to open as-is. Corrected head keeps main's ordering and passed skeptical review. Four-app controls and full-suite A/A/candidate cohort finished; full-suite comparison rejected for the same checkpoint-test failure in every arm. No Sol/Astra on this head or Ruby master/ZJIT pass requested without sufficient impact. No upstream action authorized. Record: docs/upstream/test-overhead.md."
 passes:

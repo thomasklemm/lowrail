@@ -14,9 +14,9 @@ alternative_of:
 impact: "Rejected: forwarding skips keyword conversion, including ActionController::UnfilteredParameters"
 rank: 15
 risky: false
-state: held
+state: closed
 pr:
-note: "2026-11-30 (census 14, docs/upstream/rails-main-census-2026-11-30.md): DROP. Object#try is 0.002% mean across 71 workloads and the exact-head skeptic found a keyword-coercion difference. Do not open. Exact-head skeptic found a direct keyword-splat coercion difference; independently reproduced on interpreter and YJIT. Original signatures stay. Benchmarks, coercion outputs, suite totals, pins and reproduction are in docs/upstream/census-backlog.md, 2026-11-05 night refresh. No Sol review requested."
+note: "Closed with PI3: forwarding skips direct keyword-splat conversion on both interpreter and YJIT (docs/upstream/census-backlog.md, 2026-11-05 night refresh; census 14 pricing in docs/upstream/rails-main-census-2026-11-30.md)."
 passes:
   - {reviewer: skeptic, head: "22a3d41d8db5ba1aad8b86de5229336148080bca", date: 2026-11-05, verdict: changes, open: "Forwarding suppresses to_hash side effects and exceptions for direct calls; unpermitted Parameters no longer raises. Rejected, not waived."}
 ---

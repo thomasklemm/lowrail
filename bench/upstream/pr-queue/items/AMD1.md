@@ -15,7 +15,7 @@ impact: "Every model's first define_attribute_methods in every process (lazy aft
 evidence: ["bench/upstream/attr_methods/README.md", "bench/upstream/attr_methods/data", "bench/upstream/attr_methods/body/cg-4.0.10"]
 rank: 99
 risky: false
-state: held
+state: closed
 pr:
 note: "2026-11-30 (boot and memory lead 4, bench/upstream/attr_methods/README.md): DROP, held as a parked idea. Built locally on main 8b77cc819b as e97b531a7c (patch in the record, never pushed, no fork branch). Probe: 1,060 generated methods identical (names, visibility, owners, parameters, source locations, call results) over aliases on model and abstract parent, enum, store/store_accessor, custom and virtual attributes, odd and Unicode column names, title_was next to title, STI, keyless and string primary keys, dangerous names, ActiveModel::Attributes and custom affixes; one difference outside UTF-8: String#% and interpolation pick the result encoding differently (UTF-16LE name raises on the candidate; US-ASCII prefix + binary suffix gives ASCII-8BIT instead of UTF-8), to fix before any revival. Per-worker cohort on a1.large (Intel Xeon @ 2.60GHz, core 3, 6 rounds x 4 workers, base/candidate/base): no first-request or first-cycle change outside A/A (Pingcrm's -6.6% cycle cell is six times the 1.6 ms saved in attribute definition, noise); all-models window -8.2% Casa, -16.5% Pingcrm, 0% Hackatime, Writebook inside A/A. ZJIT per worker not run (no master app bundles; micro share equal under ZJIT). No reviews started: the candidate didn't hold up. Revive only with a design that defines fewer methods per attribute (a Rails design question) or an app where attribute methods dominate a worker's first requests."
 passes: []

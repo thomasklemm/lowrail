@@ -16,7 +16,7 @@ impact: "Withdrawn head; these savings do not support a proposal. Priced from ce
 evidence: [bench/upstream/census16/branches-20261230.tar.xz, bench/upstream/census16/percall-20261230.tar.xz, bench/upstream/census16/load-join-dependency.patch, bench/upstream/census16/eager_loading.rb]
 rank:
 risky: true
-state: held
+state: closed
 pr:
 note: "2026-12-30: withdrawn, wrong on this head; local branch only, not pushed. Loading the relation again from an sql.active_record subscriber while its eager loading query runs returns records without an ID; main returns the record, or raises NoMethodError when the nested load succeeds (Astra review, reproduced by bench/upstream/census16/reentrant_load.rb). Known fix, unbuilt: keep the clear, and set @_join_dependency after select_all returns. It would need a regression test, new measurements and a third exactness round, so it is parked. Followed ELM1: does not cache false; clears the previous join dependency at query start. Under 1% on every page except one. Already eager loading queries +0.25% interpreter. Full SQLite suite, seed 4242: 0 failures, 4 errors that main has too (no sqlite3 command here). Probes of changing scopes, async loads and empty or contradictory relations match main. Passing the answer to preload_associations would save more but raises ArgumentError in gems that override it with one argument (ar_lazy_preload 2.1.3)."
 ownership: {date: 2026-12-30, checked: ["no branch diff (gh api repos/rails/rails/compare/main...thomasklemm:thomasklemm/load-join-depend)"], hits: []}

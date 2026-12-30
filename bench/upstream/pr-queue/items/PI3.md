@@ -14,7 +14,7 @@ alternative_of:
 impact: "Object#try without keywords: 2 -> 1 objects, 3,199 -> 2,794 interpreter Ir/call; blocked by public-API differences"
 rank: 7
 risky: false
-state: held
+state: closed
 pr:
 note: "2026-11-30 (census 14, docs/upstream/rails-main-census-2026-11-30.md): DROP. Object#try is 0.002% mean across 71 workloads; public-API differences blocked it. Coordinator agreed to hold under the two-round rule; keep fork branch, no further design investigation. Fresh main comparison: 2 -> 1 objects, 3,199 -> 2,794 Ir/call, A/A about 0.0001%. Anonymous forwarding loses the keyword snapshot during to_str/respond_to? and changes Hash-subclass empty? effects; the proposed body below is rejected, not ready to post. Evidence: docs/upstream/app-suites.md, Queue skeptic refresh."
 passes:
