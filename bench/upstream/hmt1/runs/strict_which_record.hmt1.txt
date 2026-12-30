@@ -1,0 +1,7 @@
+8.2.0.alpha
+strict neither, key changed: people: [2], reader.person: 2
+strict neither, key cleared: people: [], reader.person: nil
+strict owner, key changed: people: [2], reader.person: 2
+strict owner, key cleared: people: [], reader.person: nil
+strict join, key changed: people: [2], reader.person: ActiveRecord::StrictLoadingViolationError
+strict join, key cleared: people: [], reader.person: nil

@@ -57,9 +57,13 @@ them as on main ([runs](runs)):
 
 ## Also from 66a63fcd9, fixed separately: HMT2 and HMT3
 
-HMT2 was split on 2026-12-30. It now has only the stale associations, the first two cases below: b2b74af85 (fork branch
-`has-many-through-stale-belongs-to`, one commit on 41345cb429). HMT3, held, has the third, the preset id. The rest of this
-section is about 54ed8a29f, the commit before the split.
+HMT2 was split on 2026-12-30. It now has only the stale associations, the first two cases below: 45c6584cf (fork branch
+`has-many-through-stale-belongs-to-2`, one commit on 41345cb429). HMT3, held, has the third, the preset id. Only the
+preset-id cases differ from 54ed8a29f, and they are as on main again (`runs/*.hmt2-split.txt`). Only a strict-loading join
+record with a changed key raises, not a cleared key or a strict-loading owner
+([strict_which_record.rb](strict_which_record.rb)). Rails tests on the same tree: all of Active Record on SQLite, 11,209 runs,
+with the same 4 errors; all of it on PostgreSQL, 12,695 runs, 0 failures; the MariaDB selection below, 2,719 runs, 0 failures.
+The rest of this section is about 54ed8a29f, the commit before the split.
 
 [stale_keys.rb](stale_keys.rb) has three more differences from 8.1, found by Neon's review. The parent 7044c2890 behaves like
 8.1. No app hits them.
