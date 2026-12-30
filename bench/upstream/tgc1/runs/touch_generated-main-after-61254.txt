@@ -1,0 +1,9 @@
+update_columns, touch: true changes={} lock!=ok save updates=0
+other writer, touch: true changes={} lock!=ok save updates=0
+dirty, touch: 4 changes={"qty" => [2, 9]} lock!=RuntimeError: Locking a record with unpersisted changes is not supported.  save updates=1
+kid create, touch: true changes={} lock!=ok save updates=0
+Kid.create(rec:): false changes={} lock!=ok save updates=0
+two kids: false changes={} lock!=ok save updates=0
+increment! touch, touch: true changes={} lock!=ok save updates=0
+update: [16, ["qty", "updated_at", "dbl"]] changes={} lock!=ok save updates=0
+update_attribute: 16 changes={} lock!=ok save updates=0

@@ -109,7 +109,7 @@ from 2012.
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
 | [rails/rails#61225](https://github.com/rails/rails/pull/61225) | CSR1 | 2026-12-30 | passed | Verify CSRF tokens outside controllers again |
-| [rails/rails#61229](https://github.com/rails/rails/pull/61229) | TGC1 | 2026-12-30 | passed | Don't reload generated columns on `touch` |
+| [rails/rails#61229](https://github.com/rails/rails/pull/61229) | TGC1 | 2026-12-30 | running | Don't load generated columns that were not selected on `update` |
 | [rails/rails#61237](https://github.com/rails/rails/pull/61237) | RLC1 | 2026-12-30 | running | Restore `Rails.application.reloaders.push` |
 | [rails/rails#61238](https://github.com/rails/rails/pull/61238) | TCB1 | 2026-12-30 | running | Don't escape a tag builder's block twice when it also has content |
 | [rails/rails#61239](https://github.com/rails/rails/pull/61239) | FRJ1 | 2026-12-30 | running | Call an overridden `attributes=` in `from_json` |

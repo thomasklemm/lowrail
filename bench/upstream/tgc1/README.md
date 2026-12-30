@@ -3,6 +3,11 @@
 Rails main c79dafb115, 8-1-stable 90d8c33a0b, fix d0e8ec596c (fork branch `touch-keeps-generated-columns-2`), 2026-12-30,
 Ruby 4.1.0, PostgreSQL 17. Found by a random test of single-record writes.
 
+**Later the same day:** kamipo merged his own fix for `touch` (rails/rails 61254), which keeps the reload and clears the change, and cut our PR
+to the filter for columns that were not selected (532420cc3c). On main 1e640f764a, with a lock column, only the update of a partial record
+differs between main and that head ([main](runs/partial_generated-main-after-61254.txt), [head](runs/partial_generated-532420cc3c.txt)). The
+rest of this page describes our first version.
+
 **What breaks:** after `touch`, also through `belongs_to touch: true`, a record can have unsaved changes in a generated column. Then `lock!` and
 `with_lock` raise "Locking a record with unpersisted changes is not supported", and the next `save` sends an extra `UPDATE` that raises
 `lock_version`. On 8.1 the record has no changes. It happens on PostgreSQL when
