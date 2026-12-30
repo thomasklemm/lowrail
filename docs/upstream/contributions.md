@@ -1567,6 +1567,10 @@ None.
 
 ## Held
 
+- **Rails 8.2 cache multi reads (2026-12-30).** [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps a warm
+  hit under both names instead of overwriting the remote value. [CRM1](../../bench/upstream/pr-queue/items/CRM1.md)
+  keeps edits to raw results out of later local reads. Both [regressions](rails-82-differential.md) start at
+  #60918. Separate fork branches, Opus 5.6 approved both, no upstream action.
 - **AMS1 and LOO1, singleton classes made per serializer and per sanitized node (2026-12-30): built locally, not
   pushed.** AMS1 (active_model_serializers) cuts Mastodon's public timeline by 8% to 14% under the JITs, but the scope
   then loses to a module extended onto a built serializer, and serializers without a `scope_name` take about 10% more

@@ -40,11 +40,19 @@ the commit nor the PR describes discarding hits. No issue or fix found searching
 `fetch_multi` with duplicate, normalized and same-key terms and checking later store changes. Open
 [#59145](https://github.com/rails/rails/pull/59145) touches the same code but still indexes names by key.
 
-**Proposed fix:** keep the original name/key pairs. Fetch each normalized key once, then walk the pairs in
-request order, deserializing separately so mutable values aren't shared and checking each name's version.
-Preserve the existing behavior for two real misses. Test `read_multi`, block calls and an out-of-local-cache
-reread on both stores. No Rails branch or upstream post. Hold for reach: this needs distinct names for one key
-in the same call, not just two calls using different spellings.
+**Built December 30:** [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) fetches each normalized key once
+and checks each name's version in request order. Redis snapshots each key because two names can reuse one
+mutable buffer. Two real misses still yield twice. Raw aliases within one call can still share a string.
+[Probe](../../bench/upstream/cmn1/probe.rb): 8.1.4.1 and the fork keep 42, `8fee28d` stores `:miss`.
+
+### December 30: editing a raw result changes the next local read
+
+[CRM1](../../bench/upstream/pr-queue/items/CRM1.md) is independent of CMN1. Write `"7"` with `raw: true`,
+enter `with_local_cache`, then append `"x"` to a raw `read_multi` or `fetch_multi` hit. The next local read
+returns `"7"` on 8.1.4.1 and parent `06ab372a7a`, `"7x"` on `72d77f63e4` and main. The remote value stays
+`"7"`. A single read before the multi read already caused sharing on 8.1. The fork copies raw multi hits,
+warm or cold, but leaves single reads alone. [Probe](../../bench/upstream/crm1/probe.rb) on Ruby 4.1.0,
+Redis and Memcached. Both branches are held. Neither has an identified app caller.
 
 ### What changed since November
 
