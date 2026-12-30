@@ -16,7 +16,7 @@ stacked_on:
 alternative_of:
 impact: "Fewer allocations for each committed transaction with callbacks. The numbers for this form and the Rails default setting are still to be measured."
 evidence: [bench/upstream/tx1/2026-12-20, bench/upstream/tx1/2026-12-30]
-rank: 5
+rank: 6
 risky: false
 pr: 
 state: built

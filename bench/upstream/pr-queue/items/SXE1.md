@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2c800-eee6-7264-8bea-05bdf35b3f0a
 evidence: [bench/upstream/sxe1]
 impact: "Old bug, also on 8.1, with Ruby 3.4 and 4.0 (tried 3.4.13, 4.0.7, 4.0.10): a syntax error next to text that isn't UTF-8, such as an old Latin-1 comment, is neither shown nor logged when the file is loaded during a request. Ruby 3.4 also cuts a character in half when it shortens a long line, so a valid UTF-8 file can trigger it there (cut_probe.rb). Mostly development, where files are loaded on demand."
-rank: 11
+rank: 13
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "c68d6dcd272034862cd82f94059a35e7b5d8e3ae", ran: ["bundle exec rake test in actionpack, Ruby 4.1.0: 4677 runs, 0 failures", "bundle exec rake test in activesupport: 7289 runs, 0 failures, the same as main b5516ad574 without the change", "the two new tests with the lib of main: both fail", "bundle exec rubocop on the changed files"], skipped: ["memcached and redis tests", "the other frameworks", "the other Ruby versions of the CI matrix"]}

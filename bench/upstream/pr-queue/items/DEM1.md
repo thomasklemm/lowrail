@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2c800-eee6-7264-8bea-05bdf35b3f0a
 evidence: [bench/upstream/error_encoding]
 impact: "Old bug, also on 8.1: an exception is not logged at all, in production too, when its message is binary with non-ASCII characters and the template source or another message in the cause chain has non-ASCII characters as well. Ordinary code: raise with a Net::HTTP response body, rescued and re-raised with a message in German or French."
-rank: 8
+rank: 10
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "d520a4785aa9a5478ca2bdff61de2205761f7804", ran: ["bundle exec rake test in actionpack, Ruby 4.1.0: 4676 runs, 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}

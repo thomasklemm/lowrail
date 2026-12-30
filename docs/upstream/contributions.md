@@ -1585,9 +1585,9 @@ None.
 
 ## Held
 
-- **Fourteen approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
-  left the order to the coordinator: RIN1 (after RLL1 merges), CSL1, CER1, RCM1, TX1 (once measured, reviewed and approved by Thomas), FP3, FP5, DEM1, TEL1, FP1, SXE1 (after SXR1
-  merges), DEP1, FP4, FP6, FTK1.
+- **Sixteen approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
+  left the order to the coordinator: RIN1 (after RLL1 merges), CSL1, CER1, RCM1, DJO1, TX1 (once measured, reviewed and approved by Thomas), MNY1 (after DJO1, once Thomas decides one case), FP3, FP5, DEM1, TEL1, FP1, SXE1 (after SXR1
+  merges), DEP1, TGZ1, FP4, FP6, FTK1.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)
