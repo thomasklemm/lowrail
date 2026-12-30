@@ -14,12 +14,12 @@ stacked_on:
 alternative_of:
 thread: T-01a2c362-2473-7447-aa78-eeb6e799bafd
 evidence: [bench/upstream/rgw1]
-impact: "On Rails main (8.2) every rubygems.org webhook job raises a NoMethodError, so no webhook is delivered; 18 of its tests fail. Production runs 8.1, where nothing changes. Prepares the app for the 8.2 upgrade."
+impact: "Webhook jobs depend on the ruby2_keywords flag, which Ruby is deprecating. Between rails/rails 60468 and 61168 every webhook job raised a NoMethodError on Rails main; since 2026-12-30 it works again."
 rank:
 risky: false
 state: ready
 pr: 7179
-note: "2026-12-29: caller fix instead of AJK1, at Thomas's preference. He was given the commit link and approved opening it on 2026-12-29; the title and body went to the coordinating thread, not to him. AI policy: none against it; the repo has an AGENTS.md for agents and merges commits co-authored by Amp (e.g. be334068). No open PR touches the job or the flag. be7f9aee02 adds a test with an unflagged Hash on top of 2c4cf7a31d: CONTRIBUTING requires tests, Neon asked for it, and CodeRabbit had asked for the same test on the PR. The coordinating thread pushed it to the PR. On 8-1-stable it fails without the fix and passes with it, and the 7 tests of the file go from 7 errors to 0 on main. Their CI workflows still wait for a maintainer to approve them."
+note: "2026-12-30: rails/rails 61168 restored the flag on Rails main, so webhook jobs no longer fail there and the PR body is out of date. New text proposed to Thomas; the change stays useful for when Ruby stops setting the flag. 2026-12-29: caller fix instead of AJK1, at Thomas's preference. He was given the commit link and approved opening it on 2026-12-29; the title and body went to the coordinating thread, not to him. AI policy: none against it; the repo has an AGENTS.md for agents and merges commits co-authored by Amp (e.g. be334068). No open PR touches the job or the flag. be7f9aee02 adds a test with an unflagged Hash on top of 2c4cf7a31d: CONTRIBUTING requires tests, Neon asked for it, and CodeRabbit had asked for the same test on the PR. The coordinating thread pushed it to the PR. On 8-1-stable it fails without the fix and passes with it, and the 7 tests of the file go from 7 errors to 0 on main. Their CI workflows still wait for a maintainer to approve them."
 ownership: {date: 2026-12-29, checked: ["rubygems/rubygems.org issues and PRs naming NotifyWebHookJob, notify_web_hook_job or ruby2_keywords, open and closed","files of all 59 open PRs","master 5e2322fd1c still has the line"], hits: []}
 passes:
   - {reviewer: astra, orb: T-01a2c399-ecb3-74d9-8889-e95fc2e593f6, head: "2c4cf7a31d2947421cb27e69517752653a88549d", date: 2026-12-29, verdict: approve, open: "two text corrections, both adopted; no full app suite or live GoodJob run by the reviewer"}
