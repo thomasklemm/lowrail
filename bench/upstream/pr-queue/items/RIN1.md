@@ -16,17 +16,18 @@ alternative_of:
 thread: T-01a2c681-7d85-734f-9de1-aa6d564afe98
 evidence: [bench/upstream/rin1]
 impact: "Unreleased 8.2 regression: render(component) raises when render_in forwards its arguments to another render_in. With the New Relic agent every ViewComponent rendered on its own fails; also any decorator around a component."
-rank:
+rank: 1
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "85b085bf1b790e756b4e6f36c029f6345f7c3df9", ran: ["bundle exec rake test in actionview, Ruby 4.1.0: 0 failures", "bundle exec rake test in actionview and actionpack with RLL1 merged: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
-state: held
+state: reviewed
 pr:
-note: "2026-12-30: held for Thomas to decide on opening. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Land RLL1 first: without it a controller still passes locals to every component. Looked left and right: every rescue of ArgumentError and arity check in the frameworks, and every caller of render_in (Action Text forwards its arguments or accepts locals); RLL1 is the other fault in 50623."
+note: "2026-12-30: Thomas told us to open it. Waits for a free slot, because GitHub allows 15 open Rails PRs per author. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Land RLL1 first: without it a controller still passes locals to every component. Looked left and right: every rescue of ArgumentError and arity check in the frameworks, and every caller of render_in (Action Text forwards its arguments or accepts locals); RLL1 is the other fault in 50623."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #50623","open PRs naming render, render_in that change actionview/lib/action_view/template/renderable.rb, guides/source/layouts_and_rendering.md"], hits: []}
 passes:
   - {reviewer: astra, orb: TU-035Nl8KteH2WL0X22mEyex, head: "85b085bf1b790e756b4e6f36c029f6345f7c3df9", date: 2026-12-30, verdict: approve, open: "a wrapper around a one-argument render_in still raises when it is given locals"}
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "85b085bf1b790e756b4e6f36c029f6345f7c3df9", date: 2026-12-30, verdict: approve, open: "no test covers the check for empty options"}
+  - {reviewer: thomas, head: "85b085bf1b790e756b4e6f36c029f6345f7c3df9", date: 2026-12-30, verdict: approve, open: "saw what breaks, who can hit it, the commit link and the recommendation; told us to go with it"}
 ---
 
 # Pass `locals:` to `render_in` only when there are locals
@@ -40,7 +41,7 @@ render(SimpleDelegator.new(component))
 
 The New Relic agent wraps `render_in` of ViewComponent like that, so every component rendered on its own fails.
 
-Without locals there is nothing to pass, so call `render_in` with the view context only, as before.
+Without locals there is nothing to pass, so call `render_in` with the view context only, as before. A `render_in` that reads `locals:` needs a default for it, so give the guide's example one.
 
 ## For Thomas
 

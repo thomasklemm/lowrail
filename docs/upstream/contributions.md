@@ -27,8 +27,8 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**309 PRs in 48 repositories: 182 merged, 64 closed unmerged, 63 open (no drafts).** rails/rails: 114 merged, 30 closed,
-14 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:31 UTC, issues at 10:51 UTC, with the search and exclusions of
+**310 PRs in 48 repositories: 182 merged, 64 closed unmerged, 64 open (no drafts).** rails/rails: 114 merged, 30 closed,
+15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:31 UTC, issues at 10:51 UTC, with the search and exclusions of
 [Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 115, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
@@ -1479,6 +1479,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61242](https://github.com/rails/rails/pull/61242) (SEL1), log errors in streamed templates again ([item](../../bench/upstream/pr-queue/items/SEL1.md)). **Ready**, opened 2026-12-30, head `d05976bb35`.
   - [#61244](https://github.com/rails/rails/pull/61244) (CMN1), keep cache hits for objects that share a cache key ([item](../../bench/upstream/pr-queue/items/CMN1.md)). **Ready**, opened 2026-12-30, head `05eee6eac4`.
   - [#61245](https://github.com/rails/rails/pull/61245) (AJC1), send `as: :json` test requests without params as JSON again ([item](../../bench/upstream/pr-queue/items/AJC1.md)). **Ready**, opened 2026-12-30, head `3508749aa1`.
+  - [#61246](https://github.com/rails/rails/pull/61246) (RLL1), fix the locals of a renderable object rendered in a controller ([item](../../bench/upstream/pr-queue/items/RLL1.md)). **Ready**, opened 2026-12-30, head `6dd69d54b2`.
 
 ### Importmap — rails/importmap-rails
 
@@ -1575,6 +1576,12 @@ None.
 
 ## Held
 
+- **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
+  [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
+  ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)
+  found FP4 to FP10. FP4, FP5 and FP6 (helpers that change the caller's options) are being built, FP7 to FP10 are held.
+- **GBD1, `body:` of a GET request in integration tests (2026-12-30).** [Reviewed](../../bench/upstream/pr-queue/items/GBD1.md) and held: only a new
+  test option is wrong, and the fix takes 14 lines and private rack-test methods.
 - **Rails 8.2 cache multi reads (2026-12-30).** Opened as #61244: [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits
   for two objects with one cache key. Default Redis [regressed](rails-82-differential.md) without a local cache in
   #57004, then warm hits and `redis:` regressed in #60918. [CRM1](../../bench/upstream/pr-queue/items/CRM1.md)

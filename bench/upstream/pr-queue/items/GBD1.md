@@ -22,7 +22,7 @@ contributing: "Rails: one change per PR; a message that explains what and why; t
 ci: {head: "44107093a4d69ab4032870b1618dd198ef9a3fac", ran: ["bundle exec rake test in actionpack, Ruby 4.1.0: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
 state: held
 pr:
-note: "2026-12-30: held for Thomas to decide on opening. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Not a regression from 8.1, which has no body: option. Looked left and right: POST, DELETE and HEAD send it correctly; AJC1 is the other fault in 57140. Merges cleanly with AJC1. The upload branch can go if a maintainer wants less code."
+note: "2026-12-30: held with Thomas's OK: a rare case of a new test option, and 14 lines with private rack-test calls. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Not a regression from 8.1, which has no body: option. Looked left and right: POST, DELETE and HEAD send it correctly; AJC1 is the other fault in 57140. Merges cleanly with AJC1. The upload branch can go if a maintainer wants less code."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #57140","open PRs naming process that change actionpack/lib/action_dispatch/testing/integration.rb"], hits: ["references #57140: rails/rails#61245 (PR, open, thomasklemm): Send `as: :json` test requests without params as JSON again"]}
 passes:
   - {reviewer: astra, orb: TU-035Nl8KteH2WL0X22mEyex, head: "44107093a4d69ab4032870b1618dd198ef9a3fac", date: 2026-12-30, verdict: approve, open: "a multipart content type set by hand without a file is not encoded as multipart"}
