@@ -1,4 +1,4 @@
-# ruby -I/path/to/rails/activesupport/lib probe.rb [fixed], with disposable Redis and Memcached
+# ruby -I/path/to/rails/activesupport/lib probe.rb [fixed|buffer], with disposable Redis and Memcached
 require "active_support/all"
 require "redis"
 
@@ -38,14 +38,13 @@ stores.each do |store|
   store.fetch_multi(prefix, name) { |key| misses << key; 1 }
   raise unless misses == [prefix, name]
 
-  # The mutable buffer control compares the two 8.2 trees; 8.1 Redis already loses the first key.
-  next if ActiveSupport.version < Gem::Version.new("8.2.0.alpha")
+  # Separate negative control: the second cache_key call mutates the first key.
+  next unless ARGV.first == "buffer"
   buffer = +""
   objects = [3, 7].map do |id|
     key = "#{prefix}/#{id}"
     store.write(key, id)
     Object.new.tap { |o| o.define_singleton_method(:cache_key) { buffer.replace(key) } }
   end
-  raise unless store.read_multi(*objects).values == [3, 7]
-  raise unless store.read_multi(*objects.reverse).values == [7, 3]
+  p [store.class.name, store.read_multi(*objects).values, store.read_multi(*objects.reverse).values]
 end

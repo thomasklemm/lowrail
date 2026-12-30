@@ -1573,10 +1573,12 @@ None.
 
 ## Held
 
-- **Rails 8.2 cache multi reads (2026-12-30).** [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps a warm
-  hit under both names instead of overwriting the remote value. [CRM1](../../bench/upstream/pr-queue/items/CRM1.md)
-  keeps edits to raw results out of later local reads. Both [regressions](rails-82-differential.md) start at
-  #60918. Separate fork branches, Opus 5.6 approved both, no upstream action.
+- **Rails 8.2 cache multi reads (2026-12-30).** [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits
+  for two objects with one cache key. Default Redis [regressed](rails-82-differential.md) without a local cache in
+  #57004, then warm hits and `redis:` regressed in #60918. [CRM1](../../bench/upstream/pr-queue/items/CRM1.md)
+  stays held: single raw reads already share strings with the local cache on 8.1.
+- **Equal records on a cold cache (2026-12-30).** [CVW1](../../bench/upstream/pr-queue/items/CVW1.md) tracks
+  `fetch_multi` storing the old title under the current version. Also on 8.1.4.1. Separate write policy, no patch.
 - **AMS1 and LOO1, singleton classes made per serializer and per sanitized node (2026-12-30): built locally, not
   pushed.** AMS1 (active_model_serializers) cuts Mastodon's public timeline by 8% to 14% under the JITs, but the scope
   then loses to a module extended onto a built serializer, and serializers without a `scope_name` take about 10% more

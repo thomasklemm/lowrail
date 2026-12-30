@@ -3,7 +3,7 @@
 Wrong behaviour is worth fixing when private apps can plausibly hit it, even without a known public app (Thomas,
 2026-12-30). By that measure four fixes were opened: RLC1 (apps with flipflop don't boot), TCB1 (a tag builder escapes
 its block's HTML), FRJ1 (`from_json` skips a model's own `attributes=`) and CIR1 (a route name taken by Rails), rails/rails
-61237 to 61240. CMN1 follows after a rework.
+61237 to 61240. CMN1 is reworked and held for Thomas.
 
 CMN1 is wider than the audit found: on Redis, main reruns the block for two objects with the same cache key without
 any local cache. CRM1 is not worth a PR: single raw reads share their string with the local cache on 8.1 too. The
@@ -11,7 +11,7 @@ last two rows are investigations for Thomas only.
 
 | Priority | Reproduction and effect | Effort and risk |
 |---|---|---|
-| 1. [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) | Warm `fetch_multi("city", :city)` replaces 42 with the miss result on main. The fork keeps both hits as on 8.1. | Small, built. Moderate risk: Redis copies keys to handle reused buffers. No app caller confirmed. |
+| 1. [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) | Two objects with one cache key can overwrite a Redis hit even without LocalCache since #57004. | Small, reworked. Preserves last-version precedence for equal records. Assumes stable keys. No app caller confirmed. |
 | 2. [CRM1](../../bench/upstream/pr-queue/items/CRM1.md) | Editing a cold raw multi hit changes the next local read from `7` to `7x`. The fork isolates the result. | One line, built. Low risk: copies each raw local hit, including warm hits that already shared on 8.1. |
 | 3. [Refinement during argument setup](../../bench/upstream/cme1/refine_to_hash.rb) | Ruby 4.1.0 segfaults in all three modes. The [CME1 experiments](../../bench/upstream/cme1/README.md) distinguish changing a live entry from freeing it. | Large, high risk: VM dispatch. Check current master and Redmine before designing a fix. No app caller known. |
 | 4. [YJIT writer conversion](../../bench/upstream/cme1/yjit_side.rb) | With `--yjit --yjit-call-threshold=1`, a writer receives the object instead of `{a: 1}`. Interpreter and ZJIT convert it. | Medium, moderate risk: isolate the specialized writer path. The missing unused-block warning is separate. |

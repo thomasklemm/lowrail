@@ -2,11 +2,26 @@
 
 ## 2026-12-29: a multi-key cache hit becomes a write
 
-**One new regression confirmed.** After [#60918](https://github.com/rails/rails/pull/60918), asking for two
-names for one cached value can run the miss block and replace the value, even inside a warm local cache.
+**Two objects with the same `cache_key` can overwrite a hit.** On default Redis this started without a local
+cache in [#57004](https://github.com/rails/rails/pull/57004). [#60918](https://github.com/rails/rails/pull/60918)
+extended it to warm local hits and the deprecated `redis:` adapter.
 F1 and F2 are fixed. No new rolling-deploy failure surfaced in the four November rounds.
 
 ### Reproduction and recommendation
+
+The [two-card probe](../../bench/upstream/cmn1/shared_key.rb) writes `"html"` once per case, then calls
+`fetch_multi` with two distinct Hash keys for the same card. A miss returns `["miss", "html"]` and writes
+`"miss"` back to the server. Starting a local cache after the write is a cold read; the warm case reads first.
+
+| Ruby 4.1.0, two cards | Default Redis | Redis via `redis:` | Memcached |
+|---|---|---|---|
+| Rails 8.1.4.1 and `79b357bd89` | Both hit | Both hit | Miss except warm |
+| `5843a7b7f2` and `06ab372a7a` | Miss except warm | Both hit | Miss except warm |
+| `72d77f63e4` and `f5cdb48510` | Miss in all cases | Miss in all cases | Miss in all cases |
+| CMN1 rework | Both hit | Both hit | Both hit |
+
+`5843a7b7f2` replaced the positional zip of names and values with a key-to-index Hash. Its last index wins.
+`72d77f63e4` uses a key-to-name Hash. A String and Symbol also demonstrate the warm regression:
 
 ```ruby
 require "active_support/all"
@@ -40,10 +55,29 @@ the commit nor the PR describes discarding hits. No issue or fix found searching
 `fetch_multi` with duplicate, normalized and same-key terms and checking later store changes. Open
 [#59145](https://github.com/rails/rails/pull/59145) touches the same code but still indexes names by key.
 
-**Built December 30:** [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) fetches each normalized key once
-and checks each name's version in request order. Redis snapshots each key because two names can reuse one
-mutable buffer. Two real misses still yield twice. Raw aliases within one call can still share a string.
-[Probe](../../bench/upstream/cmn1/probe.rb): 8.1.4.1 and the fork keep 42, `8fee28d` stores `:miss`.
+**Reworked December 30:** [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) fetches each normalized key once
+and checks each distinct name's version. Two real misses still yield twice. Raw aliases within one call can still share a string.
+Two instances of the same Active Record row compare equal as Hash keys. When their normalized keys match,
+main checks the last instance's version. The original fork kept an earlier hit even when the last version missed.
+Deleting the earlier result on any miss also failed: with versioning off, the keys include timestamps, so an
+old record's miss could erase the current record's hit and overwrite its content. Even keeping the last instance
+per name and key returned old content for `read_multi(current, old, old.cache_key)` with both entries cached.
+The coordinator accepted that difference: the result Hash cannot distinguish those records and main already
+returns the old content without the third argument. The
+[SQLite probe](../../bench/upstream/cmn1/versions.rb) covers both version orders, versioning off and mixed aliases.
+A separate expiry check advanced the clock between two reads of one key.
+
+**Framework caller:** [Action View's collection cache](../../bench/upstream/cmn1/collection.rb) renders a real
+`_card.html.erb` containing `<%= card.title %>`. After caching `Second`, main renders `FirstSecond` and then
+`First` for the second card alone on Redis and Memcached. Redis 8.1.4.1 and the fix render `SecondSecond` and
+then `Second`. Memcached 8.1.4.1 already fails without LocalCache. [Other stores and methods](../../bench/upstream/cmn1/neighbors.rb)
+showed no other instance on main. Redis 8.1.4.1 can retain a local hit after `delete_multi` even with a single
+name; main already clears it.
+
+**Boundary:** [probe.rb buffer](../../bench/upstream/cmn1/probe.rb) deliberately changes an earlier key from the
+next object's `cache_key`. Without `String.new`, both unnamespaced Redis adapters return `[7, 7]` rather than
+main's `[3, 7]`, as Redis did in 8.1.4.1. Memcached already copies keys. No ordinary caller found that needs
+a copy of every Redis key. `probe.rb fixed` checks stable keys, versions, cached nil and false, and real misses.
 
 ### December 30: editing a raw result changes the next local read
 
