@@ -65,10 +65,10 @@ them as on main ([runs](runs)):
 * Through a new record that already has an id, the association runs a query, hides rows inserted after the save, and raises
   under strict loading.
 
-bbb18f61b (fork branch `has-many-through-stale-keys-3`, one commit on 41345cb429) gives 8.1's output for all three
-([runs](runs)). It resets a stale association and its cached scope before reading it, and reads the associations of a new
-record from memory even when it has a key, unless they go through another association.
-[stale_keys_nested.rb](stale_keys_nested.rb) covers that exception: a nested association that has only a foreign key is
+54ed8a29f (fork branch `has-many-through-stale-keys-5`, one commit on 41345cb429) gives 8.1's output for all three
+([runs](runs)). It calls the reader of a stale association first, which reloads it, and reads the associations of a new
+record from memory even when it has a key, unless they use a custom `primary_key:` or go through another association.
+[stale_keys_nested.rb](stale_keys_nested.rb) covers the nested case: a nested association that has only a foreign key is
 still queried, as on main. Both reviews and the full Rails suites of this head are pending.
 
 Rejected versions:
@@ -77,10 +77,12 @@ Rejected versions:
 * 81272a26e, approved by Astra, kept the cached scope. With a default scope or inside `scoping`, `reader.person` returned the
   old person after `person_id` changed, where 8.1 and main return the new one. Neon found it;
   [stale_scope.rb](stale_scope.rb) shows it.
+* bbb18f61b read a custom `primary_key:` from memory too. Rows already stored under it stayed hidden even after the save, where
+  main returns them; Astra found it, and [custom_key.rb](custom_key.rb) shows it. It also left a collection held in a
+  variable with its old cached scope, so `to_a` and `count` disagreed (Neon).
 
 Left as on main: after `comment.people.to_a` and `comment.post = nil`, `comment.person_ids` keeps the old people. Rows
-already stored under a preset id or a custom `primary_key:` are not read before the save, as on 8.1; main reads them. Several
-changed keys load one query each on the first read, as on main.
+already stored under a preset id are not read before the save, as on 8.1; main reads them. Several changed keys load one query each on the first read, as on main.
 
 rails/rails 58877 (open) overlaps. It fixes the cleared `belongs_to` and the strict-loading half of the preset id, and
 conflicts with main. rails/rails 60277 (open) makes the association's own reader follow a changed key, which is the `person_ids`
