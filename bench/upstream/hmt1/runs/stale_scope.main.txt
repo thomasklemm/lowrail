@@ -1,0 +1,5 @@
+8.2.0.alpha
+1. read_records: default_scope belongs_to key changed (p.people, then r.person): [["Ann"], ["Ann"], "Bob"]
+2. read_records: plain models (no default_scope), count -> to_a -> key=nil -> r.nested -> key=cat2 -> count/where: [1, ["c"]]
+3. read_records: default_scope polymorphic type changed Article -> Post: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: articles.id:
+4. find_target_in_memory: default_scope nested hmt c.readers -> post_id=nil -> c.people -> post_id=post2 -> c.readers: [true, ["Ann"], true, [2]]
