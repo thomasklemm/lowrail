@@ -18,7 +18,7 @@ evidence: [bench/upstream/tx1/2026-12-20/wall-yjit, bench/upstream/tx1/2026-12-2
 rank:
 risky: false
 pr: 60795
-state: ready
+state: closed
 note: "2026-12-21: added 10-round Ruby 4.0.10 YJIT benchmark (30/30 JIT-flat: before_commit_records 1.73 -> 0.12 us -92.8% A/A -1.1%, single-record update! 176.03 -> 166.88 us -5.1% A/A -0.4%) and updated #60795 body to Rails PR template format. 2026-12-20: 8 lib lines in activerecord/lib/active_record/connection_adapters/abstract/transaction.rb. Tests: transactions_test.rb + transaction_callbacks_test.rb = 183 runs, 605 assertions, 0F/0E. Approved by independent adversarial review."
 ownership: {date: 2026-12-20, checked: ["open PRs naming before_commit_records that change activerecord/lib/active_record/connection_adapters/abstract/transaction.rb"], hits: []}
 passes:

@@ -20,7 +20,7 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "cb57b0504f6fdbbeea7b12d8295f3c99ce1d17ff", ran: ["all Active Record tests on sqlite3_mem, Ruby 4.1.0, on the merge of GRO1 and TGC1 (157849aef5): 11029 runs, 0 failures", "all Active Record tests on PostgreSQL 17 on that merge: 12774 runs, 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the full suites on this head alone", "MySQL and MariaDB", "the other Ruby versions of the CI matrix"]}
-state: ready
+state: merged
 pr: 61228
 note: "2026-12-30: Found by Astra while reviewing TGC1. Independent of TGC1: each applies alone, and the suites ran on the merge of both. An earlier head, 4c8ccd95cf, left touch raising after a rolled back update."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #48628","open PRs naming _touch_row, _update_row_with_constraints that change activerecord/lib/active_record/attribute_methods/dirty.rb, activerecord/lib/active_record/persistence.rb"], hits: ["references #48628: rails/rails#48434 (PR, open, abaldwin88): Add `ActiveRecord.reload_attributes`","references #48628: rsim/oracle-enhanced#2941 (PR, open, yahonda): Refresh virtual columns on update with RETURNING ... INTO","names _touch_row, changes its file (1 open PRs name it): rails/rails#60029 (PR, open, paracycle): Add `ActiveRecord::Base#transaction_changes`"]}

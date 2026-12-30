@@ -5,12 +5,12 @@ shouldn't, without an error. Two have small fixes, one merged and one open. The 
 
 | | Merge | What breaks | State |
 | --- | --- | --- | --- |
-| **TSD1** | rails/rails 60825, 2026-12-25 | Removing a record through a `has_many :through` whose scope has an array condition on the join table also deletes its join rows outside that condition | Fix open as rails/rails 61226, [record](../../bench/upstream/tsd1/README.md) |
+| **TSD1** | rails/rails 60825, 2026-12-25 | Removing a record through a `has_many :through` whose scope has an array condition on the join table also deletes its join rows outside that condition | Fix merged as rails/rails 61226, [record](../../bench/upstream/tsd1/README.md) |
 | **HCC1** | rails/rails 60877, 2026-12-26 | Assigning a `has_many :through` of a new record raises after its join records were built, when the join model counter-caches the owner | Merged as rails/rails 61222, [record](../../bench/upstream/hcc1/README.md) |
 | Array enums | rails/rails 54605, 2026-12-21 | With `load_defaults 8.2`, `Model.roles` in a class body loads the schema, so eager loading fails without a database | Posted as rails/rails 61208 |
 
 A [second pass](#second-pass-connections-schema-and-writes) over connections, schema and writes found two older ones on PostgreSQL: **GRO1** and **TGC1**.
-Their fixes are open as rails/rails 61228 and 61229. A [third pass](#third-pass-frameworks-outside-active-record) over the other frameworks,
+Their fixes are rails/rails 61228 (merged) and 61229 (open). A [third pass](#third-pass-frameworks-outside-active-record) over the other frameworks,
 back to the start of 8.2, found eleven more and one fault in a new option.
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.

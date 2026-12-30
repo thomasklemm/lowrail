@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2c800-eee6-7264-8bea-05bdf35b3f0a
 evidence: [bench/upstream/error_encoding]
 impact: "Old bug, also on 8.1: an error in a template whose message has invalid bytes is not logged at all, in production too, and development shows the plain 500 page. Ordinary code: a template that parses or reports Latin-1 data read as UTF-8, such as an old CSV file or a JSON response."
-rank: 6
+rank: 7
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "8e5d6965edae4987799d325ce4ed0afead34ef8f", ran: ["bundle exec rake test in actionview, Ruby 4.1.0: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}

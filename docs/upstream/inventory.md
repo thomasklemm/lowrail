@@ -4,10 +4,10 @@
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
-The counts and the six newest Rails PRs were read again at 15:59 UTC.
+The counts and the state of every open Rails PR were read again at 19:06 UTC.
 
-Since October 19: **312 PRs, 182 merged, 64 closed unmerged, 66 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 114 merged, 30 closed and 15 open. GitHub's own count of merged Rails PRs is 115, because it includes one
+Since October 19: **315 PRs, 184 merged, 65 closed unmerged, 66 open** ([ledger](contributions.md#counts-2026-12-30)).
+rails/rails has 116 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 117, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -100,7 +100,6 @@ from 2012.
 | [Shopify/rubydex#1119](https://github.com/Shopify/rubydex/pull/1119) | RDX9 | 2026-11-30 | awaits approval | Detach every reference sharing a name when unresolving dependents |
 | [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | THR167 | 2026-11-30 | awaits approval | Strip symbol tables from release binaries |
 | [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) | RUC1 | 2026-12-19 | passed | Keep defined_class when an active refinement undefines a module method |
-| [rails/rails#60795](https://github.com/rails/rails/pull/60795) | TX1 | 2026-12-21 | passed | Skip sorting single-record transactions in `before_commit_records` |
 | [Shopify/rubydex#1134](https://github.com/Shopify/rubydex/pull/1134) | RDX13 | 2026-12-29 | awaits approval | Don't index a constant below a dynamic path as a lexical one |
 | [discourse/discourse#48835](https://github.com/discourse/discourse/pull/48835) | DSC2 | 2026-12-29 | awaits approval | FIX: Prevent moving posts to a message from failing on Ruby 4.1 |
 | [ruby/ruby#21292](https://github.com/ruby/ruby/pull/21292) | BP1 | 2026-12-29 | passed | [backport 4.1] ZJIT: Guard specialized attr_writer against singleton-class creation |
@@ -110,8 +109,6 @@ from 2012.
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
 | [rails/rails#61225](https://github.com/rails/rails/pull/61225) | CSR1 | 2026-12-30 | passed | Verify CSRF tokens outside controllers again |
-| [rails/rails#61226](https://github.com/rails/rails/pull/61226) | TSD1 | 2026-12-30 | passed | Keep join-table `IN` conditions when deleting through `has_many :through` |
-| [rails/rails#61228](https://github.com/rails/rails/pull/61228) | GRO1 | 2026-12-30 | passed | Fix updating a record with a readonly generated column |
 | [rails/rails#61229](https://github.com/rails/rails/pull/61229) | TGC1 | 2026-12-30 | passed | Don't reload generated columns on `touch` |
 | [rails/rails#61237](https://github.com/rails/rails/pull/61237) | RLC1 | 2026-12-30 | running | Restore `Rails.application.reloaders.push` |
 | [rails/rails#61238](https://github.com/rails/rails/pull/61238) | TCB1 | 2026-12-30 | running | Don't escape a tag builder's block twice when it also has content |
@@ -122,6 +119,9 @@ from 2012.
 | [rails/rails#61244](https://github.com/rails/rails/pull/61244) | CMN1 | 2026-12-30 | running | Keep cache hits for objects that share a cache key |
 | [rails/rails#61245](https://github.com/rails/rails/pull/61245) | AJC1 | 2026-12-30 | running | Send `as: :json` test requests without params as JSON again |
 | [rails/rails#61246](https://github.com/rails/rails/pull/61246) | RLL1 | 2026-12-30 | running | Fix the locals of a renderable object rendered in a controller |
+| [rails/rails#61251](https://github.com/rails/rails/pull/61251) | TRX1 | 2026-12-30 | running | Restore record-specific hidden input ids for Trix |
+| [rails/rails#61252](https://github.com/rails/rails/pull/61252) | RHM1 | 2026-12-30 | running | Don't let changes to `request.host` change the request |
+| [rails/rails#61253](https://github.com/rails/rails/pull/61253) | SLI1 | 2026-12-30 | running | Don't require `in_editor` in Action Text partials with strict locals |
 | [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | running | Accept the job in KarafkaAdapter#stopping? |
 | [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
 

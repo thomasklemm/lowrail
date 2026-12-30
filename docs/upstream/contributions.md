@@ -27,9 +27,9 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**312 PRs in 50 repositories: 182 merged, 64 closed unmerged, 66 open (no drafts).** rails/rails: 114 merged, 30 closed,
-15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:31 UTC, issues at 10:51 UTC, with the search and exclusions of
-[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 115, because it includes #7260
+**315 PRs in 50 repositories: 184 merged, 65 closed unmerged, 66 open (no drafts).** rails/rails: 116 merged, 31 closed,
+15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC, issues at 10:51 UTC, with the search and exclusions of
+[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 117, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
 
@@ -1466,10 +1466,10 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
 - From the [PostgreSQL census](pg-census.md) (nine PG apps incl. Mastodon, Discourse, Docuseal, Lago, Loomio, Sure, CASA; 124 workloads incl. `prepared_statements: false`):
   - [#59565](https://github.com/rails/rails/pull/59565), PostgreSQL adds a cast hint when a bind parameter follows a type name or `IS` (`DATE $1`), anchored on the reported error position — the error #58427 extended to `find_by_sql`/`count_by_sql`; byroot invited such a hint in #55439. Error-message only, no allocation claim. From the Rails main watch (bet R1). Two Sol rounds (whole-SQL regexp matched literals/comments; `$` identifier boundary); opened 2026-11-03. Converted back to draft by Thomas 2026-11-14 15:03 UTC. **2026-11-18 (Thomas):** stays open and ready; the slot triage had listed it as an optional withdrawal. **2026-12-19 (Thomas approved update and push):** rebased onto main `e2123ef5d6` (head `81c6e52844`), fixed `::type` false positive, added JSON/UUID/TIMETZ/TIME WITH[OUT] TIME ZONE, switched to `PG_DIAG_MESSAGE_PRIMARY`, cleaned comments/tests. **2026-12-20:** all 4 CI checks passed on `81c6e52844` (`labeler`, `rails-new-docker`, `buildkite/docs-preview`, `buildkite/rails`).
     - 2026-11-14: converted to draft on Thomas's request so K1 (#59800) could take its slot under GitHub's 15 non-draft limit. It goes back to ready when a slot frees, before K6.
-  - [#60795](https://github.com/rails/rails/pull/60795) (TX1), skip sorting single-record transactions in `Transaction#before_commit_records` (no `DeadlockPreventionOrder.to_proc` Method and Proc per commit) ([item](../../bench/upstream/pr-queue/items/TX1.md)). **Ready**, opened 2026-12-21 05:21 UTC, head `cd3e31ce92`; CI success, no comments yet.
+  - [#60795](https://github.com/rails/rails/pull/60795) (TX1), skip sorting single-record transactions in `Transaction#before_commit_records` (no `DeadlockPreventionOrder.to_proc` Method and Proc per commit) ([item](../../bench/upstream/pr-queue/items/TX1.md)). **Closed by us** on 2026-12-30 after nine days without a reply, to free a Rails slot for TRX1; the change can be offered again. Opened 2026-12-21 05:21 UTC, head `cd3e31ce92`; CI success, no comments.
   - [#61225](https://github.com/rails/rails/pull/61225) (CSR1), verify CSRF tokens outside controllers again ([item](../../bench/upstream/pr-queue/items/CSR1.md)). **Ready**, opened 2026-12-30, head `ac0f714995`.
-  - [#61226](https://github.com/rails/rails/pull/61226) (TSD1), keep join-table `IN` conditions when deleting through `has_many :through` ([item](../../bench/upstream/pr-queue/items/TSD1.md)). **Ready**, opened 2026-12-30, head `35b06f1169`. Thomas accepted Astra's open finding as a known limit.
-  - [#61228](https://github.com/rails/rails/pull/61228) (GRO1), fix updating a record with a readonly generated column ([item](../../bench/upstream/pr-queue/items/GRO1.md)). **Ready**, opened 2026-12-30, head `cb57b0504f`.
+  - [#61226](https://github.com/rails/rails/pull/61226) (TSD1), keep join-table `IN` conditions when deleting through `has_many :through` ([item](../../bench/upstream/pr-queue/items/TSD1.md)). **Merged** 2026-12-30 by kamipo, opened the same day, head `35b06f1169`. Thomas accepted Astra's open finding as a known limit.
+  - [#61228](https://github.com/rails/rails/pull/61228) (GRO1), fix updating a record with a readonly generated column ([item](../../bench/upstream/pr-queue/items/GRO1.md)). **Merged** 2026-12-30 by kamipo, opened the same day, head `cb57b0504f`.
   - [#61229](https://github.com/rails/rails/pull/61229) (TGC1), don't reload generated columns on `touch` ([item](../../bench/upstream/pr-queue/items/TGC1.md)). **Ready**, opened 2026-12-30, head `d0e8ec596c`.
   - [#61237](https://github.com/rails/rails/pull/61237) (RLC1), restore `reloaders.push`, which flipflop calls on boot ([item](../../bench/upstream/pr-queue/items/RLC1.md)). **Ready**, opened 2026-12-30, head `e7630902ab`.
   - [#61238](https://github.com/rails/rails/pull/61238) (TCB1), escape a tag builder's content and block separately ([item](../../bench/upstream/pr-queue/items/TCB1.md)). **Ready**, opened 2026-12-30, head `890904938a`.
@@ -1480,6 +1480,9 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61244](https://github.com/rails/rails/pull/61244) (CMN1), keep cache hits for objects that share a cache key ([item](../../bench/upstream/pr-queue/items/CMN1.md)). **Ready**, opened 2026-12-30, head `05eee6eac4`.
   - [#61245](https://github.com/rails/rails/pull/61245) (AJC1), send `as: :json` test requests without params as JSON again ([item](../../bench/upstream/pr-queue/items/AJC1.md)). **Ready**, opened 2026-12-30, head `3508749aa1`.
   - [#61246](https://github.com/rails/rails/pull/61246) (RLL1), fix the locals of a renderable object rendered in a controller ([item](../../bench/upstream/pr-queue/items/RLL1.md)). **Ready**, opened 2026-12-30, head `6dd69d54b2`.
+  - [#61251](https://github.com/rails/rails/pull/61251) (TRX1), restore record-specific hidden input ids for Trix ([item](../../bench/upstream/pr-queue/items/TRX1.md)). **Ready**, opened 2026-12-30, head `08c635d02a`.
+  - [#61252](https://github.com/rails/rails/pull/61252) (RHM1), don't let changes to `request.host` change the request ([item](../../bench/upstream/pr-queue/items/RHM1.md)). **Ready**, opened 2026-12-30, head `9eacc4e125`.
+  - [#61253](https://github.com/rails/rails/pull/61253) (SLI1), don't require `in_editor` in Action Text partials with strict locals ([item](../../bench/upstream/pr-queue/items/SLI1.md)). **Ready**, opened 2026-12-30, head `c77ba67184`.
 
 ### Importmap — rails/importmap-rails
 
@@ -1582,7 +1585,7 @@ None.
 ## Held
 
 - **Nine approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
-  approved this order: RIN1 (after RLL1 merges), RHM1, CSL1, FP3, FP5, TEL1, FP1, FP4, FP6. Regressions on main come
+  approved this order: RIN1 (after RLL1 merges), CSL1, FP3, FP5, TEL1, FP1, FP4, FP6, FTK1. Regressions on main come
   first. All nine have both reviews.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no

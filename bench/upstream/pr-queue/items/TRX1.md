@@ -20,13 +20,14 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "08c635d02a35a7855f6d39653fcfc2e1ea8b3b45", ran: ["all Action Text template, unit, integration and model tests, Ruby 4.1.0: one failure, EditorPreviewTest, which main has too in this orb", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
-state: held
-pr:
-note: "2026-12-30: held for Thomas to decide on opening. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Looked left and right: the rest of 51238 in tag_helper.rb and trix_editor.rb, and Lexxy, whose 8.1 helper builds the same id. SLI1 came from the same look around. Editors other than Trix get an unused input attribute for a record with a field id."
+state: ready
+pr: 61251
+note: "2026-12-30: opened with Thomas's OK in the place of TX1. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Looked left and right: the rest of 51238 in tag_helper.rb and trix_editor.rb, and Lexxy, whose 8.1 helper builds the same id. SLI1 came from the same look around. Editors other than Trix get an unused input attribute for a record with a field id."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #51238","open PRs naming render, render_in that change actiontext/app/helpers/action_text/tag_helper.rb, actiontext/lib/action_text/editor/trix_editor.rb"], hits: ["references #51238: basecamp/rails#40 (PR, open, jorgemanrubia): Make Lexxy the default Action Text editor for new applications"]}
 passes:
   - {reviewer: astra, orb: TU-035Nl8KteH2WL0X22mEyex, head: "08c635d02a35a7855f6d39653fcfc2e1ea8b3b45", date: 2026-12-30, verdict: approve, open: "a hand-written model with to_key and model_name but no to_model gets the counter; leave as is"}
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "08c635d02a35a7855f6d39653fcfc2e1ea8b3b45", date: 2026-12-30, verdict: approve, open: "the condition for plain objects is not tested on its own"}
+  - {reviewer: thomas, head: "08c635d02a35a7855f6d39653fcfc2e1ea8b3b45", date: 2026-12-30, verdict: approve, open: "saw what breaks, the commit link and the recommendation; told us to go ahead"}
 ---
 
 # Restore record-specific hidden input ids for Trix
