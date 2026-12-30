@@ -123,6 +123,7 @@ Ours, open (watch CI, comments, state):
 - rails/rails#61237 (RLC1), #61238 (TCB1), #61239 (FRJ1) and #61240 (CIR1), opened 2026-12-30: report to the coordinator comments, reviews, merge, close and red CI (name the failing job). Post nothing.
 - rails/rails#61241 (UFC1) and #61242 (SEL1), opened 2026-12-30: report to the coordinator comments, reviews, merge, close and red CI (name the failing job). Post nothing.
 - rails/rails#61244 (CMN1, head 05eee6eac4) and #61245 (AJC1, head 3508749aa1), opened 2026-12-30: report to the coordinator red CI (name the failing job), comments, reviews, merge or close. Post nothing.
+- rails/rails#61246 (RLL1, head 6dd69d54b2, opened 2026-12-30): report red CI (name the job), comments, reviews, merge or close. Post nothing.
 - rails/rails#61228 (GRO1, "Fix updating a record with a readonly generated column", head cb57b0504f) and #61229 (TGC1, "Don't reload generated columns on `touch`", head d0e8ec596c), opened 2026-12-30: report to the coordinator CI failures the change could have caused, comments, reviews, merge or close. Post nothing.
 - rails/rails#61225 (CSR1, "Verify CSRF tokens outside controllers again", head ac0f714995) and #61226 (TSD1, join-table `IN` conditions when deleting through `has_many :through`, head 35b06f1169), opened 2026-12-30: report to the coordinator CI failures the change could have caused, comments, reviews, merge or close. Post nothing.
 - cookpad/omniauth-rails_csrf_protection#31 (ilianah, "Define action_name for OmniAuth::RailsCsrfProtection::TokenVerifier", head 30d093e9f3, one comment at watch start) and #32 (federico-carrocera, "Update invalid authenticity token exceptions", head 8178205a32): foreign PRs for the same bug as CSR1; report to the coordinator new comments, reviews, pushes, merge or close. Never post there.
@@ -156,3 +157,7 @@ team reply.
 
 Known and not waiting on us: nokogiri#3759 conflicts after flavorjones's CHANGELOG push (don't touch);
 rack#2550 approved by jeremyevans.
+
+## Slot watch (from 2026-12-30 17:50 UTC, until the coordinator says the queue is empty)
+
+rails/rails is at the 15-PR cap and approved fixes RIN1 (only after RLL1 merges), RHM1, FP3 and FP1 wait. Hourly light round (temporary schedule): `gh api 'search/issues?q=repo:rails/rails+author:thomasklemm+is:pr+is:open&per_page=100'`, compare the numbers with `.amp/in/orb-backup/rails-open.txt` (sorted, space separated), overwrite that file, and message the coordinator right away (German) when a PR left the list: merged or closed, who, merge commit, and the free slot count. Nothing changed: one-line update here, no message. Never open a PR. When the coordinator says the queue is empty, clear the hourly schedule (clear_schedule).
