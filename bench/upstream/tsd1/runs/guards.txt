@@ -1,0 +1,44 @@
+== default=0 guard  same reads: true
+all_users          fixed=774 broken=0 deletes_new_unread=0 nil
+lim1_users         fixed=406 broken=0 deletes_new_unread=0 nil
+lim2_users         fixed=686 broken=0 deletes_new_unread=0 nil
+one_users          fixed=406 broken=0 deletes_new_unread=0 nil
+chosen_users       fixed=259 broken=0 deletes_new_unread=0 nil
+== default=0 offset  same reads: true
+all_users          fixed=774 broken=0 deletes_new_unread=0 nil
+lim1_users         fixed=406 broken=0 deletes_new_unread=0 nil
+lim2_users         fixed=686 broken=0 deletes_new_unread=0 nil
+lim1pr_users       fixed=220 broken=0 deletes_new_unread=258 nil
+lim2pr_users       fixed=400 broken=0 deletes_new_unread=170 nil
+one_users          fixed=406 broken=0 deletes_new_unread=0 nil
+chosen_users       fixed=259 broken=0 deletes_new_unread=0 nil
+== default=0 none  same reads: true
+all_users          fixed=774 broken=0 deletes_new_unread=0 nil
+lim1_users         fixed=406 broken=0 deletes_new_unread=0 nil
+lim2_users         fixed=686 broken=0 deletes_new_unread=0 nil
+off1_users         fixed=78 broken=188 deletes_new_unread=0 ["g0,o0", ["1", "1"], ["1", ""]]
+off1lim1_users     fixed=78 broken=156 deletes_new_unread=0 ["g0,o0", ["1", "1"], ["1", ""]]
+lim1pr_users       fixed=220 broken=0 deletes_new_unread=258 nil
+lim2pr_users       fixed=400 broken=0 deletes_new_unread=170 nil
+off1lim1pr_users   fixed=330 broken=86 deletes_new_unread=140 ["g0,o0", ["1", "1"], ["1", ""]]
+one_users          fixed=406 broken=0 deletes_new_unread=0 nil
+chosen_users       fixed=259 broken=0 deletes_new_unread=0 nil
+== default=1 guard  same reads: true
+all_users          fixed=774 broken=0 deletes_new_unread=0 nil
+== default=1 offset  same reads: true
+all_users          fixed=774 broken=0 deletes_new_unread=0 nil
+lim1_users         fixed=220 broken=0 deletes_new_unread=258 nil
+lim2_users         fixed=400 broken=0 deletes_new_unread=170 nil
+lim1pr_users       fixed=220 broken=0 deletes_new_unread=258 nil
+lim2pr_users       fixed=400 broken=0 deletes_new_unread=170 nil
+chosen_users       fixed=259 broken=0 deletes_new_unread=0 nil
+== default=1 none  same reads: true
+all_users          fixed=774 broken=0 deletes_new_unread=0 nil
+lim1_users         fixed=220 broken=0 deletes_new_unread=258 nil
+lim2_users         fixed=400 broken=0 deletes_new_unread=170 nil
+off1_users         fixed=284 broken=188 deletes_new_unread=0 ["g0,o0", ["1", "1"], ["1", ""]]
+off1lim1_users     fixed=330 broken=86 deletes_new_unread=140 ["g0,o0", ["1", "1"], ["1", ""]]
+lim1pr_users       fixed=220 broken=0 deletes_new_unread=258 nil
+lim2pr_users       fixed=400 broken=0 deletes_new_unread=170 nil
+off1lim1pr_users   fixed=330 broken=86 deletes_new_unread=140 ["g0,o0", ["1", "1"], ["1", ""]]
+chosen_users       fixed=259 broken=0 deletes_new_unread=0 nil

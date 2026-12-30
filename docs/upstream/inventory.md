@@ -1,11 +1,13 @@
 # Upstream inventory · 2026-12-30
 
-**52 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
+**53 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
-Since October 19: **292 PRs, 176 merged, 64 closed unmerged, 52 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 108 merged, 30 closed and 3 open. GitHub's own count of merged Rails PRs is 109, because it includes one
+The counts and the two newest Rails PRs were read again at 15:03 UTC.
+
+Since October 19: **297 PRs, 180 merged, 64 closed unmerged, 53 open** ([ledger](contributions.md#counts-2026-12-30)).
+rails/rails has 112 merged, 30 closed and 4 open. GitHub's own count of merged Rails PRs is 113, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -107,12 +109,14 @@ from 2012.
 | [Shopify/rubydex#1135](https://github.com/Shopify/rubydex/pull/1135) | RDX14 | 2026-12-30 | awaits approval | Index RBS class and module aliases |
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
+| [rails/rails#61221](https://github.com/rails/rails/pull/61221) | OP9 | 2026-12-30 | passed | Define attribute methods before the table exists again |
+| [rails/rails#61222](https://github.com/rails/rails/pull/61222) | HCC1 | 2026-12-30 | passed | Skip a zero counter update on a new owner with an empty counter |
 
 ### Open issues
 
 | Issue | Opened | State |
 | --- | --- | --- |
-| [rails/rails#61208](https://github.com/rails/rails/issues/61208) | 2026-12-30 | No response |
+| [rails/rails#61208](https://github.com/rails/rails/issues/61208) | 2026-12-30 | A contributor wants to take it |
 | [rails/rails#61155](https://github.com/rails/rails/issues/61155) | 2026-12-29 | A contributor is working on the fix |
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | No response |
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | No response |

@@ -1,7 +1,7 @@
 # TSD1: deleting through a scoped `has_many :through` deletes too many join rows
 
-Rails main acf5ef6405, 8-1-stable 90d8c33a0b, merge c1824615c9 and its parent, fix c37dfa02aa (fork branch
-`through-scope-delete-in-predicates-4`), 2026-12-30, Ruby 4.1.0. Found by reading recent merges, not by an app.
+Rails main acf5ef6405, 8-1-stable 90d8c33a0b, merge c1824615c9 and its parent, fix c37dfa02aa and, for
+the guard comparison, d8b8cd679e (fork branch `through-scope-delete-in-predicates-6`), 2026-12-30, Ruby 4.1.0. Found by reading recent merges, not by an app.
 
 **Cause:** 9ac86916a1 (rails/rails 60825, merged 2026-12-25) makes `through_scope_attributes` return only equality
 conditions, so that `IN` isn't copied to a new join record. `delete_records` used the same method to limit which join
@@ -43,6 +43,17 @@ A deletion is wrong when it leaves a join row that the association reads, or del
 [through_scope_delete.rb](through_scope_delete.rb) compares the parent of the merge too: 0 of 90 rows differ from 8.1 on the
 parent and with the fix, 15 on the merge and on main. [Outputs](runs).
 
+d8b8cd679e, the head to open, uses a shorter guard than c37dfa02aa and tests it; the probes above print the same for its library code.
+[guards.rb](guards.rb) then ran 14,340 deletions with `limits_per_record_by_default` off and 14,340 with it on, on Rails main 645b605970:
+two users in one project, up to four memberships in every order, ten kinds of through association
+([comparison](runs/guards.txt), by [guards_compare.rb](guards_compare.rb)). Against main:
+
+| Guard | Right deletions made wrong | Deletes an unread row that main keeps |
+| --- | --- | --- |
+| offset or per-record limit (d8b8cd679e) | 0 | 0 |
+| offset only | 0 | in 1,284 cases |
+| none | 790 | in 1,704 cases |
+
 ## Limits
 
 * **A subquery condition still deletes too much.** `where(memberships: { role: Role.select(:name) })` limits nothing on main or with the fix,
@@ -51,7 +62,8 @@ parent and with the fix, 15 on the merge and on main. [Outputs](runs).
   STI column now do.
 * When one table is both join table and target, or the through association has an offset or a per-record limit, deletion doesn't copy the `IN`
   lists, as on main. With `limits_per_record_by_default`, that includes `has_one` through associations
-  unless they opt out with `limits_per_record: false`.
+  unless they opt out with `limits_per_record: false`. This was c37dfa02aa; d8b8cd679e fixes a `has_one` without a limit.
+  A `belongs_to` with its own `limit(1)` still deletes too much with that option, as on main.
 * A list that the join association already has, including an STI type list, appears twice in the `DELETE`. Lists that aren't on the STI column
   already did on 8.1.
 * A user's only membership was deleted too when it was outside the scope; the fix keeps it.

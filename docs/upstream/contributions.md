@@ -27,9 +27,9 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**292 PRs in 48 repositories: 176 merged, 64 closed unmerged, 52 open (no drafts).** rails/rails: 108 merged, 30 closed,
-3 open. **23 issues: 6 open, 17 closed.** Read from GitHub on 2026-12-30 at 10:51 UTC with the search and exclusions of
-[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 109, because it includes #7260
+**297 PRs in 48 repositories: 180 merged, 64 closed unmerged, 53 open (no drafts).** rails/rails: 112 merged, 30 closed,
+4 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 15:03 UTC, issues at 10:51 UTC, with the search and exclusions of
+[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 113, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
 
@@ -1465,6 +1465,8 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#59565](https://github.com/rails/rails/pull/59565), PostgreSQL adds a cast hint when a bind parameter follows a type name or `IS` (`DATE $1`), anchored on the reported error position — the error #58427 extended to `find_by_sql`/`count_by_sql`; byroot invited such a hint in #55439. Error-message only, no allocation claim. From the Rails main watch (bet R1). Two Sol rounds (whole-SQL regexp matched literals/comments; `$` identifier boundary); opened 2026-11-03. Converted back to draft by Thomas 2026-11-14 15:03 UTC. **2026-11-18 (Thomas):** stays open and ready; the slot triage had listed it as an optional withdrawal. **2026-12-19 (Thomas approved update and push):** rebased onto main `e2123ef5d6` (head `81c6e52844`), fixed `::type` false positive, added JSON/UUID/TIMETZ/TIME WITH[OUT] TIME ZONE, switched to `PG_DIAG_MESSAGE_PRIMARY`, cleaned comments/tests. **2026-12-20:** all 4 CI checks passed on `81c6e52844` (`labeler`, `rails-new-docker`, `buildkite/docs-preview`, `buildkite/rails`).
     - 2026-11-14: converted to draft on Thomas's request so K1 (#59800) could take its slot under GitHub's 15 non-draft limit. It goes back to ready when a slot frees, before K6.
   - [#60795](https://github.com/rails/rails/pull/60795) (TX1), skip sorting single-record transactions in `Transaction#before_commit_records` (no `DeadlockPreventionOrder.to_proc` Method and Proc per commit) ([item](../../bench/upstream/pr-queue/items/TX1.md)). **Ready**, opened 2026-12-21 05:21 UTC, head `cd3e31ce92`; CI success, no comments yet.
+  - [#61221](https://github.com/rails/rails/pull/61221) (OP9), define attribute methods before the table exists again ([item](../../bench/upstream/pr-queue/items/OP9.md)). **Ready**, opened 2026-12-30 14:35 UTC, head `7098b890b4`; CI success.
+  - [#61222](https://github.com/rails/rails/pull/61222) (HCC1), skip a zero counter update on a new owner with an empty counter ([item](../../bench/upstream/pr-queue/items/HCC1.md)). **Ready**, opened 2026-12-30 14:35 UTC, head `774bc87b3b`; CI success.
 
 ### Importmap — rails/importmap-rails
 
