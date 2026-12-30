@@ -51,8 +51,10 @@ UpstreamBench.report("errors[:title]") { post.errors[:title] }
 
 ## What it measures
 
-Each process gets bench.md's fixed heap floors (`RUBY_GC_HEAP_0..4_INIT_SLOTS` 1,000,000 / 250,000 / 100,000 /
-20,000 / 10,000; Ruby 4.1.0 [ignores them](census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)), no `RUBYOPT`, and a Gemfile per side that loads the named gems from that tree. The run refuses
+Each process gets a fixed heap: `RUBY_GC_HEAP_0..4_INIT_SLOTS` 1,000,000 / 250,000 / 100,000 /
+20,000 / 10,000 for Ruby 4.0, and 32 MiB `RUBY_GC_HEAP_INIT_BYTES` for Ruby 4.1, which
+[ignores the slot counts](census.md#ruby-pin-410-and-the-apps-that-stay-on-4010). Before 2026-12-30 the script set only the
+slot counts, so its runs on 4.1 had no fixed heap. It also gets no `RUBYOPT`, and a Gemfile per side that loads the named gems from that tree. The run refuses
 when the two sides resolve different third-party gems.
 
 * **Objects per call:** 3,000 warm-up calls, `GC.start`, GC off, then windows of 1,000 and 2,000 calls; the

@@ -151,9 +151,10 @@ require "shellwords"
 require "time"
 
 ROOT = File.expand_path("..", __dir__)
+# Ruby 4.1 ignores the slot counts and reads INIT_BYTES (per heap); 4.0 does the reverse.
 HEAP = { "RUBY_GC_HEAP_0_INIT_SLOTS" => "1000000", "RUBY_GC_HEAP_1_INIT_SLOTS" => "250000",
   "RUBY_GC_HEAP_2_INIT_SLOTS" => "100000", "RUBY_GC_HEAP_3_INIT_SLOTS" => "20000",
-  "RUBY_GC_HEAP_4_INIT_SLOTS" => "10000" }.freeze
+  "RUBY_GC_HEAP_4_INIT_SLOTS" => "10000", "RUBY_GC_HEAP_INIT_BYTES" => "33554432" }.freeze
 MODE_FLAGS = { "interp" => [], "yjit" => ["--yjit"], "zjit" => ["--zjit"] }.freeze
 MODE_TITLES = { "interp" => "no JIT", "yjit" => "YJIT", "zjit" => "ZJIT" }.freeze
 
