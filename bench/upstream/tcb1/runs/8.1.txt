@@ -1,0 +1,24 @@
+tag.p("Hello ") { tag.b("World") }
+    <p><b>World</b></p>
+tag.p("1 < 2 ") { tag.b("true") }
+    <p><b>true</b></p>
+tag.p("<i>") { "<b>" }
+    <p>&lt;b&gt;</p>
+tag.p("Hello ".html_safe) { tag.b("World") }
+    <p><b>World</b></p>
+tag.p("<i>a</i>", escape: false) { tag.b("true") }
+    <p><b>true</b></p>
+tag.p("a") { "".html_safe.tap { |b| b.sub!("", "<b>") } }
+    <p>&lt;b&gt;</p>
+tag.p("a") { nil }
+    <p></p>
+tag.p(1) { nil }
+    <p></p>
+tag.p(1) { "a" }
+    <p>a</p>
+tag.p(nil) { "a" }
+    <p>a</p>
+tag.p("a")
+    <p>a</p>
+content_tag(:p, "a") { tag.b("World") }
+    <p><b>World</b></p>

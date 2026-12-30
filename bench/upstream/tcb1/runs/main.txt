@@ -1,0 +1,24 @@
+tag.p("Hello ") { tag.b("World") }
+    <p>Hello &lt;b&gt;World&lt;/b&gt;</p>
+tag.p("1 < 2 ") { tag.b("true") }
+    <p>1 &lt; 2 &lt;b&gt;true&lt;/b&gt;</p>
+tag.p("<i>") { "<b>" }
+    <p>&lt;i&gt;&amp;lt;b&amp;gt;</p>
+tag.p("Hello ".html_safe) { tag.b("World") }
+    <p>Hello <b>World</b></p>
+tag.p("<i>a</i>", escape: false) { tag.b("true") }
+    <p><i>a</i><b>true</b></p>
+tag.p("a") { "".html_safe.tap { |b| b.sub!("", "<b>") } }
+    <p>a&lt;b&gt;</p>
+tag.p("a") { nil }
+    TypeError: no implicit conversion of nil into String
+tag.p(1) { nil }
+    TypeError: nil can't be coerced into Integer
+tag.p(1) { "a" }
+    TypeError: ActiveSupport::SafeBuffer can't be coerced into Integer
+tag.p(nil) { "a" }
+    <p>a</p>
+tag.p("a")
+    <p>a</p>
+content_tag(:p, "a") { tag.b("World") }
+    <p><b>World</b></p>
