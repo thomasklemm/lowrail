@@ -10,7 +10,8 @@ shouldn't, without an error. Two have small fixes, one merged and one open. The 
 | Array enums | rails/rails 54605, 2026-12-21 | With `load_defaults 8.2`, `Model.roles` in a class body loads the schema, so eager loading fails without a database | Posted as rails/rails 61208 |
 
 A [second pass](#second-pass-connections-schema-and-writes) over connections, schema and writes found two older ones on PostgreSQL: **GRO1** and **TGC1**.
-Their fixes are open as rails/rails 61228 and 61229.
+Their fixes are open as rails/rails 61228 and 61229. A [third pass](#third-pass-frameworks-outside-active-record) over the other frameworks,
+back to the start of 8.2, found eleven more and one fault in a new option.
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
@@ -109,10 +110,63 @@ Not regressions, but they can surprise an app:
 * **`normalizes` on a generated column** also runs on the value an `UPDATE` returns (48628), so the record can differ from what `find` reads.
 * **Explicit `nil`** for a nullable column with a default function is now stored as `NULL` (56714, 60194).
 
+## Third pass: frameworks outside Active Record
+
+The coordinating thread asked for the other frameworks, the merges known only by title, and mysql2, back to the 8.2 branch point (2025-10-14, 2,437
+merges). **Twelve faults, each with a small fix.** Eleven are regressions from 8.1, GBD1 is a fault in a new option. TRX1 loses what a user typed.
+
+| | Merge | What breaks | State |
+| --- | --- | --- | --- |
+| **[TRX1](../../bench/upstream/trx1/README.md)** | 51238 | With two rich text forms on a page, the second editor shows and changes the first form's content | Held |
+| **[SLI1](../../bench/upstream/sli1/README.md)** | 58511 | Editing rich text raises when an attachment's partial has strict locals | Held |
+| **[UFC1](../../bench/upstream/ufc1/README.md)** | 54468 | Active Storage rejects unlinked files, such as large request bodies from Puma | rails/rails 61241 |
+| **[AJC1](../../bench/upstream/ajc1/README.md)** | 57140 | Test requests with `as: :json` and no params are sent as form data | rails/rails 61245 |
+| **[RIN1](../../bench/upstream/rin1/README.md)** | 50623 | `render(component)` raises when `render_in` forwards its arguments, as with ViewComponent under New Relic | Reviewed |
+| **[RLL1](../../bench/upstream/rll1/README.md)** | 50623 | `render(component, locals:)` in a controller loses the locals | rails/rails 61246 |
+| **[RHM1](../../bench/upstream/rhm1/README.md)** | 59104 | Editing the String from `request.host` changes the request | Reviewed |
+| **[RLC1](../../bench/upstream/rlc1/README.md)** | 57285 | Apps with the flipflop gem don't boot | rails/rails 61237 |
+| **[TCB1](../../bench/upstream/tcb1/README.md)** | 56293 | `tag.p("a") { ... }` escapes the block's HTML | rails/rails 61238 |
+| **[FRJ1](../../bench/upstream/frj1/README.md)** | 51781 | `from_json` skips a model's own `attributes=` | rails/rails 61239 |
+| **[SEL1](../../bench/upstream/sel1/README.md)** | 56625 | Errors in streamed templates are no longer logged | rails/rails 61242 |
+| **[GBD1](../../bench/upstream/gbd1/README.md)** | 57140 | `body:` on a GET test request goes into the URL | Held |
+
+Trees: 8-1-stable `7cde816f02`, main `8fee28d687`; Ruby 4.1.0. Each item records what ordinary code hits the fault and who was found.
+
+| Area | How it was checked |
+| --- | --- |
+| Active Model, Active Support, Action View, Action Pack, Active Job, Mailer, Cable, Storage, Text, Mailbox | 8.1's own tests run against main's libraries; diffs of a few hundred merges read |
+| Action Pack | Routes, request readers, bodies, conditional GET, streaming, `render` of objects, compared on both |
+| Active Support, Active Model | Wide comparisons of core extensions, types, validations and JSON; messages, caches and Marshal data exchanged between versions |
+| Active Storage | Attachables, callbacks, jobs, `becomes` |
+| Action Text | About 30 rich text bodies through 28 readers and helpers; Trix in Chromium |
+| Active Record on mysql2, MariaDB 11.8 | The write and record fuzzers of the earlier passes with prepared statements off and on, and main's full suite: no regression |
+
+[Probes, outputs and the reviewers' scripts](https://github.com/thomasklemm/lowrail-data/blob/6b0b75498fe229b194ff47cfcfb2183c95f4b388/bench/upstream/merge_hunt_2026_12_30/third-pass.tar.xz).
+
+**Already reported or known:** `MirrorService#mirror` reads the whole file into memory since rails/rails 57171; rails/rails 59746 is open for it.
+The upload closed under a mounted app (60368) is known to the Rails team.
+
+Intended or announced, but they can surprise an app or gem:
+
+* **`stopping?` takes the job** (57472): Shoryuken 7.0.4 and Karafka 2.6.1 break until they accept it (SRY1, KFK1).
+* **Inflections are frozen after boot** (57922), so adding rules at runtime or on reload raises.
+* **`TransformJob` raises for a file that can't be transformed** (51951), where 8.1 discards the job. Rails checks before it enqueues the job.
+  Apps that enqueue it themselves must check too; AlchemyCMS does.
+* **`If-Modified-Since` must be an HTTP date** (57505). With other formats the answer is still 304, but the action's body runs.
+* **`render content`** of an `ActionText::Content` adds the `trix-content` element (58511); 8.1 renders the partial only.
+* **`middleware.args`** no longer holds keyword arguments (26b8833267); specs of Flipper and others read them.
+* **Variant digests** no longer depend on whether `format:` is a Symbol (57731), so variants stored under the Symbol are made again. From the code, not run.
+
+Also seen, not a regression: saving a new record after calling `record.becomes(Klass)` on it loses its attachments, on 8.1 too.
+
+Reviews in this pass are by Astra and Opus only, because the Gemini allowance is used up.
+
 ## Not checked
 
-* **MySQL and MariaDB** in the first pass; the second covers MariaDB with trilogy, not MySQL or mysql2 (such as 60938). Most first-pass probes ran
-  on SQLite only.
+* **MySQL** itself: the second and third pass used MariaDB, with trilogy and mysql2. Most first-pass probes ran on SQLite only.
+* **Third pass:** real apps, except where an item names one; cloud storage services; Action Text's system tests; private
+  `worker_pool_stream_handler` overrides, which main no longer calls (58703); rolling deploys, where 8.1 can't read a Marshal dump of an object with
+  `ActiveModel::Attributes` that main wrote. Most of the 2,437 merges were ranked by title only.
 * **ZJIT** ran only on attributes, inline templates, callbacks, the query cache and TSD1's conditions.
 * **Ractor** changes, and rails/rails 59369 (frozen `Symbol#to_s`), which needs a Ruby below 4.1.
 * `limits_per_record`, `distinct_on` and `has_json`, which are new in 8.2, except where old code reaches them.
