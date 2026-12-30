@@ -1,20 +1,47 @@
 ---
 id: FP5
 repo: rails/rails
+fork: thomasklemm/rails
 kind: fix
-area: Action Controller flash
+area: Action Controller redirects
 thread: T-01a2c7f7-4ba5-7482-9885-ccb85066af2c
+branch: keep-redirect-options
+head: "3ea3b7d732bb350661d702b3ea5238b9185a8ba7"
 base: main
+built_on: "d0b049e3135e607a48c359957869917320914601"
 impact: "Only the first redirect sets the shared notice on main and 8-1-stable."
-evidence: [bench/upstream/forgotten-places-1230/reuse.rb, docs/upstream/forgotten-places-1230.md]
-rank: 1
-state: held
-note: "Await selection. No patch."
-passes: []
+evidence: [bench/upstream/forgotten-places-1230/reuse.rb, bench/upstream/forgotten-places-1230/redirects.rb, docs/upstream/forgotten-places-1230.md]
+rank: 5
+risky: false
+contributing: "Read CONTRIBUTING and template. One change, explain why, failing regression test, no CHANGELOG for minor fixes. No CLA, sign-off or AI disclosure requested there. No AI_POLICY found."
+ci: {head: "3ea3b7d732bb350661d702b3ea5238b9185a8ba7", ran: ["cd actionpack && PARALLEL_WORKERS=2 BUNDLE_GEMFILE=$PWD/../../ControllerGemfile bin/test (component bundle, 4689 tests, no skips)", "rubocop _1.90.0_ actionpack/lib/action_controller/metal/{flash,redirecting}.rb actionpack/test/controller/redirect_test.rb"], skipped: ["Full Rails bundle and hosted Buildkite not run."]}
+state: reviewed
+pr:
+note: "Thomas approved opening. The coordinator opens it when a Rails slot frees up."
+ownership: {date: 2026-12-30, checked: ["open PRs naming redirect_to that change actionpack/lib/action_controller/metal/flash.rb, actionpack/lib/action_controller/metal/redirecting.rb"], hits: ["names redirect_to, changes its file (13 open PRs name it): rails/rails#60749 (PR, open, candrawana): Set the redirect status before the body in `redirect_to`","names redirect_to, changes its file (13 open PRs name it): rails/rails#53056 (PR, open, tjefferson08): Deprecate calling `redirect_to` with bad status","names redirect_to, changes its file (13 open PRs name it): rails/rails#59728 (PR, open, yykamei): Document per-controller allowed_redirect_hosts","names redirect_to, changes its file (13 open PRs name it): rails/rails#45393 (PR, open, jonathanhefner): Add `redirect_code_for_unsafe_http_methods` config","names redirect_to, changes its file (13 open PRs name it): rails/rails#44976 (PR, open, jonathanhefner): Add `redirect_through` for multi-redirect workflows"]}
+passes:
+  - {reviewer: astra, orb: T-01a2c7f7-4ba5-7482-9885-ccb85066af2c, head: "3fbd5c21e600bd4911c345115b95e5750368af8e", date: 2026-12-30, verdict: changes, open: "flash.clear left the session populated. Replace it with @request.reset_session."}
+  - {reviewer: astra, orb: T-01a2c7f7-4ba5-7482-9885-ccb85066af2c, head: "c2810c2fabc555c81f540ac3f11c309f43d77c5a", date: 2026-12-30, verdict: approve, open: "Confirmed exact replacement and body. Independently dropping each of the four options fails. Verified examples, URL generation and API path. No blockers."}
+  - {reviewer: opus, orb: T-01a2c7f7-4ba5-7482-9885-ccb85066af2c, head: "c2810c2fabc555c81f540ac3f11c309f43d77c5a", date: 2026-12-30, verdict: approve, open: "Opus 5.6 checked exact body, isolated requests, defaults, host protection and API, 12780 cases per side and focused tests. No blockers."}
+  - {reviewer: astra, orb: T-01a2c7f7-4ba5-7482-9885-ccb85066af2c, head: "3ea3b7d732bb350661d702b3ea5238b9185a8ba7", date: 2026-12-30, verdict: approve, open: "Approved bracket read, explicit presence check, supported options and exact revised body."}
+  - {reviewer: opus, orb: T-01a2c7f7-4ba5-7482-9885-ccb85066af2c, head: "3ea3b7d732bb350661d702b3ea5238b9185a8ba7", date: 2026-12-30, verdict: approve, open: "Opus 5.6 approved revised body and head. Compared base, guarded and bare reads across 12780 cases. Only the bare read permitted additional off-site redirects."}
+  - {reviewer: thomas, head: "3ea3b7d732bb350661d702b3ea5238b9185a8ba7", date: 2026-12-30, verdict: approve, open: "saw what breaks and the commit link; approved opening it when a slot frees up; saw the previous head and was told that one line would still be simplified"}
 ---
 
-# Leave redirect flash options intact
+# Preserve options passed to redirect_to
+
+With an options constant, only the first request sets the notice:
+
+```ruby
+REDIRECT_OPTIONS = { notice: "Saved", flash: { undo: true } }
+
+def update
+  redirect_to posts_path, REDIRECT_OPTIONS
+end
+```
+
+`redirect_to` deletes the flash entries from the caller's hash. It also consumes `allow_other_host` and a `status` passed in the URL hash. Extract the flash and status from copies and read `allow_other_host` without deleting it.
 
 ## For Thomas
 
-`OPTIONS = { status: :see_other, notice: "Updated" }` and `redirect_to("/posts", OPTIONS)` twice across requests. Flash deletes the notice. Both statuses stay 303. Check Redirecting's own deletes separately. See the linked options search.
+Flash passes a copy, but API controllers go straight to Redirecting. `key?` keeps a hash default from granting permission to redirect off-site. Only duplicate URL hashes, leaving strings, records and procs alone. See the linked search for FP11, a separate `head` issue.

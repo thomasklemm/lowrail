@@ -1,6 +1,6 @@
 # Sibling searches across 60 Rails fixes, 2026-12-30
 
-FP1 and FP3 have reviewed patches on the fork. Hold FP2: `transmit` documents a hash and we found no ordinary channel sending bare false. No upstream action.
+FP1 and FP3–6 have reviewed patches on the fork. FP6 covers FP7. Hold FP2: `transmit` documents a hash and we found no ordinary channel sending bare false. No upstream action.
 
 Ruby 4.1.0 (149c31e378), Rails main `d0b049e3135e607a48c359957869917320914601` and 8-1-stable `67d2846e2d02a9d0bf09859e521f1d8758626b08`. All three reproduce on both. From each checkout run `ruby --zjit -Iactivesupport/lib -Iactionview/lib -Iactionpack/lib -Iactivemodel/lib -Iactioncable/lib PATH` with a [probe](../../bench/upstream/forgotten-places-1230/). For 8.1 use the inline FP1 example, since callable value methods with predicates raise there independently.
 
@@ -48,12 +48,12 @@ Action Pack's action and mailer delivery callbacks share this helper. Active Sup
 
 ## Second 30: continue selectively
 
-Start with FP4 and FP5. Both lose ordinary application data on the second call. All seven below reproduced on both pins above. None built. Run [reuse.rb](../../bench/upstream/forgotten-places-1230/reuse.rb) for FP4–9 and [cascade.rb](../../bench/upstream/forgotten-places-1230/cascade.rb) for FP10 from each Rails root.
+All seven below reproduced on both pins above. Run [reuse.rb](../../bench/upstream/forgotten-places-1230/reuse.rb) for FP4–9 and [cascade.rb](../../bench/upstream/forgotten-places-1230/cascade.rb) for FP10 from each Rails root. Hold FP8–9 because only frozen inputs failed, and FP10 because it requires an unusual exceptions app. Stopped after this round.
 
 | Item | Trigger | What changed |
 | --- | --- | --- |
 | FP4 | `opts = { format: "%Y" }; 2.times { time_tag(Date.new(2024, 5, 2), opts) }` | `time_tag` deletes the format. The label changes from `2024` to `May 02, 2024`. Frozen options raise. |
-| FP5 | `OPTIONS = { status: :see_other, notice: "Updated" }`; `redirect_to("/posts", OPTIONS)` in two requests | Both redirects are 303. Only the first sets the notice. Flash deletes named types and `:flash`. Check the separate `allow_other_host` and first-argument `status` deletes before building. |
+| FP5 | `OPTIONS = { status: :see_other, notice: "Updated" }`; `redirect_to("/posts", OPTIONS)` in two requests | Both redirects are 303. Only the first sets the notice. Flash deletes named types and `:flash`. A status in the first hash and host permission in the second are also lost. |
 | FP6 | `opts = { url: "/posts" }; posts.each { |post| form_for(post, opts) { ... } }` | For persisted IDs 1 and 2 both get `edit_post_1`; fresh options give `edit_post_2` on the second. `apply_form_for_options!` retains generated HTML defaults. Separately `form_for` deletes `:remote` even for a symbol. |
 | FP7 | `html = { remote: true }; 2.times { form_with(url: "/posts", html: html) { ... } }` | With local forms by default the second loses `data-remote`. `html_options_for_form_with` deletes from `html` after merging it. Separate from FP6's top-level options. Lower priority than the documented `local:` path. |
 | FP8 | `f.button("Remove", { formmethod: :delete }.freeze)` | `merge!` raises when rewriting the method to POST plus `_method`. Repeating with a mutable hash produced identical output. |
@@ -70,3 +70,17 @@ Start with FP4 and FP5. Both lose ordinary application data on the second call. 
 | Missing or repeated inputs | 7f49d685, 65187249, 3d74269f, 7dd985c2 | Shared YAML, installer guards, sibling blob jobs and metadata parsers. Excluded deprecated PreviewImageJob. |
 
 Searched open issues and PRs for the helper names, `mutate`, `frozen`, duplicate form IDs, reuse, `formmethod`, notice/hash, `X-Cascade`, `ShowExceptions`, close and `CommonLogger`. Checked open work by carlosdanielpohlod, yorzi, wtn and gmcgibbon. No matching public work found. 60463 touches `button` argument disambiguation, not method rewriting. 60453 covers policy headers; 58432 multipart; 48874 lint; 52290 CSRF; 57781 allocations. Recheck before building. No Active Record sweep.
+
+## Second-round verification
+
+**FP5.** The second request failed on base with `OpenRedirectError`. Resetting the session between requests matters: `flash.clear` alone left the first notice in the session. Removing notice, the flash hash, status or host permission individually now fails the test. [redirects.rb](../../bench/upstream/forgotten-places-1230/redirects.rb) compared Base and API controllers under ZJIT: all 48 fresh responses or errors matched, including explicit false and a truthy hash default. Shared and frozen inputs matched fresh on the branch. Without `key?`, both controllers accepted an external redirect with no explicit permission. Only hash destinations need copying. API bypasses Flash. Instrumentation forwards, and back redirects delegate. `9dde7d8de0` already had destructive flash handling before the variable rename. The ownership hits concern status assignment order (60749), invalid or default codes (53056, 45393), docs (59728) and multi-step redirects (44976). None preserves shared options.
+
+FP11 came from review, outside the selected fixes. In a controller, `OPTS = { location: "/posts/1", content_type: "text/plain" }` and `def index = head(:created, OPTS)` gave two 201 responses on both pins. Only the first had Location; the second was HTML. Held without a patch. An initial open search for head/location/mutate found no match.
+
+**FP4.** On base the second label was `February 20, 2013` instead of `2013`. [dates.rb](../../bench/upstream/forgotten-places-1230/dates.rb) preserved all 60 first calls including block, text, missing translations and indifferent access. Every repeat on the branch matched its first call. `33cc36678b` added format extraction and a test, not a requirement to mutate inputs. DateTimeSelector copies inputs. The ownership hit 59199 changes distance conversion only. Copying drops singleton methods, so a custom `delete` on an individual hash is outside this comparison, as it is for redirects.
+
+**FP6 and FP7.** The edit form kept `new_post` and lost `data-remote` on base. Restoring only `html.delete` failed the symbol pair in the same test. String and symbol records bypass model defaults, so the shared `form_with` read is necessary. `4997cc7f86` introduced that delete when delegating. `form_tag` already stringifies into a copy. The ownership hits concern closing a blockless form (44275) and tag attributes (52834). In [forms.rb](../../bench/upstream/forgotten-places-1230/forms.rb), 101 of 105 fresh renders matched. Four string or symbol cases with `Hash.new(true)` now use its default for `:remote`. A default proc that inserts values can write to the hash. Every repeat in the probe matched on the branch. Mutate `f.options[:html]` inside a model form block to change that form. Changing the caller's original hash mid-render no longer changes it. A custom HTML hash subclass can become a plain builder hash.
+
+The [allocation run](https://github.com/thomasklemm/lowrail-data/blob/b010ebad570d7399f95e2c887d21e05cb41ac2ce/bench/upstream/forgotten-places-1230/fp6-d0812971-zjit.txt) used `ruby --zjit` with each tree's activesupport, activemodel, actionview and actionpack lib directories via `-I`, then `script/upstream-bench --worker objects bench/upstream/forgotten-places-1230/forms.rb` in base, head, base order. Both controls matched. One extra object per one-field `form_for` (edit, remote and symbol), none for `form_with`. No time claim.
+
+Action Pack ran 4,689 tests without failures or skips. Each Action View branch ran 3,475 tests with one skip and no failures. RuboCop 1.90 passed the changed files. Flog: Flash 12.0 to 13.3, Redirecting 14.8 to 18.8, time_tag 10.7 to 11.9, form_for 28.5 to 29.9, apply_form_for_options! 17.5 to 18.3, html_options_for_form_with unchanged at 19.4. The increases cover input isolation, the hash-only destination check and explicit host permission. No new configuration or loading paths.

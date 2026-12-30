@@ -1578,11 +1578,12 @@ None.
 
 - **Nine approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
   approved this order: RIN1 (after RLL1 merges), RHM1, CSL1, FP3, FP5, TEL1, FP1, FP4, FP6. Regressions on main come
-  first. CSL1, FP5 and FP6 open once both reviewers confirm their reworked heads.
+  first. CSL1 opens once both reviewers have confirmed its reworked head.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)
-  found FP4 to FP10. FP4, FP5 and FP6 (helpers that change the caller's options) are being built, FP7 to FP10 are held.
+  found FP4 to FP10. FP5, FP4 and FP6 passed both reviews and wait for Rails slots. FP6 covers FP7.
+  FP8 to FP10 and the `head` options case found during review (FP11) are held.
 - **GBD1, `body:` of a GET request in integration tests (2026-12-30).** [Reviewed](../../bench/upstream/pr-queue/items/GBD1.md) and held: only a new
   test option is wrong, and the fix takes 14 lines and private rack-test methods.
 - **Rails 8.2 cache multi reads (2026-12-30).** Opened as #61244: [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits

@@ -9,7 +9,7 @@ impact: "Only the first form gets data-remote on main and 8-1-stable with local 
 evidence: [bench/upstream/forgotten-places-1230/reuse.rb, docs/upstream/forgotten-places-1230.md]
 rank: 3
 state: held
-note: "Prefer local: false in applications. No patch."
+note: "No separate PR. FP6 needs this same read for symbol and string records, which pass the HTML hash through unchanged."
 passes: []
 ---
 
@@ -17,4 +17,4 @@ passes: []
 
 ## For Thomas
 
-`html = { remote: true }; 2.times { form_with(url: "/posts", html: html) { "" } }` consumes `:remote` from the nested hash. Separate from FP6. See the linked searches.
+`html = { remote: true }; 2.times { form_with(url: "/posts", html: html) { "" } }` consumes `:remote` from the nested hash. FP6 covers this in `html_options_for_form_with`. See the linked searches.
