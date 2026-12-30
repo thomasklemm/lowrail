@@ -1,12 +1,12 @@
 # Rails main, merge by merge against 8.1 (2026-12-30)
 
 **Three merges since 2026-11-15 broke something that works on 8.1 and that nobody had reported.** One deletes rows it
-shouldn't, without an error. Two have small fixes on our fork that aren't open. The third is posted as an issue.
+shouldn't, without an error. Two have small fixes, both open upstream. The third is posted as an issue.
 
 | | Merge | What breaks | State |
 | --- | --- | --- | --- |
-| **TSD1** | rails/rails 60825, 2026-12-25 | Removing a record through a `has_many :through` whose scope has an array condition on the join table also deletes its join rows outside that condition | [Fix on the fork](../../bench/upstream/tsd1/README.md) |
-| **HCC1** | rails/rails 60877, 2026-12-26 | Assigning a `has_many :through` of a new record raises after its join records were built, when the join model counter-caches the owner | [Fix on the fork](../../bench/upstream/hcc1/README.md) |
+| **TSD1** | rails/rails 60825, 2026-12-25 | Removing a record through a `has_many :through` whose scope has an array condition on the join table also deletes its join rows outside that condition | Fix open as rails/rails 61226, [record](../../bench/upstream/tsd1/README.md) |
+| **HCC1** | rails/rails 60877, 2026-12-26 | Assigning a `has_many :through` of a new record raises after its join records were built, when the join model counter-caches the owner | Fix open as rails/rails 61222, [record](../../bench/upstream/hcc1/README.md) |
 | Array enums | rails/rails 54605, 2026-12-21 | With `load_defaults 8.2`, `Model.roles` in a class body loads the schema, so eager loading fails without a database | Posted as rails/rails 61208 |
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
@@ -23,7 +23,8 @@ Trees: 8-1-stable `90d8c33a0b`, main `acf5ef6405` (earlier probes `dbf47396ab` a
 TSD1 came from reading, not from a probe: the title spoke of new join records, but the changed helper had a second caller that deletes.
 The random association tests had no scope with an array on the join table and a second join row outside it.
 
-TSD1 took seven versions. Astra and Neon found a real fault in each of the first six; both approve the last, and both approve HCC1 too.
+TSD1 took ten versions. Neon approves the last; Astra asks for changes in one rare case that 8.1 and main get wrong too, which Thomas
+accepted. Both approve HCC1.
 The merge list, probes, reviewer probes and full suite outputs are in
 [probes.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/8d34b85e7c6c286c4a5309fa98c24398fa27aae0/bench/upstream/merge_hunt_2026_12_30/probes.tar.xz).
 

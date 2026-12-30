@@ -1,13 +1,13 @@
 # Upstream inventory · 2026-12-30
 
-**53 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
+**55 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
-The counts and the two newest Rails PRs were read again at 15:03 UTC.
+The counts and the four newest Rails PRs were read again at 15:24 UTC.
 
-Since October 19: **297 PRs, 180 merged, 64 closed unmerged, 53 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 112 merged, 30 closed and 4 open. GitHub's own count of merged Rails PRs is 113, because it includes one
+Since October 19: **299 PRs, 180 merged, 64 closed unmerged, 55 open** ([ledger](contributions.md#counts-2026-12-30)).
+rails/rails has 112 merged, 30 closed and 6 open. GitHub's own count of merged Rails PRs is 113, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -111,6 +111,8 @@ from 2012.
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
 | [rails/rails#61221](https://github.com/rails/rails/pull/61221) | OP9 | 2026-12-30 | passed | Define attribute methods before the table exists again |
 | [rails/rails#61222](https://github.com/rails/rails/pull/61222) | HCC1 | 2026-12-30 | passed | Skip a zero counter update on a new owner with an empty counter |
+| [rails/rails#61225](https://github.com/rails/rails/pull/61225) | CSR1 | 2026-12-30 | running | Verify CSRF tokens outside controllers again |
+| [rails/rails#61226](https://github.com/rails/rails/pull/61226) | TSD1 | 2026-12-30 | running | Keep join-table `IN` conditions when deleting through `has_many :through` |
 
 ### Open issues
 

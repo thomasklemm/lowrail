@@ -7,7 +7,7 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 
 | Area | State |
 | --- | --- |
-| Pull requests | Since 2026-10-19: 297 opened, 180 merged, 53 open, 64 closed. rails/rails has 112 merged and 4 open. Ten Rails fixes merged on 2026-12-30. [Open PRs](upstream/inventory.md), [ledger](upstream/contributions.md) |
+| Pull requests | Since 2026-10-19: 299 opened, 180 merged, 55 open, 64 closed. rails/rails has 112 merged and 6 open. Ten Rails fixes merged on 2026-12-30. [Open PRs](upstream/inventory.md), [ledger](upstream/contributions.md) |
 | Ruby | Evidence runs on Ruby 4.1.0, released on 2026-12-25. Apps that don't install on it stay on 4.0.10 ([list](upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)). ZJIT is also measured on Ruby master. |
 | Latest census | [Census 16](upstream/rails-main-census-2026-12-29.md): over 123 operations, the median request takes 0.57% fewer instructions than on Rails main a week earlier. Four operations rose by more than 1%. |
 | Apps on Rails main | [Boot check of 2026-12-28](upstream/rails-main-boot-2026-12-28.md): no new break. [App suites of 2026-12-29](upstream/app-suites-2026-12-29.md): four new Rails regressions. The fixes for three of them, and for a related one found in review, merged on 2026-12-30. A Rails maintainer has an open PR for the fourth. [Merges checked against 8.1, 2026-12-30](upstream/rails-82-merge-hunt-2026-12-30.md): three more regressions, one that deletes rows; two fixes (TSD1, HCC1) wait for Thomas. |

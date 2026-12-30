@@ -27,8 +27,8 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**297 PRs in 48 repositories: 180 merged, 64 closed unmerged, 53 open (no drafts).** rails/rails: 112 merged, 30 closed,
-4 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 15:03 UTC, issues at 10:51 UTC, with the search and exclusions of
+**299 PRs in 48 repositories: 180 merged, 64 closed unmerged, 55 open (no drafts).** rails/rails: 112 merged, 30 closed,
+6 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 15:24 UTC, issues at 10:51 UTC, with the search and exclusions of
 [Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 113, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
@@ -1467,6 +1467,8 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#60795](https://github.com/rails/rails/pull/60795) (TX1), skip sorting single-record transactions in `Transaction#before_commit_records` (no `DeadlockPreventionOrder.to_proc` Method and Proc per commit) ([item](../../bench/upstream/pr-queue/items/TX1.md)). **Ready**, opened 2026-12-21 05:21 UTC, head `cd3e31ce92`; CI success, no comments yet.
   - [#61221](https://github.com/rails/rails/pull/61221) (OP9), define attribute methods before the table exists again ([item](../../bench/upstream/pr-queue/items/OP9.md)). **Ready**, opened 2026-12-30 14:35 UTC, head `7098b890b4`; CI success.
   - [#61222](https://github.com/rails/rails/pull/61222) (HCC1), skip a zero counter update on a new owner with an empty counter ([item](../../bench/upstream/pr-queue/items/HCC1.md)). **Ready**, opened 2026-12-30 14:35 UTC, head `774bc87b3b`; CI success.
+  - [#61225](https://github.com/rails/rails/pull/61225) (CSR1), verify CSRF tokens outside controllers again ([item](../../bench/upstream/pr-queue/items/CSR1.md)). **Ready**, opened 2026-12-30, head `ac0f714995`.
+  - [#61226](https://github.com/rails/rails/pull/61226) (TSD1), keep join-table `IN` conditions when deleting through `has_many :through` ([item](../../bench/upstream/pr-queue/items/TSD1.md)). **Ready**, opened 2026-12-30, head `35b06f1169`. Thomas accepted Astra's open finding as a known limit.
 
 ### Importmap — rails/importmap-rails
 
