@@ -27,9 +27,9 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**316 PRs in 50 repositories: 185 merged, 65 closed unmerged, 66 open (no drafts).** rails/rails: 117 merged, 31 closed,
+**318 PRs in 50 repositories: 187 merged, 65 closed unmerged, 66 open (no drafts).** rails/rails: 119 merged, 31 closed,
 15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC, issues at 10:51 UTC, with the search and exclusions of
-[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 118, because it includes #7260
+[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 120, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
 
@@ -1483,7 +1483,9 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61251](https://github.com/rails/rails/pull/61251) (TRX1), restore record-specific hidden input ids for Trix ([item](../../bench/upstream/pr-queue/items/TRX1.md)). **Ready**, opened 2026-12-30, head `08c635d02a`.
   - [#61252](https://github.com/rails/rails/pull/61252) (RHM1), don't let changes to `request.host` change the request ([item](../../bench/upstream/pr-queue/items/RHM1.md)). **Ready**, opened 2026-12-30, head `9eacc4e125`.
   - [#61253](https://github.com/rails/rails/pull/61253) (SLI1), don't require `in_editor` in Action Text partials with strict locals ([item](../../bench/upstream/pr-queue/items/SLI1.md)). **Ready**, opened 2026-12-30, head `c77ba67184`.
-  - [#61259](https://github.com/rails/rails/pull/61259) (SXR1), report syntax errors as the error that was raised ([item](../../bench/upstream/pr-queue/items/SXR1.md)). **Ready**, opened 2026-12-30, head `c5a6b9f18e`.
+  - [#61259](https://github.com/rails/rails/pull/61259) (SXR1), report syntax errors as the error that was raised ([item](../../bench/upstream/pr-queue/items/SXR1.md)). **Ready**, opened 2026-12-30. rafaelfranca amended it (`rescue_response?` for `SyntaxError`, a test and a CHANGELOG entry; head `f65f4b1cf0`) and enabled auto-merge.
+  - [#61269](https://github.com/rails/rails/pull/61269) (CSL1), respect a controller's own `log_warning_on_csrf_failure` ([item](../../bench/upstream/pr-queue/items/CSL1.md)). **Ready**, opened 2026-12-30, head `9abff1724f`.
+  - [#61270](https://github.com/rails/rails/pull/61270) (CER1), drop an item's output when its partial returns early ([item](../../bench/upstream/pr-queue/items/CER1.md)). **Ready**, opened 2026-12-30, head `525f7f7c84`.
 
 ### Importmap — rails/importmap-rails
 
@@ -1585,8 +1587,8 @@ None.
 
 ## Held
 
-- **Sixteen approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
-  left the order to the coordinator: RIN1 (after RLL1 merges), CSL1, CER1, RCM1, DJO1, TX1 (once measured, reviewed and approved by Thomas), MNY1 (after DJO1, once Thomas decides one case), FP3, FP5, DEM1, TEL1, FP1, SXE1 (after SXR1
+- **Fourteen approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
+  left the order to the coordinator: RIN1 (after RLL1 merges), RCM1, DJO1, TX1 (measured; Thomas decides whether to open or hold it), MNY1 (after DJO1, once Thomas decides one case), FP3, FP5, DEM1, TEL1, FP1, SXE1 (after SXR1
   merges), DEP1, TGZ1, FP4, FP6, FTK1.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no

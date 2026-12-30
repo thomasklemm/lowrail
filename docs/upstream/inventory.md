@@ -6,8 +6,8 @@ the state of every issue.
 
 The counts and the state of every open Rails PR were read again at 19:06 UTC.
 
-Since October 19: **316 PRs, 185 merged, 65 closed unmerged, 66 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 117 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 118, because it includes one
+Since October 19: **318 PRs, 187 merged, 65 closed unmerged, 66 open** ([ledger](contributions.md#counts-2026-12-30)).
+rails/rails has 119 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 120, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -108,11 +108,9 @@ from 2012.
 | [Shopify/rubydex#1135](https://github.com/Shopify/rubydex/pull/1135) | RDX14 | 2026-12-30 | awaits approval | Index RBS class and module aliases |
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
-| [rails/rails#61225](https://github.com/rails/rails/pull/61225) | CSR1 | 2026-12-30 | passed | Verify CSRF tokens outside controllers again |
 | [rails/rails#61237](https://github.com/rails/rails/pull/61237) | RLC1 | 2026-12-30 | running | Restore `Rails.application.reloaders.push` |
 | [rails/rails#61238](https://github.com/rails/rails/pull/61238) | TCB1 | 2026-12-30 | running | Don't escape a tag builder's block twice when it also has content |
 | [rails/rails#61239](https://github.com/rails/rails/pull/61239) | FRJ1 | 2026-12-30 | running | Call an overridden `attributes=` in `from_json` |
-| [rails/rails#61240](https://github.com/rails/rails/pull/61240) | CIR1 | 2026-12-30 | running | Leave the `inbound_emails` route name to the app |
 | [rails/rails#61241](https://github.com/rails/rails/pull/61241) | UFC1 | 2026-12-30 | running | Accept unlinked files in Active Storage |
 | [rails/rails#61242](https://github.com/rails/rails/pull/61242) | SEL1 | 2026-12-30 | running | Log errors in streamed templates again |
 | [rails/rails#61244](https://github.com/rails/rails/pull/61244) | CMN1 | 2026-12-30 | running | Keep cache hits for objects that share a cache key |
@@ -122,6 +120,8 @@ from 2012.
 | [rails/rails#61252](https://github.com/rails/rails/pull/61252) | RHM1 | 2026-12-30 | running | Don't let changes to `request.host` change the request |
 | [rails/rails#61253](https://github.com/rails/rails/pull/61253) | SLI1 | 2026-12-30 | running | Don't require `in_editor` in Action Text partials with strict locals |
 | [rails/rails#61259](https://github.com/rails/rails/pull/61259) | SXR1 | 2026-12-30 | running | Report syntax errors as the error that was raised |
+| [rails/rails#61269](https://github.com/rails/rails/pull/61269) | CSL1 | 2026-12-30 | running | Respect a controller's own `log_warning_on_csrf_failure` |
+| [rails/rails#61270](https://github.com/rails/rails/pull/61270) | CER1 | 2026-12-30 | running | Drop an item's output when its partial returns early |
 | [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaiting approval | Accept the job in KarafkaAdapter#stopping? |
 | [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
 
