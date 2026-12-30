@@ -8,6 +8,133 @@
 # Narrow them after the first run that does. IDs with a dash and a name (M-vary, eco1-…) are unnamed in the record.
 findings:
   # App suites on main 71e53a6a1e (docs/upstream/app-suites-2026-12-29.md).
+  - id: TWG1
+    suite: zammad.*
+    test: "\\A\\./spec/lib/calendar_subscriptions_spec\\.rb\\[1:3:2:1\\]"
+    signature: "expected: \"20260906T010000\""
+    status: prepared
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "TimeWithZone.new(nil, zone, DateTime) in a DST gap moves 3600 days (6b2c1939d2)"
+  - id: ZM2
+    suite: zammad.*
+    test: "\\A\\./spec/channels/graphql_channel_spec\\.rb"
+    signature: "Described class is not a connection class"
+    status: gem-side
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "rspec-rails 8.1.2; fixed on its main"
+  - id: ZM3
+    suite: zammad.*
+    test: "\\A\\./spec/channels/application_cable/connection_spec\\.rb"
+    signature: "uninitialized constant ActionCable::Connection::TaggedLoggerProxy"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "the nodoc class moved to ActionCable::Server"
+  - id: ZM4
+    suite: zammad.*
+    test: "\\A\\./spec/jobs/trigger_ai_agent_job_spec\\.rb\\[1:3:1:2\\]"
+    signature: "expected to enqueue exactly 1 jobs"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "retries no longer mutate the shared job data (f5097cf946)"
+  - id: ZM5
+    suite: zammad.*
+    test: "\\A\\./spec/jobs/application_job_spec\\.rb\\[1:4:2:3\\]"
+    signature: "running RSpec example 'ApplicationJob lo"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "ActiveJob::LogSubscriber hooks renamed (dbc3a5d6d5)"
+  - id: CW3
+    suite: zammad.*
+    test: "\\A\\./spec/db/migrate/restore_datetime_precision_spec\\.rb\\[1:2:2\\]"
+    signature: "precision` to have initially been nil, but was 6"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "bare PostgreSQL timestamps report precision 6 (c162370c8f, CHANGELOG)"
+  - id: shim
+    suite: zammad.*
+    test: "\\A\\./spec/lib/user_agent_spec\\.rb"
+    signature: "expected: #<Encoding:UTF-8> \"404\""
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: "our shim sets show_exceptions to :none, as main's error advises; 8-1 treats false as :all"
+  - id: DC4
+    suite: decidim
+    test: "\\A\\./decidim-participatory_processes/spec/jobs/decidim/participatory_processes/change_active_phase_job_spec\\.rb"
+    signature: "\\AArgumentError: Cannot proxy frozen objects"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: the spec stubs Time.zone, and every TimeZone is frozen (26e78a20db)
+  - id: CW5
+    suite: decidim
+    test: "\\A\\./decidim-core/spec/commands/decidim/search_spec\\.rb\\[1:7:"
+    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: 3\\z"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: the factory assigns resource, then resource_type; saving re-derives the type (4af9822fae)
+  - id: DC6
+    suite: decidim
+    test: "\\A\\./decidim-core/spec/lib/attribute_encryptor_spec\\.rb\\[1:1:6:"
+    signature: "Unsupported serialization format"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: load_defaults 8.2 serializes messages as JSON (bbb427c241)
+  - id: CW3
+    suite: decidim
+    test: "\\A\\./decidim-proposals/spec/lib/decidim/proposals/(download_your_data_)?proposal_serializer_spec\\.rb"
+    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected \\{address: "
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: answered_at, precision nil, is cast to microseconds in memory (c162370c8f)
+  - id: DC5
+    suite: decidim
+    test: "\\A\\./decidim-proposals/spec/lib/decidim/proposals/import/proposal_creator_spec\\.rb\\[1:4:2\\]\\z"
+    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected collection contained"
+    status: record-only
+    record: docs/upstream/app-suites.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: pluck on a new owner reads the built records, so the author is listed twice (cdbac993d5)
+  - id: with-lock-yield
+    suite: decidim
+    test: "\\A\\./decidim-core/spec/jobs/decidim/open_data_job_spec\\.rb\\[1:1:4:2:1\\]\\z"
+    signature: "\\AArgumentError: wrong number of arguments \\(given 1, expected 0\\)"
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: with_lock yields the transaction (d10fc7d7b7, CHANGELOG); the spec passes a lambda without parameters as the block
+  - id: query-cache-clear
+    suite: decidim
+    test: "\\A\\./decidim-core/spec/db/migrate/fix_blocked_user_names_in_action_log_spec\\.rb\\[1:[12]:1:2:1\\]\\z"
+    signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: value != "
+    status: record-only
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: clear_active_connections! keeps the query cache on inside a unit of work (f58211f6f1); the spec writes through raw_connection and reads a cached result, which 8.1 hid on rspec-retry's second try
+  - id: chrome
+    suite: decidim
+    signature: "invalid argument: \\* is not a valid URL"
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: browser specs, on both trees
+  - id: nil-presenter
+    suite: decidim
+    test: "\\A\\./decidim-core/spec/presenters/decidim/nil_presenter_spec\\.rb"
+    signature: "default-avatar"
+    status: noise
+    record: docs/upstream/app-suites-2026-12-29.md
+    checked: round-app-suites-2026-12-29-four 71e53a6a1e
+    note: once on each tree
   - id: S1
     suite: sure
     class: suite-did-not-load

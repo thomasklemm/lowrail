@@ -1,9 +1,9 @@
 # Real Rails apps' own suites on Rails main, round of 2026-12-29
 
-The apps' suites found four new Rails regressions, and a review of the first fix found three more cases without an app. HMT1
-is open as rails/rails 61165. SAR1, PLK1 and HMT2 have fixes on our fork that are not open. AJK1 is fixed in its callers
-instead. DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a
-deliberate change, a gem, or an app's use of private API.
+The apps' suites found five new Rails regressions, and a review of the first fix found three more cases without an app. HMT1,
+SAR1, HMT2 and PLK1 are merged (rails/rails 61165, 61183, 61184 and 61185). TWG1 is open as rails/rails 61200. The author of
+AJK1's change is fixing it himself in rails/rails 61168. DS1 from November still stops Discourse, and its fix is open there.
+We attribute every other main-only failure to a deliberate change, a gem, or an app's use of private API.
 
 This repeats [the round of 2026-11-04](app-suites.md) before the 8.2 beta. Rails main `71e53a6a1e` (2,163 commits later)
 runs against 8-1-stable `db792e9640` (8.1.4.1), each app at its default branch's head of 2026-12-29. Both trees use the same
@@ -35,36 +35,58 @@ Shims change only the main tree, so that the suite can show what a boot failure 
 | Discourse `ad9399910c` | 4.1.0 | 34,617 | 85 and 86 | doesn't seed (DS1); shimmed 114 on both | PLK1 (1), timestamps (9), DS3 (5), `update_all` (5), others below |
 | Solidus core `1b847ce6b1` | 4.1.0 | 4,576 | clean | doesn't load (WSR1); clean with `active_support` required first | WSR1 (c, d) |
 | Solidus api, the same commit | 4.1.0 | 753 | clean | 1 | SO1 (b) |
+| Decidim `82cb47d039` | 4.0.10 | 11,743 | 22 on both (browser specs) | 50 on both, the same 22 included | DC4 (14), DC5, DC6, CW3, CW5, others below |
+| Zammad `f24e1084e2` | 4.0.10 | 25,478 | 18 on both | doesn't boot; shimmed 40 on both | TWG1 (1), ZM2 (16), ZM3 to ZM5, CW3 |
 
 ## Regressions
 
 **HMT1 (a): a `has_many :through` stays empty after a check on a new owner.** 66a63fcd9 (rails/rails 60877). Checking `size`,
 `empty?`, `include?` or the ids of an unsaved record's association marks it as loaded, and associations it goes through too,
-so rows inserted after the save are missed until a reload. 2 Spree specs. Open as rails/rails 61165;
+so rows inserted after the save are missed until a reload. 2 Spree specs. Merged as 4142bf185a (rails/rails 61165);
 [record](../../bench/upstream/hmt1/README.md), [repro](../../bench/upstream/app_suites/through_loaded_on_new_record.rb).
 
 **PLK1 (a): `pluck` and `ids` do the same to every empty collection of a new owner**, plain `has_many` included. cdbac993d
 (rails/rails 58372) reads them from memory on purpose; that this marks the collection as loaded is a side effect nobody
-mentions. 1 Discourse spec: a post keeps showing an image that one of its editors may not embed. Reviewed fix on the fork,
-on top of HMT1's. [Record](../../bench/upstream/plk1/README.md),
+mentions. 1 Discourse spec: a post keeps showing an image that one of its editors may not embed. Merged as
+d9dbdddcbe (rails/rails 61185). [Record](../../bench/upstream/plk1/README.md),
 [repro](../../bench/upstream/app_suites/pluck_on_new_owner.rb).
 
 **SAR1 (a): `store_accessor` on a loaded model removes the attribute methods of existing records.** a694d7683 (rails/rails
 60769). Until the model generates them again, an override that calls `super` raises. 37 Forem specs, and 2 more under one
-seed. Reviewed fix on the fork. [Record](../../bench/upstream/sar1/README.md),
+seed. Merged as 717325ac7a (rails/rails 61183). [Record](../../bench/upstream/sar1/README.md),
 [repro](../../bench/upstream/app_suites/store_accessor_on_loaded_model.rb).
 
-**HMT2 (a): cleared keys and preset ids.** Also 66a63fcd9; found by review, no app hits it. A new owner's `has_many :through`
-raises `NoMethodError` when a built join record's polymorphic type was cleared, returns the old rows when a `belongs_to` on
-the way was cleared, and queries through a new record that already has an id.
-Reviewed fix on the fork, on top of HMT1's. Repros: [stale_keys.rb](../../bench/upstream/hmt1/stale_keys.rb),
+**HMT2 (a): changed or cleared keys.** Also 66a63fcd9; found by review, no app hits it. A new owner's `has_many :through`
+raises `NoMethodError` when a built join record's polymorphic type was cleared, and can return the old rows when a
+`belongs_to` key on the way was changed or cleared. Merged as 0ff2de3b27 (rails/rails 61184).
+Repros: [stale_keys.rb](../../bench/upstream/hmt1/stale_keys.rb),
 [stale_keys_nested.rb](../../bench/upstream/hmt1/stale_keys_nested.rb); [record](../../bench/upstream/hmt1/README.md).
+
+**HMT3 (a, held): preset ids.** Split from HMT2, the same commit and `stale_keys.rb`. Through a new record that already has an
+id, the association runs a query, misses rows inserted after the save, and raises under strict loading. No app hits it.
+rails/rails 58877 (open) fixes the strict-loading half.
 
 **AJK1 (a): splatting `job.arguments` passes the keyword arguments as a positional Hash.** 9b973bf12 (rails/rails 60468)
 keeps them in a Hash subclass without the `ruby2_keywords` flag. 18 rubygems.org tests, and Solid Queue 1.7.2's concurrency
-keys. Removing the flag was deliberate and nothing else on main uses it, so the reviewed fix is held and the callers are fixed
-instead: Solid Queue has its own pull request, and rubygems.org's is queue item RGW1.
+keys. The author of that change is fixing it in rails/rails 61168 (open), which sets the flag again while Ruby honors it; our
+own fix is held. rubygems.org's caller also has an open pull request of ours (queue item RGW1).
 [Record](../../bench/upstream/ajk1/README.md), [repro](../../bench/upstream/app_suites/job_arguments_splat.rb).
+
+**TWG1 (a): a time in the hour that daylight saving time skips can land ten years later.** 6b2c1939d2 (rails/rails 59475)
+moves such a time by the gap's length as a plain number, and adding 3600 to a `DateTime` adds days.
+`TimeWithZone.new(nil, zone, datetime)` returns 2036 for 2026; the usual methods, such as `in_time_zone` and `change`, are
+right. icalendar uses this constructor for local date-times with a TZID, and 1 Zammad spec fails. The fix is open as rails/rails 61200.
+[Record](../../bench/upstream/twg1/README.md), [repro](../../bench/upstream/app_suites/time_with_zone_gap_datetime.rb).
+
+**LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc
+(rails/rails 55912, CHANGELOG and upgrade guide) makes `not_paid` include rows with NULL: its SQL went from `!= 1` to
+`!= 1 OR … IS NULL`, and c08989565f (rails/rails 55954) made that `IS DISTINCT FROM 1`. PostgreSQL can't match either
+form to an index declared `WHERE payment_status <> 1`, even when the column is NOT NULL and the rows are the same. In
+the repro, 300,000 rows on PostgreSQL 15 and 18, the plan goes from the partial index to a sequential scan; the commit's
+parent still uses the index. 1 Lago spec asserts the index of its overdue-invoice job. The pull requests, their reviews
+and the guide don't mention indexes. Rails could keep `!=` for a NOT NULL column, but that would also change which rows
+the scope matches through a left join, so it needs a maintainer's decision. An app can declare its index with `IS
+DISTINCT FROM`. [Repro](../../bench/upstream/app_suites/enum_not_scope_partial_index.rb).
 
 ## New since November, not regressions
 
@@ -97,6 +119,13 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 | Discourse | 5 | `uploads.rake` calls `update_all` on a distinct relation. dd6f4fc2b (rails/rails 60574, CHANGELOG) | b |
 | Discourse | 1 | `lock!` raises after `update!` was rolled back in a savepoint, because the record stays dirty, as after `save!` on 8.1. 5d4b65a75 | b |
 | Discourse | shimmed | Logged-in requests call the private `build_bind_attribute` (4f1ff11da) and `join_primary_key` (4af9822fa) and override `permitted_scalar_filter` (25f623d9b) | d |
+| Decidim | boot | With 8.2 defaults, reading the values of an enum declared with an Array loads the schema, so the app can't boot before its database exists. 1cf7b95c50 (rails/rails 54605, CHANGELOG, upgrade guide) | b |
+| Decidim | 1 | `with_lock` yields the transaction, and the spec passes a lambda without parameters as the block. d10fc7d7b7 (rails/rails 56334, CHANGELOG) | b |
+| Decidim | 2 | `clear_active_connections!` empties the query cache but no longer switches it off inside a unit of work. f58211f6f1 (rails/rails 59018). The spec writes through `raw_connection` and then reads a cached result; on 8-1 it fails too, and passes when rspec-retry runs it again without the cache | b |
+| Zammad | boot | `show_exceptions = false` raises at boot (CHANGELOG, upgrade guide). The error advises `:none`, but 8.1 treats `false` as `:all`, so 1 spec that expects a 404 page fails with the advised value | b |
+| Lago | load | clickhouse-activerecord 1.6.7 requires `arel/visitors/to_sql` alone, which needs Arel loaded first since it autoloads. d1598cc763 (rails/rails 59468), [repro](../../bench/upstream/app_suites/arel_partial_require.rb). The gem also lacks 8.2's query API; its open pull request 259 ports it | c |
+| Lago | hangs | DatabaseCleaner 2.2.2 rolls back every connection of the pool. When the pool's reaper is using one, main raises, and the example's transaction stays open. 8.1 let it pass. A later cleanup then takes table locks inside it, and the process waits for itself forever: 2 of 6 processes in one run. 654f756d5a (rails/rails 60621, deliberate), [repro](../../bench/upstream/app_suites/database_cleaner_held_connection.rb); shimmed here | c |
+| Lago | 1 | A mail's keyword arguments are enqueued as `kwargs:`, which rspec-rails 8.1.2's `have_enqueued_mail` drops. ff039b8e7f; fixed on rspec-rails' main | c |
 | Chatwoot | 1 | A spec stubs the connection's `exec_update`, which `update_all` no longer calls (from reading, not bisected) | d |
 
 ## Findings of November
@@ -117,17 +146,26 @@ instead: Solid Queue has its own pull request, and rubygems.org's is queue item 
 | R1 `GetIp#filter_proxies` | Gone: 0929476d3 |
 | M1 `build_bind_attribute` | Still 226 in Mastodon (d) |
 | `Vary: Sec-Fetch-Site` | Still in Mastodon (b); rails/rails 59500 open |
-| `precision: nil` timestamps | Still in Mastodon, rubygems.org and Chatwoot (CW3) (b) |
+| `precision: nil` timestamps | Still in Mastodon, rubygems.org, Chatwoot, Decidim (4), Zammad (1) and Lago (CW3) (b) |
 | Enum error lists the valid values | Still 1 in Mastodon (b) |
 | CW1 empty `where` | Gone: rails/rails 59642 |
 | CW2 `Resolver#_find_all` | Still over 140 in Chatwoot (d); rails/rails 59644 was closed |
 | CW4 params in the query string of a JSON GET | Still 2 in Chatwoot (b) |
-| CW5 polymorphic type written again on save | Still 2 in Chatwoot (b?): nothing documents that it overwrites a type assigned separately |
+| CW5 polymorphic type written again on save | Still 2 in Chatwoot and 4 in Decidim (b?): nothing documents that it overwrites a type assigned separately |
 | F1 (Forem) | Gone: Forem's schema loads and the repro passes |
 | DS1 (Discourse) a two-column `foreign_key` in the chat plugin | Still stops the seeding (a, held): 8.1 silently returned nothing. Fix open as discourse/discourse 45658; shimmed here |
 | SO1 attachments analyzed before validation | Still 1 in Solidus api (b) |
 | DS2 | Gone: rails/rails 59595 |
-| DC1 (Decidim) `FormTagHelper` without `token_tag` | Repro passes; the suite was not rerun |
+| DC1 (Decidim) `FormTagHelper` without `token_tag` | Gone: the repro and the suite pass |
+| DC2, DC3 (Decidim) | Not in the suite's failures any more |
+| ZM1 (Zammad) `build_bind_attribute` with a column name | Still there (d); shimmed |
+| ZM2 rspec-rails channel specs | Still 16 in Zammad with rspec-rails 8.1.2 (c) |
+| ZM3 `ActionCable::Connection` internals moved to the server | Still 1 in Zammad, now over `TaggedLoggerProxy` (d) |
+| ZM4 retries leave the job data alone | Still 1 in Zammad (b) |
+| ZM5 Active Job's log subscriber hooks | Still 1 in Zammad (d) |
+| DC4 `Time.zone` is frozen and can't be stubbed | Still 14 in Decidim (b) |
+| DC5 `pluck` on a new owner reads the built records | Still 1 in Decidim (b) |
+| DC6 JSON as the message serializer under 8.2 defaults | Still 2 in Decidim (b) |
 | OP1, OP8 (OpenProject) | Merged as rails/rails 59661 and 59662, OP1's repro passes; the suite was not rerun |
 | PI2, PI3 (private app) | Not rechecked |
 | Positional `Arel::Table.new` | Only warns: rails/rails 59574 |

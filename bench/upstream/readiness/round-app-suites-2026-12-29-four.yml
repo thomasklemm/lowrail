@@ -1,0 +1,150 @@
+# Decidim, Zammad, OpenProject and Lago on the two Rails commits of round-app-suites-2026-12-29.yml
+# (docs/upstream/app-suites-2026-12-29.md), each app at its default branch's head on 2026-12-30. All four on 4.0.10:
+# Zammad, OpenProject and Lago pin it, Decidim allows only 3.4.
+# Run with --work PATH/gems/NAME: Zammad's deprecation_toolkit.rb fails an example on every deprecation whose first
+# stack frame isn't under /ruby/ or /gems/.
+ruby: 4.0.10
+rails:
+  base: db792e9640d3975285b1b8b2a42ab3e0d6e911b6      # 8-1-stable, 2026-12-29
+  candidate: 71e53a6a1e7a2e6fab99f6cf90cecc8cf51cdfe9 # main, 2026-12-29
+seeds: [4242, 1717]
+alone_runs: 5
+alone_max: 20
+timeout: 7200
+
+suites:
+  # ClickHouse 25.12 on 8123, started by hand with the app's config:
+  # docker run -d --name ch -p 127.0.0.1:8123:8123 --ulimit nofile=262144:262144 --log-opt max-size=50m -e CLICKHOUSE_SKIP_USER_SETUP=1
+  # -v $PWD/ci/clickhouse/config.xml:/etc/clickhouse-server/config.d/config.xml:ro clickhouse/clickhouse-server:25.12
+  # PostgreSQL needs pg_partman (postgresql-15-partman). pdfcpu 0.16.1 on the PATH, as in Lago's CI. No Kafka.
+  lago: &lago
+    repo: https://github.com/getlago/lago-api
+    ref: 39073b4bb0697c9cfa0e55103e79a222ac2fc0d3 # main
+    framework: rspec
+    services: [postgres, redis]
+    env: { RAILS_ENV: test, DATABASE_URL: "postgres://postgres@127.0.0.1:5432/lago_1", LAGO_REDIS_CACHE_URL: "redis://127.0.0.1:7001/1",
+           REDIS_URL: "redis://127.0.0.1:7001/2", LAGO_REDIS_STORE_URL: "127.0.0.1:7001", DISABLE_DATABASE_ENVIRONMENT_CHECK: "1",
+           SECRET_KEY_BASE: lowrailtestlowrailtestlowrailtestlowrail, LAGO_ENCRYPTION_DETERMINISTIC_KEY: testtesttesttesttesttesttesttest,
+           LAGO_ENCRYPTION_KEY_DERIVATION_SALT: saltsaltsaltsaltsaltsaltsaltsalt, LAGO_ENCRYPTION_PRIMARY_KEY: primaryprimaryprimaryprimaryprimary,
+           LAGO_API_URL: "https://api.lago.dev", LAGO_PDF_URL: "https://pdf.lago.dev", LAGO_DATA_API_URL: "http://data_api",
+           LAGO_FROM_EMAIL: noreply@getlago.com, LAGO_CLICKHOUSE_ENABLED: "true", LAGO_CLICKHOUSE_MIGRATIONS_ENABLED: "true",
+           LAGO_CLICKHOUSE_HOST: 127.0.0.1, LAGO_CLICKHOUSE_DATABASE: lago_1, LAGO_CLICKHOUSE_USERNAME: default, LAGO_CLICKHOUSE_PASSWORD: "",
+           LAGO_KAFKA_BOOTSTRAP_SERVERS: "localhost:9092", LAGO_KAFKA_ACTIVITY_LOGS_TOPIC: activity_logs, LAGO_KAFKA_API_LOGS_TOPIC: api_logs,
+           LAGO_KAFKA_EVENTS_CHARGED_IN_ADVANCE_TOPIC: events_charged_in_advance, LAGO_KAFKA_REALTIME_USAGE_TRIGGERS_TOPIC: realtime_usage_triggers,
+           LAGO_KAFKA_REALTIME_CONTRACT_USAGE_TRIGGERS_TOPIC: realtime_contract_usage_triggers, LAGO_REALTIME_USAGE_ALERTS_ENABLED: "true",
+           LAGO_KAFKA_SECURITY_LOGS_TOPIC: security_logs, MISTRAL_API_KEY: "", MISTRAL_AGENT_ID: "",
+           SPEC_FILES: "-name '*_spec.rb' -not -path 'spec/integration/*' -not -path 'spec/system/*'",
+           WORKER_ENV: "DATABASE_URL=postgres://postgres@127.0.0.1:5432/lago_%n LAGO_REDIS_CACHE_URL=redis://127.0.0.1:700%n/1 REDIS_URL=redis://127.0.0.1:700%n/2 LAGO_REDIS_STORE_URL=127.0.0.1:700%n LAGO_CLICKHOUSE_DATABASE=lago_%n",
+           WORKER_SETUP: "bash $READINESS_MANIFEST_DIR/round-app-suites/lago-worker.sh" }
+    bumps: { rspec-rails: "8.1.2", bullet: "8.3.1", redis-client: "0.32.0" } # bullet 8.1.3 refuses Active Record 8.2; SU4
+    shims:
+      - &lago_rsa bash scripts/generate.rsa.sh
+      # With a seed that picks an e-invoicing country pdfcpu refuses the stubbed PDF, the example goes on after that failure,
+      # and its Sidekiq::Shutdown ends the rspec process (seed 4242, both trees). Stop the example at its first failure.
+      - &lago_shutdown "sed -i 's/attaches the file\" do$/attaches the file\", aggregate_failures: false do/' spec/support/shared_examples/interrupted_storage_upload.rb"
+      # 8-1-stable aaaafbc7ff (unreleased) sends SAVEPOINT past the adapter's create_savepoint; rails/rails 61174 fixes it
+      - &lago_savepoint
+        tree: base
+        run: "echo 'require \"active_record/connection_adapters/clickhouse_adapter\"; ActiveRecord::ConnectionAdapters::ClickhouseAdapter.define_method(:begin_savepoint_transaction) { |name| create_savepoint(name) }' > config/initializers/00_readiness_savepoint.rb"
+    setup:
+      - >-
+        mkdir -p tmp && export DATABASE_URL=postgres://postgres@127.0.0.1:5432/lago_tpl_$READINESS_TREE &&
+        dropdb -h 127.0.0.1 -U postgres --if-exists lago_tpl_$READINESS_TREE && createdb -h 127.0.0.1 -U postgres lago_tpl_$READINESS_TREE &&
+        bin/rails db:schema:load:primary
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 6 size
+    single: "TEST_ENV_NUMBER=1 bash $READINESS_MANIFEST_DIR/round-app-suites/lago-worker.sh >/dev/null && rspec {id}"
+
+  lago-shimmed: # five causes stop main at load or in every ClickHouse query
+    <<: *lago
+    share_base: lago
+    shims:
+      - *lago_rsa
+      - *lago_shutdown
+      - *lago_savepoint
+      - { tree: cand, run: "bash $READINESS_MANIFEST_DIR/round-app-suites/lago-main-shims.sh" }
+
+  zammad: &zammad
+    repo: https://github.com/zammad/zammad
+    ref: f24e1084e288695713cf77c6db1cb498acf9d2f7 # develop
+    framework: rspec
+    services: [postgres18, redis]
+    env: { RAILS_ENV: test, Z_LOCALES: "en-us:de-de", TZ: Europe/London, RAILS_SERVE_STATIC_FILES: "true",
+           CI_SKIP_ASSETS_PRECOMPILE: "true", REDIS_URL: "redis://127.0.0.1:6379/1",
+           MAILNAME: mail.test.dc.zammad.com, MAIL_SERVER: mail, MAIL_ADDRESS: zammad@mail.test.dc.zammad.com, MAIL_PASS: zammad,
+           DISABLE_DATABASE_ENVIRONMENT_CHECK: "1", LD_PRELOAD: /usr/lib/x86_64-linux-gnu/libjemalloc.so.2 }
+    bumps: { rspec-rails: "8.1.2" }
+    shims: &zammad_shims
+      - "printf 'test:\\n  adapter: postgresql\\n  encoding: utf8\\n  pool: 50\\n  host: 127.0.0.1\\n  port: 5418\\n  username: postgres\\n  database: <%%= ENV.fetch(\"LOWRAIL_DB\", \"zammad_tpl_\" + ENV.fetch(\"READINESS_TREE\")) %%>\\n' > config/database.yml"
+    setup: ["dropdb -h 127.0.0.1 -p 5418 -U postgres --if-exists zammad_tpl_$READINESS_TREE; bundle exec rake zammad:db:init"]
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/zammad.sh
+    single: bash $READINESS_MANIFEST_DIR/round-app-suites/zammad.sh {id}
+  zammad-shimmed: # show_exceptions = false raises at boot; ZM1, the private build_bind_attribute with a column name
+    <<: *zammad
+    share_base: zammad
+    shims:
+      - "printf 'test:\\n  adapter: postgresql\\n  encoding: utf8\\n  pool: 50\\n  host: 127.0.0.1\\n  port: 5418\\n  username: postgres\\n  database: <%%= ENV.fetch(\"LOWRAIL_DB\", \"zammad_tpl_\" + ENV.fetch(\"READINESS_TREE\")) %%>\\n' > config/database.yml"
+      - { tree: cand, run: "sed -i 's/build_bind_attribute(:login, login)/build_bind_attribute(table[:login], login)/' app/models/user.rb" }
+      - { tree: cand, run: "sed -i 's/show_exceptions = false/show_exceptions = :none/' config/environments/test.rb" }
+
+  # libvips and Node with npm. The dummy app comes from each tree's own `rails new`, so main's has load_defaults 8.2.
+  decidim:
+    repo: https://github.com/decidim/decidim
+    ref: 82cb47d039bc25220a46c0dc55a1470b721b17d1 # develop
+    framework: rspec
+    services: [postgres]
+    env: { BUNDLE_VERSION: system, DATABASE_USERNAME: postgres, DATABASE_PASSWORD: "", DATABASE_HOST: 127.0.0.1, DATABASE_PORT: 5432,
+           DECIDIM_SPAM_DETECTION_BACKEND_RESOURCE: memory, DECIDIM_SPAM_DETECTION_BACKEND_USER: memory,
+           CI: "true", SHAKAPACKER_RUNTIME_COMPILE: "false", NODE_ENV: test, DISABLE_SPRING: "1", MISE_NODE_VERSION: "24",
+           DECIDIM_BULLET_ENABLED: "true", DECIDIM_BULLET_N_PLUS_ONE: "true", DECIDIM_BULLET_COUNTER_CACHE: "false",
+           DECIDIM_BULLET_UNUSED_EAGER: "false", PARALLEL_TEST_PROCESSORS: 6, DISABLE_DATABASE_ENVIRONMENT_CHECK: "1" }
+    bumps:
+      google-protobuf: "4.36.2" # 4.33.5 has no x86_64-linux build for Ruby 4.0
+      rspec-rails: "8.1.2"
+      paranoia: { git: "file:///tmp/readiness-gems/paranoia", branch: main } # 3.1.0 caps activerecord below 8.2
+    shims:
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh paranoia 3.1.0 activerecord
+      - "grep -rl 's.required_ruby_version = \"~> 3.4.0\"' --include=*.gemspec . | xargs sed -i 's/s.required_ruby_version = \"~> 3.4.0\"/s.required_ruby_version = \">= 3.4\"/'"
+      - "sed -i 's/s.add_dependency \"rails\", \"~> 8.1.0\"/s.add_dependency \"rails\", \">= 8.1.0\", \"< 8.3\"/' decidim-core/decidim-core.gemspec"
+      # readline is a bundled gem on Ruby 4.0
+      - "sed -i 's|^  gem \"parallel_tests\", \"~> 5.9\"|  gem \"parallel_tests\", \"~> 5.9\"\\n  gem \"readline\"|' Gemfile && grep -q readline Gemfile"
+      - "mise exec node@24 -- npm ci --no-audit --no-fund"
+    setup: ["dropdb -h 127.0.0.1 -U postgres --if-exists ${READINESS_TREE}_test_app_tpl; bundle exec rake test_app"]
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/decidim.sh
+    single: bash $READINESS_MANIFEST_DIR/round-app-suites/decidim.sh {id}
+
+  # CI's units step: every spec but spec/features and modules/*/spec/features. Java for the LDAP specs, pgvector for 18.
+  openproject: &openproject
+    repo: https://github.com/opf/openproject
+    ref: e2a9a564fc9b780446abbbfd0f2134451fd3dac7 # dev
+    framework: rspec
+    services: [postgres18]
+    env: &openproject_env
+      { RAILS_ENV: test, CI: "true", BUNDLE_WITHOUT: "development:production:docker", BUNDLE_COOLDOWN: 0,
+        OPENPROJECT_DISABLE_DEV_ASSET_PROXY: 1, DISABLE_DATABASE_ENVIRONMENT_CHECK: 1, PARALLEL_TEST_FIRST_IS_1: "true",
+        OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET: lowrail, MALLOC_ARENA_MAX: 2,
+        PGHOST: 127.0.0.1, PGPORT: 5418, PGUSER: postgres,
+        WORKER_ENV: "LOWRAIL_DB=op_test%n",
+        WORKER_SETUP: "dropdb --if-exists op_test$TEST_ENV_NUMBER && createdb -T op_tpl_$READINESS_TREE op_test$TEST_ENV_NUMBER" }
+    bumps:
+      rspec-rails: "8.1.2"
+      carrierwave: { git: "file:///tmp/readiness-gems/carrierwave", branch: main }                             # 2.2.7: marcel ~> 1.0.0
+      awesome_nested_set: { git: "file:///tmp/readiness-gems/awesome_nested_set", branch: main }               # 3.9.0: activerecord < 8.2
+      activerecord-nulldb-adapter: { git: "file:///tmp/readiness-gems/activerecord-nulldb-adapter", branch: main } # 1.2.2: the same
+    shims:
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh carrierwave 2.2.7 marcel
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh awesome_nested_set 3.9.0 activerecord
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh activerecord-nulldb-adapter 1.2.2 activerecord
+      - "printf 'test:\\n  adapter: postgresql\\n  encoding: unicode\\n  host: 127.0.0.1\\n  port: 5418\\n  username: postgres\\n  database: <%%= ENV.fetch(\"LOWRAIL_DB\", \"op_tpl_\" + ENV.fetch(\"READINESS_TREE\", \"\")) %%>\\n  pool: 10\\n' > config/database.yml"
+    setup:
+      - mkdir -p tmp && dropdb --if-exists op_tpl_$READINESS_TREE && bundle exec rails db:create db:migrate
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 5 size $(find spec modules/*/spec -name '*_spec.rb' -not -path '*/spec/features/*' -not -path 'spec/features/*' | sort)
+    single: "LOWRAIL_DB=op_test1 TEST_ENV_NUMBER=1 bash -c \"$WORKER_SETUP\" && LOWRAIL_DB=op_test1 rspec {id}"
+  openproject-shimmed: # SP1 and OP2 to OP6
+    <<: *openproject
+    share_base: openproject
+    shims:
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh carrierwave 2.2.7 marcel
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh awesome_nested_set 3.9.0 activerecord
+      - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh activerecord-nulldb-adapter 1.2.2 activerecord
+      - "printf 'test:\\n  adapter: postgresql\\n  encoding: unicode\\n  host: 127.0.0.1\\n  port: 5418\\n  username: postgres\\n  database: <%%= ENV.fetch(\"LOWRAIL_DB\", \"op_tpl_\" + ENV.fetch(\"READINESS_TREE\", \"\")) %%>\\n  pool: 10\\n' > config/database.yml"
+      - { tree: cand, run: "bash $READINESS_MANIFEST_DIR/round-app-suites/openproject-main-shims.sh" }
