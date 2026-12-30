@@ -1,0 +1,6 @@
+plain: status=500 body=""
+   log mentions the error: true   lines="ActionView::Template::Error (kaboom)"
+boom: status=200 body="<html>\"><script>window.location = \"/500.html\"</script></html>"
+   log mentions the error: false   lines=nil
+ni: raised NotImplementedError
+   log mentions the error: false   lines=nil

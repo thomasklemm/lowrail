@@ -1,0 +1,7 @@
+   reported RuntimeError handled=false severity=error
+plain: status=500 body=""
+   log mentions the error: true   lines="ActionView::Template::Error (kaboom)"
+boom: status=200 body="<html>\"><script>window.location = \"/500.html\"</script></html>"
+   log mentions the error: true   lines="ActionView::Template::Error (kaboom):"
+ni: status=200 body="<html>\"><script>window.location = \"/500.html\"</script></html>"
+   log mentions the error: true   lines="NotImplementedError (ni):"
