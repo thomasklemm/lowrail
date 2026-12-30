@@ -1,0 +1,64 @@
+== shoryuken base, rails81
+shoryuken on Active Job 8.1.4.1, stopping? arity 0, returns false
+OneStep                   runs=1 done=[:a] interrupts=[] finished
+ThreeSteps                runs=1 done=[:a, :b, :c] interrupts=[] finished
+Cursor                    runs=1 done=[0, 1, 2, 3] interrupts=[] finished
+CheckpointBeforeProgress  runs=1 done=[:before, :after] interrupts=[] finished
+ErrorsNotResumed          runs=1 done=[:a, :b, :c] interrupts=[] finished
+StopAfterTwo              runs=2 done=[0, 1, 2, 3] interrupts=[:stopping] finished
+== shoryuken head, rails81
+shoryuken on Active Job 8.1.4.1, stopping? arity -1, returns false
+OneStep                   runs=1 done=[:a] interrupts=[] finished
+ThreeSteps                runs=1 done=[:a, :b, :c] interrupts=[] finished
+Cursor                    runs=1 done=[0, 1, 2, 3] interrupts=[] finished
+CheckpointBeforeProgress  runs=1 done=[:before, :after] interrupts=[] finished
+ErrorsNotResumed          runs=1 done=[:a, :b, :c] interrupts=[] finished
+StopAfterTwo              runs=2 done=[0, 1, 2, 3] interrupts=[:stopping] finished
+== shoryuken base, rails
+shoryuken on Active Job 8.2.0.alpha, stopping? arity 0, returns false
+OneStep                   runs=1 done=[:a] interrupts=[] finished
+ThreeSteps                runs=3 done=[:a, :b, :c] interrupts=[] finished
+Cursor                    runs=5 done=[0, 1, 2, 3] interrupts=[] finished
+CheckpointBeforeProgress  runs=1 done=[:before] interrupts=[] FAILED ArgumentError: wrong number of arguments (given 1, expected 0)
+ErrorsNotResumed          runs=1 done=[:a] interrupts=[] FAILED ArgumentError: wrong number of arguments (given 1, expected 0)
+StopAfterTwo              runs=5 done=[0, 1, 2, 3] interrupts=[] finished
+== shoryuken head, rails
+shoryuken on Active Job 8.2.0.alpha, stopping? arity -1, returns false
+OneStep                   runs=1 done=[:a] interrupts=[] finished
+ThreeSteps                runs=1 done=[:a, :b, :c] interrupts=[] finished
+Cursor                    runs=1 done=[0, 1, 2, 3] interrupts=[] finished
+CheckpointBeforeProgress  runs=1 done=[:before, :after] interrupts=[] finished
+ErrorsNotResumed          runs=1 done=[:a, :b, :c] interrupts=[] finished
+StopAfterTwo              runs=2 done=[0, 1, 2, 3] interrupts=[:stopping] finished
+== karafka base, rails81
+karafka on Active Job 8.1.4.1, stopping? arity 0, returns false
+OneStep                   runs=1 done=[:a] interrupts=[] finished
+ThreeSteps                runs=1 done=[:a, :b, :c] interrupts=[] finished
+Cursor                    runs=1 done=[0, 1, 2, 3] interrupts=[] finished
+CheckpointBeforeProgress  runs=1 done=[:before, :after] interrupts=[] finished
+ErrorsNotResumed          runs=1 done=[:a, :b, :c] interrupts=[] finished
+StopAfterTwo              runs=2 done=[0, 1, 2, 3] interrupts=[:stopping] finished
+== karafka head, rails81
+karafka on Active Job 8.1.4.1, stopping? arity -1, returns false
+OneStep                   runs=1 done=[:a] interrupts=[] finished
+ThreeSteps                runs=1 done=[:a, :b, :c] interrupts=[] finished
+Cursor                    runs=1 done=[0, 1, 2, 3] interrupts=[] finished
+CheckpointBeforeProgress  runs=1 done=[:before, :after] interrupts=[] finished
+ErrorsNotResumed          runs=1 done=[:a, :b, :c] interrupts=[] finished
+StopAfterTwo              runs=2 done=[0, 1, 2, 3] interrupts=[:stopping] finished
+== karafka base, rails
+karafka on Active Job 8.2.0.alpha, stopping? arity 0, returns false
+OneStep                   runs=1 done=[:a] interrupts=[] finished
+ThreeSteps                runs=3 done=[:a, :b, :c] interrupts=[] finished
+Cursor                    runs=5 done=[0, 1, 2, 3] interrupts=[] finished
+CheckpointBeforeProgress  runs=1 done=[:before] interrupts=[] FAILED ArgumentError: wrong number of arguments (given 1, expected 0)
+ErrorsNotResumed          runs=1 done=[:a] interrupts=[] FAILED ArgumentError: wrong number of arguments (given 1, expected 0)
+StopAfterTwo              runs=5 done=[0, 1, 2, 3] interrupts=[] finished
+== karafka head, rails
+karafka on Active Job 8.2.0.alpha, stopping? arity -1, returns false
+OneStep                   runs=1 done=[:a] interrupts=[] finished
+ThreeSteps                runs=1 done=[:a, :b, :c] interrupts=[] finished
+Cursor                    runs=1 done=[0, 1, 2, 3] interrupts=[] finished
+CheckpointBeforeProgress  runs=1 done=[:before, :after] interrupts=[] finished
+ErrorsNotResumed          runs=1 done=[:a, :b, :c] interrupts=[] finished
+StopAfterTwo              runs=2 done=[0, 1, 2, 3] interrupts=[:stopping] finished

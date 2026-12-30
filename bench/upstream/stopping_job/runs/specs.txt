@@ -1,0 +1,50 @@
+== karafka continuation_run_spec base-rails81
+exit 0
+== karafka continuation_run_spec head-rails81
+exit 0
+== karafka continuation_run_spec base-rails
+/tmp/up/karafka-base/spec/integrations_helper.rb:655:in 'Object#assert_equal': expected: 1 (AssertionFailedError)
+received: 6
+Job should have started once
+	from /tmp/up/karafka-base/spec/integrations/rails/rails81_pristine/with-active_job_continuation/continuation_run_spec.rb:108:in '<main>'
+exit 1
+== karafka continuation_run_spec head-rails
+exit 0
+== karafka_stop_spec base-rails81
+RESULT runs=1 items=5 reasons=[:stopping] messages=[{"completed" => []}, {"completed" => [], "current" => ["items", 5]}]
+exit 0
+== karafka_stop_spec head-rails81
+RESULT runs=1 items=5 reasons=[:stopping] messages=[{"completed" => []}, {"completed" => [], "current" => ["items", 5]}]
+exit 0
+== karafka_stop_spec base-rails
+RESULT runs=5 items=5 reasons=[] messages=[{"completed" => []}, {"completed" => [], "current" => ["items", 1]}, {"completed" => [], "current" => ["items", 2]}, {"completed" => [], "current" => ["items", 3]}, {"completed" => [], "current" => ["items", 4]}, {"completed" => [], "current" => ["items", 5]}]
+exit 0
+== karafka_stop_spec head-rails
+RESULT runs=1 items=5 reasons=[:stopping] messages=[{"completed" => []}, {"completed" => [], "current" => ["items", 5]}]
+exit 0
+== shoryuken continuation_spec base-rails81
+exit 0
+== shoryuken continuation_spec head-rails81
+exit 0
+== shoryuken continuation_spec base-rails
+FAILED: continuation_spec.rb - IntegrationsHelper::TestFailure: shoryuken stopped or timed out before the condition was met: 2026-12-30T17:42:34Z 34622 TID-qvi INFO: Starting
+exit 1
+== shoryuken continuation_spec head-rails
+exit 0
+== shoryuken continuation_fifo_spec base-rails
+exit 0
+== shoryuken continuation_fifo_spec head-rails
+Interrupted FifoContinuationJob after 'one' (stopping)
+exit 0
+== karafka_default_wait_retry_spec base-rails81
+RESULT started=1 completed=1 steps=[:initialize, :finalize] errors=[]
+exit 0
+== karafka_default_wait_retry_spec head-rails81
+RESULT started=1 completed=1 steps=[:initialize, :finalize] errors=[]
+exit 0
+== karafka_default_wait_retry_spec base-rails
+RESULT started=3 completed=0 steps=[:initialize, :initialize, :initialize] errors=[NotImplementedError, NotImplementedError, NotImplementedError]
+exit 0
+== karafka_default_wait_retry_spec head-rails
+RESULT started=1 completed=1 steps=[:initialize, :finalize] errors=[]
+exit 0
