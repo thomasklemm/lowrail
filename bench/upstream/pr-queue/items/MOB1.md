@@ -4,23 +4,26 @@ repo: shioyama/mobility
 kind: fix
 area: Gemspec, tsort dependency (lib/mobility/plugin.rb)
 reviewer:
-branch:
-head:
+branch: thomasklemm/declare-tsort
+head: "2a2c4051f1fe86f91083761ee2d145e87b000109"
 base: master
-built_on:
+built_on: "337f32d30a61b97f3b3aa1c315e92ad0fa933c51"
 tracker: []
 depends_on: []
 stacked_on:
 alternative_of:
-evidence: [bench/upstream/ruby-4.1-compat-2026-12/gems]
-impact: "No census app locks mobility. On Ruby 4.1 tsort is a bundled gem; mobility 1.3.2 requires it without declaring it, so outside Rails its suite has 59 LoadErrors (194 examples pass on 4.0.10). Rails apps are unaffected: railties 7.1.6, 7.2.3.1, 8.0.3+ and 8.1 declare tsort."
+evidence: [bench/upstream/mob1, bench/upstream/ruby-4.1-compat-2026-12/gems]
+impact: "Ruby 4.1 bundles tsort. Mobility 1.3.2 fails to load unless another dependency declares it. No census app locks Mobility. Railties 7.1.6, 7.2.3.1, 8.0.3+ and 8.1 supply it."
+contributing: "CONTRIBUTING asks for an issue with reproduction details for bugs, and bundle exec rspec for pure Ruby. No issue filed."
+ci: {head: "2a2c4051f1fe86f91083761ee2d145e87b000109", ran: ["Ruby 4.1.0 bundle exec rspec, seed 63474: base 59 tsort LoadErrors, head 194 examples, 0 failures, 5 pending", "standalone Bundler probe on Ruby 4.0.7 and 4.1.0"], skipped: ["Ruby 3.2/3.3, ORM and database matrix"]}
 rank:
 risky: false
 state: held
 pr:
-note: "2026-12-25 held, no branch built: niche reach under DECISIONS (no census app, Rails apps unaffected) and no release since 2025-01-25. The fix would be one gemspec line, spec.add_dependency \"tsort\". No issue or PR on tsort in shioyama/mobility, open or closed (searched 2026-12-25). CONTRIBUTING has no AI ban. Write-up: docs/upstream/ruby-4.1-gems-2026-12.md."
-ownership: {date: 2026-12-25, checked: ["shioyama/mobility issues and PRs, open and closed, for tsort and Ruby 4.1"], hits: []}
-passes: []
+note: "Local branch only, preserved in bench/upstream/mob1/tsort.patch. No accessible fork (404) and no census caller. No release since January 2025."
+ownership: {date: 2026-12-30, checked: ["shioyama/mobility issues and PRs for tsort"], hits: ["392 concerned plugin ordering in 2020"]}
+passes:
+  - {reviewer: opus, orb: TU-035NlZcYUkkIxIaUAh8CtF, head: "2a2c4051f1fe86f91083761ee2d145e87b000109", date: 2026-12-30, verdict: approve, open: "Opus 5.6 verified isolated loading and plugin use on Ruby 4.0.7 and 4.1.0."}
 ---
 
 # Declare the tsort dependency

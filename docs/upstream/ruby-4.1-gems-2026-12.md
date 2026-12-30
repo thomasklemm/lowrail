@@ -6,12 +6,13 @@ control. Rails' own suites on the same Rubies are in the coordinator's write-up;
 [ruby-4.1-switch](ruby-4.1-switch.md). The November rounds ([readiness](ruby-4.1-readiness.md),
 [ecosystem](ruby-4.1-ecosystem.md), [gems-on-master](gems-on-master.md)) are not repeated.
 
-**Two gems break on 4.1 in code users run, and neither needs a fix from us.** The prism gem disagrees with the
+**Two gems broke on 4.1 in code users run.** The prism gem disagrees with the
 4.1.0 regexp parser about the encoding of regexps with non-ASCII bytes in comments; prism main already fixes it,
-unreleased. mobility requires `tsort` without declaring it, which Rails apps never hit because railties declares it.
+unreleased. Mobility requires `tsort` without declaring it. Current Railties supplies it; the standalone
+[MOB1 probe and patch](../../bench/upstream/mob1) cover bundles without it.
 Everything else that fails on 4.1.0 and passes on 4.0.10 is a test that asserts old behaviour (nokogiri, redis-client,
 stackprof, pry, ruby-prof), a development dependency that no longer builds (eventmachine, byebug 11, bluecloth and
-others), an old lockfile, a harness effect, or a known break someone else owns. We built no fix. 4.1.0 also now warns
+others), an old lockfile, a harness effect, or a known break someone else owns. 4.1.0 also now warns
 when anything turns on `GC.auto_compact`, a deliberate change from release day.
 
 We ran 260 of 262 queued gems: the 89 November, native and contributed gems and the 173 most common gems in the census
@@ -27,7 +28,7 @@ gem that ran with `--zjit` or `--yjit` gave the same results as without, except 
 
 | Gem (version) | Apps | What fails on 4.1 | Kind | Fix or owner |
 | --- | ---: | --- | --- | --- |
-| nokogiri 1.19.8 | 21 | 4 `TestVersionInfo` errors | Test only | Fixed on nokogiri main, not released |
+| nokogiri 1.19.8 | 21 | 4 `TestVersionInfo` errors | Test only | Fixed in 1.20.0 (`require "json"` inside the child script) |
 | globalid 1.5.0 | 21 | 35 errors: Active Support 8.0.3 with json 3 | Known | Coordinator's (Rails side) |
 | websocket-driver 0.9.2 | 20 | Test bundle: eventmachine 1.2.7 doesn't build | Dev dependency | eventmachine main fixed; release requested in an open issue |
 | prism 2.3.0 | 19 | `RegexpParityTest#test_encoding_cases` | **Real**, edge case | Fixed on prism main, not released |
@@ -48,14 +49,14 @@ gem that ran with `--zjit` or `--yjit` gave the same results as without, except 
 | ruby-prof 2.0.5 | 2 | `test_allocations` counts 22, expects 20±1 | Test only | None; held |
 | byebug 11.1.3 | 1 (chatwoot) | Doesn't build | Old release | byebug 13 builds |
 | bluecloth 2.2.0 | 1 (codetriage) | Doesn't build | Abandoned | None |
-| mobility 1.3.2 | 0 | 59 `LoadError tsort` | **Real** | None; held as MOB1 |
+| mobility 1.3.2 | 0 | 59 `LoadError tsort` | **Real** | Local patch, held as MOB1 |
 | rubydex 0.4.4 | 0 | 1 error: Mocha ENV stubbing | Known | floehopper |
 
 App lockfiles that can't bundle on 4.1.0 as committed, for the census switch: chatwoot (byebug 11.1.3, stackprof
 0.2.25), lobsters and sure (stackprof 0.2.27), codetriage (bluecloth 2.2.0 at runtime). Fizzy and Writebook lock
 net-protocol 0.2.2 without net-http, so anything in them that hits `Net::ReadLimitExceeded` raises `NameError`.
 
-## The two real breaks are fixed upstream or out of reach
+## Prism main carries the fix; Mobility still needs a dependency
 
 **prism 2.3.0.** ruby/ruby [`de8acb2c99`](https://github.com/ruby/ruby/commit/de8acb2c99) (2026-12-14) makes
 non-ASCII bytes in an extended-mode regexp comment set the regexp's encoding. The prism gem 2.3.0 still reports
@@ -65,10 +66,9 @@ main fixed it on 2026-12-18 in [`7ff20e7095`](https://github.com/ruby/prism/comm
 updates from CRuby"); no prism release contains it yet. Repro: `repro/regexp_comment_encoding.rb`.
 
 **mobility 1.3.2.** `lib/mobility/plugin.rb` requires `tsort`, a bundled gem since 4.1, and the gemspec doesn't
-declare it, so under Bundler every plugin load raises `LoadError`. Rails apps don't hit it, because railties 7.1.6,
-7.2.3.1, 8.0.3 and later and 8.1 declare `tsort`; railties 8.0.2 doesn't. No census app locks mobility, its last
-release is from January 2025, and nobody has reported it. The fix is one `add_dependency "tsort"` line. We held it
-under DECISIONS' relevance rule: no census reach and an inactive maintainer. Its CONTRIBUTING has no AI ban.
+declare it. On December 30 a bundle containing only Mobility master `337f32d` failed to load on 4.1.0.
+Declaring `tsort` in the gemspec fixed it. Railties 7.1.6, 7.2.3.1, 8.0.3 and later and 8.1 declare `tsort`;
+8.0.2 doesn't. No census app locks Mobility. [MOB1](../../bench/upstream/pr-queue/items/MOB1.md) stays local.
 
 ## Tests that assert old behaviour
 
@@ -101,7 +101,8 @@ byebug 13 and stackprof 0.2.28 build. byebug 12 (importmap-rails' lock), hiredis
 group), commonmarker 0.21 (chunky_png's docs site) and bson_ext 1.12.5 (orm_adapter) fail the same way. The gems
 that depend on them install and load on 4.1.0; only their own test bundles fail. eventmachine main has the fix and
 an open issue asks for a release. ratatui_ruby 1.5.2 (sidekiq's `tui` group) carries the usual pre-release cap: its
-binaries stop below 4.1 and its source needs a newer rb-sys. herb's lipgloss and the parsanol chain
+binaries stop below 4.1 and its source needs a newer rb-sys. Trunk has the updated pins (RT1); we did not
+verify a native build. herb's lipgloss and the parsanol chain
 (rubocop-spellcheck in hashie's and slack-ruby-client's development groups) carried the same caps on master; on 4.1.0
 their binaries install.
 

@@ -1601,7 +1601,9 @@ None.
   in Mastodon (24–28% less server time without it, two ZJIT pairs). The gem PR iain/http_accept_language#80 is open
   with an opt-out; ruby/ruby#19658, #19669 and #19617 were closed unmerged; on #19658 the ZJIT team agreed it is a problem and rejected that approach, not a fix.
   [Record](request-time-division.md).
-- **MOB1, mobility declares tsort (2026-12-25): held, no branch built.** mobility 1.3.2 requires `tsort`, a bundled gem on Ruby 4.1, without declaring it: 59 LoadErrors in its suite outside Rails. No census app locks it, Rails apps get tsort from railties, and its last release is from January 2025. [Ruby 4.1 gem round](ruby-4.1-gems-2026-12.md), [queue item](../../bench/upstream/pr-queue/items/MOB1.md).
+- **[MOB1](../../bench/upstream/pr-queue/items/MOB1.md), 2026-12-30: held locally.** Declaring `tsort` replaces
+  59 load errors on Ruby 4.1.0 with 194 examples, no failures and five pending. Opus approved the [patch](../../bench/upstream/mob1).
+  Current Railties supplies `tsort`, no census app locks Mobility and no fork was accessible.
 - Arel visitor dispatch (2026-12-21): parked at pricing. An empty visit models 1.17% and 1.02% of interpreter instructions on two CASA pages, zero objects. Keep the dynamic-symbol workload with ZJIT lead 5. [Record and data](../../bench/upstream/arel_dispatch/README.md).
 - ZJIT lead 5 (2026-12-25): [three guards on real Arel sequences](../../bench/upstream/arel_dispatch/guarded.md) saved instructions in replay. Hash lookup variation obscured miss costs. Both request controls compiled, so we parked the lead before a VM prototype.
 - **PUMA1, Puma request-path allocations (2026-12-20): held locally, not pushed or opened.** `puma/puma` `AGENTS.md` and `.github/APPROVED_CONTRIBUTORS` forbid AI-opened PRs outside approved contributors and `ready`-labeled issues. Both review bugs (`:status`/`:STATUS`/`to_str` bypass and `request_has_close?` `casecmp?` regressions + Unicode `U+017F`) were fixed locally on `94c9e20c8d` (461/461 tests + diff probe green). [Record](puma-request-cpu.md), [queue](../../bench/upstream/pr-queue/items/PUMA1.md).
