@@ -122,7 +122,7 @@ from 2012.
 | [rails/rails#61251](https://github.com/rails/rails/pull/61251) | TRX1 | 2026-12-30 | running | Restore record-specific hidden input ids for Trix |
 | [rails/rails#61252](https://github.com/rails/rails/pull/61252) | RHM1 | 2026-12-30 | running | Don't let changes to `request.host` change the request |
 | [rails/rails#61253](https://github.com/rails/rails/pull/61253) | SLI1 | 2026-12-30 | running | Don't require `in_editor` in Action Text partials with strict locals |
-| [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | running | Accept the job in KarafkaAdapter#stopping? |
+| [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaiting approval | Accept the job in KarafkaAdapter#stopping? |
 | [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
 
 ### Open issues

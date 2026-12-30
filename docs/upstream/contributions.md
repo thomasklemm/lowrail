@@ -1498,7 +1498,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
 
 ### Queue adapters — karafka/karafka and ruby-shoryuken/shoryuken
 
-- [#3768](https://github.com/karafka/karafka/pull/3768) (KFK1), accept the job in `KarafkaAdapter#stopping?`, which Rails 8.2 passes ([item](../../bench/upstream/pr-queue/items/KFK1.md)). **Ready**, opened 2026-12-30, head `7c85e192af`.
+- [#3768](https://github.com/karafka/karafka/pull/3768) (KFK1), accept the job in `KarafkaAdapter#stopping?`, which Rails 8.2 passes ([item](../../bench/upstream/pr-queue/items/KFK1.md)). **Ready**, opened 2026-12-30, head `7c85e192af`. Thomas signed the CLA on 2026-12-30; it also covers later contributions to Karafka. CI waits for a maintainer to start it.
 - [#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) (SRY1), the same in `ShoryukenAdapter#stopping?` ([item](../../bench/upstream/pr-queue/items/SRY1.md)). **Ready**, opened 2026-12-30, head `4d593c6440`.
 
 ### Lint safety — rubocop/rubocop-performance
