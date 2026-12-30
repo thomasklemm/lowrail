@@ -218,9 +218,53 @@ read, not of the older ones.
 | Test | Seen in builds | Cause | Status |
 |---|---|---|---|
 | `RedisCacheStoreWithDistributedRedisTest` | 140765, 140784, 140791, 140794 | connect timeout too short | rails/rails#61105 merged 2026-12-28 |
-| `ParallelizationTest` work stealing, dead worker | 140939 | worker race | open: rails/rails#61104 |
-| `ReaperTest#test_discard_pool_kills_reaper_thread_when_no_pools_remain` | 140864 | fork while the reaper iterates over the pools | open: rails/rails#61140 |
-| `WorkerRactorTest`, two deadline tests | 140965 | one-second deadline starts before the Ractor | open: rails/rails#61166 (RDL1) |
+| `ParallelizationTest` work stealing, dead worker | 140939 | worker race | rails/rails#61104 merged 2026-12-30 |
+| `ReaperTest#test_discard_pool_kills_reaper_thread_when_no_pools_remain` | 140864 | fork while the reaper iterates over the pools | rails/rails#61140 merged 2026-12-30 |
+| `WorkerRactorTest`, two deadline tests | 140965 | one-second deadline starts before the Ractor | rails/rails#61166 (RDL1) merged 2026-12-30 |
 | `WorkerRactorTest#test_returns_the_connection_of_a_terminated_thread…` | 140784 | not established | not investigated |
 | `ConnectionPoolFiberTest#test_disconnect_and_clear_reloadable_connections…` | 140757 | not established | not investigated |
 | `FileSystemResolverRactorTest`, `NamingUsingRelativeModelNameTest` | 140740 | not established | not investigated |
+
+## Survey of 2026-12-30: builds 136650–141045
+
+All 4,396 builds since the first survey (Nov 15 to Dec 30): 3,569 passed, 548 failed, 279 canceled; 437 of the failed ones
+outside the stable branches. The logs of every job that failed with exit code 1 were read, by the same rule as above:
+a failure counts as a flake when fewer than half of the sibling jobs of its build fail the same test. Scripts:
+`flk2/` in the coordinator's orb backup.
+
+### Still open on main, by red builds
+
+| Test | Red builds | Last seen | Cause | Status |
+|---|---:|---|---|---|
+| `SystemTestCaseTest`, `Capybara.app_host` | 5 | 140208, Dec 23 | downloads Chrome through Selenium Manager; Google answers 429 | fix ready: STC1 |
+| `EventedFileUpdateCheckerTest#test_notifies_forked_processes` | 3 (and one on 8-1-stable), all Ruby 3.3 | 139069, Dec 15 | not established; the forked listener never sees the touch | open |
+| `ContinuousIntegrationTest#test_parallel_group_timing` | 2 | 140350, Dec 24 | allows 0.35 s for 0.2 s of sleep; CI took 0.351 and 0.353 s | fix ready: CIG1 |
+| `QueryIntentTest`, backoff past the retry deadline | 2 | 140973, Dec 30 | the first attempt takes longer than the 0.1 s deadline | fix ready: QRD1 |
+| `AdapterThreadSafetyTest#test_#active?_is_synchronized` | 1 on main after rails/rails#61116 | 140978, Dec 30 | not established, see below | open |
+| `ActiveRecordTest`, `.disconnect_all!` | 1 on main's code (postgresql), 3 on backports | 140521, Dec 25 | the backports: rails/rails#60527 explains it; postgresql not established | open |
+| `TimeTravelTest#test_time_helper_freeze_time` | 1 | 139164, Dec 16 | reads the clock on both sides of a second | too rare |
+
+`AdapterThreadSafetyTest`: `verify!` reads `active?` before it takes the connection's lock. If another thread
+reconnects, opens a transaction and queries in between, `verify!` raises "Cannot reconnect inside a transaction that
+already sent queries" on a healthy connection. Forcing that order reproduces the CI message, and taking the lock first
+removes it. **That does not explain the CI failure:** the test opens no transaction, and the fixtures' transaction is gone
+after the first `disconnect!`. 1,800 runs on trilogy with MariaDB and 900 on SQLite did not fail. The change is kept as a
+patch (`flk2/A-verify-under-lock.patch`), not as a queue item.
+
+STC1 covers seven more Railties tests that start Chrome without opening a page (four in `test_runner_test.rb`, three in
+`active_job_adapter_test.rb`). They fail the same way when the download is blocked, but were not seen failing on
+Buildkite.
+
+### Frequent in this window, fixed by now
+
+| Test | Red builds | Window | Fixed by |
+|---|---:|---|---|
+| `AdapterConnectionTest`, pinned connection lost inside a dirty transaction (sqlite3:ractor) | 21 | Dec 11–24 | not seen since; the Ractor proxy was reworked on Dec 26–28 |
+| `SchemaDumperTest#test_schema_dumps_index_type` (MariaDB) | 19 | Dec 8–25 | not a flake: fails on pull requests with an older base |
+| `ChangeGeneratorTest`, `DevcontainerGeneratorTest` | 12 | Nov 24–Dec 25 | not a flake: a json deprecation warning, older bases |
+| `TestUnconnectedAdapter` | 7 | to Dec 15 | not seen since; rails/rails#59174 is still open |
+| `ParallelizationTest`, work stealing | 6 | to Dec 28 | rails/rails#61104 |
+| `ServerTest`, restart with a custom pid file | 5 | to Nov 27 | rails/rails#60003 |
+
+Outside Rails: 7-2-stable's Action Cable jobs time out in every nightly build since at least Nov 23 (8-0-stable's did
+until Dec 6). The bug report template test also failed once on a refused Chrome download (138992).
