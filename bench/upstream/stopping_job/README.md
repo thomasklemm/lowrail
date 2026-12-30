@@ -2,11 +2,10 @@
 
 Rails main passes the job to the queue adapter's `stopping?` at each continuation checkpoint. The adapters of
 Shoryuken and Karafka take no argument there, so every checkpoint raises `ArgumentError`. The fix accepts an optional
-job and ignores it. Both items are held for Thomas.
+job and ignores it. Both are open upstream.
 
-Shoryuken's commit is [shoryuken.patch](shoryuken.patch), because Thomas has no fork of it. Karafka's is on his fork,
-branch `accept-job-in-stopping`. The fork's older branch `active-job-stopping-job` has the same code with a changelog
-line and commit message that the reviews corrected.
+Both commits are on Thomas's forks, branch `accept-job-in-stopping`. Shoryuken's is also kept as
+[shoryuken.patch](shoryuken.patch).
 
 ## What happens on Rails main without the fix
 

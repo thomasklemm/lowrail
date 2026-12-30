@@ -27,7 +27,7 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**310 PRs in 48 repositories: 182 merged, 64 closed unmerged, 64 open (no drafts).** rails/rails: 114 merged, 30 closed,
+**312 PRs in 50 repositories: 182 merged, 64 closed unmerged, 66 open (no drafts).** rails/rails: 114 merged, 30 closed,
 15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:31 UTC, issues at 10:51 UTC, with the search and exclusions of
 [Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 115, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
@@ -1492,6 +1492,11 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
 
 - [#175](https://github.com/tzinfo/tzinfo/pull/175) (TZ1), `TimezoneTransition#==` returns early for the same object. Opened as a draft 2026-11-05 22:17 UTC, head `2b2f4b458d`; **marked ready 2026-11-05 22:23 UTC**. With #171 still unanswered, tzinfo is at the 2-unanswered cap. **2026-11-18 rules review** ([record](rules-review-2026-11-18-ecosystem.md)): body without SHA, test and differential lines (unposted).
 
+
+### Queue adapters — karafka/karafka and ruby-shoryuken/shoryuken
+
+- [#3768](https://github.com/karafka/karafka/pull/3768) (KFK1), accept the job in `KarafkaAdapter#stopping?`, which Rails 8.2 passes ([item](../../bench/upstream/pr-queue/items/KFK1.md)). **Ready**, opened 2026-12-30, head `7c85e192af`.
+- [#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) (SRY1), the same in `ShoryukenAdapter#stopping?` ([item](../../bench/upstream/pr-queue/items/SRY1.md)). **Ready**, opened 2026-12-30, head `4d593c6440`.
 
 ### Lint safety — rubocop/rubocop-performance
 

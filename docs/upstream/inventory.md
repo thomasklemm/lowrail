@@ -1,12 +1,12 @@
 # Upstream inventory · 2026-12-30
 
-**64 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
+**66 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
 The counts and the six newest Rails PRs were read again at 15:59 UTC.
 
-Since October 19: **310 PRs, 182 merged, 64 closed unmerged, 64 open** ([ledger](contributions.md#counts-2026-12-30)).
+Since October 19: **312 PRs, 182 merged, 64 closed unmerged, 66 open** ([ledger](contributions.md#counts-2026-12-30)).
 rails/rails has 114 merged, 30 closed and 15 open. GitHub's own count of merged Rails PRs is 115, because it includes one
 from 2012.
 
@@ -122,6 +122,8 @@ from 2012.
 | [rails/rails#61244](https://github.com/rails/rails/pull/61244) | CMN1 | 2026-12-30 | running | Keep cache hits for objects that share a cache key |
 | [rails/rails#61245](https://github.com/rails/rails/pull/61245) | AJC1 | 2026-12-30 | running | Send `as: :json` test requests without params as JSON again |
 | [rails/rails#61246](https://github.com/rails/rails/pull/61246) | RLL1 | 2026-12-30 | running | Fix the locals of a renderable object rendered in a controller |
+| [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | running | Accept the job in KarafkaAdapter#stopping? |
+| [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
 
 ### Open issues
 

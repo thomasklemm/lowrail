@@ -19,15 +19,16 @@ rank:
 risky: false
 contributing: "CONTRIBUTING: PR with tests; the description explains the change and gives steps to execute it. No PR template or AI policy. By habit a CHANGELOG line under the unreleased version. Changes to Pro files transfer copyright; this touches none"
 ci: {head: "7c85e192af339562ae06e9ab9ec2b5fef23f3df0", ran: ["bin/tests, Ruby 4.1.0, on 45150e14fc, which differs only in CHANGELOG.md: regular, fork and pro, 0 failures", "rubocop and yard-lint lib/ on 45150e14fc: clean", "bin/integrations integrations/rails/, Ruby 4.1.0: 57 of 57 pass", "bin/integrations strategies/aj, Ruby 4.1.0: all OSS specs pass"], skipped: ["all Pro integration specs: they need a paid license token; one of them calls the adapter's stopping? without a job", "the other OSS integration specs: not run, none calls the adapter's stopping?", "Ruby 3.3, 3.4 and 4.0", "JRuby", "lostconf, license checksum and multi-broker jobs"]}
-state: held
-pr:
-note: "2026-12-30: held for Thomas to decide on opening. No Pro file defines or overrides the adapter's stopping?; Pro uses this adapter, so it gets the fix too."
+state: ready
+pr: 3768
+note: "2026-12-30: opened with Thomas's OK. No Pro file defines or overrides the adapter's stopping?; Pro uses this adapter, so it gets the fix too."
 ownership: {date: 2026-12-30, checked: ["open PRs naming stopping? that change CHANGELOG.md, lib/active_job/queue_adapters/karafka_adapter.rb","rails/rails#57472 and what references it"], hits: ["names stopping?, changes its file (1 open PRs name it): karafka/karafka#3153 (PR, open, mensfeld): Ractor-based deserialization engine (#2938/#3152)","tracker: rails/rails#57472 (merged): Active Job: pass job to `stopping?` for fine-grained control over interruption","references rails/rails#57472: bensheldon/good_job#1775 (issue, open, mildred): feature: ability to cancel a running job","references rails/rails#57472: bensheldon/good_job#1913 (PR, open, bdewater-thatch): Make Active Job continuation jobs resilient against non-graceful shutdowns","references rails/rails#57472: rails/solid_queue#806 (issue, open, epugh): No supported way to cancel a job that is already executing!"]}
 passes:
   - {reviewer: astra, orb: TU-035NmtvUcBCtFSfITD4z6S, head: "45150e14fc21c0a8e89de672f1b83f6db28fbf98", date: 2026-12-30, verdict: changes, open: "text only: Karafka without Pro cannot send a resume with the default wait"}
   - {reviewer: opus, orb: TU-035NmtxNCNmWk2bIA6EDPo, head: "45150e14fc21c0a8e89de672f1b83f6db28fbf98", date: 2026-12-30, verdict: changes, open: "the same, measured on Kafka"}
   - {reviewer: opus, orb: TU-035NmtxNCNmWk2bIA6EDPo, head: "7c85e192af339562ae06e9ab9ec2b5fef23f3df0", date: 2026-12-30, verdict: approve, open: "no must-fix; saw the body before the last wording fix"}
   - {reviewer: astra, orb: TU-035NmtvUcBCtFSfITD4z6S, head: "7c85e192af339562ae06e9ab9ec2b5fef23f3df0", date: 2026-12-30, verdict: approve, open: "commit approved; body approved with its replacement of the second paragraph, adopted verbatim"}
+  - {reviewer: thomas, head: "7c85e192af339562ae06e9ab9ec2b5fef23f3df0", date: 2026-12-30, verdict: approve, open: "saw what breaks, the diff link and what was not run; asked to open it"}
 ---
 
 # Accept the job in KarafkaAdapter#stopping?
