@@ -20,8 +20,8 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "890904938a4eaa99bcdab1e93830251ea0f4713a", ran: ["test/template/tag_helper_test.rb, Ruby 4.1.0: 119 runs, 0 failures; six library mutations each fail it", "bundle exec rake test in actionview on 08cd27cb2a, same library code: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
-state: held
-pr:
+state: ready
+pr: 61238
 note: "2026-12-30, evening: Thomas wants wrong behaviour fixed even without a known public app, if private apps can plausibly hit it. Recommended to open; test and texts reworked after both reviews. Waits for his OK. 2026-12-30: held for Thomas to decide on opening. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Earlier head b3cbf8012a turned an unsafe SafeBuffer into raw HTML."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #56293","open PRs naming tag_string that change actionview/lib/action_view/helpers/tag_helper.rb"], hits: ["names tag_string, changes its file (1 open PRs name it): rails/rails#54042 (PR, open, naofumi): Tag helper buffer for nested elements with multiple children"]}
 passes:
@@ -33,6 +33,7 @@ passes:
   - {reviewer: opus, orb: TU-035NlcTk0vTxSKKVLbryZI, head: "08cd27cb2afc2d9367b7413cbdf75464f53634a6", date: 2026-12-30, verdict: approve, open: "wording, adopted"}
   - {reviewer: astra, orb: TU-035NlZW4yRTCSChKN9Fm9k, head: "890904938a4eaa99bcdab1e93830251ea0f4713a", date: 2026-12-30, verdict: approve, open: "optional: another title; plain before String"}
   - {reviewer: opus, orb: TU-035NlcTk0vTxSKKVLbryZI, head: "890904938a4eaa99bcdab1e93830251ea0f4713a", date: 2026-12-30, verdict: approve, open: "no blockers"}
+  - {reviewer: thomas, head: "890904938a4eaa99bcdab1e93830251ea0f4713a", date: 2026-12-30, verdict: approve, open: "saw what breaks, who can hit it, the commit link and the recommendation; asked to open it"}
 ---
 
 # Don't escape a tag builder's block twice when it also has content

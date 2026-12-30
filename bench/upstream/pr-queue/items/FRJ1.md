@@ -20,8 +20,8 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "8ebc9a8b5771ce0ebe44a84684936bea4daa0354", ran: ["bundle exec rake test in activemodel, Ruby 4.1.0: 1337 runs, 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the Active Record suite", "the other Ruby versions of the CI matrix"]}
-state: held
-pr:
+state: ready
+pr: 61239
 note: "2026-12-30, evening: Thomas wants wrong behaviour fixed even without a known public app, if private apps can plausibly hit it. Recommended to open: a writer that converts values is silently skipped, reproduced with cents stored as the String 12 on main and the Integer 12 on 8.1 and with the fix. Waits for his OK. 2026-12-30, checked by the coordinator: recommended to stay held. The new test fails without the fix, but the one app found, Open OnDemand, is on Rails 7.2 and raises only when a stored session has a key its class does not know. Open it if an app reports the error. 2026-12-30: held for Thomas to decide on opening. The reviewers disagree: Opus approves, Astra asks for changes for three unusual models that raise with the fix and work on main (see the evidence); no known code does this. No Neon review, because the Gemini allowance is used up. PR 51282 edits the same method."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #51781","open PRs naming from_json that change activemodel/lib/active_model/serializers/json.rb"], hits: ["names from_json, changes its file (1 open PRs name it): rails/rails#51282 (PR, open, seanpdoyle): Transform attributes during `ActiveModel::Serialization::JSON#from_json`"]}
 passes:
@@ -29,6 +29,7 @@ passes:
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "ba5328085e", date: 2026-12-30, verdict: changes, open: "raised for a model with a method attribute"}
   - {reviewer: astra, orb: TU-035Nl8KteH2WL0X22mEyex, head: "8ebc9a8b5771ce0ebe44a84684936bea4daa0354", date: 2026-12-30, verdict: changes, open: "raises for a dynamic assign_attributes that public_method can't find, for an attribute named public_method, and for a model that undefines attributes=; not changed, see the note"}
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "8ebc9a8b5771ce0ebe44a84684936bea4daa0354", date: 2026-12-30, verdict: approve, open: "no blockers; knows the public_method attribute case and wouldn't guard against it"}
+  - {reviewer: thomas, head: "8ebc9a8b5771ce0ebe44a84684936bea4daa0354", date: 2026-12-30, verdict: approve, open: "saw what breaks, who can hit it, the commit link and the recommendation, and that astra still objects over three unusual models; asked to open it"}
 ---
 
 # Call an overridden `attributes=` in `from_json`

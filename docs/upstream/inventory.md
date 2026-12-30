@@ -1,13 +1,13 @@
 # Upstream inventory · 2026-12-30
 
-**55 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
+**59 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
 The counts and the six newest Rails PRs were read again at 15:59 UTC.
 
-Since October 19: **301 PRs, 182 merged, 64 closed unmerged, 55 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 114 merged, 30 closed and 6 open. GitHub's own count of merged Rails PRs is 115, because it includes one
+Since October 19: **305 PRs, 182 merged, 64 closed unmerged, 59 open** ([ledger](contributions.md#counts-2026-12-30)).
+rails/rails has 114 merged, 30 closed and 10 open. GitHub's own count of merged Rails PRs is 115, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -113,6 +113,10 @@ from 2012.
 | [rails/rails#61226](https://github.com/rails/rails/pull/61226) | TSD1 | 2026-12-30 | passed | Keep join-table `IN` conditions when deleting through `has_many :through` |
 | [rails/rails#61228](https://github.com/rails/rails/pull/61228) | GRO1 | 2026-12-30 | passed | Fix updating a record with a readonly generated column |
 | [rails/rails#61229](https://github.com/rails/rails/pull/61229) | TGC1 | 2026-12-30 | passed | Don't reload generated columns on `touch` |
+| [rails/rails#61237](https://github.com/rails/rails/pull/61237) | RLC1 | 2026-12-30 | running | Restore `Rails.application.reloaders.push` |
+| [rails/rails#61238](https://github.com/rails/rails/pull/61238) | TCB1 | 2026-12-30 | running | Don't escape a tag builder's block twice when it also has content |
+| [rails/rails#61239](https://github.com/rails/rails/pull/61239) | FRJ1 | 2026-12-30 | running | Call an overridden `attributes=` in `from_json` |
+| [rails/rails#61240](https://github.com/rails/rails/pull/61240) | CIR1 | 2026-12-30 | running | Leave the `inbound_emails` route name to the app |
 
 ### Open issues
 

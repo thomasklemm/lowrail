@@ -20,8 +20,8 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "e7630902abfa97f649cfc72e7614110790e91b9f", ran: ["test/application/reloaders_collection_test.rb and multiple_applications_test.rb, Ruby 4.1.0: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the full Railties suite", "the other Ruby versions of the CI matrix"]}
-state: held
-pr:
+state: ready
+pr: 61237
 note: "2026-12-30, checked by the coordinator: the new test fails without the fix; maintained apps have flipflop in their lockfiles, among them alphagov/whitehall (Rails 8.1.4.1, flipflop 2.8.0) and samvera/hyku. Recommended to open. 2026-12-30: held for Thomas to decide on opening. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Earlier head 9ac240df6e made the collection an Array subclass, which let callers skip deactivate."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #57285","open PRs naming push that change railties/lib/rails/application/reloaders_collection.rb"], hits: []}
 passes:
@@ -29,6 +29,7 @@ passes:
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "9ac240df6e", date: 2026-12-30, verdict: approve, open: "preferred push only"}
   - {reviewer: astra, orb: TU-035Nl8KteH2WL0X22mEyex, head: "e7630902abfa97f649cfc72e7614110790e91b9f", date: 2026-12-30, verdict: approve, open: "no blockers; a frozen collection accepts push, as it accepts <<"}
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "e7630902abfa97f649cfc72e7614110790e91b9f", date: 2026-12-30, verdict: approve, open: "no blockers; flipflop boots; unshift stays missing, its only known callers are rails-dev-boost and copies"}
+  - {reviewer: thomas, head: "e7630902abfa97f649cfc72e7614110790e91b9f", date: 2026-12-30, verdict: approve, open: "saw what breaks, who can hit it, the commit link and the recommendation; asked to open it"}
 ---
 
 # Restore `Rails.application.reloaders.push`

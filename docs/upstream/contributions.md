@@ -27,8 +27,8 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**301 PRs in 48 repositories: 182 merged, 64 closed unmerged, 55 open (no drafts).** rails/rails: 114 merged, 30 closed,
-6 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 15:59 UTC, issues at 10:51 UTC, with the search and exclusions of
+**305 PRs in 48 repositories: 182 merged, 64 closed unmerged, 59 open (no drafts).** rails/rails: 114 merged, 30 closed,
+10 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:07 UTC, issues at 10:51 UTC, with the search and exclusions of
 [Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 115, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
@@ -1471,6 +1471,10 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61226](https://github.com/rails/rails/pull/61226) (TSD1), keep join-table `IN` conditions when deleting through `has_many :through` ([item](../../bench/upstream/pr-queue/items/TSD1.md)). **Ready**, opened 2026-12-30, head `35b06f1169`. Thomas accepted Astra's open finding as a known limit.
   - [#61228](https://github.com/rails/rails/pull/61228) (GRO1), fix updating a record with a readonly generated column ([item](../../bench/upstream/pr-queue/items/GRO1.md)). **Ready**, opened 2026-12-30, head `cb57b0504f`.
   - [#61229](https://github.com/rails/rails/pull/61229) (TGC1), don't reload generated columns on `touch` ([item](../../bench/upstream/pr-queue/items/TGC1.md)). **Ready**, opened 2026-12-30, head `d0e8ec596c`.
+  - [#61237](https://github.com/rails/rails/pull/61237) (RLC1), restore `reloaders.push`, which flipflop calls on boot ([item](../../bench/upstream/pr-queue/items/RLC1.md)). **Ready**, opened 2026-12-30, head `e7630902ab`.
+  - [#61238](https://github.com/rails/rails/pull/61238) (TCB1), escape a tag builder's content and block separately ([item](../../bench/upstream/pr-queue/items/TCB1.md)). **Ready**, opened 2026-12-30, head `890904938a`.
+  - [#61239](https://github.com/rails/rails/pull/61239) (FRJ1), call an overridden `attributes=` in `from_json` ([item](../../bench/upstream/pr-queue/items/FRJ1.md)). **Ready**, opened 2026-12-30, head `8ebc9a8b57`.
+  - [#61240](https://github.com/rails/rails/pull/61240) (CIR1), leave the `inbound_emails` route name to the app ([item](../../bench/upstream/pr-queue/items/CIR1.md)). **Ready**, opened 2026-12-30, head `f21fb1a434`.
 
 ### Importmap — rails/importmap-rails
 
