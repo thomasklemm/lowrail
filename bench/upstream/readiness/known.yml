@@ -11,7 +11,7 @@ findings:
   - id: OP9
     suite: openproject.*
     signature: 'cannot load such file -- db/schema\.rb'
-    status: prepared
+    status: open-pr
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29-four 71e53a6a1e
     note: "define_attribute_method before the table exists (d74214f745); fork branch define-attribute-method-before-schema-4"
