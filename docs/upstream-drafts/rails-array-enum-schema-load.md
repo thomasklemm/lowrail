@@ -1,7 +1,8 @@
 # Array enums load the schema in the class body with the 8.2 defaults
 
-Draft of a rails/rails issue, 2026-12-30. The script was run as written on 2026-12-30: it fails with the 8.2 defaults and boots with 8.1, a Hash enum or a lambda. Not posted; waits for Thomas's approval of this text. Caused by
-rails/rails#54605 (`f4615f2532`), found by the regression hunt of 2026-12-30.
+Posted as rails/rails#61208 on 2026-12-30 with Thomas's approval. The script was run as written before posting: it
+fails with the 8.2 defaults and boots with 8.1, a Hash enum or a lambda. Caused by rails/rails#54605 (`f4615f2532`),
+found by the regression hunt of 2026-12-30.
 
 ## Title
 

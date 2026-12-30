@@ -108,14 +108,15 @@ from 2012.
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
 | [rails/rails#61200](https://github.com/rails/rails/pull/61200) | TWG1 | 2026-12-30 | passed | Shift a `DateTime` in a DST gap by seconds, not days |
-| [rails/rails#61202](https://github.com/rails/rails/pull/61202) | STC1 | 2026-12-30 | running | Don't download Chrome in Railties tests |
-| [rails/rails#61203](https://github.com/rails/rails/pull/61203) | QRD1 | 2026-12-30 | running | Fix flaky retry deadline test in `QueryIntentTest` |
-| [rails/rails#61204](https://github.com/rails/rails/pull/61204) | CIG1 | 2026-12-30 | running | Fix flaky parallel group tests in `ContinuousIntegrationTest` |
+| [rails/rails#61202](https://github.com/rails/rails/pull/61202) | STC1 | 2026-12-30 | passed | Don't download Chrome in Railties tests |
+| [rails/rails#61203](https://github.com/rails/rails/pull/61203) | QRD1 | 2026-12-30 | passed | Fix flaky retry deadline test in `QueryIntentTest` |
+| [rails/rails#61204](https://github.com/rails/rails/pull/61204) | CIG1 | 2026-12-30 | passed | Fix flaky parallel group tests in `ContinuousIntegrationTest` |
 
 ### Open issues
 
 | Issue | Opened | State |
 | --- | --- | --- |
+| [rails/rails#61208](https://github.com/rails/rails/issues/61208) | 2026-12-30 | No response |
 | [rails/rails#61155](https://github.com/rails/rails/issues/61155) | 2026-12-29 | A contributor is working on the fix |
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | No response |
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | No response |
