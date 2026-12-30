@@ -1,19 +1,20 @@
-# Encryption, conditional GET and logging: one fix, found in updates (2026-12-30)
+# Encryption, conditional GET and logging: no fix to propose (2026-12-30)
 
 We priced three areas of Rails main that the censuses never covered. **None of the three holds a fix of its own.**
 Following the encryption costs led to one in the update path: Rails scans a record for changes twice per update to
-set `updated_at`. Dropping the second scan ([UT1](../../bench/upstream/pr-queue/items/UT1.md), held) saves 4–6% of the
+set `updated_at`. Dropping the second scan ([UT1](../../bench/upstream/pr-queue/items/UT1.md)) saves 4–6% of the
 instructions of Sure's bank import under both JITs, 1.6–1.9% of Campfire's message edit and 1.3–2.3% of Fizzy's
 comment edit. In CPU time only the import's saving is resolved: 2–4% under the JITs when the stored snapshot is large.
 
-UT1 is a local branch. Nothing was posted, opened or pushed upstream. The numbers are instructions of the request
+**UT1 was rejected in review.** With a caller-supplied `updated_at` and a callback that switches the time zone, it stores another
+time than main ([probe](../../bench/upstream/ut1/first_scan.rb)). It is a local branch. Nothing was posted, opened or pushed upstream. The numbers are instructions of the request
 thread unless they say CPU time.
 
 ## Ranking
 
 | | Lead | Share of a whole request | Reach | Outcome |
 | --- | --- | --- | --- | --- |
-| 1 | Second scan for changes in update timestamps | 0.3–6.0% of an updating request or job | Clear of the A/A in Sure, Campfire, Fizzy and Docuseal | Built: [UT1](../../bench/upstream/pr-queue/items/UT1.md), held |
+| 1 | Second scan for changes in update timestamps | 0.3–6.0% of an updating request or job | Clear of the A/A in Sure, Campfire, Fizzy and Docuseal | Built and rejected: [UT1](../../bench/upstream/pr-queue/items/UT1.md) |
 | 2 | SHA-256 in `Rack::ETag` through Ruby's digest instead of OpenSSL's | 2.6 ms against 0.4 ms for a 700 KB page, timed with other jobs running | Every app with `Rack::ETag` | Covered by rack/rack#2522, open, not ours |
 | 3 | `fresh_when(relation)` asks for `MAX(updated_at)` twice | 4.9% of the 304, about 1.6% of the 200 | One Fizzy action | Not built: one app |
 | 4 | SQL events built in event debug mode that no subscriber reads | 6.0% of Fizzy's card JSON, 3.9% of its board | Fizzy only, which turns debug mode on | Covered by rails/rails#58957, open |

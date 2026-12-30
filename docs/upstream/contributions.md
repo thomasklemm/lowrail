@@ -27,9 +27,9 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**301 PRs in 48 repositories: 180 merged, 64 closed unmerged, 57 open (no drafts).** rails/rails: 112 merged, 30 closed,
-8 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 15:59 UTC, issues at 10:51 UTC, with the search and exclusions of
-[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 113, because it includes #7260
+**301 PRs in 48 repositories: 181 merged, 64 closed unmerged, 56 open (no drafts).** rails/rails: 113 merged, 30 closed,
+7 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 15:59 UTC, issues at 10:51 UTC, with the search and exclusions of
+[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 114, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
 
@@ -426,6 +426,7 @@ means GitHub's `merged_at`; ankane/blind_index#62 counts as closed although its 
 All entries in this section are **merged; rechecked on 2026-11-02**.
 The merge links use GitHub's `mergeCommit`, not the contributor's pre-merge commit.
 
+- [rails/rails#61221](https://github.com/rails/rails/pull/61221) (OP9), define attribute methods before the table exists again. **Merged by kamipo 2026-12-30 15:54 UTC** as [`4aa128ab1c`](https://github.com/rails/rails/commit/4aa128ab1c).
 - [rails/rails#61200](https://github.com/rails/rails/pull/61200) (TWG1), shift a `DateTime` in a daylight saving gap by seconds, not days. **Merged by kamipo 2026-12-30 11:26 UTC** as [`acf5ef6405`](https://github.com/rails/rails/commit/acf5ef6405).
 - [rails/rails#61202](https://github.com/rails/rails/pull/61202) (STC1), don't download Chrome in Railties tests. **Merged by kamipo 2026-12-30 12:05 UTC** as [`394124332f`](https://github.com/rails/rails/commit/394124332f).
 - [rails/rails#61204](https://github.com/rails/rails/pull/61204) (CIG1), fix flaky parallel group tests in `ContinuousIntegrationTest`. **Merged by kamipo 2026-12-30 11:55 UTC** as [`ec63f1fdc1`](https://github.com/rails/rails/commit/ec63f1fdc1).
@@ -1465,7 +1466,6 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#59565](https://github.com/rails/rails/pull/59565), PostgreSQL adds a cast hint when a bind parameter follows a type name or `IS` (`DATE $1`), anchored on the reported error position — the error #58427 extended to `find_by_sql`/`count_by_sql`; byroot invited such a hint in #55439. Error-message only, no allocation claim. From the Rails main watch (bet R1). Two Sol rounds (whole-SQL regexp matched literals/comments; `$` identifier boundary); opened 2026-11-03. Converted back to draft by Thomas 2026-11-14 15:03 UTC. **2026-11-18 (Thomas):** stays open and ready; the slot triage had listed it as an optional withdrawal. **2026-12-19 (Thomas approved update and push):** rebased onto main `e2123ef5d6` (head `81c6e52844`), fixed `::type` false positive, added JSON/UUID/TIMETZ/TIME WITH[OUT] TIME ZONE, switched to `PG_DIAG_MESSAGE_PRIMARY`, cleaned comments/tests. **2026-12-20:** all 4 CI checks passed on `81c6e52844` (`labeler`, `rails-new-docker`, `buildkite/docs-preview`, `buildkite/rails`).
     - 2026-11-14: converted to draft on Thomas's request so K1 (#59800) could take its slot under GitHub's 15 non-draft limit. It goes back to ready when a slot frees, before K6.
   - [#60795](https://github.com/rails/rails/pull/60795) (TX1), skip sorting single-record transactions in `Transaction#before_commit_records` (no `DeadlockPreventionOrder.to_proc` Method and Proc per commit) ([item](../../bench/upstream/pr-queue/items/TX1.md)). **Ready**, opened 2026-12-21 05:21 UTC, head `cd3e31ce92`; CI success, no comments yet.
-  - [#61221](https://github.com/rails/rails/pull/61221) (OP9), define attribute methods before the table exists again ([item](../../bench/upstream/pr-queue/items/OP9.md)). **Ready**, opened 2026-12-30 14:35 UTC, head `7098b890b4`; CI success.
   - [#61222](https://github.com/rails/rails/pull/61222) (HCC1), skip a zero counter update on a new owner with an empty counter ([item](../../bench/upstream/pr-queue/items/HCC1.md)). **Ready**, opened 2026-12-30 14:35 UTC, head `774bc87b3b`; CI success.
   - [#61225](https://github.com/rails/rails/pull/61225) (CSR1), verify CSRF tokens outside controllers again ([item](../../bench/upstream/pr-queue/items/CSR1.md)). **Ready**, opened 2026-12-30, head `ac0f714995`.
   - [#61226](https://github.com/rails/rails/pull/61226) (TSD1), keep join-table `IN` conditions when deleting through `has_many :through` ([item](../../bench/upstream/pr-queue/items/TSD1.md)). **Ready**, opened 2026-12-30, head `35b06f1169`. Thomas accepted Astra's open finding as a known limit.
@@ -1665,7 +1665,7 @@ None.
   adapter site materializes query results. Keep the expanded workloads from census 16 onward.
 
 - **[Encryption, conditional GET and logging](uncovered-areas-2026-12-30.md), 2026-12-30.** One item built:
-  [UT1](../../bench/upstream/pr-queue/items/UT1.md), held and local, skips the second scan for changes when an update sets
+  [UT1](../../bench/upstream/pr-queue/items/UT1.md), rejected in review because it can store another time than main, skips the second scan for changes when an update sets
   its timestamps (Sure's bank import −4 to −6% instructions under the JITs, Campfire's and Fizzy's edits −1 to −2%). Not
   built: `fresh_when(relation)` asking for `MAX(updated_at)` twice (one Fizzy action), a cipher built per `iv_length` read
   (0.6 µs), encryption's own cost (spread over many lines) and log lines (known fixes have open PRs).

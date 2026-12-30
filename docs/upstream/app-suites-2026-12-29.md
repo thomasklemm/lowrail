@@ -2,8 +2,8 @@
 
 The apps' suites found seven new Rails regressions, and reviews of our fixes found four more cases that no app hits. HMT1,
 SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change
-fixed it himself in rails/rails 61168, merged on 2026-12-30. OP9's and CSR1's fixes are open as
-rails/rails 61221 and 61225. HMT3 and RDO1 are recorded without a fix of ours.
+fixed it himself in rails/rails 61168, merged on 2026-12-30. OP9's fix is merged as
+rails/rails 61221; CSR1's is open as 61225. HMT3 and RDO1 are recorded without a fix of ours.
 DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a
 deliberate change, a gem, or an app's use of private API.
 
