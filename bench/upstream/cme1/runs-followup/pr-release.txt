@@ -1,0 +1,24 @@
+       eql_call.rb                       3 [1, 1] 
+       eql_lookup_true.rb                3 42 
+       eql_req.rb                        3 42 
+       eql_prepend.rb                    3 [1, 1] 
+       hook_direct_attr.rb               3 nil 
+       refine_warn.rb                    3 CRASH@vm_call_iseq_setup_normal 
+       refine_to_hash.rb                 3 CRASH@vm_call_iseq_setup_normal 
+       refine_more.rb                    3 CRASH@ 
+--yjit eql_call.rb                       3 [1, 1] 
+--yjit eql_lookup_true.rb                3 42 
+--yjit eql_req.rb                        3 42 
+--yjit eql_prepend.rb                    3 [1, 1] 
+--yjit hook_direct_attr.rb               3 nil 
+--yjit refine_warn.rb                    3 {second: [:orig, 2]} 
+--yjit refine_to_hash.rb                 3 CRASH@vm_call_iseq_setup_normal 
+--yjit refine_more.rb                    3 CRASH@ 
+--zjit eql_call.rb                       3 [1, 1] 
+--zjit eql_lookup_true.rb                3 42 
+--zjit eql_req.rb                        3 42 
+--zjit eql_prepend.rb                    3 [1, 1] 
+--zjit hook_direct_attr.rb               3 nil 
+--zjit refine_warn.rb                    3 CRASH@vm_call_iseq_setup_normal 
+--zjit refine_to_hash.rb                 3 CRASH@vm_call_iseq_setup_normal 
+--zjit refine_more.rb                    3 CRASH@ 

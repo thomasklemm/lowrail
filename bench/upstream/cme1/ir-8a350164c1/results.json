@@ -1,0 +1,5036 @@
+{
+  "script": "/home/user/workspace/repo/bench/upstream/cme1/cme1_super_calls.rb",
+  "at": "2026-12-30T00:00:29Z",
+  "n": 2000,
+  "warmup": 3000,
+  "preload": null,
+  "heap": {
+    "RUBY_GC_HEAP_0_INIT_SLOTS": "1000000",
+    "RUBY_GC_HEAP_1_INIT_SLOTS": "250000",
+    "RUBY_GC_HEAP_2_INIT_SLOTS": "100000",
+    "RUBY_GC_HEAP_3_INIT_SLOTS": "20000",
+    "RUBY_GC_HEAP_4_INIT_SLOTS": "10000"
+  },
+  "sides": {
+    "base": {
+      "ruby": "/home/user/rubies/master2/bin/ruby",
+      "tree": null,
+      "description": "ruby 4.2.0dev (2026-12-29T17:34:00Z HEAD 941f90bf95) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": null,
+      "dirty": null
+    },
+    "candidate": {
+      "ruby": "/home/user/rubies/fu/bin/ruby",
+      "tree": null,
+      "description": "ruby 4.2.0dev (2026-12-29T23:41:14Z cme-review-followups 8a350164c1) +PRISM [x86_64-linux]",
+      "zjit": true,
+      "head": null,
+      "dirty": null
+    }
+  },
+  "objects": {
+    "interp iseq simple": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq optional": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq keyword": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq kw splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc splat": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc kw splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp bmethod block": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp bmethod symbol": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_reader": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_writer": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct reader": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct writer": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_reader splat": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct writer splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq kw splat to_hash": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 2.0,
+      "change": 1.0,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit iseq simple": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit iseq optional": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit iseq keyword": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit iseq splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit iseq kw splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit cfunc": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit cfunc splat": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit cfunc kw splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit bmethod block": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit bmethod symbol": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit attr_reader": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit attr_writer": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit Struct reader": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit Struct writer": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit attr_reader splat": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit Struct writer splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "yjit iseq kw splat to_hash": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 2.0,
+      "change": 1.0,
+      "aa": 0.0,
+      "claim": true
+    },
+    "zjit iseq simple": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit iseq optional": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit iseq keyword": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit iseq splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit iseq kw splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit cfunc": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit cfunc splat": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit cfunc kw splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit bmethod block": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit bmethod symbol": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit attr_reader": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit attr_writer": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit Struct reader": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit Struct writer": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit attr_reader splat": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 1.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit Struct writer splat": {
+      "base": 0.0,
+      "base1": 0.0,
+      "base2": 0.0,
+      "candidate": 0.0,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "zjit iseq kw splat to_hash": {
+      "base": 1.0,
+      "base1": 1.0,
+      "base2": 1.0,
+      "candidate": 2.0,
+      "change": 1.0,
+      "aa": 0.0,
+      "claim": true
+    }
+  },
+  "instructions": {
+    "interp iseq simple": {
+      "base": 1130.1035,
+      "base1": 1130.1035,
+      "base2": 1130.1035,
+      "candidate": 1130.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq optional": {
+      "base": 1214.1035,
+      "base1": 1214.1035,
+      "base2": 1214.1035,
+      "candidate": 1214.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq keyword": {
+      "base": 1415.1035,
+      "base1": 1415.1035,
+      "base2": 1415.1035,
+      "candidate": 1415.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq splat": {
+      "base": 1432.1035,
+      "base1": 1432.1035,
+      "base2": 1432.1035,
+      "candidate": 1432.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp iseq kw splat": {
+      "base": 1798.1035,
+      "base1": 1798.1035,
+      "base2": 1798.1035,
+      "candidate": 1804.1035,
+      "change": 0.003336849074594417,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp cfunc": {
+      "base": 966.1035,
+      "base1": 966.1035,
+      "base2": 966.1035,
+      "candidate": 966.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc splat": {
+      "base": 2690.1765,
+      "base1": 2690.1765,
+      "base2": 2690.1765,
+      "candidate": 2690.1765,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp cfunc kw splat": {
+      "base": 1634.1035,
+      "base1": 1634.1035,
+      "base2": 1634.1035,
+      "candidate": 1635.1035,
+      "change": 0.000611956341810771,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp bmethod block": {
+      "base": 1306.1035,
+      "base1": 1306.1035,
+      "base2": 1306.1035,
+      "candidate": 1306.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp bmethod symbol": {
+      "base": 1676.1035,
+      "base1": 1676.1035,
+      "base2": 1676.1035,
+      "candidate": 1677.1035,
+      "change": 0.000596621867325009,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp attr_reader": {
+      "base": 1042.1035,
+      "base1": 1042.1035,
+      "base2": 1042.1035,
+      "candidate": 1042.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_writer": {
+      "base": 1119.1035,
+      "base1": 1119.1035,
+      "base2": 1119.1035,
+      "candidate": 1119.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct reader": {
+      "base": 999.1035,
+      "base1": 999.1035,
+      "base2": 999.1035,
+      "candidate": 999.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct writer": {
+      "base": 1067.1035,
+      "base1": 1067.1035,
+      "base2": 1067.1035,
+      "candidate": 1067.1035,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp attr_reader splat": {
+      "base": 1473.1395,
+      "base1": 1473.1395,
+      "base2": 1473.1395,
+      "candidate": 1473.1395,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false
+    },
+    "interp Struct writer splat": {
+      "base": 1628.1035,
+      "base1": 1628.1035,
+      "base2": 1628.1035,
+      "candidate": 1627.1035,
+      "change": -0.0006142115657880032,
+      "aa": 0.0,
+      "claim": true
+    },
+    "interp iseq kw splat to_hash": {
+      "base": 2824.1765,
+      "base1": 2824.1765,
+      "base2": 2824.1765,
+      "candidate": 2999.213,
+      "change": 0.06197788983797592,
+      "aa": 0.0,
+      "claim": true
+    },
+    "yjit iseq simple": {
+      "base": 891.007,
+      "base1": 891.007,
+      "base2": 891.007,
+      "candidate": 891.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit iseq optional": {
+      "base": 929.007,
+      "base1": 929.007,
+      "base2": 929.007,
+      "candidate": 929.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit iseq keyword": {
+      "base": 927.007,
+      "base1": 927.007,
+      "base2": 927.007,
+      "candidate": 927.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit iseq splat": {
+      "base": 990.007,
+      "base1": 990.007,
+      "base2": 990.007,
+      "candidate": 990.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit iseq kw splat": {
+      "base": 1783.007,
+      "base1": 1783.007,
+      "base2": 1783.007,
+      "candidate": 1789.007,
+      "change": 0.0033651017634814817,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit cfunc": {
+      "base": 898.007,
+      "base1": 898.007,
+      "base2": 898.007,
+      "candidate": 898.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit cfunc splat": {
+      "base": 2537.0435,
+      "base1": 2537.0435,
+      "base2": 2537.0435,
+      "candidate": 2537.0435,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit cfunc kw splat": {
+      "base": 1553.007,
+      "base1": 1553.007,
+      "base2": 1553.007,
+      "candidate": 1554.007,
+      "change": 0.0006439121008470217,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                11,
+                11
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                11,
+                11
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                11,
+                11
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                11,
+                11
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                11,
+                11
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "compiled_block_count": [
+                11,
+                11
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit bmethod block": {
+      "base": 894.007,
+      "base1": 894.007,
+      "base2": 894.007,
+      "candidate": 894.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit bmethod symbol": {
+      "base": 1670.007,
+      "base1": 1670.007,
+      "base2": 1670.007,
+      "candidate": 1671.007,
+      "change": 0.0005987998852698961,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit attr_reader": {
+      "base": 893.007,
+      "base1": 893.007,
+      "base2": 893.007,
+      "candidate": 893.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit attr_writer": {
+      "base": 897.007,
+      "base1": 897.007,
+      "base2": 897.007,
+      "candidate": 897.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit Struct reader": {
+      "base": 891.007,
+      "base1": 891.007,
+      "base2": 891.007,
+      "candidate": 891.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit Struct writer": {
+      "base": 898.007,
+      "base1": 898.007,
+      "base2": 898.007,
+      "candidate": 898.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit attr_reader splat": {
+      "base": 1021.043,
+      "base1": 1021.043,
+      "base2": 1021.043,
+      "candidate": 1021.043,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit Struct writer splat": {
+      "base": 1623.007,
+      "base1": 1623.007,
+      "base2": 1623.007,
+      "candidate": 1622.007,
+      "change": -0.0006161402877498112,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "compiled_block_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "yjit iseq kw splat to_hash": {
+      "base": 2728.0435,
+      "base1": 2728.0435,
+      "base2": 2728.0435,
+      "candidate": 2903.08,
+      "change": 0.06416191677295457,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "compiled_block_count": [
+                8,
+                8
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit iseq simple": {
+      "base": 923.007,
+      "base1": 923.007,
+      "base2": 923.007,
+      "candidate": 923.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit iseq optional": {
+      "base": 923.007,
+      "base1": 923.007,
+      "base2": 923.007,
+      "candidate": 923.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit iseq keyword": {
+      "base": 923.007,
+      "base1": 923.007,
+      "base2": 923.007,
+      "candidate": 923.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit iseq splat": {
+      "base": 1022.007,
+      "base1": 1022.007,
+      "base2": 1022.007,
+      "candidate": 1022.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit iseq kw splat": {
+      "base": 1832.007,
+      "base1": 1833.007,
+      "base2": 1831.007,
+      "candidate": 1837.007,
+      "change": 0.0027292472135751478,
+      "aa": 0.0010916988854300228,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit cfunc": {
+      "base": 932.007,
+      "base1": 932.007,
+      "base2": 932.007,
+      "candidate": 932.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit cfunc splat": {
+      "base": 2716.0435,
+      "base1": 2716.0435,
+      "base2": 2716.0435,
+      "candidate": 2716.0435,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit cfunc kw splat": {
+      "base": 1601.007,
+      "base1": 1601.007,
+      "base2": 1601.007,
+      "candidate": 1602.007,
+      "change": 0.0006246068880397804,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                10,
+                10
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                10,
+                10
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                10,
+                10
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                10,
+                10
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                10,
+                10
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                3,
+                3
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                10,
+                10
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit bmethod block": {
+      "base": 923.007,
+      "base1": 923.007,
+      "base2": 923.007,
+      "candidate": 923.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit bmethod symbol": {
+      "base": 1696.007,
+      "base1": 1696.007,
+      "base2": 1696.007,
+      "candidate": 1697.007,
+      "change": 0.000589620207935404,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit attr_reader": {
+      "base": 927.007,
+      "base1": 927.007,
+      "base2": 927.007,
+      "candidate": 927.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit attr_writer": {
+      "base": 927.007,
+      "base1": 927.007,
+      "base2": 927.007,
+      "candidate": 927.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit Struct reader": {
+      "base": 924.007,
+      "base1": 924.007,
+      "base2": 924.007,
+      "candidate": 924.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit Struct writer": {
+      "base": 927.007,
+      "base1": 927.007,
+      "base2": 927.007,
+      "candidate": 927.007,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                7,
+                7
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit attr_reader splat": {
+      "base": 1392.0985,
+      "base1": 1392.0985,
+      "base2": 1392.0985,
+      "candidate": 1392.0985,
+      "change": 0.0,
+      "aa": 0.0,
+      "claim": false,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                6,
+                6
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit Struct writer splat": {
+      "base": 1644.007,
+      "base1": 1644.007,
+      "base2": 1644.007,
+      "candidate": 1643.007,
+      "change": -0.0006082699161256144,
+      "aa": 0.0,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                2,
+                2
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                5,
+                5
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "zjit iseq kw splat to_hash": {
+      "base": 2589.1505,
+      "base1": 2590.1505,
+      "base2": 2588.1505,
+      "candidate": 2763.187,
+      "change": 0.0672176067015029,
+      "aa": 0.000772454131190906,
+      "claim": true,
+      "jit": {
+        "flat": true,
+        "moved": [],
+        "windows": [
+          {
+            "window": "base n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "candidate n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n0",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "window": "base2 n2000",
+            "counters": {
+              "compiled_iseq_count": [
+                4,
+                4
+              ],
+              "failed_iseq_count": [
+                0,
+                0
+              ],
+              "compiled_side_exit_count": [
+                9,
+                9
+              ],
+              "invalidation_count": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ips": {},
+  "wall": {}
+}

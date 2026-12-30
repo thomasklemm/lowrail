@@ -107,6 +107,60 @@ of a call that already calls `to_hash` and allocates a Hash). The ignored-block 
 call site, and attr or Struct calls allocate one cache per call while a `c_call`/`c_return` hook is enabled (not
 measured). Instruction counts are not time.
 
+## Neon's review of the PR head: follow-up `fe0757ff1c`
+
+Neon reviewed the PR head `6492f6ec4b` (the fix plus "Warn about an ignored block only once again") and asked
+for changes. Branch `cme-review-followups-2` on thomasklemm/ruby holds one follow-up commit, `fe0757ff1c` on top of
+`6492f6ec4b`: vm_args.c +4/−1 and 37 test lines. It is not pushed to the PR. Branch `cme-review-followups`
+keeps the first attempt, `8a350164c1`, which the Opus 5.6 review (T-01a2c42e-645a-754d-ab54-d120eb286b72) rejected.
+
+| Point | Verdict | Follow-up |
+| --- | --- | --- |
+| A redefined `Symbol#eql?` removes the method during the `**` keyword lookup | **Real, also on master.** Lookup calls `rb_eql(:key, other)`, which runs Ruby only when some core class redefines `==` (`opt_equality_specialized_miss` returns false for Symbols under `BASIC_OP_UNREDEFINED_P(BOP_EQ, ANY_REDEFINED_OP_FLAG)`). Ruby has no `BOP_EQL`; Neon's guard is exactly that gate. | Keep the entry before `args_setup_kw_parameters_from_kwsplat` under that guard |
+| Another Ractor may have set `cc->klass` to Qundef, so the replacement cache marks nothing | **Real in principle, same exposure as master.** Not reproduced with two Ractors; the reviewer forced Qundef in gdb and saw the old code copy it and the new code store the class. | `CLASS_OF(calling->recv)` instead of `cc->klass` |
+| Attr and Struct calls allocate a cache per call while any C-call hook is on | **Real, but needed.** `8a350164c1` swapped only under a `c_call` hook; the review showed an attr writer runs Ruby code before the `c_return` hook (the chilled-string deprecation warning, the shape-variation performance warning), and [hook_chilled.rb](hook_chilled.rb) aborts master and `8a350164c1` in a debug build and passes on the PR. An on-stack cache isn't simpler either: the Struct handlers read the entry through `calling->cc`. | None: one object per attr or Struct call while `c_call` or `c_return` is traced stays; the body sentence needs correcting |
+| No test covers the second commit; direct attr calls untested | **Mostly not real.** ruby/spec covers the second commit: without it, `make test-spec` fails "warns only once per call site" and the `:strict_unused_block` example in `language/method_spec.rb`. A direct attr reader under a `c_call` hook was untested; that case covers the PR's own fix, not the follow-up. | Test gains the direct `attr_reader` case, the `Symbol#eql?` case and the chilled-string `c_return` case |
+
+Repros: [eql_call.rb](eql_call.rb), [eql_lookup_true.rb](eql_lookup_true.rb), [eql_req.rb](eql_req.rb) (Neon's),
+[eql_prepend.rb](eql_prepend.rb), [hook_direct_attr.rb](hook_direct_attr.rb), [hook_chilled.rb](hook_chilled.rb),
+run by [followup.sh](followup.sh); allocation check [hook_alloc.rb](hook_alloc.rb). Results in
+[runs-followup/](runs-followup/); "pr" there is `9a61b0d9e5`, which differs from `6492f6ec4b` only in the warning
+path, and "followup" is `8a350164c1`.
+
+* **`eql?`:** master's debug build (`cb3a5a3d12`) and the PR abort in `vm_call_iseq_setup_2` on all four
+  scripts under the interpreter, YJIT and ZJIT; the follow-up returns the right values in every cell, release and
+  debug. Release builds of all three return the right values (the freed entry happened to survive).
+* **Direct attr reader under a `c_call` hook:** master's debug build aborts in `vm_call_ivar` in every mode; the PR
+  and the follow-up return nil.
+* **Allocation under hooks** (`hook_alloc.rb`, 1,000 each of attr reader, attr writer and Struct reader): master 0
+  objects with either hook; the PR and `fe0757ff1c` 3,000 with either hook (`8a350164c1`: 0 with `c_return`). No hook: 0.
+* **The new test** fails on the PR's debug build (assertion in `vm_cc_cme`, the `eql?` case) and passes on
+  `fe0757ff1c` in debug; its chilled-string case aborts `8a350164c1`.
+* **Ordinary calls:** Callgrind against master `941f90bf95` with master run twice as the A/A (0.00% spread),
+  [ir-8a350164c1/table.md](ir-8a350164c1/table.md), raw Callgrind output in lowrail-data (`data.tsv`), measured on `8a350164c1`, which differs from `fe0757ff1c` only
+  inside the hook branch of `VM_CALL_METHOD_ATTR`. Every cell stays within 1 instruction of master except iseq
+  `**hash`: 1,798 → 1,804 (+0.3%) interpreter, +6 YJIT and +5 ZJIT, the cost of the `BOP_EQ` check. A `**` argument
+  that isn't a Hash costs about 175 instructions and one object, as before.
+
+* **Suites on `fe0757ff1c`** (release): `make btest` 2165 of 2165; `make test-spec` 33,849 examples, 0 failures,
+  2 errors, both `Process.clock_gettime` with `CLOCK_*_ALARM` (`EINVAL`), which master `941f90bf95` shows too; `make
+  test-all TESTOPTS=-j8` 44,157 tests, 1 failure, the known `TestThread#test_handle_interrupt_masks_sigint`. The
+  matrix and extra scripts give the same results as the PR on all 147 cells in release and debug builds of
+  `8a350164c1` (whose vm_args.c is the same), with no crash or assertion.
+
+### Not fixed here: refining the called method during argument setup
+
+**Lead only.** Neon also found that refining the called method from Ruby code during its argument setup crashes,
+on master too. `make_method_entry_refined` turns the method entry into a `REFINED` entry in place, so the entry
+stays alive but no longer is the iseq or attr method the call resolved; keeping it alive does not help.
+[refine_warn.rb](refine_warn.rb) (`Warning.warn`), [refine_to_hash.rb](refine_to_hash.rb) (`to_hash`) and
+[refine_more.rb](refine_more.rb) (an attr reader under a `c_call` hook returns nil; a C method under `to_hash`
+segfaults) crash in master's release build (`941f90bf95`) in every mode, except `refine_warn.rb` under YJIT, which
+emits no warning; the debug build aborts in `vm_call_cacheable` or `vm_call_iseq_setup_2`. The PR and the
+follow-up crash the same way (`def_iseq_ptr: not iseq` in debug). A web search found no report of it; the
+nearest, [Bug #19994](https://bugs.ruby-lang.org/issues/19994) and
+[Bug #21673](https://bugs.ruby-lang.org/issues/21673), are other refinement paths.
+
 ## Not verified
 
 ASAN or memcheck, arm64, MMTk, several Ractors, a clang-built Ruby, and wall time.
