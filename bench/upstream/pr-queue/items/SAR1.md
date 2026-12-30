@@ -47,6 +47,8 @@ An app that keeps its accessor names in the database and adds them at runtime ru
 
 A key isn't an attribute, so this undefines the methods only when an attribute is declared. The schema is still reloaded, so the checks for `normalizes` and `encrypts` on a key still run.
 
+Two cases differ from main. If a loaded subclass already has its own attribute or column with the key's name, the subclass's methods win, as on 8.1, so a `normalizes` on the parent's key doesn't run there. If the schema cache changes without `reset_column_information`, a later `store_accessor` still reloads the columns but no longer regenerates their methods.
+
 ## For Thomas
 
 What breaks: Rails gives each model a method per column. On main, adding a store accessor to a model that is already in use deletes those methods, and records loaded earlier can no longer call them until Rails happens to create them again. Forem adds its profile fields this way.
