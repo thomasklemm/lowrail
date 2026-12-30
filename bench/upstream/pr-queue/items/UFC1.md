@@ -20,8 +20,8 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "0f1d57bbc77f7a5fa7b802774980f064bd059b4c", ran: ["bundle exec rake test in activestorage, Ruby 4.1.0: the same 36 failing tests as main (no Poppler or yarn here)", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix", "live S3 and GCS"]}
-state: held
-pr:
+state: ready
+pr: 61241
 note: "2026-12-30, checked by the coordinator: recommended to open, waits for Thomas. An earlier head of this branch, 5be2bf42d9, was force-pushed away without his OK. 2026-12-30: held for Thomas to decide on opening. Reviewed by Astra and Opus only, because the Gemini allowance is used up. rails/rails#52977 debates rewinding partly read ios; this fix rewinds only a File before reading."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #54468","open PRs naming compute_checksum that change activestorage/lib/active_storage/service.rb"], hits: ["references #54468: rails/rails#60274 (PR, open, yorzi): Use the blob checksum algorithm for S3 transfers and verification","names compute_checksum, changes its file (2 open PRs name it): rails/rails#58901 (PR, open, softr8): Use ActiveStorage.checksum_implementation for checksums"]}
 passes:
@@ -29,6 +29,7 @@ passes:
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "5be2bf42d9", date: 2026-12-30, verdict: changes, open: "same finding; the rewind was untested and also covered StringIO; fixed in 0f1d57bbc7"}
   - {reviewer: astra, orb: TU-035Nl8KteH2WL0X22mEyex, head: "0f1d57bbc77f7a5fa7b802774980f064bd059b4c", date: 2026-12-30, verdict: approve, open: "no blockers; transcoding File with chunk size 0 is a known, accepted case"}
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "0f1d57bbc77f7a5fa7b802774980f064bd059b4c", date: 2026-12-30, verdict: approve, open: "no blockers; no test covers the rewind after a zero chunk size"}
+  - {reviewer: thomas, head: "0f1d57bbc77f7a5fa7b802774980f064bd059b4c", date: 2026-12-30, verdict: approve, open: "saw what breaks, who can hit it, the commit link and the recommendation; asked to open it"}
 ---
 
 # Accept unlinked files in Active Storage

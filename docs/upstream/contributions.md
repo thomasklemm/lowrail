@@ -27,8 +27,8 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**305 PRs in 48 repositories: 182 merged, 64 closed unmerged, 59 open (no drafts).** rails/rails: 114 merged, 30 closed,
-10 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:07 UTC, issues at 10:51 UTC, with the search and exclusions of
+**307 PRs in 48 repositories: 182 merged, 64 closed unmerged, 61 open (no drafts).** rails/rails: 114 merged, 30 closed,
+12 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:14 UTC, issues at 10:51 UTC, with the search and exclusions of
 [Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 115, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
@@ -1475,6 +1475,8 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61238](https://github.com/rails/rails/pull/61238) (TCB1), escape a tag builder's content and block separately ([item](../../bench/upstream/pr-queue/items/TCB1.md)). **Ready**, opened 2026-12-30, head `890904938a`.
   - [#61239](https://github.com/rails/rails/pull/61239) (FRJ1), call an overridden `attributes=` in `from_json` ([item](../../bench/upstream/pr-queue/items/FRJ1.md)). **Ready**, opened 2026-12-30, head `8ebc9a8b57`.
   - [#61240](https://github.com/rails/rails/pull/61240) (CIR1), leave the `inbound_emails` route name to the app ([item](../../bench/upstream/pr-queue/items/CIR1.md)). **Ready**, opened 2026-12-30, head `f21fb1a434`.
+  - [#61241](https://github.com/rails/rails/pull/61241) (UFC1), store unlinked files, such as Puma's large request bodies, in Active Storage ([item](../../bench/upstream/pr-queue/items/UFC1.md)). **Ready**, opened 2026-12-30, head `0f1d57bbc7`.
+  - [#61242](https://github.com/rails/rails/pull/61242) (SEL1), log errors in streamed templates again ([item](../../bench/upstream/pr-queue/items/SEL1.md)). **Ready**, opened 2026-12-30, head `d05976bb35`.
 
 ### Importmap — rails/importmap-rails
 
