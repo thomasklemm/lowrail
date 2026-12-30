@@ -1,8 +1,12 @@
 # What to fix next, 2026-12-30
 
-Prioritize the two [Rails 8.2 cache regressions](rails-82-differential.md) before release. Both start at #60918.
-Each has one failing test on five Redis and Memcached configurations, a separate fork branch and an Opus 5.6
-approval on that head. Both stay held. The next two are investigations for Thomas only.
+Fixes with a known affected app or gem go first: [RLC1](../../bench/upstream/pr-queue/items/RLC1.md) (apps with
+flipflop don't boot), then [TCB1](../../bench/upstream/pr-queue/items/TCB1.md) (a new tag builder form escapes its
+block's HTML). This audit found no affected app or gem for the four leads below, so none of them becomes a PR for now.
+
+The two [Rails 8.2 cache regressions](rails-82-differential.md) both start at #60918. Each has one failing test on
+five Redis and Memcached configurations, a separate fork branch and an Opus 5.6 approval on that head. Both stay
+held until someone hits them. The other two are investigations for Thomas only.
 
 | Priority | Reproduction and effect | Effort and risk |
 |---|---|---|
