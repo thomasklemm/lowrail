@@ -23,3 +23,14 @@ Neon is out: Gemini allowance used up.
 cuts the response off and is neither logged nor reported; 8.1 logged it and redirected.
 
 [stream.rb](stream.rb) and its [outputs](runs), without and with an error subscriber. The full Action View and Action Pack suites pass.
+
+## The reviewers' disagreement, checked again
+
+[invalid_encoding.rb](invalid_encoding.rb) renders six failing templates with `stream: true`. When the error message has invalid UTF-8, or binary
+or Latin-1 bytes next to a template with umlauts, building the log message raises on 8.1.4.1 and with the fix alike: nothing is logged and the
+redirect is lost. Main keeps the redirect because it logs nothing. The fault is not specific to streaming:
+[invalid_encoding_plain.rb](invalid_encoding_plain.rb) shows that `DebugExceptions` on main raises the encoding error for the same templates without
+streaming, so the original error never reaches the log.
+
+The PR stays as opened. If a maintainer asks for it, sending the redirect in an `ensure` around `log_error` keeps the redirect (tested, three more
+lines). Lead, not built: the lost original error in `DebugExceptions` and `Template::Error#line_number`, old behaviour rather than an 8.2 regression.
