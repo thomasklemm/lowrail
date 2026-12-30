@@ -24,7 +24,8 @@ state: held
 pr:
 note: "2026-12-30: found by the second flaky-test survey. Eight processes running the parallel group tests at once: 59 of 60 runs fail before, 0 of 60 after. With both cleanups removed, or the steps run in sequence, the new tests fail. Held for Thomas to approve opening."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #56774"], hits: ["references #56774: rails/rails#58463 (PR, open, carldaws): Only generate the CI checks group when it has steps"]}
-passes: []
+passes:
+  - {reviewer: astra, orb: TU-035NdARfzdRcAdnxJz749Y, head: "2aae6a48c1b9ac977e52ae000ca061cbbb9e2743", date: 2026-12-30, verdict: approve, open: "first asked for a rendezvous instead of a time limit and for no Dir.tmpdir stub; accepted both after our reasons, since CI missed the limit by 0.15 s and the new margin is 0.5 s, and tests run in forked processes"}
 ---
 
 # Fix flaky parallel group tests in `ContinuousIntegrationTest`
