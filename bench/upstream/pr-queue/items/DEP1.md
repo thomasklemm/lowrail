@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2c800-eee6-7264-8bea-05bdf35b3f0a
 evidence: [bench/upstream/error_encoding, bench/upstream/sxe1]
 impact: "Unreleased 8.2 regression, development only: the error page for a template error whose message is binary with non-ASCII characters is replaced by the plain 500 page. 8.1 shows it when the template is ASCII. Ordinary code: a helper that raises with a Net::HTTP response body."
-rank: 14
+rank: 10
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "99ed85e9b5d5fda2e318d41fb752757e606971b0", ran: ["bin/test test/dispatch/debug_exceptions_test.rb, Ruby 4.1.0: 65 runs, 0 failures; 2, 1 and 1 errors with the layout, trace and route template of main", "bundle exec rake test in actionpack on c31417ac3b, which has one more test: 4678 runs, 0 failures", "bundle exec rubocop on the changed Ruby test"], skipped: ["memcached tests", "the other frameworks", "the other Ruby versions of the CI matrix"]}

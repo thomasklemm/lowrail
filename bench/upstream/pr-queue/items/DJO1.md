@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a19978-214a-7547-8319-0117b72a0dc7
 evidence: [bench/upstream/limits_audit]
 impact: "Unreleased 8.2 regression: one? and many? always return false on a disable_joins association through an ordered association."
-rank: 5
+rank: 2
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a bug that no release has"
 ci: {head: "9ead55abd55904ca8c92f4f85585dad517d914a0", ran: ["bundle exec rake test:sqlite3 in activerecord, Ruby 4.1.0: 11699 runs, 0 failures, 4 errors, all SqliteStructure (no sqlite3 program in the orb)", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix", "PostgreSQL and MySQL"]}

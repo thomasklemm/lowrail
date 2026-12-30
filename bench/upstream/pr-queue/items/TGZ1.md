@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a19978-214a-7547-8319-0117b72a0dc7
 evidence: [bench/upstream/limits_audit]
 impact: "Time#change, + 1.day and similar raise TZInfo::PeriodNotFound for a Time with a zone object when the result falls in the hour a DST change skips. 8.1 does the same."
-rank: 15
+rank: 11
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a bug that no release has"
 ci: {head: "59acd3ad5f40741fec4d9402e3181259418e3e19", ran: ["all activesupport tests except Redis and Memcached, Ruby 4.1.0: 5373 runs, 2 failures, both BacktraceCleanerCleanLocationsTest and the same on main", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix", "PostgreSQL and MySQL"]}

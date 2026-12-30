@@ -6,8 +6,8 @@ the state of every issue.
 
 The counts and the state of every open Rails PR were read again at 19:06 UTC.
 
-Since October 19: **318 PRs, 187 merged, 65 closed unmerged, 66 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 119 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 120, because it includes one
+Since October 19: **319 PRs, 188 merged, 65 closed unmerged, 66 open** ([ledger](contributions.md#counts-2026-12-30)).
+rails/rails has 120 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 121, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -119,9 +119,9 @@ from 2012.
 | [rails/rails#61251](https://github.com/rails/rails/pull/61251) | TRX1 | 2026-12-30 | running | Restore record-specific hidden input ids for Trix |
 | [rails/rails#61252](https://github.com/rails/rails/pull/61252) | RHM1 | 2026-12-30 | running | Don't let changes to `request.host` change the request |
 | [rails/rails#61253](https://github.com/rails/rails/pull/61253) | SLI1 | 2026-12-30 | running | Don't require `in_editor` in Action Text partials with strict locals |
-| [rails/rails#61259](https://github.com/rails/rails/pull/61259) | SXR1 | 2026-12-30 | running | Report syntax errors as the error that was raised |
 | [rails/rails#61269](https://github.com/rails/rails/pull/61269) | CSL1 | 2026-12-30 | running | Respect a controller's own `log_warning_on_csrf_failure` |
 | [rails/rails#61270](https://github.com/rails/rails/pull/61270) | CER1 | 2026-12-30 | running | Drop an item's output when its partial returns early |
+| [rails/rails#61271](https://github.com/rails/rails/pull/61271) | RCM1 | 2026-12-30 | running | Keep attribute methods after `reset_column_information` |
 | [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaiting approval | Accept the job in KarafkaAdapter#stopping? |
 | [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
 

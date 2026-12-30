@@ -6,6 +6,7 @@ area: "Action Pack, RequestForgeryProtection outside controllers"
 reviewer: byroot
 branch: csrf-event-outside-controllers-2
 head: "ac0f7149953e7803fa5ccb51672506c8c514f814"
+merged_head: "474c9d4987cb428e1e7488c84780f60927f62716"
 base: main
 built_on: "645b605970cd1c82ef694d548aed116098531fb1"
 introduced_by: 56355

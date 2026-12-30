@@ -6,7 +6,7 @@ other wrong behaviour that remains. It searched the items by keyword and did not
 
 | From | What is still wrong | 8.1 | Decision |
 | --- | --- | --- | --- |
-| HMT1 | `many?` or `one?` on an empty `has_many :through` of a new record leaves it empty after the save | right | MNY1, built; one case waits for Thomas |
+| HMT1 | `many?` or `one?` on an empty `has_many :through` of a new record leaves it empty after the save | right | MNY1, waits for DJO1 |
 | PLK1 | `many?` and `one?` don't count built records | wrong too | with MNY1 |
 | SAR1 | an encrypted column's length error appears once per class in the STI chain | wrong too | ECL1, held: the complete fix is too big for a repeated message ([patch](ecl1.patch), [probe](ecl1_probe.rb)) |
 | PR59617 | `Time` with a zone object raises when a calculation lands in the skipped spring hour | wrong too | TGZ1, queued |
