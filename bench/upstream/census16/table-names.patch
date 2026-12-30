@@ -1,0 +1,29 @@
+From dbd4d199f78cda6b8b85ae0ba45b9d83953234e9 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Wed, 30 Dec 2026 03:39:06 +0000
+Subject: [PATCH] Look for table names in string joins from the start of each
+ word
+
+tables_in_string retried every letter of a word that isn't a table name. If
+a match fails from one letter it fails from the next one too, as both can
+only end in the same places, so skip letters that follow another.
+---
+ activerecord/lib/active_record/relation.rb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/activerecord/lib/active_record/relation.rb b/activerecord/lib/active_record/relation.rb
+index 6abe481256..c8f3975d7b 100644
+--- a/activerecord/lib/active_record/relation.rb
++++ b/activerecord/lib/active_record/relation.rb
+@@ -1704,7 +1704,7 @@ def tables_in_string(string)
+         return [] if string.blank?
+         # always convert table names to downcase as in Oracle quoted table names are in uppercase
+         # ignore raw_sql_ that is used by Oracle adapter as alias for limit/offset subqueries
+-        string.scan(/[a-zA-Z_][.\w]*(?=.?\.)/).map!(&:downcase) - ["raw_sql_"]
++        string.scan(/(?<![a-zA-Z_])[a-zA-Z_][.\w]*(?=.?\.)/).map!(&:downcase) - ["raw_sql_"]
+       end
+ 
+       def limited_count
+-- 
+2.55.0
+

@@ -412,6 +412,10 @@ Checked 2026-12-25 with `setup --ruby 4.1.0 --rails 24b33779f4`, first on the ap
 
 **Lobsters on Rails main** (any Ruby) follows an intended Rails change that is fixed in the gem but unreleased. Since rails/rails#59141 (`1f32b09101`), defining a reader for a name that isn't an attribute raises on purpose. Its author fixed activerecord-typedstore first (byroot/activerecord-typedstore#114, `263050a196`, "Don't generate Active Record readers for store accessors"), but 1.6.0 (2024) is still the latest release, so the census overlay pins the gem to that commit. Move it back to the released gem once a release has the fix; the PR watch reports new versions.
 
+**Heap settings on 4.1.0.** Ruby 4.1.0 ignores `RUBY_GC_HEAP_n_INIT_SLOTS`, so
+[census14/heap.sh](../../bench/upstream/census14/heap.sh) no longer keeps GC out of the measured windows there. Use
+[census16/heap.sh](../../bench/upstream/census16/heap.sh) (`RUBY_GC_HEAP_INIT_BYTES`).
+
 ## Services and apps
 
 Include **rubygems.org** (`--apps rubygems`) in every Rails main census starting with round 16. Round 15 omitted it.
@@ -608,6 +612,10 @@ JIT-flat workloads are ranked (the gate is in the [census 8 method](rails-main-c
 Instruction counts follow invariant 4: a CPU ranking points at candidates, and a candidate's own claim is its
 per-call Callgrind micro ([micro.rb](../../bench/upstream/census8/micro.rb), [ir.sh](../../bench/upstream/census8/ir.sh))
 against an A/A.
+
+A crashed app process leaves no result, prints a lowercase `failed` and still exits 0. Check that each result file
+exists, as [census16/run.sh](../../bench/upstream/census16/run.sh) does. A JIT process under Callgrind can reach
+2.5 GB: run at most three at once on 16 GB.
 
 Two runs must not use the same app copy at once: the workloads write to its database. Split `--apps` between
 concurrent runs (`-nops` configurations share their app's copy).

@@ -1623,6 +1623,17 @@ None.
   share mutable state, and skipping empty clause subtraction loses a copy or a caller's method. The largest
   adapter site materializes query results. Keep the expanded workloads from census 16 onward.
 
+- **[Census 16](rails-main-census-2026-12-29.md), 2026-12-29.** Rails main got 0.57% cheaper in the median of 123
+  operations; four rose by more than 1%. Lobsters' `story.json` rose with #61076; many small
+  association fixes explain the rise on a Casa page and part of two others. [TIS1](../../bench/upstream/pr-queue/items/TIS1.md), held and
+  local, scans string joins from the start of each word (`story.json` −4.4%, one app). Withdrawn after review:
+  [ELM1](../../bench/upstream/pr-queue/items/ELM1.md), because a remembered `false` from `eager_loading?` goes stale, and
+  [EJD1](../../bench/upstream/pr-queue/items/EJD1.md), which reduces the eager-loading checks that build joins from three to
+  two (−2.8% there, −0.7% to −0.9% on three Fizzy pages) but returns records without an ID when a relation is loaded again
+  during its own query; the fix is known and unbuilt. Don't pass the answer to `preload_associations` either: gems override it
+  with one argument. Too small, at about 0.1% of a request each: `Ractors.main?` per quoted name, `connection_lease` (a
+  safety check) and `limits_per_record?`. Nothing submitted.
+
 - **[Census 15](rails-main-census-2026-12-22.md), 2026-12-22.** [AIP1](../../bench/upstream/pr-queue/items/AIP1.md)
   walks lazy attributes by name and slot. Opus approved `c03e56c62a`; Thomas has not reviewed it. The ten-row query
   including hash conversion used 1.6–3.3% fewer interpreter instructions, the rendered JSON request 0.79% fewer.

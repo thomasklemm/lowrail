@@ -1,0 +1,42 @@
+From dd94352117c08adef78af9d94e5551625e450630 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Wed, 30 Dec 2026 03:39:05 +0000
+Subject: [PATCH] Use the query's join dependency to decide how to instantiate
+ records
+
+Loading a relation asked eager_loading? before the query and again for its
+rows. A false isn't remembered, so a relation that uses includes and refers
+to a table it joins built its joins again to learn what the query had
+already decided.
+
+Only an eager loading query leaves a join dependency, so look for that.
+Clear it before each query, as an empty or failed one leaves it behind.
+---
+ activerecord/lib/active_record/relation.rb | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/activerecord/lib/active_record/relation.rb b/activerecord/lib/active_record/relation.rb
+index 6abe481256..509b27e725 100644
+--- a/activerecord/lib/active_record/relation.rb
++++ b/activerecord/lib/active_record/relation.rb
+@@ -1567,6 +1567,8 @@ def exec_queries(&block)
+       end
+ 
+       def exec_main_query(async: false)
++        @_join_dependency = nil
++
+         if @none
+           if async
+             return FutureResult.wrap([])
+@@ -1611,7 +1613,7 @@ def eager_load_distinct_on_rows(relation)
+ 
+       def instantiate_records(rows, &block)
+         return [].freeze if rows.empty?
+-        if eager_loading?
++        if @_join_dependency
+           @eager_loaded_rows_count = rows.length
+           records = @_join_dependency.instantiate(rows, strict_loading_value, &block).freeze
+           @_join_dependency = nil
+-- 
+2.55.0
+
