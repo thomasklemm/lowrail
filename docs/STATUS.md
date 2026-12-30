@@ -7,10 +7,10 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 
 | Area | State |
 | --- | --- |
-| Pull requests | Since 2026-10-19: 301 opened, 181 merged, 56 open, 64 closed. rails/rails has 113 merged and 7 open. Eleven Rails fixes merged on 2026-12-30. [Open PRs](upstream/inventory.md), [ledger](upstream/contributions.md) |
+| Pull requests | Since 2026-10-19: 301 opened, 182 merged, 55 open, 64 closed. rails/rails has 114 merged and 6 open. Twelve Rails fixes merged on 2026-12-30. [Open PRs](upstream/inventory.md), [ledger](upstream/contributions.md) |
 | Ruby | Evidence runs on Ruby 4.1.0, released on 2026-12-25. Apps that don't install on it stay on 4.0.10 ([list](upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)). ZJIT is also measured on Ruby master. |
 | Latest census | [Census 16](upstream/rails-main-census-2026-12-29.md): over 123 operations, the median request takes 0.57% fewer instructions than on Rails main a week earlier. Four operations rose by more than 1%. |
-| Apps on Rails main | [Boot check of 2026-12-28](upstream/rails-main-boot-2026-12-28.md): no new break. [App suites of 2026-12-29](upstream/app-suites-2026-12-29.md): four new Rails regressions. The fixes for three of them, and for a related one found in review, merged on 2026-12-30. A Rails maintainer has an open PR for the fourth. [Merges checked against 8.1, 2026-12-30](upstream/rails-82-merge-hunt-2026-12-30.md): three more regressions, one that deletes rows; two fixes (TSD1, HCC1) wait for Thomas. A second pass over connections, schema and writes found no lost data and two more regressions on PostgreSQL generated columns; both fixes (GRO1, TGC1) are held for Thomas. |
+| Apps on Rails main | [Boot check of 2026-12-28](upstream/rails-main-boot-2026-12-28.md): no new break. [App suites of 2026-12-29](upstream/app-suites-2026-12-29.md): four new Rails regressions. The fixes for three of them, and for a related one found in review, merged on 2026-12-30. A Rails maintainer has an open PR for the fourth. [Merges checked against 8.1, 2026-12-30](upstream/rails-82-merge-hunt-2026-12-30.md): three more regressions, one that deletes rows; HCC1's fix is merged, TSD1's is open. A second pass over connections, schema and writes found no lost data and two more regressions on PostgreSQL generated columns; both fixes (GRO1, TGC1) are open. |
 | Apps on Ruby 4.1.0 | [Twelve large apps](upstream/ruby-4.1-heavy-apps.md): no lockfile installs unchanged. With updated gems, all but Chatwoot run, and four of their suites show differences from 4.0.10. |
 | Combined effect | [Round 4, 2026-11-27](upstream/combined-effect.md#round-4-every-merged-pr-on-rails-main-2026-11-27): 78 of our merged Rails PRs together save 6.60% of objects over 105 workloads. Later merges are not measured. |
 | lowrail-profile | [0.1.2](../gem/README-profile.md) is on RubyGems since 2026-11-27. |
@@ -24,8 +24,10 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 * **Rubydex.** Eleven PRs are open and wait for a first review ([plan](upstream/rubydex-plan.md)).
 * **Flaky Rails tests.** A new survey of which Rails tests fail at random in CI, and why
   ([earlier survey](upstream/rails-ci-flakiness.md)).
-* **Performance.** The round on code that defeats the JITs is done ([record](upstream/runtime-classes.md)). Two gem
-  fixes are built and held, for active_model_serializers and Loofah. Each narrows what its gem allows today.
+* **Performance.** The round on code that defeats the JITs is done ([record](upstream/runtime-classes.md)). The
+  Loofah patch was rejected in review; a string-only path for it is being prototyped. One for
+  active_model_serializers is held.
+* **Leads.** Every recorded lead and held item is being checked again, to close the dead ones and rank the rest.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
 ledger under [Held](upstream/contributions.md#held).

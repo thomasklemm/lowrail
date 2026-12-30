@@ -1,12 +1,12 @@
 # Rails main, merge by merge against 8.1 (2026-12-30)
 
 **Three merges since 2026-11-15 broke something that works on 8.1 and that nobody had reported.** One deletes rows it
-shouldn't, without an error. Two have small fixes, both open upstream. The third is posted as an issue.
+shouldn't, without an error. Two have small fixes, one merged and one open. The third is posted as an issue.
 
 | | Merge | What breaks | State |
 | --- | --- | --- | --- |
 | **TSD1** | rails/rails 60825, 2026-12-25 | Removing a record through a `has_many :through` whose scope has an array condition on the join table also deletes its join rows outside that condition | Fix open as rails/rails 61226, [record](../../bench/upstream/tsd1/README.md) |
-| **HCC1** | rails/rails 60877, 2026-12-26 | Assigning a `has_many :through` of a new record raises after its join records were built, when the join model counter-caches the owner | Fix open as rails/rails 61222, [record](../../bench/upstream/hcc1/README.md) |
+| **HCC1** | rails/rails 60877, 2026-12-26 | Assigning a `has_many :through` of a new record raises after its join records were built, when the join model counter-caches the owner | Merged as rails/rails 61222, [record](../../bench/upstream/hcc1/README.md) |
 | Array enums | rails/rails 54605, 2026-12-21 | With `load_defaults 8.2`, `Model.roles` in a class body loads the schema, so eager loading fails without a database | Posted as rails/rails 61208 |
 
 A [second pass](#second-pass-connections-schema-and-writes) over connections, schema and writes found two older ones on PostgreSQL: **GRO1** and **TGC1**.

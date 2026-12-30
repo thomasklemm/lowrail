@@ -1,13 +1,13 @@
 # Upstream inventory · 2026-12-30
 
-**56 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
+**55 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
 The counts and the six newest Rails PRs were read again at 15:59 UTC.
 
-Since October 19: **301 PRs, 181 merged, 64 closed unmerged, 56 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 113 merged, 30 closed and 7 open. GitHub's own count of merged Rails PRs is 114, because it includes one
+Since October 19: **301 PRs, 182 merged, 64 closed unmerged, 55 open** ([ledger](contributions.md#counts-2026-12-30)).
+rails/rails has 114 merged, 30 closed and 6 open. GitHub's own count of merged Rails PRs is 115, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -109,11 +109,10 @@ from 2012.
 | [Shopify/rubydex#1135](https://github.com/Shopify/rubydex/pull/1135) | RDX14 | 2026-12-30 | awaits approval | Index RBS class and module aliases |
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
-| [rails/rails#61222](https://github.com/rails/rails/pull/61222) | HCC1 | 2026-12-30 | passed | Skip a zero counter update on a new owner with an empty counter |
 | [rails/rails#61225](https://github.com/rails/rails/pull/61225) | CSR1 | 2026-12-30 | passed | Verify CSRF tokens outside controllers again |
 | [rails/rails#61226](https://github.com/rails/rails/pull/61226) | TSD1 | 2026-12-30 | passed | Keep join-table `IN` conditions when deleting through `has_many :through` |
 | [rails/rails#61228](https://github.com/rails/rails/pull/61228) | GRO1 | 2026-12-30 | passed | Fix updating a record with a readonly generated column |
-| [rails/rails#61229](https://github.com/rails/rails/pull/61229) | TGC1 | 2026-12-30 | running | Don't reload generated columns on `touch` |
+| [rails/rails#61229](https://github.com/rails/rails/pull/61229) | TGC1 | 2026-12-30 | passed | Don't reload generated columns on `touch` |
 
 ### Open issues
 

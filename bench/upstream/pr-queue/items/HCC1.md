@@ -20,9 +20,9 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "774bc87b3bfbcdb29d4490718f610555711975a6", ran: ["all Active Record tests on sqlite3_mem, Ruby 4.1.0: 10989 runs, 0 failures", "all Active Record tests on PostgreSQL 17: 12730 runs, 0 failures", "nine association, counter cache and where files on trilogy with MariaDB, merged with the other fix: 1,210 runs, 0 failures", "bundle exec rubocop on the changed files"], skipped: ["MySQL", "the other Ruby versions of the CI matrix"]}
-state: ready
+state: merged
 pr: 61222
-note: "2026-12-30 (coordinator): reproduced on 8-1-stable, main and the fix with a separate script. Held for Thomas to approve opening. 2026-12-30: found by checking recent merges against 8-1-stable, not by an app. Two earlier heads were rejected in review: 727cef7935 skipped every new owner and could corrupt the count of an existing row, 810f6a7155 skipped every zero and could save a stale count for a polymorphic counter."
+note: "2026-12-30: merged by kamipo with his own commit 119fcd32ec on top: our guard also required an empty counter, but a dup or records added in memory carry a count and still raised. Lesson: ask whether the narrower condition is needed at all. 2026-12-30 (coordinator): reproduced on 8-1-stable, main and the fix with a separate script. Held for Thomas to approve opening. 2026-12-30: found by checking recent merges against 8-1-stable, not by an app. Two earlier heads were rejected in review: 727cef7935 skipped every new owner and could corrupt the count of an existing row, 810f6a7155 skipped every zero and could save a stale count for a polymorphic counter."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #60877","open PRs naming update_counter that change activerecord/lib/active_record/associations/has_many_association.rb"], hits: []}
 passes:
   - {reviewer: astra, orb: TU-035Ne0YQPIDgc5rsHhAekd, head: "727cef7935951c1e2f6633a36dfd40035ee0d2ec", date: 2026-12-30, verdict: changes, open: "deleting through Post.new(id: existing) committed and left the count too high; reproduced, head dropped"}
