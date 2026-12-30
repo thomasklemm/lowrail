@@ -20,8 +20,8 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "ec7bebaae11b476db0b9607759bcd73147dd7cdb", ran: ["all Active Record tests on sqlite3_mem, Ruby 4.1.0: only the 4 sqlite3 command-line dump tests fail, as on main", "bundle exec rubocop on the changed files"], skipped: ["postgresql and Active Model: all tests passed on 28ace142f1, which has the same code apart from one comment, not rerun", "mysql2 and trilogy", "the other Ruby versions of the CI matrix"]}
-state: reviewed
-pr:
+state: ready
+pr: 61183
 note: "2026-12-30: Thomas saw the diff, asked to drop the code comment and approved opening. ec7bebaae1 drops it and two test lines the regression test did not need. Each remaining test catches a mistake no other test in six related files catches: the first fails on main, the second when the schema reset for accessors is just deleted. 2026-12-29: found by the app-suite round of 2026-12-29 (Forem). A runtime attribute or has_delegated_json call has the same effect since e877f4b3e and 4d2b531e8 and is not covered. Rejected versions: only deleting the reset could store an encrypted value in plaintext; 00200a14d stopped plain Active Model classes from recomputing attributes; 3cba83c60 undefined the methods before recording the declaration, so a concurrent reader could bring back stale ones. Two differences from main remain, both listed in bench/upstream/sar1: a schema cache changed without reset_column_information, and a loaded child with its own attribute of the accessor's name."
 ownership: {date: 2026-12-29, checked: ["open PRs cross-referencing #60769","open PRs naming add_pending_accessor_modifications that change activemodel/lib/active_model/attribute_registration.rb, activerecord/lib/active_record/attributes.rb"], hits: []}
 passes:
