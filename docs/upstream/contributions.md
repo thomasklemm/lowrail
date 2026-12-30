@@ -1584,9 +1584,9 @@ None.
 
 ## Held
 
-- **Nine approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
-  approved this order: RIN1 (after RLL1 merges), CSL1, FP3, FP5, TEL1, FP1, FP4, FP6, FTK1. Regressions on main come
-  first. All nine have both reviews.
+- **Thirteen approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
+  left the order to the coordinator: SXR1, RIN1 (after RLL1 merges), CSL1, FP3, FP5, DEM1, TEL1, FP1, SXE1 (after SXR1
+  merges), DEP1, FP4, FP6, FTK1. SXR1 comes first because every developer on Rails 8.1 can hit it.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)
@@ -1608,7 +1608,7 @@ None.
   a new review. The same sweep of 17 apps found no other source worth a branch.
   [Record](runtime-classes.md), queue items [AMS1](../../bench/upstream/pr-queue/items/AMS1.md) and
   [LOO1](../../bench/upstream/pr-queue/items/LOO1.md).
-- **RHS1, sanitizing without Loofah's decorators (2026-12-30): built locally, not pushed.** It replaces LOO1, which was
+- **RHS1, sanitizing without Loofah's decorators (2026-12-30): dropped, built locally, not pushed.** It replaces LOO1, which was
   rejected, inside rails-html-sanitizer alone. A comment takes 48% to 58% fewer instructions with the same output, but among whole
   requests only Campfire's message list and message update moved, under ZJIT and in one of two rounds. One review approves its output, the other
   rates its guards L3. Thomas chooses between a shorter version with more gaps and dropping it.

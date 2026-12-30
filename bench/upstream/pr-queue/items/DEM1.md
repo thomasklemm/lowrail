@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2c800-eee6-7264-8bea-05bdf35b3f0a
 evidence: [bench/upstream/error_encoding]
 impact: "Old bug, also on 8.1: an exception is not logged at all, in production too, when its message is binary with non-ASCII characters and the template source or another message in the cause chain has non-ASCII characters as well. Ordinary code: raise with a Net::HTTP response body, rescued and re-raised with a message in German or French."
-rank: 7
+rank: 6
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "d520a4785aa9a5478ca2bdff61de2205761f7804", ran: ["bundle exec rake test in actionpack, Ruby 4.1.0: 4676 runs, 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
@@ -29,6 +29,7 @@ passes:
   - {reviewer: opus, orb: TU-035NnFNuuoUJW8dAgQRazV, head: "0b1a52fe7174d1a7fc45020d99dda5694bfcc73f", date: 2026-12-30, verdict: changes, open: "two inaccurate sentences and to_utf8 reassigning its argument; taken in d520a4785a"}
   - {reviewer: astra, orb: TU-035NmqfTskUp7GzUphw4DQ, head: "d520a4785aa9a5478ca2bdff61de2205761f7804", date: 2026-12-30, verdict: approve}
   - {reviewer: opus, orb: TU-035NnFNuuoUJW8dAgQRazV, head: "d520a4785aa9a5478ca2bdff61de2205761f7804", date: 2026-12-30, verdict: approve, open: "nit: no test covers a character without a UTF-8 equivalent"}
+  - {reviewer: thomas, head: "d520a4785aa9a5478ca2bdff61de2205761f7804", date: 2026-12-30, verdict: approve, open: "saw what breaks, the commit link and the recommendation; told us to decide, prioritise and open when a slot frees up"}
 ---
 
 # Log exceptions whose causes have messages in other encodings

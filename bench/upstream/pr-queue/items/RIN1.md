@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2c681-7d85-734f-9de1-aa6d564afe98
 evidence: [bench/upstream/rin1]
 impact: "Unreleased 8.2 regression: render(component) raises when render_in forwards its arguments to another render_in. With the New Relic agent every ViewComponent rendered on its own fails; also any decorator around a component."
-rank: 1
+rank: 2
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "85b085bf1b790e756b4e6f36c029f6345f7c3df9", ran: ["bundle exec rake test in actionview, Ruby 4.1.0: 0 failures", "bundle exec rake test in actionview and actionpack with RLL1 merged: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}

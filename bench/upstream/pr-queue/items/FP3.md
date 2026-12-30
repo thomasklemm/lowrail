@@ -11,7 +11,7 @@ base: main
 built_on: "d0b049e3135e607a48c359957869917320914601"
 impact: "Sharing an if: array silently limits a later callback to show. A frozen array raises at class definition on main and 8-1-stable."
 evidence: [bench/upstream/forgotten-places-1230/callbacks.rb, bench/upstream/forgotten-places-1230/conditions.rb, docs/upstream/forgotten-places-1230.md]
-rank: 5
+rank: 4
 risky: false
 contributing: "Read CONTRIBUTING and template. One change, explain why, failing regression test, no CHANGELOG for minor fixes. No CLA, sign-off or AI disclosure requested there. No AI_POLICY found."
 ci: {head: "3f612bde383c3a535351876e4443988f0188367d", ran: ["cd actionpack && PARALLEL_WORKERS=2 BUNDLE_GEMFILE=$PWD/../../ControllerGemfile bin/test (component bundle, 4689 runs, no skips)", "rubocop _1.90.0_ actionpack/lib/abstract_controller/callbacks.rb actionpack/test/controller/filters_test.rb"], skipped: ["Full Rails bundle and hosted Buildkite not run."]}
