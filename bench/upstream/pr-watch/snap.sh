@@ -107,6 +107,9 @@ jq --argjson com "$com" --argjson rev "$rev" --argjson xr "$xr" '.["foreign:rail
 # Our issue rails/rails#61155 (HOL2): issues.txt covers state, labels and comments; this adds PRs and issues by others that reference it (possible fixes).
 xr=$(gh api "repos/rails/rails/issues/61155/timeline?per_page=100" --paginate --jq '[.[]|select(.event=="cross-referenced" and .source.issue.user.login!="thomasklemm")|{id:.source.issue.html_url,u:.actor.login,t:.created_at,b:("linked from "+.source.issue.html_url+" "+.source.issue.title)}]' | jq -s add)
 jq --argjson xr "$xr" '.["foreign:rails/rails/issues/61155"] = {com:$xr, rev:[]}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"
+# Our issue rails/rails#61208 (array enums load the schema): issues.txt covers state, labels and comments; this adds PRs and issues by others that reference it (possible fixes).
+xr=$(gh api "repos/rails/rails/issues/61208/timeline?per_page=100" --paginate --jq '[.[]|select(.event=="cross-referenced" and .source.issue.user.login!="thomasklemm")|{id:.source.issue.html_url,u:.actor.login,t:.created_at,b:("linked from "+.source.issue.html_url+" "+.source.issue.title)}]' | jq -s add)
+jq --argjson xr "$xr" '.["foreign:rails/rails/issues/61208"] = {com:$xr, rev:[]}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"
 # Foreign PR ruby/ruby#17251 (eightbitraptor): our re-test answer 6652543942 at 2026-11-05T07:41:03Z. Track state, draft, head, later comments/reviews/review comments by others. Our 11-14 comment 6882169535 was deleted; its numbers are now an "Update 2026-11-14" in 6652543942 (edited 2026-11-14T19:07Z).
 T=2026-11-05T07:41:03Z
 p=$(gh api repos/ruby/ruby/pulls/17251)
