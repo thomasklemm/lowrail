@@ -55,15 +55,33 @@ them as on main ([runs](runs)):
 | 34 | `pluck` still marks the association as loaded: cdbac993d, below |
 | 4 | `to_a` and `first` see records built through the join model: the purpose of rails/rails 60877 |
 
-## Also from 66a63fcd9, not fixed here
+## Also from 66a63fcd9, fixed separately: HMT2
 
 [stale_keys.rb](stale_keys.rb) has three more differences from 8.1, found by Neon's review. The parent 7044c2890 behaves like
-8.1. No app hits them; HMT2 tracks them.
+8.1. No app hits them.
 
 * A built join record whose polymorphic type was cleared makes the association raise `NoMethodError`.
 * Through a `belongs_to` whose key was cleared, the association still returns the old record's rows.
 * Through a new record that already has an id, the association runs a query, hides rows inserted after the save, and raises
   under strict loading.
+
+81272a26e (fork branch `has-many-through-stale-keys-2`, one commit on 41345cb429) gives 8.1's output for all three
+([runs](runs)). It resets a stale association before reading it, and reads the associations of a new record from memory
+even when it has an id, unless they go through another association. [stale_keys_nested.rb](stale_keys_nested.rb) covers that
+exception: a nested association that has only a foreign key is still queried, as on main.
+
+dd6186d1b was rejected: it read those from memory too and so skipped a real foreign key.
+
+Rails tests: all of Active Record on SQLite, 11,209 runs, with the same 4 errors; all of Active Record on PostgreSQL, 12,695
+runs, 0 failures; association, autosave, nested-attributes, calculation and strict-loading tests on MariaDB 11.8 with Trilogy,
+2,719 runs, 0 failures.
+
+Left as on main: after `comment.people.to_a` and `comment.post = nil`, `comment.person_ids` keeps the old people. Rows
+already stored under a preset id are not read before the save, as on 8.1.
+
+rails/rails 58877 (open) overlaps. It fixes the cleared `belongs_to` and the strict-loading half of the preset id, and
+conflicts with main. rails/rails 60277 (open) makes the association's own reader follow a changed key, which is the `person_ids`
+case above, not these three.
 
 ## Not fixed: `one?`, `many?`, `pick` and `cache_key`
 
