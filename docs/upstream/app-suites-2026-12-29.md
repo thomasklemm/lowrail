@@ -79,6 +79,17 @@ right. icalendar uses this constructor for local date-times with a TZID, and 1 Z
 (rails/rails 61200).
 [Record](../../bench/upstream/twg1/README.md), [repro](../../bench/upstream/app_suites/time_with_zone_gap_datetime.rb).
 
+**OP9 (a, no fix built): `define_attribute_method` in a class body needs the model's table.** d74214f745, in rails/rails 59141,
+looks up the attribute's position in the schema before it defines the methods. If the table doesn't exist yet it raises
+`StatementInvalid`, and in an abstract class `TableNotSpecified`; 8.1 and the commit's parent define the methods. OpenProject
+does this at boot for its virtual attributes, so on main it can't create a new database. The commit removed a guard with the
+comment "Don't load the schema here, methods can be defined on classes without a table", and changed the Rails test that used
+a missing table to use `topics`. Neither its message nor the pull request says that this case should stop working. The
+`ArgumentError` for a name that isn't an attribute is deliberate (A59-1) and a separate matter. A fix would define the methods
+by name while the schema isn't loaded, as main already does when positions differ; as a shim it gives OpenProject its
+database and keeps the `ArgumentError` for a table that exists.
+[Repro](../../bench/upstream/app_suites/define_attribute_method_without_table.rb).
+
 **LA1 (b, with an effect nobody mentions): a negative enum scope no longer uses a partial index.** d81fbf33bc
 (rails/rails 55912, CHANGELOG and upgrade guide) makes `not_paid` include rows with NULL: its SQL went from `!= 1` to
 `!= 1 OR … IS NULL`, and c08989565f (rails/rails 55954) made that `IS DISTINCT FROM 1`. PostgreSQL can't match either
@@ -89,20 +100,23 @@ and the guide don't mention indexes. Rails could keep `!=` for a NOT NULL column
 the scope matches through a left join, so it needs a maintainer's decision. An app can declare its index with `IS
 DISTINCT FROM`. [Repro](../../bench/upstream/app_suites/enum_not_scope_partial_index.rb).
 
-**LA2 (b, with an effect nobody mentions): `Rails.cache.redis` is another client.** 5843a7b7f2 (rails/rails 57004) moved
-`RedisCacheStore` from the redis gem to redis-client. Its public reader `redis` used to give a `Redis` client, or a pool of
-them, and now gives a `RedisClient`, which has no `get`, `set`, `incrby` or `exists?`, only `call`. The rewrite is deliberate.
-The CHANGELOG says it "shouldn't be noticeable unless the cache is configured with the `:redis` argument", and neither the pull
-request, its review nor the upgrade guide mentions the reader. The reader has no documentation of its own. 79 Lago specs fail
-on it: its wallet reservation counter runs `Rails.cache.redis.then { |client| … incrby … }`. GitHub's code search finds
-`Rails.cache.redis` in 207 Ruby files, Forem, Canvas and dd-trace-rb among them. A CHANGELOG and upgrade guide entry would
-cover it. An app can call `client.call("INCRBY", …)`, or keep the old client by passing `redis:`, which is deprecated.
+**LA2 (b, not announced): `Rails.cache.redis` is another client.** 5843a7b7f2 (rails/rails 57004) moved `RedisCacheStore`
+from the redis gem to redis-client, on purpose. Its public but undocumented reader `redis` used to give a `Redis` client, or a
+pool of them. It now gives a `RedisClient`, which has no `get`, `set`, `incrby` or `exists?`, only `call`. The CHANGELOG,
+the upgrade guide and the pull request's discussion don't warn apps that use `Rails.cache.redis` about it; the CHANGELOG says the
+change "shouldn't be noticeable unless the cache is configured with the `:redis` argument". 79 Lago specs fail on it, mostly
+in its wallet reservation counter. GitHub's code search finds `Rails.cache.redis` in 207 Ruby files, Forem, Canvas and
+dd-trace-rb among them. It needs an entry in the upgrade guide, not a change to Rails. An app calls
+`client.call("INCRBY", key, amount)` instead, also on a pipeline; raw `EXPIRE` and `EXISTS` return 1, not true. Passing
+`redis: Redis.new(…)` keeps the old client until Rails 8.3, but gives a `DeprecatedRedisCacheStore`, which fails a check such as
+Lago's `is_a?(ActiveSupport::Cache::RedisCacheStore)`.
 [Repro](../../bench/upstream/app_suites/redis_cache_store_reader.rb), checked on the commit and its parent.
 
-**On 8-1-stable: nested transactions skip an adapter's `create_savepoint`.** aaaafbc7ff (rails/rails 60349, backported in 60352)
-is on 8-1-stable but in no release. It sends `SAVEPOINT` to the database even when the adapter overrides the method, as
-clickhouse-activerecord does, and over 1,000 Lago specs failed on 8-1. Main is fixed by 75a59b3259 (rails/rails 61174). The
-backports 61181 (8-1) and 61182 (8-0) are open, and **the next 8.1 release needs the first one**. Shimmed here.
+**On the stable branches: nested transactions skip an adapter's `create_savepoint`.** aaaafbc7ff on 8-1-stable (rails/rails
+60349, backported in 60352) and 3df91bfc9c on 8-0-stable came after the November releases, so no release has them. They send
+`SAVEPOINT` to the database even when the adapter overrides the method, as clickhouse-activerecord does, and over 1,000 Lago
+specs failed on 8-1. 75a59b3259 (rails/rails 61174) fixed main after our pin. **A release cut from today's 8-1-stable needs
+61181 or an equivalent fix, and one from 8-0-stable needs 61182**; both are open. Shimmed here.
 
 ## New since November, not regressions
 
