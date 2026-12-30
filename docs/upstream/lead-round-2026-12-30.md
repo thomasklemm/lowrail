@@ -3,7 +3,7 @@
 Wrong behaviour is worth fixing when private apps can plausibly hit it, even without a known public app (Thomas,
 2026-12-30). By that measure four fixes were opened: RLC1 (apps with flipflop don't boot), TCB1 (a tag builder escapes
 its block's HTML), FRJ1 (`from_json` skips a model's own `attributes=`) and CIR1 (a route name taken by Rails), rails/rails
-61237 to 61240. CMN1 is reworked and held for Thomas.
+61237 to 61240. CMN1 was reworked and opened as 61244.
 
 CMN1 is wider than the audit found: on Redis, main reruns the block for two objects with the same cache key without
 any local cache. CRM1 is not worth a PR: single raw reads share their string with the local cache on 8.1 too. The

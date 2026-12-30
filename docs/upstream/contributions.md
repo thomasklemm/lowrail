@@ -27,8 +27,8 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-30)
 
-**307 PRs in 48 repositories: 182 merged, 64 closed unmerged, 61 open (no drafts).** rails/rails: 114 merged, 30 closed,
-12 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:14 UTC, issues at 10:51 UTC, with the search and exclusions of
+**309 PRs in 48 repositories: 182 merged, 64 closed unmerged, 63 open (no drafts).** rails/rails: 114 merged, 30 closed,
+14 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 17:31 UTC, issues at 10:51 UTC, with the search and exclusions of
 [Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 115, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
@@ -1477,6 +1477,8 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61240](https://github.com/rails/rails/pull/61240) (CIR1), leave the `inbound_emails` route name to the app ([item](../../bench/upstream/pr-queue/items/CIR1.md)). **Ready**, opened 2026-12-30, head `f21fb1a434`.
   - [#61241](https://github.com/rails/rails/pull/61241) (UFC1), store unlinked files, such as Puma's large request bodies, in Active Storage ([item](../../bench/upstream/pr-queue/items/UFC1.md)). **Ready**, opened 2026-12-30, head `0f1d57bbc7`.
   - [#61242](https://github.com/rails/rails/pull/61242) (SEL1), log errors in streamed templates again ([item](../../bench/upstream/pr-queue/items/SEL1.md)). **Ready**, opened 2026-12-30, head `d05976bb35`.
+  - [#61244](https://github.com/rails/rails/pull/61244) (CMN1), keep cache hits for objects that share a cache key ([item](../../bench/upstream/pr-queue/items/CMN1.md)). **Ready**, opened 2026-12-30, head `05eee6eac4`.
+  - [#61245](https://github.com/rails/rails/pull/61245) (AJC1), send `as: :json` test requests without params as JSON again ([item](../../bench/upstream/pr-queue/items/AJC1.md)). **Ready**, opened 2026-12-30, head `3508749aa1`.
 
 ### Importmap — rails/importmap-rails
 
@@ -1573,7 +1575,7 @@ None.
 
 ## Held
 
-- **Rails 8.2 cache multi reads (2026-12-30).** [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits
+- **Rails 8.2 cache multi reads (2026-12-30).** Opened as #61244: [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits
   for two objects with one cache key. Default Redis [regressed](rails-82-differential.md) without a local cache in
   #57004, then warm hits and `redis:` regressed in #60918. [CRM1](../../bench/upstream/pr-queue/items/CRM1.md)
   stays held: single raw reads already share strings with the local cache on 8.1.

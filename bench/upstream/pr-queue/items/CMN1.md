@@ -13,9 +13,9 @@ evidence: [bench/upstream/cmn1, docs/upstream/rails-82-differential.md]
 impact: "Two distinct objects sharing a cache key can turn a hit into a remote write on Rails 8.2. Default Redis regressed without LocalCache in 57004. Warm hits and the redis: option regressed in 60918. Memcached already missed cold on 8.1.4.1. No census caller confirmed."
 contributing: "Rails CONTRIBUTING and template: one change, explain why, failing regression test, no CHANGELOG for minor bug fixes, ready PR only."
 ci: {head: "05eee6eac422329f0e56f81279944a402c9f8676", ran: ["Ruby 4.1.0, cache tests seed 6432 with a focused bundle, Redis and Memcached", "rubocop on changed files", "shared_key.rb, versions.rb, neighbors.rb, collection.rb and probe.rb with fixed, interpreter, YJIT and ZJIT"], skipped: ["full Rails bundle and CI matrix"]}
-state: held
-pr:
-note: "Hold for Thomas. Private apps can plausibly hit this. Shared test fails in five of seven configurations on base without LocalCache. Rechecked both introducing commits and their parents. Assumes stable keys: probe.rb buffer shows the last value twice on unnamespaced Redis if cache_key mutates a prior key, as on 8.1.4.1."
+state: ready
+pr: 61244
+note: "Private apps can plausibly hit this. Shared test fails in five of seven configurations on base without LocalCache. Rechecked both introducing commits and their parents. Assumes stable keys: probe.rb buffer shows the last value twice on unnamespaced Redis if cache_key mutates a prior key, as on 8.1.4.1."
 ownership: {date: 2026-12-30, checked: ["read_multi normalized, same key, fetch_multi duplicate; recent Redis store changes"], hits: ["59145 optimizes normalization but still maps a key to one name"]}
 neighbors: >-
   Checked both introducing diffs and searched all Rails framework libraries for multi reads and normalized key indexes.
@@ -45,6 +45,7 @@ passes:
   - {reviewer: opus, orb: TU-035NlrKYDGo5hV9SpTKOyJ, head: "0f210418c10fecf3da105d4beed7a6d709954a1d", date: 2026-12-30, verdict: approve, open: "Code only. Flagged version precedence and the separate pending write issue."}
   - {reviewer: astra, orb: TU-035NlrXpKx1jMJHLNNILD2, head: "05eee6eac422329f0e56f81279944a402c9f8676", date: 2026-12-30, verdict: approve, open: "No additional blockers. Checked version order, expiry and distinct aliases."}
   - {reviewer: opus, orb: TU-035NlrKYDGo5hV9SpTKOyJ, head: "05eee6eac422329f0e56f81279944a402c9f8676", date: 2026-12-30, verdict: approve, open: "Opus 5.6 verified the rendering example, both version orders and the regression boundaries. No blockers."}
+  - {reviewer: thomas, head: "05eee6eac422329f0e56f81279944a402c9f8676", date: 2026-12-30, verdict: approve, open: "saw the rendering example, who can hit it, the accepted difference, the commit link and the recommendation; told us to go with it"}
 ---
 
 # Keep cache hits for objects that share a cache key
@@ -55,4 +56,4 @@ Take `Card = Struct.new(:cache_key, :title)` and `_card.html.erb` containing `<%
 
 On 8.1.4.1 Redis returns `Second`, `SecondSecond`, `Second`. Memcached already misses unless a single read warmed the local cache. Default Redis regressed in #57004, warm local hits and the `redis:` option in #60918.
 
-Index by key and name so `read_multi` keeps both hits while fetching each key once. This assumes stable keys and can change which hit wins when equal records with different keys appear alongside a key string.
+Index by key and name so both objects keep their hit while each key is still fetched once. One result changes: with cache versioning off, `read_multi(current, old, old.cache_key)` now returns the old entry for both records, because they're equal as Hash keys.

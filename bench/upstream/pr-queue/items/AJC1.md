@@ -20,13 +20,14 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "3508749aa1cfdc95f6a772563acb46e5c53522f3", ran: ["bundle exec rake test in actionpack, Ruby 4.1.0: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
-state: held
-pr:
-note: "2026-12-30: held for Thomas to decide on opening. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Looked left and right: the rest of 57140, controller tests, follow_redirect! and the other encoders; GBD1 is the other fault in 57140. If a maintainer doesn't want the content type on GET, (body_params || method != :get) is the fallback."
+state: ready
+pr: 61245
+note: "2026-12-30: opened with Thomas's OK. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Looked left and right: the rest of 57140, controller tests, follow_redirect! and the other encoders; GBD1 is the other fault in 57140. If a maintainer doesn't want the content type on GET, (body_params || method != :get) is the fallback."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #57140","open PRs naming process that change actionpack/lib/action_dispatch/testing/integration.rb"], hits: []}
 passes:
   - {reviewer: astra, orb: TU-035Nl8KteH2WL0X22mEyex, head: "3508749aa1cfdc95f6a772563acb46e5c53522f3", date: 2026-12-30, verdict: approve, open: "no blockers in 7,040 requests per tree; a GET with params gets an empty wrapper key from parameter wrapping"}
   - {reviewer: opus, orb: TU-035Nl8N8Mc0pz4wE5s8RB1, head: "3508749aa1cfdc95f6a772563acb46e5c53522f3", date: 2026-12-30, verdict: approve, open: "no blockers; the test covers POST, not GET"}
+  - {reviewer: thomas, head: "3508749aa1cfdc95f6a772563acb46e5c53522f3", date: 2026-12-30, verdict: approve, open: "saw what breaks, who can hit it, the commit link and the recommendation; told us to go with it"}
 ---
 
 # Send `as: :json` test requests without params as JSON again

@@ -1,13 +1,13 @@
 # Upstream inventory · 2026-12-30
 
-**61 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
+**63 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
 The counts and the six newest Rails PRs were read again at 15:59 UTC.
 
-Since October 19: **307 PRs, 182 merged, 64 closed unmerged, 61 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 114 merged, 30 closed and 12 open. GitHub's own count of merged Rails PRs is 115, because it includes one
+Since October 19: **309 PRs, 182 merged, 64 closed unmerged, 63 open** ([ledger](contributions.md#counts-2026-12-30)).
+rails/rails has 114 merged, 30 closed and 14 open. GitHub's own count of merged Rails PRs is 115, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -119,6 +119,8 @@ from 2012.
 | [rails/rails#61240](https://github.com/rails/rails/pull/61240) | CIR1 | 2026-12-30 | running | Leave the `inbound_emails` route name to the app |
 | [rails/rails#61241](https://github.com/rails/rails/pull/61241) | UFC1 | 2026-12-30 | running | Accept unlinked files in Active Storage |
 | [rails/rails#61242](https://github.com/rails/rails/pull/61242) | SEL1 | 2026-12-30 | running | Log errors in streamed templates again |
+| [rails/rails#61244](https://github.com/rails/rails/pull/61244) | CMN1 | 2026-12-30 | running | Keep cache hits for objects that share a cache key |
+| [rails/rails#61245](https://github.com/rails/rails/pull/61245) | AJC1 | 2026-12-30 | running | Send `as: :json` test requests without params as JSON again |
 
 ### Open issues
 
