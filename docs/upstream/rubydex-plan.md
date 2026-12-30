@@ -93,6 +93,7 @@ matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each
 
 4. Random edit sequences comparing an incremental graph with a fresh one, run 2026-12-30: RDX16 (process abort), RDX17
    (stale singleton ancestors, held), RDX18 (lost singleton classes) and an abort in another contributor's PR #1088
+   ([reported there](https://github.com/Shopify/rubydex/pull/1088#issuecomment-8217911380) 2026-12-30, approved by Thomas; he sees any answer to a reply before it is posted)
    ([evidence](../../bench/upstream/rubydex_census/edits/README.md)).
 
 Then: the oracle on booted census apps.

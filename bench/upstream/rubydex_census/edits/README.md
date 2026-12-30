@@ -55,7 +55,8 @@ Four findings:
   RDX16 fixes. The other cases in that file match main once the `extend` is indexed from the start (`joint17.rb`).
 * **#1088**, another contributor's open PR, aborts on a plain first index. An earlier base contained it, and that caused
   the aborts in sure and mastodon. Alone on main it aborts on mastodon and on sure without a tenth of its files; main
-  doesn't. Two reduced cases: `pr1088.rb`. [Draft comment](pr1088.md), not posted.
+  doesn't. Two reduced cases: `pr1088.rb`. [Comment](pr1088.md),
+  [posted 2026-12-30](https://github.com/Shopify/rubydex/pull/1088#issuecomment-8217911380).
 
 ## Differences left, no fix started
 
