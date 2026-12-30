@@ -111,8 +111,8 @@ from 2012.
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
 | [rails/rails#61221](https://github.com/rails/rails/pull/61221) | OP9 | 2026-12-30 | passed | Define attribute methods before the table exists again |
 | [rails/rails#61222](https://github.com/rails/rails/pull/61222) | HCC1 | 2026-12-30 | passed | Skip a zero counter update on a new owner with an empty counter |
-| [rails/rails#61225](https://github.com/rails/rails/pull/61225) | CSR1 | 2026-12-30 | running | Verify CSRF tokens outside controllers again |
-| [rails/rails#61226](https://github.com/rails/rails/pull/61226) | TSD1 | 2026-12-30 | running | Keep join-table `IN` conditions when deleting through `has_many :through` |
+| [rails/rails#61225](https://github.com/rails/rails/pull/61225) | CSR1 | 2026-12-30 | passed | Verify CSRF tokens outside controllers again |
+| [rails/rails#61226](https://github.com/rails/rails/pull/61226) | TSD1 | 2026-12-30 | passed | Keep join-table `IN` conditions when deleting through `has_many :through` |
 
 ### Open issues
 
