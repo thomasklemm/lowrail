@@ -236,10 +236,10 @@ a failure counts as a flake when fewer than half of the sibling jobs of its buil
 
 | Test | Red builds | Last seen | Cause | Status |
 |---|---:|---|---|---|
-| `SystemTestCaseTest`, `Capybara.app_host` | 5 | 140208, Dec 23 | downloads Chrome through Selenium Manager; Google answers 429 | fix ready: STC1 |
+| `SystemTestCaseTest`, `Capybara.app_host` | 5 | 140208, Dec 23 | downloads Chrome through Selenium Manager; Google answers 429 | open: rails/rails#61202 (STC1) |
 | `EventedFileUpdateCheckerTest#test_notifies_forked_processes` | 3 (and one on 8-1-stable), all Ruby 3.3 | 139069, Dec 15 | not established; the forked listener never sees the touch | open |
-| `ContinuousIntegrationTest#test_parallel_group_timing` | 2 | 140350, Dec 24 | allows 0.35 s for 0.2 s of sleep; CI took 0.351 and 0.353 s | fix ready: CIG1 |
-| `QueryIntentTest`, backoff past the retry deadline | 2 | 140973, Dec 30 | the first attempt takes longer than the 0.1 s deadline | fix ready: QRD1 |
+| `ContinuousIntegrationTest#test_parallel_group_timing` | 2 | 140350, Dec 24 | allows 0.35 s for 0.2 s of sleep; CI took 0.351 and 0.353 s | open: rails/rails#61204 (CIG1) |
+| `QueryIntentTest`, backoff past the retry deadline | 2 | 140973, Dec 30 | the first attempt takes longer than the 0.1 s deadline | open: rails/rails#61203 (QRD1) |
 | `AdapterThreadSafetyTest#test_#active?_is_synchronized` | 1 on main after rails/rails#61116 | 140978, Dec 30 | not established, see below | open |
 | `ActiveRecordTest`, `.disconnect_all!` | 1 on main's code (postgresql), 3 on backports | 140521, Dec 25 | the backports: rails/rails#60527 explains it; postgresql not established | open |
 | `TimeTravelTest#test_time_helper_freeze_time` | 1 | 139164, Dec 16 | reads the clock on both sides of a second | too rare |

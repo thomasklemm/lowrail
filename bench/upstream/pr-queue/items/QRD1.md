@@ -20,13 +20,14 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; no CHANGELOG for test changes"
 ci: {head: "ef9289c73562153c23f3d993318f8ddfb7d32717", ran: ["the file on sqlite3_mem, sqlite3_ractor and trilogy with MariaDB, Ruby 4.1.0: 18 runs each, no failures", "rubocop on the changed file"], skipped: ["the other Ruby versions of the CI matrix"]}
-state: held
-pr:
-note: "2026-12-30: found by the second flaky-test survey. A 0.15 s stall in the first attempt reproduces the CI error before and passes after. Giving up after the backoff when the deadline has passed fails the new test. Held for Thomas to approve opening."
+state: ready
+pr: 61203
+note: "2026-12-30: found by the second flaky-test survey. A 0.15 s stall in the first attempt reproduces the CI error before and passes after. Giving up after the backoff when the deadline has passed fails the new test."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #60315"], hits: []}
 passes:
   - {reviewer: astra, orb: TU-035NdARfzdRcAdnxJz749Y, head: "ef9289c73562153c23f3d993318f8ddfb7d32717", date: 2026-12-30, verdict: approve, open: "reproduced the CI error with a 0.15 s stall; nothing to change"}
   - {reviewer: neon, orb: TU-035NdAW1okATdJSOJI3mOp, head: "ef9289c73562153c23f3d993318f8ddfb7d32717", date: 2026-12-30, verdict: approve, open: "nothing to change; suggests an extra assertion that the budget expired, not taken"}
+  - {reviewer: thomas, head: "ef9289c73562153c23f3d993318f8ddfb7d32717", date: 2026-12-30, verdict: approve, open: "told us to follow our recommendation, which was to open it"}
 ---
 
 # Fix flaky retry deadline test in `QueryIntentTest`

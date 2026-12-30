@@ -20,13 +20,14 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; no CHANGELOG for test changes"
 ci: {head: "23397f2ad56afdc609d5a2b2280171bcc6138935", ran: ["the eight tests on Ruby 4.1.0 with the download blocked: all fail before, all pass after", "test_runner_test.rb in full: 99 runs, 4 failures that main has too in this orb (no sqlite3 command, no MySQL user)", "rubocop on the changed files"], skipped: ["the other Ruby versions of the CI matrix"]}
-state: held
-pr:
-note: "2026-12-30: found by the second flaky-test survey. Replaces fbef978b64, which changed only the app_host test; Astra's review found the other seven and that the app_host test no longer checked its precedence over the server URL. Reversing the precedence now fails the test. Held for Thomas to approve opening."
+state: ready
+pr: 61202
+note: "2026-12-30: found by the second flaky-test survey. Replaces fbef978b64, which changed only the app_host test; Astra's review found the other seven and that the app_host test no longer checked its precedence over the server URL. Reversing the precedence now fails the test."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #36741"], hits: []}
 passes:
   - {reviewer: astra, orb: TU-035NdARfzdRcAdnxJz749Y, head: "23397f2ad56afdc609d5a2b2280171bcc6138935", date: 2026-12-30, verdict: approve, open: "reviewed as e2101a241f, same tree; a regression probe fails each of the eight tests; the message now quotes a failed Chrome download instead of a ChromeDriver one"}
   - {reviewer: neon, orb: TU-035NdAW1okATdJSOJI3mOp, head: "23397f2ad56afdc609d5a2b2280171bcc6138935", date: 2026-12-30, verdict: approve, open: "reviewed as e2101a241f, same tree; all eight fail offline before and pass after; library mutations fail each of the eight"}
+  - {reviewer: thomas, head: "23397f2ad56afdc609d5a2b2280171bcc6138935", date: 2026-12-30, verdict: approve, open: "told us to follow our recommendation, which was to open it"}
 ---
 
 # Don't download Chrome in Railties tests
