@@ -3,7 +3,7 @@
 The apps' suites found seven new Rails regressions, and reviews of our fixes found four more cases that no app hits. HMT1,
 SAR1, HMT2, PLK1 and TWG1 are merged (rails/rails 61165, 61183, 61184, 61185 and 61200). The author of AJK1's change
 fixed it himself in rails/rails 61168, merged on 2026-12-30. OP9's fix is merged as
-rails/rails 61221; CSR1's is open as 61225. HMT3 and RDO1 are recorded without a fix of ours.
+rails/rails 61221, CSR1's as 61225. HMT3 and RDO1 are recorded without a fix of ours.
 DS1 from November still stops Discourse, and its fix is open there. We attribute every other main-only failure to a
 deliberate change, a gem, or an app's use of private API.
 
@@ -21,6 +21,8 @@ use of private API. Compatibility fixes for (b) to (d) wait for the beta and are
 Decidim, Zammad, Lago and OpenProject ran a day later on the same two Rails commits, each at its head of 2026-12-30. Manifest:
 [round-app-suites-2026-12-29-four.yml](../../bench/upstream/readiness/round-app-suites-2026-12-29-four.yml); raw runs:
 [71e53a6a1e.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/1e5460d26085891f0f608b800f299dffbbdf8638/bench/upstream/readiness/round-app-suites-2026-12-29-four/71e53a6a1e.tar.xz).
+
+Main `f9c05d0874` ran again on 2026-12-30, alone and with our 30 open fixes: [our fixes together](our-fixes-2026-12-30.md).
 
 ## Results
 
@@ -109,7 +111,7 @@ The assignment is accepted and dropped on save, where 8.1 raises `ReadonlyAttrib
 does `record[:title] =`. Astra confirmed it as a regression: 59191 accepts only that a later change of the setting has no
 effect. Found by OP9's review; no app in the round hits it. [Repro](../../bench/upstream/op9/readonly.rb).
 
-**CSR1 (a, fix open as rails/rails 61225): omniauth-rails_csrf_protection raises `NameError` when it checks a token.** Its verifier includes
+**CSR1 (a, merged as rails/rails 61225): omniauth-rails_csrf_protection raises `NameError` when it checks a token.** Its verifier includes
 `ActionController::RequestForgeryProtection` in a class that isn't a controller. On a protected POST, the token fallback
 raises before it checks the token if `Sec-Fetch-Site` is missing or `none`, so OmniAuth rejects a sign-in with a valid
 token. Since f5a1915f1d (rails/rails 56350) that path logged through `logger`, and since daa6fae399 (56355) it reports an

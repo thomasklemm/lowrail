@@ -1,0 +1,367 @@
+# Rails main against the same commit with our 30 open and reviewed fixes on top (docs/upstream/our-fixes-2026-12-30.md).
+# Generated from the two manifests of 2026-12-29, which explain the setups: the same app commits, bumps and shims, with
+# the shims for main on both trees. The candidate commit is local; rebuild it with our-fixes/combine.sh.
+# Run with --work PATH/gems/NAME, as Zammad needs.
+ruby: 4.1.0
+rails:
+  base: f9c05d0874a8cbc97a58b15b10fdd0df8edd7559
+  candidate: 56029204b8099210aa615f62ec7e13f3ffdb4d2a
+seeds:
+- 4242
+- 1717
+alone_runs: 5
+alone_max: 20
+timeout: 3600
+suites:
+  mastodon-shimmed:
+    repo: https://github.com/mastodon/mastodon
+    ref: aa681189f3ef03f319cdb8674c3bdb623f6da4f1
+    framework: rspec
+    services:
+    - postgres
+    - redis
+    env:
+      RAILS_ENV: test
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASS: ''
+      DB_NAME: mastodon
+      ALLOW_NOPAM: 'true'
+      OIDC_ENABLED: 'true'
+      OIDC_SCOPE: read
+      SAML_ENABLED: 'true'
+      CAS_ENABLED: 'true'
+      BUNDLE_WITH: test
+      BUNDLE_WITHOUT: development:pam_authentication
+      DISABLE_DATABASE_ENVIRONMENT_CHECK: '1'
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+      MISE_NODE_VERSION: '24'
+    bumps:
+      rspec-rails: 8.1.2
+      flatware-rspec:
+        git: https://github.com/briandunn/flatware
+        ref: e0802b8a815e1fc7d17dab9008259b47a5aba5eb
+    shims:
+    - mise exec node@24 -- yarn install --immutable
+    - patch: round-app-suites/mastodon-main-shims.patch
+    setup:
+    - bin/rails assets:precompile
+    test: bin/rails db:drop db:create db:schema:load && flatware fan -w 8 bin/rails db:test:prepare && flatware rspec -w 8 </dev/null
+    single: bin/rails db:test:prepare && rspec {id}
+    ruby: 4.1.0
+    timeout: 3600
+  rubygems:
+    repo: https://github.com/rubygems/rubygems.org
+    ref: be3340688555aced9a7b9e4637f0a4979708f77e
+    alone_max: 0
+    framework: minitest
+    services:
+    - postgres
+    - memcached
+    env:
+      RAILS_ENV: test
+      DB_HOST: 127.0.0.1
+      PARALLEL_WORKERS: 6
+      BUNDLE_WITHOUT: avo:development
+      DISABLE_DATABASE_ENVIRONMENT_CHECK: '1'
+    bumps:
+      datadog: 2.50.0
+    shims:
+    - cp config/database.yml.sample config/database.yml
+    setup:
+    - bin/rails db:drop db:create db:schema:load && RAILS_GROUPS=assets bin/rails assets:precompile && ls public/assets/tailwind*.css
+    test: bin/rails db:drop db:create db:schema:load && bin/rails test
+    ruby: 4.1.0
+    timeout: 3600
+  spree-core:
+    repo: https://github.com/spree/spree
+    ref: c16c104eb503e62d404252428e88cb5aa487b033
+    ruby: 4.0.10
+    framework: rspec
+    services:
+    - postgres
+    gemfile: spree/core/Gemfile
+    alone_max: 10
+    env:
+      DB: postgres
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: postgres
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      LIB: core
+    shims:
+    - patch: round-app-suites/spree-readiness.patch
+    setup:
+    - 'ruby -rbundler -e ''p = ENV["BUNDLE_PATH"]; Bundler.with_unbundled_env { exit system({ "BUNDLE_PATH" => p }, "bundle", "install", "--quiet", "--gemfile", "spree/Gemfile") }'' && cd spree/$LIB && db=spree_${LIB}_spree_test_$READINESS_TREE && for i in "" 2 3 4; do dropdb --if-exists $db$i; done && rake test_app && n=$(psql -Atc "select count(*) from information_schema.tables where table_schema=''public''" $db) && { [ "$n" -ge 200 ] || { echo "test_app: $n tables in $db"; cd spec/dummy && RAILS_ENV=test bin/rails db:migrate; exit 1; }; } && for i in 2 3 4; do createdb -T $db $db$i; done'
+    test: cd spree/$LIB && parallel_rspec -n 4 --group-by filesize spec
+    single: cd spree/$LIB && rspec {id}
+    timeout: 3600
+  spree-api:
+    repo: https://github.com/spree/spree
+    ref: c16c104eb503e62d404252428e88cb5aa487b033
+    ruby: 4.0.10
+    framework: rspec
+    services:
+    - postgres
+    gemfile: spree/api/Gemfile
+    alone_max: 10
+    env:
+      DB: postgres
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: postgres
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      LIB: api
+    shims:
+    - patch: round-app-suites/spree-readiness.patch
+    setup:
+    - 'ruby -rbundler -e ''p = ENV["BUNDLE_PATH"]; Bundler.with_unbundled_env { exit system({ "BUNDLE_PATH" => p }, "bundle", "install", "--quiet", "--gemfile", "spree/Gemfile") }'' && cd spree/$LIB && db=spree_${LIB}_spree_test_$READINESS_TREE && for i in "" 2 3 4; do dropdb --if-exists $db$i; done && rake test_app && n=$(psql -Atc "select count(*) from information_schema.tables where table_schema=''public''" $db) && { [ "$n" -ge 200 ] || { echo "test_app: $n tables in $db"; cd spec/dummy && RAILS_ENV=test bin/rails db:migrate; exit 1; }; } && for i in 2 3 4; do createdb -T $db $db$i; done'
+    test: cd spree/$LIB && parallel_rspec -n 4 --group-by filesize spec
+    single: cd spree/$LIB && rspec {id}
+    timeout: 3600
+  discourse-shimmed:
+    repo: https://github.com/discourse/discourse
+    ref: ad9399910cbbbefb4cc25fcfd5563604b72175ec
+    framework: rspec
+    services:
+    - postgres
+    timeout: 5400
+    alone_max: 6
+    env:
+      RAILS_ENV: test
+      BUNDLE_VERSION: system
+      BUNDLE_WITHOUT: development
+      LD_PRELOAD: "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2"
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      DISCOURSE_DEV_DB_USERNAME: postgres
+      PARALLEL_TEST_PROCESSORS: 8
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+      MISE_NODE_VERSION: '24'
+    bumps:
+      rspec-rails: 8.1.2
+      google-protobuf:
+        version: 4.36.2
+        force_ruby_platform: true
+    shims:
+    - mise exec ruby@$ECO_RUBY -- bash $READINESS_MANIFEST_DIR/../ruby-differential/overlays/discourse.sh
+    - mise exec node@24 -- pnpm install --frozen-lockfile
+    - 'sed -i ''s/foreign_key: %i\[chatable_id chatable_type\],/as: :chatable,/'' plugins/chat/lib/chat/category_extension.rb'
+    - sed -i 's#^require .rspec/mocks/syntax.#&\nrequire "rspec/mocks/argument_matchers"#' spec/support/mocks.rb
+    - patch: round-app-suites/discourse-main-shims.patch
+    setup:
+    - for db in discourse_test discourse_test_multisite discourse_test_{1..8}; do dropdb --if-exists $db; done && createdb discourse_test && bin/rake db:migrate && $READINESS_MANIFEST_DIR/round-app-suites/discourse-seeded.sh && bin/rake parallel:clone
+    - bin/rake assets:precompile:asset_processor assets:precompile:pretty_text
+    test: for db in discourse_test discourse_test_multisite discourse_test_{1..8}; do dropdb --if-exists $db; done && createdb discourse_test && bin/rake db:migrate && $READINESS_MANIFEST_DIR/round-app-suites/discourse-seeded.sh && bin/rake parallel:clone && bin/turbo_rspec --seed $SEED --format progress
+    single: bin/rspec {id}
+    ruby: 4.1.0
+  forem-shimmed:
+    repo: https://github.com/forem/forem
+    ref: b0dedf30f10301ab8c0a65c1ec7e3913439c2bef
+    ruby: 3.3.13
+    framework: rspec
+    services:
+    - postgres
+    - redis
+    timeout: 5400
+    alone_max: 10
+    env:
+      RAILS_ENV: test
+      BUNDLE_VERSION: system
+      RUBY_DEBUG_ENABLE: '0'
+      SKIP_JS_BUILD: '1'
+      MISE_DISABLE_TOOLS: postgres,redis,node,yarn
+      ZONEBIE_TZ: Central Time (US & Canada)
+      BROWSER_PATH: "/usr/bin/google-chrome"
+      DISABLE_DATABASE_ENVIRONMENT_CHECK: '1'
+      DATABASE_URL_TEST: postgres://postgres@127.0.0.1:5432/forem_1
+      REDIS_URL: redis://127.0.0.1:6379/1
+      WORKER_ENV: DATABASE_URL_TEST=postgres://postgres@127.0.0.1:5432/forem_%n REDIS_URL=redis://127.0.0.1:6379/%n
+      WORKER_SETUP: redis-cli -n $TEST_ENV_NUMBER flushdb >/dev/null; dropdb -h 127.0.0.1 -U postgres --if-exists forem_$TEST_ENV_NUMBER && createdb -h 127.0.0.1 -U postgres -T forem_template_$READINESS_TREE forem_$TEST_ENV_NUMBER
+    bumps:
+      cld3:
+        git: file:///tmp/readiness-gems/cld3
+        branch: main
+      amazing_print: 3.0.0
+      bullet: 8.3.1
+      carrierwave: 3.1.4
+      rspec-rails: 8.1.2
+    shims:
+    - echo 3.3.13 > .ruby-version && cp .env_sample .env
+    - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh cld3 3.7.0
+    - patch: round-app-suites/forem-test-deprecations.patch
+    - sed -i '/StatementCache.prepend(ActiveRecordStatementCacheRetryable)/d' config/initializers/timeout.rb
+    - bash $READINESS_MANIFEST_DIR/round-app-suites/forem-js.sh
+    - patch: round-app-suites/forem-main-shims.patch
+    - patch: round-app-suites/routes-hash-shim.patch
+    setup:
+    - DATABASE_URL_TEST=postgres://postgres@127.0.0.1:5432/forem_template_$READINESS_TREE bin/rails db:drop db:create db:schema:load
+    - PATH=$PWD/tmp/readiness-bin:$(mise where node@22)/bin:$PATH SKIP_YARN_INSTALL=true env -u SKIP_JS_BUILD bin/rails assets:precompile && ls app/assets/builds/admin.js
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 4 size
+    single: createdb -h 127.0.0.1 -U postgres -T forem_template_$READINESS_TREE forem_1 2>/dev/null; rspec {id}
+  zammad-shimmed:
+    repo: https://github.com/zammad/zammad
+    ref: f24e1084e288695713cf77c6db1cb498acf9d2f7
+    framework: rspec
+    services:
+    - postgres18
+    - redis
+    env:
+      RAILS_ENV: test
+      Z_LOCALES: en-us:de-de
+      TZ: Europe/London
+      RAILS_SERVE_STATIC_FILES: 'true'
+      CI_SKIP_ASSETS_PRECOMPILE: 'true'
+      REDIS_URL: redis://127.0.0.1:6379/1
+      MAILNAME: mail.test.dc.zammad.com
+      MAIL_SERVER: mail
+      MAIL_ADDRESS: zammad@mail.test.dc.zammad.com
+      MAIL_PASS: zammad
+      DISABLE_DATABASE_ENVIRONMENT_CHECK: '1'
+      LD_PRELOAD: "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2"
+    bumps:
+      rspec-rails: 8.1.2
+    shims:
+    - 'printf ''test:\n  adapter: postgresql\n  encoding: utf8\n  pool: 50\n  host: 127.0.0.1\n  port: 5418\n  username: postgres\n  database: <%%= ENV.fetch("LOWRAIL_DB", "zammad_tpl_" + ENV.fetch("READINESS_TREE")) %%>\n'' > config/database.yml'
+    - sed -i 's/build_bind_attribute(:login, login)/build_bind_attribute(table[:login], login)/' app/models/user.rb
+    - sed -i 's/show_exceptions = false/show_exceptions = :none/' config/environments/test.rb
+    setup:
+    - dropdb -h 127.0.0.1 -p 5418 -U postgres --if-exists zammad_tpl_$READINESS_TREE; bundle exec rake zammad:db:init
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/zammad.sh
+    single: bash $READINESS_MANIFEST_DIR/round-app-suites/zammad.sh {id}
+    ruby: 4.0.10
+    timeout: 7200
+  sure-shimmed-sql:
+    repo: https://github.com/we-promise/sure
+    ref: d10935d839fabf4f1e11e5a8e84db7d68c3cb175
+    alone_max: 0
+    framework: minitest
+    services:
+    - postgres18
+    - redis
+    env:
+      RAILS_ENV: test
+      BUNDLE_VERSION: system
+      PARALLEL_WORKERS: 6
+      PLAID_CLIENT_ID: foo
+      PLAID_SECRET: bar
+      DATABASE_URL: postgres://postgres@127.0.0.1:5418
+      REDIS_URL: redis://127.0.0.1:6379/9
+      DISABLE_DATABASE_ENVIRONMENT_CHECK: '1'
+    bumps:
+      lookbook: 2.3.17
+      faraday-retry: 2.4.0
+      faraday-multipart: 1.2.0
+      faraday-follow_redirects: 0.5.0
+      i18n-tasks: 1.3.0
+      rqrcode: 3.2.0
+      rqrcode_core: 2.1.0
+      unicode-emoji: 4.3.0
+      skylight: 7.2.0
+      stackprof: 0.2.28
+    test: bin/rails db:drop db:create db:schema:load && bin/rails test
+    shims:
+    - sed -i 's/insert_after Rack::Sendfile, Rack::Deflater/insert_before ActionDispatch::Static, Rack::Deflater/; s/insert_before Rack::Sendfile, AssetCacheControl/insert_before Rack::Deflater, AssetCacheControl/' config/application.rb
+    - patch: round-app-suites/sure-sql-shims.patch
+    ruby: 4.1.0
+    timeout: 3600
+  lago-shimmed:
+    repo: https://github.com/getlago/lago-api
+    ref: 39073b4bb0697c9cfa0e55103e79a222ac2fc0d3
+    framework: rspec
+    services:
+    - postgres
+    - redis
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://postgres@127.0.0.1:5432/lago_1
+      LAGO_REDIS_CACHE_URL: redis://127.0.0.1:7001/1
+      REDIS_URL: redis://127.0.0.1:7001/2
+      LAGO_REDIS_STORE_URL: 127.0.0.1:7001
+      DISABLE_DATABASE_ENVIRONMENT_CHECK: '1'
+      SECRET_KEY_BASE: lowrailtestlowrailtestlowrailtestlowrail
+      LAGO_ENCRYPTION_DETERMINISTIC_KEY: testtesttesttesttesttesttesttest
+      LAGO_ENCRYPTION_KEY_DERIVATION_SALT: saltsaltsaltsaltsaltsaltsaltsalt
+      LAGO_ENCRYPTION_PRIMARY_KEY: primaryprimaryprimaryprimaryprimary
+      LAGO_API_URL: https://api.lago.dev
+      LAGO_PDF_URL: https://pdf.lago.dev
+      LAGO_DATA_API_URL: http://data_api
+      LAGO_FROM_EMAIL: noreply@getlago.com
+      LAGO_CLICKHOUSE_ENABLED: 'true'
+      LAGO_CLICKHOUSE_MIGRATIONS_ENABLED: 'true'
+      LAGO_CLICKHOUSE_HOST: 127.0.0.1
+      LAGO_CLICKHOUSE_DATABASE: lago_1
+      LAGO_CLICKHOUSE_USERNAME: default
+      LAGO_CLICKHOUSE_PASSWORD: ''
+      LAGO_KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+      LAGO_KAFKA_ACTIVITY_LOGS_TOPIC: activity_logs
+      LAGO_KAFKA_API_LOGS_TOPIC: api_logs
+      LAGO_KAFKA_EVENTS_CHARGED_IN_ADVANCE_TOPIC: events_charged_in_advance
+      LAGO_KAFKA_REALTIME_USAGE_TRIGGERS_TOPIC: realtime_usage_triggers
+      LAGO_KAFKA_REALTIME_CONTRACT_USAGE_TRIGGERS_TOPIC: realtime_contract_usage_triggers
+      LAGO_REALTIME_USAGE_ALERTS_ENABLED: 'true'
+      LAGO_KAFKA_SECURITY_LOGS_TOPIC: security_logs
+      MISTRAL_API_KEY: ''
+      MISTRAL_AGENT_ID: ''
+      SPEC_FILES: "-name '*_spec.rb' -not -path 'spec/integration/*' -not -path 'spec/system/*'"
+      WORKER_ENV: DATABASE_URL=postgres://postgres@127.0.0.1:5432/lago_%n LAGO_REDIS_CACHE_URL=redis://127.0.0.1:700%n/1 REDIS_URL=redis://127.0.0.1:700%n/2 LAGO_REDIS_STORE_URL=127.0.0.1:700%n LAGO_CLICKHOUSE_DATABASE=lago_%n
+      WORKER_SETUP: bash $READINESS_MANIFEST_DIR/round-app-suites/lago-worker.sh
+    bumps:
+      rspec-rails: 8.1.2
+      bullet: 8.3.1
+      redis-client: 0.32.0
+    shims:
+    - bash scripts/generate.rsa.sh
+    - 'sed -i ''s/attaches the file" do$/attaches the file", aggregate_failures: false do/'' spec/support/shared_examples/interrupted_storage_upload.rb'
+    - bash $READINESS_MANIFEST_DIR/round-app-suites/lago-main-shims.sh
+    setup:
+    - mkdir -p tmp && export DATABASE_URL=postgres://postgres@127.0.0.1:5432/lago_tpl_$READINESS_TREE && dropdb -h 127.0.0.1 -U postgres --if-exists lago_tpl_$READINESS_TREE && createdb -h 127.0.0.1 -U postgres lago_tpl_$READINESS_TREE && bin/rails db:schema:load:primary
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 6 size
+    single: TEST_ENV_NUMBER=1 bash $READINESS_MANIFEST_DIR/round-app-suites/lago-worker.sh >/dev/null && rspec {id}
+    ruby: 4.0.10
+    timeout: 7200
+  openproject-shimmed:
+    repo: https://github.com/opf/openproject
+    ref: e2a9a564fc9b780446abbbfd0f2134451fd3dac7
+    framework: rspec
+    services:
+    - postgres18
+    env:
+      RAILS_ENV: test
+      CI: 'true'
+      BUNDLE_WITHOUT: development:production:docker
+      BUNDLE_COOLDOWN: 0
+      OPENPROJECT_DISABLE_DEV_ASSET_PROXY: 1
+      DISABLE_DATABASE_ENVIRONMENT_CHECK: 1
+      PARALLEL_TEST_FIRST_IS_1: 'true'
+      OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET: lowrail
+      MALLOC_ARENA_MAX: 2
+      PGHOST: 127.0.0.1
+      PGPORT: 5418
+      PGUSER: postgres
+      WORKER_ENV: LOWRAIL_DB=op_test%n
+      WORKER_SETUP: dropdb --if-exists op_test$TEST_ENV_NUMBER && createdb -T op_tpl_$READINESS_TREE op_test$TEST_ENV_NUMBER
+    bumps:
+      rspec-rails: 8.1.2
+      carrierwave:
+        git: file:///tmp/readiness-gems/carrierwave
+        branch: main
+      awesome_nested_set:
+        git: file:///tmp/readiness-gems/awesome_nested_set
+        branch: main
+      activerecord-nulldb-adapter:
+        git: file:///tmp/readiness-gems/activerecord-nulldb-adapter
+        branch: main
+    shims:
+    - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh carrierwave 2.2.7 marcel
+    - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh awesome_nested_set 3.9.0 activerecord
+    - bash $READINESS_MANIFEST_DIR/round-app-suites/uncap-gem.sh activerecord-nulldb-adapter 1.2.2 activerecord
+    - 'printf ''test:\n  adapter: postgresql\n  encoding: unicode\n  host: 127.0.0.1\n  port: 5418\n  username: postgres\n  database: <%%= ENV.fetch("LOWRAIL_DB", "op_tpl_" + ENV.fetch("READINESS_TREE", "")) %%>\n  pool: 10\n'' > config/database.yml'
+    - bash $READINESS_MANIFEST_DIR/round-app-suites/openproject-main-shims.sh
+    setup:
+    - mkdir -p tmp && dropdb --if-exists op_tpl_$READINESS_TREE && bundle exec rails db:create db:migrate
+    test: bash $READINESS_MANIFEST_DIR/round-app-suites/parallel-rspec.sh 5 size $(find spec modules/*/spec -name '*_spec.rb' -not -path '*/spec/features/*' -not -path 'spec/features/*' | sort)
+    single: LOWRAIL_DB=op_test1 TEST_ENV_NUMBER=1 bash -c "$WORKER_SETUP" && LOWRAIL_DB=op_test1 rspec {id}
+    ruby: 4.0.10
+    timeout: 7200

@@ -697,6 +697,7 @@ None wraps `send_query` or `send_query_params`, and only rack-mini-profiler wrap
 (f5a1915f1d) instruments the token fallback, and `instrument_csrf_event` (daa6fae399, #56355) calls `action_name`,
 which the plain class lacks: `NameError`, a 500 for a POST to `/auth/*` without `Sec-Fetch-Site` (1 failure in
 `omniauth_callbacks_controller_spec`). Browsers send the header, so this is mostly non-browser clients.
+Fixed in Rails on 2026-12-30 by rails/rails 61225: [CSR1](app-suites-2026-12-29.md).
 
 **Known findings:**
 * AR-4: [`permalinks.where!("url ILIKE :url OR external_url ILIKE :url", url: …)`](https://github.com/discourse/discourse/blob/f81fcb4b4425f4c3b8c94248771e8289daf6c376/app/models/permalink.rb#L92)

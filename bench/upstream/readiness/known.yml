@@ -49,7 +49,7 @@ findings:
     suite: openproject.*
     test: '\A\./spec/requests/auth/omniauth_request_phase_spec\.rb'
     signature: 'status code :ok'
-    status: prepared
+    status: merged
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29-four 71e53a6a1e
     note: "the CSRF token fallback calls action_name outside a controller (f5a1915f1d, daa6fae399); fix held, bench/upstream/csr1; gem pull request 31"
@@ -357,7 +357,7 @@ findings:
   - id: AJK1
     suite: rubygems
     signature: "\\ANoMethodError: undefined method 'fetch' for nil\\z"
-    status: record-only
+    status: merged
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: job.arguments' keywords lost the ruby2_keywords flag (9b973bf12); fixed in the caller, queue item RGW1
@@ -387,7 +387,7 @@ findings:
     suite: spree-core
     test: "\\A\\./spec/models/spree/promotion/rules/category_spec\\.rb\\[1:2:[13]\\]\\z"
     signature: "expected collection contained"
-    status: open-pr
+    status: merged
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: has_many :through stays empty after an empty read on a new owner (66a63fcd9)
@@ -578,7 +578,7 @@ findings:
   - id: SAR1
     suite: forem-shimmed
     signature: "undefined method `attribute_name' for nil"
-    status: prepared
+    status: merged
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: "store_accessor on a loaded model undefines the attribute methods of existing records (a694d7683); fix on the fork, bench/upstream/sar1"
@@ -929,7 +929,7 @@ findings:
     suite: discourse-shimmed
     test: "\\A\\./spec/lib/cooked_post_processor_spec\\.rb\\[1:9:2:6\\]\\z"
     signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected `\\[#<Nokogiri::XML::Element"
-    status: prepared
+    status: merged
     record: docs/upstream/app-suites-2026-12-29.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: "post_revisions.pluck on an unsaved post marks the collection as loaded (cdbac993d); passes with only pluck changed; fix on the fork, bench/upstream/plk1"
@@ -1025,10 +1025,10 @@ findings:
     suite: discourse-(shimmed|prs)
     test: "\\A\\./spec/requests/omniauth_callbacks_controller_spec\\.rb\\[1:2:2:5:1\\]\\z"
     signature: "\\ARSpec::Expectations::ExpectationNotMetError: expected: 302\\z"
-    status: record-only
+    status: merged
     record: docs/upstream/app-suites.md
     checked: round-app-suites bdb3d96012
-    note: CSRFTokenVerifier includes RequestForgeryProtection outside a controller; instrument_csrf_event calls action_name (a 500)
+    note: CSRFTokenVerifier includes RequestForgeryProtection outside a controller; instrument_csrf_event calls action_name (a 500); the same as CSR1, passes with rails/rails 61225
   - id: S1
     suite: discourse-(shimmed|prs)
     test: "\\A\\./spec/integrity/middleware_order_spec\\.rb\\[1:1\\]\\z"
