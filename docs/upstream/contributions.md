@@ -27,9 +27,9 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2026-12-31)
 
-**320 PRs in 50 repositories: 190 merged, 65 closed unmerged, 65 open (no drafts).** rails/rails: 121 merged, 31 closed,
-15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC and updated with the merges and openings until 2026-12-31 05:05 UTC, issues read on 2026-12-30 at 10:51 UTC, with the search and exclusions of
-[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 122, because it includes #7260
+**321 PRs in 50 repositories: 191 merged, 65 closed unmerged, 65 open (no drafts).** rails/rails: 122 merged, 31 closed,
+15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC and updated with the merges and openings until 2026-12-31 12:33 UTC, issues read on 2026-12-30 at 10:51 UTC, with the search and exclusions of
+[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 123, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
 
@@ -1488,6 +1488,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61253](https://github.com/rails/rails/pull/61253) (SLI1), don't require `in_editor` in Action Text partials with strict locals ([item](../../bench/upstream/pr-queue/items/SLI1.md)). **Ready**, opened 2026-12-30, head `c77ba67184`.
   - [#61269](https://github.com/rails/rails/pull/61269) (CSL1), respect a controller's own `log_warning_on_csrf_failure` ([item](../../bench/upstream/pr-queue/items/CSL1.md)). **Ready**, opened 2026-12-30, head `9abff1724f`.
   - [#61270](https://github.com/rails/rails/pull/61270) (CER1), drop an item's output when its partial returns early ([item](../../bench/upstream/pr-queue/items/CER1.md)). **Ready**, opened 2026-12-30, head `525f7f7c84`.
+  - [#61301](https://github.com/rails/rails/pull/61301) (DJO2), fix finders on ordered `disable_joins` associations ([item](../../bench/upstream/pr-queue/items/DJO2.md)). **Ready**, opened 2026-12-31, head `1f305eb9e4`.
 
 ### Importmap — rails/importmap-rails
 
@@ -1589,8 +1590,8 @@ None.
 
 ## Held
 
-- **Fourteen approved Rails fixes wait for a slot (2026-12-30).** GitHub allows 15 open Rails PRs per author. Thomas
-  left the order to the coordinator: RIN1 (after RLL1 merges), DJO1, MNY1 (after DJO1 merges), FP3, FP5, DEM1, TEL1, FP1, SXE1,
+- **Fourteen approved Rails fixes wait for a slot (2026-12-31).** GitHub allows 15 open Rails PRs per author. Thomas
+  left the order to the coordinator: DCA1, MNY1, IRT1, RIN1 (after RLL1 merges), FP3, FP5, DEM1, TEL1, FP1, SXE1,
   DEP1, TGZ1, FP4, FP6, FTK1.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no

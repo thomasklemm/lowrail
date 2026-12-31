@@ -20,11 +20,12 @@ rank: 2
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
 ci: {head: "9849e439bc6a7554b22f2bebb4171231dfab2994", ran: ["bundle exec rake test:sqlite3_mem in activerecord, Ruby 4.1.0: 11372 runs, 0 failures, 4 errors because this machine has no sqlite3 command", "hot_compatibility_test.rb with the lib of main: both new tests fail", "bundle exec rubocop on the changed files"], skipped: ["PostgreSQL and MySQL", "the other frameworks", "the other Ruby versions of the CI matrix"]}
-state: in-review
+state: reviewed
 pr:
 note: "2026-12-31: four versions. Letting the lazy set add a slot (0f81b66d55) made a copy read an alias after ignored_columns changed. Relaying the copy out without defining the methods (0789916489) made it read a neighbouring column after a migration that removes one column and adds another. Relaying out on any other layout object (5500c6e4ad) changed copies that work on main after a column was only removed. The final condition is the reviewer's: only when the layout the record was loaded with lacks one of the model's attributes. Checking names on every dup cost 15 to 19 percent, so an identity check comes first; dup of an ordinary record then costs the same as on main (55 objects, 35 to 37 us with 15 columns). Copies keep removed and aliased columns, as on main; 8.1 drops them. Not fixed: dup of an unsaved record in the same situation, and the record itself, which has no methods for the new column until another record is instantiated (58469)."
 ownership: {date: 2026-12-31, checked: ["open PRs cross-referencing #59141","open PRs naming init_attributes that change activerecord/lib/active_record/attribute_methods/dirty.rb"], hits: ["references #59141: ruby/ruby#19434 (PR, open, tenderlove): ZJIT: Inline Array#fetch"]}
 passes:
+  - {reviewer: thomas, head: "9849e439bc6a7554b22f2bebb4171231dfab2994", date: 2026-12-31, verdict: approve, open: "standing approval for reviewed Rails bug fixes; the coordinator ran the new tests with and without the fix on current main"}
   - {reviewer: astra, orb: TU-035ODAFGH7S9MG7adMjdPK, head: "0f81b66d55d57e52d93e8ecba71eaf0516a0f21e", date: 2026-12-31, verdict: changes, open: "a copy can read another column after ignored_columns changes"}
   - {reviewer: opus, orb: TU-035ODAJMJLWpdPWY9NrBjH, head: "0f81b66d55d57e52d93e8ecba71eaf0516a0f21e", date: 2026-12-31, verdict: approve, open: "withdrawn later: it missed the slot problem"}
   - {reviewer: astra, orb: TU-035ODAFGH7S9MG7adMjdPK, head: "0789916489c6cb7dc1423aff30e5a81ad479f5d4", date: 2026-12-31, verdict: changes, open: "the methods of the old layout read the new one"}
