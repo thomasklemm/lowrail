@@ -20,8 +20,8 @@ rank: 2
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a bug that no release has"
 ci: {head: "9ead55abd55904ca8c92f4f85585dad517d914a0", ran: ["bundle exec rake test:sqlite3 in activerecord, Ruby 4.1.0: 11699 runs, 0 failures, 4 errors, all SqliteStructure (no sqlite3 program in the orb)", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix", "PostgreSQL and MySQL"]}
-state: reviewed
-pr:
+state: ready
+pr: 61290
 note: "2026-12-30: found by Opus while reviewing MNY1. b16ddf919f (59575) counts with :all so that multiple select values work; its message does not mention arrays. limit(2).size alone was shorter, but called a size that an association extension overrides. Looked left and right: about 45 methods on such an association compared with main and 8.1, only these two regressed. take, find, last and find_each raise there on 8.1 too. A comparison with the joined association then found 40 of 98 calls that differ, on 8.1 and main alike; the wider fix is being built as DJO2 and this one stays the small regression fix. 59349 (open) changes the scope of disable_joins and not this method."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #59575","open PRs naming limited_count that change activerecord/lib/active_record/relation.rb"], hits: []}
 passes:

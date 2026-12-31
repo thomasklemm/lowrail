@@ -25,9 +25,9 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 [Reviews](#reviews) · [Roundhouse](#roundhouse) ·
 [Investigated, not submitted](#investigated-not-submitted)
 
-## Counts (2026-12-30)
+## Counts (2026-12-31)
 
-**319 PRs in 50 repositories: 188 merged, 65 closed unmerged, 66 open (no drafts).** rails/rails: 120 merged, 31 closed,
+**320 PRs in 50 repositories: 190 merged, 65 closed unmerged, 65 open (no drafts).** rails/rails: 121 merged, 31 closed,
 15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC, issues at 10:51 UTC, with the search and exclusions of
 [Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 121, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
@@ -1487,6 +1487,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61253](https://github.com/rails/rails/pull/61253) (SLI1), don't require `in_editor` in Action Text partials with strict locals ([item](../../bench/upstream/pr-queue/items/SLI1.md)). **Ready**, opened 2026-12-30, head `c77ba67184`.
   - [#61269](https://github.com/rails/rails/pull/61269) (CSL1), respect a controller's own `log_warning_on_csrf_failure` ([item](../../bench/upstream/pr-queue/items/CSL1.md)). **Ready**, opened 2026-12-30, head `9abff1724f`.
   - [#61270](https://github.com/rails/rails/pull/61270) (CER1), drop an item's output when its partial returns early ([item](../../bench/upstream/pr-queue/items/CER1.md)). **Ready**, opened 2026-12-30, head `525f7f7c84`.
+  - [#61290](https://github.com/rails/rails/pull/61290) (DJO1), fix `one?` and `many?` on ordered `disable_joins` associations ([item](../../bench/upstream/pr-queue/items/DJO1.md)). **Ready**, opened 2026-12-31, head `9ead55abd5`.
 
 ### Importmap — rails/importmap-rails
 

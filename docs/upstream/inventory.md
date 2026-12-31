@@ -1,13 +1,14 @@
 # Upstream inventory · 2026-12-30
 
-**66 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
+**65 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
-The counts and the state of every open Rails PR were read again at 19:06 UTC.
+The counts and the state of every open Rails PR were read again at 19:06 UTC. RCM1's merge and DJO1's opening were added on
+2026-12-31 at 05:05 UTC.
 
-Since October 19: **319 PRs, 188 merged, 65 closed unmerged, 66 open** ([ledger](contributions.md#counts-2026-12-30)).
-rails/rails has 120 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 121, because it includes one
+Since October 19: **320 PRs, 190 merged, 65 closed unmerged, 65 open** ([ledger](contributions.md#counts-2026-12-31)).
+rails/rails has 121 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 122, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -121,7 +122,7 @@ from 2012.
 | [rails/rails#61253](https://github.com/rails/rails/pull/61253) | SLI1 | 2026-12-30 | running | Don't require `in_editor` in Action Text partials with strict locals |
 | [rails/rails#61269](https://github.com/rails/rails/pull/61269) | CSL1 | 2026-12-30 | running | Respect a controller's own `log_warning_on_csrf_failure` |
 | [rails/rails#61270](https://github.com/rails/rails/pull/61270) | CER1 | 2026-12-30 | running | Drop an item's output when its partial returns early |
-| [rails/rails#61271](https://github.com/rails/rails/pull/61271) | RCM1 | 2026-12-30 | running | Keep attribute methods after `reset_column_information` |
+| [rails/rails#61290](https://github.com/rails/rails/pull/61290) | DJO1 | 2026-12-31 | running | Fix `one?` and `many?` on ordered `disable_joins` associations |
 | [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaiting approval | Accept the job in KarafkaAdapter#stopping? |
 | [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
 
