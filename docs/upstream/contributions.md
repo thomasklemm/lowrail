@@ -21,15 +21,15 @@ Where a PR reports no performance measurement, none is inferred here.
 The current counts cover every in-scope item, including superseded PRs. The dated records preserve older checks,
 measurements and decisions. Older Campfire work, Roundhouse and a review of another author's Mail PR are separate.
 
-[Counts](#counts-2026-12-30) · [Issues](#issues-2026-12-01) · [Merged](#merged) · [Closed](#closed) · [Open](#open) · [Campfire maintenance](#campfire-maintenance) ·
+[Counts](#counts-2026-12-31) · [Issues](#issues-2026-12-01) · [Merged](#merged) · [Closed](#closed) · [Open](#open) · [Campfire maintenance](#campfire-maintenance) ·
 [Reviews](#reviews) · [Roundhouse](#roundhouse) ·
 [Investigated, not submitted](#investigated-not-submitted)
 
 ## Counts (2026-12-31)
 
 **320 PRs in 50 repositories: 190 merged, 65 closed unmerged, 65 open (no drafts).** rails/rails: 121 merged, 31 closed,
-15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC, issues at 10:51 UTC, with the search and exclusions of
-[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 121, because it includes #7260
+15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC and updated with the merges and openings until 2026-12-31 05:05 UTC, issues read on 2026-12-30 at 10:51 UTC, with the search and exclusions of
+[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 122, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
 
@@ -426,6 +426,7 @@ means GitHub's `merged_at`; ankane/blind_index#62 counts as closed although its 
 All entries in this section are **merged; rechecked on 2026-11-02**.
 The merge links use GitHub's `mergeCommit`, not the contributor's pre-merge commit.
 
+- [ruby/ruby#21292](https://github.com/ruby/ruby/pull/21292) (BP1), backport to `ruby_4_1` of Eray Bozoglu's ZJIT fix: with ZJIT, 4.1.0 ignores a singleton attribute writer defined after the receiver's class is known ([item](../../bench/upstream/pr-queue/items/BP1.md)). **Merged by k0kubun 2026-12-31 04:51 UTC** as [`5b0eb10655`](https://github.com/ruby/ruby/commit/5b0eb106553e1905790f290e6ea5b6784c9221ac).
 - [rails/rails#61271](https://github.com/rails/rails/pull/61271) (RCM1), keep attribute methods after `reset_column_information`. **Merged by kamipo 2026-12-31 04:51 UTC** as [`dd11d0c0d1`](https://github.com/rails/rails/commit/dd11d0c0d1fd2a250839d3b4a3964d673e3a0bc6).
 - [rails/rails#61225](https://github.com/rails/rails/pull/61225) (CSR1), verify CSRF tokens outside controllers again. **Merged by rafaelfranca 2026-12-30 21:47 UTC** as [`77333cd1fa`](https://github.com/rails/rails/commit/77333cd1fa).
 - [rails/rails#61240](https://github.com/rails/rails/pull/61240) (CIR1), leave the `inbound_emails` route name to the app. **Merged by rafaelfranca 2026-12-30 21:54 UTC** as [`98c8071598`](https://github.com/rails/rails/commit/98c8071598).
@@ -1262,7 +1263,6 @@ ActionView.eager_load!   # vorher: LoadError: cannot load such file -- prism
 See the [inventory](inventory.md) for every open PR and what it waits for. The notes below record the state at each check, including the [November 4 check](#status-check-2026-11-04-0900-utc). Measurements retain their original scope and date.
 
 - [ruby/ruby#21295](https://github.com/ruby/ruby/pull/21295) (CME1), keep the method entry alive while arguments are set up: Ruby code that runs during a call's argument setup and removes the method can crash the call, on master and 4.1.0 ([item](../../bench/upstream/pr-queue/items/CME1.md)). Opened 2026-12-29, head `fe0757ff1c`, CI green.
-- [ruby/ruby#21292](https://github.com/ruby/ruby/pull/21292) (BP1), backport to 4.1 of Eray Bozoglu's ZJIT fix: with ZJIT, 4.1.0 ignores a singleton attribute writer defined after the receiver's class is known ([item](../../bench/upstream/pr-queue/items/BP1.md)). Opened 2026-12-29, head `cae35a9bd8`, CI green.
 - [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) (RUC1), keep `defined_class` when an active refinement undefines a module method: `Kernel#send` aborts with `[BUG]` after a direct call ([item](../../bench/upstream/pr-queue/items/RUC1.md)). Opened 2026-12-19, head `abf5b51807`, CI green.
 - [rubygems/rubygems.org#7179](https://github.com/rubygems/rubygems.org/pull/7179) (RGW1), don't check for the Ruby 2 keywords flag in `NotifyWebHookJob`: on Rails main every webhook job raises ([item](../../bench/upstream/pr-queue/items/RGW1.md)). Opened 2026-12-29, head `be7f9aee02`, CI green.
 - [discourse/discourse#48835](https://github.com/discourse/discourse/pull/48835) (DSC2), moving posts to a message raises `FrozenError` on Ruby 4.1 ([item](../../bench/upstream/pr-queue/items/DSC2.md)). Opened 2026-12-29, head `f38142358f`; CI waits for a maintainer's approval.

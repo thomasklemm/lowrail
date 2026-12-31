@@ -4,7 +4,7 @@
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
-The counts and the state of every open Rails PR were read again at 19:06 UTC. RCM1's merge and DJO1's opening were added on
+The counts and the state of every open Rails PR were read again at 19:06 UTC. The merges of RCM1 and BP1 and DJO1's opening were added on
 2026-12-31 at 05:05 UTC.
 
 Since October 19: **320 PRs, 190 merged, 65 closed unmerged, 65 open** ([ledger](contributions.md#counts-2026-12-31)).
@@ -45,7 +45,7 @@ from 2012.
 | [#19620](https://github.com/ruby/ruby/pull/19620) (`[3.4]` backport of #19554) | merged to `ruby_3_4` | on `ruby_3_4`, not in 3.4.9; next 3.4 release |
 | [#20261](https://github.com/ruby/ruby/pull/20261) (`BT1`), [#20267](https://github.com/ruby/ruby/pull/20267) (`URF1`), [#20945](https://github.com/ruby/ruby/pull/20945) (`RUC1`) | open bug fixes | not in 4.1.0; 4.2, or 4.1.x by backport |
 | [#19487](https://github.com/ruby/ruby/pull/19487), [#19492](https://github.com/ruby/ruby/pull/19492) (YJIT); [#19659](https://github.com/ruby/ruby/pull/19659), [#19681](https://github.com/ruby/ruby/pull/19681), [#19912](https://github.com/ruby/ruby/pull/19912) (`ZS1`) (ZJIT) | open | not in 4.1.0; 4.2 |
-| [#21292](https://github.com/ruby/ruby/pull/21292) (`BP1`) | open, into `ruby_4_1` | backport of another author's ZJIT fix, for 4.1.x |
+| [#21292](https://github.com/ruby/ruby/pull/21292) (`BP1`) | merged 12-31 to `ruby_4_1` | backport of another author's ZJIT fix; not in 4.1.0, next 4.1 release |
 | [#21295](https://github.com/ruby/ruby/pull/21295) (`CME1`) | open bug fix | 4.2, or 4.1.x by backport |
 
 ## Waiting on maintainers
@@ -103,7 +103,6 @@ from 2012.
 | [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) | RUC1 | 2026-12-19 | passed | Keep defined_class when an active refinement undefines a module method |
 | [Shopify/rubydex#1134](https://github.com/Shopify/rubydex/pull/1134) | RDX13 | 2026-12-29 | awaits approval | Don't index a constant below a dynamic path as a lexical one |
 | [discourse/discourse#48835](https://github.com/discourse/discourse/pull/48835) | DSC2 | 2026-12-29 | awaits approval | FIX: Prevent moving posts to a message from failing on Ruby 4.1 |
-| [ruby/ruby#21292](https://github.com/ruby/ruby/pull/21292) | BP1 | 2026-12-29 | passed | [backport 4.1] ZJIT: Guard specialized attr_writer against singleton-class creation |
 | [ruby/ruby#21295](https://github.com/ruby/ruby/pull/21295) | CME1 | 2026-12-29 | passed | Keep the method entry alive while arguments are set up |
 | [rubygems/rubygems.org#7179](https://github.com/rubygems/rubygems.org/pull/7179) | RGW1 | 2026-12-29 | passed | Don't check for the Ruby 2 keywords flag in NotifyWebHookJob |
 | [Shopify/rubydex#1135](https://github.com/Shopify/rubydex/pull/1135) | RDX14 | 2026-12-30 | awaits approval | Index RBS class and module aliases |
