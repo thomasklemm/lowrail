@@ -5,7 +5,7 @@ kind: fix
 area: "Active Record, disable_joins"
 reviewer:
 branch: one-and-many-with-disable-joins
-head: "9ead55abd55904ca8c92f4f85585dad517d914a0"
+head: "e94be4d50ea8a171bbfa7d31fbc63adf0c4349ac"
 base: main
 built_on: "a08502b3e0"
 introduced_by: b16ddf919f
@@ -19,12 +19,14 @@ impact: "Unreleased 8.2 regression: one? and many? always return false on a disa
 rank: 2
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a bug that no release has"
-ci: {head: "9ead55abd55904ca8c92f4f85585dad517d914a0", ran: ["bundle exec rake test:sqlite3 in activerecord, Ruby 4.1.0: 11699 runs, 0 failures, 4 errors, all SqliteStructure (no sqlite3 program in the orb)", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix", "PostgreSQL and MySQL"]}
+ci: {head: "e94be4d50ea8a171bbfa7d31fbc63adf0c4349ac", ran: ["bundle exec rake test:sqlite3 in activerecord, Ruby 4.1.0: 11699 runs, 0 failures, 4 errors, all SqliteStructure (no sqlite3 program in the orb)", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix", "PostgreSQL and MySQL"]}
 state: ready
 pr: 61290
-note: "2026-12-30: found by Opus while reviewing MNY1. b16ddf919f (59575) counts with :all so that multiple select values work; its message does not mention arrays. limit(2).size alone was shorter, but called a size that an association extension overrides. Looked left and right: about 45 methods on such an association compared with main and 8.1, only these two regressed. take, find, last and find_each raise there on 8.1 too. A comparison with the joined association then found 40 of 98 calls that differ, on 8.1 and main alike; the wider fix is being built as DJO2 and this one stays the small regression fix. 59349 (open) changes the scope of disable_joins and not this method."
+note: "2026-12-30: found by Opus while reviewing MNY1. b16ddf919f (59575) counts with :all so that multiple select values work; its message does not mention arrays. limit(2).size alone was shorter, but called a size that an association extension overrides. Looked left and right: about 45 methods on such an association compared with main and 8.1, only these two regressed. take, find, last and find_each raise there on 8.1 too. A comparison with the joined association then found 40 of 98 calls that differ, on 8.1 and main alike; the wider fix is being built as DJO2 and this one stays the small regression fix. 59349 (open) changes the scope of disable_joins and not this method. 2026-12-31: kamipo suggested limit(2).size in his review; adopted word for word in a second commit and answered. An overridden size now takes part, which we had avoided; accepted, because such an app already gets the wrong size."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #59575","open PRs naming limited_count that change activerecord/lib/active_record/relation.rb"], hits: []}
 passes:
+  - {reviewer: astra, orb: TU-035O4C21kmONQDQsCHolVn, head: "e94be4d50ea8a171bbfa7d31fbc63adf0c4349ac", date: 2026-12-31, verdict: approve, open: "24 cases equal in results and SQL; only an overridden size differs"}
+  - {reviewer: thomas, head: "e94be4d50ea8a171bbfa7d31fbc63adf0c4349ac", date: 2026-12-31, verdict: approve, open: "approved pushing the suggestion and the reply"}
   - {reviewer: thomas, head: "9ead55abd55904ca8c92f4f85585dad517d914a0", date: 2026-12-30, verdict: approve, open: "standing approval for reviewed Rails bug fixes; the coordinator ran the new tests with and without the fix"}
   - {reviewer: astra, orb: TU-035NrF2RPdxES5xpTsacU6, head: "906c40f4a7fca444e2faf15c5e7644477b5f7104", date: 2026-12-30, verdict: approve, open: "noted that an overridden size now takes part"}
   - {reviewer: opus, orb: TU-035NrF47uZjQcIIL6apHS1, head: "906c40f4a7fca444e2faf15c5e7644477b5f7104", date: 2026-12-30, verdict: changes, open: "an extension that overrides size changes the answer; fixed"}

@@ -102,8 +102,8 @@ master's compile instructions. No ISEQ failed to compile and Valgrind reported n
 
 ## Limits
 
-* DECISIONS asks for an a1.xxlarge orb for timings that go into a PR body. This orb has 4 vCPUs, so by that rule
-  the times are for the record until they are repeated there.
+* DECISIONS asks for an a1.xxlarge orb for timings that go into a PR body. This orb has 4 vCPUs. Thomas
+  accepted these times for the PR on 2026-12-31, so they are not repeated there.
 * Lobsters' total compile time may still be up to 5.5% shorter; these rounds can't tell. On shipit the interval ends
   at −1.0%, so the 3.4% fewer instructions didn't show up as time.
 * The old and new figures come from different masters, machines and ruby-bench versions, so the difference

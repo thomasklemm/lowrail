@@ -1487,7 +1487,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61253](https://github.com/rails/rails/pull/61253) (SLI1), don't require `in_editor` in Action Text partials with strict locals ([item](../../bench/upstream/pr-queue/items/SLI1.md)). **Ready**, opened 2026-12-30, head `c77ba67184`.
   - [#61269](https://github.com/rails/rails/pull/61269) (CSL1), respect a controller's own `log_warning_on_csrf_failure` ([item](../../bench/upstream/pr-queue/items/CSL1.md)). **Ready**, opened 2026-12-30, head `9abff1724f`.
   - [#61270](https://github.com/rails/rails/pull/61270) (CER1), drop an item's output when its partial returns early ([item](../../bench/upstream/pr-queue/items/CER1.md)). **Ready**, opened 2026-12-30, head `525f7f7c84`.
-  - [#61290](https://github.com/rails/rails/pull/61290) (DJO1), fix `one?` and `many?` on ordered `disable_joins` associations ([item](../../bench/upstream/pr-queue/items/DJO1.md)). **Ready**, opened 2026-12-31, head `9ead55abd5`.
+  - [#61290](https://github.com/rails/rails/pull/61290) (DJO1), fix `one?` and `many?` on ordered `disable_joins` associations ([item](../../bench/upstream/pr-queue/items/DJO1.md)). **Ready**, opened 2026-12-31, head `e94be4d50e`. The second commit takes kamipo's review suggestion.
 
 ### Importmap — rails/importmap-rails
 
