@@ -9,17 +9,46 @@ scripts look for more mistakes of the kinds our merged Rails fixes corrected.
 | `attached_tables.rb` | the batched SQLite schema readers miss a table | ATT1, held: tables of attached databases and `sqlite_master`. `attached_rebuild.rb` shows why the small fix is unsafe |
 | `temporary_tables.rb` | the batched PostgreSQL schema readers miss a table | TPG1, held: temporary tables; the small fix would make schema dumps worse. `temporary_tables_alternative.rb` is the reviewer's tested start of a complete one. Recorded: `connection.insert` into one returns nil |
 | `schema_readers.rb` | other names and types in the schema readers | nothing beyond ATT1 and TPG1 |
-| `loaded_model.rb`, `reset_columns.rb`, `new_column.rb` | a macro or a column reset breaks records in use; `reset_layout.rb` moves the columns meanwhile, runs named rcm3 are the rebuilt fix | RCM1. Recorded: `dup` of such a record raises `KeyError` once a column was added |
+| `loaded_model.rb`, `reset_columns.rb`, `new_column.rb` | a macro or a column reset breaks records in use; `reset_layout.rb` moves the columns meanwhile, runs named rcm3 are the rebuilt fix | RCM1. `dup` of such a record is DCA1 |
+| `stale_attributes.rb`, `dup_layouts.rb`, `dup_ignored_columns.rb`, `dup_moved_columns.rb`, `dup_cost.rb` | records that lack one of the model's attributes: 940 calls, and 1,920 uses of a copy | DCA1. Three earlier versions of the fix broke copies that `dup_moved_columns.rb`, `dup_ignored_columns.rb` and `dup_removed_columns.rb` show. See below for the rest |
+| `readonly_timestamps.rb`, `readonly_touch_example.rb` | methods that touch an `attr_readonly` timestamp, 135 calls | IRT1: `increment!`, `decrement!` and counter caches with `touch`. `touch`, `update_columns`, `update_counters`, `touch_all` and `reset_counters` do the same on both |
+| `cached_records.rb` | records from Marshal after a column was added | nothing: 8.1 does the same with format 7.1 |
+| `spawn_and_routes.rb` | arguments of `merge`, `mount`, `namespace` and `HashWithIndifferentAccess#fetch` | nothing to fix, see below |
 | `partial_records.rb` | attributes missing from a `select` | nothing new |
 | `associations.rb` | association rows and in-memory records, 2,964 cases | the join-table lists that TSD1 covers, and building through a new owner |
 | `queries_and_defaults.rb`, `class_body.rb` | settings read too early or from the wrong class | `primary_key=` on an abstract class, deliberate and in the CHANGELOG |
 | `times.rb` | time zones and gaps, 105,908 calls | half-hour and whole-day gaps, put down to a deliberate change, and `inspect` |
 | `optional_frameworks.rb` | a framework used without the others | nothing new |
-| `signatures.rb`, `compare_signatures.py` | changed method arguments | `signatures-narrowed.txt`. Not examined: `Relation#merge`, `mount`, `namespace`, `HashWithIndifferentAccess#fetch` |
+| `signatures.rb`, `compare_signatures.py` | changed method arguments | `signatures-narrowed.txt`. The rest is in `spawn_and_routes.rb` |
 | `frozen_defaults.rb` | settings that are frozen on main | deliberate |
 
-Recorded, not built: `increment!` and `decrement!` with `touch:` raise `ReadonlyAttributeError` after updating the row
-when `updated_at` is `attr_readonly`. 8.1 works.
+Changed on purpose, so not fixed (rails 58214, 60573, 59535):
+
+* `Relation#merge` raises `ArgumentError` for extra arguments, which 8.1 ignored. In the CHANGELOG.
+* `mount` and `namespace` raise for an options Hash passed by position, which 8.1 deprecated. In the CHANGELOG.
+  `namespace(:a, :b)` raises too; 8.1 ignored the second name.
+* `HashWithIndifferentAccess#fetch` only words the error for a wrong number of arguments differently. Our change.
+
+Recorded, not built, on main 903bb50d2a (31 December):
+
+* A record that lacks a new column has no methods for it until another record is instantiated: `user.role` raises
+  `NoMethodError`, 8.1 gave nil. 58469 removed `method_missing` on purpose.
+* `dup` of an unsaved record that lacks a new column still lacks it, so `copy.role = "x"` raises. 8.1 accepts it.
+* A generated reader can return another column's value. It needs `ignored_columns` or `only_columns` to change at runtime
+  after the methods were generated, and a record loaded meanwhile with an SQL alias (`dup_ignored_columns.rb`): `user.age`
+  returns the alias, `user[:age]` is right. 8.1 gives nil. The setters reload the schema without expiring the methods, as
+  `reset_column_information` does. Expiring them there worked in a reviewer's process but has not been tested further.
+* A copy of an unsaved record shares nested values with it (`dup_shared_values.rb`): after `post = Post.new(meta: { "tags" =>
+  [] })`, reading `post.meta` and `copy = post.dup`, `copy.meta["tags"] << "a"` changes `post` too. 8.1 keeps them apart.
+  Since 60878 (24 December), which stopped assigning the values again for unsaved records. Copies of saved records are fine.
+* Records from a Marshal dump in the 6.1 format, found by a reviewer with edited 8.1 dumps, not dumps of a real old app: `dup`
+  of a partial `select` reads the wrong column, and `dup` of a record that was created and then saved raises
+  `NoMethodError` for `transform_row`. 8.1 is right in both. DCA1 doesn't change them.
+* DCA1 leaves one case: when `ignored_columns` is swapped for other columns without a reset, the reader of a newly ignored
+  column can return another column in the copy. 8.1 gives nil.
+* `becomes` with the record's own class returns a clone without the new attribute; 8.1 added its default. cc22e2c3ca, an
+  optimization.
+* `increment!` with a readonly `lock_version`, or one left out of the `select`, raises after updating the row. Same on 8.1.
 
 Also recorded, not built (`recorded.rb`):
 
@@ -32,4 +61,5 @@ Also recorded, not built (`recorded.rb`):
 
 Not searched: cache stores, helper names of routes, `render` with a component, integration tests with `as: :json`.
 
-The largest runs (`times`, `associations`, full `signatures`) are in lowrail-data as `runs-20261230.tar.xz`.
+The largest runs (`times`, `associations`, full `signatures`) are in lowrail-data as `runs-20261230.tar.xz`, and the runs of
+DCA1 and IRT1 with their versions as `runs-20261231.tar.xz`.
