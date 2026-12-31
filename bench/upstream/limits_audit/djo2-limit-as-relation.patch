@@ -1,0 +1,366 @@
+From 361a35dbec80fa42f2fc5af23694a13344f04951 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Thu, 31 Dec 2026 00:15:58 +0000
+Subject: [PATCH] Keep through order for finders with disable_joins
+
+With comments ordered through posts, author.comments.last raises
+TypeError and pluck returns comments in the wrong order. Even
+comments.where(body: "x").ids returns post IDs instead of the IDs of
+the matching comments.
+
+The order only applied when loading records. Returning an array from
+limit broke finders that expect a relation, and an ids reader hid
+Relation#ids.
+
+Keep limit chainable and apply it after ordering records in Ruby.
+Pluck the through key alongside the requested columns to put those
+values in the same order. For a limited subquery, write or merge,
+use the primary keys of the records selected in Ruby.
+
+Grouping by through key in Ruby avoids making the database compare
+each row with every key in a long CASE expression.
+---
+ activerecord/CHANGELOG.md                     | 17 ++++
+ .../associations/collection_proxy.rb          |  8 +-
+ .../disable_joins_association_scope.rb        |  4 +-
+ .../disable_joins_association_relation.rb     | 89 ++++++++++++++-----
+ activerecord/lib/active_record/relation.rb    |  7 +-
+ .../lib/active_record/relation/merger.rb      |  1 +
+ ...through_disable_joins_associations_test.rb | 79 +++++++++++++++-
+ 7 files changed, 172 insertions(+), 33 deletions(-)
+
+diff --git a/activerecord/CHANGELOG.md b/activerecord/CHANGELOG.md
+index efdd48387d..53a08c0154 100644
+--- a/activerecord/CHANGELOG.md
++++ b/activerecord/CHANGELOG.md
+@@ -1,3 +1,20 @@
++*   Preserve the through association's order for finders and `pluck` on
++    `has_many :through` associations with `disable_joins: true`. On a filtered
++    relation, `ids` returned the IDs of the through records instead of the
++    matching records.
++
++    `limit` now returns a relation instead of an array. This means that
++    `limit(n).delete(record)` deletes the row from the database instead of
++    removing the record from the array.
++
++    ```ruby
++    # Before: raises NoMethodError because limit returns an array
++    # After: returns the first two published comments in post order
++    author.comments.limit(2).where(published: true)
++    ```
++
++    *Thomas Klemm*
++
+ *   Leave unreferenced joins out of `distinct.sum`, `distinct.average`, and
+     `count`, `maximum` and `minimum` with `group` on relations with `eager_load`,
+     if they only use columns of the model's own table.
+diff --git a/activerecord/lib/active_record/associations/collection_proxy.rb b/activerecord/lib/active_record/associations/collection_proxy.rb
+index 42832f8946..202c126559 100644
+--- a/activerecord/lib/active_record/associations/collection_proxy.rb
++++ b/activerecord/lib/active_record/associations/collection_proxy.rb
+@@ -781,7 +781,9 @@ def pluck(*column_names)
+           Base.strict_loading_violation!(owner: proxy_association.owner.class, reflection: proxy_association.reflection)
+         end
+ 
+-        null_scope? ? @association.pluck_in_memory(*column_names) : super
++        return @association.pluck_in_memory(*column_names) if null_scope?
++
++        @association.disable_joins && !loaded? ? scope.pluck(*column_names) : super
+       end
+ 
+       ##
+@@ -1263,6 +1265,10 @@ def upsert_all(...) # :nodoc:
+       delegate(*delegate_methods, to: :scope)
+ 
+       private
++        def ordered_relation
++          @association.disable_joins && scope.is_a?(DisableJoinsAssociationRelation) ? scope.spawn : super
++        end
++
+         def find_nth_with_limit(index, limit)
+           load_target if find_from_target?
+           super
+diff --git a/activerecord/lib/active_record/associations/disable_joins_association_scope.rb b/activerecord/lib/active_record/associations/disable_joins_association_scope.rb
+index 7b6c5cbe8d..759c91011f 100644
+--- a/activerecord/lib/active_record/associations/disable_joins_association_scope.rb
++++ b/activerecord/lib/active_record/associations/disable_joins_association_scope.rb
+@@ -21,7 +21,7 @@ def scope(association, routes = nil)
+           records = add_constraints(reflection, lookup, owner, head: false)
+           lookup = Lookup.new(
+             ids: records.pluck(next_reflection.association_route.origin_key.name),
+-            order_rank: order_rank(records)
++            order_rank: [lookup.order_rank, order_rank(records)].max
+           )
+         end
+ 
+@@ -67,7 +67,7 @@ def add_constraints(reflection, lookup, owner, head:)
+           reflection.keep_sti_type_condition(scope, scope.model, scope.table)
+ 
+           if order_rank(scope) < lookup.order_rank
+-            split_scope = DisableJoinsAssociationRelation.create(scope.model, key, lookup.ids)
++            split_scope = DisableJoinsAssociationRelation.create(scope.model, key, lookup.ids, lookup.order_rank)
+             split_scope.where_clause += scope.where_clause
+             # Reordering by the key in Ruby needs the key and all the records loaded,
+             # and `unscope` is already applied to the where clause.
+diff --git a/activerecord/lib/active_record/disable_joins_association_relation.rb b/activerecord/lib/active_record/disable_joins_association_relation.rb
+index 53153dd098..acaad0a804 100644
+--- a/activerecord/lib/active_record/disable_joins_association_relation.rb
++++ b/activerecord/lib/active_record/disable_joins_association_relation.rb
+@@ -2,42 +2,85 @@
+ 
+ module ActiveRecord
+   class DisableJoinsAssociationRelation < Relation # :nodoc:
+-    attr_reader :ids, :key
+-
+-    def initialize(klass, key, ids)
++    def initialize(klass, key, ids, order_rank)
+       @ids = ids.uniq
+       @key = key
++      @fallback = order_rank == 1
+       super(klass)
+     end
+ 
+-    def limit(value)
+-      records.take(value)
++    def load_async
++      has_limit_or_offset? && order_in_memory? ? load : super
+     end
+ 
+-    def first(limit = nil)
+-      if limit
+-        records[0, limit] || []
+-      else
+-        records.first
+-      end
++    def reverse_order!
++      return super unless order_in_memory?
++
++      @ids = @ids.reverse
++      order_values.empty? ? self : super
+     end
+ 
+-    def load
+-      super
+-      records = @records
++    def pluck(*columns)
++      columns = columns.first if columns.one? && columns.first.is_a?(Array)
++      return super if loaded? || !order_in_memory? || columns.empty? || !all_attributes?(columns)
++      if distinct_value || group_values.any?
++        return super unless has_limit_or_offset? && (Array(primary_key) - columns.map(&:to_s)).any?
++        return reorder(effective_order_values).pluck(*columns)
++      end
++      return except(:select).skip_preloading!.load.pluck(*columns) if has_limit_or_offset?
+ 
+-      records_by_id = records.group_by do |record|
+-        if key.is_a?(Array)
+-          key.map { |column| record[column] }
+-        else
+-          record[key]
+-        end
++      super(*columns, *Array(key)).then do |rows|
++        grouped = rows.group_by { |row| key.is_a?(Array) ? row.pop(key.size) : row.pop }
++        values = @ids.flat_map { |id| grouped.delete(id) }.compact
++        values.concat(*grouped.values)
++        columns.one? ? values.map!(&:first) : values
+       end
++    end
+ 
+-      records = ids.flat_map { |id| records_by_id[id] }
+-      records.compact!
++    def relation_for_merge
++      return self unless has_limit_or_offset? && order_in_memory?
+ 
+-      @records = records
++      ids = except(:select, :lock).skip_preloading!.map(&:id)
++      except(:limit, :offset).where(primary_key => ids)
+     end
++
++    private
++      attr_reader :key
++
++      def ordered_relation
++        order_in_memory? ? spawn : super
++      end
++
++      def order_in_memory?
++        !reordering_value && !unscope_values.include?(@fallback ? :fallback_order : :order) && (!@fallback || order_values.empty?)
++      end
++
++      def arel_for_update_or_delete_all(...)
++        return super unless has_limit_or_offset? && order_in_memory?
++
++        relation_for_merge.send(:arel_for_update_or_delete_all, ...)
++      end
++
++      # A limited subquery or write must use the same records picked in Ruby.
++      def build_arel(...)
++        return super unless has_limit_or_offset? && order_in_memory?
++        return super if select_values.first.equal?(FinderMethods::ONE_AS_ONE_LITERAL)
++        return super if select_values.one? && !select_values.first.is_a?(String) && aggregate_function?(select_values.first)
++
++        relation_for_merge.send(:build_arel, ...)
++      end
++
++      def exec_queries(&block)
++        return super unless order_in_memory?
++        if has_limit_or_offset?
++          records = except(:limit, :offset).load(&block).records.drop(offset_value || 0)
++          return limit_value ? records.take(limit_value) : records
++        end
++
++        records_by_id = super.group_by do |record|
++          key.is_a?(Array) ? key.map { |column| record[column] } : record[key]
++        end
++        @ids.flat_map { |id| records_by_id[id] }.compact
++      end
+   end
+ end
+diff --git a/activerecord/lib/active_record/relation.rb b/activerecord/lib/active_record/relation.rb
+index 2e5c8cfb56..8c2eb194fb 100644
+--- a/activerecord/lib/active_record/relation.rb
++++ b/activerecord/lib/active_record/relation.rb
+@@ -1378,6 +1378,10 @@ def values # :nodoc:
+       @values.dup
+     end
+ 
++    def relation_for_merge # :nodoc:
++      self
++    end
++
+     # Like #values, but without the copy. The caller must not mutate it.
+     def values_for_merge # :nodoc:
+       @values
+@@ -1770,9 +1774,6 @@ def tables_in_string(string)
+ 
+       def limited_count
+         limited = limit_value ? self : limit(2)
+-        # Relations that sort their records in memory return an array.
+-        return limited.size if limited.is_a?(Array)
+-
+         result = limited.count(:all)
+         # A grouped count returns a hash with one entry per group, and each
+         # group is one record of the relation.
+diff --git a/activerecord/lib/active_record/relation/merger.rb b/activerecord/lib/active_record/relation/merger.rb
+index e3dc9041e4..e290119910 100644
+--- a/activerecord/lib/active_record/relation/merger.rb
++++ b/activerecord/lib/active_record/relation/merger.rb
+@@ -44,6 +44,7 @@ class Merger # :nodoc:
+       attr_reader :relation, :values, :other
+ 
+       def initialize(relation, other)
++        other     = other.relation_for_merge
+         @relation = relation
+         @values   = other.values_for_merge
+         @other    = other
+diff --git a/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb b/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
+index ac3e302c6f..566c678175 100644
+--- a/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
++++ b/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
+@@ -205,6 +205,45 @@ def test_to_a_on_disable_joins_through_a_fallback_ordered_association
+     assert_equal [second_comment, first_comment], author.no_joins_comments_of_posts_ordered_by_default.to_a
+   end
+ 
++  def test_finders_and_projections_through_a_fallback_ordered_association
++    author = authors(:bob)
++    first = author.posts.create!(title: "first", body: "body").comments.create!(body: "first")
++    second = author.posts.create!(title: "second", body: "body").comments.create!(body: "second")
++    comments = author.no_joins_comments_of_posts_ordered_by_default
++
++    assert_equal second, comments.first
++    assert_equal [second.id, first.id], comments.pluck(:id)
++    assert_equal [first.id], comments.where(body: "first").ids
++    assert_equal [[second.id, "second"]], comments.select(:body).limit(1).pluck(:id, :body)
++    assert_equal [first.id], comments.group(:id).offset(1).pluck(:id)
++    assert_equal second, comments.unscope(:order).first
++    assert_equal [first, second], comments.order(:id).to_a
++
++    comments.second_to_last
++    third = first.post.comments.create!(body: "third")
++    assert_includes comments.ids, third.id
++  end
++
++  def test_limited_writes_through_an_ordered_association
++    author = authors(:bob)
++    first = author.posts.create!(title: "first", body: "body").comments.create!(body: "first")
++    second = author.posts.create!(title: "second", body: "body").comments.create!(body: "second")
++    comments = author.no_joins_comments_of_posts_ordered_by_default
++
++    assert_equal [second], Comment.merge(comments.limit(1)).to_a
++    assert_equal 1, comments.select("comments.*").limit(1).delete_all
++    assert_equal [first], comments.to_a
++  end
++
++  def test_last_with_a_secondary_order_through_an_ordered_association
++    author_class = Class.new(Author) do
++      def self.name = "Author"
++      has_many :ordered_ratings, through: :comments_with_order, source: :ratings, disable_joins: true
++    end
++    @comment2.ratings.create!(value: 10)
++    assert_equal @rating2, author_class.find(@author.id).ordered_ratings.order(:value).last
++  end
++
+   def test_to_a_on_disable_joins_with_a_fallback_order_scope_through_a_fallback_ordered_association
+     author = authors(:bob)
+     first_post = author.posts.create!(title: "first", body: "body")
+@@ -314,7 +353,31 @@ def test_first_and_scope_in_double_join_applies_order_in_memory
+ 
+   def test_limit_and_scope_applied_in_double_join
+     assert_equal [@member2], assert_queries_count(1) { @author.members.unnamed.limit(1).to_a }
+-    assert_equal [@member2], assert_queries_count(3) { @author.no_joins_members.unnamed.limit(1) }
++    assert_equal [@member2], assert_queries_count(3) { @author.no_joins_members.unnamed.limit(1).to_a }
++  end
++
++  def test_finders_and_projections_through_an_ordered_association
++    members = @author.no_joins_members
++    assert_equal @author.members.last, members.last
++    assert_equal @author.members.second, members.second
++    assert_equal @member, members.find(@member.id)
++    assert_equal @member2, members.find_by(name: nil)
++    assert_equal [@member2, @member], members.order(:id).to_a
++    assert_equal [@member, @member2], members.unscope(:order).order(:id).to_a
++    assert_equal [@member, @member2], members.find_each.to_a
++  end
++
++  def test_limit_through_an_ordered_association_can_be_chained
++    assert_equal @author.members.limit(1).where(id: @member.id).to_a,
++      @author.no_joins_members.limit(1).where(id: @member.id).to_a
++  end
++
++  def test_limited_subqueries_through_an_ordered_association
++    members = @author.no_joins_members
++    assert_equal [@member2], Member.where(id: members.distinct.limit(1)).to_a
++    assert_equal [@member2], Member.where(id: members.group(:id).limit(1)).to_a
++    assert_equal [@member], Member.where(id: members.reorder(:id).limit(1)).to_a
++    assert_empty Member.where(id: authors(:bob).no_joins_members.limit(1))
+   end
+ 
+   def test_many_and_one_in_double_join
+@@ -347,14 +410,22 @@ def test_disable_joins_through_polymorphic_source_type_applies_type_condition
+   end
+ 
+   def test_ordered_disable_joins_through_with_composite_primary_key_source
+-    author = Cpk::Author.create!(name: "Eddie")
++    author_class = Class.new(Cpk::Author) do
++      def self.name = "Cpk::Author"
++      has_many :books_of_orders, through: :orders, source: :books, disable_joins: true
++    end
++    author = author_class.create!(name: "Eddie")
+     order1 = Cpk::Order.create!(shop_id: 1, status: "open")
+     order2 = Cpk::Order.create!(shop_id: 1, status: "closed")
+-    Cpk::Book.create!(id: [author.id, 1], title: "first", order: order1)
+-    Cpk::Book.create!(id: [author.id, 2], title: "second", order: order2)
++    first = Cpk::Book.create!(id: [author.id, 1], title: "first", order: order1)
++    second = Cpk::Book.create!(id: [author.id, 2], title: "second", order: order2)
+ 
++    assert_equal author.orders.last, author.no_joins_orders.last
++    assert_equal author.orders.ids, author.no_joins_orders.ids
+     assert_equal author.orders.to_a, author.no_joins_orders.to_a
+     assert_equal [order2, order1], author.no_joins_orders.to_a
++
++    assert_equal [second, first], author.books_of_orders.to_a
+   end
+ 
+   def test_disable_joins_through_with_composite_owner_foreign_key
+-- 
+2.39.5
+

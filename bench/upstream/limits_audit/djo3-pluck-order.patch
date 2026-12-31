@@ -1,0 +1,103 @@
+diff --git a/activerecord/lib/active_record/associations/collection_proxy.rb b/activerecord/lib/active_record/associations/collection_proxy.rb
+index 42832f8946..84d5725009 100644
+--- a/activerecord/lib/active_record/associations/collection_proxy.rb
++++ b/activerecord/lib/active_record/associations/collection_proxy.rb
+@@ -277,7 +277,7 @@ def find(*args)
+       # ```
+       def last(limit = nil)
+         load_target if find_from_target?
+-        super
++        sorted_in_memory? ? ordered_relation.last(limit) : super
+       end
+ 
+       # Gives a record (or N records if a parameter is supplied) from the collection
+@@ -309,7 +309,7 @@ def last(limit = nil)
+       # ```
+       def take(limit = nil)
+         load_target if find_from_target?
+-        super
++        sorted_in_memory? ? ordered_relation.take(limit) : super
+       end
+ 
+       # Returns a new object of the collection type that has been instantiated
+@@ -781,7 +781,9 @@ def pluck(*column_names)
+           Base.strict_loading_violation!(owner: proxy_association.owner.class, reflection: proxy_association.reflection)
+         end
+ 
+-        null_scope? ? @association.pluck_in_memory(*column_names) : super
++        return @association.pluck_in_memory(*column_names) if null_scope?
++
++        sorted_in_memory? ? scope.pluck(*column_names) : super
+       end
+ 
+       ##
+@@ -1265,7 +1267,11 @@ def upsert_all(...) # :nodoc:
+       private
+         def find_nth_with_limit(index, limit)
+           load_target if find_from_target?
+-          super
++          sorted_in_memory? ? ordered_relation.first(index + limit).drop(index) : super
++        end
++
++        def sorted_in_memory?
++          !loaded? && scope.is_a?(DisableJoinsAssociationRelation)
+         end
+ 
+         def find_nth_from_last(index)
+diff --git a/activerecord/lib/active_record/disable_joins_association_relation.rb b/activerecord/lib/active_record/disable_joins_association_relation.rb
+index 53153dd098..c38e1a8455 100644
+--- a/activerecord/lib/active_record/disable_joins_association_relation.rb
++++ b/activerecord/lib/active_record/disable_joins_association_relation.rb
+@@ -2,10 +2,10 @@
+ 
+ module ActiveRecord
+   class DisableJoinsAssociationRelation < Relation # :nodoc:
+-    attr_reader :ids, :key
++    attr_reader :key
+ 
+     def initialize(klass, key, ids)
+-      @ids = ids.uniq
++      @through_ids = ids.uniq
+       @key = key
+       super(klass)
+     end
+@@ -21,6 +21,20 @@ def first(limit = nil)
+         records.first
+       end
+     end
++    alias_method :take, :first
++
++    def last(limit = nil)
++      loaded? ? super : spawn.tap(&:load).last(limit)
++    end
++
++    def pluck(*columns)
++      return super if loaded? || columns.empty? || key.is_a?(Array) || !all_attributes?(columns) || @values.except(:where).any?
++
++      super(*columns, key).then do |rows|
++        rows = rows.in_order_of(:last, @through_ids)
++        columns.one? ? rows.map(&:first) : rows.each(&:pop)
++      end
++    end
+ 
+     def load
+       super
+@@ -34,10 +48,17 @@ def load
+         end
+       end
+ 
+-      records = ids.flat_map { |id| records_by_id[id] }
++      records = @through_ids.flat_map { |id| records_by_id[id] }
+       records.compact!
+ 
+       @records = records
+     end
++
++    private
++      def find_nth_with_limit(index, limit)
++        return super if loaded? || @values.except(:where).any?
++
++        spawn.records[index, limit] || []
++      end
+   end
+ end
