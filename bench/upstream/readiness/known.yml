@@ -1350,6 +1350,7 @@ findings:
     note: "#59850 removed the adapter-specific IndexDefinition readers; our draft rails/rails#59976 restores them"
   - id: IX1
     suite: online_migrations
+    test: '^(?!.*test_add_unique_constraint_using_index)'
     signature: "\\AStandardError: An error has occurred, (this and )?all later migrations canceled:\\z"
     status: open-pr
     record: docs/upstream/rails-main-census-11.md
@@ -1664,3 +1665,337 @@ findings:
     record: docs/upstream/app-suites.md
     checked: round-app-suites-2026-12-29 71e53a6a1e
     note: the same SQL errors seen through mocks, jobs and other processes; they pass in sure-shimmed-sql
+  # Ecosystem round 3 on main 903bb50d2a (docs/upstream/ecosystem-round-3.md).
+  - id: AJK2
+    suite: 'view_component'
+    signature: 'wrong number of arguments \(given 2, expected 1\)'
+    status: prepared
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'serialize loses ruby2_keywords flags (rails/rails 60468); fork branch ajk2-serialize-flagged-keywords'
+  - id: INF1
+    suite: 'sentry-rails'
+    signature: 'can''t modify frozen .*Uncountables'
+    status: prepared
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'a second boot freezes the inflections twice (rails/rails 57922); fork branch inf1-freeze-inflections-twice'
+  - id: UCR1
+    suite: 'strong_migrations-postgresql|online_migrations'
+    signature: 'has no unique constraint for|StrongMigrations::UnsafeMigration'
+    status: issue
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'remove_unique_constraint by column (rails/rails 60193); fix waits in wtn/rails 23'
+  - id: UCR1
+    suite: 'online_migrations'
+    signature: 'An error has occurred'
+    test: 'test_add_unique_constraint_using_index'
+    status: issue
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'the wrapped error is remove_unique_constraint by column'
+  - id: ESC1
+    suite: 'rails_event_store'
+    signature: 'table "event_store_events" already exists'
+    status: open-pr
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'establish_connection keeps the pool of an equal config (rails/rails 58306, 59028, 59029, 59135)'
+  - id: ESC1
+    suite: 'database_cleaner-active_record'
+    signature: 'expected'
+    status: open-pr
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'the same'
+  - id: DPR1
+    suite: 'rspec-rails'
+    signature: 'GlobalIdModel'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'Active Job locates with where (rails/rails 57742); fixed on rspec-rails main'
+  - id: AHH1
+    suite: 'active_hash'
+    signature: 'schema_context'
+    status: prepared
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'polymorphic belongs_to asks for schema_context (rails/rails 59120); patch g2, no fork'
+  - id: R3-active_hash-tests
+    suite: 'active_hash'
+    signature: 'frozen Hash|missing attribute'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'spec stubs reflections and reloads its tables; one of them is ESC1'
+  - id: LST1
+    suite: 'logstasher'
+    signature: 'attach_to|INTERNAL_PARAMS|instrumentation subscribers'
+    status: prepared
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'Rails'' log subscribers read structured events (rails/rails 55900); patch g4, no fork'
+  - id: ATS1
+    suite: 'typedstore-main'
+    signature: 'undefined method ''\w+\?'' for an instance of \w+TypedStoreModel'
+    status: prepared
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'methods lost after reset_column_information (rails/rails 61271, ours); patch g5, no fork'
+  - id: R3-rspec-rails-channel
+    suite: 'rspec-rails'
+    signature: 'undefined method ''<='' for nil'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'new Action Cable test classes (879c139d57); fixed on rspec-rails main, not in 8.1.2'
+  - id: R3-rspec-rails-main
+    suite: 'rspec-rails'
+    signature: 'expected true'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'passes with rspec-rails main'
+  - id: R3-dynamic-routes
+    suite: 'active_model_serializers'
+    signature: 'dynamic :action segment'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'removed in 92d809905b; test routes only'
+  - id: R3-frozen
+    suite: 'active_model_serializers'
+    signature: 'can''t modify frozen Hash'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'the test adds an inflection after boot (rails/rails 57922)'
+  - id: R3-acts_as
+    suite: 'active_record-acts_as'
+    signature: 'stringify_keys'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'undocumented return value of belongs_to (rails/rails 59462)'
+  - id: RBK1
+    suite: 'active_type'
+    signature: 'MutationAfterCastError|used to create an ActiveType::Record|unknown attribute|MissingAttributeError|marshalling format|Validation failed|(Object|Record)Spec::Child'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: '10 of them are RBK1 (prepared); the rest are private Active Record API, see the record'
+  - id: R3-activeadmin
+    suite: 'activeadmin'
+    signature: 'view_context_class|EXTENSION_LOOKUP|PolymorphicInputWithoutCollectionError|not a paginated scope'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'spec helper uses a private Action View method (397b83cbf8)'
+  - id: noise-r3-browser
+    suite: 'activeadmin'
+    signature: 'Browser did not produce'
+    status: noise
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'Chrome start timeout under load'
+  - id: R3-acts_as_paranoid
+    suite: 'acts_as_paranoid'
+    signature: 'Command failed with status'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'pushes to the frozen Callbacks::CALLBACKS; gem PR 398 open'
+  - id: R3-bootstrap_form
+    suite: 'bootstrap_form'
+    signature: '<div class="mb-3">'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'isolated view tests don''t load Action Text helpers (43c4495953)'
+  - id: R3-csrf
+    suite: 'clearance|omniauth-rails_csrf_protection|doorkeeper'
+    signature: 'redirect to /|--- expected|InvalidCrossOriginRequest'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: '8.2 defaults check Sec-Fetch-Site (88b5c78d38); test-only'
+  - id: R3-spoof
+    suite: 'cloudflare-rails'
+    signature: 'IpSpoofAttackError'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'Rails answers 400 instead of raising through the stack; test-only'
+  - id: R3-discard
+    suite: 'discard'
+    signature: 'expected false'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'a record is restored after a savepoint rollback too (5d4b65a752); test-only'
+  - id: R3-globalid
+    suite: 'globalid'
+    signature: '--- expected'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'verifiers use the key of Rails.application (f0b57bed65); test-only'
+  - id: R3-haml-rails
+    suite: 'haml-rails'
+    signature: 'edit template result differs'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'scaffold uses form.button (rails/rails 48711)'
+  - id: R3-js-routes
+    suite: 'js-routes'
+    signature: 'a%5B%5D=1'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'to_query and nested empty arrays (2750d65efd)'
+  - id: R3-kredis
+    suite: 'kredis'
+    signature: '0\.1000007e5|0\.317408e5|colorize_logging='
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'tests use the removed colorize_logging= and depend on when BigDecimal#to_s is loaded'
+  - id: noise-r3-signature
+    suite: 'attr_json|kt-paperclip|sorcery'
+    signature: ''
+    class: [signature-changed]
+    status: noise
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'fails on both trees with a message that changes per run'
+  - id: noise-r3-count
+    suite: 'graphql-ruby|inertia-rails|lograge|groupdate|active_storage_validations'
+    signature: 'test count differs'
+    status: noise
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'test count depends on the seed or on the Rails version'
+  - id: noise-r3-flaky
+    suite: 'groupdate|pghero|test-prof'
+    signature: ''
+    class: [flaky-candidate, order-dependent]
+    status: noise
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'fails on both trees when run alone, or depends on the order'
+  - id: R3-mission_control
+    suite: 'mission_control-jobs'
+    signature: 'tr\.job|not a valid locale'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'retry_on keeps fractions of a second (ee98d9c320); a deferred enqueue restores the locale (699751bf11); test-only'
+  - id: R3-arel-table
+    suite: 'online_migrations'
+    signature: 'Passing the table name to Arel::Table\.new'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'deprecation; fixed on the gem''s main'
+  - id: R3-load-schema
+    suite: 'rails_admin'
+    signature: 'tablelesses'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'OP2: a load_schema override is ignored (rails/rails 58437); test-only'
+  - id: R3-executor
+    suite: 'rails_admin'
+    signature: 'undefined method ''close'' for nil'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'complete! without run! (0d96e7f62b); test-only'
+  - id: R3-open-redirect
+    suite: 'rails_semantic_logger'
+    signature: 'raise_on_open_redirects'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'removed after a deprecation; test-only'
+  - id: R3-scenic-order
+    suite: 'scenic|scenic-rc'
+    signature: 'MissingRequiredOrderError'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'views without a primary key need an order in the specs'
+  - id: R3-statesman
+    suite: 'statesman-.*'
+    signature: 'join_keys'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'removed private reflection method (rails/rails 59120); gem PR 585 open'
+  - id: R3-ddl-instant
+    suite: 'strong_migrations-(mysql2|trilogy)'
+    signature: 'ALGORITHM=INSTANT|Duplicate column name'
+    status: record-only
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'new in 8.2: rolling back add_reference with algorithm: :instant fails on the index; the rest cascades'
+  - id: R3-default-url-options
+    suite: 'wicked'
+    signature: 'Command failed with status'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'test helper writes to the frozen default_url_options (rails/rails 58483)'
+  - id: R3-weakset
+    suite: 'carrierwave|kredis'
+    signature: 'DescendantsTracker::WeakSet'
+    status: record-only
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'WSR1: loads parts of Active Support before active_support'
+  - id: R3-route-hash
+    suite: 'shoulda-matchers-.*'
+    signature: 'Hash arguments are not supported'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'a spec helper passes a positional Hash to get, removed after a deprecation (87f3e47cdd); test-only'
+  - id: R3-postgis
+    suite: 'activerecord-postgis-adapter'
+    signature: 'Command failed with status'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'overrides the private new_column_from_field (rails/rails 59141); gem PR 445 open'
+  - id: RMM1
+    suite: 'rspec-activemodel-mocks'
+    signature: 'schema_context'
+    status: prepared
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'mock_model of a class name in an association (rails/rails 59120); patch g6, no fork'
+  - id: R3-que-locator
+    suite: 'que'
+    signature: 'QueJob|--- expected'
+    status: gem-side
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'the spec''s GlobalID locator has no locate_many, which Active Job now needs (rails/rails 57742)'
+  - id: setup-r3
+    suite: 'rabl|phlex-rails'
+    signature: 'no test totals'
+    status: noise
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'runner can''t read the totals; compared by hand, equal'
+  - id: setup-r3
+    suite: 'identity_cache|anycable-rails|rspec-activemodel-mocks|que|shoulda-matchers-.*'
+    signature: ''
+    class: [suite-did-not-load]
+    status: noise
+    record: docs/upstream/ecosystem-round-3.md
+    checked: round-ecosystem-3 903bb50d2a
+    note: 'the suite doesn''t load on either tree with this setup'

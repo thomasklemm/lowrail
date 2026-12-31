@@ -1,0 +1,2935 @@
+---
+ruby: 4.1.0
+rails:
+  base: ee7a6047945e3f7e1eeedb915e7287521e30e7f7
+  candidate: 903bb50d2aea9482a1b3c732b74cba87f933a1e9
+seeds:
+- 4242
+- 1717
+alone_runs: 5
+timeout: 3600
+suites:
+  kaminari:
+    repo: https://github.com/kaminari/kaminari
+    ref: v1.3.3
+    framework: test-unit
+    test: rake test
+  devise:
+    repo: https://github.com/heartcombo/devise
+    ref: '05811fb8366edd08874111d0f6fb44543e1c91ef'
+    framework: minitest
+    env:
+      DEVISE_ORM: active_record
+      BUNDLE_VERSION: system
+    test: rake test
+  rspec-rails:
+    repo: https://github.com/rspec/rspec-rails
+    ref: v8.1.2
+    framework: rspec
+    env: &16
+      RAILS_VERSION: "~> 8.1.0"
+    test: rspec
+  pundit:
+    repo: https://github.com/varvet/pundit
+    ref: ea9e31a2d7993f038ee52b94ccc9c7411637ba89
+    framework: rspec
+    test: rspec
+  cancancan-sqlite:
+    repo: https://github.com/CanCanCommunity/cancancan
+    ref: 021b13cf76
+    framework: rspec
+    gemfile: gemfiles/activerecord_8.1.0.gemfile
+    env:
+      DB: sqlite
+    shims:
+    - run: sed -i "s/'bundler', '~> 2.0'/'bundler', '>= 2.0'/" cancancan.gemspec
+    bumps:
+      ostruct: ">= 0"
+    test: rspec -r action_pack -r active_record -r active_support/all
+  cancancan-postgres:
+    repo: https://github.com/CanCanCommunity/cancancan
+    ref: 021b13cf76
+    framework: rspec
+    gemfile: gemfiles/activerecord_8.1.0.gemfile
+    env:
+      DB: postgres
+    shims:
+    - run: sed -i "s/'bundler', '~> 2.0'/'bundler', '>= 2.0'/" cancancan.gemspec
+    bumps:
+      ostruct: ">= 0"
+    test: rspec -r action_pack -r active_record -r active_support/all
+    services:
+    - postgres
+  friendly_id-sqlite:
+    repo: https://github.com/norman/friendly_id
+    ref: 4699c9791db955dfa9929af0f38a4059af550026
+    framework: minitest
+    gemfile: gemfiles/Gemfile.rails-8.1.rb
+    env:
+      CI: 'true'
+      DB: sqlite3
+    test: rake db:drop db:create db:up test
+  friendly_id-postgresql:
+    repo: https://github.com/norman/friendly_id
+    ref: 4699c9791db955dfa9929af0f38a4059af550026
+    framework: minitest
+    gemfile: gemfiles/Gemfile.rails-8.1.rb
+    env:
+      CI: 'true'
+      DB: postgresql
+      PGUSER: postgres
+      PGHOST: 127.0.0.1
+    test: rake db:drop db:create db:up test
+    services:
+    - postgres
+  view_component:
+    repo: https://github.com/ViewComponent/view_component
+    ref: v4.25.0
+    framework: minitest
+    env:
+      CI: '1'
+      RAILS_ENV: test
+      BROWSER_PATH: "/home/user/.agent-browser/browsers/chrome-159.0.8154.112/chrome"
+    shims:
+    - run: sed -i 's/gem "nokogiri", "1.19.4"/gem "nokogiri", ">= 1.19.5"/' Gemfile
+    test: rake test
+  simple_form:
+    repo: https://github.com/heartcombo/simple_form
+    ref: 18f38aad0bdeca2ba1815043b94d96fdbbe6a325
+    framework: minitest
+    test: rake
+    env:
+      BUNDLE_VERSION: system
+  ransack-sqlite:
+    repo: https://github.com/activerecord-hackery/ransack
+    ref: v6.1.3
+    framework: rspec
+    env:
+      DB: sqlite3
+    shims:
+    - run: sed -i "0,/^require 'active_support\/core_ext/s//require 'active_support'\n&/" lib/ransack.rb
+    test: rspec
+  ransack-postgresql:
+    repo: https://github.com/activerecord-hackery/ransack
+    ref: v6.1.3
+    framework: rspec
+    env:
+      DB: postgresql
+      DATABASE_USERNAME: user
+      DATABASE_HOST: 127.0.0.1
+    shims:
+    - run: sed -i "0,/^require 'active_support\/core_ext/s//require 'active_support'\n&/" lib/ransack.rb
+    test: rspec
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U user ransack || true
+  administrate:
+    repo: https://github.com/thoughtbot/administrate
+    ref: 80384c3c1c
+    framework: rspec
+    env:
+      CI: '1'
+      PGHOST: 127.0.0.1
+      BUNDLE_VERSION: system
+    services:
+    - postgres
+    bumps:
+      appraisal:
+        require: false
+      awesome_print:
+        require: false
+      rspec-rails: ">= 8.1.2"
+    shims:
+    - run: cp .sample.env .env && cp spec/example_app/config/database.yml.sample spec/example_app/config/database.yml && yarn install
+    - run: sed -i 's/^   2\.4\.22/   4.1.4/' Gemfile.lock
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    setup:
+    - rake db:setup
+    - yarn run build && yarn run build:css
+    test: rspec
+  jbuilder:
+    repo: https://github.com/rails/jbuilder
+    ref: f141f5ede81bf534d62c6ba228975d5ccb90b63d
+    framework: minitest
+    env:
+      CI: '1'
+    test: rake test
+  good_job:
+    repo: https://github.com/bensheldon/good_job
+    ref: v4.24.3
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      BUNDLE_WITHOUT: debug:lint:demo:production
+      RAILS_ENV: test
+      PGHOST: 127.0.0.1
+      BROWSER_PATH: "/home/user/.agent-browser/browsers/chrome-159.0.8154.112/chrome"
+    services:
+    - postgres
+    setup:
+    - demo/bin/rails db:test:prepare
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  solid_queue-sqlite:
+    repo: https://github.com/rails/solid_queue
+    ref: b9c646a848
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      TARGET_DB: sqlite
+      RAILS_ENV: test
+    shims:
+    - run: sed -i 's/55432/5432/' test/dummy/config/database.yml
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    setup: &1
+    - bin/rails db:setup
+    test: bin/rails test
+  solid_queue-postgres:
+    repo: https://github.com/rails/solid_queue
+    ref: b9c646a848
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      TARGET_DB: postgres
+      RAILS_ENV: test
+      PGHOST: 127.0.0.1
+    shims:
+    - run: sed -i 's/55432/5432/' test/dummy/config/database.yml
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    setup: *1
+    test: bin/rails test
+    services:
+    - postgres
+  sidekiq-rails:
+    repo: https://github.com/sidekiq/sidekiq
+    ref: v8.1.8
+    framework: minitest
+    env:
+      RAILS_VERSION: '8.1'
+      REDIS_URL: redis://localhost:6379/14
+    services:
+    - redis
+    test: >-
+      ruby -w -Ilib -Itest -e 'files, opts = ARGV.slice_after("--").to_a; files[0...-1].each { require "./test/#{_1}_test" }; ARGV.replace(opts.to_a)' active_job_adapter
+      actors api client current_attributes job_generator rails transaction_aware_client -- $TESTOPTS
+    shims:
+    - run: sed -i '/ratatui/d' Gemfile *.gemspec
+  paper_trail-sqlite:
+    repo: https://github.com/paper-trail-gem/paper_trail
+    ref: v17.1.0
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      DB: sqlite
+    shims:
+    - run: sed -i 's#\.gemfile/)#.gemfile|Gemfile\\.eco-/)#' spec/spec_helper.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    setup:
+    - rake install_database_yml
+    test: rspec
+  paper_trail-postgres:
+    repo: https://github.com/paper-trail-gem/paper_trail
+    ref: v17.1.0
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      DB: postgres
+      PT_CI_DATABASE: eco_paper_trail
+      PT_CI_DB_USER: user
+      PT_CI_DB_HOST: 127.0.0.1
+    shims:
+    - run: sed -i 's#\.gemfile/)#.gemfile|Gemfile\\.eco-/)#' spec/spec_helper.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    setup:
+    - rake install_database_yml
+    - createdb -h 127.0.0.1 -U user eco_paper_trail_test || true
+    test: rspec
+    services:
+    - postgres
+  active_model_serializers:
+    repo: https://github.com/rails-api/active_model_serializers
+    ref: 6934c8bd31
+    framework: minitest
+    env:
+      RAILS_VERSION: '8.1'
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i -E "/get ':controller/d" test/support/rails_app.rb
+    - run: sed -i -E "s/(['\"]kaminari['\"]).*/\1, '>= 1.2'/" *.gemspec Gemfile
+    - run: grep -rl kaminari/hooks test lib | xargs -r sed -i '/kaminari.hooks/d; /Kaminari::Hooks/d'
+  pagy:
+    repo: https://github.com/ddnexus/pagy
+    ref: 43.9.1
+    framework: minitest
+    test: thor test:api:all
+  turbo-rails:
+    repo: https://github.com/hotwired/turbo-rails
+    ref: ece65dd5ae
+    framework: minitest
+    env:
+      CI: 'true'
+      RAILS_VERSION: '8.1'
+      BROWSER_PATH: "/home/user/.agent-browser/browsers/chrome-159.0.8154.112/chrome"
+    test: "(cd test/dummy && RAILS_ENV=test bin/rails db:test:prepare) && rake test"
+  importmap-rails:
+    repo: https://github.com/rails/importmap-rails
+    ref: fe37db12a0
+    framework: minitest
+    gemfile: gemfiles/rails_8.1_propshaft.gemfile
+    env:
+      RAILS_ENV: test
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  propshaft:
+    repo: https://github.com/rails/propshaft
+    ref: 378470ae0e
+    framework: minitest
+    gemfile: gemfiles/Gemfile.rails-8.1
+    test: bin/test
+  responders:
+    repo: https://github.com/heartcombo/responders
+    ref: eb9b9baac1f8e2d44265e20120bdec45c0890a28
+    framework: minitest
+    test: rake test
+  rails-controller-testing:
+    repo: https://github.com/rails/rails-controller-testing
+    ref: c203673f8011a7cdc2a8edf995ae6b3eec3417ca
+    framework: minitest
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: >-
+        sed -i "s@^  get ':controller(/:action)'@  { 'assigns' => %w[test_assigns], 'view_assigns' => %w[test_assigns], 'template_assertions' => %w[render_nothing
+        render_with_template render_with_template_repeating_in_path render_with_partial render_file_absolute_path render_file_relative_path render_with_layout render_with_layout_and_partial]
+        }.each { |c, as| as.each { |a| get c + '/' + a, to: c + '#' + a } }@" test/dummy/config/routes.rb
+  draper:
+    repo: https://github.com/drapergem/draper
+    ref: e474a7184f
+    framework: rspec
+    test: rake
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  acts-as-taggable-on:
+    repo: https://github.com/mbleigh/acts-as-taggable-on
+    ref: 719734149d4f4295f497dc9a02884b08051325a3
+    framework: rspec
+    gemfile: gemfiles/activerecord_8.1.gemfile
+    test: rake spec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  acts_as_list-sqlite:
+    repo: https://github.com/brendon/acts_as_list
+    ref: v1.2.7
+    framework: minitest
+    env:
+      RAILS_VERSION: '8.1'
+      DB: sqlite
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  acts_as_list-postgresql:
+    repo: https://github.com/brendon/acts_as_list
+    ref: v1.2.7
+    framework: minitest
+    env:
+      RAILS_VERSION: '8.1'
+      DB: postgresql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    test: rake test
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres acts_as_list || true
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  acts_as_list-mysql:
+    repo: https://github.com/brendon/acts_as_list
+    ref: v1.2.7
+    framework: minitest
+    env:
+      RAILS_VERSION: '8.1'
+      DB: mysql
+    test: rake test
+    services:
+    - mysql
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists acts_as_list'
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  ancestry-sqlite3:
+    repo: https://github.com/stefankroes/ancestry
+    ref: v5.1.0
+    framework: minitest
+    gemfile: gemfiles/gemfile_81.gemfile
+    env:
+      CI: '1'
+      DB: sqlite3
+      FORMAT: materialized_path
+    shims:
+    - run: >-
+        printf 'pg:\n  adapter: postgresql\n  host: 127.0.0.1\n  username: postgres\n  password: postgres\n  database: ancestry_test\nsqlite3:\n  adapter: sqlite3\n 
+        database: ":memory:"\n' > test/database.yml
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rake test
+  ancestry-pg:
+    repo: https://github.com/stefankroes/ancestry
+    ref: v5.1.0
+    framework: minitest
+    gemfile: gemfiles/gemfile_81.gemfile
+    env:
+      CI: '1'
+      DB: pg
+      FORMAT: materialized_path
+    shims:
+    - run: >-
+        printf 'pg:\n  adapter: postgresql\n  host: 127.0.0.1\n  username: postgres\n  password: postgres\n  database: ancestry_test\nsqlite3:\n  adapter: sqlite3\n 
+        database: ":memory:"\n' > test/database.yml
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rake test
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres ancestry_test || true
+  ancestry-mysql2:
+    repo: https://github.com/stefankroes/ancestry
+    ref: v5.1.0
+    framework: minitest
+    gemfile: gemfiles/gemfile_81.gemfile
+    env:
+      CI: '1'
+      DB: mysql2
+      FORMAT: materialized_path
+    shims:
+    - run: >-
+        printf 'pg:\n  adapter: postgresql\n  host: 127.0.0.1\n  username: postgres\n  password: postgres\n  database: ancestry_test\nmysql2:\n  adapter: mysql2\n 
+        host: 127.0.0.1\n  username: root\n  database: ancestry_test\nsqlite3:\n  adapter: sqlite3\n  database: ":memory:"\n' > test/database.yml
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rake test
+    services:
+    - mysql
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists ancestry_test'
+  closure_tree:
+    repo: https://github.com/ClosureTree/closure_tree
+    ref: v10.0.0
+    framework: minitest
+    env:
+      RAILS_VERSION: '8.1'
+      RAILS_ENV: test
+      DATABASE_URL_PG: postgres://postgres:postgres@127.0.0.1:5432/closure_tree_test
+      DATABASE_URL_MYSQL: mysql2://root@127.0.0.1:3306/closure_tree_test
+      DATABASE_URL_SQLITE3: 'sqlite3::memory:'
+    services:
+    - postgres
+    - mysql
+    test: >-
+      dropdb -h 127.0.0.1 -U postgres --if-exists closure_tree_test && createdb -h 127.0.0.1 -U postgres closure_tree_test && mariadb -h 127.0.0.1 -uroot -e 'drop
+      database if exists closure_tree_test; create database closure_tree_test' && (cd test/dummy && rake db:setup_all) && ruby -Ilib:test -e 'Dir["test/**/*_test.rb"].grep_v(%r{/dummy/}).sort.each
+      { require "./" + _1 }' -- --seed=$SEED
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i '/padded_cell/d' Gemfile
+  counter_culture-sqlite3:
+    repo: https://github.com/magnusvk/counter_culture
+    ref: v3.14.0
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      DB: sqlite3
+    test: rspec spec
+    shims:
+    - run: mkdir -p db
+    - run: sed -i 's/config.fail_fast = true unless CI_TEST_RUN/config.fail_fast = false/' spec/spec_helper.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  counter_culture-postgresql:
+    repo: https://github.com/magnusvk/counter_culture
+    ref: v3.14.0
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      DB: postgresql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    test: rspec spec
+    shims:
+    - run: mkdir -p db
+    - run: sed -i 's/config.fail_fast = true unless CI_TEST_RUN/config.fail_fast = false/' spec/spec_helper.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres counter_culture_test || true
+  counter_culture-mysql2:
+    repo: https://github.com/magnusvk/counter_culture
+    ref: v3.14.0
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      DB: mysql2
+    test: rspec spec
+    shims:
+    - run: mkdir -p db
+    - run: sed -i 's/config.fail_fast = true unless CI_TEST_RUN/config.fail_fast = false/' spec/spec_helper.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    services:
+    - mysql
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'drop database if exists counter_culture_test; create database counter_culture_test character set utf8mb4'
+  paranoia:
+    repo: https://github.com/rubysherpas/paranoia
+    ref: a950fe4981
+    framework: minitest
+    env:
+      RAILS: "~> 8.1.0"
+    shims:
+    - run: 'sed -i ''s/set_options_for_callbacks!(args, on: :restore)/set_options_for_callbacks!(:after, args, on: :restore)/'' lib/paranoia.rb'
+    - run: >-
+        sed -i 's/base::ACTIONS << :restore unless base::ACTIONS.include?(:restore)/unless base::ACTIONS.include?(:restore); a = base::ACTIONS + [:restore]; base.send(:remove_const,
+        :ACTIONS); base.const_set(:ACTIONS, a.freeze); end/' lib/paranoia.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rake test
+  acts_as_tenant:
+    repo: https://github.com/ErwinM/acts_as_tenant
+    ref: v2.3.6
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      RAILS_ENV: test
+      BUNDLE_VERSION: system
+    bumps:
+      appraisal:
+        require: false
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: rm -f Gemfile.lock gemfiles/*.lock
+  activerecord-import-sqlite3:
+    repo: https://github.com/zdennis/activerecord-import
+    ref: v3.0.1
+    framework: minitest
+    env: &2
+      AR_VERSION: '8.1'
+      RUBYOPT: "--enable-frozen-string-literal"
+      MYSQL_PORT: 3306
+      PG_PORT: 5432
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    bumps:
+      ostruct: ">= 0"
+    test: rake test:sqlite3
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  activerecord-import-postgresql:
+    repo: https://github.com/zdennis/activerecord-import
+    ref: v3.0.1
+    framework: minitest
+    env: *2
+    bumps:
+      ostruct: ">= 0"
+    test: rake test:postgresql
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres activerecord_import_test || true
+    - psql -h 127.0.0.1 -U postgres activerecord_import_test -c 'create extension if not exists hstore; create extension if not exists "uuid-ossp"'
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  activerecord-import-mysql2:
+    repo: https://github.com/zdennis/activerecord-import
+    ref: v3.0.1
+    framework: minitest
+    env: &3
+      AR_VERSION: '8.1'
+      RUBYOPT: "--enable-frozen-string-literal"
+      MYSQL_PORT: 3306
+      PG_PORT: 5432
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    bumps:
+      ostruct: ">= 0"
+    test: rake test:mysql2
+    services: &4
+    - mysql
+    setup: &5
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists activerecord_import_test'
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  activerecord-import-trilogy:
+    repo: https://github.com/zdennis/activerecord-import
+    ref: v3.0.1
+    framework: minitest
+    env: *3
+    bumps:
+      ostruct: ">= 0"
+    test: rake test:trilogy
+    services: *4
+    setup: *5
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  pg_search:
+    repo: https://github.com/Casecommons/pg_search
+    ref: v2.4.0
+    framework: rspec
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres pg_search_test || true
+    shims:
+    - run: 'sed -i ''s/, cooldown: 7//'' Gemfile'
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rspec
+  scenic:
+    repo: https://github.com/scenic-views/scenic
+    ref: v1.9.0
+    framework: rspec
+    env: &13
+      GITHUB_ACTIONS: '1'
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    services: &14
+    - postgres
+    setup: &15
+    - rake dummy:db:drop dummy:db:create
+    test: rake spec; rake spec:acceptance
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  strong_migrations-postgresql:
+    repo: https://github.com/ankane/strong_migrations
+    ref: v3.0.0
+    framework: minitest
+    env:
+      ADAPTER: postgresql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres strong_migrations_test || true
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  strong_migrations-mysql2:
+    repo: https://github.com/ankane/strong_migrations
+    ref: v3.0.0
+    framework: minitest
+    env:
+      ADAPTER: mysql2
+    services: &6
+    - mysql
+    setup: &7
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists strong_migrations_test'
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  strong_migrations-trilogy:
+    repo: https://github.com/ankane/strong_migrations
+    ref: v3.0.0
+    framework: minitest
+    env:
+      ADAPTER: trilogy
+    services: *6
+    setup: *7
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  groupdate:
+    repo: https://github.com/ankane/groupdate
+    ref: v6.8.0
+    framework: minitest
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    services:
+    - postgres
+    - mysql
+    setup:
+    - createdb -h 127.0.0.1 -U postgres groupdate_test || true
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists groupdate_test'
+    test: rake test:postgresql test:mysql test:trilogy test:sqlite test:enumerable
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  delayed_job_active_record-sqlite3:
+    repo: https://github.com/collectiveidea/delayed_job_active_record
+    ref: v4.1.11
+    framework: rspec
+    env:
+      ADAPTER: sqlite3
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  delayed_job_active_record-postgresql:
+    repo: https://github.com/collectiveidea/delayed_job_active_record
+    ref: v4.1.11
+    framework: rspec
+    env:
+      ADAPTER: postgresql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    test: rspec
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres delayed_job_test || true
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  delayed_job_active_record-mysql2:
+    repo: https://github.com/collectiveidea/delayed_job_active_record
+    ref: v4.1.11
+    framework: rspec
+    env:
+      ADAPTER: mysql2
+    test: rspec
+    services: &8
+    - mysql
+    setup: &9
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists delayed_job_test'
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  delayed_job_active_record-trilogy:
+    repo: https://github.com/collectiveidea/delayed_job_active_record
+    ref: v4.1.11
+    framework: rspec
+    env:
+      ADAPTER: trilogy
+    test: rspec
+    services: *8
+    setup: *9
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  audited:
+    repo: https://github.com/collectiveidea/audited
+    ref: v5.8.0
+    framework: rspec
+    shims:
+    - run: sed -i 's/"< 8.2"/"< 8.3"/g' audited.gemspec
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rspec
+  mobility-sqlite3:
+    repo: https://github.com/shioyama/mobility
+    ref: v1.3.2
+    framework: rspec
+    env:
+      ORM: active_record
+      ORM_VERSION: '8.0'
+      FEATURE: unit
+      DB: sqlite3
+    bumps:
+      ostruct: ">= 0"
+    test: rspec -f p
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  mobility-postgres:
+    repo: https://github.com/shioyama/mobility
+    ref: v1.3.2
+    framework: rspec
+    env:
+      ORM: active_record
+      ORM_VERSION: '8.0'
+      FEATURE: unit
+      DB: postgres
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    bumps:
+      ostruct: ">= 0"
+    test: rspec -f p
+    services:
+    - postgres
+    setup:
+    - rake db:drop db:create db:up
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  mobility-mysql:
+    repo: https://github.com/shioyama/mobility
+    ref: v1.3.2
+    framework: rspec
+    env:
+      ORM: active_record
+      ORM_VERSION: '8.0'
+      FEATURE: unit
+      DB: mysql
+    bumps:
+      ostruct: ">= 0"
+    test: rspec -f p
+    services:
+    - mysql
+    setup:
+    - rake db:drop db:create db:up
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  store_model:
+    repo: https://github.com/DmitryTsepelev/store_model
+    ref: v4.7.0
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      RAILS_ENV: test
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  store_model-test-env:
+    repo: https://github.com/DmitryTsepelev/store_model
+    ref: v4.7.0
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    test: rspec
+    env:
+      RAILS_ENV: test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  money-rails:
+    repo: https://github.com/RubyMoney/money-rails
+    ref: v3.1.0
+    framework: rspec
+    gemfile: gemfiles/active_record8.1.gemfile
+    setup:
+    - rake prepare_test_env
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  will_paginate-sqlite3:
+    repo: https://github.com/mislav/will_paginate
+    ref: v4.0.1
+    framework: rspec
+    env:
+      DB: sqlite3
+    shims:
+    - run: sed -i "s/'sqlite3', '~> 1.5.0'/'sqlite3', '>= 2.1'/" Gemfile
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rspec spec
+  will_paginate-postgres:
+    repo: https://github.com/mislav/will_paginate
+    ref: v4.0.1
+    framework: rspec
+    env:
+      DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PGHOST: 127.0.0.1
+    shims:
+    - run: sed -i "s/'sqlite3', '~> 1.5.0'/'sqlite3', '>= 2.1'/" Gemfile
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rspec spec
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres will_paginate || true
+  will_paginate-mysql:
+    repo: https://github.com/mislav/will_paginate
+    ref: v4.0.1
+    framework: rspec
+    env:
+      DB: mysql
+      MYSQL_USER: root
+      MYSQL_HOST: 127.0.0.1
+    shims:
+    - run: sed -i "s/'sqlite3', '~> 1.5.0'/'sqlite3', '>= 2.1'/" Gemfile
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rspec spec
+    services:
+    - mysql
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists will_paginate'
+  bullet:
+    repo: https://github.com/flyerhzm/bullet
+    ref: 8.3.1
+    framework: rspec
+    gemfile: Gemfile.rails-8.1
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  carrierwave:
+    repo: https://github.com/carrierwaveuploader/carrierwave
+    ref: v3.1.5
+    framework: rspec
+    gemfile: gemfiles/rails-8-0.gemfile
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i "1i require 'active_support'" lib/carrierwave.rb
+  carrierwave-cucumber:
+    repo: https://github.com/carrierwaveuploader/carrierwave
+    ref: v3.1.5
+    framework: cucumber
+    gemfile: gemfiles/rails-8-0.gemfile
+    test: cucumber $CUCUMBER_OPTS features
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  shrine:
+    repo: https://github.com/shrinerb/shrine
+    ref: v3.12.1
+    framework: minitest
+    env:
+      CI: 'true'
+      RACK_ENV: development
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  lograge:
+    repo: https://github.com/roidrage/lograge
+    ref: v0.16.0
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  factory_bot_rails:
+    repo: https://github.com/thoughtbot/factory_bot_rails
+    ref: v6.5.1
+    framework: rspec
+    gemfile: gemfiles/rails8.0.gemfile
+    bumps:
+      aruba: "< 3"
+    shims:
+    - patch: round-ecosystem-2/factory_bot_rails-eco-rails.patch
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rspec
+  factory_bot_rails-minitest:
+    repo: https://github.com/thoughtbot/factory_bot_rails
+    ref: v6.5.1
+    framework: minitest
+    gemfile: gemfiles/rails8.0.gemfile
+    bumps:
+      aruba: "< 3"
+    shims:
+    - patch: round-ecosystem-2/factory_bot_rails-eco-rails.patch
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rake test
+  factory_bot_rails-cucumber:
+    repo: https://github.com/thoughtbot/factory_bot_rails
+    ref: v6.5.1
+    framework: cucumber
+    gemfile: gemfiles/rails8.0.gemfile
+    bumps:
+      aruba: "< 3"
+    shims:
+    - patch: round-ecosystem-2/factory_bot_rails-eco-rails.patch
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: cucumber $CUCUMBER_OPTS features
+    env:
+      ARUBA_TIMEOUT: 300
+  shoulda-matchers-sqlite3:
+    repo: https://github.com/thoughtbot/shoulda-matchers
+    ref: v8.0.1
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env: &10
+      DATABASE_ADAPTER: sqlite3
+    exclusive: shoulda-matchers-tmp
+    bumps:
+      appraisal:
+        require: false
+      bundler: ">= 2.0"
+    shims:
+    - patch: round-ecosystem-2/shoulda-matchers-eco-rails.patch
+    - run: sed -i '/^BUNDLED WITH/,+1d' gemfiles/Gemfile.eco-*.lock
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: ruby -w -rbundler/setup -r ./spec/report_warnings -S rspec spec/unit
+  shoulda-matchers-postgresql:
+    repo: https://github.com/thoughtbot/shoulda-matchers
+    ref: v8.0.1
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      DATABASE_ADAPTER: postgresql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    exclusive: shoulda-matchers-tmp
+    bumps: &11
+      appraisal:
+        require: false
+      bundler: ">= 2.0"
+    shims:
+    - &12
+      patch: round-ecosystem-2/shoulda-matchers-eco-rails.patch
+    - sed -i '/^BUNDLED WITH/,+1d' gemfiles/Gemfile.eco-*.lock
+    - grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: ruby -w -rbundler/setup -r ./spec/report_warnings -S rspec spec/unit
+    services:
+    - postgres
+  shoulda-matchers-acceptance:
+    repo: https://github.com/thoughtbot/shoulda-matchers
+    ref: v8.0.1
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env: *10
+    exclusive: shoulda-matchers-tmp
+    bumps: *11
+    shims:
+    - *12
+    - sed -i '/^BUNDLED WITH/,+1d' gemfiles/Gemfile.eco-*.lock
+    - grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: ruby -w -rbundler/setup -r ./spec/report_warnings -S rspec spec/acceptance
+  solid_cache:
+    repo: https://github.com/rails/solid_cache
+    ref: v1.0.10
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      PGHOST: 127.0.0.1
+    services:
+    - postgres
+    - mysql
+    bumps:
+      appraisal:
+        require: false
+      minitest-mock: ">= 0"
+    shims:
+    - sed -i 's/33060/3306/; s/55432/5432/' test/dummy/config/database.yml
+    - grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - sed -i '/statistics.rake/d' Rakefile
+    setup:
+    - bin/rails db:setup
+    test: rake test
+  solid_cable:
+    repo: https://github.com/rails/solid_cable
+    ref: v4.1.0
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      PGHOST: 127.0.0.1
+    services:
+    - postgres
+    - mysql
+    shims:
+    - run: sed -i 's/33060/3306/; s/55432/5432/' test/dummy/config/database.yml
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    setup:
+    - bin/rails db:setup
+    test: bin/test
+  attr_json:
+    repo: https://github.com/jrochkind/attr_json
+    ref: v2.6.0
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      RAILS_ENV: test
+    services:
+    - postgres
+    bumps:
+      rspec-rails:
+        git: https://github.com/rspec/rspec-rails
+        ref: 570b2b0a79
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  globalize-sqlite3:
+    repo: https://github.com/globalize/globalize
+    ref: v8.0.0
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.0.gemfile
+    env:
+      DB: sqlite3
+    shims:
+    - run: sed -i '/LogSubscriber.attach_to/d' test/support/database.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rake db:create db:migrate && rake test
+  globalize-postgresql:
+    repo: https://github.com/globalize/globalize
+    ref: v8.0.0
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.0.gemfile
+    env:
+      DB: postgresql
+      PGHOST: 127.0.0.1
+      PGPASSWORD: postgres
+    shims:
+    - run: sed -i '/LogSubscriber.attach_to/d' test/support/database.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    test: rake db:create db:migrate && rake test
+    services:
+    - postgres
+  enumerize-sqlite3:
+    repo: https://github.com/brainspec/enumerize
+    ref: v3.0.0
+    framework: minitest
+    gemfile: Gemfile.rails81
+    env:
+      DB: sqlite3
+    test: rake
+    shims:
+    - run: rm test/mongoid_test.rb test/mongo_mapper_test.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  enumerize-postgresql:
+    repo: https://github.com/brainspec/enumerize
+    ref: v3.0.0
+    framework: minitest
+    gemfile: Gemfile.rails81
+    env:
+      DB: postgresql
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PGHOST: 127.0.0.1
+    test: rake; s=$?; psql -h 127.0.0.1 -U postgres template1 -c 'drop table if exists users, documents'; exit $s
+    shims:
+    - run: rm test/mongoid_test.rb test/mongo_mapper_test.rb
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres enumerize_test || true
+  typedstore:
+    repo: https://github.com/byroot/activerecord-typedstore
+    ref: v1.6.0
+    framework: rspec
+    gemfile: gemfiles/Gemfile.ar-edge
+    exclusive: typedstore-tmp
+    test: rspec
+    shims:
+    - run: sed -i "s/'sqlite3', '~> 1'/'sqlite3', '>= 2.1'/" activerecord-typedstore.gemspec
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  typedstore-main:
+    repo: https://github.com/byroot/activerecord-typedstore
+    ref: 263050a196
+    framework: rspec
+    gemfile: gemfiles/Gemfile.ar-edge
+    exclusive: typedstore-tmp
+    test: rspec
+    shims:
+    - run: sed -i "s/'sqlite3', '~> 1'/'sqlite3', '>= 2.1'/" activerecord-typedstore.gemspec
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  ar_lazy_preload:
+    repo: https://github.com/DmitryTsepelev/ar_lazy_preload
+    ref: v2.1.3
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  active_record_query_trace:
+    repo: https://github.com/brunofacca/active-record-query-trace
+    ref: v1.9
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rspec
+    shims:
+    - grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - rm -f Gemfile.lock gemfiles/*.lock
+    env:
+      BUNDLE_VERSION: system
+  annotaterb:
+    repo: https://github.com/drwl/annotaterb
+    ref: v4.26.0
+    framework: rspec
+    test: rspec spec/lib
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  discard:
+    repo: https://github.com/jhawthorn/discard
+    ref: v2.0.0
+    framework: rspec
+    env:
+      RAILS_VERSION: "~> 8.1.0"
+    test: rspec
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  activerecord-session_store:
+    repo: https://github.com/rails/activerecord-session_store
+    ref: v2.3.1
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rake
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  attr_encrypted:
+    repo: https://github.com/attr-encrypted/attr_encrypted
+    ref: v4.2.0
+    framework: minitest
+    test: rake test
+    shims:
+    - run: sed -i "s/'sqlite3', '= 1.5.4'/'sqlite3', '>= 2.1'/" attr_encrypted.gemspec
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  active_record_doctor-postgresql:
+    repo: https://github.com/gregnavis/active_record_doctor
+    ref: v2.1.0
+    framework: minitest
+    env:
+      DATABASE_HOST: 127.0.0.1
+      DATABASE_PORT: '5432'
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: postgres
+      DATABASE_ADAPTER: postgresql
+    services:
+    - postgres
+    setup:
+    - dropdb -h 127.0.0.1 -U postgres --if-exists active_record_doctor_primary
+    - dropdb -h 127.0.0.1 -U postgres --if-exists active_record_doctor_secondary
+    - createdb -h 127.0.0.1 -U postgres active_record_doctor_primary
+    - createdb -h 127.0.0.1 -U postgres active_record_doctor_secondary
+    test: ruby -Ilib:test -e 'require "setup"; Dir["test/**/*_test.rb"].sort.each { require "./" + _1 }' -- --seed=$SEED
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  active_record_doctor-sqlite3:
+    repo: https://github.com/gregnavis/active_record_doctor
+    ref: v2.1.0
+    framework: minitest
+    env:
+      DATABASE_ADAPTER: sqlite3
+    test: ruby -Ilib:test -e 'require "setup"; Dir["test/**/*_test.rb"].sort.each { require "./" + _1 }' -- --seed=$SEED
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  online_migrations:
+    repo: https://github.com/fatkodima/online_migrations
+    ref: v0.37.0
+    framework: minitest
+    gemfile: gemfiles/activerecord_81.gemfile
+    services:
+    - postgres
+    shims:
+    - run: 'sed -i ''s/host: localhost/host: 127.0.0.1/; s/password: .*/password: postgres/'' test/support/database.yml'
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    setup:
+    - >-
+      for d in online_migrations_test online_migrations_animals_test online_migrations_shard_one online_migrations_shard_two online_migrations_shard_no_database_tasks;
+      do dropdb -h 127.0.0.1 -U postgres --if-exists $d; createdb -h 127.0.0.1 -U postgres $d; done
+    test: rake test
+  doorkeeper:
+    repo: https://github.com/doorkeeper-gem/doorkeeper
+    ref: 18e431b31bc6c2ae1dde795fd61cb1920bfa509f
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      RAILS_ENV: test
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+  doorkeeper-openid_connect:
+    repo: https://github.com/doorkeeper-gem/doorkeeper-openid_connect
+    ref: 9e4e30b339209807ccf308bfdc7673f5542b8c3a
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      RAILS_ENV: test
+    test: rake spec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+  devise_invitable:
+    repo: https://github.com/scambra/devise_invitable
+    ref: 8e974c3dcd9c91ece9a764bf4641645fedb65607
+    framework: minitest
+    gemfile: gemfiles/Gemfile.rails-8.1
+    test: rake test
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+    shims:
+    - run: sed -i 's/show_exceptions = false/show_exceptions = :none/' test/rails_app/config/environments/test.rb
+  devise-two-factor:
+    repo: https://github.com/devise-two-factor/devise-two-factor
+    ref: 1a37176d36e2afaad22aa3ee8e7c62fcd80fab9c
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rspec
+  devise_token_auth:
+    repo: https://github.com/lynndylanhurley/devise_token_auth
+    ref: b02076a930f7d0a4a155e25feaa7a50b86dbc625
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      RAILS_ENV: test
+      DB: sqlite
+    setup:
+    - rake db:create db:migrate
+    test: rake test
+    shims:
+    - run: sed -i '/fuzz_ball/d' gemfiles/*.gemfile Gemfile
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i '/pry-remote/d' gemfiles/*.gemfile Gemfile
+    - run: sed -i "s#^require 'action_mailer/railtie'#require 'active_job/railtie'\n&#" test/dummy/config/application.rb
+    - run: sed -i 's/FuzzBall::Searcher.new(COLOR_NAMES)/nil/' test/dummy/app/helpers/application_helper.rb
+    bumps:
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+  devise-jwt:
+    repo: https://github.com/waiting-for-dev/devise-jwt
+    ref: 22c9ec2ec52a4edfd6d51ad185a02d68d146039a
+    framework: rspec
+    env:
+      RAILS_ENV: test
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  sorcery:
+    repo: https://github.com/Sorcery/sorcery
+    ref: 6a46e76fa664532529bb7764201d873708285c37
+    framework: rspec
+    gemfile: gemfiles/rails_81.gemfile
+    test: rake spec
+    bumps:
+      byebug: ">= 13.0"
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  authlogic:
+    repo: https://github.com/binarylogic/authlogic
+    ref: 9b8cfe8b14b9cc172d45c570f2823298b0bdf0ed
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.rb
+    env:
+      DB: sqlite
+    test: rake test
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  clearance:
+    repo: https://github.com/thoughtbot/clearance
+    ref: fd775ced5c6526b2a37cb1efaa6392edcd4fb4ec
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      RAILS_ENV: test
+    setup:
+    - rake db:setup
+    bumps:
+      appraisal:
+        require: false
+      rspec-rails: ">= 8.1.2"
+    test: rspec
+  omniauth-rails_csrf_protection:
+    repo: https://github.com/cookpad/omniauth-rails_csrf_protection
+    ref: c4f53d72e6a278c02f1a6d294c4f8004354ee0b7
+    framework: minitest
+    env:
+      RAILS_VERSION: ">= 8.1"
+    test: rake test
+    shims:
+    - run: >-
+        sed -i -e '/^  gemfile do/,/^  end/d' -e '/to_time_preserves_timezone/d' -e 's/require "bundler.inline"/require "rails"; require "omniauth"; require "omniauth\/rails_csrf_protection"/'
+        test/test_helper.rb
+    bumps:
+      capybara: ">= 3.40"
+      omniauth: ">= 2.1"
+  action_policy:
+    repo: https://github.com/palkan/action_policy
+    ref: 3bfa0133379b232d190b255f80e672299e88139e
+    framework: minitest
+    env:
+      CI: 'true'
+    test: rake test
+    bumps:
+      simplecov: ">= 0.22"
+  action_policy-rspec:
+    repo: https://github.com/palkan/action_policy
+    ref: 3bfa0133379b232d190b255f80e672299e88139e
+    framework: rspec
+    env:
+      CI: 'true'
+    test: rspec
+    bumps:
+      simplecov: ">= 0.22"
+  rolify:
+    repo: https://github.com/RolifyCommunity/rolify
+    ref: 3d5234d9cbb98b8d8903b44931b37d65a6c5634f
+    framework: rspec
+    env:
+      ADAPTER: active_record
+    test: rspec
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i "/'bundler'/d" *.gemspec
+    - run: sed -i -E '/[Cc]overalls/d' spec/spec_helper.rb
+    bumps:
+      byebug: ">= 13.0"
+      rspec-rails: ">= 8.1.2"
+      appraisal:
+        require: false
+      sqlite3: ">= 2.1"
+      database_cleaner: ">= 2.1"
+      database_cleaner-active_record: ">= 2.2"
+  authtrail:
+    repo: https://github.com/ankane/authtrail
+    ref: ee980a90bd5d8126882100e53f11b6e12495c7a6
+    framework: minitest
+    test: rake test
+  pretender:
+    repo: https://github.com/ankane/pretender
+    ref: 263a4f5e08c4d8c48654373bc5ef1f6dacb0609e
+    framework: minitest
+    test: rake test
+  active_model_otp:
+    repo: https://github.com/heapsource/active_model_otp
+    ref: d41713e61c40ee4edf4bf64da908dac89e009258
+    framework: minitest
+    test: rake test
+    shims:
+    - run: sed -i -E 's/"minitest", "~> 5.4.2"/"minitest", "~> 5.25"/' *.gemspec
+    bumps:
+      appraisal:
+        require: false
+  database_cleaner-active_record:
+    repo: https://github.com/DatabaseCleaner/database_cleaner-active_record
+    ref: 874dea91c4dc86ee3c58a650c9eb3cc2b6f7985a
+    framework: rspec
+    gemfile: gemfiles/rails_8.0.gemfile
+    services:
+    - mysql
+    - postgres
+    shims:
+    - run: cp spec/support/sample.config.yml spec/support/config.yml
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    test: rspec
+    bumps:
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+  after_commit_everywhere:
+    repo: https://github.com/Envek/after_commit_everywhere
+    ref: c3e2313aa9ecbb5f0cece9596b5046df2ed47bec
+    framework: rspec
+    gemfile: gemfiles/activerecord_8_0.gemfile
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+  state_machines-activerecord:
+    repo: https://github.com/state-machines/state_machines-activerecord
+    ref: 4d2e537b31ebda682f926fae99d21b3192bfc11b
+    framework: minitest
+    gemfile: gemfiles/active_record_8.1.gemfile
+    test: rake test
+  state_machines-activemodel:
+    repo: https://github.com/state-machines/state_machines-activemodel
+    ref: cf4eb55b32707bed31fe44470b34777b02df502f
+    framework: minitest
+    gemfile: gemfiles/active_model_8.1.gemfile
+    test: rake test
+  data_migrate:
+    repo: https://github.com/ilyakatz/data-migrate
+    ref: 3f89a340994b693ea75d8eb5a3f670b48dd3c80c
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rspec
+    bumps:
+      appraisal:
+        require: false
+      ostruct: ">= 0"
+  with_advisory_lock:
+    repo: https://github.com/ClosureTree/with_advisory_lock
+    ref: 6db063cf97309a903c534b985577e443fd6237f2
+    framework: minitest
+    services:
+    - mysql
+    - postgres
+    env:
+      RAILS_ENV: test
+      DATABASE_URL_PG: postgres://postgres:postgres@127.0.0.1:5432/with_advisory_lock_test
+      DATABASE_URL_MYSQL: mysql2://root@127.0.0.1:3306/with_advisory_lock_test
+      DATABASE_URL_TRILOGY: trilogy://root@127.0.0.1:3306/with_advisory_lock_trilogy_test
+    setup:
+    - createdb -h 127.0.0.1 -U postgres with_advisory_lock_test || true
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists with_advisory_lock_test character set utf8mb4'
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists with_advisory_lock_trilogy_test character set utf8mb4'
+    test: rake test
+  deep_cloneable:
+    repo: https://github.com/moiristo/deep_cloneable
+    ref: f1690009eb6290ccf546058ae5996aeea5c6cbb9
+    framework: minitest
+    gemfile: gemfiles/8.0.gemfile
+    test: rake test
+    shims:
+    - run: sed -i -E '/appraisal/d' Gemfile *.gemspec gemfiles/*.gemfile Rakefile spec/spec_helper.rb test/test_helper.rb 2>/dev/null; sed -i '/Appraisal::Task/d'
+        Rakefile
+    - run: sed -i -E '/appraisal/d' Gemfile *.gemspec gemfiles/*.gemfile; rm -f Gemfile.lock gemfiles/*.lock
+  awesome_nested_set-sqlite3mem:
+    repo: https://github.com/collectiveidea/awesome_nested_set
+    ref: 7a642749af74519b4bf3642d939061beb36835e1
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      CI: '1'
+      DB: sqlite3mem
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    test: rspec spec
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i -E 's/config.fixture_path = (.*)/config.fixture_paths = [\1]/' spec/spec_helper.rb
+    - run: >-
+        sed -i "s/^require 'active_record'$/&; require 'active_support\/executor'; module Rails; def self.application = @application ||= Struct.new(:executor, :config).new(Class.new(ActiveSupport::Executor),
+        Struct.new(:active_support).new(Struct.new(:executor_around_test_case).new(false))); end/" spec/spec_helper.rb
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      appraisal:
+        require: false
+  awesome_nested_set-postgresql:
+    repo: https://github.com/collectiveidea/awesome_nested_set
+    ref: 7a642749af74519b4bf3642d939061beb36835e1
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      CI: '1'
+      DB: postgresql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    services:
+    - postgres
+    test: rspec spec
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i -E 's/config.fixture_path = (.*)/config.fixture_paths = [\1]/' spec/spec_helper.rb
+    - run: >-
+        sed -i "s/^require 'active_record'$/&; require 'active_support\/executor'; module Rails; def self.application = @application ||= Struct.new(:executor, :config).new(Class.new(ActiveSupport::Executor),
+        Struct.new(:active_support).new(Struct.new(:executor_around_test_case).new(false))); end/" spec/spec_helper.rb
+    setup:
+    - createdb -h 127.0.0.1 -U postgres awesome_nested_set_plugin_test || true
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      appraisal:
+        require: false
+  awesome_nested_set-mysql:
+    repo: https://github.com/collectiveidea/awesome_nested_set
+    ref: 7a642749af74519b4bf3642d939061beb36835e1
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      CI: '1'
+      DB: mysql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    services:
+    - mysql
+    test: bash -c 'mariadb -h 127.0.0.1 -uroot -e "create database if not exists awesome_nested_set_plugin_test character set utf8mb4"; rspec spec'
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i -E 's/config.fixture_path = (.*)/config.fixture_paths = [\1]/' spec/spec_helper.rb
+    - run: >-
+        sed -i "s/^require 'active_record'$/&; require 'active_support\/executor'; module Rails; def self.application = @application ||= Struct.new(:executor, :config).new(Class.new(ActiveSupport::Executor),
+        Struct.new(:active_support).new(Struct.new(:executor_around_test_case).new(false))); end/" spec/spec_helper.rb
+    - run: sed -i '/DatabaseTasks.create/d' spec/spec_helper.rb
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists awesome_nested_set_plugin_test character set utf8mb4'
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      appraisal:
+        require: false
+  active_record_union:
+    repo: https://github.com/brianhempel/active_record_union
+    ref: 6ce772899bfd711e74f3ca696480829c7d978ea7
+    framework: rspec
+    services:
+    - mysql
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      POSTGRES_DB: active_record_union
+      POSTGRES_USER: postgres
+      MYSQL_DB: active_record_union
+    setup:
+    - createdb -h 127.0.0.1 -U postgres active_record_union || true
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists active_record_union character set utf8mb4'
+    test: rspec
+  neighbor:
+    repo: https://github.com/ankane/neighbor
+    ref: 41defc737f030559cd38b0170ff238a4c60ff525
+    framework: minitest
+    test: rake test:sqlite
+  acts_as_paranoid:
+    repo: https://github.com/ActsAsParanoid/acts_as_paranoid
+    ref: 84091a07f226c20bd76e233506ebc1a121f0fb79
+    framework: minitest
+    gemfile: gemfiles/active_record_81.gemfile
+    test: rake test
+    env:
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    bumps:
+      simplecov: ">= 0.22"
+    shims:
+    - sed -i -E '/appraisal/d' Gemfile *.gemspec gemfiles/*.gemfile Rakefile spec/spec_helper.rb test/test_helper.rb 2>/dev/null; sed -i '/Appraisal::Task/d' Rakefile
+  ranked-model-sqlite:
+    repo: https://github.com/brendon/ranked-model
+    ref: b535f557ee967abf90dc3463e815791f9f42abd4
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      DB: sqlite
+    shims:
+    - run: mkdir -p tmp
+    test: rspec
+  ranked-model-postgresql:
+    repo: https://github.com/brendon/ranked-model
+    ref: b535f557ee967abf90dc3463e815791f9f42abd4
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      DB: postgresql
+    shims:
+    - run: mkdir -p tmp
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres ranked_model_test || true
+    test: rspec
+    bumps:
+      appraisal:
+        require: false
+  ranked-model-mysql:
+    repo: https://github.com/brendon/ranked-model
+    ref: b535f557ee967abf90dc3463e815791f9f42abd4
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      DB: mysql
+    shims:
+    - run: mkdir -p tmp
+    services:
+    - mysql
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists ranked_model_test character set utf8mb4'
+    test: rspec
+    bumps:
+      appraisal:
+        require: false
+  goldiloader:
+    repo: https://github.com/salsify/goldiloader
+    ref: 3bb1f6ac350e59999f2ba6f60379fbb928dca860
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  fx:
+    repo: https://github.com/teoljungberg/fx
+    ref: b80cefeef1c87a485111744cd14d2ea91e83afa5
+    framework: rspec
+    services:
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      POSTGRES_USER: postgres
+      RAILS_ENV: test
+    setup:
+    - rake dummy:db:drop dummy:db:create || createdb -h 127.0.0.1 -U postgres dummy_test
+    test: rspec
+  nilify_blanks:
+    repo: https://github.com/rubiety/nilify_blanks
+    ref: 648276f43d9ef7a5818db33c4062b1984752c0f3
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rspec
+  amoeba:
+    repo: https://github.com/amoeba-rb/amoeba
+    ref: bddedb7a283a4ff26e39a51775db5c59b9531347
+    framework: rspec
+    gemfile: gemfiles/activerecord_8.1.gemfile
+    test: rspec
+    bumps:
+      simplecov: ">= 0.22"
+  with_model:
+    repo: https://github.com/Casecommons/with_model
+    ref: affd9de815124b63b40585d114962ff393948ace
+    framework: rspec
+    test: rspec
+  hairtrigger:
+    repo: https://github.com/jenseng/hair_trigger
+    ref: e1f1fc5aa10fb253df665248cd9d2c1449f1be8b
+    framework: rspec
+    gemfile: gemfiles/activerecord_8.0.gemfile
+    services:
+    - mysql
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      DB_CONFIG: github-actions
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+      appraisal:
+        require: false
+      ostruct: ">= 0.6"
+  identity_cache:
+    repo: https://github.com/Shopify/identity_cache
+    ref: 9b6db8c06b7abd49c23d5cb3dd45489725f19820
+    framework: minitest
+    services:
+    - mysql
+    - memcached
+    env:
+      DB: mysql2
+      ADAPTER: memcached
+      MYSQL_HOST: 127.0.0.1
+      MEMCACHED_HOST: 127.0.0.1
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists identity_cache_test character set utf8mb4'
+    test: rake test
+    bumps:
+      byebug: ">= 13.0"
+      stackprof: ">= 0.2.28"
+  flipper:
+    repo: https://github.com/flippercloud/flipper
+    ref: 3cc87064f4a0642a443b71fb305984f245f91ad6
+    framework: rspec
+    services:
+    - redis
+    - memcached
+    - mysql
+    - postgres
+    env:
+      RAILS_VERSION: '8.1'
+      SQLITE3_VERSION: '2.1'
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    test: rspec
+    bumps:
+      stackprof: ">= 0.2.28"
+  flipper-rails:
+    repo: https://github.com/flippercloud/flipper
+    ref: 3cc87064f4a0642a443b71fb305984f245f91ad6
+    framework: minitest
+    services:
+    - redis
+    - memcached
+    env:
+      RAILS_VERSION: '8.1'
+    test: rake test_rails
+    bumps:
+      stackprof: ">= 0.2.28"
+  ahoy-sqlite:
+    repo: https://github.com/ankane/ahoy
+    ref: 939a87c321c002a97b462e5ed5b3790adf33b0f2
+    framework: minitest
+    test: rake test
+    bumps:
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+  ahoy-postgresql:
+    repo: https://github.com/ankane/ahoy
+    ref: 939a87c321c002a97b462e5ed5b3790adf33b0f2
+    framework: minitest
+    services:
+    - postgres
+    env:
+      ADAPTER: postgresql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres ahoy_test || true
+    test: rake test
+    bumps:
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+  pghero:
+    repo: https://github.com/ankane/pghero
+    ref: 4a8e2c266848e5c41679996ee76ef8f556bf9866
+    framework: minitest
+    services:
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres pghero_test || true
+    test: rake test
+    bumps:
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+  blazer-postgresql:
+    repo: https://github.com/ankane/blazer
+    ref: bcfee8529fe718579c10e26ad532ef80bd721173
+    framework: minitest
+    services:
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres blazer_test || true
+    test: rake test
+    bumps:
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+  lockbox-sqlite:
+    repo: https://github.com/ankane/lockbox
+    ref: 71f4b4538e2fafd3df743552d2c450a7fa606163
+    framework: minitest
+    test: rake test
+    bumps:
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+      carrierwave: "~> 3.1"
+    shims:
+    - run: sed -i '1i require "bundler/setup"\nrequire "active_support"' test/test_helper.rb
+  lockbox-postgresql:
+    repo: https://github.com/ankane/lockbox
+    ref: 71f4b4538e2fafd3df743552d2c450a7fa606163
+    framework: minitest
+    services:
+    - postgres
+    env:
+      ADAPTER: postgresql
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres lockbox_test || true
+    test: rake test
+    bumps:
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+      carrierwave: "~> 3.1"
+    shims:
+    - run: sed -i '1i require "bundler/setup"\nrequire "active_support"' test/test_helper.rb
+  blind_index:
+    repo: https://github.com/ankane/blind_index
+    ref: 61eeb4ab4727f4b8f1ffcd37d50ffe7ea5042b61
+    framework: minitest
+    test: rake test
+  rollup:
+    repo: https://github.com/ankane/rollup
+    ref: d0d4d757f9426b040b679437608422878553d407
+    framework: minitest
+    services:
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres rollup_test || true
+    test: rake test:postgresql
+  public_activity:
+    repo: https://github.com/public-activity/public_activity
+    ref: 1f3a5568adcb55317552b7528cc489b8ccbbb306
+    framework: minitest
+    test: rake test
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i '1i require "active_support"' test/test_helper.rb
+    bumps:
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+  prosopite:
+    repo: https://github.com/charkost/prosopite
+    ref: f816e63f25c90cfaa4ee3e25d1e5aae93610e9dc
+    framework: minitest
+    test: rake test
+    bumps:
+      simplecov: ">= 0.22"
+  rails-settings-cached:
+    repo: https://github.com/huacnlee/rails-settings-cached
+    ref: af379c770566254f0ab17b29b4a0f00e21a2e444
+    framework: minitest
+    gemfile: gemfiles/Gemfile-8-1
+    env:
+      RAILS_ENV: test
+    test: rails test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i '/to_time_preserves_timezone/d' test/dummy/config/initializers/new_framework_defaults.rb
+    bumps:
+      simplecov: ">= 0.22"
+  active_hash:
+    repo: https://github.com/active-hash/active_hash
+    ref: 22276e54b6cf651c9c346b0deb03b9f38a9f0659
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rspec
+  acts_as_votable:
+    repo: https://github.com/ryanto/acts_as_votable
+    ref: 5ac261bac166bce37d046527f9b26425da4dc5b2
+    framework: rspec
+    test: rspec
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    bumps:
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+      observer: ">= 0.1"
+  postgresql_cursor:
+    repo: https://github.com/afair/postgresql_cursor
+    ref: f9efd83ad14cfb58688e256e265c84a6200b9866
+    framework: minitest
+    services:
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    setup:
+    - rake setup || true
+    test: rake test
+    bumps:
+      appraisal:
+        require: false
+  statesman-sqlite:
+    repo: https://github.com/gocardless/statesman
+    ref: 72aa3d3e5afeac51bee4bcc4d91ad45d124bb009
+    framework: rspec
+    env:
+      DATABASE_URL: 'sqlite3::memory:'
+      RAILS_VERSION: '8.1'
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+  statesman-postgresql:
+    repo: https://github.com/gocardless/statesman
+    ref: 72aa3d3e5afeac51bee4bcc4d91ad45d124bb009
+    framework: rspec
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1/statesman_test
+      RAILS_VERSION: '8.1'
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres statesman_test || true
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+  active_type:
+    repo: https://github.com/makandra/active_type
+    ref: 914b64d847de325932fbc74e39f46483eb4e4383
+    framework: rspec
+    gemfile: Gemfile.8.1.sqlite3
+    test: rspec
+  activerecord_json_validator:
+    repo: https://github.com/mirego/activerecord_json_validator
+    ref: 0c3eacb31721632443d5132421fe1df29af7274d
+    framework: rspec
+    services:
+    - postgres
+    env:
+      DB_ADAPTER: postgresql
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1/activerecord_json_validator_test
+    setup:
+    - createdb -h 127.0.0.1 -U postgres activerecord_json_validator_test || true
+    test: rspec
+    shims:
+    - run: sed -i '/rubocop/d' *.gemspec Gemfile Rakefile
+  frozen_record:
+    repo: https://github.com/byroot/frozen_record
+    ref: a04f88b1c3ab963eb8d9bfac443e4f2b78175fe0
+    framework: rspec
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+  console1984:
+    repo: https://github.com/basecamp/console1984
+    ref: 99bc057fd0e1a48363291fdae365b6360bd95ef1
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      RAILS_ENV: test
+      TARGET_DB: sqlite
+    setup:
+    - rails db:reset || rails db:setup
+    test: rails test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i -E '/appraisal/d' Gemfile *.gemspec gemfiles/*.gemfile Rakefile spec/spec_helper.rb test/test_helper.rb 2>/dev/null; sed -i '/Appraisal::Task/d'
+        Rakefile
+  ledermann-rails-settings:
+    repo: https://github.com/ledermann/rails-settings
+    ref: 14d36886b2f5b375f09ae90d82631d9ab5443c35
+    framework: rspec
+    gemfile: gemfiles/rails_8_0.gemfile
+    test: rspec
+    bumps:
+      simplecov: ">= 0.22"
+  hashid-rails:
+    repo: https://github.com/jcypret/hashid-rails
+    ref: e0e2982583fc32a635d1fd5da937588fb04a8e03
+    framework: rspec
+    test: rspec
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i 's/"rspec", "~> 3.4.0"/"rspec"/' *.gemspec
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+  database_consistency-sqlite:
+    repo: https://github.com/djezzzl/database_consistency
+    ref: bd7c1546530427286df6f71eae60d82f8227bc62
+    framework: rspec
+    gemfile: gemfiles/ar_8_1.gemfile
+    env:
+      DATABASE: sqlite
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+  database_consistency-postgresql:
+    repo: https://github.com/djezzzl/database_consistency
+    ref: bd7c1546530427286df6f71eae60d82f8227bc62
+    framework: rspec
+    gemfile: gemfiles/ar_8_1.gemfile
+    env:
+      DATABASE: postgresql
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    services:
+    - postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres database_consistency_test || true
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  database_consistency-mysql:
+    repo: https://github.com/djezzzl/database_consistency
+    ref: bd7c1546530427286df6f71eae60d82f8227bc62
+    framework: rspec
+    gemfile: gemfiles/ar_8_1.gemfile
+    env:
+      DATABASE: mysql
+      DB_USER: root
+      DB_PASSWORD: ''
+    services:
+    - mysql
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists database_consistency_test character set utf8mb4'
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  ros-apartment:
+    repo: https://github.com/rails-on-services/apartment
+    ref: 3c5e091cf2bacb6d83ac7505d5e94b2894eb3465
+    framework: rspec
+    gemfile: gemfiles/rails_8.1_postgresql.gemfile
+    services:
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+    setup:
+    - createdb -h 127.0.0.1 -U postgres apartment_v4_test || true
+    bumps:
+      appraisal:
+        require: false
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+    test: rspec spec/unit
+  logidze:
+    repo: https://github.com/palkan/logidze
+    ref: 6164e3d911ac41e46eece663094ced8ca2ee0ae2
+    framework: rspec
+    gemfile: gemfiles/rails81.gemfile
+    services:
+    - postgres
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/logidze_test
+      RAILS_ENV: test
+    setup:
+    - rake dummy:db:create
+    test: rspec --exclude-pattern 'spec/acceptance/**/*'
+    bumps:
+      rspec-rails: ">= 8.1.2"
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  activerecord-postgis-adapter:
+    repo: https://github.com/rgeo/activerecord-postgis-adapter
+    ref: ed2e3d5e7c469a272639c00c7f01557aae77447b
+    framework: minitest
+    services:
+    - postgres
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    setup:
+    - createdb -h 127.0.0.1 -U postgres activerecord_unittest || true
+    - createdb -h 127.0.0.1 -U postgres activerecord_unittest2 || true
+    - psql -h 127.0.0.1 -U postgres -c 'create extension if not exists postgis' activerecord_unittest
+    test: rake test:postgis
+    bumps:
+      byebug: ">= 13.0"
+    shims:
+    - sed -i -E 's/"activerecord", "~> 8.1.0"/"activerecord", ">= 8.1"/' *.gemspec
+  i18n-active_record:
+    repo: https://github.com/svenfuchs/i18n-active_record
+    ref: d6084b58f19a4cb72fc0bfc79ab7cbd8f03b376d
+    framework: minitest
+    gemfile: gemfiles/rails_8.gemfile
+    test: rake test
+  active_record-acts_as:
+    repo: https://github.com/chaadow/active_record-acts_as
+    ref: 975b4768ae1d484f9edc6ab74e0ec044f82b2535
+    framework: rspec
+    test: rspec
+    env:
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    shims:
+    - sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - sed -i '/"psych"/d' *.gemspec
+    bumps:
+      appraisal:
+        require: false
+  seed-fu:
+    repo: https://github.com/mbleigh/seed-fu
+    ref: 34c054c914858c3d7685f83d16dea5c0e2114561
+    framework: rspec
+    shims:
+    - run: sed -i "s/, \">= 3.1\", \"< 5.1\"//" Gemfile
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i -E 's/"(pg|mysql2)", .*/"\1"/; s/"rspec", .*/"rspec"/' *.gemspec
+    test: rspec
+  ruby_event_store-active_record:
+    repo: https://github.com/RailsEventStore/rails_event_store
+    ref: '06576408620104426144e2495c5b9d7a5f23ede4'
+    framework: rspec
+    gemfile: ruby_event_store-active_record/Gemfile
+    single: cd ruby_event_store-active_record && rspec {id}
+    env:
+      DATABASE_URL: 'sqlite3::memory:'
+      DATA_TYPE: binary
+    test: cd ruby_event_store-active_record && rspec
+  rails_event_store:
+    repo: https://github.com/RailsEventStore/rails_event_store
+    ref: '06576408620104426144e2495c5b9d7a5f23ede4'
+    framework: rspec
+    gemfile: rails_event_store/Gemfile
+    single: cd rails_event_store && rspec {id}
+    test: cd rails_event_store && rspec
+  job-iteration:
+    repo: https://github.com/Shopify/job-iteration
+    ref: af5b4a1a39555bbd91a915bd3db42fa10f487faa
+    framework: minitest
+    services:
+    - mysql
+    - redis
+    env:
+      MYSQL_HOST: 127.0.0.1
+      REDIS_HOST: 127.0.0.1
+    setup:
+    - mariadb -h 127.0.0.1 -uroot -e 'create database if not exists job_iteration_test character set utf8mb4'
+    test: rake test
+  maintenance_tasks:
+    repo: https://github.com/Shopify/maintenance_tasks
+    ref: 1795aabdba23c80378088a6642721326a70ef156
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      RAILS_ENV: test
+    setup:
+    - rails db:setup
+    test: rails test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  mission_control-jobs:
+    repo: https://github.com/rails/mission_control-jobs
+    ref: ee06c67c57e61631aa880da8ad66e80ffbcf769a
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    services:
+    - redis
+    env:
+      RAILS_ENV: test
+    setup:
+    - rails db:create db:schema:load
+    test: rails test
+    shims:
+    - run: sed -i '/statistics.rake/d' Rakefile
+  noticed:
+    repo: https://github.com/excid3/noticed
+    ref: f5a8225115ca69fc28e7a613e177c708497d9632
+    framework: minitest
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      RAILS_ENV: test
+    setup:
+    - rails db:test:prepare
+    bumps:
+      appraisal:
+        require: false
+    test: rails test
+  pay:
+    repo: https://github.com/pay-rails/pay
+    ref: eb9434d8be60f28abaf462fca578a22c4f85b715
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      RAILS_ENV: test
+    setup:
+    - rails db:test:prepare
+    bumps:
+      appraisal:
+        require: false
+    test: rails test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  aws-sdk-rails:
+    repo: https://github.com/aws/aws-sdk-rails
+    ref: 0b3f926030ab86df49428cdcc233121ce2c1abd8
+    framework: rspec
+    env:
+      AWS_REGION: us-east-1
+    test: rake spec
+    bumps:
+      byebug: ">= 13.0"
+  aws-activejob-sqs:
+    repo: https://github.com/aws/aws-activejob-sqs-ruby
+    ref: 32ecc2185993fc482a19cf2d143f1d029a7fd1e2
+    framework: rspec
+    env:
+      AWS_REGION: us-east-1
+    test: rake spec
+    bumps:
+      byebug: ">= 13.0"
+  que:
+    repo: https://github.com/que-rb/que
+    ref: 57cfa4a4d4ad3f23a4f20972ff2c7f4ceed58d85
+    framework: minitest
+    services:
+    - postgres
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1/que-test
+      USE_RAILS: 'true'
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    setup:
+    - createdb -h 127.0.0.1 -U postgres que-test || true
+    test: ruby -rbundler/setup -Ilib:spec -e 'Dir["./spec/que/active_{job,record}/**/*_spec.rb"].sort.each { require _1 }' -- --seed=$SEED
+    bumps:
+      json: "< 3"
+    shims:
+    - >-
+      sed -i -E "s/gem 'minitest', .*/gem 'minitest', '< 6'/; /minitest-(profile|fail-fast)/d; /pg_examiner|gem 'm'$/!b" Gemfile; sed -i '/minitest.profile/d' spec/spec_helper.rb
+  jsonapi-serializer:
+    repo: https://github.com/jsonapi-serializer/jsonapi-serializer
+    ref: f40de017a2136dca41303b536b1971b44238564d
+    framework: rspec
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+  rabl:
+    repo: https://github.com/nesquena/rabl
+    ref: 02d64f07ba3be51e8078b1bd678a4d7671f889ff
+    framework: minitest
+    test: rake test
+    env:
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+  alba:
+    repo: https://github.com/okuramasafumi/alba
+    ref: 154a926fe9ae479a4367e2c2a08cbb9cafe6d0b4
+    framework: minitest
+    test: rake test
+    bumps:
+      simplecov: ">= 0.22"
+  panko_serializer:
+    repo: https://github.com/yosiat/panko_serializer
+    ref: 7c89f16ff8f42bdfa3bfdbb03e30e0d17f6e5624
+    framework: rspec
+    gemfile: gemfiles/8.1.0.gemfile
+    test: rake
+    bumps:
+      stackprof: ">= 0.2.28"
+  caxlsx_rails:
+    repo: https://github.com/caxlsx/caxlsx_rails
+    ref: da5b629446eb82cbb77aaeeecdc0159c90ad7d76
+    framework: rspec
+    env:
+      RAILS_VERSION: 8.1.0
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      caxlsx:
+        git: https://github.com/caxlsx/caxlsx
+        ref: f2ed3f644ec1979d641357843df634572dc5d75e
+      debug: ">= 1.9"
+      responders: ">= 3.1"
+      sqlite3: ">= 2.1"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  graphql-ruby:
+    repo: https://github.com/rmosolgo/graphql-ruby
+    ref: 9cd4cac8fbd5d6aa62e5f1e258c36063bc7a1709
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      TESTING_INTERPRETER: 'yes'
+    test: rake test
+    bumps:
+      simplecov: ">= 0.22"
+      stackprof: ">= 0.2.28"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  activemodel-serializers-xml:
+    repo: https://github.com/rails/activemodel-serializers-xml
+    ref: 641ecb6c89a67bfa5c3930628cf3ef9e394715e8
+    framework: minitest
+    test: rake test
+    shims:
+    - run: sed -i '/Deprecation.debug/d' test/helper.rb
+    - run: >-
+        sed -i 's/self.fixture_path = FIXTURES_ROOT/self.fixture_paths = [FIXTURES_ROOT]/; s/ActiveSupport::TestCase.fixture_path,/ActiveSupport::TestCase.fixture_paths,/;
+        /Deprecation.debug/d' test/helper.rb
+    - run: 'grep -rlE ''serialize :[a-z]+, *[A-Z]'' test | xargs -r sed -i -E ''s/serialize (:[a-z]+), *([A-Z][A-Za-z]*)/serialize \1, type: \2/'''
+    bumps:
+      ostruct: ">= 0.6"
+  formtastic:
+    repo: https://github.com/formtastic/formtastic
+    ref: c5abcc57b0e5f00d09774988bc1445a1577595ac
+    framework: rspec
+    gemfile: gemfiles/rails_81.gemfile
+    test: rake spec
+    bumps:
+      appraisal:
+        require: false
+  bootstrap_form:
+    repo: https://github.com/bootstrap-ruby/bootstrap_form
+    ref: bf07f588054378805f37381a40f55faf6f181c09
+    framework: minitest
+    gemfile: gemfiles/8.1.gemfile
+    test: rake test
+  client_side_validations:
+    repo: https://github.com/DavyJonesLocker/client_side_validations
+    ref: 1a1a067b845f1bcc0e61be103699697a67823e8b
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rake test:ruby
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+  reform-rails:
+    repo: https://github.com/trailblazer/reform-rails
+    ref: 2f239ccdc3a716594a1333e336c6166d1d3b87d5
+    framework: minitest
+    test: rake test
+    gemfile: Gemfile-rails8
+  invisible_captcha:
+    repo: https://github.com/markets/invisible_captcha
+    ref: 29b4f37e9933bd79e386c2d390935773ee432339
+    framework: rspec
+    gemfile: gemfiles/rails_8.0.gemfile
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  recaptcha:
+    repo: https://github.com/ambethia/recaptcha
+    ref: eaff28e4b302f854e4ae2d2a1c968c42b3b53746
+    framework: minitest
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i '/byebug/d' *.gemspec Gemfile test/helper.rb test/test_helper.rb 2>/dev/null; rm -f Gemfile.lock
+  haml:
+    repo: https://github.com/haml/haml
+    ref: 6908ce34799e615e33be5e997b847f302191a66b
+    framework: minitest
+    test: rake test
+    bumps:
+      stackprof: ">= 0.2.28"
+  haml-rails:
+    repo: https://github.com/haml/haml-rails
+    ref: d837c6f09616bbfcd925a31457841c2f649ce37e
+    framework: minitest
+    env:
+      RAILS_VERSION: '8.1'
+    test: rake test
+  slim-rails:
+    repo: https://github.com/slim-template/slim-rails
+    ref: abaed8b53bedb59b0de921eb0b13c3215de9af9f
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rake test
+    bumps:
+      appraisal:
+        require: false
+  inline_svg:
+    repo: https://github.com/jamesmartin/inline_svg
+    ref: ba1349fbf094e8167bde19522445ce788e41cb28
+    framework: rspec
+    test: rspec
+    bumps:
+      simplecov: ">= 0.22"
+  wicked_pdf:
+    repo: https://github.com/mileszs/wicked_pdf
+    ref: bce498de547cdf00d037fdbec29fae844d69ee8e
+    framework: minitest
+    test: rake test
+    setup:
+    - rake dummy_generate
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i 's/--database=sqlite3/--database=sqlite3 --skip-bundle --skip-git --skip-ci --skip-docker --skip-kamal/' Rakefile
+    - run: sed -i 's/--skip-bundle/--skip-bundle --skip-bootsnap/' Rakefile
+    bumps:
+      sprockets-rails: ">= 3.5"
+  premailer-rails:
+    repo: https://github.com/fphilipe/premailer-rails
+    ref: d9a2f2907cf26ccc6686fcda65d011160385471d
+    framework: rspec
+    env:
+      ACTION_MAILER_VERSION: '8.1'
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  meta-tags:
+    repo: https://github.com/kpumuk/meta-tags
+    ref: 73b1679db8ebad7fcc940fe6dc5231478debc8c5
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rspec
+    bumps:
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  gon:
+    repo: https://github.com/gazay/gon
+    ref: beac749f67ae1cfc9346ddd08770df1d09d1d9df
+    framework: rspec
+    env:
+      RAILS_VERSION: '8.1'
+    test: rspec
+  phlex-rails:
+    repo: https://github.com/yippee-fun/phlex-rails
+    ref: 688e60ed7f297155968cb5b7cda4bd4f0d33fe87
+    framework: minitest
+    test: qd
+    env:
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    bumps:
+      appraisal:
+        require: false
+  lookbook:
+    repo: https://github.com/lookbook-hq/lookbook
+    ref: 65636abedc3a509bcc4c6bb2316d993927c6acc3
+    framework: rspec
+    gemfile: gemfiles/rails_8.0.gemfile
+    env:
+      CI: '1'
+    bumps:
+      appraisal:
+        require: false
+      rspec-rails: ">= 8.1.2"
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+      view_component: ">= 4.1"
+      ostruct: ">= 0.6"
+    test: rspec
+  js-routes:
+    repo: https://github.com/railsware/js-routes
+    ref: 1e1fa2890144422187a9ffba11d062db6737faec
+    framework: rspec
+    gemfile: gemfiles/rails81_sprockets_4.gemfile
+    test: rspec
+    env:
+      CI: '1'
+    bumps:
+      appraisal:
+        require: false
+  better_html:
+    repo: https://github.com/Shopify/better-html
+    ref: 365d3ccbb2b8e63c9408eb8509ff2027983ba7e1
+    framework: minitest
+    test: rake test
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i '/byebug/d' *.gemspec Gemfile test/helper.rb test/test_helper.rb 2>/dev/null; rm -f Gemfile.lock
+  sprockets-rails:
+    repo: https://github.com/rails/sprockets-rails
+    ref: f9766f7fa993198e5858020fc9d1c1749b7c96b9
+    framework: minitest
+    gemfile: gemfiles/Gemfile.rails-8.0-sprockets-4
+    test: rake test
+  web-console:
+    repo: https://github.com/rails/web-console
+    ref: 90e3474306f2367cfeaf2875e91e2bc2d71b5f0f
+    framework: minitest
+    test: rake test
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  breadcrumbs_on_rails:
+    repo: https://github.com/weppos/breadcrumbs_on_rails
+    ref: 8c8cfbdceca2296012e6ab5bfad3aafbd00d4975
+    framework: minitest
+    gemfile: gemfiles/8.0.gemfile
+    test: rake test
+    shims:
+    - run: sed -i -E '/appraisal/d' Gemfile *.gemspec gemfiles/*.gemfile Rakefile spec/spec_helper.rb test/test_helper.rb 2>/dev/null; sed -i '/Appraisal::Task/d'
+        Rakefile
+    - run: >-
+        sed -i "s@match ':controller(/:action(/:id))', via: \[:get\]@%w[example class_level_example].each { |c| %w[action_default action_compute_paths].each { |a|
+        get c + '/' + a, to: c + '#' + a } }@" test/dummy.rb
+  active_link_to:
+    repo: https://github.com/comfy/active_link_to
+    ref: f137b4dc81d9a951471a269791564db5d19594e9
+    framework: rspec
+    test: rspec
+  rails_autolink:
+    repo: https://github.com/tenderlove/rails_autolink
+    ref: 2bcb324c3d2daddde1ccc36552c083aa5e5a9444
+    framework: minitest
+    test: rake test
+  actionpack-action_caching:
+    repo: https://github.com/rails/actionpack-action_caching
+    ref: 05c821ec84eb79760e95b0a57ae72919eefb0257
+    framework: minitest
+    test: rake test
+  actionpack-page_caching:
+    repo: https://github.com/rails/actionpack-page_caching
+    ref: 5698c23650fc923b3c1260923c008e094817591d
+    framework: minitest
+    gemfile: gemfiles/Gemfile-8-1-stable
+    test: rake test
+  roadie-rails:
+    repo: https://github.com/Mange/roadie-rails
+    ref: d514c4dba1537fc483fe411b6685208af6d7eb57
+    framework: rspec
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+  vite_rails:
+    repo: https://github.com/ElMassimo/vite_ruby
+    ref: 653767bda7f9ccae9556abe73b9bde2741dd9ef8
+    framework: minitest
+    gemfile: gemfiles/Gemfile-rails.8.1.x
+    test: bin/rake test
+    bumps:
+      simplecov: ">= 0.22"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  shakapacker:
+    repo: https://github.com/shakacode/shakapacker
+    ref: ebb0f654726ea39b68af5502c5c82f9446607b8b
+    framework: rspec
+    test: rspec spec/shakapacker
+    bumps:
+      byebug: ">= 13.0"
+      rspec-rails: ">= 8.1.2"
+      psych: ">= 5.2"
+      stringio: ">= 3.2"
+      rack: ">= 3.2"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  globalid:
+    repo: https://github.com/rails/globalid
+    ref: 8b494c0a9119550b07ce6065519828162ea43214
+    framework: minitest
+    test: rake test
+  rails-dom-testing:
+    repo: https://github.com/rails/rails-dom-testing
+    ref: 153dbecf2601a71639a6a37ad8fd5da9d79e5ced
+    framework: minitest
+    test: rake test
+  activeresource:
+    repo: https://github.com/rails/activeresource
+    ref: 890703e8934611c97605941a2c59fd1cf6f628f5
+    framework: minitest
+    test: rake test
+  kredis:
+    repo: https://github.com/rails/kredis
+    ref: a6643a0b4cfa6512159d0a98638ba20401da917d
+    framework: minitest
+    services:
+    - redis
+    test: ruby -Ilib:test -e 'Dir["test/**/*_test.rb"].grep_v(%r{/dummy/}).sort.each { require "./" + _1 }' -- --seed=$SEED
+    bumps:
+      stringio: ">= 3.2"
+    shims:
+    - run: sed -i '1i require "bundler/setup"\nrequire "active_support"' test/test_helper.rb
+  inherited_resources:
+    repo: https://github.com/activeadmin/inherited_resources
+    ref: 66abab9d5d1c7b4cc4a3cdf922c50c5ee91cab6d
+    framework: minitest
+    test: rake test
+    bumps:
+      simplecov: ">= 0.22"
+  has_scope:
+    repo: https://github.com/heartcombo/has_scope
+    ref: ad5141db29f992be3ef833aeafdfeaf9c704b397
+    framework: minitest
+    test: rake test
+  route_translator:
+    repo: https://github.com/enriclluelles/route_translator
+    ref: 0f6232ae25dffb2384e3aedce8127323a010771e
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rake test
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+  wicked:
+    repo: https://github.com/zombocom/wicked
+    ref: 2e7114d7027d71b9a10c7d8eee78717cc3e617d6
+    framework: minitest
+    test: rake test
+    env:
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    shims:
+    - grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - >-
+      sed -i 's/ActiveRecord::MigrationContext.new(migrate_path, ActiveRecord::SchemaMigration).migrate/ActiveRecord::MigrationContext.new(migrate_path).migrate/'
+      test/test_helper.rb
+    - 'sed -i ''s/^ActionMailer::Base.default_url_options\[:host\] = \(.*\)/ActionMailer::Base.default_url_options = { host: \1 }/'' test/test_helper.rb'
+    bumps:
+      appraisal:
+        require: false
+  cloudflare-rails:
+    repo: https://github.com/modosc/cloudflare-rails
+    ref: e24b9b3f9dd3f8a9abdb3ae526788979fa968627
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    bumps:
+      appraisal:
+        require: false
+      rspec-rails: ">= 8.1.2"
+    test: rspec
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  inertia-rails:
+    repo: https://github.com/inertiajs/inertia-rails
+    ref: 9574aca26e5a3608e8398f1c33aad579f492daa6
+    framework: rspec
+    env:
+      RAILS_VERSION: '8.1'
+    test: rspec --tag ~type:generator
+    bumps:
+      rspec-rails: ">= 8.1.2"
+  anycable-rails:
+    repo: https://github.com/anycable/anycable-rails
+    ref: 4c71d66d536e90aaf5722f5062bc8c06523c1818
+    framework: rspec
+    services:
+    - redis
+    env:
+      RAILS_ENV: test
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+    shims:
+    - sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  redis-actionpack:
+    repo: https://github.com/redis-store/redis-actionpack
+    ref: 43ba197e2d0f829bbf95cb4bcec76887c1fa4783
+    framework: minitest
+    gemfile: gemfiles/rails_8.0.gemfile
+    services:
+    - redis
+    test: ruby -Ilib:test -e 'Dir["test/**/*_test.rb"].grep_v(%r{/dummy/}).sort.each { require "./" + _1 }' -- --seed=$SEED
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+    - run: sed -i '/appraisal/d' Gemfile *.gemspec Rakefile gemfiles/*.gemfile; rm -f Gemfile.lock gemfiles/*.lock
+  dalli-rails:
+    repo: https://github.com/petergoldstein/dalli
+    ref: c9cc466647af708a91b06740d0829fd2d8e2daf2
+    framework: minitest
+    services:
+    - memcached
+    test: rake test
+    bumps:
+      simplecov: ">= 0.22"
+  rswag-specs:
+    repo: https://github.com/rswag/rswag
+    ref: 4a2885f180dc18689a898395b1aa550c0c22591a
+    framework: rspec
+    single: cd rswag-specs && rspec {id}
+    env:
+      RAILS_VERSION: 8.1.0
+    test: cd rswag-specs && rspec
+    bumps:
+      byebug: ">= 13.0"
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  activeadmin:
+    repo: https://github.com/activeadmin/activeadmin
+    ref: 360e60ac6a45a62c45d626d8033d6f218963bf41
+    framework: rspec
+    env:
+      RAILS_ENV: test
+      BROWSER_PATH: "/home/user/.agent-browser/browsers/chrome-159.0.8154.112/chrome"
+    setup:
+    - rake setup
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+  rails_admin:
+    repo: https://github.com/railsadminteam/rails_admin
+    ref: 1329e97020d4e0c9c7c20979091407b57b07b732
+    framework: rspec
+    gemfile: gemfiles/rails_8.1.gemfile
+    env:
+      RAILS_ENV: test
+      CI_ORM: active_record
+      CI_DB_ADAPTER: sqlite3
+      CI_ASSET: sprockets
+      BROWSER_PATH: "/home/user/.agent-browser/browsers/chrome-159.0.8154.112/chrome"
+    setup:
+    - rake rails_admin:prepare_ci_env
+    - bash -c 'cd spec/dummy_app && rake db:create db:schema:load'
+    test: rspec --exclude-pattern 'spec/integration/**/*'
+    shims:
+    - run: sed -i '1i require "rails"' lib/tasks/rails_admin.rake
+    - run: 'sed -i "s#Rails.root.join(#File.join(''spec/dummy_app'', #" lib/tasks/rails_admin.rake'
+    - run: 'sed -i ''s/ActionMailer::Base.default_url_options\[:host\] = \(.*\)/ActionMailer::Base.default_url_options = { host: \1 }/'' spec/spec_helper.rb'
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+      appraisal:
+        require: false
+  letter_opener:
+    repo: https://github.com/ryanb/letter_opener
+    ref: 4d1b6acbc95ed30fd775899c53bd02d9624c6564
+    framework: rspec
+    test: rspec
+    shims:
+    - run: sed -i -E "s/'(rspec|mail)', .*/'\1'/" *.gemspec
+  letter_opener_web:
+    repo: https://github.com/fgrehm/letter_opener_web
+    ref: ff3b185099bb9a1cbd721929698bed71e533f194
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+    shims:
+    - run: grep -rlE 'show_exceptions *= *false' . --include='*.rb' | xargs -r sed -i -E 's/show_exceptions( *)=( *)false/show_exceptions\1=\2:all/'
+  exception_notification:
+    repo: https://github.com/smartinez87/exception_notification
+    ref: e675f5654712ca26499c8f3b304abf30cfba7e4a
+    framework: minitest
+    test: rake test
+    bumps:
+      psych: ">= 5.2"
+      stringio: ">= 3.2"
+      cgi: ">= 0.5"
+      ostruct: ">= 0.6"
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i '/appraisal/d' Rakefile Gemfile *.gemspec
+  email_spec:
+    repo: https://github.com/email-spec/email-spec
+    ref: d280ef5a418688f40a2593ae9ab071ac705f9368
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    test: rspec
+    bumps:
+      appraisal:
+        require: false
+      cucumber: ">= 9.0"
+    shims:
+    - run: sed -i 's/"cucumber", "~> 1.3.17"/"cucumber"/' *.gemspec
+  kt-paperclip:
+    repo: https://github.com/kreeti/kt-paperclip
+    ref: 5333e9c4af525c601c6f44d45b8a1cca76fb677d
+    framework: rspec
+    env:
+      RAILS: '8.1'
+    test: rspec
+  active_storage_validations:
+    repo: https://github.com/igorkasyanchuk/active_storage_validations
+    ref: bb4c67b7e53430117034c5693734b174813acb5e
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    env:
+      RAILS_ENV: test
+      IMAGE_PROCESSOR: mini_magick
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+      combustion:
+        git: https://github.com/pat/combustion
+        ref: 2464dcda
+  strip_attributes:
+    repo: https://github.com/rmm5t/strip_attributes
+    ref: f8ef8e1712fb97734f7cad482ea078fe90d8457a
+    framework: minitest
+    gemfile: gemfiles/activemodel-8.1.gemfile
+    test: rake test
+  validates_timeliness:
+    repo: https://github.com/adzap/validates_timeliness
+    ref: 42d1d0753c78e3ad7d648a5143a7debe0a57460a
+    framework: rspec
+    gemfile: gemfiles/rails_8_0.gemfile
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      appraisal:
+        require: false
+  valid_email2:
+    repo: https://github.com/micke/valid_email2
+    ref: b4612f508f72ad1894d12827f0b16ee542af44a2
+    framework: rspec
+    gemfile: gemfiles/activemodel8.gemfile
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+  sentry-rails:
+    repo: https://github.com/getsentry/sentry-ruby
+    ref: 8c16d3ca866cc91a57d63d577b7a60cbf5ca2f3e
+    framework: rspec
+    gemfile: sentry-rails/Gemfile
+    single: cd sentry-rails && rspec {id}
+    env:
+      RAILS_VERSION: 8.1.0
+      BUNDLE_PATH: "/home/user/src/readiness/shared-bundle"
+      BUNDLE_VERSION: system
+    test: cd sentry-rails && rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      simplecov: ">= 0.22"
+      stackprof: ">= 0.2.28"
+  rails_semantic_logger:
+    repo: https://github.com/reidmorrison/rails_semantic_logger
+    ref: 188a5ecef3bbef257e4e9d9cf3bf93820b344334
+    framework: minitest
+    gemfile: gemfiles/rails_8.1.gemfile
+    test: rake test
+    shims:
+    - run: sed -i 's/^if ENV\["APPRAISAL_INITIALIZED"\]/if true/' Rakefile
+    bumps:
+      simplecov: ">= 0.22"
+  logstasher:
+    repo: https://github.com/shadabahmed/logstasher
+    ref: 0fdc1b939acac7c03736933450d3a810b0084793
+    framework: rspec
+    env:
+      RAILS_VERSION: '8.1'
+    test: rspec
+    shims:
+    - run: sed -i "1i require 'active_job/railtie'" spec/spec_helper.rb
+    bumps:
+      byebug: ">= 13.0"
+      simplecov: ">= 0.22"
+  rack-mini-profiler:
+    repo: https://github.com/MiniProfiler/rack-mini-profiler
+    ref: 330d88111eb196a13bc5761db5fc949989d86d01
+    framework: rspec
+    services:
+    - redis
+    - memcached
+    test: rspec
+    bumps:
+      byebug: ">= 13.0"
+      stackprof: ">= 0.2.28"
+  cucumber-rails:
+    repo: https://github.com/cucumber/cucumber-rails
+    ref: 32e0173977cd5045ccc44351a0b48c8f3f4ae08a
+    framework: rspec
+    gemfile: gemfiles/rails_8_1.gemfile
+    test: rspec
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+    - run: sed -i -E "s/\('(appraisal|sqlite3|rspec-rails|simplecov|byebug)', .*\)/('\1')/" *.gemspec
+    - run: sed -i -E "s/\('(appraisal|sqlite3|rspec-rails|simplecov|byebug)'$/('\1')/" *.gemspec
+    bumps:
+      appraisal:
+        require: false
+  test-prof:
+    repo: https://github.com/test-prof/test-prof
+    ref: 9f21875e3676f8fbf91351a91c3c195a96169121
+    framework: rspec
+    gemfile: gemfiles/activerecord8.gemfile
+    env:
+      DB: sqlite
+    test: rspec
+    bumps:
+      rspec-rails: ">= 8.1.2"
+      stackprof: ">= 0.2.28"
+    shims:
+    - run: sed -i -E "s/(['\"](rspec-rails|byebug|simplecov|appraisal|sqlite3)['\"][)]?) *,.*/\1/" *.gemspec
+  rspec-activemodel-mocks:
+    repo: https://github.com/rspec/rspec-activemodel-mocks
+    ref: f38341175e954a2d78455f8040cc172dfeb00d3b
+    framework: rspec
+    test: rspec spec
+    shims:
+    - run: sed -i -E "/gem '(cucumber|aruba|ZenTest|rubocop|github-markup|yard|ffi)'/d; s/gem 'sqlite3', .*/gem 'sqlite3'/" Gemfile
+    - run: sed -i '/redcarpet/d' Gemfile *.gemspec
+  deprecation_toolkit:
+    repo: https://github.com/Shopify/deprecation_toolkit
+    ref: b07ea5fc3a71ce12a1aeecbcf54afa75e5806cd2
+    framework: minitest
+    test: rake test
+  scenic-rc:
+    repo: https://github.com/scenic-views/scenic
+    ref: v2.0.0.rc1
+    framework: rspec
+    env: *13
+    services: *14
+    setup: *15
+    test: rake spec; rake spec:acceptance
+  rspec-rails-main:
+    repo: https://github.com/rspec/rspec-rails
+    ref: 82302e67
+    framework: rspec
+    env: *16
+    test: rspec

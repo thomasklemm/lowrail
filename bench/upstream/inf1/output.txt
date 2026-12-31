@@ -1,0 +1,20 @@
+== 8-1-stable ee7a604794
+8.1.4.1
+First: booted, people, equipment
+Second: booted, people, equipment
+Inflections#freeze twice: ok
+Uncountables#freeze twice: ok
+== main 903bb50d2a
+8.2.0.alpha
+First: booted, people, equipment
+Second: FrozenError: can't modify frozen ActiveSupport::Inflector::Inflections::Uncountable
+Inflections#freeze twice: FrozenError
+Uncountables#freeze twice: FrozenError
+== main with the fix 1bfd18c03d
+8.2.0.alpha
+First: booted, people, equipment
+Second: booted, people, equipment
+Inflections#freeze twice: ok
+Uncountables#freeze twice: ok
+== sentry-rails 8c16d3ca86, 817 examples: failures
+8-1-stable 14 and 4, main 762 and 709, main with the fix 42

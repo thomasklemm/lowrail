@@ -1,0 +1,23 @@
+flagged json: [1,{"a":2,"_aj_symbol_keys":["a"]}]
+flagged back: pos=[1, {a: 2}] kw={}
+plain json: [1,{"a":2,"_aj_symbol_keys":["a"]}]
+plain back: pos=[1, {a: 2}] kw={}
+str json: [1,{"a":2,"_aj_symbol_keys":[]}]
+str back: pos=[1, {"a" => 2}] kw={}
+mixed json: [{"a":1,"b":2,"_aj_symbol_keys":["b"]}]
+mixed back: pos=[{"a" => 1, b: 2}] kw={}
+empty json: [1]
+empty back: pos=[1] kw={}
+nested json: [[1,{"a":{"b":3,"_aj_symbol_keys":["b"]},"_aj_symbol_keys":["a"]}]]
+nested back: pos=[1, {a: {b: 3}}] kw={}
+hwia json: [{"a":1,"_aj_hash_with_indifferent_access":true}]
+hwia back: pos=[{"a" => 1}] kw={}
+flagged_mid json: [{"a":1,"_aj_symbol_keys":["a"]},5]
+flagged_mid back: pos=[{a: 1}, 5] kw={}
+manual json: [{"z":1,"_aj_symbol_keys":["z"]}]
+manual back: pos=[{z: 1}] kw={}
+assigned: pos=[1, {a: 2}] kw={}
+assigned now: pos=[1] kw={a: 2}
+later: pos=[1] kw={a: 2}
+later pos: pos=[1, {a: 2}] kw={}
+nested job arg: pos=[[1, {a: 2}]] kw={}

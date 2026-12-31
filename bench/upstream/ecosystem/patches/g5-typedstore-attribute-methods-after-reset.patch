@@ -1,0 +1,52 @@
+From 89fa7ce96f9ce947f9ac505fa51e52b67d0906ae Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Thu, 31 Dec 2026 13:58:51 +0000
+Subject: [PATCH] Define the store's attribute methods again on Rails 8.2
+
+`reset_column_information` on Rails main no longer calls
+`undefine_attribute_methods`. It removes the generated methods when it
+generates them again, so methods like `public?` disappeared:
+
+    Shop.new.public?
+    Shop.reset_column_information
+    Shop.new.public? # => NoMethodError
+---
+ lib/active_record/typed_store/behavior.rb | 2 +-
+ spec/active_record/typed_store_spec.rb    | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/lib/active_record/typed_store/behavior.rb b/lib/active_record/typed_store/behavior.rb
+index 7b19e69..74ccb4d 100644
+--- a/lib/active_record/typed_store/behavior.rb
++++ b/lib/active_record/typed_store/behavior.rb
+@@ -6,7 +6,7 @@ module ActiveRecord::TypedStore
+ 
+     module ClassMethods
+       def define_attribute_methods
+-        super
++        @typed_store_attribute_methods_generated = false if super
+         define_typed_store_attribute_methods
+       end
+ 
+diff --git a/spec/active_record/typed_store_spec.rb b/spec/active_record/typed_store_spec.rb
+index ec04dab..2fd1bcc 100644
+--- a/spec/active_record/typed_store_spec.rb
++++ b/spec/active_record/typed_store_spec.rb
+@@ -9,12 +9,14 @@ shared_examples 'any model' do
+     it 'do not definitely undefine attributes' do
+       expect(model.age).to be_present
+       expect(model.age_changed?).to be_falsey
++      expect(model.age?).to be true
+ 
+       described_class.reset_column_information
+ 
+       model = described_class.new
+       expect(model.age).to be_present
+       expect(model.age_changed?).to be_falsey
++      expect(model.age?).to be true
+     end
+ 
+   end
+-- 
+2.55.0
+

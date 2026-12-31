@@ -1,0 +1,20 @@
+== typedstore 263050a, Rails 8-1-stable
+8.1.4.1
+first use: public?=true email?=true email_change=[nil, "a@b"]
+after reset_column_information: public?=true email?=true email_change=[nil, "a@b"]
+after a migration and a reset: public?=true email?=true email_change=[nil, "a@b"]
+== with the patch, Rails 8-1-stable
+8.1.4.1
+first use: public?=true email?=true email_change=[nil, "a@b"]
+after reset_column_information: public?=true email?=true email_change=[nil, "a@b"]
+after a migration and a reset: public?=true email?=true email_change=[nil, "a@b"]
+== typedstore 263050a, Rails main
+8.2.0.alpha
+first use: public?=true email?=true email_change=[nil, "a@b"]
+after reset_column_information: public?=NoMethodError email?=NoMethodError email_change=[nil, "a@b"]
+after a migration and a reset: public?=NoMethodError email?=NoMethodError email_change=[nil, "a@b"]
+== with the patch, Rails main
+8.2.0.alpha
+first use: public?=true email?=true email_change=[nil, "a@b"]
+after reset_column_information: public?=true email?=true email_change=[nil, "a@b"]
+after a migration and a reset: public?=true email?=true email_change=[nil, "a@b"]

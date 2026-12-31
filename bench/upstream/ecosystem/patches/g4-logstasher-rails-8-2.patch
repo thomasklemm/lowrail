@@ -1,0 +1,289 @@
+From 69291a7d00e742a67b16a00e1eac389dfca896d8 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Thu, 31 Dec 2026 13:16:31 +0000
+Subject: [PATCH] Attach to notifications on Rails 8.2
+
+---
+ lib/logstasher.rb                             | 24 +++++++++-
+ lib/logstasher/action_view/log_subscriber.rb  | 18 +++++++-
+ lib/logstasher/active_job/log_subscriber.rb   | 21 ++++++++-
+ .../action_view/log_subscriber_spec.rb        | 10 ++++
+ .../active_job/log_subscriber_spec.rb         | 16 +++++++
+ spec/lib/logstasher_spec.rb                   | 46 +++++++++++++++----
+ 6 files changed, 124 insertions(+), 11 deletions(-)
+
+diff --git a/lib/logstasher.rb b/lib/logstasher.rb
+index 8758d52..ae79533 100644
+--- a/lib/logstasher.rb
++++ b/lib/logstasher.rb
+@@ -44,6 +44,20 @@ module LogStasher
+         unsubscribe(:active_job, subscriber)
+       end
+     end
++    remove_existing_event_subscriptions
++  end
++
++  # Rails 8.2 subscribes its log subscribers to ActiveSupport.event_reporter.
++  def remove_existing_event_subscriptions
++    return unless ::ActiveSupport.respond_to?(:event_reporter)
++
++    ::ActiveSupport.event_reporter.subscribers.map { |entry| entry[:subscriber] }.each do |subscriber|
++      case subscriber.class.name
++      when 'ActionView::LogSubscriber', 'ActionController::LogSubscriber', 'ActionMailer::LogSubscriber',
++           'ActiveRecord::LogSubscriber', 'ActiveJob::LogSubscriber'
++        ::ActiveSupport.event_reporter.unsubscribe(subscriber)
++      end
++    end
+   end
+ 
+   def unsubscribe(component, subscriber)
+@@ -75,11 +89,19 @@ module LogStasher
+     payload[:request_id] = request.env['action_dispatch.request_id']
+     LogStasher::CustomFields.add(:ip, :route, :request_id)
+     if log_controller_parameters
+-      payload[:parameters] = payload[:params].except(*::ActionController::LogSubscriber::INTERNAL_PARAMS)
++      payload[:parameters] = payload[:params].except(*internal_params)
+       LogStasher::CustomFields.add(:parameters)
+     end
+   end
+ 
++  def internal_params
++    if defined?(::ActionController::LogSubscriber::INTERNAL_PARAMS)
++      ::ActionController::LogSubscriber::INTERNAL_PARAMS
++    else
++      %w[controller action format _method only_path]
++    end
++  end
++
+   def add_custom_fields(&block)
+     wrapped_block = proc do |fields|
+       LogStasher::CustomFields.add(*LogStasher.store.keys)
+diff --git a/lib/logstasher/action_view/log_subscriber.rb b/lib/logstasher/action_view/log_subscriber.rb
+index 6d33fd6..00f8d13 100644
+--- a/lib/logstasher/action_view/log_subscriber.rb
++++ b/lib/logstasher/action_view/log_subscriber.rb
+@@ -1,12 +1,20 @@
+ # frozen_string_literal: true
+ 
+ require 'active_support/notifications'
++require 'active_support/log_subscriber'
+ require 'action_view/log_subscriber'
+ require 'logstasher/custom_fields'
+ 
+ module LogStasher
+   module ActionView
+-    class LogSubscriber < ::ActionView::LogSubscriber
++    # Rails 8.2's own log subscribers read structured events and can't be attached to notifications.
++    BASE_SUBSCRIBER = if ::ActionView::LogSubscriber.respond_to?(:attach_to)
++                        ::ActionView::LogSubscriber
++                      else
++                        ::ActiveSupport::LogSubscriber
++                      end
++
++    class LogSubscriber < BASE_SUBSCRIBER
+       include CustomFields::LogSubscriber
+ 
+       def render_template(event)
+@@ -15,6 +23,10 @@ module LogStasher
+       alias render_partial render_template
+       alias render_collection render_template
+ 
++      if BASE_SUBSCRIBER == ::ActiveSupport::LogSubscriber
++        %i[render_template render_partial render_collection].each { |event| subscribe_log_level event, :debug }
++      end
++
+       def logger
+         LogStasher.logger
+       end
+@@ -40,6 +52,10 @@ module LogStasher
+         { identifier: from_rails_root(data[:identifier]) }
+       end
+ 
++      def from_rails_root(string)
++        string.sub("#{Rails.root}/", '').sub(%r{^app/views/}, '')
++      end
++
+       def request_context
+         LogStasher.request_context
+       end
+diff --git a/lib/logstasher/active_job/log_subscriber.rb b/lib/logstasher/active_job/log_subscriber.rb
+index d9a9433..dbff407 100644
+--- a/lib/logstasher/active_job/log_subscriber.rb
++++ b/lib/logstasher/active_job/log_subscriber.rb
+@@ -9,8 +9,13 @@ end
+ 
+ module LogStasher
+   module ActiveJob
++    # Rails 8.2's own log subscribers read structured events and can't be attached to notifications.
+     BASE_SUBSCRIBER = if defined?(::ActiveJob::LogSubscriber)
+-                        ::ActiveJob::LogSubscriber
++                        if ::ActiveJob::LogSubscriber.respond_to?(:attach_to)
++                          ::ActiveJob::LogSubscriber
++                        else
++                          ::ActiveSupport::LogSubscriber
++                        end
+                       else
+                         ::ActiveJob::Logging::LogSubscriber
+                       end
+@@ -47,6 +52,10 @@ module LogStasher
+         process_event(event, 'perform_start')
+       end
+ 
++      if BASE_SUBSCRIBER == ::ActiveSupport::LogSubscriber
++        %i[enqueue enqueue_at perform_start perform].each { |event| subscribe_log_level event, :info }
++      end
++
+       def logger
+         LogStasher.logger
+       end
+@@ -90,6 +99,16 @@ module LogStasher
+         LogStasher.request_context
+       end
+ 
++      if BASE_SUBSCRIBER == ::ActiveSupport::LogSubscriber
++        def queue_name(event)
++          "#{::ActiveJob.adapter_name(event.payload[:adapter])}(#{event.payload[:job].queue_name})"
++        end
++
++        def scheduled_at(event)
++          Time.at(event.payload[:job].scheduled_at).utc
++        end
++      end
++
+       # The default args_info makes a string. We need objects to turn into JSON.
+       def args_info(job)
+         ::ActiveJob::Arguments.serialize(job.arguments)
+diff --git a/spec/lib/logstasher/action_view/log_subscriber_spec.rb b/spec/lib/logstasher/action_view/log_subscriber_spec.rb
+index 39394d4..8f06629 100644
+--- a/spec/lib/logstasher/action_view/log_subscriber_spec.rb
++++ b/spec/lib/logstasher/action_view/log_subscriber_spec.rb
+@@ -65,6 +65,16 @@ describe LogStasher::ActionView::LogSubscriber do
+       subject.render_template(event)
+       expect(log_output.json['duration']).to eq 0.00
+     end
++
++    it 'should log nothing above the debug level' do
++      skip 'Rails 7.0 has no levels per event' unless ActiveSupport::LogSubscriber.respond_to?(:log_levels)
++      described_class.attach_to :action_view
++      logger.level = Logger::INFO
++      ActiveSupport::Notifications.instrument('render_template.action_view', identifier: 'mytemplate')
++      expect(log_output.string).to be_empty
++    ensure
++      described_class.detach_from :action_view
++    end
+   end
+ 
+   describe 'with append_custom_params block specified' do
+diff --git a/spec/lib/logstasher/active_job/log_subscriber_spec.rb b/spec/lib/logstasher/active_job/log_subscriber_spec.rb
+index ce19620..dd2d109 100644
+--- a/spec/lib/logstasher/active_job/log_subscriber_spec.rb
++++ b/spec/lib/logstasher/active_job/log_subscriber_spec.rb
+@@ -170,5 +170,21 @@ if LogStasher.has_active_job?
+         expect(json).to_not have_key('exception')
+       end
+     end
++
++    it 'logs a line for scheduling' do
++      job = ActiveJobTestClass.set(wait_until: Time.utc(2030, 1, 2, 3, 4, 5)).perform_later(1, 2)
++      log_line('enqueue_at').tap do |json|
++        expect(json['job_id']).to eq(job.job_id)
++        expect(json['queue_name']).to eq('Test(default)')
++        expect(json['scheduled_at']).to start_with('2030-01-02')
++      end
++    end
++
++    it 'logs nothing above the info level' do
++      skip 'Rails 7.0 has no levels per event' unless ActiveSupport::LogSubscriber.respond_to?(:log_levels)
++      logger.level = Logger::WARN
++      enqueue_job
++      expect(log_output.string).to be_empty
++    end
+   end
+ end
+diff --git a/spec/lib/logstasher_spec.rb b/spec/lib/logstasher_spec.rb
+index 5795b0f..39ce491 100644
+--- a/spec/lib/logstasher_spec.rb
++++ b/spec/lib/logstasher_spec.rb
+@@ -19,6 +19,18 @@ describe LogStasher do
+   end
+ 
+   describe "when removing Rails' log subscribers" do
++    def attach_rails_subscriber(klass, component)
++      if klass.respond_to?(:attach_to)
++        klass.attach_to component
++      elsif !attached_to_event_reporter?(klass)
++        ActiveSupport.event_reporter.subscribe(klass.new, &klass.subscription_filter)
++      end
++    end
++
++    def attached_to_event_reporter?(klass)
++      ActiveSupport.event_reporter.subscribers.any? { |entry| entry[:subscriber].instance_of?(klass) }
++    end
++
+     before do
+       # Ensure Rails default log subscribers are attached
+       # attach_to is a class method that creates instances and subscribes them
+@@ -26,34 +38,52 @@ describe LogStasher do
+       require 'action_view/log_subscriber'
+       require 'action_mailer/log_subscriber'
+ 
+-      ActionController::LogSubscriber.attach_to :action_controller
+-      ActionView::LogSubscriber.attach_to :action_view
+-      ActionMailer::LogSubscriber.attach_to :action_mailer
++      attach_rails_subscriber ActionController::LogSubscriber, :action_controller
++      attach_rails_subscriber ActionView::LogSubscriber, :action_view
++      attach_rails_subscriber ActionMailer::LogSubscriber, :action_mailer
+ 
+       if LogStasher.has_active_job?
+         require 'active_job/log_subscriber'
+-        ActiveJob::LogSubscriber.attach_to :active_job
++        attach_rails_subscriber ActiveJob::LogSubscriber, :active_job
+       end
+     end
+ 
+     after do
+       # Re-attach default Rails subscribers after tests
+-      ActionController::LogSubscriber.attach_to :action_controller
+-      ActionView::LogSubscriber.attach_to :action_view
+-      ActionMailer::LogSubscriber.attach_to :action_mailer
++      attach_rails_subscriber ActionController::LogSubscriber, :action_controller
++      attach_rails_subscriber ActionView::LogSubscriber, :action_view
++      attach_rails_subscriber ActionMailer::LogSubscriber, :action_mailer
+       if LogStasher.has_active_job?
+         require 'active_job/log_subscriber'
+-        ActiveJob::LogSubscriber.attach_to :active_job
++        attach_rails_subscriber ActiveJob::LogSubscriber, :active_job
+       end
+     end
+ 
+     it 'should remove subscribers for controller events' do
+       # In Rails 7, ActionController subscribers may already be attached from other tests
+       # We verify detach_from is called at least once
++      skip 'Rails 8.2 uses the event reporter' unless ActionController::LogSubscriber.respond_to?(:detach_from)
+       expect(ActionController::LogSubscriber).to receive(:detach_from).with(:action_controller).at_least(:once)
+       LogStasher.remove_existing_log_subscriptions
+     end
+ 
++    it 'should remove subscribers from the event reporter' do
++      skip 'Rails 8.2 only' if ActionController::LogSubscriber.respond_to?(:detach_from)
++      classes = [ActionController, ActionView, ActionMailer, ActiveJob].map { |component| component::LogSubscriber }
++      expect(classes).to all(satisfy { |klass| attached_to_event_reporter?(klass) })
++      LogStasher.remove_existing_log_subscriptions
++      expect(classes.select { |klass| attached_to_event_reporter?(klass) }).to be_empty
++    end
++
++    it "should not remove an application's own subclass from the event reporter" do
++      skip 'Rails 8.2 only' if ActionController::LogSubscriber.respond_to?(:detach_from)
++      subscriber = Class.new(ActionController::LogSubscriber).new
++      ActiveSupport.event_reporter.subscribe(subscriber)
++      LogStasher.remove_existing_log_subscriptions
++      expect(ActiveSupport.event_reporter.subscribers.map { |entry| entry[:subscriber] }).to include(subscriber)
++      ActiveSupport.event_reporter.unsubscribe(subscriber)
++    end
++
+     it 'should remove subscribers for job events' do
+       if LogStasher.has_active_job?
+         # In Rails 8, ActiveJob::LogSubscriber may not be in the log_subscribers list
+-- 
+2.55.0
+

@@ -1,0 +1,93 @@
+From 9f0cc3373eb24537fba7067375dfa1cfe43e089a Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Thu, 31 Dec 2026 13:10:07 +0000
+Subject: [PATCH] Keep records decorated in jobs on Rails 8.2
+
+---
+ lib/draper/compatibility/global_id.rb         | 14 ++++++-
+ .../spec/decorators/post_decorator_spec.rb    | 37 +++++++++++++++++++
+ 2 files changed, 50 insertions(+), 1 deletion(-)
+
+diff --git a/lib/draper/compatibility/global_id.rb b/lib/draper/compatibility/global_id.rb
+index c1f0be2..ea2b234 100644
+--- a/lib/draper/compatibility/global_id.rb
++++ b/lib/draper/compatibility/global_id.rb
+@@ -6,7 +6,8 @@ module Draper
+     # [Global ID](https://github.com/rails/globalid).
+     #
+     # This compatibility patch implements Global ID for decorated objects by defining `.find(id)`
+-    # class method that uses the original one and decorates the result.
++    # class method that uses the original one and decorates the result. It also decorates the
++    # `.where(primary_key => ids)` lookup that Global ID uses, and leaves other queries alone.
+     # This means you can pass decorated objects to background jobs and they will be decorated when
+     # deserialized.
+     module GlobalID
+@@ -23,6 +24,17 @@ module Draper
+         def find(*args)
+           object_class.find(*args).decorate
+         end
++
++        def where(*args, **conditions)
++          return super unless args.empty? && conditions.keys == [primary_key] && conditions[primary_key].is_a?(Array)
++          return find(conditions[primary_key]) unless object_class? && object_class.respond_to?(:where)
++
++          Draper::CollectionDecorator.new(object_class.where(**conditions), with: (self if is_a?(Draper::Finders)))
++        end
++
++        def primary_key
++          object_class? && object_class.respond_to?(:primary_key) ? object_class.primary_key : :id
++        end
+       end
+     end
+   end
+diff --git a/spec/dummy/spec/decorators/post_decorator_spec.rb b/spec/dummy/spec/decorators/post_decorator_spec.rb
+index 37663aa..ee0f177 100644
+--- a/spec/dummy/spec/decorators/post_decorator_spec.rb
++++ b/spec/dummy/spec/decorators/post_decorator_spec.rb
+@@ -66,6 +66,43 @@ describe PostDecorator do
+     it { expect(GlobalID::Locator.locate decorator.to_gid).to eq decorator }
+     it { expect(GlobalID::Locator.locate decorator.to_gid).to be_decorated }
+     it { expect(GlobalID::Locator.locate object.to_gid).not_to be_decorated }
++    it { expect(GlobalID::Locator.locate_many [decorator.to_gid], ignore_missing: true).to contain_exactly(be_decorated) }
++
++    it "locates many with the decorator class that .find uses" do
++      stub_const "SpecialPostDecorator", Class.new(Draper::Decorator) { decorates :post; decorates_finders; delegate :id }
++      gid = SpecialPostDecorator.new(object).to_gid
++
++      expect(GlobalID::Locator.locate_many([gid], ignore_missing: true).map(&:class)).to eq [SpecialPostDecorator]
++    end
++
++    it "locates many without the model's collection decorator" do
++      stub_const "PostsDecorator", Class.new(Draper::CollectionDecorator) { def decorator_class; CommentDecorator; end }
++
++      expect(GlobalID::Locator.locate_many([decorator.to_gid], ignore_missing: true).map(&:class)).to eq [PostDecorator]
++    end
++
++    it "locates many by a custom primary key" do
++      stub_const "Tag", Class.new(ApplicationRecord) { self.table_name = "comments"; self.primary_key = "post_id" }
++      stub_const "TagDecorator", Class.new(Draper::Decorator) { decorates :tag; delegate :id }
++      gid = Tag.create!(post_id: object.id).decorate.to_gid
++
++      expect(GlobalID::Locator.locate_many([gid], ignore_missing: true).map(&:class)).to eq [TagDecorator]
++    end
++
++    it "locates with a custom .find when the object class can't be inferred" do
++      stub_const "CustomFindDecorator", Class.new(Draper::Decorator) { delegate :id; def self.find(id); id.is_a?(Array) ? Post.find(id).map { |post| new(post) } : new(Post.find(id)); end }
++      gid = CustomFindDecorator.new(object).to_gid
++
++      expect(GlobalID::Locator.locate(gid)).to be_a CustomFindDecorator
++      expect(GlobalID::Locator.locate_many([gid], ignore_missing: true)).to contain_exactly(be_a(CustomFindDecorator))
++    end
++
++    it "keeps other queries on the model undecorated" do
++      expect(CommentDecorator.where(id: 1)).to be_a ActiveRecord::Relation
++      expect(CommentDecorator.where("id" => 1)).to be_a ActiveRecord::Relation
++      expect(CommentDecorator.where.not(id: 1)).to be_a ActiveRecord::Relation
++    end
++
+     it { expect(GlobalID::Locator.locate_signed decorator.to_sgid).to eq decorator }
+     it { expect(GlobalID::Locator.locate_signed decorator.to_sgid).to be_decorated }
+     it { expect(GlobalID::Locator.locate_signed object.to_sgid).not_to be_decorated }
+-- 
+2.55.0
+

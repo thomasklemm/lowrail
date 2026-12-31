@@ -141,6 +141,7 @@ as the ledger.
 | [`round-app-suites-2026-12-29.yml`](../../bench/upstream/readiness/round-app-suites-2026-12-29.yml) | [app-suites-2026-12-29](app-suites-2026-12-29.md): Redmine, Lobsters, Mastodon, rubygems.org, Spree (core, api), Sure, Chatwoot, Loomio, Forem, Discourse, Solidus (core, api), 23 suites with their variants | in full against main `71e53a6a1e` |
 | [`round-ecosystem-1.yml`](../../bench/upstream/readiness/round-ecosystem-1.yml) | [ecosystem-tests](ecosystem-tests.md), 24 gems in 29 suites | in full against main `7a78da5a55`, below |
 | [`round-ecosystem-2.yml`](../../bench/upstream/readiness/round-ecosystem-2.yml) | [ecosystem round 2](ecosystem-round-2.md), 26 gems in 49 suites | in full against main `7a78da5a55`, below |
+| [`round-ecosystem-3.yml`](../../bench/upstream/readiness/round-ecosystem-3.yml) | [ecosystem round 3](ecosystem-round-3.md), 199 gem repositories in 246 suites | in full against main `903bb50d2a` |
 | [`round-59141.yml`](../../bench/upstream/readiness/round-59141.yml) | [AR gems after #59141](ar-gems-after-59141.md), 22 gems in 33 suites, base #59141's parent `c48c154e3f` | in full against main `50c54eed06` |
 
 `--check` validates a manifest without running anything: keys and shapes, patch files, `known.yml`, installed

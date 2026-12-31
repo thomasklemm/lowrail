@@ -1,0 +1,22 @@
+== rspec-rails 8.1.2, Rails 8-1-stable
+4 examples, 0 failures
+== rspec-rails 8.1.2, Rails main
+  1) ChatChannel streams
+     Failure/Error:
+       raise "Described class is not a connection class.\n" \
+     RuntimeError:
+       Described class is not a connection class.
+  2) ChatChannel confirms
+     Failure/Error:
+       raise "Described class is not a connection class.\n" \
+     RuntimeError:
+       Described class is not a connection class.
+  3) ChatChannel transmits
+     Failure/Error:
+       raise "Described class is not a connection class.\n" \
+     RuntimeError:
+== rspec-rails main 82302e67, Rails main
+  1) String names the wrong class
+     Failure/Error: it("names the wrong class") { expect { self.class.channel_class }.to raise_error(RuntimeError, /not a channel class/) }
+       expected RuntimeError with message matching /not a channel class/, got #<NoMethodError: undefined method 'capitialize' for an instance of String> with backtrace:
+4 examples, 1 failure

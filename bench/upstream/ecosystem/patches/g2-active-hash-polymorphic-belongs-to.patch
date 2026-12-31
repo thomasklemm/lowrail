@@ -1,0 +1,59 @@
+From ba13076d189f4fb4e1d16f8908356e81135e3bed Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Thu, 31 Dec 2026 12:09:59 +0000
+Subject: [PATCH] Support assigning and querying ActiveHash records on Rails
+ 8.2
+
+---
+ lib/active_hash/base.rb                            | 14 ++++++++++++++
+ spec/associations/active_record_extensions_spec.rb |  9 +++++++++
+ 2 files changed, 23 insertions(+)
+
+diff --git a/lib/active_hash/base.rb b/lib/active_hash/base.rb
+index 0bb67b6..ecbddbd 100644
+--- a/lib/active_hash/base.rb
++++ b/lib/active_hash/base.rb
+@@ -367,6 +367,20 @@ module ActiveHash
+         false
+       end
+ 
++      # Needed for ActiveRecord associations since rails/rails#59120
++      def schema_context
++        self
++      end
++      alias_method :current_schema_context, :schema_context
++
++      def primary_key_definition
++        ActiveRecord::Key.for(primary_key)
++      end
++
++      def resolve_alias(name)
++        name
++      end
++
+       def reload
+         reset_record_index
+         self.data = _data
+diff --git a/spec/associations/active_record_extensions_spec.rb b/spec/associations/active_record_extensions_spec.rb
+index d124357..b8336fa 100644
+--- a/spec/associations/active_record_extensions_spec.rb
++++ b/spec/associations/active_record_extensions_spec.rb
+@@ -477,6 +477,15 @@ unless SKIP_ACTIVE_RECORD
+           end
+         end
+ 
++        if ActiveRecord.version >= Gem::Version.new("8.1")
++          it "can be used in where more than once" do
++            School.belongs_to_active_hash :city
++            city = City.create
++            school = School.create! :city_id => city.id
++            2.times { expect(School.where(city: city)).to eq([school]) }
++          end
++        end
++
+         it "finds active record metadata for this association" do
+           School.belongs_to_active_hash :city
+           association = School.reflect_on_association(:city)
+-- 
+2.55.0
+

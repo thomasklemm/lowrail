@@ -1,0 +1,30 @@
+== Rails 8-1-stable ee7a604794, unpatched
+assign: [true, true]
+new: true
+reassign: nil
+save: [true, true]
+pkey: 7
+poly: NoMethodError: undefined method 'polymorphic_name' for class Owner
+where: [2, 2]
+wherepoly: 0
+stale: true
+== Rails main 903bb50d2a, unpatched
+assign: NoMethodError: undefined method 'schema_context' for class Maker
+new: NoMethodError: undefined method 'schema_context' for class Maker
+reassign: NoMethodError: undefined method 'schema_context' for class Maker
+save: NoMethodError: undefined method 'schema_context' for class Maker
+pkey: NoMethodError: undefined method 'schema_context' for class Shop
+poly: NoMethodError: undefined method 'schema_context' for class Owner
+where: NoMethodError: undefined method 'schema_context' for class Maker
+wherepoly: 0
+stale: NoMethodError: undefined method 'schema_context' for class Maker
+== Rails main 903bb50d2a, patched
+assign: [true, true]
+new: true
+reassign: nil
+save: [true, true]
+pkey: 7
+poly: NoMethodError: undefined method 'polymorphic_name' for class Owner
+where: [2, 2]
+wherepoly: 0
+stale: true

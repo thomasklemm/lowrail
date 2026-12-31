@@ -1,0 +1,70 @@
+From ad6636ffccbd4812bd2146c4da63c0687b2a279b Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Thu, 31 Dec 2026 14:37:58 +0000
+Subject: [PATCH] Support `mock_model` in `belongs_to` on Rails 8.2
+
+---
+ lib/rspec/active_model/mocks/mocks.rb            | 10 ++++++++++
+ spec/rspec/active_model/mocks/mock_model_spec.rb | 11 +++++++++++
+ 2 files changed, 21 insertions(+)
+
+diff --git a/lib/rspec/active_model/mocks/mocks.rb b/lib/rspec/active_model/mocks/mocks.rb
+index 627550a..fff7cde 100644
+--- a/lib/rspec/active_model/mocks/mocks.rb
++++ b/lib/rspec/active_model/mocks/mocks.rb
+@@ -64,6 +64,9 @@ module RSpec::ActiveModel::Mocks
+       # Rails>7.1 added read_attribute for external usage similar to record['id']
+       alias_method :read_attribute, :[]
+ 
++      # Rails>8.1 uses read_attr internally to query by a record
++      alias_method :read_attr, :[]
++
+       # Returns the opposite of `persisted?`
+       def new_record?
+         !persisted?
+@@ -115,6 +118,13 @@ module RSpec::ActiveModel::Mocks
+             def self.composite_primary_key?; false; end
+             def self.has_query_constraints?; false; end
+             def self.param_delimiter; "-"; end
++
++            # For finding association keys in 8.2+. Rails caches them per context,
++            # so a new one each time keeps stubs of the class methods working.
++            def self.schema_context; Object.new; end
++            def self.current_schema_context; nil; end
++            def self.primary_key_definition; ::ActiveRecord::Key.for(primary_key); end
++            def self.resolve_alias(name); name; end
+             # rubocop:enable  Style/SingleLineMethods
+           end)
+         end
+diff --git a/spec/rspec/active_model/mocks/mock_model_spec.rb b/spec/rspec/active_model/mocks/mock_model_spec.rb
+index 2be01aa..0a32edf 100644
+--- a/spec/rspec/active_model/mocks/mock_model_spec.rb
++++ b/spec/rspec/active_model/mocks/mock_model_spec.rb
+@@ -125,6 +125,11 @@ describe "mock_model(RealModel)" do
+     it "passes: mock == associated_model" do
+       expect(@real.mockable_model).to eq(@mock_model)
+     end
++
++    it "finds the associated_model by the mock", :if => ActiveRecord::VERSION::MAJOR > 3 do
++      @real.save!
++      expect(AssociatedModel.where(:mockable_model => @mock_model)).to eq([@real])
++    end
+   end
+ 
+   describe "as association that doesn't exist yet" do
+@@ -141,6 +146,12 @@ describe "mock_model(RealModel)" do
+     it "passes: mock == associated_model" do
+       expect(@real.nonexistent_model).to eq(@mock_model)
+     end
++
++    it "uses a primary key stubbed after the first assignment" do
++      allow(Other).to receive(:primary_key).and_return(:code)
++      @real.nonexistent_model = mock_model("Other", :code => 42)
++      expect(@real.nonexistent_model_id).to eq(42)
++    end
+   end
+ 
+   describe "#is_a?" do
+-- 
+2.55.0
+
