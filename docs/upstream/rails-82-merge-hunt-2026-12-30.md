@@ -11,7 +11,8 @@ shouldn't, without an error. Two have small fixes, one merged and one open. The 
 
 A [second pass](#second-pass-connections-schema-and-writes) over connections, schema and writes found two older ones on PostgreSQL: **GRO1** and **TGC1**.
 Their fixes are rails/rails 61228 and 61229, both merged. A [third pass](#third-pass-frameworks-outside-active-record) over the other frameworks,
-back to the start of 8.2, found eleven more and one fault in a new option.
+back to the start of 8.2, found eleven more and one fault in a new option. A [fourth pass](#fourth-pass-the-merges-of-2026-12-30-and-31) over the 32 merges
+after that found no regression that needs a fix.
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
@@ -67,9 +68,8 @@ The merge list, probes, reviewer probes and full suite outputs are in
 
 ## Outside the window
 
-* **rails/rails 58469** (2026-08-13): `reset_column_information` on a model with live records removes `alias_attribute` methods, and
-  overrides that call `super` raise `NoMethodError`. Keeping the methods until they are regenerated restores 8.1, but fails two Rails tests that
-  assert the removal. Not built, not reported upstream.
+* **rails/rails 58469** (2026-08-13): `reset_column_information` on a model with live records removed `alias_attribute` methods, and
+  overrides that call `super` raised `NoMethodError`. Fixed by rails/rails 61198 and 61271, both merged.
 * A partial record read back from Marshal returns `nil` for a column that wasn't selected. 8.1 does the same with the 7.1 format, and main
   has only that one.
 
@@ -161,13 +161,60 @@ Also seen, not a regression: saving a new record after calling `record.becomes(K
 
 Reviews in this pass are by Astra and Opus only, because the Gemini allowance is used up.
 
+## Fourth pass: the merges of 2026-12-30 and 31
+
+The coordinating thread asked for the 32 merges from `8fee28d687` to `903bb50d2a`, most of them follow-ups in Active Record. **None breaks ordinary code
+that worked on 8.1 or before the merge, so no fix was built.** One rare query got worse, and one intended change can lose a value an app writes.
+
+**`ids` with `having` but no `group` (61264, not reported).** With `eager_load` and an order on the joined table, `ids` no longer groups by the primary key:
+
+```ruby
+Author.eager_load(:posts).having("count(*) > 1").order("posts.score desc").ids
+```
+
+| | 8.1 and before 61264 | main |
+| --- | --- | --- |
+| SQLite | 10 ids | raises |
+| MariaDB, without `ONLY_FULL_GROUP_BY` | 10 ids | 1 id, no error |
+| PostgreSQL | raises | raises |
+
+Loading the same relation gives SQLite's error and MariaDB's single record on 8.1 too. With `group(:id)`, or without the joined order, `ids` is right everywhere.
+Checking `having_clause.empty?` next to `group_values.empty?` in `ids` restores the 10 ids on SQLite and MariaDB. It isn't built, because no caller is known.
+
+**Counter columns of a polymorphic `has_many` (61243, intended).** With `has_many :likes, as: :likeable, counter_cache: :likes_count`,
+`post.update(likes_count: 5)` now returns `true` and doesn't save the count. The PR says so, and other counter caches already work that way. But the
+column is also ignored when the `belongs_to` has no `counter_cache`, so an app that keeps the count itself loses its writes.
+`update_columns`, `increment!` and `update_all` still work. A GitHub search found two apps with that mismatch, listopia and optimusbase;
+neither writes the column.
+
+Trees: 8-1-stable `ee7a604794`, before `8fee28d687`, main `903bb50d2a`; Ruby 4.1.0. All 32 library diffs were read.
+
+| Merges | How they were checked | Result |
+| --- | --- | --- |
+| 61250, 61255, 61258, 61260, 61264, 61286, 61291 | 40,000 random relations on SQLite, 15,000 on PostgreSQL; every finisher with `eager_load` against the same relation without it, 5,976 cases | Fixes, except `ids` above |
+| 61232, 61236, 61289 | 6,000 random `update_all`, `delete_all` and `touch_all` calls and 15 quoted orders on MariaDB, also with `ANSI_QUOTES` | Fixes |
+| 61226, 61256 | 2,976 deletes through scoped `has_many :through` associations | Exact rows, or no worse than before |
+| 61228, 61229, 61254 | 1,500 random write sequences and the GRO1 and TGC1 probes on PostgreSQL | Fixes |
+| 61198, 61271, 61292 | 2,500 random sequences of declarations and resets; `attr_readonly` across subclasses; readers in threads during resets, also with ZJIT | Fixes; 8.1 raises in the threaded case |
+| 61285 | Every order of three declarations around `encrypts` | Fix |
+| 61243, 61248 | Counter columns in seven association forms | Intended |
+| 61293, 60462 | 5,000 transaction sequences; 864 ways to add changed records to HABTM and `:through` | Same as before; 60462 restores 8.1 without `autosave` |
+| 61296 | 351 combinations of `where` with `unscope`, `rewhere` and `merge` on aliases | Fix |
+| 61280, 60988, 61220 | Passed bodies with locks, hijacking, files and exceptions; helper tests; `Enumerable#pick` | Clean |
+
+61225, 61240 and 61259 are our own fixes, and 61277 and 61283 change tests only. 61263, also on the list, is still open.
+Our open fixes merge cleanly with `903bb50d2a`, except HMT3: its test conflicts in `has_many_through_associations_test.rb`, its library change doesn't.
+
+[Probes and outputs](https://github.com/thomasklemm/lowrail-data/blob/83ac57093449754414a3777ba4ea3649ba0ff20f/bench/upstream/merge_hunt_2026_12_30/fourth-pass.tar.xz).
+
 ## Not checked
 
-* **MySQL** itself: the second and third pass used MariaDB, with trilogy and mysql2. Most first-pass probes ran on SQLite only.
+* **MySQL** itself: the second to fourth pass used MariaDB, with trilogy and mysql2. Most first-pass probes ran on SQLite only.
 * **Third pass:** real apps, except where an item names one; cloud storage services; Action Text's system tests; private
   `worker_pool_stream_handler` overrides, which main no longer calls (58703); rolling deploys, where 8.1 can't read a Marshal dump of an object with
   `ActiveModel::Attributes` that main wrote. Most of the 2,437 merges were ranked by title only.
-* **ZJIT** ran only on attributes, inline templates, callbacks, the query cache and TSD1's conditions.
+* **Fourth pass:** real apps, the full Rails suites (nothing was built), and merges after `903bb50d2a`.
+* **ZJIT** ran only on attributes, inline templates, callbacks, the query cache, TSD1's conditions and attribute methods during resets.
 * **Ractor** changes, and rails/rails 59369 (frozen `Symbol#to_s`), which needs a Ruby below 4.1.
 * `limits_per_record`, `distinct_on` and `has_json`, which are new in 8.2, except where old code reaches them.
 * PostgreSQL below 17 or above it, and the SQL behind schema dumps of extensions, partitions and enums beyond the cases above.
