@@ -426,6 +426,7 @@ means GitHub's `merged_at`; ankane/blind_index#62 counts as closed although its 
 All entries in this section are **merged; rechecked on 2026-11-02**.
 The merge links use GitHub's `mergeCommit`, not the contributor's pre-merge commit.
 
+- [rails/rails#61271](https://github.com/rails/rails/pull/61271) (RCM1), keep attribute methods after `reset_column_information`. **Merged by kamipo 2026-12-31 04:51 UTC** as [`dd11d0c0d1`](https://github.com/rails/rails/commit/dd11d0c0d1fd2a250839d3b4a3964d673e3a0bc6).
 - [rails/rails#61225](https://github.com/rails/rails/pull/61225) (CSR1), verify CSRF tokens outside controllers again. **Merged by rafaelfranca 2026-12-30 21:47 UTC** as [`77333cd1fa`](https://github.com/rails/rails/commit/77333cd1fa).
 - [rails/rails#61240](https://github.com/rails/rails/pull/61240) (CIR1), leave the `inbound_emails` route name to the app. **Merged by rafaelfranca 2026-12-30 21:54 UTC** as [`98c8071598`](https://github.com/rails/rails/commit/98c8071598).
 - [rails/rails#61259](https://github.com/rails/rails/pull/61259) (SXR1), report syntax errors as the error that was raised. **Merged by rafaelfranca 2026-12-30 22:09 UTC** as [`919e3fbe2d`](https://github.com/rails/rails/commit/919e3fbe2d). He amended our commit so that `rescue_response?` also finds `SyntaxError`, with a test and a CHANGELOG entry.
@@ -1486,7 +1487,6 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61253](https://github.com/rails/rails/pull/61253) (SLI1), don't require `in_editor` in Action Text partials with strict locals ([item](../../bench/upstream/pr-queue/items/SLI1.md)). **Ready**, opened 2026-12-30, head `c77ba67184`.
   - [#61269](https://github.com/rails/rails/pull/61269) (CSL1), respect a controller's own `log_warning_on_csrf_failure` ([item](../../bench/upstream/pr-queue/items/CSL1.md)). **Ready**, opened 2026-12-30, head `9abff1724f`.
   - [#61270](https://github.com/rails/rails/pull/61270) (CER1), drop an item's output when its partial returns early ([item](../../bench/upstream/pr-queue/items/CER1.md)). **Ready**, opened 2026-12-30, head `525f7f7c84`.
-  - [#61271](https://github.com/rails/rails/pull/61271) (RCM1), keep attribute methods after `reset_column_information` ([item](../../bench/upstream/pr-queue/items/RCM1.md)). **Ready**, opened 2026-12-30, head `3680c55a70`.
 
 ### Importmap — rails/importmap-rails
 
