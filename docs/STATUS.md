@@ -1,4 +1,4 @@
-# Status · 2026-12-30
+# Status · 2026-12-31
 
 Lowrail runs real open-source Rails apps on Rails main, finds avoidable work and wrong results, and sends small, exact
 fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIONS.md).
@@ -12,16 +12,17 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 | Latest census | [Census 16](upstream/rails-main-census-2026-12-29.md): over 123 operations, the median request takes 0.57% fewer instructions than on Rails main a week earlier. Four operations rose by more than 1%. |
 | Apps on Rails main | [Boot check of 2026-12-28](upstream/rails-main-boot-2026-12-28.md): no new break. [App suites of 2026-12-29](upstream/app-suites-2026-12-29.md): four new Rails regressions. The fixes for three of them, and for a related one found in review, merged on 2026-12-30. A Rails maintainer has an open PR for the fourth. [Merges checked against 8.1, 2026-12-30](upstream/rails-82-merge-hunt-2026-12-30.md): three more regressions, one that deletes rows; the fixes for HCC1 and TSD1 are merged. A second pass over connections, schema and writes found no lost data and two more regressions on PostgreSQL generated columns; the fixes for GRO1 and TGC1 are merged. A third pass over the other frameworks found eleven more regressions and a fault in a new option. Ten of those fixes are open, among them TRX1, which stops rich text forms from losing edits. RIN1 and GBD1 wait. |
 | Apps on Ruby 4.1.0 | [Twelve large apps](upstream/ruby-4.1-heavy-apps.md): no lockfile installs unchanged. With updated gems, all but Chatwoot run, and four of their suites show differences from 4.0.10. |
+| Our fixes together | [Two rounds, 2026-12-31](upstream/our-fixes-2026-12-30.md): our open and reviewed Rails fixes break nothing in the apps tested. No app test reaches the changed answers of DJO1, DJO2, MNY1 and TGZ1. |
 | Combined effect | [Round 4, 2026-11-27](upstream/combined-effect.md#round-4-every-merged-pr-on-rails-main-2026-11-27): 78 of our merged Rails PRs together save 6.60% of objects over 105 workloads. Later merges are not measured. |
 | lowrail-profile | [0.1.2](../gem/README-profile.md) is on RubyGems since 2026-11-27. |
 | Lowering engine | Archived on 2026-12-21 ([prototype.md](prototype.md)). |
 
 ## Running now
 
-* **All our open Rails fixes together.** 15 open PRs and 13 reviewed fixes run on one tree against real apps' suites, to
-  see whether they break anything in combination.
-* **More regressions in Rails main.** The search covers changed method signatures, cache stores, route helper names,
-  `render` with a component and JSON integration tests ([what was searched before](../bench/upstream/siblings_1230/README.md)).
+* **Gem suites on Rails main, round 3.** Widely used gems' own suites on Rails main and 8.1, last run on 2026-11-04
+  ([round 2](upstream/ecosystem-round-2.md)).
+* **More regressions in Rails main.** A fourth pass over the newest merges, and two recorded bugs: `dup` after a column
+  reset, and `increment!` with `touch:` on a readonly `updated_at` ([record](../bench/upstream/siblings_1230/README.md)).
 * **Rails slots.** GitHub allows 15 open Rails PRs. The next reviewed fix opens whenever one merges.
 * **Rubydex.** Eleven PRs are open and wait for a first review ([plan](upstream/rubydex-plan.md)).
 
