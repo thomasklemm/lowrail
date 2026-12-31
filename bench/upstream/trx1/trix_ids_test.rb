@@ -7,7 +7,7 @@ class TrixIdsProbe < ActionView::TestCase
   end
   test "ids" do
     a = messages(:hello_alice); b = messages(:hello_world)
-    { "two saved" => [a, b], "two new" => [Message.new, Message.new], "same saved twice" => [a, a], "no model twice" => [nil, nil] }.each do |n, r|
+    { "two saved" => [a, b], "two new" => [Message.new, Message.new], "same saved twice" => [a, a] }.each do |n, r|
       i = ids(r); puts "PROBE #{n}: #{i.uniq.size == i.size ? "unique" : "DUPLICATE"} #{i.inspect}"
     rescue => e
       puts "PROBE #{n}: #{e.class} #{e.message[0, 120]}"
