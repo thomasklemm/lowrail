@@ -16,7 +16,7 @@ alternative_of:
 thread: T-01a2cbd1-7f87-7620-9864-7e414210eb3b
 evidence: [bench/upstream/ajk2]
 impact: "Unreleased 8.2 regression since 2026-12-18: ActiveJob::Arguments.serialize turns the keyword arguments of a ruby2_keywords method into a positional Hash. In ViewComponent's render_later (4.25.0, 69.6M downloads) a component or slot call with keyword arguments then gets them as a positional Hash, and usually raises ArgumentError in the job. 61168 restored only the arguments that Active Job hands out."
-rank:
+rank: 2
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "239091742524ab3c5c8a315106ccdf3bc695741c", ran: ["bundle exec rake test:test test:inline test:async in activejob, Ruby 4.1.0: 576, 264 and 287 runs, no failures", "bundle exec rubocop on the changed files"], skipped: ["the queue adapters that need a service: no Redis, RabbitMQ or PostgreSQL run of the integration tests", "the other Ruby versions of the CI matrix"]}
@@ -25,6 +25,7 @@ pr:
 note: "2026-12-31: found by view_component 4.25.0 in the ecosystem round 3. Same area as AJK1."
 ownership: {date: 2026-12-31, checked: ["open PRs cross-referencing #60468","open PRs naming self, serialize_argument that change activejob/lib/active_job/arguments.rb"], hits: ["references #60468: rails/solid_queue#850 (PR, open, kylekeesling): Pass keyword arguments to concurrency keys on Rails main","references #60468: rubygems/rubygems.org#7179 (PR, open, thomasklemm): Don't check for the Ruby 2 keywords flag in NotifyWebHookJob","names self, changes its file (118 open PRs name it): rails/rails#56728 (PR, open, Saidbek): Add config.active_job.immutable_arguments so perform-argument mutations no longer leak into retries","names self, changes its file (118 open PRs name it): rails/rails#50341 (PR, open, seanpdoyle): Introduce `ActiveJob::Base.locator_options`"]}
 passes:
+  - {reviewer: thomas, head: "239091742524ab3c5c8a315106ccdf3bc695741c", date: 2026-12-31, verdict: approve, open: "'Ja zu allen drei: SNV1 und AJK2 öffnen, die drei Gems forken'"}
   - {reviewer: astra, orb: "TU-035ODxS1MXTHlDKXhs9gG1", head: "ad482c17d7", date: 2026-12-31, verdict: changes, open: "example, test skip and text; library code unchanged since"}
   - {reviewer: opus, orb: "TU-035ODxUNI3LBGS4epFD3vx", head: "ad482c17d7", date: 2026-12-31, verdict: changes, open: "same points, adopted on 2390917425"}
   - {reviewer: astra, orb: "TU-035ODxS1MXTHlDKXhs9gG1", head: "239091742524ab3c5c8a315106ccdf3bc695741c", date: 2026-12-31, verdict: approve, open: "'can raise' instead of 'raises' in the text, adopted in the body only"}
