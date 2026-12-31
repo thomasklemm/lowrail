@@ -20,8 +20,8 @@ rank:
 risky: false
 contributing: "no CONTRIBUTING, no PR template. No AI policy. CHANGELOG is written per release."
 ci: {head: "fc3b29609ce523370159029e01fecda09fecff44", ran: ["rake spec, Ruby 4.1.0, Rails 8-1-stable: no failures", "rake spec on Rails main: 3 failures that main has without the patch; two change frozen _reflections in the test, one is the reused connection pool of rails/rails 59028"], skipped: ["the other Ruby and Rails versions of the CI matrix"]}
-state: reviewed
-pr:
+state: ready
+pr: 353
 note: "2026-12-31, ecosystem round 3. Forked and pushed with Thomas's OK; rerun by the coordinator on Rails main 106590f21c with and without the change. The commit is the git am patch in bench/upstream/ecosystem/patches/g2-active-hash-polymorphic-belongs-to.patch."
 ownership: {date: 2026-12-31, checked: ["no branch diff (gh api repos/active-hash/active_hash/compare/master...thomasklemm:polymorphic-ra)"], hits: []}
 passes:

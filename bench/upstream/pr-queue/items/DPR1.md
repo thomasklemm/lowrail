@@ -20,8 +20,8 @@ rank:
 risky: false
 contributing: "CONTRIBUTING: tests, bundle exec rake passes. PR template: description, testing, to-dos, references. No AI policy. CHANGELOG has an Unreleased section whose entries link the PR."
 ci: {head: "9f0cc3373eb24537fba7067375dfa1cfe43e089a", ran: ["rake, Ruby 4.1.0, Rails 8-1-stable: only 2 Mongoid examples fail, for lack of a server", "rake on Rails main: 322 examples, 1 failure that main has without the patch (load_strategy_spec stubs a frozen constant)", "spec/dummy decorators, jobs and mailers on both: 43 examples, no failures"], skipped: ["the other Ruby and Rails versions of the CI matrix", "Mongoid: no server"]}
-state: reviewed
-pr:
+state: ready
+pr: 969
 note: "2026-12-31, ecosystem round 3. Forked and pushed with Thomas's OK; rerun by the coordinator on Rails main 106590f21c with and without the change. The commit is the git am patch in bench/upstream/ecosystem/patches/g3-draper-decorators-in-jobs.patch. Accepted: on Ruby 2.7 an empty filter hash passed to a delegated where is dropped; a hand-written where(primary_key => [ids]) on a decorator is also decorated."
 ownership: {date: 2026-12-31, checked: ["no branch diff (gh api repos/drapergem/draper/compare/master...thomasklemm:g3-decorators-in-jobs)"], hits: []}
 passes:

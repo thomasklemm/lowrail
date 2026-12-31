@@ -20,8 +20,8 @@ rank:
 risky: false
 contributing: "no CONTRIBUTING, no PR template, no AI policy, no CHANGELOG"
 ci: {head: "89fa7ce96f9ce947f9ac505fa51e52b67d0906ae", ran: ["rspec with SQLite, Ruby 4.1.0, four seeds: Rails 8-1-stable 581 examples, no failures; Rails main 1 failure that main has without the patch (a DateTime in a YAML store)"], skipped: ["MySQL and PostgreSQL models", "Rails 6.1 to 8.0: both reviewers read the source instead"]}
-state: reviewed
-pr:
+state: ready
+pr: 116
 note: "2026-12-31, ecosystem round 3. Forked and pushed with Thomas's OK; rerun by the coordinator on Rails main 106590f21c with and without the change. The commit is the git am patch in bench/upstream/ecosystem/patches/g5-typedstore-attribute-methods-after-reset.patch. Accepted: while one thread regenerates the methods after a reset, another can briefly miss them. An expire_attribute_methods override was tried and declined: it breaks undefine_attribute_methods."
 ownership: {date: 2026-12-31, checked: ["no branch diff (gh api repos/byroot/activerecord-typedstore/compare/master...thomasklemm:g5-attr)"], hits: []}
 passes:

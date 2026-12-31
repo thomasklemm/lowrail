@@ -1,13 +1,13 @@
 # Upstream inventory · 2026-12-30
 
-**65 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
+**68 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
 GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
 the state of every issue.
 
 The counts and the state of every open Rails PR were read again at 19:06 UTC. The merges of RCM1, BP1 and DJO1
-and DJO2's opening were added on 2026-12-31 at 12:33 UTC.
+and the openings of DJO2, ATS1, DPR1 and AHH1 were added on 2026-12-31 at 14:55 UTC.
 
-Since October 19: **321 PRs, 191 merged, 65 closed unmerged, 65 open** ([ledger](contributions.md#counts-2026-12-31)).
+Since October 19: **324 PRs, 191 merged, 65 closed unmerged, 68 open** ([ledger](contributions.md#counts-2026-12-31)).
 rails/rails has 122 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 123, because it includes one
 from 2012.
 
@@ -24,7 +24,7 @@ from 2012.
   [the same workflow](https://github.com/rack/rack/actions/runs/50085959106). [trailblazer/cells-rails#75](https://github.com/trailblazer/cells-rails/pull/75) has
   [16 failures](https://github.com/trailblazer/cells-rails/actions/runs/42038773640) from outdated dependencies; its
   master has had no CI run since 2024.
-* **Not run yet on 15 PRs.** The workflows wait for a maintainer's approval, marked "awaits approval" below, and also
+* **Not run yet on 18 PRs.** The workflows wait for a maintainer's approval, marked "awaits approval" below, and also
   on [sparklemotion/nokogiri#3759](https://github.com/sparklemotion/nokogiri/pull/3759). A green mark on these PRs covers only checks such as the CLA.
 * **Never run on 12 PRs.** Nobody approved the workflows within 30 days, so GitHub marked them failed without starting a
   job, marked "approval expired" below.
@@ -124,6 +124,9 @@ from 2012.
 | [rails/rails#61301](https://github.com/rails/rails/pull/61301) | DJO2 | 2026-12-31 | running | Fix finders on ordered `disable_joins` associations |
 | [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaiting approval | Accept the job in KarafkaAdapter#stopping? |
 | [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
+| [byroot/activerecord-typedstore#116](https://github.com/byroot/activerecord-typedstore/pull/116) | ATS1 | 2026-12-31 | awaits approval | Define the store's attribute methods again on Rails 8.2 |
+| [drapergem/draper#969](https://github.com/drapergem/draper/pull/969) | DPR1 | 2026-12-31 | awaits approval | Keep records decorated in jobs on Rails 8.2 |
+| [active-hash/active_hash#353](https://github.com/active-hash/active_hash/pull/353) | AHH1 | 2026-12-31 | awaits approval | Support assigning and querying ActiveHash records on Rails 8.2 |
 
 ### Open issues
 
