@@ -125,7 +125,7 @@ from 2012.
 | Issue | Opened | State |
 | --- | --- | --- |
 | [rails/rails#61208](https://github.com/rails/rails/issues/61208) | 2026-12-30 | A contributor wants to take it |
-| [rails/rails#61155](https://github.com/rails/rails/issues/61155) | 2026-12-29 | Fixed on main by 61210; still open |
+| [rails/rails#61375](https://github.com/rails/rails/issues/61375) | 2027-01-01 | New: limited `:through` beside its link on SQLite and MariaDB |
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | No response |
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | No response |
 | [shioyama/mobility#692](https://github.com/shioyama/mobility/issues/692) | 2026-11-05 | No response |

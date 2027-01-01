@@ -1,4 +1,4 @@
-# Draft: issue for rails/rails (not posted, needs Thomas)
+# Issue for rails/rails, posted 2027-01-01 as 61375 with Thomas's OK
 
 Title: `eager_load` of a limited `:through` association beside its link is wrong on SQLite and MariaDB
 

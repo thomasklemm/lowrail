@@ -104,9 +104,9 @@ com=$(gh api "repos/rails/rails/issues/57057/comments?per_page=100" --paginate -
 rev=$(gh api "repos/rails/rails/pulls/57057/reviews?per_page=100" --jq "[.[]|select(.user.login!=\"thomasklemm\" and (.submitted_at//\"\")>\"$T\")|{u:.user.login,id:.id,s:.state,t:.submitted_at,b:(.body[0:200])}]")
 xr=$(gh api "repos/rails/rails/issues/57057/timeline?per_page=100" --paginate --jq '[.[]|select(.event=="cross-referenced")|{id:.source.issue.html_url,u:.actor.login,t:.created_at,b:("linked from "+.source.issue.html_url+" "+.source.issue.title)}]' | jq -s add)
 jq --argjson com "$com" --argjson rev "$rev" --argjson xr "$xr" '.["foreign:rails/rails/pull/57057"] = {com:($com + $xr), rev:$rev}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"
-# Our issue rails/rails#61155 (HOL2): issues.txt covers state, labels and comments; this adds PRs and issues by others that reference it (possible fixes).
-xr=$(gh api "repos/rails/rails/issues/61155/timeline?per_page=100" --paginate --jq '[.[]|select(.event=="cross-referenced" and .source.issue.user.login!="thomasklemm")|{id:.source.issue.html_url,u:.actor.login,t:.created_at,b:("linked from "+.source.issue.html_url+" "+.source.issue.title)}]' | jq -s add)
-jq --argjson xr "$xr" '.["foreign:rails/rails/issues/61155"] = {com:$xr, rev:[]}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"
+# Our issue rails/rails#61375 (limited :through beside its link): issues.txt covers state, labels and comments; this adds PRs and issues by others that reference it (possible fixes).
+xr=$(gh api "repos/rails/rails/issues/61375/timeline?per_page=100" --paginate --jq '[.[]|select(.event=="cross-referenced" and .source.issue.user.login!="thomasklemm")|{id:.source.issue.html_url,u:.actor.login,t:.created_at,b:("linked from "+.source.issue.html_url+" "+.source.issue.title)}]' | jq -s add)
+jq --argjson xr "$xr" '.["foreign:rails/rails/issues/61375"] = {com:$xr, rev:[]}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"
 # Our issue rails/rails#61208 (array enums load the schema): issues.txt covers state, labels and comments; this adds PRs and issues by others that reference it (possible fixes).
 xr=$(gh api "repos/rails/rails/issues/61208/timeline?per_page=100" --paginate --jq '[.[]|select(.event=="cross-referenced" and .source.issue.user.login!="thomasklemm")|{id:.source.issue.html_url,u:.actor.login,t:.created_at,b:("linked from "+.source.issue.html_url+" "+.source.issue.title)}]' | jq -s add)
 jq --argjson xr "$xr" '.["foreign:rails/rails/issues/61208"] = {com:$xr, rev:[]}' "$out" > "$out.tmp" && mv "$out.tmp" "$out"

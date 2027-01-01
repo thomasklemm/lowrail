@@ -26,7 +26,7 @@ passes:
   - {reviewer: neon, orb: TU-035P20UH8zUipqNkzylZLs, head: "a0519fd6baf95e89e915679b0bb63b703edb8ca1", date: 2027-01-01, verdict: changes, open: "same distinct and schema-qualified regressions found independently; limits warning logged before the distinct_on error; all reproduced, head dropped"}
 ---
 
-# Draft closing comment for the issue (not posted; needs Thomas)
+# Closing comment for the issue (first paragraph posted 2027-01-01, 61155 closed, with Thomas's OK)
 
 Fixed on main by #61210: `eager_load` now loads the newest comment and returns each author once.
 
@@ -46,4 +46,4 @@ Author.eager_load(:posts, :top_comments) # applies the limit per post, not per a
 Author.eager_load(:top_comments, :posts) # raises StatementInvalid
 ```
 
-PostgreSQL and MySQL 8 are right, since `8441a80f8c` stopped sharing the joins of a `LATERAL` subquery. Without `LATERAL`, the subquery holds the join of `posts` too, but the rest of the query still shares it. Not sharing is easy. Then the link needs a name inside the subquery that no order, join or alias in the scope collides with, and that choice has to be made before the code that decides on the subquery runs. Both attempts got a case of that wrong. The maintainer changes this code almost daily and can restructure it, so a new issue with this example ([draft](../../../../docs/upstream-drafts/rails-limits-per-record-link-sibling.md)) is worth more than a patch.
+PostgreSQL and MySQL 8 are right, since `8441a80f8c` stopped sharing the joins of a `LATERAL` subquery. Without `LATERAL`, the subquery holds the join of `posts` too, but the rest of the query still shares it. Not sharing is easy. Then the link needs a name inside the subquery that no order, join or alias in the scope collides with, and that choice has to be made before the code that decides on the subquery runs. Both attempts got a case of that wrong. The maintainer changes this code almost daily and can restructure it, so it was reported as rails/rails 61375 ([text](../../../../docs/upstream-drafts/rails-limits-per-record-link-sibling.md)).

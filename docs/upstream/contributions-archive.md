@@ -218,7 +218,7 @@ the [inventory](inventory.md) is complete. Age in days on 2026-12-01. "Waits on"
 | [Shopify/ruby#1131](https://github.com/Shopify/ruby/issues/1131) | 2026-11-17 | closed 2026-12-23 by XrXr (fixed since ruby/ruby 2b3ac02897) |
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | open |
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | open |
-| [rails/rails#61155](https://github.com/rails/rails/issues/61155) | 2026-12-29 | open; fixed on main 2026-12-30 by 61210 (HOL2) |
+| [rails/rails#61155](https://github.com/rails/rails/issues/61155) | 2026-12-29 | closed by us 2027-01-01; fixed on main by 61210 (HOL2) |
 
 ## Counts (2026-11-27)
 
