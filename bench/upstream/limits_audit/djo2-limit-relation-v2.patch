@@ -1,6 +1,6 @@
-From 8b90c8cca912c61a19727612c06e434c0832a560 Mon Sep 17 00:00:00 2001
+From 013124ea8233018e5708cff367e1d83b57257c4e Mon Sep 17 00:00:00 2001
 From: Thomas Klemm <github@tklemm.eu>
-Date: Fri, 1 Jan 2027 06:08:18 +0000
+Date: Fri, 1 Jan 2027 10:51:13 +0000
 Subject: [PATCH 1/2] Fix `pick` on `disable_joins` associations with repeated
  or sorted records
 
@@ -62,9 +62,9 @@ index a72ff6c7ca..a3338aab3d 100644
 2.39.5
 
 
-From cedc6d04f830d684d65ae89b74b6d5d83aec01d2 Mon Sep 17 00:00:00 2001
+From b7a1284d7c8305d23a4b24c3399b59346e3ae722 Mon Sep 17 00:00:00 2001
 From: Thomas Klemm <github@tklemm.eu>
-Date: Fri, 1 Jan 2027 06:08:18 +0000
+Date: Fri, 1 Jan 2027 10:51:13 +0000
 Subject: [PATCH 2/2] Return a relation from `limit` on ordered `disable_joins`
  associations
 
@@ -85,7 +85,7 @@ Counting distinct rows no longer picks records first, because `many?` on
  4 files changed, 52 insertions(+), 10 deletions(-)
 
 diff --git a/activerecord/CHANGELOG.md b/activerecord/CHANGELOG.md
-index 2e378d26c8..2d820a2eb0 100644
+index 9c0b1a8eee..1991a26204 100644
 --- a/activerecord/CHANGELOG.md
 +++ b/activerecord/CHANGELOG.md
 @@ -1,3 +1,22 @@
@@ -108,9 +108,9 @@ index 2e378d26c8..2d820a2eb0 100644
 +
 +    *Thomas Klemm*
 +
- *   Fix `distinct` subqueries ordered by a column they do not select on
-     PostgreSQL.
+ *   Fix `FrozenError` when replacing a `has_one` with a record that can't be saved.
  
+     It was raised if the previous record was destroyed, by `dependent: :destroy`
 diff --git a/activerecord/lib/active_record/disable_joins_association_relation.rb b/activerecord/lib/active_record/disable_joins_association_relation.rb
 index 25e8bea98d..1f1ef4b002 100644
 --- a/activerecord/lib/active_record/disable_joins_association_relation.rb
