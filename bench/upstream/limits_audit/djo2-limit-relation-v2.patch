@@ -1,0 +1,206 @@
+From 8b90c8cca912c61a19727612c06e434c0832a560 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 06:08:18 +0000
+Subject: [PATCH 1/2] Fix `pick` on `disable_joins` associations with repeated
+ or sorted records
+
+The private `pick` of the relation hid the public one, so the call was
+delegated to the model, which called itself until the stack overflowed.
+From then on, other queries on the model failed the same way.
+---
+ .../lib/active_record/disable_joins_association_relation.rb | 6 +++---
+ .../has_many_through_disable_joins_associations_test.rb     | 4 ++++
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/activerecord/lib/active_record/disable_joins_association_relation.rb b/activerecord/lib/active_record/disable_joins_association_relation.rb
+index 682dd52c65..25e8bea98d 100644
+--- a/activerecord/lib/active_record/disable_joins_association_relation.rb
++++ b/activerecord/lib/active_record/disable_joins_association_relation.rb
+@@ -44,7 +44,7 @@ def pluck(*column_names)
+       rows_relation.pluck(*@key, *column_names).then do |rows|
+         keys = rows.map { |row| @key.is_a?(Array) ? row.first(size) : row.first }
+         values = arrange(rows, keys).map { |row| column_names.one? ? row.last : row.drop(size) }
+-        pick(distinct_value ? values.uniq : values)
++        slice_rows(distinct_value ? values.uniq : values)
+       end
+     end
+ 
+@@ -163,7 +163,7 @@ def exec_queries(&block)
+           keys = records.map { |record| @key.is_a?(Array) ? @key.map { |column| record[column] } : record[@key] }
+         end
+ 
+-        pick(arrange(records, keys))
++        slice_rows(arrange(records, keys))
+       end
+ 
+       def cast_keys(rows)
+@@ -185,7 +185,7 @@ def arrange(rows, keys)
+         end
+       end
+ 
+-      def pick(rows)
++      def slice_rows(rows)
+         rows = rows.drop(offset_value) if offset_value
+         limit_value ? rows.take(limit_value) : rows
+       end
+diff --git a/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb b/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
+index a72ff6c7ca..a3338aab3d 100644
+--- a/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
++++ b/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
+@@ -426,6 +426,10 @@ def test_offset_and_reorder_in_double_join
+     assert_equal [@member, @member2].sort_by(&:id), members.find_each.to_a
+   end
+ 
++  def test_pick_with_a_condition_in_double_join
++    assert_equal @member2.id, @author.no_joins_members.unnamed.pick(:id)
++  end
++
+   def test_first_and_scope_applied_in_double_join
+     assert_equal @member2, assert_queries_count(1) { @author.members.unnamed.first }
+     assert_equal @member2, assert_queries_count(3) { @author.no_joins_members.unnamed.first }
+-- 
+2.39.5
+
+
+From cedc6d04f830d684d65ae89b74b6d5d83aec01d2 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 06:08:18 +0000
+Subject: [PATCH 2/2] Return a relation from `limit` on ordered `disable_joins`
+ associations
+
+It returned an array, so `find`, `find_by`, `take`, and `last` raised on
+these associations, as did chaining on `limit`. The relation now applies
+a limit after sorting, so it no longer needs its own `limit`.
+
+This also reverts the change to `limited_count` that worked around the
+array.
+
+Counting distinct rows no longer picks records first, because `many?` on
+`select(:body).distinct` would then only compare the first two records.
+---
+ activerecord/CHANGELOG.md                     | 19 ++++++++++++
+ .../disable_joins_association_relation.rb     | 10 ++-----
+ activerecord/lib/active_record/relation.rb    |  3 +-
+ ...through_disable_joins_associations_test.rb | 30 ++++++++++++++++++-
+ 4 files changed, 52 insertions(+), 10 deletions(-)
+
+diff --git a/activerecord/CHANGELOG.md b/activerecord/CHANGELOG.md
+index 2e378d26c8..2d820a2eb0 100644
+--- a/activerecord/CHANGELOG.md
++++ b/activerecord/CHANGELOG.md
+@@ -1,3 +1,22 @@
++*   Return a relation from `limit` on a `disable_joins` association that goes
++    through an ordered one.
++
++    It returned an array, so chaining on it raised, and so did `find`,
++    `find_by`, `take`, and `last`, which use it.
++
++    ```ruby
++    class Author < ActiveRecord::Base
++      has_many :posts, -> { order(:position) }
++      has_many :comments, through: :posts, disable_joins: true
++    end
++
++    author.comments.limit(2).where(spam: false)
++    # Before: raises NoMethodError
++    # After:  the first two that aren't spam, in the order of the posts
++    ```
++
++    *Thomas Klemm*
++
+ *   Fix `distinct` subqueries ordered by a column they do not select on
+     PostgreSQL.
+ 
+diff --git a/activerecord/lib/active_record/disable_joins_association_relation.rb b/activerecord/lib/active_record/disable_joins_association_relation.rb
+index 25e8bea98d..1f1ef4b002 100644
+--- a/activerecord/lib/active_record/disable_joins_association_relation.rb
++++ b/activerecord/lib/active_record/disable_joins_association_relation.rb
+@@ -12,11 +12,6 @@ def initialize(klass, key, lookup_ids, ordered:)
+       super(klass)
+     end
+ 
+-    def limit(value)
+-      return super unless ordered_by_ids?
+-      has_limit_or_offset? ? super.to_a : records.take(value)
+-    end
+-
+     def first(limit = nil)
+       return super unless ordered_by_ids?
+ 
+@@ -61,8 +56,9 @@ def calculate(operation, column_name)
+       multiplies = repeats_records? && %w[sum average].include?(operation)
+ 
+       # An aggregate folds the rows, so the limit is not meant to pick records first,
+-      # and counting with eager loaded tables counts each record once.
+-      if counts_rows ? has_include?(column_name) : !multiplies
++      # and counting with eager loaded tables counts each record once. The limit of
++      # distinct rows counts those, whichever they are.
++      if counts_rows ? (distinct_value && column_name == :all) || has_include?(column_name) : !multiplies
+         return clone.without_lookup!.calculate(operation, column_name)
+       end
+ 
+diff --git a/activerecord/lib/active_record/relation.rb b/activerecord/lib/active_record/relation.rb
+index 6711586013..48b6631da0 100644
+--- a/activerecord/lib/active_record/relation.rb
++++ b/activerecord/lib/active_record/relation.rb
+@@ -1808,8 +1808,7 @@ def tables_in_string(string)
+       end
+ 
+       def limited_count
+-        # `limit` returns an array if the records are sorted in memory.
+-        result = limit_value ? count(:all) : limit(2).size
++        result = limit_value ? count(:all) : limit(2).count(:all)
+         # A grouped count returns a hash with one entry per group, and each
+         # group is one record of the relation.
+         result.is_a?(Hash) ? result.size : result
+diff --git a/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb b/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
+index a3338aab3d..273a61a84c 100644
+--- a/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
++++ b/activerecord/test/cases/associations/has_many_through_disable_joins_associations_test.rb
+@@ -451,7 +451,28 @@ def test_first_and_scope_in_double_join_applies_order_in_memory
+ 
+   def test_limit_and_scope_applied_in_double_join
+     assert_equal [@member2], assert_queries_count(1) { @author.members.unnamed.limit(1).to_a }
+-    assert_equal [@member2], assert_queries_count(3) { @author.no_joins_members.unnamed.limit(1) }
++    assert_equal [@member2], assert_queries_count(3) { @author.no_joins_members.unnamed.limit(1).to_a }
++  end
++
++  def test_limit_returns_a_relation_in_double_join
++    @member.update!(name: "first")
++    members = @author.no_joins_members
++
++    assert_equal [@member2], members.limit(1).where(name: nil).to_a
++    assert_equal [@member], members.limit(1).where(name: "first").to_a
++    assert_equal [@member2.id], members.limit(1).ids
++    assert_equal @member2.id, members.limit(1).pick(:id)
++  end
++
++  def test_finders_in_double_join
++    [@author.no_joins_members, @author.no_joins_members.unnamed].each do |members|
++      assert_equal @member2, members.take
++      assert_equal [@member2, @member], members.take(2)
++      assert_equal @member, members.last
++      assert_equal [@member2, @member], members.last(2)
++      assert_equal @member, members.find(@member.id)
++      assert_equal @member, members.find_by(id: @member.id)
++    end
+   end
+ 
+   def test_many_and_one_in_double_join
+@@ -461,6 +482,13 @@ def test_many_and_one_in_double_join
+     assert_predicate @author.reload.no_joins_members, :one?
+   end
+ 
++  def test_many_with_distinct_values_in_double_join
++    @post.comments.create!(body: "text", origin: Member.create!(name: "last"))
++
++    assert_equal [nil, nil, "last"], @author.no_joins_members.map(&:name)
++    assert_predicate @author.no_joins_members.select(:name).distinct, :many?
++  end
++
+   def test_limit_and_scope_in_double_join_applies_limit_in_memory
+     disable_joins_sql = capture_sql { @author.no_joins_members.unnamed.first }
+     assert_no_match(/LIMIT 1/, disable_joins_sql.last)
+-- 
+2.39.5
+

@@ -50,6 +50,47 @@ Such an association sorts its records in memory, so `limit` returns an array, bu
 
 ## For Thomas
 
+Rework asked for by kamipo on 2027-01-01; the push, the new title and text and the reply wait for Thomas.
+
+kamipo asked on the PR to return a relation from `limit` instead of overriding the finders, now that his rails/rails 61346 is merged, and to revert the `limited_count` change of DJO1. Built as two commits on main be57af43f1, head `cedc6d04f830d684d65ae89b74b6d5d83aec01d2`, on the fork as `disable-joins-limit-relation` ([patch](../../limits_audit/djo2-limit-relation-v2.patch)). Not pushed to the PR.
+
+* First commit: a private `pick` from his change hides `Relation#pick`. On main `author.comments.where(...).pick(:id)` overflows the stack, and later queries on the model in that process fail too.
+* Second commit: removes `limit`, reverts `limited_count`, and counts distinct rows without picking records first.
+* Astra (TU-035OddWAF2w0bY635v4q5e) and Opus (TU-035OdhdE30BibmKToDYgK2) approve code, text and reply on f7b629ef88. The head is that change on a newer main; only the CHANGELOG context differs (range-diff). `rake test:sqlite3` on f7b629ef88: 11,798 runs, 0 failures, the 4 known SqliteStructure errors. The has_many disable_joins file passes on the head on SQLite and PostgreSQL 15. MySQL not run.
+* Accepted: merging `limit(2)` into another relation now picks other records, and `delete_all` on that deletes them (the reply says so); `select(:body).distinct.limit(2).count` and a limited, eager loaded count of a column with NULL can differ from the joined association ([probe](../../limits_audit/djo2_distinct_counts.rb)).
+* Found on the way, recorded only: an eager loaded, limited write with repeated records changes fewer rows than it lists, and a grouped count with a limit returns other groups. Main has both when the limit is set with `limit!`.
+
+New title: Return a relation from `limit` on ordered `disable_joins` associations
+
+New text:
+
+> On a `disable_joins` association through an ordered association, `find`, `find_by`, `take` and `last` raise, and so does chaining on `limit`:
+>
+> ```ruby
+> class Author < ApplicationRecord
+>   has_many :posts, -> { order(:position) }
+>   has_many :comments, through: :posts, disable_joins: true
+> end
+>
+> author.comments.last                        # => TypeError
+> author.comments.limit(2).where(spam: false) # => NoMethodError
+> ```
+>
+> `limit` returned an array there, because the records are sorted in Ruby. Since #61346 the relation applies a limit after sorting, so this removes its own `limit`. It also reverts the change to `limited_count` from #61290, which worked around the array, and keeps its test. `many?` and `one?` now count distinct rows without picking records first, as `select(:body).distinct.many?` would otherwise only compare the first two records.
+>
+> The first commit fixes `pick`, which overflowed the stack on these associations when called on a relation, as in `author.comments.where(spam: false).pick(:id)`. The relation had a private method of the same name.
+
+Reply:
+
+> Done: I rebased, removed `DisableJoinsAssociationRelation#limit`, and reverted the change to `limited_count`, keeping its test.
+>
+> Two things came up:
+>
+> - `author.comments.where(...).pick(:id)` overflows the stack on main, because the private `pick` added in #61346 hides the public one. Without the array, `limit(2).pick(:id)` would do the same, so the first commit renames it.
+> - `limit(2)` loses the sorting when it is merged into another relation. `Comment.merge(author.comments.limit(2))` returned the right two comments before, and now picks two in the database's order. `delete_all` on it raised before, and now deletes those two. `offset(1)` and a `limit` in the association's scope already do that on main, so I left it alone here.
+
+As opened:
+
 What breaks: an app keeps two tables in different databases and links them with `disable_joins`. If the link in between has a fixed order, looking up one record by id or asking for the last one stops with an error, on Rails 8.1 too.
 
 What changes: these four calls answer like the same association with joins.
