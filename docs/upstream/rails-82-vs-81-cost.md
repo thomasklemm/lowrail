@@ -5,6 +5,10 @@ have one cause:** main raises and rescues an exception for every component whose
 component of phlex-rails 2.x. [RIN1](../../bench/upstream/pr-queue/items/RIN1.md), open since 2027-01-01 as #61364, was written for
 correctness and also removes this cost. Under YJIT the home page goes from +21.0% against 8.1 to −13.2%.
 
+**Under YJIT 68 of 75 operations fell by more than 1% and six rose, all six rubygems.org pages with that cause.** The seventh rise in the
+interpreter, rubygems.org's `UploadNamesFileJob`, [comes mostly from structured events](#uploadnamesfilejob-two-thirds-of-the-rise-builds-events-nobody-reads) that
+nobody reads there. Under YJIT that job is 2% cheaper than on 8.1.
+
 Two smaller increases have a small, exact fix, prototyped here: reading the connection lease (#60924, on every query) and
 `author.post_ids` (#61262). Most other increases per call are the price of fixes for wrong results or unsafe state.
 
@@ -17,17 +21,19 @@ says so. [Commands](../../bench/upstream/rails82_cost/README.md).
 | App | Database | `load_defaults` | Operations | Instructions, YJIT | Instructions, interpreter | Objects |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | blog | SQLite | 8.1 | 10 | −23.5% | −15.4% | −541 |
-| casa | PostgreSQL | 8.1 | 10 | −21.7% (4) | −14.2% | −5,921 |
-| hackatime | PostgreSQL | 8.0 | 11 | not measured | −7.2% | −1,314 (12) |
+| casa | PostgreSQL | 8.1 | 10 | −23.6% (9) | −14.2% | −5,921 |
+| hackatime | PostgreSQL | 8.0 | 11 | −15.8% (12) | −7.2% | −1,314 (12) |
 | pingcrm | PostgreSQL | 8.1 | 8 | −13.1% | −7.5% | −504 |
 | react-starter-kit | SQLite | 8.1 | 8 | −15.5% | −13.4% | −414 |
 | redprints-cfp | SQLite | 8.1 | 8 | −15.8% | −12.0% | −440 |
-| **rubygems.org** | PostgreSQL | 8.1 | 12 | **+21.0% to −16.7%** (4) | **+2.5%** | −640 |
+| **rubygems.org** | PostgreSQL | 8.1 | 12 | **+21.0% to −17.3%** | **+2.5%** | −640 |
 | writebook | SQLite | 7.2 | 8 | −15.0% | −10.9% | −1,296 |
-| All | | | 75 | −15.5% (50) | −10.2% | −669 (76) |
+| All | | | 75 | −15.5% (75) | −10.2% | −669 (76) |
 
 Medians of the change per operation, two runs a side, interleaved; `load_defaults` is the same on both sides. In brackets: how many operations, where not all.
-All 50 operations measured under YJIT were flat, meaning no window compiled anything; 48 fell and the two rubygems.org pages rose. In the interpreter 66 operations fell by more than 1% and 7 rose. By objects one of 76 rose:
+The 75 operations under YJIT include hackatime's job and leave out casa's `GET case contacts`. All were flat, meaning no measured window compiled anything; 68 fell by
+more than 1%, six rubygems.org pages rose and casa's sign-in, which is nearly all password hashing, stayed (−0.2%). hackatime fell on all 12 operations, from −10.3%
+(settings) to −32.9% (its job). In the interpreter 66 operations fell by more than 1% and 7 rose. By objects one of 76 rose:
 rubygems.org's home page, +150.
 
 **Both versions do the same work.** Statuses and cache events match on all 76 operations. Bodies that are stable by themselves differ only in `button_to`'s markup (#50312), the order of a
@@ -49,18 +55,19 @@ Writes lost some of their lead since census 12: blog's article update went from 
 | rubygems.org page | Exceptions | Main vs 8.1, interpreter | Main vs 8.1, YJIT | RIN1 vs main, interpreter | RIN1 vs main, YJIT | Objects, 8.1 / main / RIN1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | home | 6 | +12.6% | +21.0% | −19.4% | −28.3% | 6,172 / 6,321 / 4,709 |
-| organization | 7 | +6.6% | | −13.2% |  | 11,725 / 11,064 / 8,949 |
-| gems index | 7 | +5.0% | | −17.3% |  | 9,274 / 8,767 / 6,730 |
+| organization | 7 | +6.6% | +11.5% | −13.2% | −21.1% | 11,725 / 11,064 / 8,949 |
+| gems index | 7 | +5.0% | +11.2% | −17.3% | −26.7% | 9,274 / 8,767 / 6,730 |
 | gem show | 10 | +4.9% | +9.3% | −13.2% | −21.7% | 15,921 / 14,857 / 11,816 |
-| profile gem search | 4 | +2.7% | | −9.1% |  | 10,560 / 9,459 / 8,215 |
-| profile | 4 | +2.3% | | −8.9% |  | 10,914 / 9,715 / 8,467 |
-| gem versions | 4 | −2.2% | | −8.6% |  | 11,322 / 9,453 / 8,168 |
+| profile gem search | 4 | +2.7% | +3.8% | −9.1% | −14.9% | 10,560 / 9,459 / 8,215 |
+| profile | 4 | +2.3% | +3.3% | −8.9% | −14.4% | 10,914 / 9,715 / 8,467 |
+| gem versions | 4 | −2.2% | −2.1% | −8.6% | −14.8% | 11,322 / 9,453 / 8,168 |
 
-A/A is at most 0.2% in the interpreter and 0.6% under YJIT; empty cells were not measured. With RIN1 every one of the seven pages costs less than on 8.1: −6.6% to −13.2% in the
-interpreter, −13.2% (home) and −14.4% (gem show) under YJIT.
+A/A is at most 0.2% in the interpreter. Under YJIT it is at most 0.7%, except for the profile (1.6%) and the organization page (1.4%). With RIN1 every one of the seven
+pages costs less than on 8.1: −6.6% to −13.2% in the interpreter, −11.4% (profile) to −18.5% (gems index) under YJIT.
 
 #50623 passes `locals:` to every `render_in` and falls back for methods that take only the view context. It looked at the arity first.
-**#59403 calls first and rescues the `ArgumentError` instead**, to save that check for components that accept keywords. For the others every render now
+**#59403 calls first and rescues the `ArgumentError` instead**, to save that check for components that accept keywords. Against its parent it costs the gems index
++33.7% and the organization page +26.0% under YJIT (A/A 0.2%), more than main's whole rise over 8.1. For the others every render now
 raises, and Ruby builds about one backtrace string per stack frame: 1,205 to 2,934 strings per page, and about a million instructions per render at
 rubygems.org's stack depth.
 
@@ -81,6 +88,37 @@ Until [RLL1](../../bench/upstream/pr-queue/items/RLL1.md) merges, a component th
 
 **RIN1 stays as it is.** The variant that branches instead of building an options hash is kept as [a patch](../../bench/upstream/rails82_cost/rin1-without-hash.patch). It behaves like
 RIN1 in all 336 cases of [the probe](../../bench/upstream/rails82_cost/render_in.rb), Action View's and Action Pack's tests pass, and it saves 0.1 µs. The coordinator decided that isn't worth new reviews.
+
+## `UploadNamesFileJob`: two thirds of the rise builds events nobody reads
+
+The job costs 3.7% more in the interpreter with the usual setup. Measured alone it swung by 6% between two runs of the same version, in native code that writes the file
+and reads query results. Run after the app's other job and with glibc's fastbins off (`GLIBC_TUNABLES=glibc.malloc.mxfast=0`) it is steady: **+101,000 instructions, +4.7%, with an A/A of 0.06%**, and −43
+objects. Alone it gives +5.6%, with an A/A of 1.2%. The prices below use the steady setup. Under YJIT the job is 2.1% cheaper than on 8.1 (−1.9% with the usual setup).
+
+| Merge | Instructions | Against its parent | Verdict |
+| --- | ---: | ---: | --- |
+| #55900, log subscribers read structured events | +450,000 | +21.1% | Deliberate |
+| #56761, drops events without a reader before building them | −382,000 | −14.7% | Takes most of #55900 back |
+| #58764, Active Job in Ractors | +25,600 | +1.1% | Deliberate; job classes now pass `logger` on to a module |
+| #58479, types can change a comparison | +14,100 | +0.6% | Deliberate: a feature |
+| `9d4f4fa60c`, class attributes in Ractors | +12,100 | +0.5% | Deliberate; its message names the slowdown |
+| #58049, query results go through `QueryIntent` | +5,900 | +0.3% | Deliberate: groundwork for asynchronous queries |
+| #59373, builds the async query session when needed | −34,400 | −1.5% | Improvement |
+| #59094, callbacks without a thunk | −15,600 | −0.7% | Improvement |
+
+Two runs a side, A/A at most 0.35%. The remaining +25,000 are steps below 0.4% each, which the walk did not resolve. #59056 and #57725, which also touch these events, cost 0.2% each, within or near their A/A.
+
+rubygems.org's other job, `UploadInfoFileJob`, rises by 1.5% in the steady setup (+0.4% in the usual one, where it is noisy). #55900 and #56761 leave +74,000 instructions
+there, more than its whole rise of 51,000. Under YJIT it is 3.7% cheaper than on 8.1.
+
+**The avoidable part is what #55900 and #56761 leave, +68,000.** On 8.1 nothing in this app subscribes to structured events, so the handlers are skipped. On main every Rails log
+subscriber is a reader, and one reader for any framework switches the handlers of all frameworks on. rubygems.org logs through rails_semantic_logger, which removes Active Job's reader; only Action
+Dispatch's is left. Each job still runs three Active Job handlers (enqueue, start, finish) that build a payload which `notify` then drops. They take about 63,500 instructions. The log
+level makes no difference here. In an app with Rails' own log subscribers the same happens when the level is above `info`.
+
+**The fix is already open: #58957 (not ours) skips a handler when nobody reads its event.** Applied to this main it saves 21,600 instructions (−1.0%) in the
+interpreter and 1.3% under YJIT, and 20 objects. It recovers a third, because it asks every reader twice per event, which takes `silenced?` from about 5,000 to 33,000 instructions. Asking once
+per event would save more, but a reader or log level can change between an event's start and its end. We propose nothing of our own.
 
 ## Two small fixes, prototyped and not proposed
 
@@ -165,16 +203,16 @@ Against census 16's main (`71e53a6a1e`, 128 first-parent commits earlier) the me
 
 ## What is missing
 
-* **hackatime under YJIT.** One process reached 3.5 GB after 20 minutes without finishing four operations, on a machine with 8 GB. Its job is measured in objects only.
-* **casa and rubygems.org under YJIT** have four operations each, HTML, JSON and writes, picked to finish in time and, on
-  rubygems.org, to include two component pages. casa's `GET case contacts` can't be measured under YJIT: natively it compiled new code in every window.
+* **casa's `GET case contacts` under YJIT can't be measured.** The filterrific gem calls `attr_accessor` for every filter on each request. That redefines methods, so YJIT throws
+  away and compiles about 15 blocks per request, on both versions and in every window. Its windows show −16%, which is not counted.
 * **Time for the `post_ids` prototype.** On the measuring machine the same version differed by up to 32% between its own two runs. The time of a whole request was not measured with a control either.
-* rubygems.org's `UploadNamesFileJob` rose by 3.7% in the interpreter (80,000 instructions, many methods, −43 objects). It was not bisected. #55900 (structured events) alone adds
-  12% to the `job execute` call in the interpreter and is the likely cause; under YJIT that call is 4.9% below 8.1.
+* About 25,000 of the 101,000 extra instructions of `UploadNamesFileJob` are not assigned to a merge; the steps are too small.
+* #58957 was measured on rubygems.org's two jobs only, and its tests were not run on this main.
 * RIN1 and both prototypes ran Rails' tests on SQLite and Ruby 4.1.0 only. Neither prototype is a queue item.
 * Merge prices marked interpreter come from one or two runs a side and say nothing about YJIT. Improvements were not bisected.
 * Campfire, Fizzy and Flow don't run on 8.1; codetriage and Chatwoot don't boot on this main.
 * Two incidents cost runs, and none of their output is used: the orb ran out of memory several times, and a walk started inside a Rails checkout mixed two versions. The runner now refuses that.
 
 Raw runs: [`runs-2027-01-01.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/903d72ee80a342b842cc04b3d10ddcc2c674630e/bench/upstream/rails82_cost/runs-2027-01-01.tar.xz) (27 MB).
-Response bodies are left out, because they hold the test databases' tokens.
+hackatime, casa and rubygems.org under YJIT and `UploadNamesFileJob`: [`gaps-2027-01-01.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/df96143121d8f5b99faad2f07ef3b1a10518397c/bench/upstream/rails82_cost/gaps-2027-01-01.tar.xz) (10 MB),
+measured on 16 vCPUs of the same type. Response bodies are left out, because they hold the test databases' tokens.
