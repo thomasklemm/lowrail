@@ -1,0 +1,105 @@
+Rails 789de24219c651d2d425fbf6b7985708c5047858, ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM [x86_64-linux]
+
+== pending_probe.rb, with pending_mapping.patch
+== string
+table missing: 8 right, 44 raise, 3 silently different
+  SILENT Hash === h: plain true | pending false
+  SILENT in Hash: plain true | pending false
+  SILENT case when Hash then keys: plain ["member", "admin"] | pending ["ActiveRecord::Enum::PendingMapping"]
+table created later: 48 right, 3 raise, 4 silently different
+  SILENT Hash === h: plain true | pending false
+  SILENT in Hash: plain true | pending false
+  SILENT case when Hash then keys: plain ["member", "admin"] | pending ["ActiveRecord::Enum::PendingMapping"]
+  SILENT { a: h }.deep_symbolize_keys: plain {member: "member", admin: "admin"} | pending {"member" => "member", "admin" => "admin"}
+  raises YAML.dump(h): raises ArgumentError: undefined class/module Model
+  raises enum :role, h: raises ArgumentError: Enum values {"member" => "member", "admin" => "admin"} must be either 
+  raises where(h): raises ArgumentError: Unsupported argument type: {"member" => "member", "admin" => "admin"} 
+== integer
+table missing: 8 right, 44 raise, 3 silently different
+  SILENT Hash === h: plain true | pending false
+  SILENT in Hash: plain true | pending false
+  SILENT case when Hash then keys: plain ["member", "admin"] | pending ["ActiveRecord::Enum::PendingMapping"]
+table created later: 48 right, 3 raise, 4 silently different
+  SILENT Hash === h: plain true | pending false
+  SILENT in Hash: plain true | pending false
+  SILENT case when Hash then keys: plain ["member", "admin"] | pending ["ActiveRecord::Enum::PendingMapping"]
+  SILENT { a: h }.deep_symbolize_keys: plain {member: 0, admin: 1} | pending {"member" => 0, "admin" => 1}
+  raises YAML.dump(h): raises ArgumentError: undefined class/module Model
+  raises enum :role, h: raises ArgumentError: Enum values {"member" => 0, "admin" => 1} must be either a non-empty h
+  raises where(h): raises ArgumentError: Unsupported argument type: {"member" => 0, "admin" => 1} (ActiveRecord
+
+== pending_boot.rb, with pending_mapping.patch
+== a mapping kept in a constant by an app that booted without the table, read once the table exists
+declare: true
+helper with case when Hash: ["{\"member\" => \"member\", \"admin\" => \"admin\"}"]
+deep_symbolize_keys: {roles: {"member" => "member", "admin" => "admin"}}
+== errors in the class body: name of what is raised, or booted
+wrong password: :booted; then a value read: ActiveRecord::DatabaseConnectionError: There is an issue connecting to your database with your username/password, username: nobod; then a query: ActiveRecord::DatabaseConnectionError: There is an issue connecting to your database with your username/password, username: nobod
+no such database: :booted; then a value read: ActiveRecord::NoDatabaseError: Database not found: nope_x. Available database configurations can be found in config/datab; then a query: ActiveRecord::NoDatabaseError: Database not found: nope_x. Available database configurations can be found in config/datab
+server down: :booted; then a value read: ActiveRecord::DatabaseConnectionError: There is an issue connecting with your hostname: 127.0.0.1.; then a query: ActiveRecord::DatabaseConnectionError: There is an issue connecting with your hostname: 127.0.0.1.
+unknown adapter: ActiveRecord::AdapterNotFound: Database configuration specifies nonexistent 'nope' adapter. Available adapters are: mysql; then a value read: -; then a query: -
+bad session variable: ActiveRecord::StatementInvalid: PG::UndefinedObject: ERROR:  unrecognized configuration parameter "nope_x"; then a value read: -; then a query: -
+statement timeout during the lookup: ActiveRecord::QueryCanceled: PG::QueryCanceled: ERROR:  canceling statement due to statement timeout
+== PostgreSQL, class body inside a transaction that creates the table afterwards
+[{"member" => "member", "admin" => "admin"}, "admin"]
+== a server that accepts and never answers, connect_timeout 2, three models
+:booted after 12 s
+== abstract parent, subclass with another column type, Ractor
+declare: true
+valid: [true, true, false]; roles: [{"member" => "member", "admin" => "admin"}, {"member" => 0, "admin" => 1}]; kept value: ActiveRecord::TableNotSpecified: #<Class:0x> has no table configured. Set one with #<Class:0x
+kept mapping in another Ractor: [true, "Ractor::Dispatch::Error: Executor encountered a problem"]
+
+== pending_boot.rb, main, 8.2 defaults
+== a mapping kept in a constant by an app that booted without the table, read once the table exists
+declare: ActiveRecord::StatementInvalid: Could not find table 'pb_users'
+== errors in the class body: name of what is raised, or booted
+wrong password: ActiveRecord::DatabaseConnectionError: There is an issue connecting to your database with your username/password, username: nobod; then a value read: -; then a query: -
+no such database: ActiveRecord::NoDatabaseError: Database not found: nope_x. Available database configurations can be found in config/datab; then a value read: -; then a query: -
+server down: ActiveRecord::DatabaseConnectionError: There is an issue connecting with your hostname: 127.0.0.1.; then a value read: -; then a query: -
+unknown adapter: ActiveRecord::AdapterNotFound: Database configuration specifies nonexistent 'nope' adapter. Available adapters are: mysql; then a value read: -; then a query: -
+bad session variable: ActiveRecord::StatementInvalid: PG::UndefinedObject: ERROR:  unrecognized configuration parameter "nope_x"; then a value read: -; then a query: -
+statement timeout during the lookup: ActiveRecord::QueryCanceled: PG::QueryCanceled: ERROR:  canceling statement due to statement timeout
+== PostgreSQL, class body inside a transaction that creates the table afterwards
+ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation "pb_users" does not exist
+== a server that accepts and never answers, connect_timeout 2, three models
+ActiveRecord::DatabaseConnectionError: There is an issue connecting with your hostname: 127.0.0.1. after 12 s
+== abstract parent, subclass with another column type, Ractor
+declare: ActiveRecord::TableNotSpecified: #<Class:0x> has no table configured. Set one with #<Class:0x
+valid: [true, true, true]; roles: [{"member" => "member", "admin" => "admin"}, {"member" => 0, "admin" => 1}]; kept value: NameError: uninitialized constant Model::MAP
+
+== pending_boot.rb, main, 8.1 defaults
+== a mapping kept in a constant by an app that booted without the table, read once the table exists
+declare: true
+helper with case when Hash: ["member", "admin"]
+deep_symbolize_keys: {roles: {member: 0, admin: 1}}
+== errors in the class body: name of what is raised, or booted
+wrong password: :booted; then a value read: 1; then a query: ActiveRecord::DatabaseConnectionError: There is an issue connecting to your database with your username/password, username: nobod
+no such database: :booted; then a value read: 1; then a query: ActiveRecord::NoDatabaseError: Database not found: nope_x. Available database configurations can be found in config/datab
+server down: :booted; then a value read: 1; then a query: ActiveRecord::DatabaseConnectionError: There is an issue connecting with your hostname: 127.0.0.1.
+unknown adapter: ActiveRecord::AdapterNotFound: Database configuration specifies nonexistent 'nope' adapter. Available adapters are: mysql; then a value read: -; then a query: -
+bad session variable: :booted; then a value read: 1; then a query: ActiveRecord::StatementInvalid: PG::UndefinedObject: ERROR:  unrecognized configuration parameter "nope_x"
+statement timeout during the lookup: :booted
+== PostgreSQL, class body inside a transaction that creates the table afterwards
+[{"member" => 0, "admin" => 1}, nil]
+== a server that accepts and never answers, connect_timeout 2, three models
+:booted after 0 s
+== abstract parent, subclass with another column type, Ractor
+declare: true
+valid: [true, true, false]; roles: [{"member" => 0, "admin" => 1}, {"member" => 0, "admin" => 1}]; kept value: 1
+kept mapping in another Ractor: [true, 1]
+
+== poison_probe.rb
+{}.merge(h): raises schema not loaded
+{ a: 1 }.merge(h): raises schema not loaded
+{}.replace(h): SILENT: a Hash with 2 entries
+{ **h }: raises schema not loaded
+Hash[h]: raises schema not loaded
+plain == h: SILENT: false
+plain.eql?(h): SILENT: false
+plain >= h: raises schema not loaded
+
+== app_boot.rb, with pending_mapping.patch
+keys 8.2 ok: booted
+keys 8.2 down: booted
+keys 8.2 down check: booted
+keys 8.2 down nocheck: booted
