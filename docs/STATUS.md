@@ -27,6 +27,10 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
   DEP1, TGZ1, FP4, FP6.
 * **ZSC1, ZJIT and per-request singleton classes.** A thread ports the prototype to current Ruby master, tests the risk of a
   guard that keeps failing, and drafts a comment on Shopify/ruby issue 1120 for Thomas ([record](upstream/zjit-singleton-class.md)).
+* **YJIT round.** Ranks Rails code by what it costs whole requests under YJIT on Ruby 4.1.0, then prototypes the best
+  few in Rails. No changes to YJIT itself.
+* **Combined effect, round 5.** What all our merged Rails performance PRs save together today, with time under YJIT.
+* **Sixth merge hunt.** The Rails merges after the fifth pass, for regressions against 8.1.
 * **Rails 8.2 cost, the gaps.** Hackatime under YJIT and the cause of `UploadNamesFileJob`'s rise ([report](upstream/rails-82-vs-81-cost.md)).
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
