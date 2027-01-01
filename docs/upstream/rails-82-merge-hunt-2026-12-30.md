@@ -247,9 +247,9 @@ raises "no such column: kids_books.n". 61338 fixed the reader, which raised on 8
 
 **A limit on a `disable_joins` association (61346).** If a record is repeated, `clubs.limit(3).pluck("clubs.id")` gives two values instead of three, and
 `Club.from(clubs.limit(3), :clubs).count` gives 2. `pluck(:id)` is right. The limit picks rows `[1, 2, 2]`, and the query then asks for the ids 1 and 2.
-DJO2 doesn't change it. The other faults of that merge were known before this pass.
+DJO2 doesn't change it. It waits for DJO2's merge with the other limit faults: kamipo asked for DJO2's present shape. The other faults of that merge were known before this pass.
 
-The open PRs 61306 and 61332 don't change the first three. Each came from a bisect over first-parent merges.
+The open PRs 61306 and 61332 don't change the first three. The reproduced and reviewed comment for them is in [the draft](../upstream-drafts/rails-through-preload-sql-string.md), not posted. Each came from a bisect over first-parent merges.
 
 Intended or not worth reporting:
 
