@@ -5,10 +5,11 @@ GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inli
 the state of every issue.
 
 The counts and the state of every open Rails PR were read again at 19:06 UTC. The merges of RCM1, BP1 and DJO1
-and the openings of DJO2, ATS1, DPR1 and AHH1 were added on 2026-12-31 at 14:55 UTC.
+and the openings of DJO2, ATS1, DPR1 and AHH1 were added on 2026-12-31 at 14:55 UTC,
+the merge of DJO2 and the opening of FTK1 on 2027-01-01.
 
-Since October 19: **324 PRs, 191 merged, 65 closed unmerged, 68 open** ([ledger](contributions.md#counts-2026-12-31)).
-rails/rails has 122 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 123, because it includes one
+Since October 19: **325 PRs, 192 merged, 65 closed unmerged, 68 open** ([ledger](contributions.md#counts-2027-01-01)).
+rails/rails has 123 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 124, because it includes one
 from 2012.
 
 ## Waiting on us · Thomas writes these himself
@@ -120,7 +121,7 @@ from 2012.
 | [rails/rails#61253](https://github.com/rails/rails/pull/61253) | SLI1 | 2026-12-30 | running | Don't require `in_editor` in Action Text partials with strict locals |
 | [rails/rails#61269](https://github.com/rails/rails/pull/61269) | CSL1 | 2026-12-30 | running | Respect a controller's own `log_warning_on_csrf_failure` |
 | [rails/rails#61270](https://github.com/rails/rails/pull/61270) | CER1 | 2026-12-30 | running | Drop an item's output when its partial returns early |
-| [rails/rails#61301](https://github.com/rails/rails/pull/61301) | DJO2 | 2026-12-31 | running | Return a relation from `limit` on ordered `disable_joins` associations |
+| [rails/rails#61353](https://github.com/rails/rails/pull/61353) | FTK1 | 2027-01-01 | running | Don't skip a fork callback when an earlier one is unregistered |
 | [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaiting approval | Accept the job in KarafkaAdapter#stopping? |
 | [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
 | [byroot/activerecord-typedstore#116](https://github.com/byroot/activerecord-typedstore/pull/116) | ATS1 | 2026-12-31 | awaits approval | Define the store's attribute methods again on Rails 8.2 |

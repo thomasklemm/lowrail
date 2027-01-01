@@ -21,15 +21,15 @@ Where a PR reports no performance measurement, none is inferred here.
 The current counts cover every in-scope item, including superseded PRs. The dated records preserve older checks,
 measurements and decisions. Older Campfire work, Roundhouse and a review of another author's Mail PR are separate.
 
-[Counts](#counts-2026-12-31) · [Issues](#issues-2026-12-01) · [Merged](#merged) · [Closed](#closed) · [Open](#open) · [Campfire maintenance](#campfire-maintenance) ·
+[Counts](#counts-2027-01-01) · [Issues](#issues-2026-12-01) · [Merged](#merged) · [Closed](#closed) · [Open](#open) · [Campfire maintenance](#campfire-maintenance) ·
 [Reviews](#reviews) · [Roundhouse](#roundhouse) ·
 [Investigated, not submitted](#investigated-not-submitted)
 
-## Counts (2026-12-31)
+## Counts (2027-01-01)
 
-**324 PRs in 53 repositories: 191 merged, 65 closed unmerged, 68 open (no drafts).** rails/rails: 122 merged, 31 closed,
-15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC and updated with the merges and openings until 2026-12-31 14:55 UTC, issues read on 2026-12-30 at 10:51 UTC, with the search and exclusions of
-[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 123, because it includes #7260
+**325 PRs in 53 repositories: 192 merged, 65 closed unmerged, 68 open (no drafts).** rails/rails: 123 merged, 31 closed,
+15 open. **23 issues: 6 open, 17 closed.** PRs read from GitHub on 2026-12-30 at 19:06 UTC and updated with the merges and openings until 2027-01-01 13:25 UTC, issues read on 2026-12-30 at 10:51 UTC, with the search and exclusions of
+[Counts (2026-12-01)](#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 124, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
 
@@ -426,6 +426,7 @@ means GitHub's `merged_at`; ankane/blind_index#62 counts as closed although its 
 All entries in this section are **merged; rechecked on 2026-11-02**.
 The merge links use GitHub's `mergeCommit`, not the contributor's pre-merge commit.
 
+- [rails/rails#61301](https://github.com/rails/rails/pull/61301) (DJO2), return a relation from `limit` on ordered `disable_joins` associations, and fix `pick` on them. **Merged by kamipo 2027-01-01 13:12 UTC** as [`e0ab9a5c59`](https://github.com/rails/rails/commit/e0ab9a5c5961f05cf576670078cf138cebaa9cbb), head `b7a1284d7c` unchanged ([item](../../bench/upstream/pr-queue/items/DJO2.md)).
 - [rails/rails#61290](https://github.com/rails/rails/pull/61290) (DJO1), fix `one?` and `many?` on ordered `disable_joins` associations. **Merged by kamipo 2026-12-31 12:11 UTC** as [`959c50baa9`](https://github.com/rails/rails/commit/959c50baa9bdcc5667f0147faf2e4051d13f443b); kamipo rewrote the commit (applied his own suggestion) before merging.
 - [ruby/ruby#21292](https://github.com/ruby/ruby/pull/21292) (BP1), backport to `ruby_4_1` of Eray Bozoglu's ZJIT fix: with ZJIT, 4.1.0 ignores a singleton attribute writer defined after the receiver's class is known ([item](../../bench/upstream/pr-queue/items/BP1.md)). **Merged by k0kubun 2026-12-31 04:51 UTC** as [`5b0eb10655`](https://github.com/ruby/ruby/commit/5b0eb106553e1905790f290e6ea5b6784c9221ac).
 - [rails/rails#61271](https://github.com/rails/rails/pull/61271) (RCM1), keep attribute methods after `reset_column_information`. **Merged by kamipo 2026-12-31 04:51 UTC** as [`dd11d0c0d1`](https://github.com/rails/rails/commit/dd11d0c0d1fd2a250839d3b4a3964d673e3a0bc6).
@@ -1488,7 +1489,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61253](https://github.com/rails/rails/pull/61253) (SLI1), don't require `in_editor` in Action Text partials with strict locals ([item](../../bench/upstream/pr-queue/items/SLI1.md)). **Ready**, opened 2026-12-30, head `c77ba67184`.
   - [#61269](https://github.com/rails/rails/pull/61269) (CSL1), respect a controller's own `log_warning_on_csrf_failure` ([item](../../bench/upstream/pr-queue/items/CSL1.md)). **Ready**, opened 2026-12-30, head `9abff1724f`.
   - [#61270](https://github.com/rails/rails/pull/61270) (CER1), drop an item's output when its partial returns early ([item](../../bench/upstream/pr-queue/items/CER1.md)). **Ready**, opened 2026-12-30, head `525f7f7c84`.
-  - [#61301](https://github.com/rails/rails/pull/61301) (DJO2), return a relation from `limit` on ordered `disable_joins` associations ([item](../../bench/upstream/pr-queue/items/DJO2.md)). **Ready**, opened 2026-12-31, reworked as kamipo asked and pushed 2027-01-01, head `b7a1284d7c`.
+  - [#61353](https://github.com/rails/rails/pull/61353) (FTK1), don't skip a fork callback when an earlier one is unregistered ([item](../../bench/upstream/pr-queue/items/FTK1.md)). **Ready**, opened 2027-01-01, head `c25e9c9c0d`.
 
 ### Importmap — rails/importmap-rails
 
@@ -1598,9 +1599,9 @@ None.
 
 ## Held
 
-- **Fourteen approved Rails fixes wait for a slot (2026-12-31).** GitHub allows 15 open Rails PRs per author. Thomas
+- **Thirteen more approved Rails fixes wait for a slot behind SNV1 (2027-01-01).** GitHub allows 15 open Rails PRs per author. Thomas
   left the order to the coordinator: DCA1, MNY1, IRT1, RIN1 (after RLL1 merges), FP3, FP5, DEM1, TEL1, FP1, SXE1,
-  DEP1, TGZ1, FP4, FP6, FTK1.
+  DEP1, TGZ1, FP4, FP6.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)

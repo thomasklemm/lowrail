@@ -20,8 +20,8 @@ rank: 14
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; no CHANGELOG for a fix this small"
 ci: {head: "c25e9c9c0dac6a267078961e41c89841f8653ccf", ran: ["fork_tracker_test.rb on Ruby 4.1.0 and 3.4.13: 9 runs, 0 failures; one new test fails with the parent's loop, the other with a plain copy, on both", "145 other Active Support test files on 4.1.0, one process each: 0 failures; event_reporter_assertions_test.rb does not load alone, on main either", "rubocop on the changed files"], skipped: ["the Redis and Memcached tests", "the other Ruby versions of the CI matrix"]}
-state: reviewed
-pr:
+state: ready
+pr: 61353
 note: "2026-12-30: found while looking into AJC1's red CI. The first head 8b7918e9d8 looped over a plain copy; Astra and Opus both showed that it called callbacks of finalized checkers, which then started listeners nothing stops. Approved by Thomas, waits for a Rails slot behind FP6."
 ownership: {date: 2026-12-30, checked: ["PRs and issues mentioning ForkTracker"], hits: []}
 passes:
