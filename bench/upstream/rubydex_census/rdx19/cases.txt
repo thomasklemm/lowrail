@@ -1,0 +1,141 @@
+== issue
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+module A::B::C
+  Top::X::Z
+end
+== issue-swapped
+-- b.rb
+module Top::X
+  Z = 1
+end
+-- a.rb
+module A::B::C
+  Top::X::Z
+end
+== compact2
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+module A::B
+  Top::X::Z
+end
+== plain1
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+module A
+  Top::X::Z
+end
+== plain2
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+module A
+  module B
+    Top::X::Z
+  end
+end
+== plain3
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+module A
+  module B
+    module C
+      Top::X::Z
+    end
+  end
+end
+== class3
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+class A
+  class B
+    class C
+      Top::X::Z
+    end
+  end
+end
+== compact4
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+module A::B::C::D
+  Top::X::Z
+end
+== absolute
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+module A::B::C
+  ::Top::X::Z
+end
+== superclass
+-- a.rb
+class Top::X
+end
+-- b.rb
+module A
+  module B
+    class C < Top::X
+    end
+    module D
+      class E < Top::X
+      end
+    end
+  end
+end
+== toplevel
+-- a.rb
+module Top::X
+  Z = 1
+end
+-- b.rb
+Top::X::Z
+== late-alias
+-- a.rb
+X = 1
+module A
+  X
+end
+module Holder
+  SELF = ::A
+end
+B = Holder::SELF
+class B::X; end
+== control-1110
+-- a.rb
+class Post; end
+class Comment; end
+Comment::Post
+== control-1091
+-- a.rb
+module P; X = 1; end
+class C; prepend P; X = 2; end
+C::X
+== control-1088
+-- a.rb
+class Foo::Base; end
+class Foo::Child < Foo; TOP; end
+TOP = 1
+-- b.rb
+class Foo; end

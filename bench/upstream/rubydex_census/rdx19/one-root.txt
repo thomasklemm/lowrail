@@ -1,0 +1,36 @@
+== missing
+-- a.rb
+module Top::Top; end
+module Top::X; end
+Y = Top
+module A
+  class Child
+    include Y
+    defined?(Top::X)
+  end
+end
+== present
+-- a.rb
+module Top::Top; X = 42; end
+module Top::X; end
+Y = Top
+module A
+  class Child
+    include Y
+    def self.x; Top::X; end
+  end
+end
+== edited
+-- a.rb
+module Top::Top; X = 42; end
+module Top::X; end
+Y = Top
+module A
+  class Child
+    include Y
+    def self.x; Top::X; end
+  end
+end
+!! resolve
+-- b.rb
+A::Top = ::Top::Top

@@ -1,0 +1,12 @@
+2.7.8 6.0 activerecord(6.0.6.1) | 94 examples, 0 failures |  
+2.7.8 6.1 activerecord(6.1.7.10) | 94 examples, 0 failures |  
+2.7.8 7.0 activerecord(7.0.10) | 94 examples, 0 failures |  
+3.2.2 6.0 activerecord(6.0.6.1) | 94 examples, 0 failures |  
+3.2.2 6.1 activerecord(6.1.7.10) | 94 examples, 0 failures |  
+3.2.2 7.0 activerecord(7.0.10) | 94 examples, 0 failures |  
+3.2.2 7.1 activerecord(7.1.6) | 94 examples, 0 failures |  
+3.2.2 7.2 activerecord(7.2.4) | 94 examples, 0 failures |  
+3.3.14 8.0 activerecord(8.0.5.2) | 94 examples, 1 failure | rspec ./spec/actable_spec.rb:50    1) ActiveRecord::Base subclass with #actable raises NoMethodError for undefined methods on specific
+4.1.0 8.1 activerecord(8.1.4.1) | 94 examples, 1 failure | rspec ./spec/actable_spec.rb:50    1) ActiveRecord::Base subclass with #actable raises NoMethodError for undefined methods on specific
+4.1.0 main activerecord(8.2.0.alpha) | 0 examples, 0 failures, 4 errors occurred outside of examples |  NoMethodError:
+3.3.14 main activerecord(8.2.0.alpha) | 0 examples, 0 failures, 4 errors occurred outside of examples |  NoMethodError:

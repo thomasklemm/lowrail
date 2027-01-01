@@ -1,0 +1,16 @@
+Callgrind instructions inside Resolver::resolve, release build (ir.sh, corpus.rs)
+app        commit      base         base again   head         change
+rails      789de24219  2176374254   -            2197488586   +1.0%
+mastodon   aa681189f3  291035075    291529996    305648063    +5.0%
+discourse  420cc43d01  1331791424   1333608353   1410137583   +5.9%
+gitlab     b5badfb143  3376196550   -            3555619331   +5.3%
+
+Constant references resolved on head and not on base (no reference resolved on base changed):
+gitlab 32, discourse 770, mastodon 9, rails 72
+
+Slowest input tried, median of 5 in seconds: 20,000 references that never resolve, next to an alias chain that
+needs one more pass per link
+links  base    head
+0      0.0123  0.0288
+20     0.0129  0.1920
+100    0.0151  0.8581

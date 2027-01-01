@@ -1,0 +1,87 @@
+== static-z
+-- z.rb
+module Holder
+  module Ref
+    Target = ::Object
+  end
+end
+A = Holder::Ref
+-- a.rb
+Root = A::Target
+class Root::Client; end
+module Client::Config
+  DEFAULT = 1
+end
+module Api
+  module V2
+    class Adapter < Client
+      Client::Config::DEFAULT
+    end
+  end
+end
+== static-0
+-- 0.rb
+module Holder
+  module Ref
+    Target = ::Object
+  end
+end
+A = Holder::Ref
+-- a.rb
+Root = A::Target
+class Root::Client; end
+module Client::Config
+  DEFAULT = 1
+end
+module Api
+  module V2
+    class Adapter < Client
+      Client::Config::DEFAULT
+    end
+  end
+end
+== unindexed-superclass
+-- a.rb
+module Client::Config
+  DEFAULT = 1
+end
+module Api
+  module V2
+    class Adapter < Client
+      Client::Config::DEFAULT
+    end
+  end
+end
+== unindexed-superclass-shallow
+-- a.rb
+module Client::Config
+  DEFAULT = 1
+end
+module Api
+  class Adapter < Client
+    Client::Config::DEFAULT
+  end
+end
+== unindexed-superclass-other-toplevel
+-- a.rb
+class Logger; end
+module Client::Config
+  DEFAULT = 1
+end
+module Api
+  module V2
+    class Adapter < Client
+      Logger
+    end
+  end
+end
+== unindexed-superclass-no-compact
+-- a.rb
+class Logger; end
+module Api
+  module V2
+    class Adapter < Client
+      Logger
+    end
+  end
+end
