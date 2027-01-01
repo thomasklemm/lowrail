@@ -51,8 +51,10 @@ end
 class BugTest < ActiveSupport::TestCase
   setup do
     author = Author.create!
-    post = Post.create!(author_id: author.id)
-    3.times { post.comments.create! }
+    2.times do
+      post = Post.create!(author_id: author.id)
+      3.times { post.comments.create! }
+    end
     @newest = author.top_comments.to_a
     assert_equal 2, @newest.size
   end
@@ -79,7 +81,7 @@ Each `eager_load` loads the author's two newest comments, as `author.top_comment
 
 ### Actual behavior
 
-`eager_load(:posts, :top_comments)` loads all three comments. `eager_load(:top_comments, :posts)` raises `ActiveRecord::StatementInvalid`: `no such column: posts.id`.
+`eager_load(:posts, :top_comments)` picks two comments for each post instead of two for the author, so it loads four. `eager_load(:top_comments, :posts)` raises `ActiveRecord::StatementInvalid`: `no such column: posts.id`.
 
 The same happens on MariaDB. PostgreSQL and MySQL 8, which use `LATERAL`, are right.
 

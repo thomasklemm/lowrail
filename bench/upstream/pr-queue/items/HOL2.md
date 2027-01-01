@@ -42,8 +42,8 @@ class Author < ActiveRecord::Base
   has_many :top_comments, -> { order(id: :desc).limit(2) }, through: :posts, source: :comments, limits_per_record: true
 end
 
-Author.eager_load(:posts, :top_comments) # loads every comment
+Author.eager_load(:posts, :top_comments) # applies the limit per post, not per author
 Author.eager_load(:top_comments, :posts) # raises StatementInvalid
 ```
 
-PostgreSQL and MySQL 8 are right, since `8441a80f8c` stopped sharing the joins of a `LATERAL` subquery. Without `LATERAL`, the subquery holds the join of `posts` too, but the rest of the query still shares it. Not sharing is easy. Then the link needs a name inside the subquery that no order, join or alias in the scope collides with, and that choice has to be made before the code that decides on the subquery runs. Both attempts got a case of that wrong. The maintainer changes this code almost daily and can restructure it, so a new issue with this example is worth more than a patch.
+PostgreSQL and MySQL 8 are right, since `8441a80f8c` stopped sharing the joins of a `LATERAL` subquery. Without `LATERAL`, the subquery holds the join of `posts` too, but the rest of the query still shares it. Not sharing is easy. Then the link needs a name inside the subquery that no order, join or alias in the scope collides with, and that choice has to be made before the code that decides on the subquery runs. Both attempts got a case of that wrong. The maintainer changes this code almost daily and can restructure it, so a new issue with this example ([draft](../../../../docs/upstream-drafts/rails-limits-per-record-link-sibling.md)) is worth more than a patch.
