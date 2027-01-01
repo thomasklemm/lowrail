@@ -87,7 +87,7 @@ warmup = ENV.fetch("TIME_WARMUP", mode == "interp" ? "30" : "200")
 rounds = Integer(ENV.fetch("TIME_ROUNDS", "60"))
 core = ENV.fetch("CPUS", "2")
 prefix = ENV.fetch("TD1_RUBY", "#{Dir.home}/.local/share/mise/installs/ruby/4.1.0")
-exports = IO.popen([{ "TD1_CORPUS" => "census", "TD1_RUBY" => prefix }, "ruby", File.join(__dir__, "../td1/env.rb"), app], &:read)
+exports = IO.popen([{ "TD1_CORPUS" => ENV.fetch("TD1_CORPUS", "census"), "TD1_RUBY" => prefix }, "ruby", File.join(__dir__, "../td1/env.rb"), app], &:read)
 command = { "interp" => "ruby", "yjit" => "ruby --yjit", "zjit" => "ruby --zjit" }.fetch(mode)
 Dir.mktmpdir do |dir|
   workers = [base, base, patched, patched].each_with_index.map do |arm, i|
