@@ -188,7 +188,7 @@ the [inventory](inventory.md) is complete. Age in days on 2026-12-01. "Waits on"
 | [ruby-i18n/i18n#764](https://github.com/ruby-i18n/i18n/pull/764) | I18N764 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
 | [ruby-i18n/i18n#765](https://github.com/ruby-i18n/i18n/pull/765) | I18N765 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
 | [getlago/lago-expression#91](https://github.com/getlago/lago-expression/pull/91) | LAGO91 | 2026-11-03 | 28 d | mergeable | maintainers | no response; last merge in the repo 2026-11-02 |
-| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | 2026-11-03 | 28 d | mergeable | k0kubun | his lobsters question (2026-11-25) answered the same day; rebased onto master fa58f5ab5f and pushed 2026-12-19 (test-only conflict in `lir.rs`) |
+| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | 2026-11-03 | 28 d | mergeable | k0kubun | his lobsters question (2026-11-25) answered the same day; rebased onto master fa58f5ab5f and pushed 2026-12-19 (test-only conflict in `lir.rs`); body numbers updated 2027-01-01 |
 | [ruby-i18n/i18n#766](https://github.com/ruby-i18n/i18n/pull/766) | I18N766 | 2026-11-03 | 28 d | mergeable | maintainers | no response |
 | [rails/propshaft#289](https://github.com/rails/propshaft/pull/289) | PSH289 | 2026-11-03 | 28 d | mergeable | maintainers | no response; #290 (another author) merged 2026-11-13 |
 | [rack/rack#2550](https://github.com/rack/rack/pull/2550) | RACK2550 | 2026-11-04 | 27 d | mergeable | jeremyevans | approved 2026-11-04, not merged |
@@ -201,7 +201,7 @@ the [inventory](inventory.md) is complete. Age in days on 2026-12-01. "Waits on"
 | [tzinfo/tzinfo#175](https://github.com/tzinfo/tzinfo/pull/175) | TZ1 | 2026-11-05 | 26 d | mergeable | maintainers | no response |
 | [ruby/ruby-bench#574](https://github.com/ruby/ruby-bench/pull/574) | RB-PV | 2026-11-06 | 25 d | mergeable | maintainers | no response |
 | [ruby/ruby-bench#575](https://github.com/ruby/ruby-bench/pull/575) | RBW1 | 2026-11-06 | 25 d | mergeable | maintainers | no response |
-| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | 2026-11-15 | 16 d | mergeable | XrXr | reworked and master merged 2026-12-25; his changes request of 2026-12-08 still shows, three inline threads of 2026-12-07 have no reply |
+| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | 2026-11-15 | 16 d | mergeable | XrXr | reworked and master merged 2026-12-25; his changes request of 2026-12-08 still shows, three inline threads of 2026-12-07 are answered only in the comment of 2026-12-08 |
 | [rack/rack#2557](https://github.com/rack/rack/pull/2557) | RK3 | 2026-11-18 | 13 d | mergeable | jeremyevans | his 2026-11-30 inline request (`Rack.private_constant :Unescape`) done in e348e55 the same day; the red jobs fail the same way on rack main |
 | [rmosolgo/graphql-ruby#5908](https://github.com/rmosolgo/graphql-ruby/pull/5908) | GQ1 | 2026-11-18 | 13 d | mergeable | maintainers | no response; #5909 (another author) merged 2026-11-23 |
 | [coorasse/cancancan#941](https://github.com/coorasse/cancancan/pull/941) | CC1 | 2026-11-25 | 6 d | mergeable | maintainers | no response |

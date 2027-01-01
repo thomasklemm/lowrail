@@ -15,8 +15,7 @@ from 2012.
 
 | PR | Queue | Open point |
 | --- | --- | --- |
-| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | Three inline threads from 2026-12-07 have no reply ([GetCref](https://github.com/ruby/ruby/pull/19912#discussion_r4831739254), [method caching](https://github.com/ruby/ruby/pull/19912#discussion_r4831333073), [RootBoxOnly](https://github.com/ruby/ruby/pull/19912#discussion_r4831384073)). The code is reworked and pushed; XrXr's change request still blocks. |
-| [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | tekknolagi's [2026-12-03 comment](https://github.com/ruby/ruby/pull/19681#issuecomment-7388967339) asks us not to paste LLM output and has no reply. No code request is open; the PR has no approval. |
+| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | Three inline threads from 2026-12-07 have no reply of their own ([GetCref](https://github.com/ruby/ruby/pull/19912#discussion_r4831739254), [method caching](https://github.com/ruby/ruby/pull/19912#discussion_r4831333073), [RootBoxOnly](https://github.com/ruby/ruby/pull/19912#discussion_r4831384073)); Thomas's [2026-12-08 comment](https://github.com/ruby/ruby/pull/19912#issuecomment-7513609997) answers all three. XrXr's change request still blocks. |
 
 ## CI
 
