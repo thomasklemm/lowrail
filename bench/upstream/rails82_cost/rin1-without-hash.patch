@@ -1,0 +1,23 @@
+diff --git a/actionview/lib/action_view/template/renderable.rb b/actionview/lib/action_view/template/renderable.rb
+index 5ec451977c..8ac66a7ce1 100644
+--- a/actionview/lib/action_view/template/renderable.rb
++++ b/actionview/lib/action_view/template/renderable.rb
+@@ -18,12 +18,15 @@ def identifier
+       private_constant :KERNEL_METHOD
+ 
+       def render(context, locals)
+-        options = locals.blank? ? {} : { locals: locals }
+-        @renderable.render_in(context, **options, &@block)
++        if locals.blank?
++          @renderable.render_in(context, &@block)
++        else
++          @renderable.render_in(context, locals: locals, &@block)
++        end
+       rescue ArgumentError
+         render_in_method = KERNEL_METHOD.bind_call(@renderable, :render_in)
+ 
+-        if options.any? && render_in_method.arity == 1
++        if locals.present? && render_in_method.arity == 1
+           ActionView.deprecator.warn <<~WARN
+             Action View support for #render_in without options is deprecated.
+ 

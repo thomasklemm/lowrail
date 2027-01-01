@@ -1,0 +1,25 @@
+From 33f3a008a5e3c6ba17ddc9d48aacf8d6a83ccd97 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 17:28:19 +0000
+Subject: [PATCH] Don't copy the relation to pluck the ids of a collection
+
+---
+ activerecord/lib/active_record/relation.rb | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/activerecord/lib/active_record/relation.rb b/activerecord/lib/active_record/relation.rb
+index 48b6631da0..2094938049 100644
+--- a/activerecord/lib/active_record/relation.rb
++++ b/activerecord/lib/active_record/relation.rb
+@@ -1498,6 +1498,8 @@ def own_columns?(column_names) # :nodoc:
+ 
+     # Unlike #pluck, returns each record's key once, not once for each joined row.
+     def pluck_from_records(*column_names) # :nodoc:
++      return pluck(*column_names) unless eager_loading? || includes_values.any?
++
+       relation = eager_loading? ? without_eager_load : except(:includes)
+       relation ? relation.pluck(*column_names) : pluck(*column_names).uniq
+     end
+-- 
+2.55.0
+

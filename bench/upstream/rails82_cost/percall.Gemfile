@@ -1,0 +1,10 @@
+# Third-party gems for both Rails versions; percall.rb puts the measured checkout in front of any Rails gem these pull in.
+source "https://rubygems.org"
+gem "rails", "8.1.4.1"
+gem "sqlite3"
+gem "pg"
+gem "herb"
+gem "prism"
+gem "psych"
+gem "ractor-dispatch"
+gem "globalid", ">= 1.4.0"

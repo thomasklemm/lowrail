@@ -1,0 +1,25 @@
+From 6e1a495a8b886bb5ee5c273fa8e348c52b3f5743 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 18:09:06 +0000
+Subject: [PATCH] Compare the owner of a leased connection by identity
+
+---
+ .../connection_adapters/abstract/connection_pool.rb             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb b/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb
+index d0d877d565..d863578314 100644
+--- a/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb
++++ b/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb
+@@ -1072,7 +1072,7 @@ def connection_lease
+           # A lease on a pinned connection is only borrowed. Once unpinned, the
+           # connection can be checked out by another context, so drop the stale
+           # reference rather than use or check in their connection.
+-          if (connection = lease.connection) && connection.owner != context && !connection.pinned
++          if (connection = lease.connection) && !connection.owner.equal?(context) && !connection.pinned
+             lease.clear(connection)
+           end
+           lease
+-- 
+2.55.0
+
