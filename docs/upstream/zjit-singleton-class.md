@@ -343,7 +343,8 @@ column names the frame that made the call or its caller, so the sources above we
 3. **Mastodon: facts only.** Its AI policy bars agent contributions. The same line removes 29% of its ZJIT server time
    on master (56.2 → 39.7 ms, four rounds); in one YJIT pair it changed nothing (1.015).
 4. **The gem**: iain/http_accept_language#80 (another contributor, open) adds an opt-out; the gem has had no release
-   since 2017. Nothing for us to add.
+   since 2017. No PR of our own: it would repeat #80. Our Mastodon and Loomio numbers and the one-line delete were
+   posted there on 2027-01-01 with Thomas's OK (issuecomment-8291035946).
 
 No queue item: the ZJIT change is Thomas's to raise with its owners, and the app-side lines are app contributions
 under those apps' policies.
