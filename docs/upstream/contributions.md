@@ -756,7 +756,10 @@ None.
   gave the same signed-out responses in the fields checked in Mastodon and Loomio and cut Loomio's ZJIT server time
   23% on 4.1.0. Held for Thomas: the ZJIT design fits Shopify/ruby#1120 (open, unclaimed); Loomio wants an issue
   first; Mastodon's AI policy bars us, facts only. No other per-request `Hash`, `Array` or `String` singleton source on
-  the routes traced in four apps. [Record](zjit-singleton-class.md).
+  the routes traced in four apps. **Held since 2027-01-01:** Thomas paused Ruby and ZJIT work until
+  the ZJIT team merges our open PRs, and nothing is posted there. By then the seen-set was known to be rejected upstream and the
+  class guard shown to fail on every call in some code; two other designs are measured but not chosen.
+  [Record](zjit-singleton-class.md#paused-on-2027-01-01-state-on-master-94247e33fe).
 - **TD1, request time division on Ruby 4.1.0 (2026-12-26): four items, none built.** LGS1 closed: a message block
   can change the store level before Logster decides to keep the backtrace. MATR1 (Mastodon reads single columns
   through `attributes`, up to about 3.4% of a ZJIT request, ceiling; held for Mastodon's AI policy), LIAH1 (Active

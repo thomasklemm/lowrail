@@ -2,15 +2,103 @@
 
 **A small ZJIT change closes about 91% of the gap that deleting http_accept_language's middleware closes in
 Mastodon** (56.2 → 41.2 ms mean server time against 39.7 ms with the middleware deleted, four rounds), and an app can
-take the whole gap today with one line. Nothing has gone upstream: the ZJIT patch is kept here as a design for Thomas
-to raise with the ZJIT team, and the app line is a contribution Mastodon's policy bars and Loomio asks to discuss in an
-issue first.
+take the whole gap today with one line. **But that patch is no longer the proposal, and the work is
+[paused](#paused-on-2027-01-01-state-on-master-94247e33fe):** the ZJIT team has turned down one of its three steps, and another
+can side-exit on every call. Nothing has gone upstream.
 
 TD1 found that the middleware's per-request `def env.http_accept_language` makes ZJIT side-exit about 28,000 times
 per Mastodon request. This record explains why the exits never stop, compares fixes, prototypes one on master
 `9f677d0cb5` in three steps (a sticky seen-set, a class-pointer guard, one extra version), checks it for correctness
 and regressions as far as the tests below reach, measures the app-side line in Mastodon and Loomio, and traces which
-singleton classes four apps create per request. One risk of the guard is open (see Prototype).
+singleton classes four apps create per request. The risk of the guard that the Prototype section leaves open is settled in the next section.
+
+## Paused on 2027-01-01: state on master `94247e33fe`
+
+**Thomas paused Ruby and ZJIT work at 22:45 UTC until the ZJIT team merges our open PRs, and wants nothing posted there.**
+No final patch exists, and no design is chosen. This section supersedes the older ones where they differ.
+
+**No fix by the ZJIT team was found** in public PRs, issues and Shopify/ruby branches since 2026-12-26 (checked 2027-01-01).
+Shopify/ruby#1120 is still open and unassigned. The only related merge is ruby/ruby#21197, which makes specialized
+`attr_writer` sends respect the singleton-class assumption.
+
+**The sticky seen-set (step 1) should not be proposed again.** ruby/ruby#19658 contained the same set. XrXr answered that
+they "likely won't go with any of this patch -- at least for now" and that the aggressive speculation is intentional. The
+class guard (step 2) was ruby/ruby#19669, closed by its author without a review. Extra versions after an invalidation at
+the limit (step 3) resemble ruby/ruby#19617, which XrXr approved before k0kubun closed it for lack of a case.
+
+### The class guard can fail on every call; that question is settled
+
+Neon pointed out that a receiver whose class is known statically gets the guard whatever its profile says. Confirmed: when
+a callee decorates a literal Hash with `extend` or `define_singleton_method`, or a parameter is read, decorated and read
+again, the old proposal's guard failed once per call through 1.1M calls, while master took 6 to 11 exits in total
+([known_decorated.rb](../../bench/upstream/zsc1/known_decorated.rb)). Neon's own example, with `def h.extra`, does not
+show it: every design exits once per call there and no class check runs.
+
+The cost depends on what follows the guard. Short methods showed no clear difference. With a 1,000-iteration loop
+after it, the old proposal took 2.9 to 5.2 s against master's 0.47 s
+([guard_then_loop.rb](../../bench/upstream/zsc1/guard_then_loop.rb)). **So the guard in `zsc1.patch` is rejected.**
+Whether the failing version was the ISEQ's final one was not inspected.
+
+### Two designs without a failing guard remain
+
+[zsc1-designs-94247e33fe.patch](../../bench/upstream/zsc1/zsc1-designs-94247e33fe.patch) is an experiment build that
+switches designs with `ZJIT_SC_MODE`, not a proposal. Both candidates took 0.24 s in the loop case, removed the exits
+in both older repros and matched the interpreter in nine configurations each.
+
+- **Class branch (mode 76):** an ISEQ invalidated for a singleton class stops assuming for every class. Its sends compare
+  the class pointer and take either the specialized path or a dynamic send. One extra version at the limit.
+- **Dynamic sends only (mode 36, from Astra's design):** master's speculation stays as it is. An ISEQ whose final version
+  a singleton class invalidates gets one more version, which never assumes and sends dynamically. Smaller and no class
+  check, but every send on a class that can have singleton classes is dynamic in that version.
+
+Mastodon, same harness and Rails commit as above, all on the experiment binary, mean server time in ms:
+
+| Design | Round a | Round b | Mean |
+| --- | ---: | ---: | ---: |
+| Mode 0: master's behaviour | 56.32 | 51.20 | 53.76 |
+| Mode 8: per-ISEQ back-off, dynamic sends | 49.91 | 42.99 | 46.45 |
+| Mode 12: mode 8 + extra version | 50.57 | 45.61 | 48.09 |
+| Mode 36: dynamic sends, extra version | 49.40 | 41.99 | 45.70 |
+| Mode 76: class branch, extra version | 42.92 | 43.87 | 43.40 |
+| Reference: middleware without the singleton method | 46.20 | 35.80 | 41.00 |
+
+**These two rounds cannot rank modes 36 and 76.** Each won one round, and master and the reference moved by 9% and 23%
+between rounds. The orb's speed check also ran faster late in round b. Every design beat master in both rounds.
+
+Stats runs (5,500 requests including warmup): master 152.6M exits, 150.9M of them singleton exits, and a 42.2 MB code region;
+mode 36 1.78M exits, 638M dynamic sends for a seen singleton class, 44.2 MB; mode 12 1.78M, 742M, 36.0 MB. The mode 76 stats
+run was stopped partway, so its file is not comparable.
+
+### Open: master was faster in two small shapes although it exits on every call
+
+In [worst_guard.rb](../../bench/upstream/zsc1/worst_guard.rb), with plain receivers only, master took 0.46 s and 0.67 s in the
+`one` and `many` shapes, against 0.81 to 0.88 s and 1.77 to 2.08 s for the variants. These are single runs with
+`--zjit-stats`, whose counters may slow compiled code more; that is a guess. The rerun without stats was queued and
+never started. Until it is explained, no design here is shown to be free of regressions.
+
+### Not done
+
+- a clean patch of a chosen design. `zsc1.patch` still applies to `94247e33fe` but was not built or tested there
+- ZJIT's unit tests and Ruby's test suites on any new design
+- comparison with the two separate master builds, which were built but never used for timing
+- railsbench, lobsters, shipit, Loomio, warmup, and code size beyond the stats runs above
+- reviews by Astra, Opus and Neon, and the comment draft
+- more than one call site type in the loop case, and the `mega` shape
+
+A lead read in the source, not tested: `objtostring` in `hir.rs` emits a `NoSingletonClass` patch point for strings,
+but the interpreter's `vm_objtostring` returns any string before it looks up a method, so it looks unnecessary.
+
+### Next step when work resumes
+
+1. Check Shopify/ruby#1120 and ZJIT's commits again, then rebase the experiment patch.
+2. Run `worst_guard.rb` without stats, interleaved with a second master arm. If master still wins, find out why first.
+3. Run at least four more Mastodon rounds of modes 0, 36 and 76. Prefer mode 36 if it stays within the noise, because it is
+   smaller and leaves the team's speculation alone.
+4. Only then write the clean patch and do the items under Not done. Whether to post anything is Thomas's decision.
+
+Small-repro numbers are in [results-2027-01-01.txt](../../bench/upstream/zsc1/results-2027-01-01.txt), copied from the terminal
+because those runs wrote no files. The Mastodon records, stats and scripts are in lowrail-data:
+[runs-2027-01-01.tar.xz](https://github.com/thomasklemm/lowrail-data/blob/88f4be4feac29c5e0142ee14d73cc9f18c0f8953/bench/upstream/zsc1/runs-2027-01-01.tar.xz).
 
 ## Why the exits persist: re-speculation drives ISEQs to the version limit
 
@@ -128,7 +216,7 @@ What the proposal changes in `zjit/src/`:
    is checked. This step exceeds an explicit `--zjit-max-versions` by one, which is a question for the ZJIT team on
    its own.
 
-**Open risk: an exiting guard in a final version.** The guard is emitted with `recompile`, but at the version limit
+**Open risk on 2026-12-26, since [confirmed](#the-class-guard-can-fail-on-every-call-that-question-is-settled): an exiting guard.** The guard is emitted with `recompile`, but at the version limit
 codegen refuses to recompile (`codegen.rs`, the recompile-exit check), so a final version whose guarded site later
 sees mostly singleton receivers would exit on each of them, where master's final version makes a dynamic send. Three
 orderings of [final_guard_repro.rb](../../bench/upstream/zsc1/final_guard_repro.rb) did not reach it. In the kept
@@ -329,14 +417,8 @@ column names the frame that made the call or its caller, so the sources above we
 
 ## Recommendation
 
-1. **ZJIT: offer the change to the ZJIT team as a design, not as a PR, leading with the sticky seen-set.**
-   Shopify/ruby#1120 is the open issue for this question and nobody has claimed it in public. The seen-set alone keeps
-   `has_singleton_class_of` from forgetting a class as soon as a fresh ISEQ adds a patch point, which looks
-   unintended, and closes 72% of the Mastodon gap. The class-pointer guard follows YJIT's model and brings it to 88%;
-   its open risk is an exiting guard in a final version (see Prototype). The extra version brings 91% but exceeds an
-   explicit `--zjit-max-versions`, so ask about it separately. The patch stays clear of what XrXr rejected
-   (`no_side_exits`). ruby-bench's Rails benchmarks showed no consistent regression; smaller losses are unresolved.
-   Only Thomas writes on ruby/ruby and Shopify/ruby; nothing is drafted there.
+1. **ZJIT: on hold, nothing to post** (Thomas, 2027-01-01). Don't propose the seen-set or the class guard; the reasons and
+   the next step are under [Paused](#paused-on-2027-01-01-state-on-master-94247e33fe).
 2. **Loomio: no issue (Thomas, 2027-01-01).** The one-line delete saves 23% of ZJIT server time on Ruby 4.1.0, but
    most apps will probably stay on YJIT for now, and there we have one unrepeated pair (26.08 → 22.60 ms). Signed-in
    pages are unchecked too.
