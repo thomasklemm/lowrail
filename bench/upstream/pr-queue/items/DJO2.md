@@ -63,7 +63,9 @@ kamipo asked to return a relation from `limit` instead of overriding the finders
 
 Accepted: `select(:body).distinct.limit(2).count` and a limited, eager loaded count of a column with NULL can differ from the joined association ([probe](../../limits_audit/djo2_distinct_counts.rb)).
 
-**Merging stays as it is.** `Comment.merge(author.comments.limit(2))` picks two records in the database's order. Two small fixes that pick the records first were tried on SQLite ([probe](../../limits_audit/djo2_merge_variants.rb)): of 11 calls, each matches the joined association in 2, the pushed code in 3. One of them makes `where(id: 1).merge(limit 2).delete_all` delete records 3 and 4 instead of 1. kamipo's draft rails/rails 61345, which sorts in SQL, matches all 11.
+**Merging was fixed by kamipo on 2027-01-01** in rails/rails 61358, after our comment: it passes on the limited ids. On main `ef061f3853`, 6,000 random merges (records, count, `delete_all`) return the same records as the joined association ([script](../../limits_audit/merge_61358.rb), SQLite). Conditions or a limit added after the merge apply to those ids, so `merge(limit(2)).where(...)` can return fewer than with a join.
+
+Before that: **merging stays as it is.** `Comment.merge(author.comments.limit(2))` picks two records in the database's order. Two small fixes that pick the records first were tried on SQLite ([probe](../../limits_audit/djo2_merge_variants.rb)): of 11 calls, each matches the joined association in 2, the pushed code in 3. One of them makes `where(id: 1).merge(limit 2).delete_all` delete records 3 and 4 instead of 1. kamipo's draft rails/rails 61345, which sorts in SQL, matches all 11.
 
 Recorded only: an eager loaded, limited write with repeated records changes fewer rows than it lists, and a grouped count with a limit returns other groups. Main has both when the limit is set with `limit!`.
 
