@@ -1305,3 +1305,9 @@ The section as it stood; each linked doc holds its current state.
 > | ZSC1 | one `Hash` singleton class per request (http_accept_language) slows ZJIT across the app: mechanism, a ZJIT prototype kept as a patch, the app-side line, reach | [zjit-singleton-class](upstream/zjit-singleton-class.md) |
 > | FLK1 | rails/rails CI flakiness: exact fixes in one PR, one commit per cause | [rails-ci-flakiness](upstream/rails-ci-flakiness.md) |
 > | done | Z2/Z11, Z13, Z1-2, Z (gap 3), P-MAP, QB1, DEF8, VM1 | [differential](upstream/zjit-app-differential.md) · [gap](upstream/zjit-yjit-gap.md) · [gap 2](upstream/zjit-gap-census-2.md) · [gap 3](upstream/zjit-gap-census-3.md) · [p-map](upstream/p-map.md) · [query-building](upstream/query-building.md) · [defaults](upstream/rails8-defaults.md) · [vm-share](upstream/vm-share.md) |
+
+## Maintainer requests on our open PRs (replaced 2027-01-01)
+
+Thomas, 2027-01-01, after the rework of DJO2: the coordinator pushes reworks a maintainer asked for and posts the replies itself once they are reviewed. Until then three standing approvals applied, such a push and its reply needed his OK each time, and the rule read:
+
+* **He sees the text first** when a reply pushes back on a maintainer, answers "is this worth it", or responds to a maintainer's review comments, even if someone asked for it. Check its facts and tone first.
