@@ -25,7 +25,6 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
   whenever one merges. Order: SNV1, DCA1, AJK2, IRT1, MNY1, RIN1 (after [rails/rails#61246](https://github.com/rails/rails/pull/61246)), FP3, FP5, DEM1, TEL1, FP1, SXE1,
   DEP1, TGZ1, FP4, FP6.
 * **Rails 8.2 against 8.1, by cost.** Which requests take more instructions or objects on main than on 8.1.
-* **i18n.** Which ideas from [slim-i18n](https://github.com/sampokuokkanen/slim-i18n) could go into i18n itself.
 * **ruby/ruby#19912.** Its benchmarks are measured again on current master.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
