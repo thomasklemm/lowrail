@@ -1,0 +1,58 @@
+diff --git a/yjit/src/codegen.rs b/yjit/src/codegen.rs
+index 4fd3adb..319044c 100644
+--- a/yjit/src/codegen.rs
++++ b/yjit/src/codegen.rs
+@@ -427,7 +427,7 @@ impl<'a> JITState<'a> {
+     fn perf_symbol_pop(&mut self, asm: &mut Assembler) {
+         self.perf_symbol_range_end(asm);
+         self.perf_stack.pop();
+-        if let Some(symbol_name) = self.perf_stack.get(0) {
++        if let Some(symbol_name) = self.perf_stack.last() {
+             self.perf_symbol_range_start(asm, symbol_name);
+         }
+     }
+@@ -507,7 +507,7 @@ macro_rules! perf_call {
+     // perf_call!("prefix: ", func(...)) uses "prefix: func" as a symbol.
+     ($prefix:expr, $func_name:ident($jit:expr, $asm:expr$(, $arg:expr)*$(,)?) ) => {
+         {
+-            jit_perf_symbol_push!($jit, $asm, &format!("{}{}", $prefix, stringify!($func_name)), PerfMap::Codegen);
++            jit_perf_symbol_push!($jit, $asm, &format!("{} | {}{}", $jit.perf_stack.last().cloned().unwrap_or_default(), $prefix, stringify!($func_name)), PerfMap::Codegen);
+             let ret = $func_name($jit, $asm, $($arg),*);
+             jit_perf_symbol_pop!($jit, $asm, PerfMap::Codegen);
+             ret
+@@ -1319,7 +1319,7 @@ pub fn gen_single_block(
+     Log::add_block_with_chain_depth(blockid, asm.ctx.get_chain_depth());
+ 
+     // Mark the start of an ISEQ for --yjit-perf
+-    jit_perf_symbol_push!(jit, &mut asm, &get_iseq_name(iseq), PerfMap::ISEQ);
++    if get_option!(perf_map).is_some() { jit.perf_symbol_push(&mut asm, &get_iseq_name(iseq)); }
+ 
+     if asm.ctx.is_return_landing() {
+         // Continuation of the end of gen_leave().
+@@ -1395,7 +1395,7 @@ pub fn gen_single_block(
+             }
+ 
+             // Call the code generation function
+-            jit_perf_symbol_push!(jit, &mut asm, &insn_name(opcode), PerfMap::Codegen);
++            jit_perf_symbol_push!(jit, &mut asm, &format!("{} | {} | {}", get_iseq_name(iseq), insn_name(opcode), unsafe { rb_iseq_line_no(iseq, insn_idx.into()) }), PerfMap::Codegen);
+             status = gen_fn(&mut jit, &mut asm);
+             jit_perf_symbol_pop!(jit, &mut asm, PerfMap::Codegen);
+ 
+@@ -1456,7 +1456,7 @@ pub fn gen_single_block(
+     }
+ 
+     // Mark the end of an ISEQ for --yjit-perf
+-    jit_perf_symbol_pop!(jit, &mut asm, PerfMap::ISEQ);
++    if get_option!(perf_map).is_some() { jit.perf_symbol_pop(&mut asm); }
+ 
+     // Compile code into the code block
+     let (_, gc_offsets) = asm.compile(cb, Some(jit.get_ocb())).ok_or(())?;
+@@ -9141,7 +9141,7 @@ fn gen_send_dynamic<F: Fn(&mut Assembler) -> Opnd>(
+     if unsafe { vm_ci_flag((*cd).ci) } & VM_CALL_TAILCALL != 0 {
+         return None;
+     }
+-    jit_perf_symbol_push!(jit, asm, "gen_send_dynamic", PerfMap::Codegen);
++    jit_perf_symbol_push!(jit, asm, &format!("{} | gen_send_dynamic", jit.perf_stack.last().cloned().unwrap_or_default()), PerfMap::Codegen);
+ 
+     // Rewind stack_size using ctx.with_stack_size to allow stack_size changes
+     // before you return None.
