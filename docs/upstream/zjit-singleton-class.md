@@ -337,9 +337,9 @@ column names the frame that made the call or its caller, so the sources above we
    explicit `--zjit-max-versions`, so ask about it separately. The patch stays clear of what XrXr rejected
    (`no_side_exits`). ruby-bench's Rails benchmarks showed no consistent regression; smaller losses are unresolved.
    Only Thomas writes on ruby/ruby and Shopify/ruby; nothing is drafted there.
-2. **Loomio: the one-line delete is a candidate**, 23% less ZJIT server time on Ruby 4.1.0 with the same signed-out
-   responses in the fields checked. Signed-in pages are unchecked. Loomio asks for an issue first and a Performance
-   impact section; Thomas decides whether to open one.
+2. **Loomio: no issue (Thomas, 2027-01-01).** The one-line delete saves 23% of ZJIT server time on Ruby 4.1.0, but
+   most apps will probably stay on YJIT for now, and there we have one unrepeated pair (26.08 → 22.60 ms). Signed-in
+   pages are unchecked too.
 3. **Mastodon: facts only.** Its AI policy bars agent contributions. The same line removes 29% of its ZJIT server time
    on master (56.2 → 39.7 ms, four rounds); in one YJIT pair it changed nothing (1.015).
 4. **The gem**: iain/http_accept_language#80 (another contributor, open) adds an opt-out; the gem has had no release
