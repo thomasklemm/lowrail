@@ -4,7 +4,7 @@
 `basecamp/once-campfire`, not importmap-rails, Propshaft or Rails. Based on
 Campfire `af4dd9fd599c65e0e0fc1f614ee469f70156ddf5`.
 Local fork: `.corpus/campfire-importmap`, branch `cache-script-locations`.
-[Portable patch](campfire.patch); [full investigation and measurements](../passes/importmap.md).
+[Portable patch](campfire.patch); [full investigation and measurements](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/passes/importmap.md).
 
 ## Issue title
 

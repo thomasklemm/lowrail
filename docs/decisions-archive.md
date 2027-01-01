@@ -25,7 +25,7 @@ Replaced by the new intro, which points to this archive for earlier wording inst
 >
 > What we pursue, what is parked and what is rejected, with the reason. Numbers live in the linked docs; this page
 > records the rule and why. Rules are grouped by topic, with a date or owner only where it decides something. The
-> parked runtime-lowering prototype's decisions are in [decisions-prototype.md](decisions-prototype.md). Earlier
+> parked runtime-lowering prototype's decisions are in [decisions-prototype.md](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/decisions-prototype.md). Earlier
 > wording of these rules is in git history (before 2026-11-03 19:00 UTC).
 
 ### Larger orbs for long parallel runs (2026-11-03)
@@ -384,20 +384,20 @@ file and may not resolve.
 > records the rules in force and why, each stated once and grouped by topic, with a date or owner only where it
 > decides something. Superseded wording, one-off exceptions for items already opened or closed, status notes and the
 > incidents behind the rules moved to [decisions-archive.md](decisions-archive.md) on 2026-11-25. The parked
-> runtime-lowering prototype's decisions are in [decisions-prototype.md](decisions-prototype.md).
+> runtime-lowering prototype's decisions are in [decisions-prototype.md](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/decisions-prototype.md).
 >
 > ## Lowrail reoriented toward upstream fixes and advisory types (2026-11-02)
 >
 > Lowrail's boot facts, allocation censuses and JIT fallback counts found work maintainers accepted (seven Rails
 > PRs, sqlite3-ruby#758, Prism#4298, three Campfire PRs and five ruby/ruby JIT fixes by 2026-11-02;
 > [ledger](upstream/contributions.md)). Its own runtime lowering failed the YJIT gate
-> ([Bet S](decisions-prototype.md#bet-s-runtime-lowering-parked-2026-10-23)). Feature #22459 was declined
+> ([Bet S](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/decisions-prototype.md#bet-s-runtime-lowering-parked-2026-10-23)). Feature #22459 was declined
 > (tenderlovemaking: it is the JIT's job, fix the framework code; alanwu: no reason to ship the primitive), and
 > ruby/ruby#19488 was closed for too little gain (≈0.07% of railsbench sends).
 >
 > **Decision.** Lowrail is a discovery tool. It measures real open-source Rails apps on Rails main, finds avoidable
 > work, and upstreams small, exact fixes where the work lives: Rails, Ruby/ZJIT, gems. Finding ZJIT leads in those
-> apps is a goal of its own. Advisory types/MCP are parked ([types-usefulness](types-usefulness.md)). The runtime
+> apps is a goal of its own. Advisory types/MCP are parked ([types-usefulness](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/types-usefulness.md)). The runtime
 > gem, guards and sealed tier stay in the tree as research, unchanged and not promoted. Stopped: new interpreter-Ir
 > pricing, sealed-tier breadth, guarded endpoints, Rails 8.2 sealed re-certification, further promotion of #22459.
 >
@@ -1165,12 +1165,12 @@ Spent: PEV1 and LEC1 both merged; each item keeps its `cap_exception` with Thoma
 Replaced by Thomas's decision of 2026-12-21 to take the engine off main; it is at the tag `engine-archive-2026-12-21`.
 
 > **The Rust core and the lowering runtime are paused** (Thomas, 2026-11-27): `src/` and the lowering parts of `gem/`
-> stay in the tree unchanged, not deleted and not promoted ([PLAN.md](PLAN.md)). lowrail-profile is developed.
+> stay in the tree unchanged, not deleted and not promoted ([PLAN.md](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/PLAN.md)). lowrail-profile is developed.
 
 ### AGENTS.md: 'Paused' and 'Lowering invariants'
 
 The paused-engine layout line and the seven lowering invariants left AGENTS.md; the invariants are kept in
-[prototype.md](prototype.md#lowering-invariants), next to how to restore the engine.
+[prototype.md](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/prototype.md#lowering-invariants), next to how to restore the engine.
 
 ## Limits dropped on 2026-12-29
 

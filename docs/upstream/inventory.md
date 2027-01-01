@@ -1,32 +1,24 @@
-# Upstream inventory · 2026-12-30
+# Upstream inventory · 2027-01-01
 
-**68 open PRs, no merge conflicts, no drafts. Two need a word from Thomas; the others wait on maintainers.** Read from
-GitHub on 2026-12-30 between 10:42 and 10:55 UTC: state, comments, reviews, inline threads and CI of every open PR, and
-the state of every issue.
-
-The counts and the state of every open Rails PR were read again at 19:06 UTC. The merges of RCM1, BP1 and DJO1
-and the openings of DJO2, ATS1, DPR1 and AHH1 were added on 2026-12-31 at 14:55 UTC,
-the merge of DJO2 and the opening of FTK1 on 2027-01-01.
+**68 open PRs, no merge conflicts, no drafts. None waits for an answer from us.** State, mergeability and CI of every open
+PR and the state of every issue were read from GitHub on 2027-01-01 at 14:20 UTC. Comments and reviews were last read on
+every PR on 2026-12-30; the watcher has followed them since.
 
 Since October 19: **325 PRs, 192 merged, 65 closed unmerged, 68 open** ([ledger](contributions.md#counts-2027-01-01)).
 rails/rails has 123 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 124, because it includes one
 from 2012.
 
-## Waiting on us · Thomas writes these himself
-
-| PR | Queue | Open point |
-| --- | --- | --- |
-| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | Three inline threads from 2026-12-07 have no reply of their own ([GetCref](https://github.com/ruby/ruby/pull/19912#discussion_r4831739254), [method caching](https://github.com/ruby/ruby/pull/19912#discussion_r4831333073), [RootBoxOnly](https://github.com/ruby/ruby/pull/19912#discussion_r4831384073)); Thomas's [2026-12-08 comment](https://github.com/ruby/ruby/pull/19912#issuecomment-7513609997) answers all three. XrXr's change request still blocks. |
-
 ## CI
 
-* **Red on two PRs.** [rack/rack#2557](https://github.com/rack/rack/pull/2557) fails three downstream jobs; rack's main fails
-  [the same workflow](https://github.com/rack/rack/actions/runs/50085959106). [trailblazer/cells-rails#75](https://github.com/trailblazer/cells-rails/pull/75) has
+* **Red on three PRs, none because of our change.** [rails/rails#61245](https://github.com/rails/rails/pull/61245) hit the
+  `ForkTrackerTest` flake that [rails/rails#61353](https://github.com/rails/rails/pull/61353) fixes.
+  [rack/rack#2557](https://github.com/rack/rack/pull/2557) fails two Sinatra markdown tests in the downstream jobs.
+  [trailblazer/cells-rails#75](https://github.com/trailblazer/cells-rails/pull/75) has
   [16 failures](https://github.com/trailblazer/cells-rails/actions/runs/42038773640) from outdated dependencies; its
   master has had no CI run since 2024.
 * **Not run yet on 18 PRs.** The workflows wait for a maintainer's approval, marked "awaits approval" below, and also
   on [sparklemotion/nokogiri#3759](https://github.com/sparklemotion/nokogiri/pull/3759). A green mark on these PRs covers only checks such as the CLA.
-* **Never run on 12 PRs.** Nobody approved the workflows within 30 days, so GitHub marked them failed without starting a
+* **Never run on 14 PRs.** Nobody approved the workflows within 30 days, so GitHub marked them failed without starting a
   job, marked "approval expired" below.
 
 ## Ruby 4.1: which of our ruby/ruby PRs ship in 4.1.0
@@ -95,11 +87,11 @@ from 2012.
 | [Shopify/rubydex#1111](https://github.com/Shopify/rubydex/pull/1111) | RDX1 | 2026-11-30 | awaits approval | Exclude anonymous namespaces from dead code candidates |
 | [Shopify/rubydex#1112](https://github.com/Shopify/rubydex/pull/1112) | RDX2 | 2026-11-30 | awaits approval | Index the call shorthand foo.(arg) |
 | [Shopify/rubydex#1113](https://github.com/Shopify/rubydex/pull/1113) | RDX3 | 2026-11-30 | awaits approval | Reference mixin arguments outside a class or module body |
-| [Shopify/rubydex#1115](https://github.com/Shopify/rubydex/pull/1115) | RDX5 | 2026-11-30 | awaits approval | Index explicitly passed files without a Ruby extension |
+| [Shopify/rubydex#1115](https://github.com/Shopify/rubydex/pull/1115) | RDX5 | 2026-11-30 | approval expired | Index explicitly passed files without a Ruby extension |
 | [Shopify/rubydex#1116](https://github.com/Shopify/rubydex/pull/1116) | RDX8 | 2026-11-30 | awaits approval | Point superclass and mixin references at the constant's name |
 | [Shopify/rubydex#1118](https://github.com/Shopify/rubydex/pull/1118) | RDX7 | 2026-11-30 | awaits approval | Index the expressions in dynamic mixin arguments |
 | [Shopify/rubydex#1119](https://github.com/Shopify/rubydex/pull/1119) | RDX9 | 2026-11-30 | awaits approval | Detach every reference sharing a name when unresolving dependents |
-| [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | THR167 | 2026-11-30 | awaits approval | Strip symbol tables from release binaries |
+| [basecamp/thruster#167](https://github.com/basecamp/thruster/pull/167) | THR167 | 2026-11-30 | approval expired | Strip symbol tables from release binaries |
 | [ruby/ruby#20945](https://github.com/ruby/ruby/pull/20945) | RUC1 | 2026-12-19 | passed | Keep defined_class when an active refinement undefines a module method |
 | [Shopify/rubydex#1134](https://github.com/Shopify/rubydex/pull/1134) | RDX13 | 2026-12-29 | awaits approval | Don't index a constant below a dynamic path as a lexical one |
 | [discourse/discourse#48835](https://github.com/discourse/discourse/pull/48835) | DSC2 | 2026-12-29 | awaits approval | FIX: Prevent moving posts to a message from failing on Ruby 4.1 |
@@ -108,22 +100,22 @@ from 2012.
 | [Shopify/rubydex#1135](https://github.com/Shopify/rubydex/pull/1135) | RDX14 | 2026-12-30 | awaits approval | Index RBS class and module aliases |
 | [Shopify/rubydex#1136](https://github.com/Shopify/rubydex/pull/1136) | RDX16 | 2026-12-30 | awaits approval | Count every use of a name in a document |
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
-| [rails/rails#61237](https://github.com/rails/rails/pull/61237) | RLC1 | 2026-12-30 | running | Restore `Rails.application.reloaders.push` |
-| [rails/rails#61238](https://github.com/rails/rails/pull/61238) | TCB1 | 2026-12-30 | running | Don't escape a tag builder's block twice when it also has content |
-| [rails/rails#61239](https://github.com/rails/rails/pull/61239) | FRJ1 | 2026-12-30 | running | Call an overridden `attributes=` in `from_json` |
-| [rails/rails#61241](https://github.com/rails/rails/pull/61241) | UFC1 | 2026-12-30 | running | Accept unlinked files in Active Storage |
-| [rails/rails#61242](https://github.com/rails/rails/pull/61242) | SEL1 | 2026-12-30 | running | Log errors in streamed templates again |
-| [rails/rails#61244](https://github.com/rails/rails/pull/61244) | CMN1 | 2026-12-30 | running | Keep cache hits for objects that share a cache key |
-| [rails/rails#61245](https://github.com/rails/rails/pull/61245) | AJC1 | 2026-12-30 | running | Send `as: :json` test requests without params as JSON again |
-| [rails/rails#61246](https://github.com/rails/rails/pull/61246) | RLL1 | 2026-12-30 | running | Fix the locals of a renderable object rendered in a controller |
-| [rails/rails#61251](https://github.com/rails/rails/pull/61251) | TRX1 | 2026-12-30 | running | Restore record-specific hidden input ids for Trix |
-| [rails/rails#61252](https://github.com/rails/rails/pull/61252) | RHM1 | 2026-12-30 | running | Don't let changes to `request.host` change the request |
-| [rails/rails#61253](https://github.com/rails/rails/pull/61253) | SLI1 | 2026-12-30 | running | Don't require `in_editor` in Action Text partials with strict locals |
-| [rails/rails#61269](https://github.com/rails/rails/pull/61269) | CSL1 | 2026-12-30 | running | Respect a controller's own `log_warning_on_csrf_failure` |
-| [rails/rails#61270](https://github.com/rails/rails/pull/61270) | CER1 | 2026-12-30 | running | Drop an item's output when its partial returns early |
-| [rails/rails#61353](https://github.com/rails/rails/pull/61353) | FTK1 | 2027-01-01 | running | Don't skip a fork callback when an earlier one is unregistered |
-| [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaiting approval | Accept the job in KarafkaAdapter#stopping? |
-| [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | running | Accept the job in ShoryukenAdapter#stopping? |
+| [rails/rails#61237](https://github.com/rails/rails/pull/61237) | RLC1 | 2026-12-30 | passed | Restore `Rails.application.reloaders.push` |
+| [rails/rails#61238](https://github.com/rails/rails/pull/61238) | TCB1 | 2026-12-30 | passed | Don't escape a tag builder's block twice when it also has content |
+| [rails/rails#61239](https://github.com/rails/rails/pull/61239) | FRJ1 | 2026-12-30 | passed | Call an overridden `attributes=` in `from_json` |
+| [rails/rails#61241](https://github.com/rails/rails/pull/61241) | UFC1 | 2026-12-30 | passed | Accept unlinked files in Active Storage |
+| [rails/rails#61242](https://github.com/rails/rails/pull/61242) | SEL1 | 2026-12-30 | passed | Log errors in streamed templates again |
+| [rails/rails#61244](https://github.com/rails/rails/pull/61244) | CMN1 | 2026-12-30 | passed | Keep cache hits for objects that share a cache key |
+| [rails/rails#61245](https://github.com/rails/rails/pull/61245) | AJC1 | 2026-12-30 | red, known flake | Send `as: :json` test requests without params as JSON again |
+| [rails/rails#61246](https://github.com/rails/rails/pull/61246) | RLL1 | 2026-12-30 | passed | Fix the locals of a renderable object rendered in a controller |
+| [rails/rails#61251](https://github.com/rails/rails/pull/61251) | TRX1 | 2026-12-30 | passed | Restore record-specific hidden input ids for Trix |
+| [rails/rails#61252](https://github.com/rails/rails/pull/61252) | RHM1 | 2026-12-30 | passed | Don't let changes to `request.host` change the request |
+| [rails/rails#61253](https://github.com/rails/rails/pull/61253) | SLI1 | 2026-12-30 | passed | Don't require `in_editor` in Action Text partials with strict locals |
+| [rails/rails#61269](https://github.com/rails/rails/pull/61269) | CSL1 | 2026-12-30 | passed | Respect a controller's own `log_warning_on_csrf_failure` |
+| [rails/rails#61270](https://github.com/rails/rails/pull/61270) | CER1 | 2026-12-30 | passed | Drop an item's output when its partial returns early |
+| [rails/rails#61353](https://github.com/rails/rails/pull/61353) | FTK1 | 2027-01-01 | passed | Don't skip a fork callback when an earlier one is unregistered |
+| [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaits approval | Accept the job in KarafkaAdapter#stopping? |
+| [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | awaits approval | Accept the job in ShoryukenAdapter#stopping? |
 | [byroot/activerecord-typedstore#116](https://github.com/byroot/activerecord-typedstore/pull/116) | ATS1 | 2026-12-31 | awaits approval | Define the store's attribute methods again on Rails 8.2 |
 | [drapergem/draper#969](https://github.com/drapergem/draper/pull/969) | DPR1 | 2026-12-31 | awaits approval | Keep records decorated in jobs on Rails 8.2 |
 | [active-hash/active_hash#353](https://github.com/active-hash/active_hash/pull/353) | AHH1 | 2026-12-31 | awaits approval | Support assigning and querying ActiveHash records on Rails 8.2 |

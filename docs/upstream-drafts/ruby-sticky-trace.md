@@ -30,7 +30,7 @@ puts RubyVM::YJIT.runtime_stats.fetch(:exit_trace_leave) - before
 
 Off and targeted print **0**; global prints **1000**, on both pins. No
 callback remains enabled. The separately gated
-[Lowrail micro](../passes/yjit-regression.md) prices +157 YJIT and +72
+[Lowrail micro](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/passes/yjit-regression.md) prices +157 YJIT and +72
 interpreter Ir per hot call on 4.0.7 after global enable/disable. A targeted
 boot-only cycle exactly matches off. This is not a throughput claim.
 

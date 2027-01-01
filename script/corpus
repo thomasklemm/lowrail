@@ -7,7 +7,7 @@
 # blog must already exist: its ordinary generator itself prepares a database.
 # --casa-production-boot-fixture uses external throwaway credentials and loads
 # only the schema into an explicitly supplied empty local disposable database.
-# This is a boot fixture, not the app's credentials. See docs/helper-discovery.md.
+# This is a boot fixture, not the app's credentials.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 casa_url=${LOWRAIL_CORPUS_DATABASE_URL:-}
@@ -32,14 +32,14 @@ if "$casa_boot_fixture"; then
     echo "--casa-production-boot-fixture requires casa and cannot combine with --source-only" >&2
     exit 2
   fi
-  : "${casa_url:?supply an empty local lowrail_corpus_casa_* database in LOWRAIL_CORPUS_DATABASE_URL; see docs/helper-discovery.md}"
+  : "${casa_url:?supply an empty local lowrail_corpus_casa_* database in LOWRAIL_CORPUS_DATABASE_URL}"
 fi
 dest="$root/.corpus/$dirname"
 mkdir -p "$root/.corpus"
 # The corpus locks are frozen 4.0 locks, whose native gem binaries exclude 4.1; script/census setup gives 4.1.0
 # its own lock variant and passes CORPUS_RUBY_BIN.
 ruby_version=${LOWRAIL_CORPUS_RUBY:-4.0.10}
-# An audited release for the two blogs (docs/rails-pins.md); use a DIRNAME per release.
+# An audited release for the two blogs; use a DIRNAME per release.
 rails=${LOWRAIL_RAILS:-8.1.4}
 mise=$(command -v mise || true)
 mise=${mise:-$HOME/.local/bin/mise}
@@ -97,12 +97,12 @@ RUBY
     sub=. ;;
   campfire-r81)
     # Newest pre-8.2-defaults source; separate fixture, never patch app config.
-    # Dependency-only Ruby 4.0.7 / Rails 8.1.4 overlay: docs/campfire-bench.md.
+    # Dependency-only Ruby 4.0.7 / Rails 8.1.4 overlay.
     rev=02023b0f0cafc4d66e06e43be072cf4d6ca328fa
     repo=https://github.com/basecamp/once-campfire
     sub=. ;;
   campfire-r82)
-    # Separate alpha track: common exact Rails main pin, docs/rails-8.2.md.
+    # Separate alpha track: common exact Rails main pin.
     rev=af4dd9fd599c65e0e0fc1f614ee469f70156ddf5
     repo=https://github.com/basecamp/once-campfire
     sub=. ;;
@@ -117,7 +117,7 @@ RUBY
     repo=https://github.com/basecamp/writebook
     sub=. ;;
   pingcrm)
-    # Public Inertia apps, main/HEAD on 2026-10-20. See docs/m0/inertia.md.
+    # Public Inertia apps, main/HEAD on 2026-10-20.
     rev=22464f822dcf59c4425993dd623780ad44497fda
     repo=https://github.com/ledermann/pingcrm
     sub=. ;;
@@ -130,7 +130,7 @@ RUBY
     repo=https://github.com/inertia-rails/react-starter-kit
     sub=. ;;
   casa)
-    # Rails 8.1.4 dependency-only overlays; see docs/compat.md.
+    # Rails 8.1.4 dependency-only overlays.
     rev=b584d2e6e6ebffe382f34c2ec202d20384d035ca
     repo=https://github.com/rubyforgood/casa
     sub=. ;;

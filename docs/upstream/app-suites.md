@@ -747,7 +747,7 @@ json_api_kit failures are gone and the rest stays.
 
 ## Private Rails app with Inertia Rails
 
-The private app from [the anonymized M0 study](../m0/private-inertia-app.md): authenticated Inertia (React) pages,
+The private app from [the anonymized M0 study](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/m0/private-inertia-app.md): authenticated Inertia (React) pages,
 dashboards, background jobs, PostgreSQL. No application source, names or test counts are recorded here, per that
 study's privacy rules; the app was not changed upstream (no commits, branches or PRs). Ruby 4.0.9 on both trees,
 its locked inertia-rails 3.23.0, PostgreSQL 18.6, the app's own `rails test` with 8 workers and a fixed seed.
@@ -855,7 +855,7 @@ on main `7a78da5a55`. Sol: changes requested, applied.
 9.0), `ActionController::InvalidAuthenticityToken` (renamed to `InvalidCrossOriginRequest`), and
 `ActiveRecord::SchemaDumper.ignore_tables` (use `config.active_record.schema_ignored_tables`).
 
-**Impact on four requests:** [private-inertia-app-82](../m0/private-inertia-app-82.md).
+**Impact on four requests:** [private-inertia-app-82](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/m0/private-inertia-app-82.md).
 
 ## Spree
 

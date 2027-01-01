@@ -26,7 +26,7 @@ are identical, and require-hooks still selects Bootsnap.
 ## Census-free reproduction
 
 Use the Redprints CFP corpus pin and dependency overlay in `script/corpus`
-([compatibility setup](../compat.md)), then run from that app directory.
+([compatibility setup](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/compat.md)), then run from that app directory.
 The verified lock digest was
 `74d2f70ab268cb2de8158152d51fbbb56255fab1370e38e7199731d260275b82`.
 The reproduction uses the app's ordinary identifier history; bare

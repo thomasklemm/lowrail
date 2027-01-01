@@ -1,7 +1,7 @@
 # Lowrail
 
-**Lowrail runs real open-source Rails apps on Rails main, finds the work Rails, Ruby and gems do that nobody needs,
-and sends the smallest exact fix upstream.**
+**Lowrail runs real open-source Rails apps on Rails main, finds work nobody needs and results that went wrong, and
+sends the smallest exact fix to Rails, Ruby or the gem.**
 
 Came here from a pull request? [How we find and measure changes](docs/upstream/method.md) explains its numbers. Want
 to see what your own app allocates? Start with [`lowrail-profile`](#your-own-app).
@@ -12,10 +12,10 @@ to see what your own app allocates? Start with [`lowrail-profile`](#your-own-app
 | --- | --- | --- |
 | [rails/rails#60071](https://github.com/rails/rails/pull/60071) | Without a model-specific translation, messages like "can't be blank" looked up the model's keys twice | `errors.full_messages` with three errors takes 10.2% fewer instructions, 9.5% with YJIT |
 | [rails/rails#60072](https://github.com/rails/rails/pull/60072) | `Accept: */*`, which curl and `fetch()` send, validated all 36 registered formats | A minimal JSON request takes 1.9% less time with ZJIT on Ruby master |
+| [rails/rails#61226](https://github.com/rails/rails/pull/61226) | On unreleased Rails 8.2, removing a user from a project's managers also deleted that user's memberships with other roles | Only the matching memberships are deleted |
 | [ruby/ruby#19680](https://github.com/ruby/ruby/pull/19680) | ZJIT rescanned a method's bytecode for every C call that needed a frame | In one run, a 4,000-call method compiled in 3.4 s instead of 11.1 s |
 | [ruby/ruby#20172](https://github.com/ruby/ruby/pull/20172) | `Time.new` crashed on a zone object that converts to `"UTC"` | No more segfault, on Ruby 3.3 to master |
 | [whomwah/rqrcode_core#57](https://github.com/whomwah/rqrcode_core/pull/57) | Drawing a QR code built temporary big integers | 6,055 objects instead of 45,453 for a two-factor setup code |
-| [PostHog/posthog-ruby#395](https://github.com/PostHog/posthog-ruby/pull/395) | When two optional headers were missing, the middleware copied every request header name twice for each of them | 93 objects per middleware call instead of 369, with 73 keys |
 
 ## Upstream so far
 

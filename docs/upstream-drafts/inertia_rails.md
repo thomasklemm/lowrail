@@ -52,7 +52,7 @@ constructor changed a Hash-subclass case in the first probe. This is a
 correctness feasibility check, not a measurement of the proposed patch.
 
 Lowrail's separate guarded allocation/copy experiment and its actual
-measurements are in [the pass notes](../passes/inertia-config.md). They are
+measurements are in [the pass notes](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/passes/inertia-config.md). They are
 not measurements of this constructor proposal and must not be advertised
 as an upstream request speedup. A maintainer-owned optimization can avoid
 Lowrail entirely, without a manifest, guards or installation overhead.

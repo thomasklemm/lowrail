@@ -1,6 +1,6 @@
 # Decision register
 
-The rules in force, each stated once. **(T)**, or Thomas's name in a heading, marks his decision and covers what stands below it; only he reverses it. The rest are the coordinator's. When a rule changes, replace its text here and move the old wording, with date and reason, to [decisions-archive.md](decisions-archive.md). State, results and incidents belong in the linked docs. The parked lowering prototype has its own file, [decisions-prototype.md](decisions-prototype.md).
+The rules in force, each stated once. **(T)**, or Thomas's name in a heading, marks his decision and covers what stands below it; only he reverses it. The rest are the coordinator's. When a rule changes, replace its text here and move the old wording, with date and reason, to [decisions-archive.md](decisions-archive.md). State, results and incidents belong in the linked docs. Decisions about the archived engine are linked from [prototype.md](prototype.md#its-documents).
 
 ## What needs Thomas
 
@@ -19,7 +19,7 @@ These hold above everything below.
 
 **Lowrail is a discovery tool.** It measures real open-source Rails apps on Rails main, finds avoidable work and wrong results, and upstreams small, exact fixes where the problem lives: Rails, Ruby and ZJIT, central gems. The runtime lowering failed its YJIT gate and Feature #22459 was declined, while the measurements found fixes that maintainers merged ([ledger](upstream/contributions.md)).
 
-* **The lowering engine is archived (T)** at the tag `engine-archive-2026-12-21`, together with `bench/request_pairs.rb`. Restoring it needs Thomas ([how](prototype.md#restoring-the-engine)). Advisory types and MCP are parked ([types-usefulness](types-usefulness.md)). lowrail-profile is developed. Not restarted either: interpreter-instruction pricing, the sealed tier, guarded endpoints, Rails 8.2 re-certification, promotion of #22459.
+* **The lowering engine is archived (T)** at the tag `engine-archive-2026-12-21`, together with `bench/request_pairs.rb`. Restoring it needs Thomas ([how](prototype.md#restoring-the-engine)). Advisory types and MCP are parked ([types-usefulness](https://github.com/thomasklemm/lowrail/blob/a00b00e5cab2ef95e1a90a42a95e8abdbb41a8b0/docs/types-usefulness.md)). lowrail-profile is developed. Not restarted either: interpreter-instruction pricing, the sealed tier, guarded endpoints, Rails 8.2 re-certification, promotion of #22459.
 * **YJIT is the production reference (T).** Interpreter numbers alone don't carry a claim.
 * **Prefer patterns every app runs** (`where`, SELECT compilation, `tag.*`, params) over hotspots of one app. App numbers show breadth; they are not the headline.
 * **Performance PRs need large relevance (T):** the effect reaches many apps or a widely used gem, or moves a whole request, test run or ruby-bench benchmark measurably. Fixes for niche gems and small wins in niche gems or rare paths are recorded as `held` and not opened later as they are. Every item states its reach in `impact` before review.
