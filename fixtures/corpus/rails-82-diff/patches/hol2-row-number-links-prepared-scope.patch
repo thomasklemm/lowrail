@@ -1,0 +1,185 @@
+diff --git a/activerecord/lib/active_record/associations/alias_tracker.rb b/activerecord/lib/active_record/associations/alias_tracker.rb
+index cfd1a41a32..4a5ea4fa07 100644
+--- a/activerecord/lib/active_record/associations/alias_tracker.rb
++++ b/activerecord/lib/active_record/associations/alias_tracker.rb
+@@ -129,7 +129,7 @@ def add_table(name, table)
+         tables[name] = table if table.name == name || !tables.key?(name)
+       end
+ 
+-      attr_reader :aliases
++      attr_reader :aliases, :table_alias_length
+ 
+       # The orders a join of this query asks the query around it for: a join
+       # does not keep the order of a subquery it reads.
+diff --git a/activerecord/lib/active_record/associations/join_dependency.rb b/activerecord/lib/active_record/associations/join_dependency.rb
+index 35460dc9af..89f7775d29 100644
+--- a/activerecord/lib/active_record/associations/join_dependency.rb
++++ b/activerecord/lib/active_record/associations/join_dependency.rb
+@@ -207,30 +207,38 @@ def make_join_constraints(join_root, join_type)
+         def make_constraints(parent, child, join_type)
+           foreign_table = parent.table
+           foreign_klass = parent.base_klass
++          shared = !lateral_join?(child.reflection)
++          link_tracker = nil
+           child.join_constraints(foreign_table, foreign_klass, join_type, alias_tracker) do |reflection, remaining_reflection_chain|
+             joined_table_key = [foreign_table, remaining_reflection_chain]
+             root = reflection == child.reflection
+-            # A `LATERAL` subquery keeps only the records its `LIMIT` picks, and
+-            # takes the links of its chain in, so another association neither
+-            # reads through its tables nor lends it any.
+-            shared = !lateral_join?(child.reflection)
+             table, terminated = @joined_tables[joined_table_key] if shared
+ 
+             if table && (!root || !terminated)
+-              @joined_tables[joined_table_key] = [table, root] if root
+-              next table, true
++              unless root && child.through_join(table, remaining_reflection_chain.second, alias_tracker)&.numbers_links?
++                @joined_tables[joined_table_key] = [table, root] if root
++                next table, true
++              end
+             end
+ 
+             table_name = @references[reflection.name.to_sym]&.to_s
+             table_name ||= unqualified_table_name(reflection, child.reflection)
+ 
+-            table = alias_tracker.aliased_table_for(reflection.klass.arel_table, table_name) do
++            tracker = link_tracker || alias_tracker
++            table = tracker.aliased_table_for(reflection.klass.arel_table, table_name) do
+               name = reflection.alias_candidate(parent.table_name)
+               root ? name : "#{name}_join"
+             end
+ 
++            plan = child.through_join(table, remaining_reflection_chain.second, alias_tracker) if shared && root
++            if plan&.numbers_links?
++              names = plan.scope_has_joins? ? alias_tracker.aliases.dup : Hash.new(0)
++              names[child.table_name] = names[table.name] = names[foreign_table.name] = 1
++              link_tracker = AliasTracker.new(alias_tracker.table_alias_length, names)
++              shared = false
++            end
+             @joined_tables[joined_table_key] ||= [table, root] if shared && join_type == Arel::Nodes::OuterJoin
+-            table
++            next table, false, plan
+           end.concat child.children.flat_map { |c| make_constraints(child, c, join_type) }
+         end
+ 
+diff --git a/activerecord/lib/active_record/associations/join_dependency/join_association.rb b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+index 52a7f4e5fe..097133cc95 100644
+--- a/activerecord/lib/active_record/associations/join_dependency/join_association.rb
++++ b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+@@ -26,9 +26,11 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+           joins = []
+           chain = []
+ 
++          through_join = nil
+           reflection_chain = reflection.chain
+           reflection_chain.each_with_index do |reflection, index|
+-            table, terminated = yield reflection, reflection_chain.drop(index)
++            table, terminated, plan = yield reflection, reflection_chain.drop(index)
++            through_join = plan if index.zero?
+             @table ||= table
+ 
+             if terminated
+@@ -51,16 +53,21 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+             reflection, table = chain[index]
+             klass = reflection.klass
+ 
+-            scope = reflection.join_scope(table, foreign_table, foreign_klass)
++            plan = through_join if index.zero?
++            scope = reflection.join_scope(table, foreign_table, foreign_klass, plan&.scope)
+ 
+             if scope.distinct_on_values.any?
+               raise ArgumentError, "Cannot join or eager load the association '#{reflection.name}', its scope uses distinct_on. Use preload instead."
+             end
+ 
+-            applies = applied_limits(reflection, index, chain.length, scope)
++            applies = plan ? plan.applies : applied_limits(reflection, index, chain.length, scope)
+             # The source picks a record for each record in between, not each owner.
+             reader = applies == :source ? reflection.innermost_source_reflection : reflection
+-            partition = partition_join(scope, alias_tracker, applies, reader, own: index.zero?)
++            if plan && applies == :own
++              partition = plan.partition
++            else
++              partition = partition_join(scope, alias_tracker, applies, reader, own: index.zero?)
++            end
+ 
+             # The source association picks its records for each record in
+             # between, which the join around reads one row of: its subquery is
+@@ -307,6 +314,28 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+           joins
+         end
+ 
++        ThroughJoin = Struct.new(:scope, :applies, :partition) do
++          def numbers_links?
++            applies == :own && partition == :row_number
++          end
++
++          def scope_has_joins?
++            scope.joins_values.any? || scope.left_outer_joins_values.any? ||
++              scope.eager_load_values.any? || scope.includes_values.any?
++          end
++        end
++
++        def through_join(table, next_link, alias_tracker)
++          return unless reflection.through_reflection? && reflection.limits_per_record?
++          return unless alias_tracker.limits_per_record? && alias_tracker.supports_window_functions?
++
++          builder = base_klass.predicate_builder.with(TableMetadata.new(base_klass, table))
++          scope = reflection.merged_join_scope(table, next_link.klass, builder)
++          applies = applied_limits(reflection, 0, nil, scope)
++          partition = partition_join(scope, alias_tracker, applies, reflection, own: true) if applies == :own
++          ThroughJoin.new(scope, applies, partition)
++        end
++
+         # Columns on the associated table used to detect a match in an outer join.
+         def destination_key(parent_klass)
+           first, adjacent = reflection.chain
+diff --git a/activerecord/lib/active_record/reflection.rb b/activerecord/lib/active_record/reflection.rb
+index eb04da6119..a562990713 100644
+--- a/activerecord/lib/active_record/reflection.rb
++++ b/activerecord/lib/active_record/reflection.rb
+@@ -239,9 +239,9 @@ def scopes
+         scope ? [scope] : []
+       end
+ 
+-      def join_scope(table, foreign_table, foreign_klass)
++      def join_scope(table, foreign_table, foreign_klass, klass_scope = nil)
+         predicate_builder = klass.predicate_builder.with(TableMetadata.new(klass, table))
+-        klass_scope = merged_join_scope(table, foreign_klass, predicate_builder)
++        klass_scope ||= merged_join_scope(table, foreign_klass, predicate_builder)
+ 
+         # Add the STI type condition after merging the association scope, so
+         # that it is not removed by a condition on the inheritance column in
+diff --git a/activerecord/test/cases/associations/association_scope_limit_test.rb b/activerecord/test/cases/associations/association_scope_limit_test.rb
+index b9d62cc244..21243f7ba7 100644
+--- a/activerecord/test/cases/associations/association_scope_limit_test.rb
++++ b/activerecord/test/cases/associations/association_scope_limit_test.rb
+@@ -1861,6 +1861,8 @@ class NumberedAuthor < ActiveRecord::Base
+       limits_per_record: true
+     has_many :first_post_comments, -> { order(id: :desc).limit(2) }, through: :first_post,
+       source: :comments, limits_per_record: true
++    has_one :newest_comment, -> { order("posts.id, comments.id DESC") }, through: :first_post,
++      source: :comments, limits_per_record: true
+ 
+     def self.name
+       "NumberedAuthor"
+@@ -1971,6 +1973,20 @@ def test_eager_load_orders_an_owners_rows_by_the_numbers
+       assert_match(/ORDER BY \W?authors\W?\.\W?id\W? ASC, \W?posts\W?\.\W?__row_number\W? ASC\z/, sql)
+     end
+ 
++    def test_eager_load_a_through_association_along_with_its_link
++      posts(:welcome).comments.create!(body: "Newest")
++      ids = ->(author, names) { names.map { |name| Array(author.public_send(name)).map(&:id).sort } }
++
++      [[:posts, :latest_comments], [:first_post, :newest_comment]].each do |names|
++        expected = NumberedAuthor.order(:id).map { |author| ids.(author, names) }
++
++        names.permutation do |order|
++          authors = without_lateral_joins { NumberedAuthor.eager_load(*order).order(:id).to_a }
++          assert_equal expected, authors.map { |author| ids.(author, names) }, order.inspect
++        end
++      end
++    end
++
+     # One of an owner's rows has nothing to be ordered against.
+     def test_eager_load_leaves_the_order_alone_for_a_limit_of_one
+       sql = without_lateral_joins { NumberedAuthor.eager_load(:latest_post).order(:id).to_sql }

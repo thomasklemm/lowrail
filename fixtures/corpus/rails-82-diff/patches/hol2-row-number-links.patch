@@ -1,0 +1,139 @@
+From a0519fd6baf95e89e915679b0bb63b703edb8ca1 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 22:18:00 +0000
+Subject: [PATCH] Keep the links of a numbered `:through` association out of
+ other joins
+
+With `limits_per_record`, `eager_load` of a `:through` association along
+with the association it goes through goes wrong on SQLite and MariaDB:
+
+```ruby
+class Author < ActiveRecord::Base
+  has_many :posts
+  has_many :top_comments, -> { order(id: :desc).limit(2) },
+    through: :posts, source: :comments, limits_per_record: true
+end
+
+Author.eager_load(:posts, :top_comments) # comments past the limit
+Author.eager_load(:top_comments, :posts) # raises StatementInvalid
+```
+
+8441a80f8c fixed this for a `LATERAL` subquery. A subquery that numbers
+the rows takes the links of the chain in as well, so don't share their
+joins there either.
+
+The query around such a subquery can't read the links in it. Name them
+apart from the tables outside, so that a link keeps the name of its table
+for an order written as SQL, and another association can use it too.
+---
+ .../active_record/associations/alias_tracker.rb  |  2 +-
+ .../associations/join_dependency.rb              | 10 ++++++++--
+ .../join_dependency/join_association.rb          | 10 ++++++++++
+ .../associations/association_scope_limit_test.rb | 16 ++++++++++++++++
+ 4 files changed, 35 insertions(+), 3 deletions(-)
+
+diff --git a/activerecord/lib/active_record/associations/alias_tracker.rb b/activerecord/lib/active_record/associations/alias_tracker.rb
+index cfd1a41a32..4a5ea4fa07 100644
+--- a/activerecord/lib/active_record/associations/alias_tracker.rb
++++ b/activerecord/lib/active_record/associations/alias_tracker.rb
+@@ -129,7 +129,7 @@ def add_table(name, table)
+         tables[name] = table if table.name == name || !tables.key?(name)
+       end
+ 
+-      attr_reader :aliases
++      attr_reader :aliases, :table_alias_length
+ 
+       # The orders a join of this query asks the query around it for: a join
+       # does not keep the order of a subquery it reads.
+diff --git a/activerecord/lib/active_record/associations/join_dependency.rb b/activerecord/lib/active_record/associations/join_dependency.rb
+index 35460dc9af..476af2f7eb 100644
+--- a/activerecord/lib/active_record/associations/join_dependency.rb
++++ b/activerecord/lib/active_record/associations/join_dependency.rb
+@@ -207,13 +207,18 @@ def make_join_constraints(join_root, join_type)
+         def make_constraints(parent, child, join_type)
+           foreign_table = parent.table
+           foreign_klass = parent.base_klass
++          if child.numbers_links?(alias_tracker)
++            # The query around the subquery can't read the links, so it can use their names too.
++            names = Hash.new(0).merge!(child.table_name => 1, foreign_table.name => 1)
++            link_tracker = AliasTracker.new(alias_tracker.table_alias_length, names)
++          end
+           child.join_constraints(foreign_table, foreign_klass, join_type, alias_tracker) do |reflection, remaining_reflection_chain|
+             joined_table_key = [foreign_table, remaining_reflection_chain]
+             root = reflection == child.reflection
+             # A `LATERAL` subquery keeps only the records its `LIMIT` picks, and
+             # takes the links of its chain in, so another association neither
+             # reads through its tables nor lends it any.
+-            shared = !lateral_join?(child.reflection)
++            shared = !lateral_join?(child.reflection) && !link_tracker
+             table, terminated = @joined_tables[joined_table_key] if shared
+ 
+             if table && (!root || !terminated)
+@@ -224,7 +229,8 @@ def make_constraints(parent, child, join_type)
+             table_name = @references[reflection.name.to_sym]&.to_s
+             table_name ||= unqualified_table_name(reflection, child.reflection)
+ 
+-            table = alias_tracker.aliased_table_for(reflection.klass.arel_table, table_name) do
++            tracker = link_tracker && !root ? link_tracker : alias_tracker
++            table = tracker.aliased_table_for(reflection.klass.arel_table, table_name) do
+               name = reflection.alias_candidate(parent.table_name)
+               root ? name : "#{name}_join"
+             end
+diff --git a/activerecord/lib/active_record/associations/join_dependency/join_association.rb b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+index 52a7f4e5fe..a462cffce4 100644
+--- a/activerecord/lib/active_record/associations/join_dependency/join_association.rb
++++ b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+@@ -307,6 +307,16 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+           joins
+         end
+ 
++        # Whether the subquery that numbers the rows takes in the links of the chain.
++        def numbers_links?(alias_tracker)
++          return false unless reflection.through_reflection? && reflection.limits_per_record?
++
++          link, next_link = reflection.chain
++          scope = link.merged_join_scope(link.klass.arel_table, next_link.klass, link.klass.predicate_builder)
++          applied_limits(link, 0, nil, scope) == :own &&
++            partition_join(scope, alias_tracker, :own, link, own: true) == :row_number
++        end
++
+         # Columns on the associated table used to detect a match in an outer join.
+         def destination_key(parent_klass)
+           first, adjacent = reflection.chain
+diff --git a/activerecord/test/cases/associations/association_scope_limit_test.rb b/activerecord/test/cases/associations/association_scope_limit_test.rb
+index b9d62cc244..21243f7ba7 100644
+--- a/activerecord/test/cases/associations/association_scope_limit_test.rb
++++ b/activerecord/test/cases/associations/association_scope_limit_test.rb
+@@ -1861,6 +1861,8 @@ class NumberedAuthor < ActiveRecord::Base
+       limits_per_record: true
+     has_many :first_post_comments, -> { order(id: :desc).limit(2) }, through: :first_post,
+       source: :comments, limits_per_record: true
++    has_one :newest_comment, -> { order("posts.id, comments.id DESC") }, through: :first_post,
++      source: :comments, limits_per_record: true
+ 
+     def self.name
+       "NumberedAuthor"
+@@ -1971,6 +1973,20 @@ def test_eager_load_orders_an_owners_rows_by_the_numbers
+       assert_match(/ORDER BY \W?authors\W?\.\W?id\W? ASC, \W?posts\W?\.\W?__row_number\W? ASC\z/, sql)
+     end
+ 
++    def test_eager_load_a_through_association_along_with_its_link
++      posts(:welcome).comments.create!(body: "Newest")
++      ids = ->(author, names) { names.map { |name| Array(author.public_send(name)).map(&:id).sort } }
++
++      [[:posts, :latest_comments], [:first_post, :newest_comment]].each do |names|
++        expected = NumberedAuthor.order(:id).map { |author| ids.(author, names) }
++
++        names.permutation do |order|
++          authors = without_lateral_joins { NumberedAuthor.eager_load(*order).order(:id).to_a }
++          assert_equal expected, authors.map { |author| ids.(author, names) }, order.inspect
++        end
++      end
++    end
++
+     # One of an owner's rows has nothing to be ordered against.
+     def test_eager_load_leaves_the_order_alone_for_a_limit_of_one
+       sql = without_lateral_joins { NumberedAuthor.eager_load(:latest_post).order(:id).to_sql }
+-- 
+2.55.0
+

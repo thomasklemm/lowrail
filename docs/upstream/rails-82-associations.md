@@ -140,24 +140,8 @@ was never pushed. Main's fix leaves out `has_one :through`, since `reads_one_rec
     under `eager_load`: there `reader` is the `has_many` source. `reader.has_one? || self.reflection.has_one?` fixes
     it too with nothing newly wrong in the probe and the scope tests green on SQLite and PostgreSQL; it is left for
     Thomas to decide, since it goes beyond the one line.
-  * **An ordered `has_one :through` without an offset** (`-> { order(id: :desc) }, through: :first_post`) is wrong
-    under `eager_load` on main `e74ea732ce`; nested through too. It is never split per owner. That is **HOL2**,
-    `held`, with no head ready to open. Splitting it per owner (`b495e4bec6`, stacked on HOL1) fixed the probe shapes
-    but hid the link table inside the subquery, so eager loading the link beside it or filtering on the link's table
-    raised `StatementInvalid` on all three databases where main runs. Astra's narrower alternative matches the key of
-    the first record in that order with a correlated `LIMIT 1`, for an ordered `has_one` through one link to a
-    collection. It needs no HOL1, keeps those queries working and fixes most ordered shapes in the probes, but not
-    nested through. It was not adopted: a seven-part guard that still leaves nested through wrong, in code that
-    changes daily. Both patches are kept:
-    [split per owner](../../fixtures/corpus/rails-82-diff/patches/hol2-has-one-through-order-limits-per-record.patch)
-    and [correlated key](../../fixtures/corpus/rails-82-diff/patches/hol2-alternative-correlated-key.patch). The
-    [queue item](../../bench/upstream/pr-queue/items/HOL2.md) holds an issue draft for Thomas instead, with a
-    [script](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_through_order_issue.rb) that fails on main
-    `e74ea732ce` on SQLite: `eager_load` loads comment 1 where lazy loading and `preload` load comment 2.
-    A [simplified version](../../fixtures/corpus/rails-82-diff/patches/hol2-simplified-match-one-record.patch)
-    that reuses `match_one_record` for the association itself was tried too and dropped: its aliased subquery loads
-    the wrong comment for an order written as SQL (`order("comments.id DESC")`) on PostgreSQL and for
-    `fallback_order` on SQLite, and nested through stays wrong.
+  * **An ordered `has_one :through` without an offset** was **HOL2**. Rails fixed the reported query on 2026-12-30
+    (`9bf344551e`, rails/rails 61210), and HOL2 is `superseded`; see [below](#hol2-what-rails-fixed-and-what-is-left).
   * An offset on the through link returns wrong rows under `eager_load`; offsets on both links raise
     `NoMethodError` (`undefined method 'right' for nil`) on the window adapters.
   * `preload` differs from lazy loading for a nested through with an offset, a source that is itself a through,
@@ -172,6 +156,39 @@ was never pushed. Main's fix leaves out `has_one :through`, since `reads_one_rec
 With the option on, main matches lazy loading more often than with it off: 109–151 oracle failures per adapter
 against 220–265 with it off, and none new except MariaDB picks among tied or unordered rows. That does not show
 general parity.
+
+## HOL2: what Rails fixed and what is left
+
+Checked on main `789de24219` (2027-01-01) with SQLite, MariaDB 11.8, PostgreSQL 17 and MySQL 8.4.
+
+* **The issue's script passes on main.** Rails now picks the record per owner in a subquery, as a `limit(1)` does.
+  Alone, `eager_load` equals lazy loading for hash, Arel and SQL-string orders, ranked and `where` scopes, an offset on
+  the association or its link, nested through and composite keys (15 generated data sets per database).
+* **`distinct` on PostgreSQL and MySQL:** `eager_load` and `preload` are right. Lazy loading raises, with and without
+  `limits_per_record`, because the reader adds the link's order to a `SELECT DISTINCT`. That is a separate reader bug.
+* **Nested through a `has_one :through` that picks its own record:** all three strategies ignore that pick when the
+  association is loaded alone. kamipo documents this in 61371. With the link named first, SQLite and MariaDB apply it.
+* **`fallback_order` alone** doesn't match lazy loading on any of the four. After an order that leaves ties it can also
+  differ on MariaDB and MySQL.
+* **`preload`** still raises for an order on the link's table, and can differ from lazy loading when the association has
+  a `where` of its own. `eager_load` is right in both.
+* **A condition on the link's table raises on all four** when only the association is eager loaded. It ran before 61210.
+* **Left on SQLite and MariaDB:** a picking `:through` association next to its link loads too many records
+  (`eager_load(:posts, :top_comments)`) or raises (`eager_load(:top_comments, :posts)`)
+  ([repro](../../fixtures/corpus/rails-82-diff/assoc/repro/has_one_through_link_sibling.rb)).
+
+Two attempts at that last case were dropped. [The first](../../fixtures/corpus/rails-82-diff/patches/hol2-row-number-links.patch)
+(`a0519fd6ba`, never pushed) stopped sharing the link and named it apart inside the subquery. Its suites were green on
+SQLite and PostgreSQL, but it predicted the subquery before the table had its alias, so `distinct` scopes and
+schema-qualified self-joins that run on main raised, and scopes ran twice.
+[The second](../../fixtures/corpus/rails-82-diff/patches/hol2-row-number-links-prepared-scope.patch), from Astra's
+review, prepares the scope once on the real table: 52 added lines in four files. In 40 generated seeds on SQLite, 6 eager
+loads that are right on main raise. Each includes an association whose source joins `posts` in SQL, and whose `eager_load` raises alone
+on main. It can probably be patched further, but each round has found another collision between names inside and outside the
+subquery. The [queue item](../../bench/upstream/pr-queue/items/HOL2.md) has a draft comment for the issue. The three attempts of
+2026-12-29 are kept as patches next to these ([split per owner](../../fixtures/corpus/rails-82-diff/patches/hol2-has-one-through-order-limits-per-record.patch),
+[correlated key](../../fixtures/corpus/rails-82-diff/patches/hol2-alternative-correlated-key.patch),
+[`match_one_record`](../../fixtures/corpus/rails-82-diff/patches/hol2-simplified-match-one-record.patch)).
 
 ## Reach into apps
 
@@ -208,3 +225,6 @@ unadopted source variant, and test and suite logs on head and base.
 (10 KB): HOL2's rejected head `b495e4bec6` and Astra's alternative, with probes, edge cases and test and suite logs.
 [`runs-2026-12-29-hol2-simplified.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/f79dcfa4f6cbcc4a3268fc8877e43be9e70d69e2/bench/upstream/rails_82_assoc/runs-2026-12-29-hol2-simplified.tar.xz)
 (5 KB): the simplified HOL2 attempt, with probe and edge-case outputs against main.
+[`runs-2027-01-01-hol2.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/7bb59f2764ce7e7f04c26d7bc1542832237caf72/bench/upstream/rails_82_assoc/runs-2027-01-01-hol2.tar.xz)
+(253 KB): the probes and generated cases on main before and after the Rails fix and on both dropped attempts, the
+reviewers' scripts and the suite summaries.
