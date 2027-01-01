@@ -5,9 +5,9 @@ kind: fix
 area: "Active Job adapter"
 reviewer: mensfeld
 branch: accept-job-in-stopping
-head: "4d593c6440f44865527aa59932e3a57b0f5f0d4a"
+head: "29483b4acde8e2d67c715da4705be134385c95b9"
 base: main
-built_on: "f8d3c03431bc69f8ed0f369691b21c8e4733ecf8"
+built_on: "88fd28eaea2d0965c47a63d3d64844c8a404518c"
 tracker: [rails/rails#57472]
 depends_on: []
 stacked_on:
@@ -21,7 +21,7 @@ contributing: "README: fork, feature branch, PR; no CONTRIBUTING, PR template or
 ci: {head: "4d593c6440f44865527aa59932e3a57b0f5f0d4a", ran: ["bundle exec rspec, Ruby 4.1.0: 1065 examples, 0 failures", "bundle exec rake spec:integration, Ruby 4.1.0, on a5034d4598, which differs only in CHANGELOG.md: 237 of 238 pass; config/daemon fails on the base too and passes on both with Ruby 4.0.10", "yard-lint lib/ clean; rubocop reports nothing in the changed files (CI runs neither)"], skipped: ["Ruby 3.3, 3.4 and 4.0 for the full suites", "the integration suite on the exact head"]}
 state: ready
 pr: 1315
-note: "2026-12-30: opened with Thomas's OK. He also approved the fork; the commit is kept as bench/upstream/stopping_job/shoryuken.patch."
+note: "2027-01-01: merged main 88fd28eaea for a CHANGELOG.md conflict, both sides kept, pushed without force; no other file changed against main than before. spec/lib/active_job: 143 examples pass, and the new one fails without the fix. 2026-12-30: opened with Thomas's OK. He also approved the fork; the commit is kept as bench/upstream/stopping_job/shoryuken.patch."
 ownership: {date: 2026-12-30, checked: ["open PRs naming enqueue_after_transaction_commit?, stopping? that change CHANGELOG.md, lib/active_job/queue_adapters/shoryuken_adapter.rb","rails/rails#57472 and what references it"], hits: ["tracker: rails/rails#57472 (merged): Active Job: pass job to `stopping?` for fine-grained control over interruption","references rails/rails#57472: bensheldon/good_job#1775 (issue, open, mildred): feature: ability to cancel a running job","references rails/rails#57472: bensheldon/good_job#1913 (PR, open, bdewater-thatch): Make Active Job continuation jobs resilient against non-graceful shutdowns","references rails/rails#57472: rails/solid_queue#806 (issue, open, epugh): No supported way to cancel a job that is already executing!","references rails/rails#57472: karafka/karafka#3768 (PR, open, thomasklemm): Accept the job in KarafkaAdapter#stopping?"]}
 passes:
   - {reviewer: astra, orb: TU-035NmtvUcBCtFSfITD4z6S, head: "a5034d4598f7c90e618041d79749a05296c29a20", date: 2026-12-30, verdict: changes, open: "text only: not every failed checkpoint enqueues the job again"}

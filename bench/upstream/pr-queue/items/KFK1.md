@@ -5,9 +5,9 @@ kind: fix
 area: "Active Job adapter"
 reviewer: mensfeld
 branch: accept-job-in-stopping
-head: "90c647308e35de77f40e43a63d7cf22755e61ce0"
+head: "6f0812ff9f9e4b7bd7efcebd6998490ea78bd777"
 base: master
-built_on: "59caec99653c7f4961c54a6dd7508df11d89a873"
+built_on: "7dba27493907c862e59ec7ec74f2ea2a010434a8"
 tracker: [rails/rails#57472]
 depends_on: []
 stacked_on:
@@ -21,7 +21,7 @@ contributing: "CONTRIBUTING: PR with tests; the description explains the change 
 ci: {head: "7c85e192af339562ae06e9ab9ec2b5fef23f3df0", ran: ["bin/tests, Ruby 4.1.0, on 45150e14fc, which differs only in CHANGELOG.md: regular, fork and pro, 0 failures", "rubocop and yard-lint lib/ on 45150e14fc: clean", "bin/integrations integrations/rails/, Ruby 4.1.0: 57 of 57 pass", "bin/integrations strategies/aj, Ruby 4.1.0: all OSS specs pass"], skipped: ["all Pro integration specs: they need a paid license token; one of them calls the adapter's stopping? without a job", "the other OSS integration specs: not run, none calls the adapter's stopping?", "Ruby 3.3, 3.4 and 4.0", "JRuby", "lostconf, license checksum and multi-broker jobs"]}
 state: ready
 pr: 3768
-note: "2026-12-31: merged master 38adac15 to clear a conflict in CHANGELOG.md, both sides kept, pushed without force; diff against master unchanged. The adapter test passes with the fix and fails without it on that merge; the full suite needs Kafka and was left to their CI. 2026-12-30: opened with Thomas's OK. No Pro file defines or overrides the adapter's stopping?; Pro uses this adapter, so it gets the fix too."
+note: "2027-01-01: merged master 7dba274939 for another CHANGELOG.md conflict, both sides kept, pushed without force; no other file changed against master than before. The adapter test passes with the fix and fails without it. 2026-12-31: merged master 38adac15 to clear a conflict in CHANGELOG.md, both sides kept, pushed without force; diff against master unchanged. The adapter test passes with the fix and fails without it on that merge; the full suite needs Kafka and was left to their CI. 2026-12-30: opened with Thomas's OK. No Pro file defines or overrides the adapter's stopping?; Pro uses this adapter, so it gets the fix too."
 ownership: {date: 2026-12-30, checked: ["open PRs naming stopping? that change CHANGELOG.md, lib/active_job/queue_adapters/karafka_adapter.rb","rails/rails#57472 and what references it"], hits: ["names stopping?, changes its file (1 open PRs name it): karafka/karafka#3153 (PR, open, mensfeld): Ractor-based deserialization engine (#2938/#3152)","tracker: rails/rails#57472 (merged): Active Job: pass job to `stopping?` for fine-grained control over interruption","references rails/rails#57472: bensheldon/good_job#1775 (issue, open, mildred): feature: ability to cancel a running job","references rails/rails#57472: bensheldon/good_job#1913 (PR, open, bdewater-thatch): Make Active Job continuation jobs resilient against non-graceful shutdowns","references rails/rails#57472: rails/solid_queue#806 (issue, open, epugh): No supported way to cancel a job that is already executing!"]}
 passes:
   - {reviewer: astra, orb: TU-035NmtvUcBCtFSfITD4z6S, head: "45150e14fc21c0a8e89de672f1b83f6db28fbf98", date: 2026-12-30, verdict: changes, open: "text only: Karafka without Pro cannot send a resume with the default wait"}
