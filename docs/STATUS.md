@@ -25,6 +25,9 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 * **Rails slots.** GitHub allows us 15 open Rails PRs, and all are taken. Fifteen reviewed fixes wait; the next one opens
   whenever one merges. Order: SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, TEL1, FP1, SXE1,
   DEP1, TGZ1, FP4, FP6.
+* **ZSC1, ZJIT and per-request singleton classes.** A thread ports the prototype to current Ruby master, tests the risk of a
+  guard that keeps failing, and drafts a comment on Shopify/ruby issue 1120 for Thomas ([record](upstream/zjit-singleton-class.md)).
+* **Rails 8.2 cost, the gaps.** Hackatime under YJIT and the cause of `UploadNamesFileJob`'s rise ([report](upstream/rails-82-vs-81-cost.md)).
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
 ledger under [Held](upstream/contributions.md#held). Leads to take up next are ranked in the
