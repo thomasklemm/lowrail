@@ -724,8 +724,8 @@ None.
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)
   found FP4 to FP10. FP5, FP4 and FP6 passed both reviews and wait for Rails slots. FP6 covers FP7.
   FP8 to FP10 and the `head` options case found during review (FP11) are held.
-- **GBD1, `body:` of a GET request in integration tests (2026-12-30).** [Reviewed](../../bench/upstream/pr-queue/items/GBD1.md) and held: only a new
-  test option is wrong, and the fix takes 14 lines and private rack-test methods.
+- **GBD1, `body:` of a GET request in integration tests (2026-12-30).** [Reviewed](../../bench/upstream/pr-queue/items/GBD1.md) and queued on
+  2027-01-01: the new test option is documented to send a body. First held because the case is rare and the fix calls private rack-test methods.
 - **Rails 8.2 cache multi reads (2026-12-30).** Opened as #61244: [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits
   for two objects with one cache key. Default Redis [regressed](rails-82-differential.md) without a local cache in
   #57004, then warm hits and `redis:` regressed in #60918. [CRM1](../../bench/upstream/pr-queue/items/CRM1.md)

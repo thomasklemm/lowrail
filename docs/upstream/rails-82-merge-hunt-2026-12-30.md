@@ -130,7 +130,7 @@ merges). **Twelve faults, each with a small fix.** Eleven are regressions from 8
 | **[TCB1](../../bench/upstream/tcb1/README.md)** | 56293 | `tag.p("a") { ... }` escapes the block's HTML | rails/rails 61238 |
 | **[FRJ1](../../bench/upstream/frj1/README.md)** | 51781 | `from_json` skips a model's own `attributes=` | rails/rails 61239 |
 | **[SEL1](../../bench/upstream/sel1/README.md)** | 56625 | Errors in streamed templates are no longer logged | rails/rails 61242 |
-| **[GBD1](../../bench/upstream/gbd1/README.md)** | 57140 | `body:` on a GET test request goes into the URL | Held |
+| **[GBD1](../../bench/upstream/gbd1/README.md)** | 57140 | `body:` on a GET test request goes into the URL | Queued |
 
 Trees: 8-1-stable `7cde816f02`, main `8fee28d687`; Ruby 4.1.0. Each item records what ordinary code hits the fault and who was found.
 
