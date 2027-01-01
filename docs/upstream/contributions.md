@@ -605,7 +605,7 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
   - [#61269](https://github.com/rails/rails/pull/61269) (CSL1), respect a controller's own `log_warning_on_csrf_failure` ([item](../../bench/upstream/pr-queue/items/CSL1.md)). **Ready**, opened 2026-12-30, head `9abff1724f`.
   - [#61270](https://github.com/rails/rails/pull/61270) (CER1), drop an item's output when its partial returns early ([item](../../bench/upstream/pr-queue/items/CER1.md)). **Ready**, opened 2026-12-30, head `525f7f7c84`.
   - [#61353](https://github.com/rails/rails/pull/61353) (FTK1), don't skip a fork callback when an earlier one is unregistered ([item](../../bench/upstream/pr-queue/items/FTK1.md)). **Ready**, opened 2027-01-01, head `c25e9c9c0d`.
-  - [#61364](https://github.com/rails/rails/pull/61364) (RIN1), pass `locals:` to `render_in` only when there are locals ([item](../../bench/upstream/pr-queue/items/RIN1.md)). **Ready**, opened 2027-01-01, head `0742cee9f5`.
+  - [#61364](https://github.com/rails/rails/pull/61364) (RIN1), pass `locals:` to `render_in` only when there are locals ([item](../../bench/upstream/pr-queue/items/RIN1.md)). **Ready**, opened 2027-01-01, head `805ab3ae88`.
 
 ### Importmap — rails/importmap-rails
 
