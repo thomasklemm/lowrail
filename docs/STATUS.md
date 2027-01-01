@@ -20,7 +20,7 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 ## Running now
 
 * **Gems on Rails main.** [Round 3](upstream/ecosystem-round-3.md) ran the suites of 199 gem repositories. Fixes for
-  activerecord-typedstore, draper and active_hash are open; AJK2 and INF1 wait for a Rails slot.
+  activerecord-typedstore, draper and active_hash are open; AJK2 waits for a Rails slot.
 * **More regressions in Rails main.** A fourth pass over the newest merges, and two recorded bugs: `dup` after a column
   reset, and `increment!` with `touch:` on a readonly `updated_at` ([record](../bench/upstream/siblings_1230/README.md)).
 * **Rails slots.** GitHub allows 15 open Rails PRs. The next reviewed fix opens whenever one merges.

@@ -247,7 +247,7 @@ raises "no such column: kids_books.n". 61338 fixed the reader, which raised on 8
 
 **A limit on a `disable_joins` association (61346).** If a record is repeated, `clubs.limit(3).pluck("clubs.id")` gives two values instead of three, and
 `Club.from(clubs.limit(3), :clubs).count` gives 2. `pluck(:id)` is right. The limit picks rows `[1, 2, 2]`, and the query then asks for the ids 1 and 2.
-DJO2 doesn't change it. It waits for DJO2's merge with the other limit faults: kamipo asked for DJO2's present shape. The other faults of that merge were known before this pass.
+Checked again after DJO2's merge (main e0ab9a5c59, [script](../../bench/upstream/limits_audit/repeated_record_limits.rb)): this stays, and so do grouped counts and `eager_load(…).limit(3)` with `update_all` or `delete_all`. Each needs a record that the association returns more than once. 8.1.4.1 is wrong or raises in most of these cases too; only `update_all` and `delete_all` with `eager_load` on an unordered association and the `from` count on an unordered one were right there. No PR: too rare, and the fix would undo how 61346 picks the limited records.
 
 The open PRs 61306 and 61332 don't change the first three. The reproduced and reviewed comment for them is in [this text](../upstream-drafts/rails-through-preload-sql-string.md), posted with Thomas's OK on 2027-01-01 ([comment](https://github.com/rails/rails/pull/61212#issuecomment-8280016850)). Each came from a bisect over first-parent merges.
 

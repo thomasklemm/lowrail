@@ -16,13 +16,13 @@ alternative_of:
 thread: T-01a2cbd1-7f87-7620-9864-7e414210eb3b
 evidence: [bench/upstream/inf1]
 impact: "Unreleased 8.2 regression since 2026-07-01: booting a second Rails application in one process raises FrozenError. sentry-rails' suite boots an application per example: 762 of 817 examples fail on main, 14 on 8-1-stable, 42 on main with the fix (the rest are known gem-side changes). Apps rarely boot twice; suites of gems and engines do."
-rank: 3
+rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "cffc03bc560ab4feb65639c13e990253ed0abf39", ran: ["bundle exec rake test in activesupport, Ruby 4.1.0: 7291 runs, no failures", "railties test/application/active_support_railtie_test.rb", "bundle exec rubocop on the changed files", "sentry-rails' suite on the branch, one seed"], skipped: ["the rest of railties", "the other Ruby versions of the CI matrix"]}
-state: reviewed
+state: superseded
 pr:
-note: "2026-12-31: the commit message named the causing PR by number; reworded on a new branch, same patch as 1bfd18c03d, whose branch is not to be used. Found by sentry-rails in the ecosystem round 3."
+note: "2027-01-01: superseded by rails/rails 61310 (MIbtehajNasar, merged by rafaelfranca 2026-12-31), the same early return in Uncountables#freeze. Nothing to open. 2026-12-31: the commit message named the causing PR by number; reworded on a new branch, same patch as 1bfd18c03d, whose branch is not to be used. Found by sentry-rails in the ecosystem round 3."
 ownership: {date: 2026-12-31, checked: ["open PRs cross-referencing #57922","open PRs naming freeze that change activesupport/lib/active_support/inflector/inflections.rb"], hits: []}
 passes:
   - {reviewer: thomas, head: "cffc03bc560ab4feb65639c13e990253ed0abf39", date: 2026-12-31, verdict: approve, open: "standing approval for reviewed Rails bug fixes; the coordinator ran the new test with and without the fix on current main"}

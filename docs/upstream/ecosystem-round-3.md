@@ -7,8 +7,8 @@ lockfiles of the census apps. A failure counts only if it fails in both runs on 
 
 **Result:** 246 suites from 199 gem repositories (49 from the earlier rounds, 150 new), about
 102,000 tests per run. 197 of the repositories ran: 43 have failures that are new on main, 154 have none. Two did not run.
-Five Rails regressions came out of it: two are ready to open (AJK2, INF1), one waits for another open PR (RBK1), and two already
-have a fix from someone else (UCR1, ESC1). Five gems have a patch here that waits for a fork: draper, active_hash,
+Five Rails regressions came out of it: one is ready to open (AJK2), one waits for another open PR (RBK1), and three
+have a fix from someone else (INF1, UCR1, ESC1). Five gems have a patch here that waits for a fork: draper, active_hash,
 logstasher, activerecord-typedstore and rspec-activemodel-mocks. The other failures are deliberate Rails changes that the gems have to follow, or
 tests that need a change.
 
@@ -36,7 +36,7 @@ Many suites needed setup edits for Ruby 4.1 or for removed settings. They are th
 | AJK2 | `ActiveJob::Arguments.serialize` turns keyword arguments collected with `ruby2_keywords` into a positional Hash; ViewComponent's `render_later` with keyword arguments usually raises in the job | view_component | rails/rails 60468 | fork branch `ajk2-serialize-flagged-keywords`, two approvals |
 | RBK1 | After a rollback, a record with a single timestamp primary key has the seconds as its id; the next save writes that key on SQLite and raises on PostgreSQL | active_type | rails/rails 57638 | fork branch `rbk1-time-primary-key-rollback`, two approvals; held for the open rails/rails 61249, which rewrites the same method |
 | UCR1 | On PostgreSQL, `remove_unique_constraint :table, :column` raises `ArgumentError` when the constraint has a custom name or was made from an index. A rollback written that way fails. A bulk `change_table` with `using_index:` still drops an unrelated constraint | strong_migrations (2 failures on PostgreSQL), online_migrations (1) | rails/rails 60193, `28309bc919` | not built: wtn has the same fix with tests open on his own fork (wtn/rails 23, `26f8fe242c`, since 2026-12-15), but not in rails/rails. strong_migrations passes with it ([probe](../../bench/upstream/ucr1)) |
-| INF1 | Booting a second Rails application in one process raises `FrozenError`, because Rails freezes the inflections after each boot and the second freeze changes a frozen object | sentry-rails (817 examples: 14 and 4 failures on 8-1-stable, 762 and 709 on main, 42 on main with the fix in one seed) | rails/rails 57922 | fork branch `inf1-freeze-inflections-twice`, two approvals ([probe](../../bench/upstream/inf1)) |
+| INF1 | Booting a second Rails application in one process raises `FrozenError`, because Rails freezes the inflections after each boot and the second freeze changes a frozen object | sentry-rails (817 examples: 14 and 4 failures on 8-1-stable, 762 and 709 on main, 42 on main with the fix in one seed) | rails/rails 57922 | fixed by someone else: rails/rails 61310, merged 2026-12-31 ([probe](../../bench/upstream/inf1)) |
 | ESC1 | `establish_connection` with an equal hash or URL keeps the old pool, so a dropped or replaced database stays connected and an in-memory one keeps its tables | rails_event_store (162 failures), database_cleaner-active_record (14), active_hash (1) | rails/rails 58306 | already reported as 59028, with 59029 and 59135 open; not built here |
 
 The ESC1 counts come from runs with a local fix: rails_event_store and database_cleaner-active_record then have no failure,
@@ -148,7 +148,7 @@ failures. It is therefore missing in `summary.md`; its runs are in the raw archi
 
 ## What needs Thomas
 
-Decided on 2026-12-31: ATS1, DPR1 and AHH1 are open, AJK2 and INF1 open when a Rails slot is free, and the patches for logstasher and rspec-activemodel-mocks stay here.
+Decided on 2026-12-31: ATS1, DPR1 and AHH1 are open, AJK2 opens when a Rails slot is free (INF1 was fixed by someone else the same day), and the patches for logstasher and rspec-activemodel-mocks stay here.
 
 - RBK1: wait for rails/rails 61249, or suggest the fix there.
 - UCR1: whether to ask wtn to open his fix in rails/rails before 8.2.

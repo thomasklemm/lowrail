@@ -277,9 +277,30 @@ Buildkite.
 | `AdapterConnectionTest`, pinned connection lost inside a dirty transaction (sqlite3:ractor) | 21 | Dec 11–24 | not seen since; the Ractor proxy was reworked on Dec 26–28 |
 | `SchemaDumperTest#test_schema_dumps_index_type` (MariaDB) | 19 | Dec 8–25 | not a flake: fails on pull requests with an older base |
 | `ChangeGeneratorTest`, `DevcontainerGeneratorTest` | 12 | Nov 24–Dec 25 | not a flake: a json deprecation warning, older bases |
-| `TestUnconnectedAdapter` | 7 | to Dec 15 | not seen since; rails/rails#59174 is still open |
+| `TestUnconnectedAdapter` | 7 | to Dec 15 | seen again on Dec 30, see the update of 2027-01-01 |
 | `ParallelizationTest`, work stealing | 6 | to Dec 28 | rails/rails#61104 |
 | `ServerTest`, restart with a custom pid file | 5 | to Nov 27 | rails/rails#60003 |
 
 Outside Rails: 7-2-stable's Action Cable jobs time out in every nightly build since at least Nov 23 (8-0-stable's did
 until Dec 6). The bug report template test also failed once on a refused Chrome download (138992).
+
+## Update 2027-01-01: builds 141046–141430
+
+**No new flake needs a PR of ours.** FTK1 is open as rails/rails#61353. Of the rest, only `TestUnconnectedAdapter` still
+comes back on main, and someone else's PR fixes it.
+
+| Test | Seen in builds | Cause | Status |
+|---|---|---|---|
+| `TestUnconnectedAdapter` (sqlite3:ractor) | 141102, Dec 30; seven more builds since Nov 29 | `discard_pools!` in its setup discards the leased pools of `models/contact.rb` | rails/rails#59174 (Kutomore) is open since October, see below |
+| `CalculationsTest`, `eager_load` with a scope that joins on the owner's table | 6 on Dec 31 | expected an order within a batch | fixed by rails/rails#61308 |
+| `AdapterThreadSafetyTest#test_#active?_is_synchronized` (trilogy, MySQL 5.7) | 140978, 141123 | see the PR | fixed by rails/rails#61277 |
+| `NamingUsingRelativeModelNameTest` in a Ractor | 140739, 141241 | I18n is not Ractor-safe | skipped on main until ruby-i18n/i18n#741 |
+| `CollectionCacheKeyTest`, `eager_load` | Dec 31 | | fixed by rails/rails#61334 |
+| `ConnectionPoolFiberTest`, disconnect preempts waiting threads | 141133; once since its rewrite on Dec 8 | a thread waited 1.49 s against a 1 s timeout | too rare |
+| `DirtyTest#test_partial_insert_off_with_unchanged_default_function_attribute` | 141422 | 2.2 s between insert and check, 1.1 s allowed | too rare |
+| `ConnectionPoolThreadTest#test_unpin_during_a_disconnect_does_not_raise` | 141275 | not established | once |
+| `Mysql2AdapterTest`, discarded connection in a forked child | 141429 | the child got a SIGKILL | once |
+
+`TestUnconnectedAdapter`, checked on main e0ab9a5c59 with Ruby 4.1.0 and `ARCONN=sqlite3_ractor`: with `models/contact.rb`
+loaded first, 2 of its 3 tests fail in 3 of 3 runs (`undefined method 'lease' for nil`); without it, none. With the diff of
+rails/rails#59174, which removes the `discard_pools!` call as matthewd suggested, 3 of 3 runs pass.
