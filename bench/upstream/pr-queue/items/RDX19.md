@@ -22,9 +22,9 @@ rank: 2
 risky: true
 contributing: "CONTRIBUTING: tests, clippy, rustfmt and rubocop; no CHANGELOG or sign-off asked. No PR template, no rule about AI (AGENTS.md has instructions for agents). CLA check on the PR"
 ci: {head: "cbacb86eea", ran: ["bundle exec rake lint", "bundle exec rake compile", "bundle exec rdx lint", "bundle exec rake cargo_test", "bundle exec rake test"], skipped: ["macOS, Windows, Ruby 3.3 and 3.4 locally: see the fork run", "license check: not run locally"]}
-state: in-review
+state: held
 pr:
-note: "The body is longer than our limit because it names what gets worse. Opens after RDX9 (1119), because it newly reaches the assertion fixed there. Needs a decision before it opens: vinistock's drafts 1101 and 1102 rework this loop, DECISIONS says not to build in code a maintainer is reworking, and docs/upstream/rubydex-plan.md said to wait for 1102. Thomas asked for the fix on 2027-01-01. Unlike RDX6 it removes order dependence on 1101 instead of moving it, but whoever merges second has to drop about 290 order_dependent records there."
+note: "2027-01-01: held by the coordinator until RDX9 (1119) has merged and the direction of 1101 and 1102 is clear; then ask Thomas. The body is longer than our limit because it names what gets worse. Opens after RDX9 (1119), because it newly reaches the assertion fixed there. Needs a decision before it opens: vinistock's drafts 1101 and 1102 rework this loop, DECISIONS says not to build in code a maintainer is reworking, and docs/upstream/rubydex-plan.md said to wait for 1102. Thomas asked for the fix on 2027-01-01. Unlike RDX6 it removes order dependence on 1101 instead of moving it, but whoever merges second has to drop about 290 order_dependent records there."
 passes:
   - {reviewer: astra, orb: "TU-035P2eTkFZK4ZC0lzStdr7", head: "d609e08864", date: 2027-01-01, verdict: changes, open: "GPT-6.3 Astra; a class two levels deep below an implicit superclass loses reads, and one edit reaches the assertion 1119 fixes. Both reproduced"}
   - {reviewer: astra, orb: "TU-035P2eTkFZK4ZC0lzStdr7", head: "d5500f313b", date: 2027-01-01, verdict: nits, open: "GPT-6.3 Astra; withdraws the superclass blocker. Wording of the doc comment and body, adopted in cbacb86eea"}
