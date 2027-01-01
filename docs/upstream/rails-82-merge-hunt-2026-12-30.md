@@ -14,7 +14,7 @@ Their fixes are rails/rails 61228 and 61229, both merged. A [third pass](#third-
 back to the start of 8.2, found eleven more and one fault in a new option. A [fourth pass](#fourth-pass-the-merges-of-2026-12-30-and-31) over the 32 merges
 after that found no regression that needs a fix. A [fifth pass](#fifth-pass-the-merges-up-to-2027-01-01) over the next 40 found one in the range and three older
 ones. kamipo fixed three of the four after our report; the last is too rare for a PR. A [sixth pass](#sixth-pass-the-merges-up-to-789de24219) over the
-next 26 found two breaks in the range and three older ones. None is reported yet.
+next 26 found two breaks in the range and three older ones. Three are reported (2027-01-01).
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
@@ -286,7 +286,9 @@ Trees: 8-1-stable `ee7a604794`, before `903bb50d2a`, main `61d50c4e85`, and main
 
 The coordinating thread asked for everything after the fifth pass: 26 merges, `ed8856da68` to `789de24219`, which was still main when the pass ended.
 **Two of them break something: 61361 stops some apps from booting, and 61355 makes `preload` load records that the source excludes. Checking how the
-`through` merges work together also found three older breaks.** Nothing was built or posted.
+`through` merges work together also found three older breaks.** Nothing was built. The first three in the table were posted on 2027-01-01 with
+Thomas's OK: 60755 and 61213 on rails/rails 61355 (issuecomment-8292121834), 61361 on its own PR (issuecomment-8292122186). The other two
+are only recorded: the double condition is rare, and no gem or app with such a type is known.
 
 [One script](../../bench/upstream/merge_hunt_2026_12_30/sixth_pass.rb) shows all five on SQLite. The first, third and fourth give the same on PostgreSQL 17 and
 MySQL 8.4.6; the other two don't depend on the database. The open rails/rails 61372 fixes none of them.
