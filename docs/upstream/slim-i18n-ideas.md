@@ -1,6 +1,6 @@
 # slim-i18n's ideas for i18n (2027-01-01)
 
-**Support the open PR i18n#772 instead of opening more small PRs. Of slim-i18n's own ideas, one can be exact in i18n and is
+**Wait for the open PR i18n#772 instead of opening more small PRs. It saves most, but [changes some results](#what-i18n772-changes). Of slim-i18n's own ideas, one can be exact in i18n and is
 worth having: keep each text split at its placeholders (P3 below). Offer it to Sampo Kuokkanen, whose idea it is, once
 #772 is settled.** The other ideas change behaviour or save almost nothing under YJIT.
 
@@ -13,7 +13,7 @@ the [November census](gem-request-census.md). So no change to i18n moves a typic
 
 | | Idea | YJIT instructions, `t` plain / `name:` | Exact? | Recommendation |
 | --- | --- | ---: | --- | --- |
-| 1 | i18n#772 by Esteve Castells (not from slim-i18n) | −29.7% / −6.5% | Yes, except the text of a NoMethodError for a text that isn't a String | **Support it.** Together with Sampo's #759 and our four PRs it takes 7.1% of the instructions and 559 of 3,802 objects off a blog request that renders validation errors |
+| 1 | i18n#772 by Esteve Castells (not from slim-i18n) | −29.7% / −6.5% | No, [four differences](#what-i18n772-changes) | **Wait for it.** Together with Sampo's #759 and our four PRs it takes 7.1% of the instructions and 559 of 3,802 objects off a blog request that renders validation errors |
 | 2 | **P3**: texts split at their placeholders, kept | none / −28.4% | Yes, except two error cases [named below](#the-prototypes) | **Hold, and offer it to Sampo.** Largest exact saving for interpolated texts, which #772 hardly touches |
 | 3 | **P2**: return plain entries before the `catch` in `Fallbacks#resolve_entry` | −2.8% / −1.9% | Yes | Hold. #772 does the same in `Base#resolve`; it fits there as two more lines |
 | 4 | **P1**: keep the union of the default patterns | none / −12.8% | Yes | Drop while P3 is possible, because P3 skips the same work and more |
@@ -107,6 +107,18 @@ under YJIT on all five calls, −1.0% to −2.8% under ZJIT, no objects.
 example P3 building its result in UTF-8 or adding the literal before it converts the value. The probes catch all of them,
 so a PR needs a test for each.
 
+## What i18n#772 changes
+
+Head `cb3ab7636a` against master `a0a416e570`, Ruby 4.1.0 ([script](../../bench/upstream/slim_i18n/pr772_differences.rb)). Found in review; the large
+probe shows only the last one.
+
+* **Unknown locales stay in memory.** `lookup` now reads `translations[locale]` before it asks `key?`, and that Hash creates an entry on
+  read. With `enforce_available_locales` off, 1,000 lookups with unknown locales leave 1,000 empty Hashes; on master none.
+* **Numeric locales are not found.** `I18n.t(:hello, locale: :"123")` misses a stored translation, for the same reason.
+* **Invalid UTF-8 passes.** A text with invalid bytes is returned; master raises `ArgumentError`.
+* **Other errors for wrong arguments** to `I18n.interpolate` and `interpolate_hash`, for example `NoMethodError` instead of
+  `I18n::ArgumentError` for `interpolate(nil, nil)`.
+
 ## What a real request gains
 
 The census blog with Rails `e0ab9a5c59` and YJIT, per request, in windows where YJIT compiled nothing. Base is the mean of two runs.
@@ -131,7 +143,7 @@ messages gain most: i18n is 4.0% of request CPU in Sure, 3.9% in the blog, 2.3% 
 
 | PRs | What | Relation |
 | --- | --- | --- |
-| #772 (Castells) | Allocations and regex checks in `t` | The largest exact change. Contains the configuration read once and P2's idea for `Base#resolve`, and makes our held C2 and C3 mostly pointless |
+| #772 (Castells) | Allocations and regex checks in `t` | The largest saving, with [four differences](#what-i18n772-changes). Contains the configuration read once and P2's idea for `Base#resolve`, and makes our held C2 and C3 mostly pointless |
 | #758, #759 (Sampo) | One Array per `t`; `l` with a format key | #758 is covered by #772. **#759 is independent** and saves 4 of 46 objects in `l` |
 | #763 to #766 (ours) | Fallbacks and the fiber-storage check | Merge cleanly with #772 and #759. **#763 saves 2 objects on Ruby 4.0.10 and none on 4.1.0**, where `Symbol#to_s` no longer allocates |
 | #757, #716, #718 | Lazy loading, `flatten_keys`, `with_locale` | No overlap |
@@ -144,8 +156,7 @@ next batch harder to merge, so one larger change that others back has better cha
 
 ## Next steps, all needing Thomas
 
-1. If he wants to comment on #772, the useful facts are that it is exact over 643,157 observations apart from the text of
-   one NoMethodError, and that it merges cleanly with #759 and #763 to #766.
+1. Decide whether to tell #772's author about the locale hashes that pile up.
 2. Ask Sampo whether he wants to propose P3 himself. If we open it, credit him and wait for #772, whose lines it touches.
 3. Decide about #763: its body should say that it no longer saves objects on Ruby 4.1.
 4. Leave the whole-key tables to slim-i18n, or to an opt-in backend if Sampo proposes one. i18n's own `Memoize` module already
