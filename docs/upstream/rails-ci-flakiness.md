@@ -304,5 +304,6 @@ comes back on main, and someone else's PR fixes it.
 `TestUnconnectedAdapter`, checked on main e0ab9a5c59 with Ruby 4.1.0 and `ARCONN=sqlite3_ractor`: with `models/contact.rb`
 loaded first, 2 of its 3 tests fail in 3 of 3 runs (`undefined method 'lease' for nil`); without it, none. With the diff of
 rails/rails#59174, which removes the `discard_pools!` call as matthewd suggested, 3 of 3 runs pass.
+Posted there with Thomas's OK on 2027-01-01 ([comment](https://github.com/rails/rails/pull/59174#issuecomment-8282229143)).
 Builds 138745 (postgresql) and 139042 (8-1-stable, MariaDB) failed in the same class with another message, "Removed adapter
 should no longer be active". Its cause is not established, and it was not seen after Dec 15.
