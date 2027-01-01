@@ -6,8 +6,8 @@ scripts look for more mistakes of the kinds our merged Rails fixes corrected.
 
 | Script | Kind of mistake | Result |
 |---|---|---|
-| `attached_tables.rb` | the batched SQLite schema readers miss a table | ATT1, held: tables of attached databases and `sqlite_master`. `attached_rebuild.rb` shows why the small fix is unsafe |
-| `temporary_tables.rb` | the batched PostgreSQL schema readers miss a table | TPG1, held: temporary tables; the small fix would make schema dumps worse. `temporary_tables_alternative.rb` is the reviewer's tested start of a complete one. Recorded: `connection.insert` into one returns nil |
+| `attached_tables.rb` | the batched SQLite schema readers miss a table | ATT1: tables of attached databases and `sqlite_master`. `attached_rebuild.rb` shows why the small fix was unsafe; the complete one is in [schema_reader_fixes](../schema_reader_fixes/README.md) |
+| `temporary_tables.rb` | the batched PostgreSQL schema readers miss a table | TPG1: temporary tables; the small fix would have made schema dumps worse. [schema_reader_fixes](../schema_reader_fixes/README.md) has the one that replaces it, and why a temporary table that hides a permanent one stays as on main. Recorded: `connection.insert` into one returns nil |
 | `schema_readers.rb` | other names and types in the schema readers | nothing beyond ATT1 and TPG1 |
 | `loaded_model.rb`, `reset_columns.rb`, `new_column.rb` | a macro or a column reset breaks records in use; `reset_layout.rb` moves the columns meanwhile, runs named rcm3 are the rebuilt fix | RCM1. `dup` of such a record is DCA1 |
 | `stale_attributes.rb`, `dup_layouts.rb`, `dup_ignored_columns.rb`, `dup_moved_columns.rb`, `dup_cost.rb` | records that lack one of the model's attributes: 940 calls, and 1,920 uses of a copy | DCA1. Three earlier versions of the fix broke copies that `dup_moved_columns.rb`, `dup_ignored_columns.rb` and `dup_removed_columns.rb` show. See below for the rest |

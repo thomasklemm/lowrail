@@ -4,49 +4,50 @@ repo: rails/rails
 kind: fix
 area: "Active Record, PostgreSQL schema"
 reviewer:
-branch: postgresql-temporary-tables
-head: "32d8d50176c011dbe1da4be0c781873607889221"
+branch: postgresql-temporary-primary-key
+head: "85abfdf880eecb7df184f26070d6dfb993956966"
 base: main
-built_on: "b5516ad574"
+built_on: "789de24219"
 introduced_by: 58421
 tracker: []
 depends_on: []
 stacked_on:
 alternative_of:
-thread: T-01a2c800-eee6-7264-8bea-05bdf35b3f0a
-evidence: [bench/upstream/siblings_1230]
-impact: "Unreleased 8.2 regression, PostgreSQL: primary_key is nil for a temporary table, and columns, primary_key and models describe the permanent table when a temporary one hides it. 8.1 reads both right, but not the indexes and constraints of temporary tables. Ordinary code: import jobs with create_table temporary: true."
+thread: T-01a2d35f-86fb-7055-8921-33436d71603e
+evidence: [bench/upstream/schema_reader_fixes, bench/upstream/siblings_1230]
+impact: "Unreleased 8.2 regression, PostgreSQL: primary_key is nil for a temporary table. 8.1 finds it. Ordinary code: import jobs with create_table temporary: true that ask for the key."
 rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor bug fix"
-ci: {head: "", ran: [], skipped: []}
-state: held
-note: "2026-12-30: Held, do not open 32d8d50176: the readers also feed the schema dumper and the schema cache, and main is right there where 8.1 and this fix are wrong. A complete fix has to qualify the names in the dumper, skip hidden tables in the cache and keep explicit schemas on the catalog lookup; the review has tested code for the first and last. Little gain: a model on a temporary table with an id key works on main. found by comparing the schema readers on 8-1-stable and main (temporary_tables.rb). 58421 changed the primary key, 58494 the columns. The index and constraint readers missed temporary tables on 8.1 too, unless pg_temp is on the search path; 58795 only made them agree on one table. Difference from 8.1 with the fix: indexes and constraints of temporary tables and of system tables such as pg_class are found now. Not covered: connection.insert into a temporary table returns nil on main and the id on 8.1, because 56727 reads the primary key from the schema cache, which skips what data_source_exists? does not find; and a model on a temporary table gets no primary key from the cache on either version when its key is not id. table_comment of a temporary table still reads the permanent one, as on 8.1."
-ownership: {date: 2026-12-30, checked: ["open PRs and issues naming temporary PostgreSQL tables, to_regclass or the PostgreSQL column query"], hits: ["48117 by rschellhorn, open since 2023, upsert into temporary tables; different code"]}
+ci: {head: "85abfdf880eecb7df184f26070d6dfb993956966", base: "789de24219c651d2d425fbf6b7985708c5047858", ran: ["bundle exec rake test:postgresql in activerecord, Ruby 4.1.0, PostgreSQL 17.12: 13,047 runs, 0 failures", "script/min-versions on PostgreSQL 10.21, adapter, schema, primary key and schema dumper files: 397 runs, no new failures", "both new tests fail on the base", "bundle exec rubocop on the changed files"], skipped: ["the other Ruby and PostgreSQL versions of the CI matrix"]}
+state: in-review
+note: "2027-01-01: Fixes half of the regression, replaces 32d8d50176. A temporary table that hides a permanent one stays as on main, unlike 8.1: every head that followed it gave other connections wrong IDs, changed a wrong row or reached a wrong index (README of schema_reader_fixes). The cases that force this are in the schema cache, which connections share. Still open: connection.insert into a temporary table returns nil on main and with the fix, the id on 8.1 (56727). The fork also has postgresql-temporary-tables-complete at 0839301fc0, an abandoned head that returns wrong IDs; do not open it. The coordinator has to run the tests on the Rails main of the day and get the thomas pass."
+ownership: {date: 2027-01-01, checked: ["open PRs cross-referencing #58421","open PRs naming resolved_tables, fetch_primary_keys that change activerecord/lib/active_record/connection_adapters/postgresql/schema_statements.rb"], hits: []}
 passes:
+  - {reviewer: astra, orb: TU-035P3ElTevM22fXW8Fl4xg, head: "85abfdf880eecb7df184f26070d6dfb993956966", date: 2027-01-01, verdict: approve, open: "code, tests, commit message and PR text"}
+  - {reviewer: astra, orb: TU-035P3ElTevM22fXW8Fl4xg, head: "0839301fc0f5999cb4925650fee4457ba11bcbda", date: 2027-01-01, verdict: changes, open: "approved first, withdrawn: an insert on another connection can return the wrong ID"}
   - {reviewer: astra, orb: TU-035NodCRPENkmZFmOXzksQ, head: "32d8d50176c011dbe1da4be0c781873607889221", date: 2026-12-30, verdict: changes, open: "schema dumps and the dumped schema cache describe a temporary table that hides a permanent one, where main describes the permanent one; reads with an explicit schema raise without USAGE on it; the text overstates which tables are affected"}
 ---
 
-# Resolve temporary PostgreSQL tables in the schema readers again
+# Return the primary key of a temporary PostgreSQL table again
 
-On main, a temporary table that has the same name as a permanent one is read as the permanent one:
+On main, `primary_key` returns nil for a temporary PostgreSQL table:
 
 ```ruby
-create_table(:orders, temporary: true) { |t| t.string :extra }
-Order.reset_column_information
-Order.create!(extra: "x") # => unknown attribute 'extra'
+connection.create_table(:imports, temporary: true)
+connection.primary_key("imports") # => nil, "id" on 8.1
 ```
 
-When there is no permanent table, `primary_key` returns nil even if the temporary table has a primary key.
+Since #58421, it looks for the table in `current_schemas(false)`, which leaves out the temporary schema unless it is on the search path. Now it also looks in the implicit schemas, after the others, and accepts `pg_temp.imports`.
 
-The batched readers from #58421 and #58494 look names up in `current_schemas(false)`, which omits the implicit temporary schema. Rails 8.1 used `regclass` for columns and primary keys.
-
-Resolve the names with `to_regclass`. The index and constraint readers now describe the same table as `columns`.
+On the default search path, a name that a permanent and a temporary table share still means the permanent one, unlike on 8.1. Connections share the schema cache, where the temporary table's key would be wrong for the others.
 
 ## For Thomas
 
-What breaks: PostgreSQL lets a session create a temporary table that hides a real one with the same name. On Rails main, Rails reads the columns of the hidden one.
+What breaks: PostgreSQL lets a session create temporary tables. On Rails main, Rails no longer finds their primary key.
 
-What changes: Rails lets PostgreSQL decide which table a name means, as it did in 8.1.
+What changes: Rails finds it again.
 
-How likely people hit it: rarely, in import scripts and jobs that work with temporary tables. A temporary table with a primary key other than id has no primary key on main, which breaks models on it.
+What stays different from 8.1: when a temporary table has the same name as a real one, Rails main reads the real one. We leave that, because Rails shares what it knows about tables between all connections. In earlier versions of this fix, other connections then got wrong IDs, or Rails changed the wrong row.
+
+How likely people hit it: rarely, in import scripts and jobs that work with temporary tables.
