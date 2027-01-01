@@ -71,50 +71,57 @@ passes:
 
 Under ZJIT, a send such as `foo(&:sym)` stays dynamic. This handles the Symbol case left by #18180 (Shopify/ruby#1014).
 
-A static Symbol block argument now compiles to `SendDirect` for ISEQ callees and to `CCallWithFrame` or `CCallVariadic` for C functions such as `Array#reject`, with the Symbol as the callee frame's block handler. The send is specialized only while `Symbol#to_proc` is basic and no `Ruby::Box` has been created, and a guard exits to the interpreter when the caller's cref has refinements. The callee's `yield` is unchanged.
+A static Symbol block argument can now compile to `SendDirect` (which can be inlined) for ISEQ callees and to `CCallWithFrame` or `CCallVariadic` for C functions such as `Array#reject`, with the Symbol as the callee frame's block handler. The send is specialized only while `Symbol#to_proc` is basic and `Ruby::Box` is not enabled, and a guard exits to the interpreter when the caller's cref has refinements. `vm_method.c` clears the method cache when a basic entry is redefined with its own definition so `MethodRedefined` covers that case too. The callee's `yield` is unchanged.
 
-The first commit builds on Rafael Mendonça França's [`zjit-perf/blockarg-direct-send`](https://github.com/Shopify/ruby/tree/zjit-perf/blockarg-direct-send) branch, and he is its author. His branch also sends forwarded block parameters directly; k0kubun's [`bac34035c7`](https://github.com/k0kubun/ruby/commit/bac34035c7) in Shopify/ruby#1030 covers that part.
+Rafael Mendonça França is the author of the first commit, which comes from his [`zjit-perf/blockarg-direct-send`](https://github.com/Shopify/ruby/tree/zjit-perf/blockarg-direct-send) branch. His branch also forwards block parameters directly to ISEQ callees; #20862 added that to master.
 
-`attr-read` runs the attribute reads of rails/rails#59803, `symbol-block` runs `one(i, &:itself)` and `[1, 2, 3].map(&:itself)`, and `master-again` is master a second time.
+`attr-read` runs the attribute reads of rails/rails#59803 and `symbol-block` runs `one(i, &:itself)` and `[1, 2, 3].map(&:itself)`. `master-again` is a second build of the same commit. 24 runs of ruby-bench with `--zjit`, their timed iterations pooled, with the Rails benchmarks on Rails main (rails/rails@8217632cf8):
 
 ```
-master: ruby 4.1.0dev (2026-11-25T09:23:32Z HEAD a43519979c) +ZJIT +PRISM [x86_64-linux]
-master-again: ruby 4.1.0dev (2026-11-25T09:23:32Z HEAD a43519979c) +ZJIT +PRISM [x86_64-linux]
-symbol-block-arg: ruby 4.1.0dev (2026-11-25T09:56:13Z HEAD 7b03404bd7) +ZJIT +PRISM [x86_64-linux]
-ruby-bench: 73918b2fc1a84702fea63e06f64d179751d69df4-dirty
+ruby-bench: 2026-12-21 ad736c2140-dirty
+master: ruby 4.1.0dev (2026-12-25T17:52:08Z HEAD ff05ee2418) +ZJIT +PRISM [x86_64-linux]
+master-again: ruby 4.1.0dev (2026-12-25T17:52:08Z HEAD ff05ee2418) +ZJIT +PRISM [x86_64-linux]
+symbol-block-arg: ruby 4.1.0dev (2026-12-25T19:34:20Z HEAD f794434bae) +ZJIT +PRISM [x86_64-linux]
 
-------------  -------------  -----------------  ---------------------  --------------------  ------------------------  -------------------  -----------------------
-bench           master (ms)  master-again (ms)  symbol-block-arg (ms)  master-again 1st itr  symbol-block-arg 1st itr  master/master-again  master/symbol-block-arg
-lobsters       750.6 ± 5.6%       771.1 ± 5.8%           771.5 ± 5.4%                 0.988                     0.960                0.973                    0.973
-railsbench    1405.0 ± 3.4%      1392.4 ± 4.8%          1391.7 ± 3.7%                 0.987                     1.051                1.009                    1.010
-shipit        1108.7 ± 5.5%      1112.7 ± 5.4%          1153.0 ± 6.2%                 0.946                     0.952                0.996                    0.962
-attr-read      265.4 ± 7.8%       266.1 ± 4.6%           222.4 ± 4.4%                 0.997                     1.215                0.997                    1.193
-symbol-block   343.1 ± 7.2%       344.6 ± 6.0%           286.5 ± 7.5%                 1.072                     1.118                0.996                    1.198
-------------  -------------  -----------------  ---------------------  --------------------  ------------------------  -------------------  -----------------------
+bench           master (ms)  master-again (ms)  symbol-block-arg (ms)  master/master-again  master/symbol-block-arg
+lobsters      657.9 ± 14.4%      656.3 ± 17.9%          660.6 ± 16.1%                1.002                    0.996
+railsbench    1357.2 ± 8.2%      1366.1 ± 9.8%          1358.6 ± 9.2%                0.994                    0.999
+shipit        1115.4 ± 8.8%      1100.0 ± 7.8%          1105.8 ± 9.1%                1.014                    1.009
+attr-read     255.4 ± 12.6%      243.6 ± 13.3%          198.4 ± 14.2%                1.049                    1.287
+symbol-block  372.6 ± 15.7%      361.1 ± 13.4%          294.3 ± 16.9%                1.032                    1.266
 ```
 
-ZJIT stats for 25 iterations of railsbench, counters that move beyond two runs of master, plus `zjit_alloc_bytes`:
+The apps' timed iterations are within the noise. The two master builds differ by 3% to 5% on the small benchmarks, so I also ran 30 rounds in which the three builds take turns, one iteration at a time. Over iterations 26 to 61, `symbol-block` takes 21% less time. `attr-read` takes 19.5% less than the faster master build, but the two master builds differ by 6% there.
+
+Callgrind counts 0.4% to 0.6% fewer instructions per warm iteration of the apps, without GC; the two master builds differ by less than 0.07%. ZJIT's code region grows by 0.7% to 1.0%. In the runs above, lobsters' first iteration took 2.2% longer; the alternating rounds didn't confirm that (+0.5%, within the noise), but there shipit's first iteration compiled for 1.4% longer.
+
+ZJIT stats for 25 iterations of railsbench, the printed counters, without times, ratios and byte sizes, that move by more than 1%, by more than 1,000 and by more than three times the difference between the two master builds, plus `zjit_alloc_bytes`:
 
 ```diff
  calls to C functions from JIT code:
--  rb_vm_send: 5,944,747
-+  rb_vm_send: 4,881,169
--send fallback reasons (total): 16,521,411
-+send fallback reasons (total): 15,457,821
+-  rb_vm_send: 3,871,367
++  rb_vm_send: 2,810,003
+ most called JIT functions:
+-  each@<internal:array>:266: 757,512
++  each@<internal:array>:266: 657,469
+-send fallback reasons (total): 17,199,178
++send fallback reasons (total): 16,137,814
  send fallback reasons:
--  send_block_arg_not_nil: 2,880,389
-+  send_block_arg_not_nil: 2,068,121
--  one_or_more_complex_arg_pass: 2,631,381
-+  one_or_more_complex_arg_pass: 2,380,072
--dynamic_send_count: 16,521,411
-+dynamic_send_count: 15,457,821
--iseq_optimized_send_count: 75,593,477
-+iseq_optimized_send_count: 76,843,509
--vm_write_stack_count: 65,983,871
-+vm_write_stack_count: 65,171,682
--zjit_alloc_bytes: 9,472,315
-+zjit_alloc_bytes: 9,485,662
+-  one_or_more_complex_arg_pass: 2,626,496
++  one_or_more_complex_arg_pass: 2,376,681
+-  send_block_arg_not_nil: 811,605
++  send_block_arg_not_nil: 56
+-dynamic_send_count: 17,199,178
++dynamic_send_count: 16,137,814
+-iseq_optimized_send_count: 76,884,118
++iseq_optimized_send_count: 77,882,770
+-vm_write_stack_count: 21,108,796
++vm_write_stack_count: 20,047,434
+-zjit_alloc_bytes: 7,976,540
++zjit_alloc_bytes: 7,985,030
 ```
+
+ZJIT prints only the 20 most called C functions, so the diff doesn't show the refinements guard's `rb_vm_get_cref`: 1,061,356 calls, one per specialized send. They cost 0.5M to 0.9M instructions per iteration on the three apps, included in the Callgrind numbers above.
 
 ## For Thomas
 

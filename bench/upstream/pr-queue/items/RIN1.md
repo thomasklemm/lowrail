@@ -32,7 +32,7 @@ passes:
 
 # Pass `locals:` to `render_in` only when there are locals
 
-Since #50623 (unreleased), `render(component)` calls `render_in` with `locals:`. If that raises an `ArgumentError` and `render_in` takes one argument, it is called again without. That check doesn't see through a `render_in` that forwards its arguments:
+Since #50623 (merged in May 2026, not released yet), `render(component)` calls `render_in` with `locals:`. If that raises an `ArgumentError` and `render_in` takes one argument, it is called again without. That check doesn't see through a `render_in` that forwards its arguments:
 
 ```ruby
 render(SimpleDelegator.new(component))

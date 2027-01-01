@@ -32,7 +32,7 @@ passes:
 
 # Fix the locals of a renderable object rendered in a controller
 
-Since #50623 (unreleased), `render(component)` in a controller uses its options as the locals, including the ones Rails adds. The layout gets local variables such as `template` and `layout`, which hide helpers of the same name, and `locals:` is overwritten:
+Since #50623 (merged in May 2026, not released yet), `render(component)` in a controller uses its options as the locals, including the ones Rails adds. The layout gets local variables such as `template` and `layout`, which hide helpers of the same name, and `locals:` is overwritten:
 
 ```ruby
 render(component, locals: { title: "Home" })

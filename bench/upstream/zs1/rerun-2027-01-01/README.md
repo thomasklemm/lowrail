@@ -130,7 +130,9 @@ difference between master and `aa` ([`stats_diff.rb`](../stats_diff.rb)), plus `
 * Lobsters loses 4.4% of its dynamic sends and shipit 5.1%. The other four benchmarks are in
   [`stats-diff.txt`](stats-diff.txt).
 
-## What no longer holds in the live body
+## What no longer held in the old body
+
+Replaced on 2027-01-01 at 18:38 UTC with Thomas's OK, after Astra and Opus approved the new text. This list describes the body before that.
 
 * **Every number in the table and the stats diff.** They belong to the old head and master.
 * **The app rows look like slowdowns** (shipit 0.962, lobsters 0.973). Neither app is slower.
