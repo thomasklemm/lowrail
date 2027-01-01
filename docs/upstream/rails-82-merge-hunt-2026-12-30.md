@@ -13,7 +13,8 @@ A [second pass](#second-pass-connections-schema-and-writes) over connections, sc
 Their fixes are rails/rails 61228 and 61229, both merged. A [third pass](#third-pass-frameworks-outside-active-record) over the other frameworks,
 back to the start of 8.2, found eleven more and one fault in a new option. A [fourth pass](#fourth-pass-the-merges-of-2026-12-30-and-31) over the 32 merges
 after that found no regression that needs a fix. A [fifth pass](#fifth-pass-the-merges-up-to-2027-01-01) over the next 40 found one in the range and three older
-ones. kamipo fixed three of the four after our report; the last is too rare for a PR.
+ones. kamipo fixed three of the four after our report; the last is too rare for a PR. A [sixth pass](#sixth-pass-the-merges-up-to-789de24219) over the
+next 26 found two breaks in the range and three older ones. None is reported yet.
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
@@ -281,14 +282,118 @@ Trees: 8-1-stable `ee7a604794`, before `903bb50d2a`, main `61d50c4e85`, and main
 
 [Probes and outputs](https://github.com/thomasklemm/lowrail-data/blob/f39c0bcfa36802d88c7da8565ee741c736e0de73/bench/upstream/merge_hunt_2026_12_30/fifth-pass.tar.xz).
 
+## Sixth pass: the merges up to `789de24219`
+
+The coordinating thread asked for everything after the fifth pass: 26 merges, `ed8856da68` to `789de24219`, which was still main when the pass ended.
+**Two of them break something: 61361 stops some apps from booting, and 61355 makes `preload` load records that the source excludes. Checking how the
+`through` merges work together also found three older breaks.** Nothing was built or posted.
+
+[One script](../../bench/upstream/merge_hunt_2026_12_30/sixth_pass.rb) shows all five on SQLite. The first, third and fourth give the same on PostgreSQL 17 and
+MySQL 8.4.6; the other two don't depend on the database. The open rails/rails 61372 fixes none of them.
+
+| Merge | What breaks | 8.1 |
+| --- | --- | --- |
+| rails/rails 60755, 2026-12-20 | Reading a `has_many :through` raises "ambiguous column name" | Returns records |
+| rails/rails 61361, 2027-01-01, in the range | Loading a namespaced model with a counter cache raises `NameError`, also at boot with eager loading | Boots |
+| rails/rails 61213, 2026-12-30 | `preload` loads records that the source's SQL condition excludes, if our own scope joins | Right |
+| rails/rails 61355, 2027-01-01, in the range | `preload` loads records that the source's condition excludes, if our own scope has a condition on the same column | Right here, but wrong in other cases |
+| rails/rails 59662, 2026-11-27, **our own PR**, and 61363, in the range | Attribute types that don't inherit from `ActiveModel::Type::Value` raise `NoMethodError` | Work |
+
+**The reader (60755).** The likeliest of the five, because it needs no `preload`. The scope in between joins the source's table with a condition on it,
+and the source has an SQL condition without a table name:
+
+```ruby
+class Book < ActiveRecord::Base
+  has_many :reviews
+  has_many :good_reviews, -> { where("stars > 3") }, class_name: "Review"
+end
+class Author < ActiveRecord::Base
+  has_many :live_books, -> { joins(:reviews).merge(Review.where(status: "live")) }, class_name: "Book"
+  has_many :good_reviews, through: :live_books
+end
+
+author.good_reviews # 8.1: the good live reviews. main: ambiguous column name: stars
+```
+
+`joins(:reviews).where("reviews.stars > 3")` in between does the same. 8.1 dropped the join and put its condition on the source. 60755 keeps the join on
+purpose, for scopes that join another table, and doesn't mention this case. 61355 fixed the same error in `preload`. Writing `reviews.stars` avoids it.
+
+**Loading a namespaced counter cache (61361).** `belongs_to` now finds `Blog::Post` from `Blog::Comment`, and so loads it while `Blog::Comment` is still half loaded:
+
+```ruby
+class Blog::Comment < ApplicationRecord
+  belongs_to :post, counter_cache: true
+  KINDS = %w[a b]
+end
+class Blog::Post < ApplicationRecord
+  validates :kind, inclusion: { in: Blog::Comment::KINDS }
+end
+```
+
+Eager loading starts with `comment.rb` and raises "uninitialized constant Blog::Comment::KINDS". An enum, scope or class method defined after the `belongs_to` does
+the same. Models without a namespace, and a `class_name:` with the full name, already raise on 8.1, so this adds namespaced models to a known limit. The PR
+doesn't mention it. Defining the constant above the `belongs_to` avoids it.
+
+**`preload` when our own scope joins (61213).** What is left of the fifth pass's first finding. 61355 covers it only if our own scope doesn't join:
+
+```ruby
+class Book < ActiveRecord::Base
+  has_many :good_reviews, -> { where("reviews.stars > 3") }, class_name: "Review"
+end
+class Author < ActiveRecord::Base
+  has_many :reviewed_books, -> { joins(:reviews).distinct }, class_name: "Book"
+  has_many :good_reviews, -> { joins(:book).where(books: { published: true }) }, through: :reviewed_books
+end
+
+Author.preload(:good_reviews) # also loads the review with 1 star
+```
+
+The reader and `eager_load` are right.
+
+**`preload` with two conditions on one column (61355).** With `live_reviews, -> { where(status: "live") }` as the source and `-> { where(status: %w[live draft]) }` on
+the `through`, over the same `reviewed_books`, `preload` also loads the drafts. Our condition replaces the source's in a merge. It needs the scope in between
+to join the source's table. 8.1 and main before 61355 don't load the drafts; 8.1 ignores our own condition in some of these cases instead.
+
+**Attribute types (59662, 61363).** The documentation of `attribute` allows types that only "respond to the methods defined on the value type" and recommends
+inheriting. Our 59662 asks every type for `freezable?`, and 61363 asks for `normalized?` in every `where`. A type with all of 8.1's methods raises
+on the first read or write. I know of no gem or app with such a type.
+
+Not breaks, or not worth reporting:
+
+* **SQLite only:** `eager_load`, `left_joins` and `where.missing` of a `through` raise "ON clause references tables to its right" if the scope in between has an SQL
+  condition on the joined source table, and the source has a scope of its own (61230, 2026-12-31). 8.1 raises on PostgreSQL and MySQL too.
+* `preload(:latest_order, :latest_order_cat)` with a condition on the second can now load the record of an older order. So does the reader on both versions;
+  8.1 was right only with both names in one `preload`.
+* `preload` through `includes(:reviews).where(reviews: …)` leaves records out if the source's scope joins (61213). 8.1's reader gave that same short list.
+* `where(…).and(association.unscope(:order))` raises for an ordered `disable_joins` association. Older than this range.
+* A copy of a changed record made with `Marshal` loses its changes. 8.1 does the same with the 7.1 format.
+* Assigning a namespaced counter and saving no longer writes it. 61361 says so.
+
+| Merges | How they were checked | Result |
+| --- | --- | --- |
+| 61355, 61356, 61360, 61369, 61371, 61332 | 7,000 random `through` associations against a walk in Ruby: `has_one`, `source_type`, nested links, limits, scopes that join; 3,000 on SQLite, 2,000 each on PostgreSQL and MySQL | Readers right in 2,660 of 3,000 on SQLite; 1,843 on 8.1 and 2,603 before the range. The breaks above |
+| 61358, 61301 | 2,501 random calls on each database, against the same association with joins; 80 merges and subqueries | Fixes. The stack overflows before the range are gone (DJO2) |
+| 61357 | Seven scopes on seven kinds of relation | No difference from 8.1 |
+| 61249 | 8,124 random transactions, 310 rollback and savepoint cases with callbacks | Fixes, nothing worse than before. 20 random cases are right on 8.1 and wrong since before the range; not traced |
+| 61329, 61363 | 13 orders of `serialize`, JSON, `normalizes` and `encrypts`, inherited too | As on 8.1, or fixes |
+| 61326 | Renders in threads, fibers, `with_locale` and mailers, with and without caches | No difference |
+| 61361 | Load order with Zeitwerk, 16 eager loading cases | The break above |
+| 61330, 61328, 61370 | Targeted cases, and the earlier `has_many` fuzzers | Fixes |
+
+61239 is our own fix. 61322, 61327, 61351, 61352, 61354, 61188, 61190 and 61191 change no behavior.
+
+[Probes and outputs](https://github.com/thomasklemm/lowrail-data/blob/24571a4bd6d40093978519867edf1fc8e60a30a7/bench/upstream/merge_hunt_2026_12_30/sixth-pass.tar.xz).
+
 ## Not checked
 
-* **MySQL** itself: the second to fourth pass used MariaDB, with trilogy and mysql2. The fifth used neither. Most first-pass probes ran on SQLite only.
+* **MySQL** itself: the second to fourth pass used MariaDB, with trilogy and mysql2. The fifth used neither; the sixth ran MySQL 8.4.6. Most first-pass probes ran on SQLite only.
 * **Third pass:** real apps, except where an item names one; cloud storage services; Action Text's system tests; private
   `worker_pool_stream_handler` overrides, which main no longer calls (58703); rolling deploys, where 8.1 can't read a Marshal dump of an object with
   `ActiveModel::Attributes` that main wrote. Most of the 2,437 merges were ranked by title only.
 * **Fourth pass:** real apps, the full Rails suites (nothing was built), and merges after `903bb50d2a`.
 * **Fifth pass:** real apps, the full Rails suites, ZJIT, `has_one :through` in the scope matrix, and merges after `ed8856da68`.
+* **Sixth pass:** real apps, the full Rails suites, ZJIT, mysql2, `limits_per_record` switched on, transactions on PostgreSQL and MySQL, and 67 of 600 random
+  `touch` runs that differ from before the range, whose cause I didn't look up.
 * **ZJIT** ran only on attributes, inline templates, callbacks, the query cache, TSD1's conditions and attribute methods during resets.
 * **Ractor** changes, and rails/rails 59369 (frozen `Symbol#to_s`), which needs a Ruby below 4.1.
 * `limits_per_record`, `distinct_on` and `has_json`, which are new in 8.2, except where old code reaches them.

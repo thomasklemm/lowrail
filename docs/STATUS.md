@@ -8,7 +8,7 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 | Area | State |
 | --- | --- |
 | Pull requests | Since 2026-10-19: 326 opened, 193 merged, 68 open, 65 closed. rails/rails has 124 merged and 15 open. [Open PRs](upstream/inventory.md), [ledger](upstream/contributions.md) |
-| Rails 8.2 against 8.1 | [Five passes over the merges on main](upstream/rails-82-merge-hunt-2026-12-30.md) and [the apps' own suites](upstream/app-suites-2026-12-29.md) found the regressions we are fixing now. [Boot check of 2026-12-28](upstream/rails-main-boot-2026-12-28.md): no new break. |
+| Rails 8.2 against 8.1 | [Six passes over the merges on main](upstream/rails-82-merge-hunt-2026-12-30.md) and [the apps' own suites](upstream/app-suites-2026-12-29.md) found the regressions we are fixing now. [Boot check of 2026-12-28](upstream/rails-main-boot-2026-12-28.md): no new break. |
 | Our fixes together | [Two rounds, 2026-12-31](upstream/our-fixes-2026-12-30.md): our open and reviewed Rails fixes break nothing in the apps tested. |
 | Ruby | Evidence runs on Ruby 4.1.0. Apps that don't install on it stay on 4.0.10 ([list](upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)). ZJIT is also measured on Ruby master. [Twelve large apps on 4.1.0](upstream/ruby-4.1-heavy-apps.md): all but Chatwoot run with updated or patched gems. |
 | Our Ruby PRs | Nine open. All were [checked again on master](../bench/upstream/ruby-open-prs-2027-01-01/) on 2027-01-01, and none needs a change. |
@@ -30,7 +30,6 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 * **YJIT round.** Ranks Rails code by what it costs whole requests under YJIT on Ruby 4.1.0, then prototypes the best
   few in Rails. No changes to YJIT itself.
 * **Combined effect, round 5.** What all our merged Rails performance PRs save together today, with time under YJIT.
-* **Sixth merge hunt.** The Rails merges after the fifth pass, for regressions against 8.1.
 * **Rails 8.2 cost, the gaps.** Hackatime under YJIT and the cause of `UploadNamesFileJob`'s rise ([report](upstream/rails-82-vs-81-cost.md)).
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
