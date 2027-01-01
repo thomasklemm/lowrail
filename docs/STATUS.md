@@ -7,7 +7,7 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 
 | Area | State |
 | --- | --- |
-| Pull requests | Since 2026-10-19: 325 opened, 192 merged, 68 open, 65 closed. rails/rails has 123 merged and 15 open. [Open PRs](upstream/inventory.md), [ledger](upstream/contributions.md) |
+| Pull requests | Since 2026-10-19: 326 opened, 193 merged, 68 open, 65 closed. rails/rails has 124 merged and 15 open. [Open PRs](upstream/inventory.md), [ledger](upstream/contributions.md) |
 | Rails 8.2 against 8.1 | [Five passes over the merges on main](upstream/rails-82-merge-hunt-2026-12-30.md) and [the apps' own suites](upstream/app-suites-2026-12-29.md) found the regressions we are fixing now. [Boot check of 2026-12-28](upstream/rails-main-boot-2026-12-28.md): no new break. |
 | Our fixes together | [Two rounds, 2026-12-31](upstream/our-fixes-2026-12-30.md): our open and reviewed Rails fixes break nothing in the apps tested. |
 | Ruby | Evidence runs on Ruby 4.1.0. Apps that don't install on it stay on 4.0.10 ([list](upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)). ZJIT is also measured on Ruby master. [Twelve large apps on 4.1.0](upstream/ruby-4.1-heavy-apps.md): all but Chatwoot run with updated or patched gems. |
@@ -21,11 +21,11 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 
 ## Running now
 
-* **Rails slots.** GitHub allows us 15 open Rails PRs, and all are taken. Sixteen reviewed fixes wait; the next one opens
-  whenever one merges. Order: RIN1, SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, TEL1, FP1, SXE1,
+* **Rails slots.** GitHub allows us 15 open Rails PRs, and all are taken. Fifteen reviewed fixes wait; the next one opens
+  whenever one merges. Order: SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, TEL1, FP1, SXE1,
   DEP1, TGZ1, FP4, FP6.
 * **Rails 8.2 against 8.1, by cost.** Which requests take more instructions or objects on main than on 8.1.
-* **ruby/ruby#19912.** Its benchmarks are measured again on current master.
+* **ruby/ruby#19912.** Its benchmarks are [measured again](../bench/upstream/zs1/rerun-2027-01-01/README.md); a new description waits for Thomas.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
 ledger under [Held](upstream/contributions.md#held). Leads to take up next are ranked in the

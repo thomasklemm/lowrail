@@ -4,8 +4,8 @@
 PR and the state of every issue were read from GitHub on 2027-01-01 at 14:20 UTC. Comments and reviews were last read on
 every PR on 2026-12-30; the watcher has followed them since.
 
-Since October 19: **325 PRs, 192 merged, 65 closed unmerged, 68 open** ([ledger](contributions.md#counts-2027-01-01)).
-rails/rails has 123 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 124, because it includes one
+Since October 19: **326 PRs, 193 merged, 65 closed unmerged, 68 open** ([ledger](contributions.md#counts-2027-01-01)).
+rails/rails has 124 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 125, because it includes one
 from 2012.
 
 ## CI
@@ -102,7 +102,6 @@ from 2012.
 | [Shopify/rubydex#1137](https://github.com/Shopify/rubydex/pull/1137) | RDX15 | 2026-12-30 | awaits approval | Report a dynamic constant path once |
 | [rails/rails#61237](https://github.com/rails/rails/pull/61237) | RLC1 | 2026-12-30 | passed | Restore `Rails.application.reloaders.push` |
 | [rails/rails#61238](https://github.com/rails/rails/pull/61238) | TCB1 | 2026-12-30 | passed | Don't escape a tag builder's block twice when it also has content |
-| [rails/rails#61239](https://github.com/rails/rails/pull/61239) | FRJ1 | 2026-12-30 | passed | Call an overridden `attributes=` in `from_json` |
 | [rails/rails#61241](https://github.com/rails/rails/pull/61241) | UFC1 | 2026-12-30 | passed | Accept unlinked files in Active Storage |
 | [rails/rails#61242](https://github.com/rails/rails/pull/61242) | SEL1 | 2026-12-30 | passed | Log errors in streamed templates again |
 | [rails/rails#61244](https://github.com/rails/rails/pull/61244) | CMN1 | 2026-12-30 | passed | Keep cache hits for objects that share a cache key |
@@ -114,6 +113,7 @@ from 2012.
 | [rails/rails#61269](https://github.com/rails/rails/pull/61269) | CSL1 | 2026-12-30 | passed | Respect a controller's own `log_warning_on_csrf_failure` |
 | [rails/rails#61270](https://github.com/rails/rails/pull/61270) | CER1 | 2026-12-30 | passed | Drop an item's output when its partial returns early |
 | [rails/rails#61353](https://github.com/rails/rails/pull/61353) | FTK1 | 2027-01-01 | passed | Don't skip a fork callback when an earlier one is unregistered |
+| [rails/rails#61364](https://github.com/rails/rails/pull/61364) | RIN1 | 2027-01-01 | running | Pass `locals:` to `render_in` only when there are locals |
 | [karafka/karafka#3768](https://github.com/karafka/karafka/pull/3768) | KFK1 | 2026-12-30 | awaits approval | Accept the job in KarafkaAdapter#stopping? |
 | [ruby-shoryuken/shoryuken#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) | SRY1 | 2026-12-30 | awaits approval | Accept the job in ShoryukenAdapter#stopping? |
 | [byroot/activerecord-typedstore#116](https://github.com/byroot/activerecord-typedstore/pull/116) | ATS1 | 2026-12-31 | awaits approval | Define the store's attribute methods again on Rails 8.2 |
