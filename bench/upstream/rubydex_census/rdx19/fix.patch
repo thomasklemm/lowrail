@@ -1,0 +1,95 @@
+From cbacb86eea6f26ca1b08698314cb23522af564f2 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 22:33:06 +0000
+Subject: [PATCH] Retry unresolved constant references while resolution makes
+ progress
+
+A reference that found nothing in complete ancestor chains was left for the
+next resolve. A definition that is still waiting in the same pass can create
+the constant later, for example the implicit namespace Foo of
+`module Foo::Bar`, so keep the reference in the queue until a pass makes no
+progress.
+---
+ rust/rubydex/src/resolution.rs       | 11 +++------
+ rust/rubydex/src/resolution_tests.rs | 34 ++++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+), 8 deletions(-)
+
+diff --git a/rust/rubydex/src/resolution.rs b/rust/rubydex/src/resolution.rs
+index 44dc40d..dadb2a2 100644
+--- a/rust/rubydex/src/resolution.rs
++++ b/rust/rubydex/src/resolution.rs
+@@ -19,8 +19,8 @@ use crate::model::{
+ enum Outcome {
+     /// The constant was successfully resolved to the given declaration ID.
+     Resolved(DeclarationId),
+-    /// We had everything we needed to resolve this constant (all relevant ancestor chains are complete), but the member
+-    /// isn't there. This is definitive: the unit can be dropped and a diagnostic emitted.
++    /// The lookup found no match. A pending definition can still add the member,
++    /// so constant references are retried while resolution makes progress.
+     Unresolved,
+     /// We couldn't resolve this constant right now because a dependency was missing, so it may succeed later. The unit
+     /// must be placed back in the queue and retried once we have progressed further. `partial` is `true` when the
+@@ -289,14 +289,9 @@ impl<'a> Resolver<'a> {
+                 self.graph.record_resolved_reference(id, declaration_id);
+                 self.made_progress = true;
+             }
+-            Outcome::Retry { .. } => {
++            Outcome::Retry { .. } | Outcome::Unresolved => {
+                 self.unit_queue.push_back(unit_id);
+             }
+-            Outcome::Unresolved => {
+-                // If we had everything we needed to resolve this constant and still failed, then remember it as work
+-                // for the next incremental resolution pass, but avoid trying again in this cycle
+-                self.graph.push_work(unit_id);
+-            }
+         }
+     }
+ 
+diff --git a/rust/rubydex/src/resolution_tests.rs b/rust/rubydex/src/resolution_tests.rs
+index e810aac..b5fe1ee 100644
+--- a/rust/rubydex/src/resolution_tests.rs
++++ b/rust/rubydex/src/resolution_tests.rs
+@@ -89,6 +89,40 @@ mod constant_resolution_tests {
+         assert_constant_reference_to!(context, "Baz", "file:///bar.rb:5:5-5:8");
+     }
+ 
++    #[test]
++    fn resolving_reference_to_member_of_implicit_namespace() {
++        let mut context = graph_test();
++        context.index_uri("file:///a.rb", {
++            r"
++            module Foo::Bar
++              CONST = 1
++            end
++            "
++        });
++        context.index_uri("file:///b.rb", {
++            r"
++            module A::B::C
++              Foo::Bar::CONST
++            end
++            "
++        });
++        context.index_uri("file:///c.rb", {
++            r"
++            module D
++              module E
++                Foo::Bar::CONST
++              end
++            end
++            "
++        });
++        context.resolve();
++
++        assert_no_diagnostics!(&context, &[Rule::ParseWarning]);
++
++        assert_constant_reference_to!(context, "Foo::Bar::CONST", "file:///b.rb:2:13-2:18");
++        assert_constant_reference_to!(context, "Foo::Bar::CONST", "file:///c.rb:3:15-3:20");
++    }
++
+     #[test]
+     fn resolving_constant_path_references_at_top_level() {
+         let mut context = graph_test();
+-- 
+2.55.0
+

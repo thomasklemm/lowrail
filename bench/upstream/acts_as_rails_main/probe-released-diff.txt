@@ -1,0 +1,49 @@
+== Rails 6.0, base < > head
+< frozen: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_exists: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_find_by: FrozenError: can't modify frozen Hash: {:name=>"a"}
+> frozen: ["a"]
+> frozen_exists: true
+> frozen_find_by: "a"
+== Rails 6.1, base < > head
+< frozen: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_exists: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_find_by: FrozenError: can't modify frozen Hash: {:name=>"a"}
+> frozen: ["a"]
+> frozen_exists: true
+> frozen_find_by: "a"
+== Rails 7.0, base < > head
+< frozen: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_exists: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_find_by: FrozenError: can't modify frozen Hash: {:name=>"a"}
+> frozen: ["a"]
+> frozen_exists: true
+> frozen_find_by: "a"
+== Rails 7.1, base < > head
+< frozen: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_exists: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_find_by: FrozenError: can't modify frozen Hash: {:name=>"a"}
+> frozen: ["a"]
+> frozen_exists: true
+> frozen_find_by: "a"
+== Rails 7.2, base < > head
+< frozen: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_exists: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_find_by: FrozenError: can't modify frozen Hash: {:name=>"a"}
+> frozen: ["a"]
+> frozen_exists: true
+> frozen_find_by: "a"
+== Rails 8.0, base < > head
+< frozen: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_exists: FrozenError: can't modify frozen Hash: {:name=>"a"}
+< frozen_find_by: FrozenError: can't modify frozen Hash: {:name=>"a"}
+> frozen: ["a"]
+> frozen_exists: true
+> frozen_find_by: "a"
+== Rails 8.1, base < > head
+< frozen: FrozenError: can't modify frozen Hash: {name: "a"}
+< frozen_exists: FrozenError: can't modify frozen Hash: {name: "a"}
+< frozen_find_by: FrozenError: can't modify frozen Hash: {name: "a"}
+> frozen: ["a"]
+> frozen_exists: true
+> frozen_find_by: "a"

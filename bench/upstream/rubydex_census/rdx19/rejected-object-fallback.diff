@@ -1,0 +1,35 @@
+diff --git a/rust/rubydex/src/resolution.rs b/rust/rubydex/src/resolution.rs
+index 3e7caca..686fd6b 100644
+--- a/rust/rubydex/src/resolution.rs
++++ b/rust/rubydex/src/resolution.rs
+@@ -1705,13 +1705,15 @@ impl<'a> Resolver<'a> {
+                 return ancestor_outcome;
+             }
+ 
+-            // Modules don't inherit from Object, but Ruby gives them a special fallback to Object's ancestors.
++            // Modules don't inherit from Object, but Ruby gives them a special fallback to Object's ancestors. The chain of a
++            // class also misses Object if its superclass is only known as an implicit namespace.
+             // For incomplete ancestor chains, we also try Object as a tentative resolution to avoid unnecessary retries.
+-            let is_module = nesting_decl_id.is_some_and(|id| {
+-                matches!(
+-                    self.graph.declarations().get(&id),
+-                    Some(Declaration::Namespace(Namespace::Module(_) | Namespace::Todo(_)))
+-                )
++            let skips_object = nesting_decl_id.is_some_and(|id| {
++                let namespace = self.graph.declarations().get(&id).unwrap().as_namespace().unwrap();
++                !namespace
++                    .ancestors()
++                    .iter()
++                    .any(|ancestor| matches!(ancestor, Ancestor::Complete(id) if *id == *BASIC_OBJECT_ID))
+             });
+             let chain_incomplete = matches!(
+                 ancestor_outcome,
+@@ -1720,7 +1722,7 @@ impl<'a> Resolver<'a> {
+                 }
+             );
+ 
+-            if is_module || chain_incomplete {
++            if skips_object || chain_incomplete {
+                 let object_outcome = self.search_ancestors(*OBJECT_ID, str_id);
+ 
+                 match object_outcome {

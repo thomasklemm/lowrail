@@ -1,0 +1,153 @@
+From 5b799c0a6d80584cc39366f64d2f97980e88b6ad Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 22:05:09 +0000
+Subject: [PATCH] Support Rails main
+
+belongs_to and has_one no longer return the reflections on Rails main, so
+the macros look their reflection up by name. They use _reflect_on_association
+because reflect_on_association would cache the reflections before the
+supermodel's are merged in.
+
+Relation#where calls _where! there instead of where!, so override _where!
+when it exists. Rails also passes it a list of columns as a key, for an eager
+load with a limit, and a frozen hash, when it preloads a polymorphic
+association. Keep such keys as they are, route the other keys as before, and
+copy the hash before changing it.
+---
+ CHANGELOG.md                          |  6 ++++++
+ lib/active_record/acts_as/querying.rb |  8 +++++++-
+ lib/active_record/acts_as/relation.rb | 16 ++++++++--------
+ spec/acts_as_spec.rb                  | 24 ++++++++++++++++++++++++
+ 4 files changed, 45 insertions(+), 9 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7a86c36..037df01 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
+ and this project adheres to [Semantic Versioning](http://semver.org/).
+ 
+ ## [Unreleased] -
++
++### Fixed
++- Support Rails main, where `belongs_to` and `has_one` no longer return the reflections
++  and `where` no longer calls `where!` (@thomasklemm)
++- Accept frozen conditions in `where` (@thomasklemm)
++
+ ## [5.2.0] - 2023-09-03
+ 
+ ### Added
+diff --git a/lib/active_record/acts_as/querying.rb b/lib/active_record/acts_as/querying.rb
+index b60b2e2..bbf4457 100644
+--- a/lib/active_record/acts_as/querying.rb
++++ b/lib/active_record/acts_as/querying.rb
+@@ -1,8 +1,13 @@
+ module ActiveRecord
+   module ActsAs
+     module QueryMethods
+-      def where!(opts, *rest)
++      where_method = ActiveRecord::Relation.method_defined?(:_where!) ? :_where! : :where!
++
++      define_method(where_method) do |opts, *rest|
+         if acting_as? && opts.is_a?(Hash)
++          opts = opts.clone(freeze: false) if where_method == :_where! || opts.frozen?
++          tuples = opts.keys.grep(Array).index_with { |key| opts.delete(key) } if where_method == :_where!
++
+           if table_name_opts = opts.delete(table_name)
+             opts = opts.merge(table_name_opts)
+           end
+@@ -16,6 +21,7 @@ module ActiveRecord
+             column_names.include?(k.to_s) ||
+             attribute_method?(k.to_s)
+           end.map(&:to_h)
++          opts.merge!(tuples) if tuples
+ 
+           if acts_as_opts.any?
+             opts[acting_as_model.table_name] = acts_as_opts
+diff --git a/lib/active_record/acts_as/relation.rb b/lib/active_record/acts_as/relation.rb
+index 15bd6b6..2c86456 100644
+--- a/lib/active_record/acts_as/relation.rb
++++ b/lib/active_record/acts_as/relation.rb
+@@ -14,7 +14,7 @@ module ActiveRecord
+ 
+           options = options.reverse_merge(as: as, validate: false, autosave: true, inverse_of: as)
+ 
+-          reflections = has_one(name, scope, **options)
++          has_one(name, scope, **options)
+           default_scope -> {
+             case association_method
+               when :eager_load
+@@ -43,7 +43,7 @@ module ActiveRecord
+             acting_as.destroy if acting_as && !acting_as.destroyed?
+           end
+ 
+-          cattr_reader(:acting_as_reflection) { reflections.stringify_keys[name.to_s] }
++          cattr_reader(:acting_as_reflection) { _reflect_on_association(name) }
+           cattr_reader(:acting_as_name) { name.to_s }
+           cattr_reader(:acting_as_model) { (options[:class_name] || name.to_s.camelize).constantize }
+           class_eval "def #{name}; super || build_#{name}(acting_as_model.actable_reflection.name => self); end"
+@@ -79,13 +79,13 @@ module ActiveRecord
+         def actable(scope = nil, **options)
+           name = options.delete(:as) || :actable
+ 
+-          reflections = belongs_to(name, scope, **options.reverse_merge(validate: false,
+-                                                                        polymorphic: true,
+-                                                                        dependent: :destroy,
+-                                                                        autosave: true,
+-                                                                        inverse_of: to_s.underscore))
++          belongs_to(name, scope, **options.reverse_merge(validate: false,
++                                                          polymorphic: true,
++                                                          dependent: :destroy,
++                                                          autosave: true,
++                                                          inverse_of: to_s.underscore))
+ 
+-          cattr_reader(:actable_reflection) { reflections.stringify_keys[name.to_s] }
++          cattr_reader(:actable_reflection) { _reflect_on_association(name) }
+ 
+           def self.methods_callable_by_submodel
+             @methods_callable_by_submodel ||= Set.new
+diff --git a/spec/acts_as_spec.rb b/spec/acts_as_spec.rb
+index 01ff751..8914fbd 100644
+--- a/spec/acts_as_spec.rb
++++ b/spec/acts_as_spec.rb
+@@ -519,6 +519,24 @@ RSpec.describe "ActiveRecord::Base model with #acts_as called" do
+       end
+     end
+ 
++    describe '.where with several columns' do
++      it 'returns no matches for an empty list of tuples' do
++        expect(Pen.where([:id, :color] => [], name: 'red pen').actables.to_a).to eq([])
++      end
++    end
++
++    describe '.where with a frozen hash' do
++      it 'respects supermodel attributes' do
++        expect(Pen.where({ name: 'red pen' }.freeze).to_a).to eq([@red_pen])
++      end
++    end
++
++    describe '.reflect_on_association' do
++      it 'finds the associations of the supermodel' do
++        expect(IsolatedPen.reflect_on_association(:buyers)).to eq(Product.reflect_on_association(:buyers))
++      end
++    end
++
+     describe 'relational methods' do
+       it "allows relational members in query conditions" do
+         magenta_collection = PenCollection.new
+@@ -541,6 +559,12 @@ RSpec.describe "ActiveRecord::Base model with #acts_as called" do
+       end
+     end
+ 
++    describe '.eager_load' do
++      it 'works with a limit' do
++        expect(Pen.eager_load(:pen_caps).order(:id).limit(2).to_a).to eq([@red_pen, @blue_pen])
++      end
++    end
++
+     describe '.scope_for_create' do
+       it 'includes supermodel attributes' do
+         relation = Pen.where(name: 'new name', price: 1.4, color: 'red')
+-- 
+2.55.0
+

@@ -1,0 +1,70 @@
+diff --git a/activerecord/lib/active_record/enum.rb b/activerecord/lib/active_record/enum.rb
+index fbd27d4df5..b29a2a7a53 100644
+--- a/activerecord/lib/active_record/enum.rb
++++ b/activerecord/lib/active_record/enum.rb
+@@ -1,5 +1,7 @@
+ # frozen_string_literal: true
+ 
++require "delegate"
++
+ require "active_support/core_ext/object/deep_dup"
+ 
+ module ActiveRecord
+@@ -422,6 +424,7 @@ def deprecate_enum_array_on_string_column(name, labels)
+         def labels = values.keys
+         def for_type(subtype) = values
+         def for_model(model, name) = values
++        def values_for(model, name) = values
+         def deprecated_on?(subtype) = declared_with_array && STRING_COLUMN_TYPES.include?(subtype.type)
+ 
+         def method_key(name, label, value) = "#{name}\0#{value.inspect}"
+@@ -441,7 +444,17 @@ def deep_dup = with(values: values.deep_dup)
+       ColumnTypeMapping = Data.define(:positions, :names) do # :nodoc:
+         def labels = names.keys
+         def for_type(subtype) = STRING_COLUMN_TYPES.include?(subtype.type) ? names : positions
+-        def for_model(model, name) = model.enum_stores_names?(name) ? names : positions
++        def for_model(model, name)
++          if model.send(:schema_loaded?) || model.table_exists?
++            values_for(model, name)
++          else
++            PendingMapping.new(model, name, self)
++          end
++        rescue ConnectionNotEstablished, NoDatabaseError
++          PendingMapping.new(model, name, self)
++        end
++
++        def values_for(model, name) = model.enum_stores_names?(name) ? names : positions
+         def deprecated_on?(subtype) = false
+ 
+         def method_key(name, label, value) = "#{name}\0#{value.inspect}\0#{label}"
+@@ -450,6 +463,30 @@ def stored_value_source(name, label, value) = "self.class.enum_stores_names?(#{n
+         def stored_value(model, name, label, value) = model.enum_stores_names?(name) ? label : value
+       end
+ 
++      # Stands in for the mapping while the schema can't be read. It knows the
++      # labels, and everything else looks the column type up again, which
++      # raises as long as the schema can't be read.
++      class PendingMapping < Delegator # :nodoc:
++        delegate :keys, :each_key, :key?, :has_key?, :include?, :member?, :size, :length, :empty?, to: :@labels
++
++        def initialize(model, name, mapping) # rubocop:disable Lint/MissingSuper
++          @model, @name, @mapping, @labels = model, name, mapping, mapping.names
++        end
++
++        def __getobj__ = @mapping.values_for(@model, @name)
++        def is_a?(klass) = @labels.is_a?(klass)
++        alias_method :kind_of?, :is_a?
++        def dup = __getobj__.dup
++        def clone(...) = __getobj__.clone(...)
++        def frozen? = true
++        def marshal_dump = __getobj__
++        def marshal_load(values) = (@mapping, @labels = FixedMapping.new(values:, declared_with_array: true), values)
++
++        def freeze
++          ::Kernel.instance_method(:freeze).bind_call(self)
++        end
++      end
++
+       class EnumMethods < Module # :nodoc:
+         def initialize(klass)
+           @klass = klass
