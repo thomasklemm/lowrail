@@ -714,8 +714,8 @@ None.
 ## Held
 
 - **Two i18n ideas from slim-i18n (2027-01-01, [record](slim-i18n-ideas.md)).** P3 keeps each text split at its placeholders: 19 to 12 objects for `t` with `name:`, 28% fewer instructions under YJIT. It is Sampo Kuokkanen's idea and changes the same lines as the open i18n#772, so it waits for that PR and is his to propose. P2, an early return in `Fallbacks#resolve_entry`, saves 1% to 3% and is too small alone. No queue items.
-- **Fifteen more approved Rails fixes wait for a slot behind SNV1 (2027-01-01).** GitHub allows 15 open Rails PRs per author. Thomas
-  left the order to the coordinator: DCA1, AJK2, IRT1, MNY1, RIN1 (after RLL1 merges), FP3, FP5, DEM1, TEL1, FP1, SXE1,
+- **Sixteen approved Rails fixes wait for a slot (2027-01-01).** GitHub allows 15 open Rails PRs per author. Thomas
+  left the order to the coordinator: RIN1 (moved to the front on 2027-01-01), SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, TEL1, FP1, SXE1,
   DEP1, TGZ1, FP4, FP6.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no

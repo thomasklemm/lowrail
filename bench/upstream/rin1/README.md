@@ -20,6 +20,22 @@ works on main and raises without locals after the fix, as on 8.1; the guide's ex
 
 **Looked left and right:** every arity check and `rescue ArgumentError` in the frameworks, and every caller of `render_in`. Found RLL1.
 
+**Cost (2027-01-01):** on main a one-argument `render_in` also raises and rescues an exception on every render. Ruby 4.1.0, log level info,
+main 1b3b4d07d9 and 8.1.4.1 run twice each, best of 15 blocks, in µs per `render(component)` with an empty component:
+
+| `render_in` | Mode | 8.1 | main | RIN1 |
+| --- | --- | --- | --- | --- |
+| one argument | YJIT | 0.08, 0.08 | 11.7, 12.1 | 0.99 |
+| one argument, 60 frames deeper | YJIT | 5.5, 5.7 | 56.8, 60.2 | 6.8 |
+| takes keywords | YJIT | 0.07, 0.07 | 1.01, 1.05 | 1.00 |
+| one argument | interpreter | 0.28, 0.28 | 11.9, 11.9 | 1.75 |
+
+The rest over 8.1 is the render event, which 50623 added on purpose. [Script and output](cost-2027-01-01); `rin1v` there is a variant without the
+options hash, 0.07 µs faster and not pursued.
+
+**Order:** independent of RLL1. Astra ran both orders on 2027-01-01: no conflict, and both suites pass together. A component written for main's
+unreleased guide, which relies on `locals:` always being there, needs a default after the fix; that is known and in the guide change.
+
 **Reviews:** Astra and Opus approve 85b085bf1b, after both rejected 18602b5555 (the component could run twice; the guide's example broke).
 Neon is out: Gemini allowance used up.
 

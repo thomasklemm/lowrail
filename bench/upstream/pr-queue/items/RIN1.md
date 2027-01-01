@@ -10,7 +10,7 @@ base: main
 built_on: "8fee28d687"
 introduced_by: 50623
 tracker: []
-depends_on: [RLL1]
+depends_on: []
 stacked_on:
 alternative_of:
 thread: T-01a2c681-7d85-734f-9de1-aa6d564afe98
@@ -22,7 +22,7 @@ contributing: "Rails: one change per PR; a message that explains what and why; t
 ci: {head: "85b085bf1b790e756b4e6f36c029f6345f7c3df9", ran: ["bundle exec rake test in actionview, Ruby 4.1.0: 0 failures", "bundle exec rake test in actionview and actionpack with RLL1 merged: 0 failures", "bundle exec rubocop on the changed files"], skipped: ["the other frameworks", "the other Ruby versions of the CI matrix"]}
 state: reviewed
 pr:
-note: "2026-12-30: Thomas told us to open it. Waits for a free slot, because GitHub allows 15 open Rails PRs per author. Reviewed by Astra and Opus only, because the Gemini allowance is used up. Land RLL1 first: without it a controller still passes locals to every component. Looked left and right: every rescue of ArgumentError and arity check in the frameworks, and every caller of render_in (Action Text forwards its arguments or accepts locals); RLL1 is the other fault in 50623."
+note: "2026-12-30: Thomas told us to open it. Waits for a free slot, because GitHub allows 15 open Rails PRs per author. Reviewed by Astra and Opus only, because the Gemini allowance is used up. No longer waits for RLL1 (2027-01-01): Astra ran both orders, they merge cleanly and pass together. Until RLL1 merges, a component rendered directly by a controller still gets locals, as on main. Rechecked on main 1b3b4d07d9. First in the order, because it is also the largest cost rise of 8.2: with YJIT at log level info a component with a one-argument render_in takes about 12 us on main, 1.0 us with this, 0.08 us on 8.1. Looked left and right: every rescue of ArgumentError and arity check in the frameworks, and every caller of render_in (Action Text forwards its arguments or accepts locals); RLL1 is the other fault in 50623."
 ownership: {date: 2026-12-30, checked: ["open PRs cross-referencing #50623","open PRs naming render, render_in that change actionview/lib/action_view/template/renderable.rb, guides/source/layouts_and_rendering.md"], hits: []}
 passes:
   - {reviewer: astra, orb: TU-035Nl8KteH2WL0X22mEyex, head: "85b085bf1b790e756b4e6f36c029f6345f7c3df9", date: 2026-12-30, verdict: approve, open: "a wrapper around a one-argument render_in still raises when it is given locals"}
@@ -40,6 +40,8 @@ render(SimpleDelegator.new(component))
 ```
 
 The New Relic agent wraps `render_in` of ViewComponent like that, so every component rendered on its own fails.
+
+For components that take only the view context, such as phlex-rails 2.4.0 instances, Rails also raises and rescues an `ArgumentError` on every render before retrying.
 
 Without locals there is nothing to pass, so call `render_in` with the view context only, as before. A `render_in` that reads `locals:` needs a default for it, so give the guide's example one.
 

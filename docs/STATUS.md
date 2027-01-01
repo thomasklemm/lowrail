@@ -22,7 +22,7 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 ## Running now
 
 * **Rails slots.** GitHub allows us 15 open Rails PRs, and all are taken. Sixteen reviewed fixes wait; the next one opens
-  whenever one merges. Order: SNV1, DCA1, AJK2, IRT1, MNY1, RIN1 (after [rails/rails#61246](https://github.com/rails/rails/pull/61246)), FP3, FP5, DEM1, TEL1, FP1, SXE1,
+  whenever one merges. Order: RIN1, SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, TEL1, FP1, SXE1,
   DEP1, TGZ1, FP4, FP6.
 * **Rails 8.2 against 8.1, by cost.** Which requests take more instructions or objects on main than on 8.1.
 * **ruby/ruby#19912.** Its benchmarks are measured again on current master.
