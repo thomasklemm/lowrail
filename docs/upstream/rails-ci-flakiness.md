@@ -291,7 +291,7 @@ comes back on main, and someone else's PR fixes it.
 
 | Test | Seen in builds | Cause | Status |
 |---|---|---|---|
-| `TestUnconnectedAdapter` (sqlite3:ractor) | 141102, Dec 30; seven more builds since Nov 29 | `discard_pools!` in its setup discards the leased pools of `models/contact.rb` | rails/rails#59174 (Kutomore) is open since October, see below |
+| `TestUnconnectedAdapter` (sqlite3:ractor) | 141102, Dec 30; five more since Nov 29 (137476, 138090, 138566, 138844, 138863) | `discard_pools!` in its setup discards the leased pools of `models/contact.rb` | rails/rails#59174 (Kutomore) is open since October, see below |
 | `CalculationsTest`, `eager_load` with a scope that joins on the owner's table | 6 on Dec 31 | expected an order within a batch | fixed by rails/rails#61308 |
 | `AdapterThreadSafetyTest#test_#active?_is_synchronized` (trilogy, MySQL 5.7) | 140978, 141123 | see the PR | fixed by rails/rails#61277 |
 | `NamingUsingRelativeModelNameTest` in a Ractor | 140739, 141241 | I18n is not Ractor-safe | skipped on main until ruby-i18n/i18n#741 |
@@ -304,3 +304,5 @@ comes back on main, and someone else's PR fixes it.
 `TestUnconnectedAdapter`, checked on main e0ab9a5c59 with Ruby 4.1.0 and `ARCONN=sqlite3_ractor`: with `models/contact.rb`
 loaded first, 2 of its 3 tests fail in 3 of 3 runs (`undefined method 'lease' for nil`); without it, none. With the diff of
 rails/rails#59174, which removes the `discard_pools!` call as matthewd suggested, 3 of 3 runs pass.
+Builds 138745 (postgresql) and 139042 (8-1-stable, MariaDB) failed in the same class with another message, "Removed adapter
+should no longer be active". Its cause is not established, and it was not seen after Dec 15.
