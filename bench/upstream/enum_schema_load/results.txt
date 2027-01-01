@@ -1,0 +1,386 @@
+Rails 0852cc86788880414bc15fc18e18242cd43bc255, Ruby ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM [x86_64-linux]
+
+== lazy_probe.rb
+== role (string) eager: ActiveSupport::HashWithIndifferentAccess {"member" => "member", "admin" => "admin"}
+-- lazy_hash: 12 of 35 reads differ
+  frozen?
+    eager true
+    lazy  false
+  {}.merge(h)
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  {}.update(h)
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  {}.replace(h)
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  { **h }
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  Hash[h]
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  plain == h
+    eager true
+    lazy  false
+  [plain] == [h]
+    eager true
+    lazy  false
+  plain.eql?(h)
+    eager true
+    lazy  false
+  plain >= h
+    eager true
+    lazy  false
+  Marshal round trip
+    eager [["member", "member"], ["admin", "admin"]]
+    lazy  TypeError: no _dump_data is defined for class Proc
+  Ractor.shareable?
+    eager true
+    lazy  false
+-- proxy: 6 of 35 reads differ
+  Marshal round trip
+    eager [["member", "member"], ["admin", "admin"]]
+    lazy  TypeError: no _dump_data is defined for class Proc
+  case when Hash
+    eager "Hash"
+    lazy  "other"
+  in Hash
+    eager "Hash"
+    lazy  "no Hash"
+  enum declared with h
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  ArgumentError: Enum values {"member" => "member", "admin" => "admin"} must be either a non-empty hash or 
+  Ractor.shareable?
+    eager true
+    lazy  false
+  make_shareable
+    eager [["member", "member"], ["admin", "admin"]]
+    lazy  Ractor::Error: #freeze does not freeze object correctly
+== level (integer) eager: ActiveSupport::HashWithIndifferentAccess {"low" => 0, "high" => 1}
+-- lazy_hash: 12 of 35 reads differ
+  frozen?
+    eager true
+    lazy  false
+  {}.merge(h)
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  {}.update(h)
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  {}.replace(h)
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  { **h }
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  Hash[h]
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  plain == h
+    eager true
+    lazy  false
+  [plain] == [h]
+    eager true
+    lazy  false
+  plain.eql?(h)
+    eager true
+    lazy  false
+  plain >= h
+    eager true
+    lazy  false
+  Marshal round trip
+    eager [["low", 0], ["high", 1]]
+    lazy  TypeError: no _dump_data is defined for class Proc
+  Ractor.shareable?
+    eager true
+    lazy  false
+-- proxy: 6 of 35 reads differ
+  Marshal round trip
+    eager [["low", 0], ["high", 1]]
+    lazy  TypeError: no _dump_data is defined for class Proc
+  case when Hash
+    eager "Hash"
+    lazy  "other"
+  in Hash
+    eager "Hash"
+    lazy  "no Hash"
+  enum declared with h
+    eager {"low" => 0, "high" => 1}
+    lazy  ArgumentError: Enum values {"low" => 0, "high" => 1} must be either a non-empty hash or an array.
+  Ractor.shareable?
+    eager true
+    lazy  false
+  make_shareable
+    eager [["low", 0], ["high", 1]]
+    lazy  Ractor::Error: #freeze does not freeze object correctly
+
+== stronger_lazy_probe.rb
+=== Booting without table check ===
+stronger_lazy_hash: keys=["member", "admin"], key?(:admin)=true, schema_loaded?=false, shareable?=false
+frozen_basic_proxy: keys=["member", "admin"], key?(:admin)=true, schema_loaded?=false, shareable?=true
+frozen_object_proxy: keys=["member", "admin"], key?(:admin)=true, schema_loaded?=false, shareable?=true
+
+== role (string) eager: ActiveSupport::HashWithIndifferentAccess {"member" => "member", "admin" => "admin"}
+-- stronger_lazy_hash: 11 of 35 original reads differ
+  {}.merge(h)
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  {}.update(h)
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  {}.replace(h)
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  { **h }
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  Hash[h]
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  {"member" => UNKNOWN, "admin" => UNKNOWN}
+  plain == h
+    eager true
+    lazy  false
+  [plain] == [h]
+    eager true
+    lazy  false
+  plain.eql?(h)
+    eager true
+    lazy  false
+  plain >= h
+    eager true
+    lazy  false
+  Ractor.shareable?
+    eager true
+    lazy  false
+  make_shareable
+    eager [["member", "member"], ["admin", "admin"]]
+    lazy  FrozenError: can't modify frozen StrongerLazyHash:  ...
+-- stronger_lazy_hash: 3 of 12 extra reads differ
+  YAML.dump(h)
+    eager "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\nmember: member\nadmin: admin\n"
+    lazy  "--- !ruby/hash-with-ivars:StrongerLazyHash\nivars:\n  :@model: !ruby/class 'BootUser'\n  :@name: role\n  :@mapping: !ruby/data:ActiveRecord::Enum::ColumnTypeMapping\n    positions: !ruby/hash:ActiveSupport::HashWithIndifferentAccess\n      member: 0\n      admin: 1\n    names: !ruby/hash:ActiveSupport::HashWithIndifferentAccess\n      member: member\n      admin: admin\n  :@loaded: true\nelements:\n  member: member\n  admin: admin\n"
+  mutate raises FrozenError
+    eager FrozenError: can't modify frozen ActiveSupport::HashWithIndifferentAccess: {"member" => "member", "admi
+    lazy  1
+  h.class
+    eager ActiveSupport::HashWithIndifferentAccess
+    lazy  StrongerLazyHash
+-- frozen_basic_proxy: 3 of 35 original reads differ
+  case when Hash
+    eager "Hash"
+    lazy  "other"
+  in Hash
+    eager "Hash"
+    lazy  "no Hash"
+  enum declared with h
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  ArgumentError: Enum values {"member" => "member", "admin" => "admin"} must be either a non-empty hash or 
+-- frozen_basic_proxy: 4 of 12 extra reads differ
+  Marshal is Hash
+    eager true
+    lazy  false
+  HWIA === h
+    eager true
+    lazy  false
+  Enumerable === h
+    eager true
+    lazy  false
+  Object === h
+    eager true
+    lazy  false
+-- frozen_object_proxy: 3 of 35 original reads differ
+  case when Hash
+    eager "Hash"
+    lazy  "other"
+  in Hash
+    eager "Hash"
+    lazy  "no Hash"
+  enum declared with h
+    eager {"member" => "member", "admin" => "admin"}
+    lazy  ArgumentError: Enum values {"member" => "member", "admin" => "admin"} must be either a non-empty hash or 
+-- frozen_object_proxy: 4 of 12 extra reads differ
+  YAML.dump(h)
+    eager "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\nmember: member\nadmin: admin\n"
+    lazy  "--- !ruby/hash-with-ivars:ActiveSupport::HashWithIndifferentAccess\nivars:\n  :@model: !ruby/class 'BootUser'\n  :@name: role\n  :@mapping: !ruby/data:ActiveRecord::Enum::ColumnTypeMapping\n    positions: !ruby/hash:ActiveSupport::HashWithIndifferentAccess\n      member: 0\n      admin: 1\n    names: !ruby/hash:ActiveSupport::HashWithIndifferentAccess\n      member: member\n      admin: admin\nelements:\n  member: member\n  admin: admin\n"
+  Marshal is Hash
+    eager true
+    lazy  false
+  HWIA === h
+    eager true
+    lazy  false
+  Enumerable === h
+    eager true
+    lazy  false
+
+== level (integer) eager: ActiveSupport::HashWithIndifferentAccess {"low" => 0, "high" => 1}
+-- stronger_lazy_hash: 11 of 35 original reads differ
+  {}.merge(h)
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  {}.update(h)
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  {}.replace(h)
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  { **h }
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  Hash[h]
+    eager {"low" => 0, "high" => 1}
+    lazy  {"low" => UNKNOWN, "high" => UNKNOWN}
+  plain == h
+    eager true
+    lazy  false
+  [plain] == [h]
+    eager true
+    lazy  false
+  plain.eql?(h)
+    eager true
+    lazy  false
+  plain >= h
+    eager true
+    lazy  false
+  Ractor.shareable?
+    eager true
+    lazy  false
+  make_shareable
+    eager [["low", 0], ["high", 1]]
+    lazy  FrozenError: can't modify frozen StrongerLazyHash:  ...
+-- stronger_lazy_hash: 3 of 12 extra reads differ
+  YAML.dump(h)
+    eager "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\nlow: 0\nhigh: 1\n"
+    lazy  "--- !ruby/hash-with-ivars:StrongerLazyHash\nivars:\n  :@model: !ruby/class 'BootUser'\n  :@name: level\n  :@mapping: !ruby/data:ActiveRecord::Enum::ColumnTypeMapping\n    positions: !ruby/hash:ActiveSupport::HashWithIndifferentAccess\n      low: 0\n      high: 1\n    names: !ruby/hash:ActiveSupport::HashWithIndifferentAccess\n      low: low\n      high: high\n  :@loaded: true\nelements:\n  low: 0\n  high: 1\n"
+  mutate raises FrozenError
+    eager FrozenError: can't modify frozen ActiveSupport::HashWithIndifferentAccess: {"low" => 0, "high" => 1}
+    lazy  1
+  h.class
+    eager ActiveSupport::HashWithIndifferentAccess
+    lazy  StrongerLazyHash
+-- frozen_basic_proxy: 3 of 35 original reads differ
+  case when Hash
+    eager "Hash"
+    lazy  "other"
+  in Hash
+    eager "Hash"
+    lazy  "no Hash"
+  enum declared with h
+    eager {"low" => 0, "high" => 1}
+    lazy  ArgumentError: Enum values {"low" => 0, "high" => 1} must be either a non-empty hash or an array.
+-- frozen_basic_proxy: 4 of 12 extra reads differ
+  Marshal is Hash
+    eager true
+    lazy  false
+  HWIA === h
+    eager true
+    lazy  false
+  Enumerable === h
+    eager true
+    lazy  false
+  Object === h
+    eager true
+    lazy  false
+-- frozen_object_proxy: 3 of 35 original reads differ
+  case when Hash
+    eager "Hash"
+    lazy  "other"
+  in Hash
+    eager "Hash"
+    lazy  "no Hash"
+  enum declared with h
+    eager {"low" => 0, "high" => 1}
+    lazy  ArgumentError: Enum values {"low" => 0, "high" => 1} must be either a non-empty hash or an array.
+-- frozen_object_proxy: 4 of 12 extra reads differ
+  YAML.dump(h)
+    eager "--- !ruby/hash:ActiveSupport::HashWithIndifferentAccess\nlow: 0\nhigh: 1\n"
+    lazy  "--- !ruby/hash-with-ivars:ActiveSupport::HashWithIndifferentAccess\nivars:\n  :@model: !ruby/class 'BootUser'\n  :@name: level\n  :@mapping: !ruby/data:ActiveRecord::Enum::ColumnTypeMapping\n    positions: !ruby/hash:ActiveSupport::HashWithIndifferentAccess\n      low: 0\n      high: 1\n    names: !ruby/hash:ActiveSupport::HashWithIndifferentAccess\n      low: low\n      high: high\nelements:\n  low: 0\n  high: 1\n"
+  Marshal is Hash
+    eager true
+    lazy  false
+  HWIA === h
+    eager true
+    lazy  false
+  Enumerable === h
+    eager true
+    lazy  false
+
+== fallback_probe.rb
+{captured: 1, now: "admin", admins: 1, staff: 0, sql: "SELECT \"users\".* FROM \"users\" WHERE (role = 1)"}
+
+== advice_probe.rb
+keys, 8.1            no table: ok; concrete: same; subclass: same; abstract: same; options: Array
+keys, 8.2            no table: ActiveRecord::StatementInvalid; concrete: -; subclass: -; abstract: ActiveRecord::TableNotSpecified; options: -
+-> { roles.keys }    no table: ok; concrete: same; subclass: same; abstract: differs ("ActiveRecord::TableNotSpecified"); options: Proc
+%w constant          no table: ok; concrete: same; subclass: same; abstract: same; options: Array
+symbol constant      no table: ok; concrete: same; subclass: same; abstract: same; options: Array
+validate: true       no table: ok; concrete: differs ([false, "nope", {role: [{error: :inclusion, value: "nope"}]}); subclass: same; abstract: differs ([false, "nope", {role: [{error: :inclusion, value: "nope"}]}); options: Array
+
+== ractor_probe.rb
+[Eager(id: integer, role: integer), :shareable, [true, true, true, true]]
+[Eager(id: integer, role: integer), :reader, [RuntimeError, "defined with an un-shareable Proc in a different Ractor", "bench/upstream/enum_schema_load/ractor_probe.rb:34:in 'block (3 levels) in <main>'"], :option, ["member", "admin"], :validator, true, :valid, true]
+[Deferred(id: integer, role: integer), :shareable, [true, true, true, true]]
+[Deferred(id: integer, role: integer), :reader, [RuntimeError, "defined with an un-shareable Proc in a different Ractor", "bench/upstream/enum_schema_load/ractor_probe.rb:34:in 'block (3 levels) in <main>'"], :option, [RuntimeError, "defined with an un-shareable Proc in a different Ractor", "bench/upstream/enum_schema_load/ractor_probe.rb:14:in 'block in <class:Deferred>'"], :validator, [RuntimeError, "defined with an un-shareable Proc in a different Ractor", "bench/upstream/enum_schema_load/ractor_probe.rb:14:in 'block in <class:Deferred>'"], :valid, [RuntimeError, "defined with an un-shareable Proc in a different Ractor", "bench/upstream/enum_schema_load/ractor_probe.rb:14:in 'block in <class:Deferred>'"]]
+[Labels(id: integer, role: integer), :shareable, [true, true, true, true]]
+[Labels(id: integer, role: integer), :reader, [RuntimeError, "defined with an un-shareable Proc in a different Ractor", "bench/upstream/enum_schema_load/ractor_probe.rb:34:in 'block (3 levels) in <main>'"], :option, ["member", "admin"], :validator, true, :valid, true]
+
+== boot_probe.rb
+sqlite3 enum_array_uses_column_type=true
+  in: roles.keys             no db: NoDatabaseError          no table: StatementInvalid   then created: string: -, integer: -
+  in: defined_enums          no db: NoDatabaseError          no table: StatementInvalid   then created: string: -, integer: -
+  in: -> { roles.keys }      no db: ok                       no table: ok                 then created: string: "admin", integer: 1
+  in: ->(_) { roles.keys }   no db: ok                       no table: ok                 then created: string: "admin", integer: 1
+  validate: true             no db: ok                       no table: ok                 then created: string: "admin", integer: 1
+  Hash, roles.keys           no db: ok                       no table: ok                 then created: string: "admin", integer: n/a
+  other macros               no db: ok                       no table: ok                 then created: string: "admin", integer: 1
+sqlite3 enum_array_uses_column_type=false
+  in: roles.keys             no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1
+  in: defined_enums          no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1
+  in: -> { roles.keys }      no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1
+  in: ->(_) { roles.keys }   no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1
+  validate: true             no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1
+  Hash, roles.keys           no db: ok                       no table: ok                 then created: string: "admin", integer: n/a
+  other macros               no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1
+postgresql enum_array_uses_column_type=true
+  in: roles.keys             no db: DatabaseConnectionError  no table: StatementInvalid   then created: string: -, integer: -, enum: -
+  in: defined_enums          no db: DatabaseConnectionError  no table: StatementInvalid   then created: string: -, integer: -, enum: -
+  in: -> { roles.keys }      no db: ok                       no table: ok                 then created: string: "admin", integer: 1, enum: "admin"
+  in: ->(_) { roles.keys }   no db: ok                       no table: ok                 then created: string: "admin", integer: 1, enum: "admin"
+  validate: true             no db: ok                       no table: ok                 then created: string: "admin", integer: 1, enum: "admin"
+  Hash, roles.keys           no db: ok                       no table: ok                 then created: string: "admin", integer: n/a, enum: "admin"
+  other macros               no db: ok                       no table: ok                 then created: string: "admin", integer: 1, enum: "admin"
+postgresql enum_array_uses_column_type=false
+  in: roles.keys             no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: StatementInvalid
+  in: defined_enums          no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: StatementInvalid
+  in: -> { roles.keys }      no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: StatementInvalid
+  in: ->(_) { roles.keys }   no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: StatementInvalid
+  validate: true             no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: StatementInvalid
+  Hash, roles.keys           no db: ok                       no table: ok                 then created: string: "admin", integer: n/a, enum: "admin"
+  other macros               no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: StatementInvalid
+mysql2 enum_array_uses_column_type=true
+  in: roles.keys             no db: ConnectionNotEstablished no table: StatementInvalid   then created: string: -, integer: -, enum: -
+  in: defined_enums          no db: ConnectionNotEstablished no table: StatementInvalid   then created: string: -, integer: -, enum: -
+  in: -> { roles.keys }      no db: ok                       no table: ok                 then created: string: "admin", integer: 1, enum: "admin"
+  in: ->(_) { roles.keys }   no db: ok                       no table: ok                 then created: string: "admin", integer: 1, enum: "admin"
+  validate: true             no db: ok                       no table: ok                 then created: string: "admin", integer: 1, enum: "admin"
+  Hash, roles.keys           no db: ok                       no table: ok                 then created: string: "admin", integer: n/a, enum: "admin"
+  other macros               no db: ok                       no table: ok                 then created: string: "admin", integer: 1, enum: "admin"
+mysql2 enum_array_uses_column_type=false
+  in: roles.keys             no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: RuntimeError
+  in: defined_enums          no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: RuntimeError
+  in: -> { roles.keys }      no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: RuntimeError
+  in: ->(_) { roles.keys }   no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: RuntimeError
+  validate: true             no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: RuntimeError
+  Hash, roles.keys           no db: ok                       no table: ok                 then created: string: "admin", integer: n/a, enum: "admin"
+  other macros               no db: ok                       no table: ok                 then created: string: RuntimeError, integer: 1, enum: RuntimeError
+
+== app_boot.rb
+keys 8.1 ok: booted
+keys 8.1 down: booted
+keys 8.2 ok: ActiveRecord::StatementInvalid Could not find table 'users'
+keys 8.2 down: ActiveRecord::NoDatabaseError Database not found
+lambda 8.2 ok: booted
+lambda 8.2 down: booted
+keys 8.2 down check: ActiveRecord::NoDatabaseError Database not found
+keys 8.2 down nocheck: booted
