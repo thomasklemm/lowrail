@@ -259,7 +259,7 @@ module PrQueue
       found.reject! { _1.end_with?("<#{THOMAS['EMAIL']}>") }
       "#{sha} #{found.map { _1[/\A[^:]+/] }.uniq.join(', ')}" if found.any?
     end
-    { lines:, clean: conflict.nil?, conflicts: conflict ? out.lines.drop(1).map(&:chomp).reject(&:empty?) : [],
+    { lines:, base_sha: git.("rev-parse", base).first.to_s.strip, clean: conflict.nil?, conflicts: conflict ? out.lines.drop(1).map(&:chomp).reject(&:empty?) : [],
       base_commits: err ? nil : count.to_i, base_files: touched,
       trailers: }
   end
@@ -449,6 +449,9 @@ module PrQueue
     full = room(item["repo"], our_open_prs(item["repo"])) if CAPS.key?(item["repo"])
     if (blocker = open_blocker(item, live[id], by_id) || full)
       abort "#{id}: #{blocker}"
+    end
+    if item["repo"] == "rails/rails" && !same_sha?(item["ci"]["base"], live[id][:base_sha])
+      abort "#{id}: ci: base is #{item['ci']['base'].inspect}, main is #{live[id][:base_sha][0, 10]}; run its tests merged into that main, with and without the change, and record the SHA"
     end
     if (ban = ai_policy_ban(item["repo"]))
       abort "#{id}: #{item['repo']} bans AI-generated contributions (#{ban}); don't open it (DECISIONS, Respect AI policies)"
