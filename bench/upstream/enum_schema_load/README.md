@@ -4,7 +4,9 @@ With `enum_array_uses_column_type` (on with the 8.2 defaults), `User.roles` look
 `validates :role, inclusion: { in: roles.keys }` needs the database and the table at boot. The keys don't depend on
 the type, the values do. Rails main `789de24219`, Ruby 4.1.0, 2027-01-01. All output: [results.txt](results.txt).
 
-**Result: documentation only.** No code change found keeps today's Hash exact; the closest one is silently wrong in a narrow case.
+**Result: documentation only.** No code change found keeps today's Hash exact. The [wider experiment](wider.md)
+also changed the public mapping. It boots without a connection and preserves raw SQL, but Rails helpers silently
+handle the result differently, even with the table present.
 
 | Option | Boots without the table | Why not, or why |
 | --- | --- | --- |
