@@ -1,0 +1,86 @@
+call	path_bytes	build	ir_per_call	base	saved	change
+bt	12	base-a	373991	base-a	0	+0.000%
+bt	12	base-b	374019	base-a	-28	+0.007%
+bt	12	head-x	262467	base-a	111524	-29.820%
+bt	12	mast-a	373955	base-a	36	-0.010%
+bt	12	mast-b	373973	mast-a	-18	+0.005%
+bt	12	merged	262489	mast-a	111466	-29.807%
+bt	12	nojitb	373410	base-a	581	-0.155%
+bt	12	nojith	261885	nojitb	111526	-29.867%
+bt	12	nov-ba	386027	base-a	-12035	+3.218%
+bt	12	nov-hd	303427	nov-ba	82599	-21.397%
+bt	12	oldpat	292278	base-a	81713	-21.849%
+bt	12	rel410	312072	base-a	61920	-16.556%
+bt	140	base-a	413872	base-a	0	+0.000%
+bt	140	base-b	413913	base-a	-41	+0.010%
+bt	140	head-x	269379	base-a	144493	-34.912%
+bt	140	mast-a	413367	base-a	505	-0.122%
+bt	140	mast-b	413415	mast-a	-48	+0.012%
+bt	140	merged	269278	mast-a	144089	-34.857%
+bt	140	nojitb	413292	base-a	580	-0.140%
+bt	140	nojith	268671	nojitb	144621	-34.992%
+bt	140	nov-ba	426377	base-a	-12505	+3.021%
+bt	140	nov-hd	334079	nov-ba	92298	-21.647%
+bt	140	oldpat	323212	base-a	90661	-21.906%
+bt	140	rel410	337771	base-a	76102	-18.388%
+caller	12	base-a	362464	base-a	0	+0.000%
+caller	12	base-b	362471	base-a	-6	+0.002%
+caller	12	head-x	252945	base-a	109519	-30.215%
+caller	12	mast-a	362449	base-a	16	-0.004%
+caller	12	mast-b	362445	mast-a	4	-0.001%
+caller	12	merged	252943	mast-a	109506	-30.213%
+caller	12	nojitb	362136	base-a	328	-0.091%
+caller	12	nojith	252678	nojitb	109458	-30.226%
+caller	12	nov-ba	374414	base-a	-11950	+3.297%
+caller	12	nov-hd	293315	nov-ba	81100	-21.660%
+caller	12	oldpat	282211	base-a	80253	-22.141%
+caller	12	rel410	301738	base-a	60727	-16.754%
+caller	140	base-a	401647	base-a	0	+0.000%
+caller	140	base-b	401648	base-a	-2	+0.000%
+caller	140	head-x	259691	base-a	141956	-35.343%
+caller	140	mast-a	401178	base-a	468	-0.117%
+caller	140	mast-b	401169	mast-a	9	-0.002%
+caller	140	merged	259640	mast-a	141538	-35.281%
+caller	140	nojitb	401300	base-a	347	-0.086%
+caller	140	nojith	259329	nojitb	141971	-35.378%
+caller	140	nov-ba	414090	base-a	-12443	+3.098%
+caller	140	nov-hd	323519	nov-ba	90570	-21.872%
+caller	140	oldpat	312597	base-a	89050	-22.171%
+caller	140	rel410	326930	base-a	74716	-18.603%
+to_s	12	base-a	361279	base-a	0	+0.000%
+to_s	12	base-b	361271	base-a	8	-0.002%
+to_s	12	head-x	255794	base-a	105485	-29.198%
+to_s	12	mast-a	361220	base-a	60	-0.017%
+to_s	12	mast-b	361232	mast-a	-13	+0.004%
+to_s	12	merged	255712	mast-a	105508	-29.209%
+to_s	12	nojitb	361257	base-a	23	-0.006%
+to_s	12	nojith	255839	nojitb	105418	-29.181%
+to_s	12	nov-ba	372622	base-a	-11343	+3.140%
+to_s	12	nov-hd	294497	nov-ba	78125	-20.966%
+to_s	12	oldpat	283992	base-a	77287	-21.393%
+to_s	12	rel410	302009	base-a	59271	-16.406%
+to_s	140	base-a	398991	base-a	0	+0.000%
+to_s	140	base-b	398984	base-a	7	-0.002%
+to_s	140	head-x	262278	base-a	136713	-34.265%
+to_s	140	mast-a	398481	base-a	509	-0.128%
+to_s	140	mast-b	398501	mast-a	-20	+0.005%
+to_s	140	merged	262201	mast-a	136281	-34.200%
+to_s	140	nojitb	398983	base-a	8	-0.002%
+to_s	140	nojith	262257	nojitb	136726	-34.269%
+to_s	140	nov-ba	410847	base-a	-11856	+2.971%
+to_s	140	nov-hd	323578	nov-ba	87269	-21.241%
+to_s	140	oldpat	313253	base-a	85738	-21.489%
+to_s	140	rel410	326312	base-a	72678	-18.216%
+
+repeat spread, all 6 runs of base-a+base-b, bt, 12 bytes: 0.023%
+repeat spread, all 6 runs of mast-a+mast-b, bt, 12 bytes: 0.021%
+repeat spread, all 6 runs of base-a+base-b, bt, 140 bytes: 0.021%
+repeat spread, all 6 runs of mast-a+mast-b, bt, 140 bytes: 0.027%
+repeat spread, all 6 runs of base-a+base-b, caller, 12 bytes: 0.029%
+repeat spread, all 6 runs of mast-a+mast-b, caller, 12 bytes: 0.026%
+repeat spread, all 6 runs of base-a+base-b, caller, 140 bytes: 0.017%
+repeat spread, all 6 runs of mast-a+mast-b, caller, 140 bytes: 0.029%
+repeat spread, all 6 runs of base-a+base-b, to_s, 12 bytes: 0.040%
+repeat spread, all 6 runs of mast-a+mast-b, to_s, 12 bytes: 0.029%
+repeat spread, all 6 runs of base-a+base-b, to_s, 140 bytes: 0.032%
+repeat spread, all 6 runs of mast-a+mast-b, to_s, 140 bytes: 0.025%

@@ -24,6 +24,7 @@ evidence:
   - bench/upstream/ruby-differential/evidence/backtrace-format
   - bench/upstream/ruby-differential/evidence/backtrace-format/astra
   - bench/upstream/ruby-differential/evidence/backtrace-format/thermos-sol
+  - bench/upstream/ruby20261/rerun-2027-01-01
 passes:
   - reviewer: astra
     orb: T-01a21dcc-1fab-7104-9ca4-c62537a6cf82

@@ -1,0 +1,34 @@
+# a1.xxlarge orb, 2027-01-01T12:36:30Z
+Linux 6.1.190+ x86_64
+CPU(s):                                  16
+Model name:                              Intel(R) Xeon(R) Processor @ 2.60GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Hypervisor vendor:                       KVM
+L2 cache:                                10 MiB (8 instances)
+L3 cache:                                54 MiB (1 instance)
+gcc (Debian 14.2.0-19) 14.2.0
+rustc 1.101.0 (4fe83d837 2026-12-22)
+benchmark-driver v0.16.3 660006a, baseruby 4.0.7
+{
+  "version": "3.19.0",
+  "source_sha256": "dd5e34486f1a483ff7be7300cc16b4d6b24690987877c3278d797534d6738f02",
+  "patch_sha256": "ab95c4a3c2ffae1db00116ff550b19f1f30f3ae3333349779c221d1fb55f84d1",
+  "brk_reservation_mib": 512,
+  "tool": "libexec/valgrind/callgrind-amd64-linux",
+  "tool_sha256": "c21414f323969a57545349f91e469071ca956edfbdc562b01e1d10e049decc4a",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "libc": "glibc 2.41"
+}
+base-a: ruby 4.1.0dev (2026-12-20T20:43:59Z HEAD 7bc5bc38c7) +PRISM [x86_64-linux]
+base-b: ruby 4.1.0dev (2026-12-20T20:43:59Z HEAD 7bc5bc38c7) +PRISM [x86_64-linux]
+head-x: ruby 4.1.0dev (2026-12-21T05:17:17Z HEAD b89d6f7828) +PRISM [x86_64-linux]
+mast-a: ruby 4.2.0dev (2027-01-01T11:31:19Z HEAD 70bf1e6a5b) +PRISM [x86_64-linux]
+mast-b: ruby 4.2.0dev (2027-01-01T11:31:19Z HEAD 70bf1e6a5b) +PRISM [x86_64-linux]
+merged: ruby 4.2.0dev (2027-01-01T11:36:09Z HEAD 214bcf07d4) +PRISM [x86_64-linux]
+oldpat: ruby 4.1.0dev (2027-01-01T11:36:09Z HEAD d70e360f4a) +PRISM [x86_64-linux]
+nov-ba: ruby 4.1.0dev (2026-11-27T13:11:57Z HEAD 274cfe719a) +PRISM [x86_64-linux]
+nov-hd: ruby 4.1.0dev (2026-11-27T17:45:37Z HEAD 5fc1871eec) +PRISM [x86_64-linux]
+nojitb: ruby 4.1.0dev (2026-12-20T20:43:59Z HEAD 7bc5bc38c7) +PRISM [x86_64-linux]
+nojith: ruby 4.1.0dev (2026-12-21T05:17:17Z HEAD b89d6f7828) +PRISM [x86_64-linux]
+rel410: ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
