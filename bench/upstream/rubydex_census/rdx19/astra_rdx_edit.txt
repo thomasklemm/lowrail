@@ -1,0 +1,8 @@
+== repeated
+-- a.rb
+module Top::X; Z = 1; end
+-- b.rb
+module A; module B; Top::X::Z; Top::X::Z; end; end
+!! resolve
+-- c.rb
+module A; end

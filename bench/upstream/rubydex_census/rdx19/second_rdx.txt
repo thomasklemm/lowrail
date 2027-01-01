@@ -1,0 +1,99 @@
+== 1-alias-superclass implicit
+-- base.rb
+class Lib::Base
+  module Top
+    X = 42
+  end
+end
+-- c.rb
+module A::B::C
+  Y = Lib::Base
+  class Child < Y
+    def self.x
+      Top::X
+    end
+  end
+end
+-- x.rb
+module Top::X; end
+== 1-alias-superclass explicit
+-- 0.rb
+module Top; end
+module Lib; end
+-- base.rb
+class Lib::Base
+  module Top
+    X = 42
+  end
+end
+-- c.rb
+module A::B::C
+  Y = Lib::Base
+  class Child < Y
+    def self.x
+      Top::X
+    end
+  end
+end
+-- x.rb
+module Top::X; end
+== 2-shadow-added implicit
+-- a.rb
+module Top::X; end
+-- b.rb
+module A::B::C; def self.x; Top::X; end; end
+!! resolve
+-- c.rb
+module A::B::C::Top; X = 42; end
+== 2-shadow-added explicit
+-- 0.rb
+module Top; end
+-- a.rb
+module Top::X; end
+-- b.rb
+module A::B::C; def self.x; Top::X; end; end
+!! resolve
+-- c.rb
+module A::B::C::Top; X = 42; end
+== 3-deleted-visibility implicit
+-- a.rb
+module Top::X; Z = 1; end
+-- b.rb
+module A::B::C; Top::X.private_constant :Z; end
+-- c.rb
+module Top::X; def self.z; Z; end; end
+!! resolve
+-- a.rb
+module Top::X; end
+== 3-deleted-visibility explicit
+-- 0.rb
+module Top; end
+-- a.rb
+module Top::X; Z = 1; end
+-- b.rb
+module A::B::C; Top::X.private_constant :Z; end
+-- c.rb
+module Top::X; def self.z; Z; end; end
+!! resolve
+-- a.rb
+module Top::X; end
+== 4-through-object implicit
+-- a.rb
+class Top::X; end
+class Post; end
+-- b.rb
+module A::B::C; Top::X::Post; end
+== 4-through-object explicit
+-- 0.rb
+module Top; end
+-- a.rb
+class Top::X; end
+class Post; end
+-- b.rb
+module A::B::C; Top::X::Post; end
+== 5-other-toplevel implicit
+-- a.rb
+module Client::Config; end
+module Auth::Token; end
+-- b.rb
+module A; module B; class Adapter < Client; Auth::Token; end; end; end
