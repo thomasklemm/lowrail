@@ -16,7 +16,7 @@ depends_on: []
 stacked_on:
 alternative_of:
 impact: "With the 8.2 defaults, a model that reads an array enum's mapping in the class body (validates :role, inclusion: { in: roles.keys }) needs the database and the table at boot, for integer columns too; 8.1 doesn't. A GitHub code search of 645 model files found 76 that do this in a validation, forks and small apps included. Docs only: no code change found is exact (bench/upstream/enum_schema_load/README.md)."
-evidence: [bench/upstream/enum_schema_load]
+evidence: [bench/upstream/enum_schema_load, bench/upstream/enum_schema_load/wider.md]
 rank: 5
 risky: false
 contributing: "one commit that says what and why and names the issue; docs changes need no test and no CHANGELOG entry and carry [ci skip] in the title; no CLA"
@@ -47,3 +47,5 @@ The upgrade guide and the API documentation now explain the schema lookup, and t
 ## For Thomas
 
 `User.roles` has to know the column type to say whether `admin` means `"admin"` or `1`, so it asks the database, also when a model only wants the names while the app boots. Rails can't hand out a Hash that asks later: Ruby copies a Hash's contents directly when you merge or splat it, so the app would silently get placeholders instead of values. So the PR changes no behaviour. It says so in the upgrade guide and shows the fix for an app: put the names in a constant and use it for the enum and the validation.
+
+The [separate fork experiment](../../enum_schema_load/wider.md) changes the public type instead. It boots offline, but `deep_merge` silently drops keys. Keep the docs head and hold unchanged.

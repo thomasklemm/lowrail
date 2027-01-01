@@ -797,6 +797,8 @@ None.
 
 ## Investigated, not submitted
 
+- [ESL1, wider enum fix](../../bench/upstream/enum_schema_load/wider.md). A live mapping boots offline and preserves
+  SQL, but `deep_merge` silently drops entries. A fixed mapping can select the wrong row. Kept the docs candidate.
 - [Lead audit, 2026-12-30](lead-round-2026-12-30.md). Closed the rejected heads of CB1 and PI3 (keyword conversion),
   CKS1 (superseded cookie options contract), TE1 (escaping hooks), AMD1 (encoding), EJD1 (missing IDs), PM1b (more work), DV1, MK1 and
   PT1 (no established request or suite win). [R1](main-regressions.md) was superseded by the attribute rewrite in #59141.
