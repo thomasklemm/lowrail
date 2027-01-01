@@ -21,7 +21,7 @@ evidence: [bench/upstream/rubydex_census/rdx19]
 rank: 2
 risky: true
 contributing: "CONTRIBUTING: tests, clippy, rustfmt and rubocop; no CHANGELOG or sign-off asked. No PR template, no rule about AI (AGENTS.md has instructions for agents). CLA check on the PR"
-ci: {head: "cbacb86eea", ran: ["bundle exec rake lint", "bundle exec rake compile", "bundle exec rdx lint", "bundle exec rake cargo_test", "bundle exec rake test"], skipped: ["macOS, Windows, Ruby 3.3 and 3.4 locally: see the fork run", "license check: not run locally"]}
+ci: {head: "cbacb86eea", ran: ["bundle exec rake lint", "bundle exec rake compile", "bundle exec rdx lint", "bundle exec rake cargo_test", "bundle exec rake test", "fork CI on Ruby 3.3, 3.4 and 4.0 on Ubuntu, macOS and Windows, lint, memleak and the top 100 gems: green (https://github.com/thomasklemm/rubydex/actions/runs/53214750200)"], skipped: ["license check: not run locally"]}
 state: in-review
 pr:
 note: "The body is longer than our limit because it names what gets worse. Opens after RDX9 (1119), because it newly reaches the assertion fixed there. Needs a decision before it opens: vinistock's drafts 1101 and 1102 rework this loop, DECISIONS says not to build in code a maintainer is reworking, and docs/upstream/rubydex-plan.md said to wait for 1102. Thomas asked for the fix on 2027-01-01. Unlike RDX6 it removes order dependence on 1101 instead of moving it, but whoever merges second has to drop about 290 order_dependent records there."
