@@ -1,0 +1,126 @@
+# pr	kind	merge	revert	title
+61239	fix	0b682851c0	kept in both trees	Call an overridden `attributes=` in `from_json`
+61301	fix	e0ab9a5c59	kept in both trees	Return a relation from `limit` on ordered `disable_joins` associations
+61290	fix	959c50baa9	kept in both trees	Fix `one?` and `many?` on ordered `disable_joins` associations
+61271	fix	dd11d0c0d1	kept in both trees	Keep attribute methods after `reset_column_information`
+61259	fix	919e3fbe2d	kept in both trees	Report syntax errors as the error that was raised
+61240	fix	98c8071598	kept in both trees	Leave the `inbound_emails` route name to the app
+61225	fix	77333cd1fa	kept in both trees	Verify CSRF tokens outside controllers again
+61229	fix	19400c84e5	kept in both trees	Don't load generated columns that were not selected on `update`
+61228	fix	ca791634cf	kept in both trees	Fix updating a record with a readonly generated column
+61226	fix	a8946e05bb	kept in both trees	Keep join-table `IN` conditions when deleting through `has_many :through`
+61222	fix	8fee28d687	kept in both trees	Skip a zero counter update on a new owner
+61221	fix	4aa128ab1c	kept in both trees	Define attribute methods before the table exists again
+61202	test	394124332f	kept in both trees	Don't download Chrome in Railties tests
+61204	test	ec63f1fdc1	kept in both trees	Fix flaky parallel group tests in `ContinuousIntegrationTest`
+61203	test	f6628265a9	kept in both trees	Fix flaky retry deadline test in `QueryIntentTest`
+61200	fix	acf5ef6405	kept in both trees	Shift a `DateTime` in a DST gap by seconds, not days
+61185	fix	d9dbdddcbe	kept in both trees	Don't mark a new owner's empty collection as loaded in `pluck`
+61184	fix	0ff2de3b27	kept in both trees	Reset stale associations in a new owner's `has_many :through`
+61183	fix	717325ac7a	kept in both trees	Keep attribute methods when `store_accessor` is called on a loaded model
+61153	fix	c215903bee	kept in both trees	Read one row for each owner of a `has_one :through` with an offset per record
+61165	fix	4142bf185a	kept in both trees	Check a new owner's `has_many :through` without loading it
+61166	test	fb7c69b8aa	kept in both trees	Fix flaky worker deadline tests in RactorConnectionHandlingTest
+60799	perf	897e0e1c6d	clean	Avoid redundant prepared statement cache lookups
+60801	perf	22cbe24100	clean	Avoid `RowLayout` allocation and column hash lookups in `Result#map_rows`
+60806	perf	e7a111c1c9	clean	Reuse the shared empty clause when merging relations
+60777	perf	4322ab82fc	resolved: attribute_set.rb keeps 37942f1951's mark_as_accessed; the slot is stored as before the PR	Skip attributes that are only in the row when tracking changes
+60778	perf	bab834bd02	clean	Skip cipher setup for malformed MessageEncryptor messages
+60796	perf	3a8b3cc97b	resolved: kamipo moved and extended the check; partition_by_table partitions without the early return and references_other_tables? asks it	Avoid allocating partitioned `WhereClause`s when no other tables are referenced
+60071	perf	c9e72bd142	clean	Skip the model's keys when falling back to generic error messages
+60072	perf	f19cd3cc27	resolved: lookup_context.rb appends the defaults before validating; the later html_fallback_for_js lines stay	Validate only the requested formats when expanding */*
+60075	perf	f5f71c10c5	clean	Make `OrderedOptions#_get` public
+60043	perf	5555bd7588	clean	Hash query cache keys with binds once per lookup
+60024	perf	aeae2c01f0	resolved: association_scope_cache looks the connection up itself again, also in a5bc321b8d's through override	Reuse the connection for cached association statements
+60020	perf	9c28399099	clean once #60777 is reverted	Build attribute Hashes without copying the lazy row
+60006	fix	f63b1f8933	kept in both trees	Let Attachment.from_node pick attachables the bulk lookup didn't locate
+59671	fix	b79cd26169	kept in both trees	Find SQLite tables by any ASCII case of their name in the schema readers
+60007	docs	0609fa47b5	kept in both trees	Note in the upgrade guide that default_url_options is frozen by default
+59662	fix	15a91fed06	kept in both trees	Don't freeze serialized column defaults
+60013	fix	b66e2349a7	kept in both trees	Let the Action Mailer test helper load without Active Job
+60008	fix	28a848a06b	kept in both trees	Bump the minimum supported SQLite version to 3.37.0
+59617	fix	621ad9a25b	kept in both trees	Keep the UTC offset in Time#change for times with a zone object
+59668	fix	33efc59003	kept in both trees	Let a temporary SQLite table or view hide a permanent one in the schema readers
+59810	perf	9ed75f692f	clean	Skip merging a blank relation into a relation without conditions
+59851	fix	de4a71a2ca	kept in both trees	Don't compare owner conditions when joining an association without a scope
+59976	fix	e1e3937797	kept in both trees	Keep adapter-specific index readers on every `IndexDefinition`
+59832	perf	53f224023d	clean	Return no messages for an attribute when a model has no errors
+59986	docs	8dc1ec6683	kept in both trees	Note in the upgrade guide that Action Mailer no longer loads Active Job
+59824	perf	0e531ca769	clean	Skip copying form field names that need no changes
+59661	fix	ab840dcb3b	kept in both trees	Allow registering parameter parsers in place during boot
+59569	perf	828f4bef46	clean	Build the association alias tracker only for through chains
+59987	fix	28a86e1d2e	kept in both trees	Stop setting the Action Mailer delivery job in `load_defaults`
+59804	perf	271b595e9e	clean	Allocate less per field in `text_field_tag` and `tag`
+59817	fix	99fa0fb673	kept in both trees	Unpin the main pool the Ractor proxy pinned
+59812	test	31f27a6b37	kept in both trees	Compare Server-Timing durations with the events they come from
+59985	docs	58893983f3	kept in both trees	Note in the upgrade guide that Rack::Sendfile is omitted when x_sendfile_header is unset
+59984	docs	a946944748	kept in both trees	Note in the upgrade guide that Sidekiq 8.0.3 or later is required
+59800	perf	6f81bf3f08	clean once #60777 is reverted	Avoid rebuilding attribute names in `LazyIndexedAttributeSet#keys`
+59735	docs	2c211fbf50	kept in both trees	Note in the upgrade guide that PostgreSQL 18.4+ fixture loading acquires more locks
+59611	fix	4ab078fad6	kept in both trees	Declare Prism dependencies in Action View and Railties
+59627	fix	86c23bed6c	kept in both trees	Restore ActiveModel::SecurePassword::MAX_PASSWORD_LENGTH_ALLOWED
+59983	perf	ecbd6042af	clean	Look up an existing connection lease without the registry mutex
+59574	fix	4c3694f3a5	kept in both trees	Deprecate a positional table name in Arel::Table.new
+59809	perf	e9c26763e2	clean	Spell out "query" and "queries" in the request log line
+59642	fix	0e655babbc	kept in both trees	Group bound SQL literals in `WhereClause` like other SQL literals
+59629	fix	e39506b600	kept in both trees	Restore ActionView::LookupContext#find_template
+59676	fix	9ba8b1edee	kept in both trees	Fix Active Support test loading with older minitest
+59570	perf	bdb3d96012	clean	Escape unsafe OutputBuffer appends without the super dispatch
+59640	fix	f9c9402721	kept in both trees	Allow anonymous subclasses of cache stores with LocalCache
+59634	fix	06eae38e6e	kept in both trees	Accept bind values in `where!` and `having!` again
+59584	perf	3b2702adea	nothing to revert: already reverted on main by #59713	Skip the HTML entity gsub! in JSON::Coder output with nothing to escape
+59626	fix	d7875e3fb1	kept in both trees	Skip nested values that serialize to an empty query in to_query
+59625	fix	c9fc37095f	kept in both trees	Generate URLs for empty arguments with default URL options as before
+59624	test	d09361d7cf	kept in both trees	Load author addresses with authors in FieldOrderedValuesTest
+59620	perf	fa03095c6f	clean	Don't build a Set of renderers on every render
+59619	perf	32c132d134	resolved: no join of adjacent literals, each instead of any?; the later Symbol parameters and freezing stay	Join adjacent literals when building a route's path format
+59614	perf	e64f5a4258	clean	Iterate Hash#extract! keys with each instead of each_with_object
+59618	perf	088a9ad445	clean	Append the default star projection without a rest Array
+59616	perf	8b06b0eb98	clean	Read the update timestamp only when it is written
+59615	perf	6c23cb8f2a	clean	Read the blob filename's extension once when choosing a variant format
+59613	perf	8fbab49e46	clean	Build notification handle groups with each instead of Hash#map
+59608	perf	98f3793369	clean	Skip the format union in prepend_formats when the format already leads
+59607	perf	4e76f138b8	clean	Resolve attribute aliases with a fetch default instead of a block
+59606	fix	d2ab41e65a	kept in both trees	Restore three ActionView::Template handler methods removed in #57874
+59605	perf	9cf3693a0a	clean	Look up the SQLite3 type map once per result
+59603	perf	1ca7528bac	resolved: the String branch goes; the later Set stays (as round 4)	Check for String tag attribute values first
+59598	perf	f2dfd1ace1	clean	Anchor URI_REGEXP once instead of per alternative
+59597	perf	03ccff57a7	clean	Build `allow_browser`'s named version sets once
+59596	perf	6b95940a24	clean	Freeze a cached statement's SQL once instead of copying it per execution
+59585	perf	2cbfd2decb	resolved: EnumType and TimeZoneConverter are not frozen; the later enum mapping lines stay	Freeze TimeZoneConverter and EnumType when what they wrap is frozen
+59583	perf	4881cd9b2c	clean	Read the through foreign key without wrapping it in an Array
+59562	perf	d47dc59e65	clean	Don't slice the event name on every ActiveSupport::Subscriber#call
+59576	perf	1597d576bd	resolved: wrap_sql_literal inlined again with #59642's BoundSqlLiteral (our fix, which stays)	Compile a single-predicate where clause without a nodes Array
+59571	perf	2915abbf91	clean	Define parameterless scope methods for lambda bodies without parameters
+59568	perf	ee0d58f5c3	nothing to revert: _load_from_sql was rewritten by #59141	Read attribute_types once when loading records
+59563	perf	107b889051	clean	Serialize Active Job Hash arguments without pair Arrays
+59561	perf	e13604faa0	clean	Don't build the key String on every thread_mattr_accessor call
+59560	perf	98353c4ba2	clean	Reuse type map cache keys for PostgreSQL result columns
+59558	perf	25e5dd34e7	clean	Avoid scratch Arrays when casting PostgreSQL results
+59556	perf	e2e002be27	resolved: Merger reads other.values again; the self-merge check compares other.values_for_merge (as round 4)	Read the other relation's values without a copy when merging
+59552	perf	e64b660612	clean	Use the scopes as constraints of a direct association reflection
+59555	fix	3bdc579090	kept in both trees	Index what `each` yields in Enumerable#index_with again
+59551	perf	bd77235be5	resolved: extending! unconditional again; later lines stay (as round 4)	Skip `extending!` in `Relation#merge` when there are no extensions
+59554	perf	c9a34da167	resolved: NORMAL_VALUES.each with :"#{name}!" again; later lines stay (as round 4)	Don't build bang method names when merging relation values
+59553	perf	f21e7f42b5	clean	Return a frozen empty Array from `default_extensions`
+59544	perf	5810776eec	resolved: extract! unconditional and ranges.empty? again; the later blanks line stays	Only extract Ranges in ArrayHandler when there are any
+59543	perf	f861e1e0ce	resolved: except/only read values (the copy) again; the later with_recursive lines stay (as round 4)	Avoid copying relation values in except and only
+59542	perf	ee16712354	clean	Skip finalizing intents on checkin when none are pending
+59541	perf	1c4feea25b	clean	Skip unneeded Arrays when merging into an empty WhereClause
+59534	perf	090f5408f4	clean	Map Arel project and order arguments in place
+59539	perf	d9ed22eef0	clean	Use drop instead of an endless Range for the join chain tail
+59538	perf	f4a40dc8a1	resolved: alias_tracker(joins = []) and no binds argument again; later methods stay	Pass frozen empty defaults when loading a relation
+59537	perf	45de402637	clean	Take tag_string options before the optional content
+59536	perf	4740314734	clean	Share an empty warnings Array when a query has none
+59535	perf	c0cacea4cd	clean in lib; the test keeps main	Avoid a rest Array in HashWithIndifferentAccess#fetch
+59533	perf	b5be03636e	resolved: non_empty_predicates.map again, with #59642's BoundSqlLiteral	Build WhereClause#ast predicates in one pass
+59329	perf	843fa132cb	clean	Reduce allocations when filtering route parameters
+59316	perf	10eee71222	clean in lib; the test keeps main	Reduce allocations when building HTTP URLs
+59278	perf	fb7501ad2d	clean	Reuse PostgreSQL result fields when casting
+59274	perf	e4fd6cb967	clean	Reuse the unique sources array in asset tag helpers
+59270	perf	ab5a78a7c2	clean	Reuse delegated type helper method names instead of rebuilding them per call
+59252	perf	0213cf5f41	clean	Avoid pair arrays when generating error translations
+59244	perf	9998e98857	nothing to revert: f5e35938a2 took its line out	Avoid copying nested Symbol attribute keys
+59236	perf	596da00373	nothing to revert: resolve_defaults was rewritten in 84048ad477	Avoid pair allocations when resolving CurrentAttributes defaults
+59235	perf	206f2c927a	clean	Skip empty group mapping when building notification handles
+7260	docs	85bc29e80c	kept in both trees	Update Migration Docs: Defaults for Boolean Fields
