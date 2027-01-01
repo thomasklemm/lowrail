@@ -1,0 +1,36 @@
+diff --git a/lib/i18n/backend/simple.rb b/lib/i18n/backend/simple.rb
+index 7cef780..265af1b 100644
+--- a/lib/i18n/backend/simple.rb
++++ b/lib/i18n/backend/simple.rb
+@@ -24,6 +24,7 @@ module I18n
+         
+         # Mutex to ensure that concurrent translations loading will be thread-safe
+         MUTEX = Mutex.new
++        FROZEN = {}.freeze
+ 
+         def initialized?
+           @initialized ||= false
+@@ -40,9 +41,8 @@ module I18n
+             return data
+           end
+           locale = locale.to_sym
+-          translations[locale] ||= Concurrent::Hash.new
+           data = Utils.deep_symbolize_keys(data) unless options.fetch(:skip_symbolize_keys, false)
+-          MUTEX.synchronize { Utils.deep_merge!(translations[locale], data) }
++          MUTEX.synchronize { @translations = (@translations || FROZEN).merge(locale => Utils.deep_merge((@translations || FROZEN)[locale] || {}, data).freeze).freeze }
+         end
+ 
+         # Get available locales from the translations hash
+@@ -71,11 +71,7 @@ module I18n
+           # call `init_translations`
+           init_translations if do_init && !initialized?
+ 
+-          @translations ||= Concurrent::Hash.new do |h, k|
+-            MUTEX.synchronize do
+-              h[k] = Concurrent::Hash.new
+-            end
+-          end
++          @translations || FROZEN
+         end
+ 
+       protected

@@ -1,0 +1,18 @@
+diff --git a/lib/i18n.rb b/lib/i18n.rb
+index 429ce46..591b2a4 100644
+--- a/lib/i18n.rb
++++ b/lib/i18n.rb
+@@ -239,9 +239,12 @@ module I18n
+     #  I18n.t(:salutation, any_hash)
+     #
+     def translate(key = nil, throw: false, raise: false, locale: nil, **options) # TODO deprecate :raise
++      config = self.config
+       locale ||= config.locale
+       raise Disabled.new('t') if locale == false
+-      enforce_available_locales!(locale)
++      if config.enforce_available_locales && !config.available_locales_set.include?(locale)
++        enforce_available_locales!(locale)
++      end
+ 
+       backend = config.backend
+ 

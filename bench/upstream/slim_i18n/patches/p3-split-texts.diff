@@ -1,0 +1,85 @@
+diff --git a/lib/i18n/interpolate/ruby.rb b/lib/i18n/interpolate/ruby.rb
+index 5b50593..1431398 100644
+--- a/lib/i18n/interpolate/ruby.rb
++++ b/lib/i18n/interpolate/ruby.rb
+@@ -17,6 +17,10 @@ module I18n
+   end
+   private_constant :INTERPOLATION_PATTERNS_CACHE
+ 
++  SPLIT_TEXTS = Concurrent::Map.new
++  MAX_SPLIT_TEXTS = 1000
++  private_constant :SPLIT_TEXTS, :MAX_SPLIT_TEXTS
++
+   class << self
+     # Return String or raises MissingInterpolationArgument exception.
+     # Missing argument's logic is handled by I18n.config.missing_interpolation_argument_handler.
+@@ -27,7 +31,12 @@ module I18n
+     end
+ 
+     def interpolate_hash(string, values)
+-      pattern = INTERPOLATION_PATTERNS_CACHE[config.interpolation_patterns]
++      patterns = config.interpolation_patterns
++      if string.instance_of?(String) && patterns == DEFAULT_INTERPOLATION_PATTERNS && (parts = split_text(string))
++        return parts.empty? ? string : fill_text(string, parts, values)
++      end
++
++      pattern = INTERPOLATION_PATTERNS_CACHE[patterns]
+       interpolated = false
+ 
+       interpolated_string = string.gsub(pattern) do |match|
+@@ -37,17 +46,49 @@ module I18n
+           '%'
+         else
+           key = ($1 || $2 || match.tr("%{}", "")).to_sym
+-          value = if values.key?(key)
+-                    values[key]
+-                  else
+-                    config.missing_interpolation_argument_handler.call(key, values, string)
+-                  end
+-          value = value.call(values) if value.respond_to?(:call)
++          value = interpolation_value(key, string, values)
+           $3 ? sprintf("%#{$3}", value) : value
+         end
+       end
+ 
+       interpolated ? interpolated_string : string
+     end
++
++    private
++
++    # Literal Strings and Symbols for the placeholders, empty without placeholders, false for %% and %<name>.
++    def split_text(string)
++      parts = SPLIT_TEXTS[string]
++      return parts if !parts.nil? || SPLIT_TEXTS.size >= MAX_SPLIT_TEXTS
++
++      parts = !string.empty? && !string.match?(/%[%<]/) && string.split(DEFAULT_INTERPOLATION_PATTERNS[1], -1)
++      if parts
++        parts = parts.each_with_index.map { |part, i| i.odd? ? part.to_sym : -part }
++        parts = [] if parts.size < 2
++        parts.freeze
++      end
++      SPLIT_TEXTS[string.dup.freeze] = parts
++    end
++
++    def fill_text(string, parts, values)
++      filled = string.byteslice(0, 0)
++      index = 0
++      while (key = parts[index + 1])
++        value = interpolation_value(key, string, values)
++        value = "#{value}" unless value.is_a?(String)
++        filled << parts[index] << value
++        index += 2
++      end
++      filled << parts[index]
++    end
++
++    def interpolation_value(key, string, values)
++      value = if values.key?(key)
++                values[key]
++              else
++                config.missing_interpolation_argument_handler.call(key, values, string)
++              end
++      value.respond_to?(:call) ? value.call(values) : value
++    end
+   end
+ end

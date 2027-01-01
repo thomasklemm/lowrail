@@ -1,0 +1,54 @@
+diff --git a/lib/i18n/backend/simple.rb b/lib/i18n/backend/simple.rb
+index 7cef780..b5d3a3e 100644
+--- a/lib/i18n/backend/simple.rb
++++ b/lib/i18n/backend/simple.rb
+@@ -42,6 +42,7 @@ module I18n
+           locale = locale.to_sym
+           translations[locale] ||= Concurrent::Hash.new
+           data = Utils.deep_symbolize_keys(data) unless options.fetch(:skip_symbolize_keys, false)
++          @whole_keys = nil
+           MUTEX.synchronize { Utils.deep_merge!(translations[locale], data) }
+         end
+ 
+@@ -58,6 +59,7 @@ module I18n
+         def reload!
+           @initialized = false
+           @translations = nil
++          @whole_keys = nil
+           super
+         end
+ 
+@@ -92,18 +94,31 @@ module I18n
+         # <tt>%w(currency format)</tt>.
+         def lookup(locale, key, scope = [], options = EMPTY_HASH)
+           init_translations unless initialized?
++          if scope.nil? && !options[:separator] && I18n.default_separator == '.'
++            whole = (@whole_keys ||= {})[locale] ||= {}
++            found = whole[key]
++            return found unless found.nil?
++            linked = false
++          else
++            linked = true
++          end
+           keys = I18n.normalize_keys(locale, key, scope, options[:separator])
+ 
+-          keys.inject(translations) do |result, _key|
++          result = keys.inject(translations) do |result, _key|
+             return nil unless result.is_a?(Hash)
+             unless result.has_key?(_key)
+               _key = _key.to_s.to_sym
+               return nil unless result.has_key?(_key)
+             end
+             result = result[_key]
+-            result = resolve_entry(locale, _key, result, Utils.except(options.merge(:scope => nil), :count)) if result.is_a?(Symbol)
++            if result.is_a?(Symbol)
++              linked = true
++              result = resolve_entry(locale, _key, result, Utils.except(options.merge(:scope => nil), :count))
++            end
+             result
+           end
++          whole[key] = result unless linked || result.nil?
++          result
+         end
+       end
+ 

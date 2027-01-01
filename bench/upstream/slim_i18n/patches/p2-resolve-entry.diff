@@ -1,0 +1,26 @@
+diff --git a/lib/i18n/backend/fallbacks.rb b/lib/i18n/backend/fallbacks.rb
+index 0ab50a7..061ac52 100644
+--- a/lib/i18n/backend/fallbacks.rb
++++ b/lib/i18n/backend/fallbacks.rb
+@@ -74,9 +74,10 @@ module I18n
+ 
+       def resolve_entry(locale, object, subject, options = EMPTY_HASH)
+         return subject if options[:resolve] == false
+-        result = catch(:exception) do
+-          options.delete(:fallback_in_progress) if options.key?(:fallback_in_progress)
++        options.delete(:fallback_in_progress) if options.key?(:fallback_in_progress)
++        return subject unless subject.is_a?(Symbol) || subject.is_a?(Proc)
+ 
++        result = catch(:exception) do
+           case subject
+           when Symbol
+             I18n.translate(subject, **options.merge(
+@@ -87,8 +88,6 @@ module I18n
+           when Proc
+             date_or_time = options.delete(:object) || object
+             resolve_entry(options[:fallback_original_locale], object, subject.call(date_or_time, **options))
+-          else
+-            subject
+           end
+         end
+         result unless result.is_a?(MissingTranslation)

@@ -1,0 +1,24 @@
+diff --git a/lib/i18n/interpolate/ruby.rb b/lib/i18n/interpolate/ruby.rb
+index 5b50593..d38d520 100644
+--- a/lib/i18n/interpolate/ruby.rb
++++ b/lib/i18n/interpolate/ruby.rb
+@@ -12,6 +12,9 @@ module I18n
+   INTERPOLATION_PATTERN = Regexp.union(DEFAULT_INTERPOLATION_PATTERNS)
+   deprecate_constant :INTERPOLATION_PATTERN
+ 
++  DEFAULT_PATTERN = Regexp.union(DEFAULT_INTERPOLATION_PATTERNS)
++  private_constant :DEFAULT_PATTERN
++
+   INTERPOLATION_PATTERNS_CACHE = Hash.new do |hash, patterns|
+     hash[patterns] = Regexp.union(patterns)
+   end
+@@ -27,7 +30,8 @@ module I18n
+     end
+ 
+     def interpolate_hash(string, values)
+-      pattern = INTERPOLATION_PATTERNS_CACHE[config.interpolation_patterns]
++      patterns = config.interpolation_patterns
++      pattern = patterns == DEFAULT_INTERPOLATION_PATTERNS ? DEFAULT_PATTERN : INTERPOLATION_PATTERNS_CACHE[patterns]
+       interpolated = false
+ 
+       interpolated_string = string.gsub(pattern) do |match|

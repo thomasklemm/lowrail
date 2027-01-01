@@ -1,0 +1,51 @@
+diff --git a/lib/i18n.rb b/lib/i18n.rb
+index 429ce46..d169a9c 100644
+--- a/lib/i18n.rb
++++ b/lib/i18n.rb
+@@ -55,6 +55,7 @@ module I18n
+   module Base
+     # Gets I18n configuration object.
+     def config
++      return Fiber[:i18n_config] || Config::SHARED
+       if Fiber.respond_to?(:[])
+         current = Fiber[:i18n_config] || self.config = I18n::Config.new
+         if current.respond_to?(:owned_by?) && !current.owned_by?(Fiber.current)
+@@ -71,6 +72,7 @@ module I18n
+ 
+     # Gets a mutable I18n configuration object.
+     def writable_config
++      return config
+       current = config
+       return current unless current.frozen?
+ 
+@@ -85,6 +87,7 @@ module I18n
+ 
+     # Sets I18n configuration object.
+     def config=(value)
++      return Fiber[:i18n_config] = value
+       if Fiber.respond_to?(:[])
+         Fiber[:i18n_config] = value
+         value.owner = Fiber.current if value.respond_to?(:owner=) && !value.frozen?
+diff --git a/lib/i18n/config.rb b/lib/i18n/config.rb
+index 2424c27..11c53db 100644
+--- a/lib/i18n/config.rb
++++ b/lib/i18n/config.rb
+@@ -195,5 +195,18 @@ module I18n
+     def interpolation_patterns=(interpolation_patterns)
+       @@interpolation_patterns = interpolation_patterns
+     end
++
++    class Shared < Config
++      def locale
++        locale = Fiber[:i18n_locale]
++        locale.nil? ? default_locale : locale
++      end
++
++      def locale=(locale)
++        I18n.enforce_available_locales!(locale)
++        Fiber[:i18n_locale] = locale && locale.to_sym
++      end
++    end
++    SHARED = Shared.new
+   end
+ end

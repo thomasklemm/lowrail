@@ -1,0 +1,55 @@
+diff --git a/lib/i18n/interpolate/ruby.rb b/lib/i18n/interpolate/ruby.rb
+index 5b50593..360f2d0 100644
+--- a/lib/i18n/interpolate/ruby.rb
++++ b/lib/i18n/interpolate/ruby.rb
+@@ -17,15 +17,50 @@ module I18n
+   end
+   private_constant :INTERPOLATION_PATTERNS_CACHE
+ 
++  SPLIT_TEXTS = Concurrent::Map.new
++
+   class << self
+     # Return String or raises MissingInterpolationArgument exception.
+     # Missing argument's logic is handled by I18n.config.missing_interpolation_argument_handler.
+     def interpolate(string, values)
++      if values.instance_of?(Hash) && config.interpolation_patterns == DEFAULT_INTERPOLATION_PATTERNS
++        parts = SPLIT_TEXTS[string]
++        parts = split_text(string) if parts.nil?
++        return string if parts == true
++        filled = fill_text(parts, values) if parts
++        return filled if filled
++      end
+       raise ReservedInterpolationKey.new($1.to_sym, string) if string =~ I18n.reserved_keys_pattern
+       raise ArgumentError.new('Interpolation values must be a Hash.') unless values.kind_of?(Hash)
+       interpolate_hash(string, values)
+     end
+ 
++    def split_text(string)
++      parts =
++        if !string.instance_of?(String) || string.match?(/%%|%<\w+>/) || string.match?(I18n.reserved_keys_pattern)
++          false
++        else
++          split = string.split(/%\{([\w|]+)\}/, -1)
++          split.size < 2 || split.each_with_index.filter_map { |part, i| i.odd? ? part.to_sym : (-part unless part.empty?) }.freeze
++        end
++      SPLIT_TEXTS[-string] = parts if SPLIT_TEXTS.size < 1000
++      parts
++    end
++
++    def fill_text(parts, values)
++      filled = +''
++      parts.each do |part|
++        if Symbol === part
++          value = values[part]
++          return if value.nil? || value.respond_to?(:call)
++          filled << value.to_s
++        else
++          filled << part
++        end
++      end
++      filled
++    end
++
+     def interpolate_hash(string, values)
+       pattern = INTERPOLATION_PATTERNS_CACHE[config.interpolation_patterns]
+       interpolated = false

@@ -2,6 +2,7 @@
 
 Ruby 4.0.7, i18n master [`a0a416e570`](https://github.com/ruby-i18n/i18n/commit/a0a416e570fd4998993bde1b5533d0a038bebaf7)
 (1.15.2 plus CI changes), Rails main `5810776eec` for the Rails-side micros, and the census pin `3bdc579090` for the apps.
+What slim-i18n adds to this, and the open PRs measured together on Ruby 4.1, is in [slim-i18n-ideas.md](slim-i18n-ideas.md).
 This builds on [gem-census.md](gem-census.md): i18n is the largest gem in the census, at 248 objects per workload,
 2.45% of all allocations, in 19 of 20 apps. Almost all of that is in `Backend::Fallbacks`, which every app with
 `config.i18n.fallbacks` runs.

@@ -1,0 +1,65 @@
+diff --git a/lib/i18n/backend/base.rb b/lib/i18n/backend/base.rb
+index 0c59cd7..30538d5 100644
+--- a/lib/i18n/backend/base.rb
++++ b/lib/i18n/backend/base.rb
+@@ -286,25 +286,47 @@ module I18n
+           end
+         end
+ 
++        # A format, split at the names that aren't strftime's to write: "%a, %d" is ["", "%a", ", %d"].
++        # (%% as well: "%%a" is an escaped %, and no name)
++        NAMES = /(%%|%\^?[aAbBpP])/
++        private_constant :NAMES
++        FORMATS = Concurrent::Map.new
++
+         def translate_localization_format(locale, object, format, options)
+-          format.to_s.gsub(/%(|\^)[aAbBpP]/) do |match|
+-            case match
+-            when '%a' then I18n.t!(:"date.abbr_day_names",                  :locale => locale, :format => format)[object.wday]
+-            when '%^a' then I18n.t!(:"date.abbr_day_names",                 :locale => locale, :format => format)[object.wday].upcase
+-            when '%A' then I18n.t!(:"date.day_names",                       :locale => locale, :format => format)[object.wday]
+-            when '%^A' then I18n.t!(:"date.day_names",                      :locale => locale, :format => format)[object.wday].upcase
+-            when '%b' then I18n.t!(:"date.abbr_month_names",                :locale => locale, :format => format)[object.mon]
+-            when '%^b' then I18n.t!(:"date.abbr_month_names",               :locale => locale, :format => format)[object.mon].upcase
+-            when '%B' then I18n.t!(:"date.month_names",                     :locale => locale, :format => format)[object.mon]
+-            when '%^B' then I18n.t!(:"date.month_names",                    :locale => locale, :format => format)[object.mon].upcase
+-            when '%p' then I18n.t!(:"time.#{(object.respond_to?(:hour) ? object.hour : 0) < 12 ? :am : :pm}", :locale => locale, :format => format).upcase
+-            when '%P' then I18n.t!(:"time.#{(object.respond_to?(:hour) ? object.hour : 0) < 12 ? :am : :pm}", :locale => locale, :format => format).downcase
+-            end
++          format = format.to_s
++          parts = FORMATS[format] ||= format.split(NAMES, -1).each(&:freeze).freeze
++          return format if parts.size < 2
++
++          parts.each_with_index.with_object(+'') do |(part, i), written|
++            written << (i.odd? ? localized_name(locale, object, part, format) : part)
+           end
+         rescue MissingTranslationData => e
+           e.message
+         end
+ 
++        def localized_name(locale, object, code, format)
++          kind = code[-1]
++          return code if kind == '%'
++
++          name = case kind
++          when 'a' then name_of(:"date.abbr_day_names", locale, format)[object.wday]
++          when 'A' then name_of(:"date.day_names", locale, format)[object.wday]
++          when 'b' then name_of(:"date.abbr_month_names", locale, format)[object.mon]
++          when 'B' then name_of(:"date.month_names", locale, format)[object.mon]
++          else
++            name_of((object.respond_to?(:hour) ? object.hour : 0) < 12 ? :"time.am" : :"time.pm", locale, format)
++          end
++          case
++          when kind == 'P' then name.downcase
++          when kind == 'p' || code[1] == '^' then name.upcase
++          else name.to_s
++          end
++        end
++
++        def name_of(key, locale, format)
++          I18n.translate(key, raise: true, locale: locale, format: format)
++        end
++
+         def pluralization_key(entry, count)
+           key = :zero if count == 0 && entry.has_key?(:zero)
+           key ||= count == 1 ? :one : :other

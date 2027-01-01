@@ -1,0 +1,62 @@
+diff --git a/lib/i18n.rb b/lib/i18n.rb
+index 429ce46..ebec40e 100644
+--- a/lib/i18n.rb
++++ b/lib/i18n.rb
+@@ -420,6 +420,10 @@ module I18n
+   private
+ 
+     def translate_key(key, throw, raise, locale, backend, options)
++      if backend.instance_of?(Backend::Simple) && (text = backend.quick_translate(locale, key, options))
++        return text
++      end
++
+       result = catch(:exception) do
+         backend.translate(locale, key, options)
+       end
+diff --git a/lib/i18n/backend/simple.rb b/lib/i18n/backend/simple.rb
+index 7cef780..eb18c5c 100644
+--- a/lib/i18n/backend/simple.rb
++++ b/lib/i18n/backend/simple.rb
+@@ -108,6 +108,42 @@ module I18n
+       end
+ 
+       include Implementation
++
++      QUICK_OTHERS = %i[separator skip_interpolation deep_interpolation fallback_in_progress fallback_original_locale resolve].to_h { |k| [k, true] }.freeze
++
++      def quick_translate(locale, key, options)
++        return unless Symbol === key || String === key
++        return if key.empty? || options.any? { |name, _| QUICK_OTHERS.key?(name) }
++
++        scope = options[:scope]
++        found = lookup(locale, key, scope)
++        if found.nil?
++          default = options[:default] or return
++          others = is_a?(Fallbacks) && options.fetch(:fallback, true) ? I18n.fallbacks[locale] : [locale]
++          defaults = Array === default ? default : [default]
++          symbols = defaults.take_while { |item| Symbol === item }
++          others.each do |other|
++            break unless (found = lookup(other, key, scope)).nil?
++            break if symbols.any? { |symbol| !(found = lookup(other, symbol, scope)).nil? }
++          end
++          found = defaults[symbols.size] if found.nil?
++        end
++        if Hash === found
++          return unless (count = options[:count]) && method(:pluralize).owner == Base
++          found = found[count == 0 && found.key?(:zero) ? :zero : (count == 1 ? :one : :other)]
++        end
++        case found
++        when String
++          if options.empty?
++            return if found.match?(I18n.reserved_keys_pattern)
++            return found.dup
++          end
++          values = options.except(*RESERVED_KEYS)
++          values.empty? ? (found.match?(I18n.reserved_keys_pattern) ? nil : found.dup) : I18n.interpolate(found.dup, values)
++        when Array
++          found if options.all? { |name, _| RESERVED_KEYS.include?(name) }
++        end
++      end
+     end
+   end
+ end
