@@ -27,8 +27,7 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
   DEP1, TGZ1, FP4, FP6, GBD1.
 * **Ruby and ZJIT work is paused** until the ZJIT team has merged our open PRs ([rule](DECISIONS.md)). That stops ZSC1, ZJIT and
   per-request singleton classes ([record](upstream/zjit-singleton-class.md)), and the weekly Ruby differential.
-* **YJIT round.** Ranks Rails code by what it costs whole requests under YJIT on Ruby 4.1.0, then prototypes the best
-  few in Rails. No changes to YJIT itself.
+* **YJIT round: finished.** No large lever is left in Rails besides RIN1, which is open. The one prototype, TAD1, is held ([report](upstream/yjit-rails-round.md)).
 * **Combined effect, round 5.** What all our merged Rails performance PRs save together today, with time under YJIT.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
