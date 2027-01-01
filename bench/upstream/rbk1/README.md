@@ -1,5 +1,21 @@
 # RBK1: the id after a rollback
 
+**Superseded on 2027-01-01** by rails/rails 61249, merged as c5b8d7a773. It remembers each key column by its name instead of
+wrapping the id with `Array()`. Ruby 4.1.0, SQLite and PostgreSQL 17.12:
+
+| Rails | `transactions_test.rb` with the two tests of our branch |
+| --- | --- |
+| 75b4c54308, the parent of the merge | the time key test fails: expected 03:04:05, got 5 |
+| c5b8d7a773, the merge | passes |
+| main 789de24219 | passes |
+
+[probe.rb](probe.rb) prints the same on main as with our fix ([run](runs/probe-main-789de24219.txt)). [savepoints.rb](savepoints.rb) adds
+savepoints, a changed key, and writes in `after_rollback`: [before the merge](runs/savepoints-75b4c54308.txt) the id is 5 or the row isn't
+found, [on main](runs/savepoints-main-789de24219.txt) all are right. active_type's suite was not run again. Rails has no test
+of its own for a time key.
+
+## The fix that was prepared
+
 Rails main 903bb50d2a, 8-1-stable ee7a604794, fix 0bf4698197 (fork branch `rbk1-time-primary-key-rollback`), Ruby 4.1.0,
 2026-12-31. Found by active_type 2.8.0 in the [third ecosystem round](../../../docs/upstream/ecosystem-round-3.md).
 
