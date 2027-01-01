@@ -13,7 +13,7 @@ A [second pass](#second-pass-connections-schema-and-writes) over connections, sc
 Their fixes are rails/rails 61228 and 61229, both merged. A [third pass](#third-pass-frameworks-outside-active-record) over the other frameworks,
 back to the start of 8.2, found eleven more and one fault in a new option. A [fourth pass](#fourth-pass-the-merges-of-2026-12-30-and-31) over the 32 merges
 after that found no regression that needs a fix. A [fifth pass](#fifth-pass-the-merges-up-to-2027-01-01) over the next 40 found one in the range and three older
-ones, all in code kamipo is changing, so they have no fix branch.
+ones. kamipo fixed three of the four after our report; the last is too rare for a PR.
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
@@ -211,7 +211,11 @@ Our open fixes merge cleanly with `903bb50d2a`, except HMT3: its test conflicts 
 
 The coordinating thread asked for everything merged after `903bb50d2a`: 40 commits up to `61d50c4e85`, which was main except for one guide fix. **One of them
 breaks something that works on 8.1. Checking `through` associations also found three older breaks that the earlier passes missed.** The released 8.1.4.1
-gives the same right answers as 8-1-stable. kamipo is changing all of this code, so nothing was built or posted.
+gives the same right answers as 8-1-stable.
+
+**The first three are fixed on main since 2027-01-01.** kamipo confirmed our [report](https://github.com/rails/rails/pull/61212#issuecomment-8280016850) as
+regressions and merged rails/rails 61355 and 61356 the same day. On main `449e576edb`, `preload`, `includes` and `eager_load` give the same
+records as 8.1.4.1 in all of these cases ([script](../../bench/upstream/merge_hunt_2026_12_30/through_61212.rb)). The fourth stays and gets no PR.
 
 | Merge | What breaks | Databases |
 | --- | --- | --- |
