@@ -53,7 +53,7 @@ from 2012.
 
 | PR | Queue | Last maintainer action | Next step |
 | --- | --- | --- | --- |
-| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | XrXr requested changes 12-08 | Re-review after the requested split; #20782 merged on 12-17 |
+| [ruby/ruby#19912](https://github.com/ruby/ruby/pull/19912) | ZS1 | XrXr requested changes 12-08 | Re-review after the requested split; #20782 merged on 12-17. XrXr's draft [#21202](https://github.com/ruby/ruby/pull/21202) would change three results its tests expect |
 | [ruby/ruby#19681](https://github.com/ruby/ruby/pull/19681) | RUBY19681 | tekknolagi commented 12-03 | Review |
 | [ruby/ruby#20261](https://github.com/ruby/ruby/pull/20261) | BT1 | nobu asked 11-30, answered the same day | Review |
 | [rack/rack#2557](https://github.com/rack/rack/pull/2557) | RK3 | jeremyevans approved 11-29; his 11-30 request is done | Merge or recheck |
