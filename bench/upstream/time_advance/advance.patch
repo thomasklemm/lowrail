@@ -1,0 +1,61 @@
+From 9de96cb2d273946155a3339f729ade2f173f2f10 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 22:08:51 +0000
+Subject: [PATCH] Advance UTC times by whole days without a Date
+
+`Time#advance` converts the time to a `Date`, advances it, and builds a new
+time with `Time#change`. For UTC times, add whole days and weeks as seconds
+instead. Keep the calendar calculation for years and months, and when adding
+seconds changes the clock time because of a leap second.
+
+`TimeWithZone` keeps its local time as a UTC `Time`, so `30.days.ago`,
+`tomorrow` and `beginning_of_week` use this path too.
+---
+ .../active_support/core_ext/time/calculations.rb    | 13 +++++++++++--
+ activesupport/test/core_ext/time_ext_test.rb        |  6 ++++++
+ 2 files changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/activesupport/lib/active_support/core_ext/time/calculations.rb b/activesupport/lib/active_support/core_ext/time/calculations.rb
+index 3bc634603a..66663bef86 100644
+--- a/activesupport/lib/active_support/core_ext/time/calculations.rb
++++ b/activesupport/lib/active_support/core_ext/time/calculations.rb
+@@ -227,8 +227,17 @@ def advance(options)
+       options[:hours] = options.fetch(:hours, 0) + 24 * partial_days
+     end
+ 
+-    d = to_date.gregorian.advance(options)
+-    time_advanced_by_date = change(year: d.year, month: d.month, day: d.day)
++    if utc? && !options[:years] && !options[:months]
++      days = (options[:weeks] || 0) * 7 + (options[:days] || 0)
++      time_advanced_by_date = ::Time.at_without_coercion(to_i + days * 86400, nsec, :nsec).utc if days.is_a?(Integer)
++    end
++
++    # Adding seconds changes the clock time across a leap second.
++    if !time_advanced_by_date || time_advanced_by_date.sec != sec
++      d = to_date.gregorian.advance(options)
++      time_advanced_by_date = change(year: d.year, month: d.month, day: d.day)
++    end
++
+     seconds_to_advance = \
+       options.fetch(:seconds, 0) +
+       options.fetch(:minutes, 0) * 60 +
+diff --git a/activesupport/test/core_ext/time_ext_test.rb b/activesupport/test/core_ext/time_ext_test.rb
+index 76f15c17ac..1c782bde0b 100644
+--- a/activesupport/test/core_ext/time_ext_test.rb
++++ b/activesupport/test/core_ext/time_ext_test.rb
+@@ -747,6 +747,12 @@ def test_offset_advance
+   def test_advance_with_nsec
+     t = Time.at(0, Rational(108635108, 1000))
+     assert_equal t, t.advance(months: 0)
++
++    advanced = Time.utc(2005, 2, 28, 0, 0, 2r / 3).advance(days: 1)
++    assert_predicate advanced, :utc?
++    assert_equal 666666666, advanced.subsec * 1_000_000_000
++    assert_equal advanced, advanced.advance(days: nil)
++    assert_not_predicate Time.new(2005, 2, 28, 0, 0, 0, "+00:00").advance(days: 1), :utc?
+   end
+ 
+   def test_advance_does_not_mutate_options
+-- 
+2.55.0
+
