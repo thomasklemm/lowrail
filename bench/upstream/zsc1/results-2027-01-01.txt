@@ -1,0 +1,38 @@
+ZSC1 small-repro results, 2027-01-01, ruby master 94247e33fe + zsc1-designs-94247e33fe.patch (one binary).
+Transcribed from the session's terminal: the runs wrote no output files. Mastodon's setup or build ran on the orb during
+most of them, so read times as rough. Each row of a --zjit-stats table is ONE run; counters cover the whole run.
+Modes (ZJIT_SC_MODE): 0 master; 7 the old proposal (seen-set, class guard, extra version); 14 per-ISEQ back-off, class
+guard, extra version; 36 dynamic sends, extra version that never assumes; 76 per-ISEQ back-off, class branch, extra version.
+
+guard_then_loop.rb, seconds, no stats, three runs
+  iterations  m0                 m7                 m14                m36                m76
+  10          .166 .190 .166     .255 .252 .254     .240 .242 .255     .190 .185 .166     .167 .163 .164
+  1000        .468 .477 .471     4.968 5.219 2.897  2.571 2.606 2.682  .237 .233 .242     .241 .240 .237
+
+known_decorated.rb, seconds, no stats, three runs ("param" was cut off)
+  how         m0                 m7                 m14                m36                m76
+  extend      1.386 1.358 1.638  1.432 1.555 1.472  1.516 1.483 1.450  1.418 1.386 1.396  1.405 1.388 1.396
+  dsm         2.043 2.130 2.027  2.142 2.096 2.081  2.336 2.024 2.210  2.067 1.927 1.928  1.946 1.994 1.977
+
+known_decorated.rb, --zjit-stats, 1.1M calls: side exits / failed class guards
+  how         m0            m7                   m14                  m36           m76
+  def         1099971 / 0   1099971 / 0          1099971 / 0          1099971 / 0   1099971 / 0     (no class check ran)
+  extend      6 / 0         1099971 / 1099955    1099971 / 1099955    6 / 0         11 / 0
+  dsm         11 / 0        1099971 / 1099950    1099971 / 1099950    11 / 0        11 / 0
+  param       6 / 0         1099971 / 1099955    not captured         not captured  not captured
+
+worst_guard.rb, --zjit-stats: seconds (side exits). "known" at 50% and 100% and "mega" were cut off.
+  shape pct   m0               m14              m36         m76
+  one     0   0.463 (4039703)  0.806 (4)        0.884 (4)   0.850 (4)
+  one    50   0.508 (4039703)  0.679 (1010004)  0.917 (4)   0.828 (4)
+  one   100   0.504 (4039703)  0.628 (2020004)  0.898 (4)   0.827 (4)
+  many    0   0.669 (2030015)  1.768 (20)       2.079 (20)  1.932 (20)
+  many   50   0.917 (2030015)  1.437 (1010020)  2.270 (20)  2.077 (20)
+  many  100   1.082 (2030015)  1.252 (2020020)  2.231 (20)  2.119 (20)
+  known   0   0.974 (2030054)  1.460 (29)       1.565 (29)  1.466 (29)
+
+respec_repro.rb / f1_noreset.rb, --zjit-stats: side exits
+  m0 436296 / 400415; m1, m3, m8, m10, m72 19971 / 400415; m7, m14, m30, m36, m38, m76, m100, m142 19971 / 420
+
+correctness.rb: output equal to the interpreter's at modes 0, 8, 12, 36, 76 and 100, each at call thresholds 1, 2 and 30
+crossed with --zjit-max-versions 1, 2 and 4 (54 runs). Modes 7 and 14 were not run through it on this master.
