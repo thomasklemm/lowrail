@@ -1,0 +1,108 @@
+cap_pen: ["a", "a", "b", "b", "c", "c", "d", "d"]
+cap_preload: ["a", "a", "b", "b", "c", "c", "d", "d"]
+cap_inc: ["a", "b", "c", "d"]
+coll_pens: ["a", "b", "c", "d"]
+coll_preload: [[["a", "b", "c", "d"], 8]]
+coll_caps: ["s0", "s1", "s0", "s1", "s0", "s1", "s0", "s1"]
+coll_eager: [["a", "b", "c", "d"]]
+through: ["b0", "b1"]
+through_pre: [[2, "s"], [2, "s"], [2, "s"], [2, "s"]]
+through_one: [["a", 1], ["a", 1], ["b", 1], ["b", 1], ["c", 1], ["c", 1], ["d", 1], ["d", 1]]
+store_buyers: 8
+specific: ["Pen", "Pen", "Pen", "Pen", "NilClass"]
+specific_pre: ["Pen", "Pen", "Pen", "Pen", "NilClass"]
+coll_exists: true
+coll_find_by: "b"
+coll_build: "x"
+coll_limit: ["a"]
+frozen: ["a"]
+frozen_exists: true
+frozen_find_by: "a"
+composite_mixed: ["a"]
+composite_bang: ["a"]
+both_tables: ["a"]
+both_tables_s: ["a"]
+find_or_create: "a"
+uniq: false
+sti_range: ["b", "c"]
+subq: ["a"]
+limit_lock: "b"
+pluck_limit: ["s0", "s1"]
+sum: 4.0
+update_eager: 1
+excluding: ["b", "c", "d"]
+invert: ["b", "d"]
+where_name: ["a"]
+where_str_key: ["a"]
+where_mixed: ["a", "c"]
+where_table: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: pens.name:
+where_products: ["a"]
+where_dot: ["a"]
+where_bind: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: products.name:
+where_named: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: products.name:
+where_array: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: products.name:
+where_bang: ["a"]
+where_bang_bind: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: products.name:
+where_bang_named: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: products.name:
+where_not: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: pens.name:
+where_not_color: ["b", "d"]
+rewhere: ["b"]
+rewhere_name: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: pens.name:
+or_: ["a", "b"]
+merge: ["a"]
+merge_hash: ["a"]
+find: "b"
+find_many: ["a", "b"]
+find_by: "b"
+find_by_color: "b"
+find_by_id: "c"
+exists_name: true
+exists_no: false
+exists_id: true
+exists_scope: true
+exists_arr: true
+exists: true
+exists_products: true
+foi: [true, ["q", "z", false]]
+new_scope: ["q", 1.5, "z"]
+eager_limit: ["a", "b"]
+eager_limit_where: ["a"]
+eager_limit_name: ["b"]
+eager_first: "a"
+eager_count: 2
+eager_offset: ["b", "c"]
+eager_refs: ["a", "b"]
+eager_exists: true
+eager_prod_limit: ["a", "b"]
+eager_super: ["a", "b"]
+missing: []
+associated: ["a", "b", "c", "d"]
+missing_coll: []
+coll: ["a", "b", "c", "d"]
+store: ["a", "b", "c", "d"]
+store_id: ["a", "b", "c", "d"]
+has_many: ["a"]
+joins: ["a", "b", "c", "d"]
+actables: ["a"]
+in_batches: [[1], [3]]
+find_each: ["a", "b"]
+update_all: 1
+delete_none: 0
+pluck: ["red"]
+count: 1
+composite: ["a"]
+lid_ns: ["lid"]
+lid_exists: true
+iso: 2
+empty: 4
+nil_: 4
+none_: []
+unscoped: 2
+touch: true
+reload: "a"
+lock: true
+find_sole: "a"
+refl: ["ActiveRecord::Reflection::HasOneReflection", true, true, true, true, true, true, true, "Inventory::ProductFeature"]
+caller_hash: [[:name, "a"], [:pens, {color: "red"}]]
+increment: 1
+destroy: ["d", false, 6]
