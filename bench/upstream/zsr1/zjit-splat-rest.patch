@@ -1,0 +1,348 @@
+From aaad5eceb3dfd91b31ccbbc5e7a90804cb9c9049 Mon Sep 17 00:00:00 2001
+From: Thomas Klemm <github@tklemm.eu>
+Date: Fri, 1 Jan 2027 22:26:10 +0000
+Subject: [PATCH] ZJIT: Reuse the caller's splat array as the rest parameter
+
+When the caller builds the splat array for the call
+(VM_CALL_ARGS_SPLAT_MUT), the interpreter passes that array on as the
+rest parameter. ZJIT copied the elements into a new Array instead.
+
+Pass the array on when the rest parameter is its tail, and remove the
+elements that fill other parameters in place. That happens after every
+guard that can redo the send.
+---
+ zjit/src/codegen.rs       |  8 ++++++-
+ zjit/src/codegen_tests.rs | 46 +++++++++++++++++++++++++++++++++++
+ zjit/src/cruby.rs         |  1 +
+ zjit/src/hir.rs           | 50 ++++++++++++++++++++++++++++++++-------
+ zjit/src/hir/opt_tests.rs | 40 +++++++++++++++++++++++++++++++
+ 5 files changed, 135 insertions(+), 10 deletions(-)
+
+diff --git a/zjit/src/codegen.rs b/zjit/src/codegen.rs
+index 8a5fe37c9e..9a1a7620c0 100644
+--- a/zjit/src/codegen.rs
++++ b/zjit/src/codegen.rs
+@@ -19,7 +19,7 @@ use crate::invariants::{
+ use crate::gc::append_gc_offsets;
+ use crate::jit_frame::PendingJITFrame;
+ use crate::payload::{IseqCodePtrs, IseqPayload, IseqStatus, IseqVersion, IseqVersionRef, JITFrame, get_iseq_payload_ptr, get_or_create_iseq_payload};
+-use crate::profile::reset_profiles_remaining;
++use crate::profile::{SplatLength, reset_profiles_remaining};
+ use crate::perf;
+ use crate::state::{can_start_compile, rb_zjit_record_exit_stack, ZJITState};
+ use crate::stats::{CompileError, exit_counter_for_compile_error, exit_counter_for_unhandled_hir_insn, incr_counter, incr_counter_by, send_fallback_counter, send_fallback_counter_for_method_type, send_fallback_counter_for_super_method_type, send_fallback_counter_ptr_for_opcode, send_fallback_counter_for_optimized_method_type};
+@@ -873,6 +873,7 @@ fn gen_insn(cb: &mut CodeBlock, jit: &mut JITState, asm: &mut Assembler, functio
+         &Insn::HashAref { hash, key, state } => { gen_hash_aref(jit, asm, function, opnd!(hash), opnd!(key), &function.frame_state(state)) },
+         &Insn::HashAset { hash, key, val, state } => { no_output!(gen_hash_aset(jit, asm, function, opnd!(hash), opnd!(key), opnd!(val), &function.frame_state(state))) },
+         &Insn::ArrayPush { array, val, state } => { no_output!(gen_array_push(asm, opnd!(array), opnd!(val), &function.frame_state(state))) },
++        &Insn::ArrayBehead { array, count, state } => { no_output!(gen_array_behead(jit, asm, function, opnd!(array), count, &function.frame_state(state))) },
+         &Insn::ToNewArray { val, state } => { gen_to_new_array(jit, asm, function, opnd!(val), &function.frame_state(state)) },
+         &Insn::ToArray { val, state } => { gen_to_array(jit, asm, function, opnd!(val), &function.frame_state(state)) },
+         &Insn::DefinedIvar { self_val, id, pushval, state } => { gen_defined_ivar(jit, asm, function, opnd!(self_val), id, pushval, &function.frame_state(state)) },
+@@ -1491,6 +1492,11 @@ fn gen_array_push(asm: &mut Assembler, array: Opnd, val: Opnd, state: &FrameStat
+     asm_ccall!(asm, rb_ary_push, array, val);
+ }
+ 
++fn gen_array_behead(jit: &mut JITState, asm: &mut Assembler, function: &Function, array: Opnd, count: SplatLength, state: &FrameState) {
++    gen_prepare_non_leaf_call(jit, asm, function, state);
++    asm_ccall!(asm, rb_ary_behead, array, c_long::from(count).into());
++}
++
+ fn gen_to_new_array(jit: &mut JITState, asm: &mut Assembler, function: &Function, val: Opnd, state: &FrameState) -> lir::Opnd {
+     gen_prepare_non_leaf_call(jit, asm, function, state);
+     asm_ccall!(asm, rb_vm_splat_array, Opnd::Value(Qtrue), val)
+diff --git a/zjit/src/codegen_tests.rs b/zjit/src/codegen_tests.rs
+index 8f39c4b07a..1190888808 100644
+--- a/zjit/src/codegen_tests.rs
++++ b/zjit/src/codegen_tests.rs
+@@ -9463,6 +9463,37 @@ fn test_hoisted_patch_point_uses_inline_frame_exit_state() {
+     });
+ }
+ 
++#[test]
++fn test_hoisted_patch_point_exits_before_splat_array_is_shortened() {
++    with_inlining(|| {
++        let old_max_versions = get_option!(max_versions);
++        set_max_versions(1);
++
++        // `inner_reply`'s PatchPoint exits with the state of the original send, so the
++        // interpreter takes `first` out of the splat array again.
++        eval("
++            def inner_reply(first) = first
++            def leaf(first, *rest) = [inner_reply(first), rest]
++            def call_splat(args) = leaf(*args, 3)
++
++            call_splat([1, 2])
++            call_splat([1, 2])
++            call_splat([1, 2])
++        ");
++        let method_exits = || crate::state::ZJITState::get_counters().exit_patchpoint_method_redefined;
++        let exits_before = method_exits();
++        let result = assert_compiles_allowing_exits("
++            def inner_reply(first) = [:changed, first]
++            call_splat([1, 2])
++        ");
++        let exits = method_exits() - exits_before;
++        set_max_versions(old_max_versions);
++
++        assert_snapshot!(result, @"[[:changed, 1], [2, 3]]");
++        assert_eq!(1, exits, "expected call_splat to take inner_reply's PatchPoint exit");
++    });
++}
++
+ #[test]
+ fn test_dupn() {
+     eval("
+@@ -11721,6 +11752,21 @@ fn test_send_caller_splat_arguments_to_complex_parameters() {
+     assert_snapshot!(assert_compiles("entry([3, 4, 5])"), @"[1, 3, [4], 5, 40]");
+ }
+ 
++#[test]
++fn test_send_caller_splat_arguments_to_mutated_rest_parameter() {
++    eval("
++        def test(first, *rest) = rest << first
++        def owned(args) = test(*args, 3)
++        def borrowed(args) = test(0, *args)
++        owned([1, 2])
++        borrowed([1, 2])
++    ");
++    assert_snapshot!(assert_compiles("
++        args = [1, 2]
++        [owned(args), borrowed(args), args]
++    "), @"[[2, 3, 1], [1, 2, 0], [1, 2]]");
++}
++
+ #[test]
+ fn test_send_caller_splat_arguments_with_required_keyword() {
+     eval("
+diff --git a/zjit/src/cruby.rs b/zjit/src/cruby.rs
+index 11645a8f14..4be887c87c 100644
+--- a/zjit/src/cruby.rs
++++ b/zjit/src/cruby.rs
+@@ -133,6 +133,7 @@ unsafe extern "C" {
+ 
+     pub fn rb_hash_empty_p(hash: VALUE) -> VALUE;
+     pub fn rb_ary_new_from_args(n: c_long, ...) -> VALUE;
++    pub fn rb_ary_behead(ary: VALUE, n: c_long) -> VALUE;
+     pub fn rb_str_setbyte(str: VALUE, index: VALUE, value: VALUE) -> VALUE;
+     pub fn rb_str_getbyte(str: VALUE, index: VALUE) -> VALUE;
+     pub fn rb_vm_splat_array(flag: VALUE, ary: VALUE) -> VALUE;
+diff --git a/zjit/src/hir.rs b/zjit/src/hir.rs
+index b04e46d180..7d7439bf3a 100644
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@ -1176,6 +1176,8 @@ pub enum Insn {
+     // more. It can raise, it fires a write barrier, and it can allocate.
+     ArrayStore { array: InsnId, index: InsnId, val: InsnId, state: InsnId },
+     ArrayPop { array: InsnId, state: InsnId },
++    /// Remove the first `count` elements of `array` in place.
++    ArrayBehead { array: InsnId, count: SplatLength, state: InsnId },
+     /// Return the length of the array as a C `long` ([`types::CInt64`])
+     ArrayLength { array: InsnId },
+     /// Adjust potentially-negative index by the given length, returning the adjusted index. If
+@@ -1740,7 +1742,7 @@ macro_rules! for_each_operand_impl {
+                 $visit_one!(*val);
+                 $visit_one!(*state);
+             }
+-            Insn::ArrayPop { array, state } => {
++            Insn::ArrayPop { array, state } | Insn::ArrayBehead { array, state, .. } => {
+                 $visit_one!(*array);
+                 $visit_one!(*state);
+             }
+@@ -1895,7 +1897,7 @@ impl Insn {
+             | Insn::CondBranch { .. } | Insn::CondBranchHasType { .. } | Insn::CondBranchTest { .. }
+             | Insn::EntryPoint { .. } | Insn::Return { .. }
+             | Insn::PatchPoint { .. } | Insn::SetIvar { .. } | Insn::SetClassVar { .. } | Insn::ArrayExtend { .. }
+-            | Insn::ArrayPush { .. } | Insn::SideExit { .. } | Insn::SetGlobal { .. }
++            | Insn::ArrayPush { .. } | Insn::ArrayBehead { .. } | Insn::SideExit { .. } | Insn::SetGlobal { .. }
+             | Insn::SetLocal { .. } | Insn::Throw { .. } | Insn::IncrCounter(_) | Insn::IncrCounterPtr { .. }
+             | Insn::CheckInterrupts { .. } | Insn::BreakPoint | Insn::Unreachable
+             | Insn::StoreField { .. } | Insn::WriteBarrier { .. } | Insn::HashAset { .. }
+@@ -2003,6 +2005,13 @@ impl Insn {
+             Insn::DupArrayInclude { .. } => effects::Any,
+             Insn::ArrayExtend { .. } => effects::Any,
+             Insn::ArrayPush { .. } => effects::Any,
++            // If this wrote PatchPoint, optimize_patch_points could place an exit that redoes the send after it.
++            Insn::ArrayBehead { .. } => Effect::read_write(
++                abstract_heaps::Memory,
++                abstract_heaps::Memory
++                    .union(abstract_heaps::Allocator)
++                    .union(abstract_heaps::Control),
++            ),
+             Insn::ArrayAref { ..  } => Effect::read_write(abstract_heaps::Memory, abstract_heaps::Empty),
+             Insn::ArrayArefChecked { ..  } => Effect::read_write(abstract_heaps::Memory, abstract_heaps::Empty),
+             Insn::ArrayStore { .. } => effects::Any,
+@@ -2714,6 +2723,7 @@ impl<'a> std::fmt::Display for InsnPrinter<'a> {
+             Insn::ToNewArray { val, .. } => write!(f, "ToNewArray {val}"),
+             Insn::ArrayExtend { left, right, .. } => write!(f, "ArrayExtend {left}, {right}"),
+             Insn::ArrayPush { array, val, .. } => write!(f, "ArrayPush {array}, {val}"),
++            Insn::ArrayBehead { array, count, .. } => write!(f, "ArrayBehead {array}, {count}"),
+             Insn::StringIntern { val, .. } => { write!(f, "StringIntern {val}") },
+             Insn::AnyToString { val, .. } => { write!(f, "AnyToString {val}") },
+             Insn::FixnumToString { val, .. } => { write!(f, "FixnumToString {val}") },
+@@ -3247,6 +3257,9 @@ struct SendDirectCall {
+     args: Vec<SendDirectArg>,
+     /// Optional positional entry selected from the caller's argument count.
+     jit_entry_idx: u16,
++    /// The caller splat array passed as the rest argument, and how many of its
++    /// leading elements fill other parameters.
++    rest_behead: Option<(InsnId, SplatLength)>,
+ }
+ 
+ /// Why a SendDirect call could not be built, including feature counters that
+@@ -3990,7 +4003,7 @@ impl Function {
+             | Insn::CondBranch { .. } | Insn::CondBranchHasType { .. } | Insn::CondBranchTest { .. }
+             | Insn::Return { .. } | Insn::Throw { .. }
+             | Insn::PatchPoint { .. } | Insn::SetIvar { .. } | Insn::SetClassVar { .. } | Insn::ArrayExtend { .. }
+-            | Insn::ArrayPush { .. } | Insn::SideExit { .. } | Insn::SetLocal { .. }
++            | Insn::ArrayPush { .. } | Insn::ArrayBehead { .. } | Insn::SideExit { .. } | Insn::SetLocal { .. }
+             | Insn::IncrCounter(_) | Insn::IncrCounterPtr { .. }
+             | Insn::CheckInterrupts { .. } | Insn::BreakPoint | Insn::Unreachable
+             | Insn::StoreField { .. } | Insn::WriteBarrier { .. } | Insn::HashAset { .. } | Insn::ArrayStore { .. }
+@@ -4467,12 +4480,14 @@ impl Function {
+             return Ok(SendDirectCall {
+                 args: caller_args.original.iter().copied().map(SendDirectArg::Existing).collect(),
+                 jit_entry_idx: 0,
++                rest_behead: None,
+             });
+         }
+         let args = Self::expand_caller_splat_args(caller_args, caller_splat);
+         let (args, kw_bits) = Self::plan_send_direct_keyword_arguments(args, caller_args, iseq)
+             .map_err(SendDirectFailure::new)?;
+-        let (mut args, jit_entry_idx) = Self::plan_send_direct_rest_parameter(args, iseq)
++        let owned_splat = caller_splat.filter(|_| caller_args.flags & VM_CALL_ARGS_SPLAT_MUT != 0);
++        let (mut args, jit_entry_idx, rest_behead) = Self::plan_send_direct_rest_parameter(args, owned_splat, iseq)
+             .map_err(SendDirectFailure::new)?;
+         // The hidden kw_bits local sits right after the keyword locals, so pass it
+         // as an ordinary argument. The callee's JIT entry takes it like any other
+@@ -4484,6 +4499,7 @@ impl Function {
+         Ok(SendDirectCall {
+             args,
+             jit_entry_idx,
++            rest_behead,
+         })
+     }
+ 
+@@ -4509,6 +4525,11 @@ impl Function {
+             Insn::Const { .. } | Insn::ArrayAref { .. } | Insn::NewHash { .. } | Insn::NewArray { .. }
+         )), "argument preparation must be safe to run twice");
+ 
++        // Unlike the above, this can't run twice, so no exit may use `exit_state` from here on.
++        if let Some((array, count)) = call.rest_behead {
++            self.push_insn(block, Insn::ArrayBehead { array, count, state: exit_state });
++        }
++
+         // If args were reordered or synthesized, create a new snapshot with the updated stack.
+         let send_state = if args != original_args {
+             let new_state = self.frame_state(send_frame_state).with_replaced_args(&args, original_args.len());
+@@ -4845,14 +4866,16 @@ impl Function {
+     /// keyword table order by plan_send_direct_keyword_arguments. This function only reshapes
+     /// the positional section before those keyword slots.
+     ///
+-    /// Returns Ok with (processed_args, jit_entry_idx) if successful, or Err with
++    /// Returns Ok with (processed_args, jit_entry_idx, rest_behead) if successful, or Err with
+     /// the fallback reason if direct send isn't possible.
+     /// - processed_args: arguments to use for SendDirect after optional rest packing
+     /// - jit_entry_idx: number of positional optional parameters provided by the caller
++    /// - rest_behead: see [`SendDirectCall::rest_behead`]
+     fn plan_send_direct_rest_parameter(
+         args: Vec<SendDirectArg>,
++        owned_splat: Option<CallerSplat>,
+         iseq: IseqPtr,
+-    ) -> Result<(Vec<SendDirectArg>, u16), SendFallbackReason> {
++    ) -> Result<(Vec<SendDirectArg>, u16, Option<(InsnId, SplatLength)>), SendFallbackReason> {
+         let params = unsafe { iseq.params() };
+         let lead_num = params.lead_num as usize;
+         let opt_num = params.opt_num as usize;
+@@ -4873,7 +4896,7 @@ impl Function {
+         // Methods without *rest still need the jit_entry_idx computed above,
+         // but their positional args do not need repacking.
+         if !params.flags.has_rest() {
+-            return Ok((args, jit_entry_idx));
++            return Ok((args, jit_entry_idx, None));
+         }
+ 
+         // Rebuild [lead, filled opts, rest elements..., post, kw...] into the
+@@ -4884,10 +4907,18 @@ impl Function {
+         let mut packed_args = args;
+         let mut rest_elements = packed_args.split_off(rest_start);
+         let suffix = rest_elements.split_off(rest_end - rest_start);
+-        packed_args.push(SendDirectArg::RestArray(rest_elements));
++        // Like args_setup_rest_parameter, reuse the splat array when the rest is its tail.
++        let rest_behead = owned_splat.and_then(|splat| {
++            let count = rest_start.checked_sub(splat.arg_idx)?;
++            (rest_end == splat.arg_idx + splat.length as usize).then_some((splat.array, count as SplatLength))
++        });
++        packed_args.push(match rest_behead {
++            Some((array, _)) => SendDirectArg::Existing(array),
++            None => SendDirectArg::RestArray(rest_elements),
++        });
+         packed_args.extend(suffix);
+ 
+-        Ok((packed_args, jit_entry_idx))
++        Ok((packed_args, jit_entry_idx, rest_behead.filter(|&(_, count)| count > 0)))
+     }
+ 
+     /// Resolve the receiver type for method dispatch optimization.
+@@ -9290,6 +9321,7 @@ impl Function {
+             }
+             Insn::ArrayPush { array, .. }
+             | Insn::ArrayPop { array, .. }
++            | Insn::ArrayBehead { array, .. }
+             | Insn::ArrayLength { array, .. } => {
+                 self.assert_subtype(insn_id, array, types::Array)
+             }
+diff --git a/zjit/src/hir/opt_tests.rs b/zjit/src/hir/opt_tests.rs
+index b3f1beab7b..9068494e97 100644
+--- a/zjit/src/hir/opt_tests.rs
++++ b/zjit/src/hir/opt_tests.rs
+@@ -20162,6 +20162,46 @@ mod hir_opt_tests {
+         ");
+     }
+ 
++    #[test]
++    fn specialize_call_to_iseq_reusing_caller_splat_as_rest_parameter() {
++        eval("
++            def callee(first, *rest) = rest
++            def test(args) = callee(*args, 3)
++            test([1, 2])
++        ");
++        assert_snapshot!(hir_string("test"), @"
++        fn test@<compiled>:3:
++        bb1():
++          EntryPoint interpreter
++          v1:BasicObject = LoadSelf
++          v2:CPtr = LoadSP
++          v3:BasicObject = LoadField v2, :args@0x1000
++          Jump bb3(v1, v3)
++        bb2():
++          EntryPoint JIT(0)
++          v6:BasicObject = LoadArg :self@0
++          v7:BasicObject = LoadArg :args@1
++          Jump bb3(v6, v7)
++        bb3(v9:BasicObject, v10:BasicObject):
++          v16:ArrayExact = ToNewArray v10
++          PatchPoint NoEPEscape(test)
++          v20:Fixnum[3] = Const Value(3)
++          v22:CUInt64 = LoadField v16, :RBASIC_FLAGS@0x1001
++          v23:CUInt64 = GuardNoBitsSet v22, RUBY_FL_FREEZE=CUInt64(2048)
++          ArrayPush v16, v20
++          v34:CInt64 = ArrayLength v16
++          v35:CInt64[3] = GuardBitEquals v34, CInt64(3) recompile
++          v36:CInt64 = CCall v16, :rb_jit_ruby2_keywords_splat_p@0x1002
++          v37:CInt64[0] = GuardBitEquals v36, CInt64(0)
++          PatchPoint MethodRedefined(#<Class:#<Object>>@0x1008, callee@0x1010, cme:0x1018)
++          PatchPoint NoEPEscape(test)
++          v39:ObjectSubclass[class_exact:#<Class:#<Object>>] = GuardType v9, ObjectSubclass[class_exact:#<Class:#<Object>>] recompile
++          ArrayBehead v16, 1
++          CheckInterrupts
++          Return v16
++        ");
++    }
++
+     #[test]
+     fn specialize_call_to_iseq_with_monomorphic_caller_splat() {
+         eval("
+-- 
+2.55.0
+
