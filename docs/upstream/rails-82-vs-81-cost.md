@@ -86,6 +86,11 @@ RIN1 in all 336 cases of [the probe](../../bench/upstream/rails82_cost/render_in
 
 Both are on local branches on `e0ab9a5c59`, both spots are unchanged on Rails main `3ffd22f13e`, and a search found no open PR for either.
 
+**Decision (coordinator, 2027-01-01): no queue item for either.** In time the lease patch saves about 0.05 µs per call under YJIT: `lease_connection` −8%
+(all four pairs faster, −3% to −14%) and `with_connection` −8% (−6% to −9%). `find` (pairs from −4.0% to +1.5%) and `transaction` (−7.8% to +1.2%) show no clear change,
+and in the interpreter `find` was slower in all four pairs (+0.4% to +3.3%). `post_ids` saves 4 objects per call. Four alternating runs a side, no separate A/A
+([script](../../bench/upstream/rails82_cost/lease-time.sh), [output](../../bench/upstream/rails82_cost/lease-time.tsv)).
+
 **Connection lease: every query asks who owns the connection.** #60924 compares `connection.owner != context` on each read of the lease. That calls `BasicObject#!=`, which
 calls `==`. Against its parent the merge costs +8.5% on `lease_connection`, +7.7% on `with_connection` and +1.0% on `find` (YJIT, two runs, 0.1 points apart); main's whole
 rise over 8.1 is +10.6% and +8.2%. An owner is a Thread or a Fiber, and `==` is identity for both, so `equal?` gives the same answer:
@@ -163,10 +168,10 @@ Against census 16's main (`71e53a6a1e`, 128 first-parent commits earlier) the me
 * **hackatime under YJIT.** One process reached 3.5 GB after 20 minutes without finishing four operations, on a machine with 8 GB. Its job is measured in objects only.
 * **casa and rubygems.org under YJIT** have four operations each, HTML, JSON and writes, picked to finish in time and, on
   rubygems.org, to include two component pages. casa's `GET case contacts` can't be measured under YJIT: natively it compiled new code in every window.
-* **Time for the two prototypes.** I tried, but the same version differed by up to 32% between its own two runs here. The time of a whole request was not measured with a control either.
+* **Time for the `post_ids` prototype.** On the measuring machine the same version differed by up to 32% between its own two runs. The time of a whole request was not measured with a control either.
 * rubygems.org's `UploadNamesFileJob` rose by 3.7% in the interpreter (80,000 instructions, many methods, −43 objects). It was not bisected. #55900 (structured events) alone adds
   12% to the `job execute` call in the interpreter and is the likely cause; under YJIT that call is 4.9% below 8.1.
-* RIN1 and both prototypes ran Rails' tests on SQLite and Ruby 4.1.0 only. Neither prototype is a queue item yet.
+* RIN1 and both prototypes ran Rails' tests on SQLite and Ruby 4.1.0 only. Neither prototype is a queue item.
 * Merge prices marked interpreter come from one or two runs a side and say nothing about YJIT. Improvements were not bisected.
 * Campfire, Fizzy and Flow don't run on 8.1; codetriage and Chatwoot don't boot on this main.
 * Two incidents cost runs, and none of their output is used: the orb ran out of memory several times, and a walk started inside a Rails checkout mixed two versions. The runner now refuses that.

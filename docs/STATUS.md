@@ -14,6 +14,7 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 | Our Ruby PRs | Nine open. All were [checked again on master](../bench/upstream/ruby-open-prs-2027-01-01/) on 2027-01-01, and none needs a change. |
 | Gems on Rails main | [Round 3](upstream/ecosystem-round-3.md) ran the suites of 199 gem repositories. Fixes for activerecord-typedstore, draper and active_hash are open. |
 | Flaky Rails tests | [Survey to 2027-01-01](upstream/rails-ci-flakiness.md): four of our fixes merged, one is open (FTK1). |
+| Cost of Rails 8.2 | [Main against 8.1.4.1, 2027-01-01](upstream/rails-82-vs-81-cost.md): 67 of 75 requests and jobs in eight apps take fewer instructions (interpreter). The seven that rose over 1% are all on rubygems.org; RIN1, open, fixes the cause of six. |
 | Latest census | [Census 16](upstream/rails-main-census-2026-12-29.md): over 123 operations, the median request takes 0.57% fewer instructions than on Rails main a week earlier. Four operations rose by more than 1%. |
 | Combined effect | [Round 4, 2026-11-27](upstream/combined-effect.md#round-4-every-merged-pr-on-rails-main-2026-11-27): 78 of our merged Rails PRs together save 6.60% of objects over 105 workloads. Later merges are not measured. |
 | lowrail-profile | [0.1.2](../gem/README-profile.md) is on RubyGems since 2026-11-27. |
@@ -24,7 +25,6 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 * **Rails slots.** GitHub allows us 15 open Rails PRs, and all are taken. Fifteen reviewed fixes wait; the next one opens
   whenever one merges. Order: SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, TEL1, FP1, SXE1,
   DEP1, TGZ1, FP4, FP6.
-* **Rails 8.2 against 8.1, by cost.** Which requests take more instructions or objects on main than on 8.1.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
 ledger under [Held](upstream/contributions.md#held). Leads to take up next are ranked in the
