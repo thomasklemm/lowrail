@@ -12,7 +12,8 @@ shouldn't, without an error. Two have small fixes, one merged and one open. The 
 A [second pass](#second-pass-connections-schema-and-writes) over connections, schema and writes found two older ones on PostgreSQL: **GRO1** and **TGC1**.
 Their fixes are rails/rails 61228 and 61229, both merged. A [third pass](#third-pass-frameworks-outside-active-record) over the other frameworks,
 back to the start of 8.2, found eleven more and one fault in a new option. A [fourth pass](#fourth-pass-the-merges-of-2026-12-30-and-31) over the 32 merges
-after that found no regression that needs a fix.
+after that found no regression that needs a fix. A [fifth pass](#fifth-pass-the-merges-up-to-2027-01-01) over the next 40 found one in the range and three older
+ones, all in code kamipo is changing, so they have no fix branch.
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
@@ -166,20 +167,19 @@ Reviews in this pass are by Astra and Opus only, because the Gemini allowance is
 The coordinating thread asked for the 32 merges from `8fee28d687` to `903bb50d2a`, most of them follow-ups in Active Record. **None breaks ordinary code
 that worked on 8.1 or before the merge, so no fix was built.** One rare query got worse, and one intended change can lose a value an app writes.
 
-**`ids` with `having` but no `group` (61264, not reported).** With `eager_load` and an order on the joined table, `ids` no longer groups by the primary key:
+**`ids` with `having` but no `group` (61264, fixed on main by 61302).** With `eager_load` and an order on the joined table, `ids` no longer grouped by the primary key:
 
 ```ruby
 Author.eager_load(:posts).having("count(*) > 1").order("posts.score desc").ids
 ```
 
-| | 8.1 and before 61264 | main |
+| | 8.1 and before 61264 | `903bb50d2a` |
 | --- | --- | --- |
 | SQLite | 10 ids | raises |
 | MariaDB, without `ONLY_FULL_GROUP_BY` | 10 ids | 1 id, no error |
 | PostgreSQL | raises | raises |
 
 Loading the same relation gives SQLite's error and MariaDB's single record on 8.1 too. With `group(:id)`, or without the joined order, `ids` is right everywhere.
-Checking `having_clause.empty?` next to `group_values.empty?` in `ids` restores the 10 ids on SQLite and MariaDB. It isn't built, because no caller is known.
 
 **Counter columns of a polymorphic `has_many` (61243, intended).** With `has_many :likes, as: :likeable, counter_cache: :likes_count`,
 `post.update(likes_count: 5)` now returns `true` and doesn't save the count. The PR says so, and other counter caches already work that way. But the
@@ -207,13 +207,84 @@ Our open fixes merge cleanly with `903bb50d2a`, except HMT3: its test conflicts 
 
 [Probes and outputs](https://github.com/thomasklemm/lowrail-data/blob/83ac57093449754414a3777ba4ea3649ba0ff20f/bench/upstream/merge_hunt_2026_12_30/fourth-pass.tar.xz).
 
+## Fifth pass: the merges up to 2027-01-01
+
+The coordinating thread asked for everything merged after `903bb50d2a`: 40 commits up to `61d50c4e85`, which was main except for one guide fix. **One of them
+breaks something that works on 8.1. Checking `through` associations also found three older breaks that the earlier passes missed.** The released 8.1.4.1
+gives the same right answers as 8-1-stable. kamipo is changing all of this code, so nothing was built or posted.
+
+| Merge | What breaks | Databases |
+| --- | --- | --- |
+| rails/rails 61212, 2026-12-30 | `preload` and `includes` of a `has_many :through` raise, or load records its condition excludes | SQLite, PostgreSQL |
+| rails/rails 61028, 2026-12-25 | `eager_load` of a `has_many :through` leaves records out | SQLite, PostgreSQL |
+| rails/rails 61000, 2026-12-25 | `eager_load` raises if the scope in between reads a self-join by its alias | SQLite, PostgreSQL |
+| rails/rails 61346, 2027-01-01, in the range | A limited `disable_joins` association with repeated records returns too few values | SQLite, PostgreSQL |
+
+**`preload` with a condition written in SQL (61212).** This is the one an app is likely to hit. The scope in between joins an association, and the
+source is another association on the same table:
+
+```ruby
+class Book < ActiveRecord::Base
+  has_many :reviews
+  has_many :good_reviews, -> { where("stars > 3") }, class_name: "Review"
+end
+class Author < ActiveRecord::Base
+  has_many :reviewed_books, -> { joins(:reviews).distinct }, class_name: "Book"
+  has_many :good_reviews, through: :reviewed_books
+end
+
+Author.preload(:good_reviews).to_a # 8.1: the reviews with 4 and 5 stars. main: ambiguous column name: stars
+```
+
+With `where("reviews.stars > 3")` it doesn't raise and also loads the review with 1 star. The source is now joined under an alias, and the string reads the
+other join. The PR says strings "are left as they are", and doesn't say that 8.1 handled them. The reader is right, and so is `where(stars: 4..)`.
+
+**`eager_load` through nested joins (61028).** With `has_many :genre_books, -> { joins(reviews: :genre).where(genres: { n: 1 }) }` and the reviews through it,
+`eager_load` now keeps only the reviews of that genre. The reader, `preload` and 8.1 return every review of those books.
+
+**`eager_load` through a self-join (61000).** With `has_many :parent_books, -> { joins(:kids).where("kids_books.n > 0") }` and the kids through it, `eager_load`
+raises "no such column: kids_books.n". 61338 fixed the reader, which raised on 8.1. `eager_load` worked there.
+
+**A limit on a `disable_joins` association (61346).** If a record is repeated, `clubs.limit(3).pluck("clubs.id")` gives two values instead of three, and
+`Club.from(clubs.limit(3), :clubs).count` gives 2. `pluck(:id)` is right. The limit picks rows `[1, 2, 2]`, and the query then asks for the ids 1 and 2.
+DJO2 doesn't change it. The other faults of that merge were known before this pass.
+
+The open PRs 61306 and 61332 don't change the first three. Each came from a bisect over first-parent merges.
+
+Intended or not worth reporting:
+
+* `merge(select: { title: :t })` raises on main and works on 8-1-stable (61325). The PR says so, and it says 8.1.4.1 behaves as main does.
+* In a block of `where.associated` on a self-referential association, `merge(Author.where(…))` reads the outer record, as `joins(:staff).merge(…)` always has.
+  `where` and scopes called in the block are right since 61305. The block is new in 8.2.
+* After `record.settings = {…}` on a `has_json` attribute, an accessor object read earlier no longer writes to the record (61307). `has_json` is new in 8.2.
+* `preload` of a `through` association ignores its own condition if that and the scope in between join the same third table. 8.1 does too.
+* `invert_where` on a `disable_joins` association drops or repeats records in rare chains.
+
+Trees: 8-1-stable `ee7a604794`, before `903bb50d2a`, main `61d50c4e85`, and main with DJO2 `b7a1284d7c`; Ruby 4.1.0.
+
+| Merges | How they were checked | Result |
+| --- | --- | --- |
+| 61346, 61290 | 8,001 random calls on SQLite and 5,001 on PostgreSQL, against the same association with joins | The limit above |
+| 61314, 61323, 61338 | 1,755 `has_many :through` associations with scopes that join, against a walk in Ruby; reader, `preload` and `eager_load` | Readers right in 1,359, up from 1,200; none got worse in the range. Two through a `has_one` source are worse than on 8.1; not traced |
+| 61262, 61263, 61311, 61339, 61341, 61343 | 7,002 random builds, reads and saves on SQLite, also without a detected inverse, and 901 on PostgreSQL | Fewer stale readers, no new ones |
+| 61288, 61300, 61302, 61312, 61317, 61321, 61340, 61347 | 40,000 random relations on SQLite, 15,000 on PostgreSQL; 3,001 counts on each against the loaded records | Fixes; no right count became wrong |
+| 61305, 61318 | 4,001 random nested blocks on SQLite, 2,501 on PostgreSQL | Fixes, except `merge` above |
+| 61294 | 1,500 random sequences of declarations, resets and writes; the fourth pass's probes | Fixes |
+| 61273, 61307, 61325, 61348 | Targeted cases | Fixes, except as listed |
+| 61299, 61303, 61316 | A scan of every framework for public methods that became private | Only `pick`, which is known |
+
+61310 and 61319 were only read. 61099, 61261, 61308, 61315, 61324, 61334, 61335, 61336 and 61337 change no library behavior.
+
+[Probes and outputs](https://github.com/thomasklemm/lowrail-data/blob/f39c0bcfa36802d88c7da8565ee741c736e0de73/bench/upstream/merge_hunt_2026_12_30/fifth-pass.tar.xz).
+
 ## Not checked
 
-* **MySQL** itself: the second to fourth pass used MariaDB, with trilogy and mysql2. Most first-pass probes ran on SQLite only.
+* **MySQL** itself: the second to fourth pass used MariaDB, with trilogy and mysql2. The fifth used neither. Most first-pass probes ran on SQLite only.
 * **Third pass:** real apps, except where an item names one; cloud storage services; Action Text's system tests; private
   `worker_pool_stream_handler` overrides, which main no longer calls (58703); rolling deploys, where 8.1 can't read a Marshal dump of an object with
   `ActiveModel::Attributes` that main wrote. Most of the 2,437 merges were ranked by title only.
 * **Fourth pass:** real apps, the full Rails suites (nothing was built), and merges after `903bb50d2a`.
+* **Fifth pass:** real apps, the full Rails suites, ZJIT, `has_one :through` in the scope matrix, and merges after `ed8856da68`.
 * **ZJIT** ran only on attributes, inline templates, callbacks, the query cache, TSD1's conditions and attribute methods during resets.
 * **Ractor** changes, and rails/rails 59369 (frozen `Symbol#to_s`), which needs a Ruby below 4.1.
 * `limits_per_record`, `distinct_on` and `has_json`, which are new in 8.2, except where old code reaches them.
