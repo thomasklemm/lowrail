@@ -2269,3 +2269,20 @@ Symbol and no block. Taken: the master-failing test, test name, `unreachable!` m
 `Default` on `Invariants` still skips the seed, inlining `gen_block_handler_specval`, rewording `497eb3b5ed`'s
 message (it says what assume_root_box missed relative to master, not to its parent), and separating the vm_method.c
 fix into its own PR (Thomas's call).
+
+## Remeasure on `f794434bae` (2027-01-01)
+
+The current head against its merge base `ff05ee2418`, with a second build of the merge base as the control, on the Rails
+main of the previous remeasure (`8217632cf8`):
+
+* **Shipit and lobsters are not slower.** With warm processes alternating iteration by iteration, 30 rounds: shipit −0.6%
+  [−1.2, −0.0], lobsters −0.5% [−1.1, −0.0], railsbench −0.8% [−1.2, −0.4]. Two builds of the same master differ by about
+  as much, so this is no speed claim. The 0.962 and 0.973 of 2026-11-25 were noise.
+* Callgrind counts 0.44% (shipit), 0.62% (lobsters) and 0.51% (railsbench) fewer instructions per warm iteration, with an
+  A/A of 0.06% or less.
+* symbol-block takes 20.6% less time. attr-read takes 19.5% less than the faster of two master builds, which differ by 6%.
+* Railsbench over 25 iterations: `send_block_arg_not_nil` 811,605 → 56, `dynamic_send_count` 17,199,178 → 16,137,814,
+  `zjit_alloc_bytes` 7,976,540 → 7,985,030 (A/A 2,825).
+
+Tables, raw ruby-bench output, what no longer holds in the live body, and limits:
+[`rerun-2027-01-01`](../../bench/upstream/zs1/rerun-2027-01-01/README.md).

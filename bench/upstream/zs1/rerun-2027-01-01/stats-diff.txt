@@ -1,0 +1,156 @@
+# railsbench
+ calls to C functions from JIT code:
+-  rb_vm_send: 3,871,367
++  rb_vm_send: 2,810,003
+ most called JIT functions:
+-  each@<internal:array>:266: 757,512
++  each@<internal:array>:266: 657,469
+-send fallback reasons (total): 17,199,178
++send fallback reasons (total): 16,137,814
+ send fallback reasons:
+-  one_or_more_complex_arg_pass: 2,626,496
++  one_or_more_complex_arg_pass: 2,376,681
+-  send_block_arg_not_nil: 811,605
++  send_block_arg_not_nil: 56
+-dynamic_send_count: 17,199,178
++dynamic_send_count: 16,137,814
+-iseq_optimized_send_count: 76,884,118
++iseq_optimized_send_count: 77,882,770
+-vm_write_stack_count: 21,108,796
++vm_write_stack_count: 20,047,434
+  zjit_alloc_bytes: master 7,976,540, aa 7,973,715, head 7,985,030
+  code_region_bytes: master 7,491,584, aa 7,491,584, head 7,565,312
+  compiled_iseq_count: master 2,616, aa 2,616, head 2,617
+# lobsters
+ calls to C functions from JIT code:
+-  rb_vm_send: 1,446,992
++  rb_vm_send: 750,698
+ most called JIT functions:
+-  each@<internal:array>:266: 458,269
++  each@<internal:array>:266: 446,552
+-send fallback reasons (total): 15,830,018
++send fallback reasons (total): 15,133,719
+ send fallback reasons:
+-  one_or_more_complex_arg_pass: 973,513
++  one_or_more_complex_arg_pass: 762,580
+-  send_block_arg_not_nil: 487,279
++  send_block_arg_not_nil: 1,917
+-  invokeblock_polymorphic_miss: 282,853
++  invokeblock_polymorphic_miss: 275,763
+-dynamic_send_count: 15,830,018
++dynamic_send_count: 15,133,719
+-iseq_optimized_send_count: 45,776,408
++iseq_optimized_send_count: 46,238,070
+-non_variadic_cfunc_optimized_send_count: 13,006,586
++non_variadic_cfunc_optimized_send_count: 13,154,416
+-vm_write_stack_count: 17,846,070
++vm_write_stack_count: 17,149,771
+  zjit_alloc_bytes: master 19,701,519, aa 19,695,895, head 19,731,554
+  code_region_bytes: master 22,028,288, aa 22,028,288, head 22,216,704
+  compiled_iseq_count: master 6,326, aa 6,324, head 6,325
+# shipit
+-not inlined C methods (total): 36,536,509
++not inlined C methods (total): 37,211,980
+ not inlined C methods:
+-  Class#superclass: 446,266
++  Class#superclass: 761,455
+-  Enumerable#flat_map: 343,505
++  Enumerable#flat_map: 371,436
+ calls to C functions from JIT code:
+-  rb_vm_opt_send_without_block: 29,343,907
++  rb_vm_opt_send_without_block: 28,645,585
+-  rb_vm_send: 2,401,362
++  rb_vm_send: 1,172,131
+-most called JIT functions (total): 128,216,563
++most called JIT functions (total): 130,180,215
+ most called JIT functions:
+-  connection_specification_name@/home/user/w/rails-main/activerecord/lib/active_record/connection_handling.rb:368: 963,211
++  connection_specification_name@/home/user/w/rails-main/activerecord/lib/active_record/connection_handling.rb:368: 1,404,572
+-send fallback reasons (total): 37,984,462
++send fallback reasons (total): 36,056,858
+ send fallback reasons:
+-  send_polymorphic_fallback: 22,058,555
++  send_polymorphic_fallback: 22,403,294
+-  send_megamorphic: 4,191,324
++  send_megamorphic: 3,148,258
+-  one_or_more_complex_arg_pass: 1,593,894
++  one_or_more_complex_arg_pass: 1,233,869
+-  send_block_arg_not_nil: 1,182,468
++  send_block_arg_not_nil: 313,265
+-dynamic_send_count: 37,984,462
++dynamic_send_count: 36,056,858
+-iseq_optimized_send_count: 82,533,575
++iseq_optimized_send_count: 85,434,326
+-inline_iseq_optimized_send_count: 75,932,738
++inline_iseq_optimized_send_count: 73,969,360
+-non_variadic_cfunc_optimized_send_count: 18,745,816
++non_variadic_cfunc_optimized_send_count: 19,361,864
+-vm_write_stack_count: 42,764,895
++vm_write_stack_count: 40,837,304
+-guard_type_count: 185,544,608
++guard_type_count: 187,966,886
+  zjit_alloc_bytes: master 16,449,551, aa 16,443,390, head 16,475,433
+  code_region_bytes: master 19,054,592, aa 19,050,496, head 19,193,856
+  compiled_iseq_count: master 5,927, aa 5,926, head 5,929
+# attr-read
+ calls to C functions from JIT code:
+-  rb_class_allocate_instance: 442,183
++  rb_class_allocate_instance: 605,281
+-most called JIT functions (total): 212,535,405
++most called JIT functions (total): 248,785,393
+-send fallback reasons (total): 37,904,166
++send fallback reasons (total): 403,014
+ send fallback reasons:
+-  send_block_arg_not_nil: 37,500,113
++  send_block_arg_not_nil: 0
+-dynamic_send_count: 37,904,166
++dynamic_send_count: 403,014
+-optimized_send_count: 1,010,300,011
++optimized_send_count: 1,047,801,601
+-iseq_optimized_send_count: 167,802,612
++iseq_optimized_send_count: 241,552,665
+-inline_iseq_optimized_send_count: 251,800,092
++inline_iseq_optimized_send_count: 215,550,302
+-vm_write_stack_count: 41,790,817
++vm_write_stack_count: 4,289,664
+-guard_type_count: 679,884,084
++guard_type_count: 698,635,615
+-load_field_count: 1,062,151,750
++load_field_count: 1,024,653,385
+  zjit_alloc_bytes: master 2,561,415, aa 2,560,091, head 2,563,453
+  code_region_bytes: master 2,187,264, aa 2,187,264, head 2,199,552
+  compiled_iseq_count: master 873, aa 873, head 872
+# symbol-block
+ calls to C functions from JIT code:
+-  rb_vm_send: 49,999,942
++  rb_vm_send: 0
+-most called JIT functions (total): 75,015,651
++most called JIT functions (total): 25,015,711
+ most called JIT functions:
+-  map@<internal:array>:284: 25,000,006
++  map@<internal:array>:284: 35
+-  one@benchmarks/symbol-block/benchmark.rb:7: 24,999,971
++  one@benchmarks/symbol-block/benchmark.rb:7: 0
+-send fallback reasons (total): 150,000,123
++send fallback reasons (total): 100,000,175
+ send fallback reasons:
+-  send_block_arg_not_nil: 49,999,942
++  send_block_arg_not_nil: 0
+-dynamic_send_count: 150,000,123
++dynamic_send_count: 100,000,175
+-optimized_send_count: 250,018,362
++optimized_send_count: 300,018,280
+-inline_iseq_optimized_send_count: 81
++inline_iseq_optimized_send_count: 50,000,018
+-vm_write_stack_count: 150,000,138
++vm_write_stack_count: 100,000,189
+-guard_type_count: 16,913
++guard_type_count: 50,016,855
+-load_field_count: 175,046,458
++load_field_count: 100,046,563
+ calls to C functions from JIT code:
+-  rb_vm_get_cref: 0
++  rb_vm_get_cref: 49,999,942
+  zjit_alloc_bytes: master 88,681, aa 88,653, head 88,995
+  code_region_bytes: master 53,248, aa 53,248, head 53,248
+  compiled_iseq_count: master 28, aa 28, head 27
