@@ -1,0 +1,8 @@
+copy3 ignored column dup: [255, [255], false, {phone: [{error: :too_long, count: 255}]}, false, nil]
+copy3 other table dup: [255, [255, 500], false, {phone: [{error: :too_long, count: 255}, {error: :too_long, count: 255}]}]
+copy3 clear original dup: [[[], []], [[], []]]
+copy3 unloaded dup: [[[255], [500, 255]], [[500], [500, 255]]]
+copy3 ignored column clone: [255, [255], false, {phone: [{error: :too_long, count: 255}]}, false, nil]
+copy3 other table clone: [255, [255, 500], false, {phone: [{error: :too_long, count: 255}, {error: :too_long, count: 255}]}]
+copy3 clear original clone: [[[], []], [[], []]]
+copy3 unloaded clone: [[[255], [500, 255]], [[500], [500, 255]]]
