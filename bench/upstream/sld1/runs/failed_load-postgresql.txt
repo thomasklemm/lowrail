@@ -1,0 +1,32 @@
+#### enum
+## r81
+300 models, no block {"RuntimeError" => 2400}
+## r-7c942fbab8
+300 models, no block {"RuntimeError" => 2400}
+## r-7a0bdf9883
+300 models, no block {"RuntimeError" => 2400}
+## r-b5200ac8f2
+300 models, no block {"RuntimeError" => 2400}
+## rails
+BLOCKED for 10 s at model 1 of 300: 8 threads
+  1 at active_record/model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  7 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  repaired, new request: stuck; earlier threads still blocked: 8
+## rails-hooks
+BLOCKED for 10 s at model 1 of 300: 8 threads
+  1 at active_record/model_schema.rb:750:in 'Thread::Monitor#synchronize'
+  7 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  repaired, new request: stuck; earlier threads still blocked: 8
+#### missing_table
+## r81
+300 models, no block {"ActiveRecord::StatementInvalid" => 2400}
+## r-7c942fbab8
+300 models, no block {"ActiveRecord::StatementInvalid" => 2400}
+## r-7a0bdf9883
+300 models, no block {"ActiveRecord::StatementInvalid" => 2400}
+## r-b5200ac8f2
+300 models, no block {"ActiveRecord::StatementInvalid" => 2400}
+## rails
+300 models, no block {"ActiveRecord::StatementInvalid" => 2400}
+## rails-hooks
+300 models, no block {"ActiveRecord::StatementInvalid" => 2400}

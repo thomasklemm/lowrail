@@ -1,0 +1,31 @@
+r81: not comparable, the script hooks type_for_column, which a 8.1 model doesn't call
+## r-7a0bdf9883
+r-7a0bdf9883 [:columns_read, true] {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+r-7a0bdf9883 [:before, false] {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+r-7a0bdf9883 [:after, false]  {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+r-7a0bdf9883 [:before, true]  {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+r-7a0bdf9883 [:after, true]   {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+## r-b5200ac8f2
+r-b5200ac8f2 [:columns_read, true] {"generated_stale=true a=A c=C d=D b=nil attributes=ACD" => 5}
+r-b5200ac8f2 [:before, false] {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+r-b5200ac8f2 [:after, false]  {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+r-b5200ac8f2 [:before, true]  {"generated_stale=true a=A c=C d=D b=nil attributes=ACD" => 5}
+r-b5200ac8f2 [:after, true]   {"generated_stale=true a=A c=C d=D b=nil attributes=ACD" => 5}
+## rails
+rails    [:columns_read, true] {"generated_stale=true a=A c=C d=D b=nil attributes=ACD" => 5}
+rails    [:before, false] {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+rails    [:after, false]  {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+rails    [:before, true]  {"generated_stale=true a=A c=D d= b=\"C\" attributes=ACD" => 5}
+rails    [:after, true]   {"generated_stale=true a=A c=D d= b=\"C\" attributes=ACD" => 5}
+## rails-hooks
+rails-hooks [:columns_read, true] {"generated_stale=true a=A c=C d=D b=nil attributes=ACD" => 5}
+rails-hooks [:before, false] {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+rails-hooks [:after, false]  {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+rails-hooks [:before, true]  {"generated_stale=true a=A c=D d= b=\"C\" attributes=ACD" => 5}
+rails-hooks [:after, true]   {"generated_stale=true a=A c=D d= b=\"C\" attributes=ACD" => 5}
+## rails-dl
+rails-dl [:columns_read, true] {"generated_stale=true a=A c=C d=D b=nil attributes=ACD" => 5}
+rails-dl [:before, false] {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+rails-dl [:after, false]  {"generated_stale=false a=A c=C d=D b=NoMethodError attributes=ACD" => 5}
+rails-dl [:before, true]  {"generated_stale=true a=A c=D d= b=\"C\" attributes=ACD" => 5}
+rails-dl [:after, true]   {"generated_stale=true a=A c=D d= b=\"C\" attributes=ACD" => 5}

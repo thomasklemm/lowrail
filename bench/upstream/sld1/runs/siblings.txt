@@ -1,0 +1,18 @@
+## rails
+/home/user/src/rails/activerecord/lib/active_record/model_schema.rb:762:in 'Thread::Monitor#synchronize'
+/home/user/src/rails/activerecord/lib/active_record/model_schema.rb:762:in 'ActiveRecord::ModelSchema::ClassMethods#reload_schema_contexts_from_cache'
+/home/user/src/rails/activerecord/lib/active_record/model_schema.rb:752:in 'ActiveRecord::ModelSchema::ClassMethods#reload_schema_from_cache'
+/home/user/src/rails/activerecord/lib/active_record/model_schema.rb:217:in 'Thread::Monitor#synchronize'
+/home/user/src/rails/activerecord/lib/active_record/model_schema.rb:217:in 'block in ActiveRecord::ModelSchema::ClassMethods#schema_context'
+/home/user/src/rails/activerecord/lib/active_record/model_schema.rb:216:in 'ActiveRecord::ModelSchema::ClassMethods#schema_context'
+BLOCKED
+## rails-dl2
+200 models, no block
+## rails-now
+/home/user/src/rails-now/activerecord/lib/active_record/model_schema.rb:774:in 'Thread::Monitor#synchronize'
+/home/user/src/rails-now/activerecord/lib/active_record/model_schema.rb:774:in 'ActiveRecord::ModelSchema::ClassMethods#reload_schema_contexts_from_cache'
+/home/user/src/rails-now/activerecord/lib/active_record/model_schema.rb:764:in 'ActiveRecord::ModelSchema::ClassMethods#reload_schema_from_cache'
+/home/user/src/rails-now/activerecord/lib/active_record/model_schema.rb:774:in 'Thread::Monitor#synchronize'
+/home/user/src/rails-now/activerecord/lib/active_record/model_schema.rb:774:in 'ActiveRecord::ModelSchema::ClassMethods#reload_schema_contexts_from_cache'
+/home/user/src/rails-now/activerecord/lib/active_record/model_schema.rb:764:in 'ActiveRecord::ModelSchema::ClassMethods#reload_schema_from_cache'
+BLOCKED

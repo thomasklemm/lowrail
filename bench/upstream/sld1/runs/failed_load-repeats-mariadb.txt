@@ -1,0 +1,37 @@
+#### repeats
+## r-b5200ac8f2
+300 models, no block {"RuntimeError" => 2400}
+## r-7023f49426
+  repaired, new request: stuck; earlier threads still blocked: 8
+## rails
+  repaired, new request: stuck; earlier threads still blocked: 8
+## r-b5200ac8f2
+300 models, no block {"RuntimeError" => 2400}
+## r-7023f49426
+  repaired, new request: stuck; earlier threads still blocked: 8
+## rails
+  repaired, new request: stuck; earlier threads still blocked: 8
+## r-b5200ac8f2
+300 models, no block {"RuntimeError" => 2400}
+## r-7023f49426
+  repaired, new request: stuck; earlier threads still blocked: 8
+## rails
+  repaired, new request: stuck; earlier threads still blocked: 8
+#### mariadb
+## r-b5200ac8f2
+300 models, no block {"RuntimeError" => 2400}
+## r-7023f49426
+BLOCKED for 10 s at model 1 of 300: 8 threads
+  1 at active_record/model_schema.rb:679:in 'Thread::Monitor#synchronize'
+  7 at active_record/model_schema.rb:622:in 'Thread::Monitor#synchronize'
+  repaired, new request: stuck; earlier threads still blocked: 8
+## rails
+BLOCKED for 10 s at model 1 of 300: 8 threads
+  1 at active_record/model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  7 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  repaired, new request: stuck; earlier threads still blocked: 8
+## rails-hooks
+BLOCKED for 10 s at model 1 of 300: 8 threads
+  1 at active_record/model_schema.rb:750:in 'Thread::Monitor#synchronize'
+  7 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  repaired, new request: stuck; earlier threads still blocked: 8
