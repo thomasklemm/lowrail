@@ -1,0 +1,27 @@
+## main 003a7d3349, run 1
+200 models, no block
+## 1583e95bda (rejected), run 1
+BLOCKED for 10 s at model 2 of 200
+  1 at active_record/attribute_methods.rb:258:in 'Thread::Monitor#synchronize'
+  1 at active_record/attribute_methods.rb:420:in 'Thread::Monitor#synchronize'
+  6 at active_record/attribute_methods.rb:137:in 'Thread::Monitor#synchronize'
+## fix c91453b47f, run 1
+200 models, no block
+## main 003a7d3349, run 2
+200 models, no block
+## 1583e95bda (rejected), run 2
+BLOCKED for 10 s at model 2 of 200
+  1 at active_record/attribute_methods.rb:258:in 'Thread::Monitor#synchronize'
+  1 at active_record/attribute_methods.rb:420:in 'Thread::Monitor#synchronize'
+  6 at active_record/attribute_methods.rb:137:in 'Thread::Monitor#synchronize'
+## fix c91453b47f, run 2
+200 models, no block
+## main 003a7d3349, run 3
+200 models, no block
+## 1583e95bda (rejected), run 3
+BLOCKED for 10 s at model 2 of 200
+  1 at active_record/attribute_methods.rb:258:in 'Thread::Monitor#synchronize'
+  1 at active_record/attribute_methods.rb:420:in 'Thread::Monitor#synchronize'
+  6 at active_record/attribute_methods.rb:137:in 'Thread::Monitor#synchronize'
+## fix c91453b47f, run 3
+200 models, no block
