@@ -1,0 +1,48 @@
+# recursion
+## r81
+{"id" => nil, "name" => nil, "nick" => "n"}
+## r-7c942fbab8
+	from /home/user/workspace/repo/.amp/in/orb-backup/hook/recursion.rb:8:in '<main>'
+## rails
+	from /home/user/workspace/repo/.amp/in/orb-backup/hook/recursion.rb:8:in '<main>'
+# QUERY once sti
+## r81
+once sti: 200 models, no block {}
+## rails
+once sti: BLOCKED at model 1 of 200, 9 threads {}
+  1 at model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:652:in 'Thread::Monitor#synchronize'
+## rails-proto
+once sti: 200 models, no block {}
+# QUERY once single
+## r81
+once single: 200 models, no block {}
+## rails
+once single: 200 models, no block {}
+## rails-proto
+once single: 200 models, no block {}
+# QUERY none sti
+## rails
+none sti: 200 models, no block {}
+# table_name sti
+## r81
+table_name sti: 100 models, no block {}
+## r-7c942fbab8
+table_name sti: 100 models, no block {}
+## rails
+table_name sti: 100 models, no block {}
+## rails-dl2
+table_name sti: 100 models, no block {}
+## rails-proto
+table_name sti: 100 models, no block {}
+# table_name single
+## r81
+table_name single: 100 models, no block {}
+## r-7c942fbab8
+table_name single: 100 models, no block {}
+## rails
+table_name single: 100 models, no block {}
+## rails-dl2
+table_name single: 100 models, no block {}
+## rails-proto
+table_name single: 100 models, no block {}

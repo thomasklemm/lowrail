@@ -1,0 +1,178 @@
+In "before", a tree without a result line raised SystemStackError (stack removed here); see recursion.txt.
+#### none sti
+## r81
+none sti: 100 models, no block {}
+## r-7c942fbab8
+none sti: 100 models, no block {}
+## r-7a0bdf9883
+none sti: 100 models, no block {}
+## r-b5200ac8f2
+none sti: 100 models, no block {}
+## r-7023f49426
+none sti: 100 models, no block {}
+## rails
+none sti: 100 models, no block {}
+## rails-dl2
+none sti: 100 models, no block {}
+#### none single
+## r81
+none single: 100 models, no block {}
+## r-7c942fbab8
+none single: 100 models, no block {}
+## r-7a0bdf9883
+none single: 100 models, no block {}
+## r-b5200ac8f2
+none single: 100 models, no block {}
+## r-7023f49426
+none single: 100 models, no block {}
+## rails
+none single: 100 models, no block {}
+## rails-dl2
+none single: 100 models, no block {}
+#### validates sti
+## r81
+validates sti: 100 models, no block {}
+## r-7c942fbab8
+validates sti: 100 models, no block {}
+## r-7a0bdf9883
+validates sti: 100 models, no block {}
+## r-b5200ac8f2
+validates sti: 100 models, no block {}
+## r-7023f49426
+validates sti: 100 models, no block {}
+## rails
+validates sti: 100 models, no block {}
+## rails-dl2
+validates sti: 100 models, no block {}
+#### validates single
+## r81
+validates single: 100 models, no block {}
+## r-7c942fbab8
+validates single: 100 models, no block {}
+## r-7a0bdf9883
+validates single: 100 models, no block {}
+## r-b5200ac8f2
+validates single: 100 models, no block {}
+## r-7023f49426
+validates single: 100 models, no block {}
+## rails
+validates single: 100 models, no block {}
+## rails-dl2
+validates single: 100 models, no block {}
+#### after sti
+## r81
+after sti: 100 models, no block {"NoMethodError: undefined method 'transform_values' for nil" => 900}
+## r-7c942fbab8
+after sti: BLOCKED at model 9 of 100, 7 threads {"NoMethodError: undefined method 'attributes' for nil" => 33, "NoMethodError: undefined method 'columns_hash' for nil" => 12}
+  2 at attribute_methods.rb:163:in 'Thread::Monitor#synchronize'
+  3 at model_schema.rb:604:in 'Thread::Monitor#synchronize'
+  2 at attribute_methods.rb:127:in 'Thread::Monitor#synchronize'
+## r-7a0bdf9883
+after sti: BLOCKED at model 8 of 100, 8 threads {"NoMethodError: undefined method 'attributes' for nil" => 24, "NoMethodError: undefined method 'columns_hash' for nil" => 14}
+  3 at attribute_methods.rb:163:in 'Thread::Monitor#synchronize'
+  5 at model_schema.rb:604:in 'Thread::Monitor#synchronize'
+## r-b5200ac8f2
+after sti: BLOCKED at model 1 of 100, 9 threads {}
+  2 at attribute_methods.rb:163:in 'Thread::Monitor#synchronize'
+  6 at model_schema.rb:635:in 'Thread::Monitor#synchronize'
+  1 at model_schema.rb:692:in 'Thread::Monitor#synchronize'
+## r-7023f49426
+after sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:679:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:622:in 'Thread::Monitor#synchronize'
+## rails
+after sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:652:in 'Thread::Monitor#synchronize'
+## rails-dl2
+after sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:774:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:655:in 'Thread::Monitor#synchronize'
+#### after single
+## r81
+after single: 100 models, no block {"NoMethodError: undefined method 'transform_values' for nil" => 900}
+## r-7c942fbab8
+after single: 100 models, no block {"NoMethodError: undefined method 'attributes' for nil" => 100}
+## r-7a0bdf9883
+after single: 100 models, no block {"NoMethodError: undefined method 'attributes' for nil" => 100}
+## r-b5200ac8f2
+after single: 100 models, no block {}
+## r-7023f49426
+after single: 100 models, no block {}
+## rails
+after single: 100 models, no block {}
+## rails-dl2
+after single: 100 models, no block {}
+#### before sti
+## r81
+before sti: 100 models, no block {}
+## r-7c942fbab8
+## r-7a0bdf9883
+## r-b5200ac8f2
+## r-7023f49426
+before sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:679:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:622:in 'Thread::Monitor#synchronize'
+## rails
+before sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:652:in 'Thread::Monitor#synchronize'
+## rails-dl2
+before sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:774:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:655:in 'Thread::Monitor#synchronize'
+#### before single
+## r81
+before single: 100 models, no block {}
+## r-7c942fbab8
+## r-7a0bdf9883
+## r-b5200ac8f2
+## r-7023f49426
+## rails
+## rails-dl2
+#### once sti
+## r81
+once sti: 100 models, no block {}
+## r-7c942fbab8
+once sti: BLOCKED at model 1 of 100, 9 threads {}
+  2 at attribute_methods.rb:163:in 'Thread::Monitor#synchronize'
+  5 at model_schema.rb:604:in 'Thread::Monitor#synchronize'
+  2 at attribute_methods.rb:127:in 'Thread::Monitor#synchronize'
+## r-7a0bdf9883
+once sti: BLOCKED at model 2 of 100, 9 threads {}
+  2 at attribute_methods.rb:163:in 'Thread::Monitor#synchronize'
+  5 at model_schema.rb:604:in 'Thread::Monitor#synchronize'
+  2 at attribute_methods.rb:127:in 'Thread::Monitor#synchronize'
+## r-b5200ac8f2
+once sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:692:in 'Thread::Monitor#synchronize'
+  5 at model_schema.rb:635:in 'Thread::Monitor#synchronize'
+  1 at attribute_methods.rb:163:in 'Thread::Monitor#synchronize'
+  2 at attribute_methods.rb:127:in 'Thread::Monitor#synchronize'
+## r-7023f49426
+once sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:679:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:622:in 'Thread::Monitor#synchronize'
+## rails
+once sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:652:in 'Thread::Monitor#synchronize'
+## rails-dl2
+once sti: BLOCKED at model 1 of 100, 9 threads {}
+  1 at model_schema.rb:774:in 'Thread::Monitor#synchronize'
+  8 at model_schema.rb:655:in 'Thread::Monitor#synchronize'
+#### once single
+## r81
+once single: 100 models, no block {}
+## r-7c942fbab8
+once single: 100 models, no block {}
+## r-7a0bdf9883
+once single: 100 models, no block {}
+## r-b5200ac8f2
+once single: 100 models, no block {}
+## r-7023f49426
+once single: 100 models, no block {}
+## rails
+once single: 100 models, no block {}
+## rails-dl2
+once single: 100 models, no block {}

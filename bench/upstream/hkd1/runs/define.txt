@@ -1,0 +1,54 @@
+## rails-proto
+once sti: 300 models, no block {}
+## rails-proto
+once sti: 300 models, no block {}
+## rails-proto
+once sti: 300 models, no block {}
+# DEFINE once sti
+## r81
+once sti: 200 models, no block {}
+## rails
+once sti: BLOCKED at model 1 of 200, 9 threads {}
+  1 at attribute_methods.rb:258:in 'Thread::Monitor#synchronize'
+  5 at model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  3 at attribute_methods.rb:137:in 'Thread::Monitor#synchronize'
+## rails-proto
+once sti: BLOCKED at model 1 of 200, 9 threads {}
+  1 at attribute_methods.rb:258:in 'Thread::Monitor#synchronize'
+  5 at model_schema.rb:655:in 'Thread::Monitor#synchronize'
+  3 at attribute_methods.rb:137:in 'Thread::Monitor#synchronize'
+# DEFINE once single
+## r81
+once single: 200 models, no block {}
+## rails
+once single: BLOCKED at model 1 of 200, 9 threads {}
+  1 at attribute_methods.rb:258:in 'Thread::Monitor#synchronize'
+  5 at model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  3 at attribute_methods.rb:137:in 'Thread::Monitor#synchronize'
+## rails-proto
+once single: BLOCKED at model 1 of 200, 9 threads {}
+  1 at attribute_methods.rb:258:in 'Thread::Monitor#synchronize'
+  5 at model_schema.rb:655:in 'Thread::Monitor#synchronize'
+  3 at attribute_methods.rb:137:in 'Thread::Monitor#synchronize'
+# table_name sti
+## r81
+table_name sti: 100 models, no block {"ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation \"public.public\" does not exist" => 600}
+## r-7c942fbab8
+table_name sti: 100 models, no block {"ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation \"public.public\" does not exist" => 600}
+## rails
+table_name sti: 100 models, no block {"ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation \"public.public\" does not exist" => 600}
+## rails-dl2
+table_name sti: 100 models, no block {"ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation \"public.public\" does not exist" => 600}
+## rails-proto
+table_name sti: 100 models, no block {"ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation \"public.public\" does not exist" => 600}
+# table_name single
+## r81
+table_name single: 100 models, no block {}
+## r-7c942fbab8
+table_name single: 100 models, no block {}
+## rails
+table_name single: 100 models, no block {}
+## rails-dl2
+table_name single: 100 models, no block {}
+## rails-proto
+table_name single: 100 models, no block {}

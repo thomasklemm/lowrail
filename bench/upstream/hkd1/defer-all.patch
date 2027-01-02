@@ -1,0 +1,25 @@
+diff --git a/activerecord/lib/active_record/model_schema.rb b/activerecord/lib/active_record/model_schema.rb
+index 62fb586e1e..5902446735 100644
+--- a/activerecord/lib/active_record/model_schema.rb
++++ b/activerecord/lib/active_record/model_schema.rb
+@@ -669,8 +669,7 @@ def load_schema_context(context) # :nodoc:
+                 table
+               rescue
+                 if context.equal?(current_schema_context)
+-                  reload_schema_from_cache(false)
+-                  failed_models << self
++                  reload_schema_from_cache
+                 end
+                 raise
+               ensure
+@@ -763,7 +762,9 @@ def reload_schema_from_cache(recursive = true)
+ 
+           reload_schema_contexts_from_cache
+ 
+-          if recursive
++          if recursive && Thread.current[:active_record_failed_schema_loads]
++            Thread.current[:active_record_failed_schema_loads] << self
++          elsif recursive
+             subclasses.each do |descendant|
+               descendant.send(:reload_schema_from_cache)
+             end
