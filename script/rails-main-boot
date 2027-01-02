@@ -12,9 +12,11 @@
 #   script/rails-main-boot [--apps LIST|all] [--base REF] [--head REF] [--tests] [--bisect N] [--jobs N]
 #                          [--date YYYY-MM-DD] [--corpus NAME] [--ruby R] [--previous DATE]
 #
-# Defaults: every census app, base the newest v8.1.* tag, head rails/rails main, Ruby 4.0.10, 3 bisections, 2 jobs, corpus
-# "boot" (copies in .corpus/boot-APP, reused when present). Writes bench/upstream/rails-main-boot/DATE/ (results.json
-# and each probe's receipt) and docs/upstream/rails-main-boot-DATE.md; logs go to .lowrail/private/rails-main-boot/DATE.
+# Defaults: every census app, base the newest v8.1.* tag, head rails/rails main, Ruby 4.1.0 but 4.0.10 for the apps
+# in STAY (--ruby runs every app on R), 3 bisections, 2 jobs, corpus "boot" (copies in .corpus/boot-APP, reused when
+# present; on Ruby 4.1 the apps in NEEDS_FRONTIER use .corpus/boot-frontier-APP, with fixtures/corpus/frontier-master).
+# Writes bench/upstream/rails-main-boot/DATE/ (results.json and each probe's receipt) and
+# docs/upstream/rails-main-boot-DATE.md; logs go to .lowrail/private/rails-main-boot/DATE.
 # Copies get `db:create db:schema:load` on the base tree (no assets or seeds; boot needs neither). Services
 # (PostgreSQL, Redis, memcached) are those of census.md; an unreachable one is recorded, not fatal, since it
 # fails both trees alike.
@@ -27,8 +29,11 @@ module RailsMainBoot
   ROOT = Census::ROOT
   PROBE = File.join(ROOT, "bench/upstream/rails_main_boot/probe.rb")
   DATA = File.join(ROOT, "bench/upstream/rails-main-boot")
-  # Its own pin, not Census::RUBY_PIN: this series looks for Rails regressions and stays on 4.0.x when the census moves to 4.1.
-  RUBY = "4.0.10"
+  # Each app runs on 4.1.0 unless it does not install there (census.md, "Ruby pin 4.1.0 and the apps that stay on 4.0.10").
+  RUBY = "4.1.0"
+  STAY = { "codetriage" => "4.0.10", "chatwoot" => "4.0.10", "flow" => "4.0.10" }.freeze
+  FRONTIER = File.join(ROOT, "fixtures/corpus/frontier-master")
+  NEEDS_FRONTIER = %w[writebook thinkroom lago sure loomio discourse mastodon lobsters docuseal].freeze
   CHECKS = %w[bundle boot eager_load runner tests].freeze
   # Severity: the app does not start in production (3), the upgrade is blocked by a dependency (2), tests (1).
   SEVERITY = { "boot" => 3, "eager_load" => 3, "runner" => 3, "bundle" => 2, "tests" => 1 }.freeze
@@ -37,6 +42,9 @@ module RailsMainBoot
     query($q: String!) { search(query: $q, type: ISSUE, first: 8) { nodes { __typename
       ... on Issue { number title state author { login } } ... on PullRequest { number title state author { login } } } } }
   GRAPHQL
+
+  # On 4.1 the overlay builds grpc from source; parallel compiles of its HTTP/2 transport (1.2 GB each) exhaust a 4 GB orb.
+  ENV["GRPC_RUBY_BUILD_PROCS"] ||= "1"
 
   module_function
 
@@ -240,36 +248,44 @@ module RailsMainBoot
     (hits + keyword.sort_by { _1.include?(", open,") ? 0 : 1 }).uniq
   end
 
-  # The series compares only runs on one Ruby, so a Ruby change restarts it instead of showing up as Rails breaks.
-  def previous(date, ruby, only = nil)
-    Dir[File.join(DATA, "*/results.json")].sort.reverse.map { JSON.parse(File.read(_1)) }.find do |r|
-      only ? r["date"] == only : r["date"] < date && r["ruby"].split[1] == ruby.split[1]
+  # Each app is compared only with runs where it had the same Ruby, so a Ruby change restarts that app's series
+  # instead of showing up as Rails breaks.
+  def previous(date, app, ruby, only = nil)
+    @runs ||= Dir[File.join(DATA, "*/results.json")].map { JSON.parse(File.read(_1)) }.sort_by { [_1["date"][0, 10], _1["started"]] }.reverse
+    @runs.find do |r|
+      (only ? r["date"] == only : r["date"] < date) && r.dig("apps", app) && (r.dig("apps", app, "ruby") || r["ruby"]).split[1] == ruby.split[1]
     end
   end
 
   def run(opts)
     started = Time.now
     date = opts[:date] || Date.today.iso8601
-    bin = Census.ruby_bin(opts[:ruby])
     base_ref = opts[:base] || Census.capture("git", "ls-remote", "--tags", "https://github.com/rails/rails.git", "v8.1.*").lines
       .map { _1.split.last.delete_prefix("refs/tags/") }.grep_v(/\^\{\}/).max_by { Gem::Version.new(_1.delete_prefix("v")) }
     base = Census.resolve_rails(base_ref)
     base = base.merge("sha" => Census.capture("git", "ls-remote", "https://github.com/rails/rails.git", "refs/tags/#{base_ref}^{}").split.first || base["sha"])
     head = Census.resolve_rails(opts[:head] || "main")
+    bins = Hash.new { |h, ruby| h[ruby] = Census.ruby_bin(ruby) }
+    plan = opts[:apps].to_h do |app|
+      bin = bins[opts[:ruby] || STAY.fetch(app, RUBY)]
+      # The overlay changes the app's Gemfile, so those apps get copies of their own for it.
+      frontier = NEEDS_FRONTIER.include?(Census.conf(app).fetch(:copy, app)) && !Census.ruby_suffix(bin).empty?
+      [app, { bin: bin, ruby: Census.ruby_description(bin), corpus: frontier ? "#{opts[:corpus]}-frontier" : opts[:corpus],
+        ruby_overlays: (FRONTIER if frontier) }]
+    end
+    fetch = ->(app) { Census.fetch_copy(plan[app].merge(overlays: Census::OVERLAYS), app, base, plan[app][:bin]) }
+    dir_of = ->(app) { Census.app_dir(plan[app][:corpus], app) }
     out = File.join(DATA, date)
     logs = File.join(ROOT, ".lowrail/private/rails-main-boot", date)
     FileUtils.mkdir_p([out, logs])
-    ctx = { corpus: opts[:corpus], bin: bin, logs: logs, tests: opts[:tests] }
+    ctx = { logs: logs, tests: opts[:tests], bundled: {} }
     services = opts[:apps].flat_map { Census.conf(_1).fetch(:services, []) }.uniq.to_h do |s|
       [s, s == "postgresql" ? system("pg_isready", "-q") : (Socket.tcp("127.0.0.1", Census::SERVICES.fetch(s), connect_timeout: 1).close.nil? rescue false)]
     end
     puts "rails-main-boot #{date}: base #{base_ref} #{base["sha"][0, 12]}, head #{head["ref"]} #{head["sha"][0, 12]}, #{opts[:apps].size} apps"
-    ctx[:bundled] = {}
     opts[:apps].each do |app|
-      unless File.exist?(File.join(Census.app_dir(opts[:corpus], app), ".census.json"))
-        Census.fetch_copy({ corpus: opts[:corpus], overlays: Census::OVERLAYS }, app, base, bin)
-      end
-      { "base" => base, "head" => head }.each { |label, rails| ctx[:bundled][[app, label]] = bundle(ctx, app, rails, label) }
+      fetch.(app) unless File.exist?(File.join(dir_of.(app), ".census.json"))
+      { "base" => base, "head" => head }.each { |label, rails| ctx[:bundled][[app, label]] = bundle(ctx.merge(plan[app]), app, rails, label) }
     rescue RuntimeError => e
       %w[base head].each { ctx[:bundled][[app, _1]] = [nil, { "ok" => false, "class" => "Setup", "message" => e.message }] }
     end
@@ -281,15 +297,17 @@ module RailsMainBoot
       Thread.new do
         while (app = (queue.pop(true) rescue nil))
           t = Time.now
-          row = { "copy" => Census.app_dir(opts[:corpus], app).delete_prefix(ROOT + "/") }
+          row = { "copy" => dir_of.(app).delete_prefix(ROOT + "/"), "ruby" => plan[app][:ruby] }
+          actx = ctx.merge(plan[app])
           begin
-            unless File.exist?(File.join(Census.app_dir(opts[:corpus], app), ".census.json"))
-              Census.fetch_copy({ corpus: opts[:corpus], overlays: Census::OVERLAYS }, app, base, bin)
-            end
+            fetch.(app) unless File.exist?(File.join(dir_of.(app), ".census.json"))
             # Schema on the 8.1 tree; an app that targets 8.2 (8.1 cannot boot it) gets it on main instead.
             setup_db = lambda do |env, dir, _|
               marker = File.join(dir, "tmp/.boot-db")
               next if File.exist?(marker)
+              # The 4.0 and the frontier copy of an app share its server databases; the one set up first loads the schema.
+              shared = [opts[:corpus], "#{opts[:corpus]}-frontier"].map { File.join(Census.app_dir(_1, app), "tmp/.boot-db") }.find { File.exist?(_1) }
+              next FileUtils.cp(shared, marker) if shared && Census.conf(app).fetch(:services, []).intersect?(%w[postgresql mysql])
               db_log = File.join(logs, app, "db.log")
               begin
                 File.open(db_log, "a") { |f| Census.prepare_db(app, env, dir, log: f) }
@@ -299,9 +317,9 @@ module RailsMainBoot
                 row["db"] = { "ok" => false, "message" => e.message, "log_tail" => tail(db_log, 15) }
               end
             end
-            row["base"] = checks(ctx, app, base, "base", &setup_db)
-            row["head"] = checks(ctx, app, head, "head", &setup_db)
-            row["checks"], row["breaks"] = compare(app, row["base"], row["head"], Census.app_dir(opts[:corpus], app))
+            row["base"] = checks(actx, app, base, "base", &setup_db)
+            row["head"] = checks(actx, app, head, "head", &setup_db)
+            row["checks"], row["breaks"] = compare(app, row["base"], row["head"], dir_of.(app))
           rescue StandardError => e
             row["error"] = "#{e.class}: #{e.message}"
           end
@@ -312,14 +330,15 @@ module RailsMainBoot
       end
     end.each(&:join)
 
-    prev = previous(date, Census.ruby_description(bin), opts[:previous])
-    prev_sigs = prev ? prev["apps"].flat_map { |app, r| Array(r["breaks"]).map { [app, _1["signature"]] } } : []
+    prev = apps.to_h { |app, row| [app, previous(date, app, row["ruby"], opts[:previous])] }
+    apps.each { |app, row| row["previous"] = prev[app]&.fetch("date") }
+    prev_sigs = prev.flat_map { |app, r| Array(r&.dig("apps", app, "breaks")).map { [app, _1["signature"]] } }
     # Apps that already target 8.2 (load_defaults 8.2) cannot boot on 8.1; for them the previous run's main is the base.
     apps.each do |app, row|
-      next unless prev && row["checks"]
+      next unless prev[app] && row["checks"]
       CHECKS.each do |check|
         h = row.dig("head", check)
-        next unless h && !h["ok"] && !row.dig("base", check, "ok") && prev.dig("apps", app, "head", check, "ok")
+        next unless h && !h["ok"] && !row.dig("base", check, "ok") && prev[app].dig("apps", app, "head", check, "ok")
         (row["breaks"] ||= []) << { "app" => app, "check" => check, "against" => "previous main", "signature" => signature(check, h, File.join(ROOT, row["copy"])),
           "error" => h.except("log_tail", "backtrace", "seconds"), "backtrace" => h["backtrace"]&.first(12), "log_tail" => h["log_tail"]&.last(15) }
         row["checks"][check] = "break against previous main"
@@ -327,25 +346,31 @@ module RailsMainBoot
     end
     breaks = apps.values.flat_map { Array(_1["breaks"]) }
     breaks.each { _1["new"] = !prev_sigs.include?([_1["app"], _1["signature"]]) }
-    groups = breaks.select { _1["new"] }.group_by { _1["signature"] }.values.sort_by { |g| [-SEVERITY.fetch(g.first["check"]), -g.size] }
-    guide = (Census.capture("curl", "-fsSL", "https://raw.githubusercontent.com/rails/rails/#{head["sha"]}/#{GUIDE}") rescue "")
     merge_base = git("merge-base", base["sha"], head["sha"]) rescue nil
+    # The range starts at the app's previous main where the check passed there, else at the merge base.
+    breaks.each do |b|
+      p = prev[b["app"]]
+      b["range"] = [p&.dig("apps", b["app"], "head", b["check"], "ok") ? p.dig("head", "sha") : merge_base, head["sha"]]
+    end
+    # Only apps on one Ruby with one range start share a bisect.
+    groups = breaks.select { _1["new"] }.group_by { [_1["signature"], apps.dig(_1["app"], "ruby").split[1], _1["range"][0]] }.values
+      .sort_by { |g| [-SEVERITY.fetch(g.first["check"]), -g.size] }
+    guide = (Census.capture("curl", "-fsSL", "https://raw.githubusercontent.com/rails/rails/#{head["sha"]}/#{GUIDE}") rescue "")
     groups.each_with_index do |group, i|
       group.sort_by! { apps.dig(_1["app"], "seconds") } # bisect the cheapest app
       brk = group.first
-      prev_head = prev&.dig("apps", brk["app"], "head", brk["check"], "ok") ? prev.dig("head", "sha") : nil
-      good = prev_head || merge_base
-      brk["range"] = [good, head["sha"]]
+      good = brk["range"][0]
       if i < opts[:bisect] && good && brk["check"] != "bundle"
-        brk["bisect"] = bisect(ctx, brk, good, head["sha"]) rescue { "status" => "failed: #{$!.message}" }
+        brk["bisect"] = bisect(ctx.merge(plan[brk["app"]]), brk, good, head["sha"]) rescue { "status" => "failed: #{$!.message}" }
       end
       brk["ownership"] = ownership(brk, guide)
-      group.drop(1).each { _1.merge!(brk.slice("range", "bisect", "ownership")) }
+      group.drop(1).each { _1.merge!(brk.slice("bisect", "ownership")) }
     end
     fixed = prev_sigs.reject { |app, sig| breaks.any? { _1["app"] == app && _1["signature"] == sig } || !apps.key?(app) }
-    results = { "format" => 1, "date" => date, "started" => started.utc.iso8601, "seconds" => (Time.now - started).round,
-      "ruby" => Census.ruby_description(bin), "base" => base, "head" => head, "merge_base" => merge_base, "services" => services,
-      "previous" => prev && prev.slice("date", "head"), "apps" => apps.sort.to_h, "fixed" => fixed.map { |a, s| { "app" => a, "signature" => s } } }
+    # Format 2: each app has its Ruby and previous run; "previous" lists every previous run used.
+    results = { "format" => 2, "date" => date, "started" => started.utc.iso8601, "seconds" => (Time.now - started).round,
+      "ruby" => plan.values.map { _1[:ruby] }.tally.max_by(&:last).first, "base" => base, "head" => head, "merge_base" => merge_base, "services" => services,
+      "previous" => prev.values.compact.uniq { _1["date"] }.map { _1.slice("date", "head") }, "apps" => apps.sort.to_h, "fixed" => fixed.map { |a, s| { "app" => a, "signature" => s } } }
     File.write(File.join(out, "results.json"), JSON.pretty_generate(results) + "\n")
     Dir[File.join(logs, "*/{base,head}-probe.json")].each { FileUtils.cp(_1, File.join(out, "#{File.basename(File.dirname(_1))}-#{File.basename(_1)}")) }
     report = report(results, groups)
@@ -358,9 +383,17 @@ module RailsMainBoot
 
   def report(r, groups)
     cols = CHECKS.reject { |c| c == "tests" && r["apps"].values.none? { _1.dig("checks", "tests") != "skipped" } }
+    ruby = ->(row) { row["ruby"].split(" (").first }
+    rubies = r["apps"].group_by { ruby.(_2) }.sort_by { -_2.size }
+    prevs = r["apps"].group_by { _2["previous"] }.sort_by { _2.size }
+    prev_text = prevs.each_with_index.map do |(date, rows), i|
+      p = r["previous"].find { _1["date"] == date }
+      "#{p ? "#{date} (main #{link(p.dig("head", "sha"))})" : "none"}#{" for #{i == prevs.size - 1 ? "the others" : rows.map(&:first).join(", ")}" if prevs.size > 1}"
+    end
     lines = ["# Rails-main boot check #{r["date"]}", "",
-      "Rails main #{link(r.dig("head", "sha"))} against #{r.dig("base", "ref")} #{link(r.dig("base", "sha"))}, #{r["ruby"].split(" (").first}, " \
-      "#{r["apps"].size} census apps, #{(r["seconds"] / 60.0).round} minutes. Previous run: #{r["previous"] ? "#{r.dig("previous", "date")} (main #{link(r.dig("previous", "head", "sha"))})" : "none"}. " \
+      "Rails main #{link(r.dig("head", "sha"))} against #{r.dig("base", "ref")} #{link(r.dig("base", "sha"))}, " \
+      "#{rubies.each_with_index.map { |(v, rows), i| i.zero? ? v : "#{v} for #{rows.map(&:first).join(", ")}" }.join("; ")}, " \
+      "#{r["apps"].size} census apps, #{(r["seconds"] / 60.0).round} minutes. Previous run: #{prev_text.join("; ")}. " \
       "Made by `script/rails-main-boot` ([how it works](rails-main-boot.md)); raw data in " \
       "[`bench/upstream/rails-main-boot/#{r["date"]}/`](../../bench/upstream/rails-main-boot/#{r["date"]}/).", "",
       "## New breaks", ""]
@@ -385,9 +418,9 @@ module RailsMainBoot
     known = r["apps"].values.flat_map { Array(_1["breaks"]) }.reject { _1["new"] }
     lines += ["", "Breaks already in the previous run: #{known.empty? ? "none" : known.map { "#{_1["app"]} (#{_1["check"]})" }.join(", ")}.",
       "Fixed since the previous run: #{r["fixed"].empty? ? "none" : r["fixed"].map { "#{_1["app"]}: `#{_1["signature"]}`" }.join("; ")}.", "",
-      "## Per app", "", "| App | #{cols.join(" | ")} | Notes |", "|---|#{"---|" * cols.size}---|"]
+      "## Per app", "", "| App |#{" Ruby |" if rubies.size > 1} #{cols.join(" | ")} | Notes |", "|---|#{"---|" if rubies.size > 1}#{"---|" * cols.size}---|"]
     r["apps"].each do |app, row|
-      cells = cols.map { row.dig("checks", _1) || "–" }
+      cells = [*(ruby.(row).delete_prefix("ruby ") if rubies.size > 1), *cols.map { row.dig("checks", _1) || "–" }]
       note = [row["error"], (row["db"] && !row["db"]["ok"] ? "db setup failed: #{row["db"]["message"]}" : nil),
         *%w[base head].filter_map do |side|
           f = CHECKS.find { |c| row.dig(side, c) && !row.dig(side, c, "ok") }
@@ -428,7 +461,7 @@ module RailsMainBoot
 
   def main(argv)
     return services if argv.first == "services"
-    opts = { apps: Census::APPS.keys.reject { Census::APPS[_1][:copy] }, corpus: "boot", ruby: RUBY, bisect: 3, jobs: 2 }
+    opts = { apps: Census::APPS.keys.reject { Census::APPS[_1][:copy] }, corpus: "boot", bisect: 3, jobs: 2 }
     OptionParser.new do |o|
       o.banner = File.read(__FILE__).lines.drop(3).take_while { _1.start_with?("#") }.map { _1.delete_prefix("# ").delete_prefix("#") }.join
       o.on("--apps LIST") { opts[:apps] = Census.apps_option(_1) }

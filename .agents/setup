@@ -23,8 +23,8 @@ if [ ! -x "$HOME/.cargo/bin/cargo" ]; then
 fi
 export PATH="$HOME/.cargo/bin:$PATH"
 "$HOME/.local/bin/mise" install ruby@4.0.7
-# The census and Rails PR evidence pin, built with YJIT and ZJIT; 4.0.10 for rounds begun on it, apps that don't
-# install on 4.1.0 and the weekly boot check; 4.0.9 for its older labels; 4.0.7 is mise.toml's.
+# The census, Rails PR evidence and weekly boot check pin, built with YJIT and ZJIT; 4.0.10 for rounds begun on it and
+# apps that don't install on 4.1.0 (the boot check runs those there too); 4.0.9 for its older labels; 4.0.7 is mise.toml's.
 "$root/script/install-ruby" 4.1.0
 "$HOME/.local/bin/mise" install ruby@4.0.10
 "$HOME/.local/bin/mise" install ruby@4.0.9
