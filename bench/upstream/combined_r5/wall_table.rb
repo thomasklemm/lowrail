@@ -21,9 +21,10 @@ data = APPS.to_h do |app|
       next [arm, nil] unless File.exist?(file)
       j = JSON.parse(File.read(file))
       raise "#{file}: tree" unless j["rails"] == TREES.fetch(arm[0])
-      raise "#{file}: lock" if JSON.parse(File.read("#{dir}/meta.json"))["runs"].last["dependencies_outside_rails_match_base"].value?(false)
+      run = JSON.parse(File.read("#{dir}/meta.json"))["runs"].last
+      raise "#{file}: lock" if run["dependencies_outside_rails_match_base"].value?(false)
       [arm, { ms: j["windows"].sum { _1["ms"] } / j["windows"].size / j["ops"], gc: j["windows"].sum { _1["gc_ms"] } / j["windows"].sum { _1["ms"] },
-        pass: j["gate"] == "pass", flat: j["windows"].count { _1["flat"] }, n: j["windows"].size, order: j["pid"], finished: File.mtime(file) }]
+        pass: j["gate"] == "pass", flat: j["windows"].count { _1["flat"] }, n: j["windows"].size, finished: run["finished"] }]
     end]
   end]
 end

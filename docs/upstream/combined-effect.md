@@ -1,9 +1,16 @@
 # Combined effect of our merged Rails PRs
 
 Lowrail bet R5. Each of our rails/rails PRs claimed allocation counts only, measured on its own. This page measures
-all merged ones together, as one before/after: Rails main against the same commit with every one of them reverted.
+them together, as one before/after. Rounds 1 to 4 reverted every merged PR they could; round 5 reverts only the
+performance PRs.
 
-**Latest: round 4 (2026-11-27, [below](#round-4-every-merged-pr-on-rails-main-2026-11-27)).** Rails main `088fc0cf61`
+**Latest: round 5 (2027-01-01, [below](#round-5-our-performance-prs-on-rails-main-2027-01-01)).** Rails main
+`789de24219` against the same commit without our performance PRs (67 of 71 taken out; fixes, docs and tests stay), on
+Ruby 4.1.0 in a benchmark of twelve apps, every app counted the same: **−6.0% objects and −4.0% instructions in the
+interpreter (123 operations), and about 3% less time under YJIT** (122 operations, 95% interval −4.0% to −2.2%, ongoing
+compiling included).
+
+**Round 4 (2026-11-27, [below](#round-4-every-merged-pr-on-rails-main-2026-11-27)).** Rails main `088fc0cf61`
 against the same commit with 78 of our 85 merged rails/rails PRs reverted: **−6.60% of census allocations
 interpreted and −6.53% under YJIT** on Ruby 4.0.10 (105 workloads, eleven apps, A/A ≤ ±0.03%), −7.08% / −6.99%
 interpreted / ZJIT on Ruby master (79 workloads, eight apps), ruby-bench −5.1% to −15.6% objects per iteration, and
@@ -825,3 +832,202 @@ Receipts: [`data/combined-effect/r4.tar.xz`](https://github.com/thomasklemm/lowr
 `meta.json` (`r4w`, `r4w2`, `r4wo`, `r4wo2`, `r4zw`, `r4zw2`, `r4zw3`, `r4zwo`, `r4zwo2`, `r4rwo`, `r4rwo2`), the
 ruby-bench allocation JSONs and logs, the Valgrind logs and `.json`/`.jit` summaries, the attribution JSON, the PR
 list, the revert logs and both tree diffs.
+
+## Round 5: our performance PRs on Rails main (2027-01-01)
+
+**Result.** On Rails main `789de24219` and Ruby 4.1.0, real app requests and jobs are cheaper with our merged
+performance PRs than without them. Twelve open-source apps, 123 operations, every app counted the same:
+
+| Claim | With our PRs | A/A with, without | Covers |
+| --- | ---: | ---: | --- |
+| Objects allocated, interpreter | **−6.03%** | +0.00%, +0.05% | 123 operations, all fall |
+| Objects allocated, YJIT | **−6.06%** | +0.06%, −0.01% | 123 operations, all fall |
+| Instructions, interpreter | **−4.02%** | −0.05%, +0.08% | 123 operations, 120 fall beyond their A/A, none rises beyond it |
+| Instructions, YJIT | −5.10% | +0.02%, −0.05% | only the 17 operations in six apps that were JIT-flat |
+| **Time, YJIT** | **−3.1%** [−4.0%, −2.2%] | +0.7% [−0.4%, +1.8%], +0.1% [−1.0%, +1.2%] | 122 operations, each app timed as one mix, GC and compiling included |
+
+The time gain is outside the noise: its 95% interval excludes 0 and both A/A intervals contain 0. The interval covers
+repeats of these twelve apps on this one machine, not other apps or machines. YJIT compiled or invalidated code in 49%
+of the timed windows, so this is not a steady-state result. Say "about 3%", not "3.1%". Objects, instructions and time
+are three different measures. They can't be added, and it is a figure for the mix, not for every request.
+
+67 of our 71 merged performance PRs are taken out of the "without" tree, 15 of them with hand-made conflict resolutions.
+With only the 50 that revert on their own, the gain is −5.19% objects and −3.12% interpreter instructions. Time was not
+measured for that tree.
+
+### What "without" means
+
+"Without" is a reconstruction: the same Rails commit with 67 performance changes taken out, and our bug fixes and
+everyone else's later work kept. 15 of the reverts needed judgment. The figures are the combined effect against that
+tree, not against what Rails would be if the PRs had never existed. It is not Rails 8.2 against 8.1: three of the PRs
+(#59983, #59800, #60020) removed costs that had only been added while Rails 8.2 was being developed.
+
+* **Rails, with:** main [`789de24219`](https://github.com/rails/rails/commit/789de24219c651d2d425fbf6b7985708c5047858).
+* **Rails, without:** the same commit with 67 reverts, local commit `b8630fc469` (82 files, +193/−1009 with tests).
+  [`without.patch`](../../bench/upstream/combined_r5/without.patch) reproduces its tree `921d9605e9`.
+* **Ruby 4.1.0** (`149c31e378`, `script/install-ruby`), production environment, 64 MiB initial heap.
+* **Orb:** 16 CPUs (Xeon, 2.60 GHz), 31 GB, no swap.
+
+### Which PRs
+
+We have 125 merged rails/rails PRs: 124 since 2026-10-19 and #7260 from 2012. Each was sorted by what its description
+and diff say it is for, and Astra checked the sorting. [`prs.tsv`](../../bench/upstream/combined_r5/prs.tsv) lists
+every PR with its kind and how it was reverted.
+
+| Kind | PRs | In "without" |
+| --- | ---: | --- |
+| Performance: the PR exists to save work | 71 | 67 taken out, 4 have nothing left to take out |
+| Bug fix, including fixes to our own performance PRs | 42 | kept |
+| Documentation | 6 | kept |
+| Tests | 6 | kept |
+
+Round 4 reverted fixes and docs as well, and ran other apps on another Ruby and Rails. Its −6.60% and this round's
+figure are not one series.
+
+**Nothing left to revert (4).** Later commits had already replaced or removed their code, so they count for nothing
+here: #59584 (reverted by #59713), #59236, #59568 and #59244.
+
+**Reverted by hand (15).** Later commits changed the same lines. We took out the PR's own change and kept
+the later work:
+
+| PR | What was adapted |
+| --- | --- |
+| #60777 | `attribute_set.rb` keeps the later `mark_as_accessed`. The slot is stored as before the PR |
+| #60796 | the check was moved and extended later. Partitioning runs without the early return. This is one plausible "before", not the only one |
+| #60072 | the defaults are appended before validation again. The later `html_fallback_for_js` lines stay |
+| #60024 | the association cache looks up its connection itself again, also in a later override |
+| #59619 | adjacent literals are no longer joined. The later Symbol parameters and freezing stay |
+| #59603 | the early String branch goes. The later `Set` branch stays |
+| #59585 | `EnumType` and `TimeZoneConverter` are not frozen. The later enum lines stay |
+| #59576, #59533 | the `WhereClause` code before the PRs, with the SQL of our later fix #59642 |
+| #59556 | `Merger` copies the other relation's values again. The later self-merge check stays |
+| #59551, #59554 | `extending!` always runs and bang names are built again. Later lines stay |
+| #59544 | `extract!` always runs again |
+| #59543 | `except` and `only` copy the values again. The later `with_recursive` lines stay |
+| #59538 | the default arguments are new Arrays again. Later methods stay |
+
+Two more, #60020 and #59800, revert cleanly only once #60777 is out.
+
+**What that does to the number.** A second tree, `clean.patch`, takes out only the 50 PRs that revert on their own with
+no conflict in library code. It shows how much of the result rests on no hand-made code at all. It is not a lower
+bound, and the difference is not the share of the other 17, because the PRs interact.
+
+**Do the two trees behave the same?** As far as we tested. The Active Model, Active Record (SQLite), Action View and
+Action Pack suites and most of Active Support's fail the same tests on both trees, except two Active Record tests that
+assert the optimisations themselves. Not run: PostgreSQL, Active Job (missing gems), Active Storage (one file differs),
+and Active Support's cache, Redis and railtie tests. The suites ran before one last change to #59556's revert; four
+relation test files were run again after it. In a separate check after the object runs, every operation sent SQL of the
+same shape in both trees, except four Mastodon requests in one YJIT process without our PRs. Its repeat sent fewer
+queries, like main. The median object counts of the two agree. We don't know the cause, and did not check SQL inside
+the timed windows.
+
+### Apps and method
+
+Census 16's twelve apps with their 123 operations: 104 requests and 19 jobs and mails. The data is seeded, each request
+goes through Rack inside the measured process, and logging is quiet. This is not live traffic, and the apps were chosen
+for the census, not drawn at random.
+
+Each app's databases are restored before every process, and Redis is reset or copied for the two apps that use it. For
+objects and instructions each tree runs twice per app, in the order with, without, without, with. Each tree's second
+run against its first is the A/A. The headline figure is the geometric mean of the twelve apps' ratios, so a heavy app
+counts no more than a light one. The sum over all operations (round 4's figure) stands beside it. Scripts:
+[`combined_r5`](../../bench/upstream/combined_r5/README.md).
+
+### Objects and instructions
+
+Objects are the median of three GC-enabled windows per operation. Instructions are Callgrind's count for the measuring
+thread. Changes compare the totals of an app's operations; absolute counts are averages per
+operation. A/A: with, without.
+
+| App | Operations | Objects, interpreter: without → with | Change | A/A | Objects, YJIT | A/A | Instructions, interpreter: without → with | Change | A/A |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| blog | 10 | 1,695 → 1,594 | −5.92% | +0.04%, +0.44% | −6.42% | +0.67%, −0.26% | 7.6 M → 7.2 M | −4.86% | −0.55%, −0.01% |
+| campfire | 9 | 6,338 → 6,140 | −3.13% | +0.00%, −0.00% | −3.11% | −0.00%, −0.00% | 24.5 M → 23.8 M | −2.93% | −0.18%, +0.07% |
+| casa | 10 | 12,622 → 11,329 | −10.24% | +0.01%, −0.01% | −10.13% | −0.01%, +0.00% | 131.0 M → 126.5 M | −3.49% | +0.02%, +0.02% |
+| fizzy | 14 | 9,867 → 9,109 | −7.68% | +0.00%, +0.02% | −7.63% | +0.03%, +0.00% | 51.9 M → 49.3 M | −4.94% | +0.03%, −0.02% |
+| hackatime | 11 | 7,250 → 6,811 | −6.06% | −0.02%, −0.01% | −6.03% | +0.02%, −0.00% | 33.0 M → 31.8 M | −3.58% | −0.07%, +0.11% |
+| lobsters | 11 | 10,970 → 10,436 | −4.87% | −0.01%, −0.00% | −4.87% | +0.01%, −0.01% | 63.3 M → 61.2 M | −3.33% | −0.07%, +0.07% |
+| mastodon | 14 | 17,560 → 16,142 | −8.08% | +0.00%, +0.00% | −8.03% | +0.00%, −0.00% | 89.3 M → 85.3 M | −4.43% | +0.07%, −0.04% |
+| pingcrm | 8 | 2,798 → 2,684 | −4.05% | +0.05%, −0.00% | −4.17% | +0.02%, +0.05% | 12.7 M → 12.2 M | −3.39% | +0.14%, −0.05% |
+| react-starter-kit | 8 | 1,889 → 1,839 | −2.63% | −0.05%, +0.11% | −2.72% | +0.01%, −0.02% | 7.4 M → 7.2 M | −2.82% | +0.04%, +0.35% |
+| redprints-cfp | 8 | 2,065 → 1,951 | −5.50% | +0.00%, −0.00% | −5.51% | +0.04%, +0.05% | 9.2 M → 8.6 M | −5.68% | +0.08%, +0.29% |
+| rubygems | 12 | 6,916 → 6,405 | −7.39% | +0.01%, +0.02% | −7.32% | −0.01%, +0.01% | 37.1 M → 35.7 M | −3.85% | −0.03%, +0.06% |
+| writebook | 8 | 5,288 → 4,939 | −6.60% | +0.01%, −0.01% | −6.56% | −0.00%, +0.02% | 26.4 M → 25.1 M | −4.93% | −0.03%, +0.16% |
+| **All operations summed** | 123 | 7,837 → 7,284 | **−7.06%** | +0.00%, +0.01% | **−7.03%** | +0.02%, −0.00% | 45.0 M → 43.2 M | **−3.98%** | −0.00%, +0.03% |
+| **Every app counted the same** | 12 apps |  | **−6.03%** | +0.00%, +0.05% | **−6.06%** | +0.06%, −0.01% |  | **−4.02%** | −0.05%, +0.08% |
+
+* **Objects.** All 123 operations allocate fewer objects in both modes, by 0.37% to 22.2% in the interpreter (median
+  6.33%). None allocates more.
+* **Instructions, interpreter.** 120 of 123 operations fall by more than their own A/A differs. Three are within it,
+  and none rises beyond it. The median operation saves 4.23%, the largest saving is 11.57%. Requests that spend their
+  time outside Rails gain almost nothing: CASA's `sign_in.json`, which hashes a password, saves 0.06%.
+* **No garbage collection ran in any Callgrind window.** The instruction figures therefore leave out whatever fewer
+  objects save in GC.
+* **Only PRs that revert without help** (50 of 71, `clean.patch`): −5.19% objects and −3.12% instructions with every
+  app counted the same (A/A at most 0.05%), −5.98% and −2.94% summed.
+
+**Instructions under YJIT: only for 17 operations.** An operation counts only if YJIT compiled nothing in the window in
+all four runs ([JIT-flat](../bench.md#jit-flat)). That holds for 17 of 123 operations in six apps: **−5.10%** with
+every app counted the same (A/A +0.02%, −0.05%), and all 17 fall. It doesn't stand for the other 106. The same 17
+operations save 4.56% in the interpreter, more than the full set's 4.02%, so they lean in our favour. The other six
+apps have no flat operation at all.
+
+### Time under YJIT
+
+[`wall-rule.md`](../../bench/upstream/combined_r5/wall-rule.md) fixed the cohort, the number and the conditions for a
+claim before the first timed comparison. 16 rounds, each with four fresh processes per app, 768 in all, in four pinned
+lanes on an otherwise idle machine. A process warms up for 30 windows of about 0.5 s and then counts with the mean of
+20 timed ones. The interval is a 95% t interval over 8 blocks of two rounds.
+
+| App | ms per operation, without → with | Time, with against without [95%] | A/A with | A/A without | GC share without → with | Processes JIT-flat throughout |
+| --- | ---: | --- | --- | --- | ---: | ---: |
+| blog | 2.21 → 2.16 | −2.0% [−3.7%, −0.2%] | +0.7% [−2.0%, +3.4%] | −0.6% [−1.6%, +0.3%] | 5.4% → 5.5% | 0/64 |
+| campfire | 11.69 → 11.43 | −2.2% [−3.7%, −0.7%] | +0.2% [−3.4%, +3.9%] | +0.7% [−2.3%, +3.9%] | 7.3% → 7.3% | 0/64 |
+| casa | 33.54 → 32.52 | −3.0% [−4.7%, −1.3%] | −0.7% [−2.3%, +0.9%] | +1.6% [−1.1%, +4.3%] | 2.2% → 2.3% | 0/64 |
+| fizzy | 13.47 → 13.06 | −2.9% [−5.0%, −0.8%] | +0.6% [−3.3%, +4.6%] | −1.6% [−5.0%, +1.9%] | 4.5% → 4.5% | 0/64 |
+| hackatime | 9.85 → 9.79 | −0.7% [−3.8%, +2.5%] | −0.3% [−4.4%, +3.9%] | −1.4% [−3.7%, +0.9%] | 2.9% → 2.6% | 0/64 |
+| lobsters | 9.81 → 9.49 | −3.3% [−6.0%, −0.5%] | +1.6% [−1.9%, +5.3%] | +2.9% [+1.6%, +4.3%] | 4.7% → 4.7% | 0/64 |
+| mastodon | 22.03 → 20.97 | −4.8% [−6.9%, −2.6%] | +2.2% [−0.9%, +5.4%] | +0.4% [−2.2%, +3.1%] | 4.6% → 4.2% | 0/64 |
+| pingcrm | 3.25 → 3.15 | −2.9% [−5.1%, −0.7%] | −1.4% [−3.6%, +0.8%] | −1.1% [−3.2%, +1.0%] | 3.6% → 3.6% | 63/64 |
+| react-starter-kit | 1.84 → 1.79 | −3.0% [−6.5%, +0.6%] | +1.4% [−2.2%, +5.1%] | −0.7% [−3.3%, +2.0%] | 4.8% → 4.4% | 0/64 |
+| redprints-cfp | 1.94 → 1.85 | −4.4% [−7.2%, −1.5%] | +2.4% [−4.7%, +10.0%] | +1.8% [−3.8%, +7.7%] | 5.5% → 5.4% | 0/64 |
+| rubygems | 9.64 → 9.33 | −3.3% [−4.5%, −2.1%] | +1.1% [−0.6%, +2.8%] | +0.5% [−1.6%, +2.7%] | 4.7% → 4.5% | 0/64 |
+| writebook | 7.18 → 6.86 | −4.5% [−7.3%, −1.7%] | +0.6% [−2.3%, +3.6%] | −1.5% [−4.9%, +1.9%] | 4.4% → 3.9% | 0/64 |
+| **Every app counted the same** | | **−3.1% [−4.0%, −2.2%]** | +0.7% [−0.4%, +1.8%] | +0.1% [−1.0%, +1.2%] | | |
+
+There is no claim per app: the rows show the spread. "Processes JIT-flat throughout" counts processes that compiled
+nothing from late warm-up to the end.
+
+* **The conditions hold.** The interval excludes 0, both A/A intervals contain 0, and both orders agree (−3.5% with our
+  PRs first, −2.7% without them first). All eight pairs of rounds fall, by 1.5% to 4.6%.
+* **This is not a JIT-flat measurement** as [bench.md](../bench.md#jit-flat) asks for. Only PingCRM passes that gate
+  (15 of 16 rounds, −2.5%). In the others YJIT's counters for compiled and invalidated code moved in some timed
+  windows, in CASA's in all of them. How much time that took was not recorded.
+* **Not every part is clean.** Lobsters' own A/A without our PRs is off by +2.9%, and so is the A/A with our PRs of the
+  lane that ran Mastodon, the Blog and Writebook, by +1.1%. All four lanes show a gain, from 2.2% to 3.8%. Lanes had
+  fixed apps, so a lane can't be told apart from its apps.
+
+**Checks made after the result was known** ([`wall_checks.rb`](../../bench/upstream/combined_r5/wall_checks.rb)). They
+are not the claim. Leaving out any one app gives −2.9% to −3.3%. The median window gives −3.2%, and subtracting the
+reported GC time −3.0%. The first and the second half of the timed windows both give −3.1%. Warm windows 11 to 20 give
+−3.3% and 21 to 30 give −2.0%, so the gain was smaller just before timing began than in any other stretch. Eight apps
+have enough windows in which nothing was compiled: those windows give −2.8%, and all windows of the same apps −3.0%.
+
+### What this does not say
+
+* It is not Rails 8.2 against 8.1, and not what an app gains by upgrading.
+* It is not live traffic. There is no client network, no remote database, no concurrent load within an app and no cold
+  start.
+* ZJIT was not measured. The question was about released Ruby and YJIT, so this says nothing about ZJIT.
+* One Callgrind run is missing: CASA under YJIT, the second without our PRs. It overflowed Valgrind's 512 MiB `brk`
+  segment twice, which voids a run ([bench.md](../bench.md#valgrind-brk-reservation-correction-2026-10-20)). No
+  operation was JIT-flat in all three valid CASA runs, so a fourth could not have changed the YJIT instruction figure.
+
+Receipts:
+[`counts-2027-01-02.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/e5a94e5a9cba03571acf787d345ff5b86f0b453a/bench/upstream/combined_r5/counts-2027-01-02.tar.xz)
+holds every object and Callgrind run, the voided ones and the suite logs;
+[`time-2027-01-02.tar.xz`](https://github.com/thomasklemm/lowrail-data/blob/e5a94e5a9cba03571acf787d345ff5b86f0b453a/bench/upstream/combined_r5/time-2027-01-02.tar.xz)
+holds all 768 timed processes and the machine record. Per operation:
+[`objects.tsv`](../../bench/upstream/combined_r5/objects.tsv) and
+[`instructions.tsv`](../../bench/upstream/combined_r5/instructions.tsv) (interpreter); per process:
+[`wall.tsv`](../../bench/upstream/combined_r5/wall.tsv).

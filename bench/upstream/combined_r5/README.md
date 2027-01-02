@@ -33,7 +33,7 @@ bash setup.sh APP...                                     # app copies; then db.s
 ruby queue.rb 7 alloc-interp:abba alloc-yjit:abba alloc-interp:clean ir-interp:abba ir-yjit:abba ir-interp:clean
 ruby table.rb OUT alloc-interp                           # and alloc-yjit, ir-interp, ir-yjit; add c for the clean tree
 LANE1="..." LANE2="..." LANE3="..." LANE4="..." bash wall_all.sh 1 16   # afterwards, on a quiet machine
-ruby wall_table.rb OUT/wall
+ruby wall_table.rb OUT/wall                              # the claim; wall_checks.rb holds the checks made afterwards
 ```
 
-`wall-rule.md` is the rule for the time claim. It was written before the first timing run.
+`wall-rule.md` is the rule for the time claim. It was written before the first timed comparison.
