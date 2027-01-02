@@ -1,0 +1,5 @@
+r-7c942fbab8 hook pool=20 threads=9: BLOCKED at model 19 of 60; mean 0.45 s, slowest 8.01 s; errors {"NoMethodError" => 68}
+r-7a0bdf9883 hook pool=20 threads=9: BLOCKED at model 3 of 60; mean 2.69 s, slowest 8.01 s; errors {"NoMethodError" => 10}
+r-b5200ac8f2 hook pool=20 threads=9: BLOCKED at model 1 of 60; mean 8.01 s, slowest 8.01 s; errors {}
+rails hook pool=20 threads=9: BLOCKED at model 1 of 60; mean 8.01 s, slowest 8.01 s; errors {}
+rails-dl2 hook pool=20 threads=9: BLOCKED at model 1 of 60; mean 8.01 s, slowest 8.01 s; errors {}

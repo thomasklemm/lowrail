@@ -1,0 +1,35 @@
+## rails pool
+checkout waiters=1, parent columns=["id", "type", "name"]
+child result=["id", "type", "name"]
+## rails locks
+both completed
+## rails other
+both completed
+## rails reentrant
+User failed
+Admin failed
+## rails-dl pool
+checkout waiters=1, parent columns=["id", "type", "name"]
+child result=ActiveRecord::ConnectionTimeoutError
+## rails-dl locks
+sleep:
+sleep:
+## rails-dl other
+sleep:
+sleep:
+## rails-dl reentrant
+User failed
+Admin failed
+## rails-dl2 pool
+checkout waiters=1, parent columns=["id", "type", "name"]
+child result=["id", "type", "name"]
+## rails-dl2 locks
+both completed
+## rails-dl2 other
+both completed
+## rails-dl2 reentrant
+User failed
+Admin failed
+## reload_schema_from_cache(false) only, reentrant
+User failed
+Admin ["id", "type"]

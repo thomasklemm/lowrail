@@ -1,0 +1,16 @@
+## rails
+/home/user/src/rails/activerecord/lib/active_record/model_schema/schema_context.rb:32:in 'ActiveRecord::ModelSchema::SchemaContext#attributes': undefined method 'attributes' for nil (NoMethodError)
+/home/user/src/rails/activerecord/lib/active_record/model_schema/schema_context.rb:32:in 'ActiveRecord::ModelSchema::SchemaContext#attributes': undefined method 'attributes' for nil (NoMethodError)
+## rails-dl (dropped head 29fc000ab9, shared monitor)
+/home/user/src/rails-dl/activerecord/lib/active_record/model_schema/schema_context.rb:32:in 'ActiveRecord::ModelSchema::SchemaContext#attributes': undefined method 'attributes' for nil (NoMethodError)
+/home/user/src/rails-dl/activerecord/lib/active_record/model_schema/schema_context.rb:32:in 'ActiveRecord::ModelSchema::SchemaContext#attributes': undefined method 'attributes' for nil (NoMethodError)
+## rails-fork-only (59643 alone)
+  Admin first: User loaded: true, User hooks: 1, Admin hooks: 1
+  User first: User loaded: true, User hooks: 1, Admin hooks: 1
+## rails-dl-fork (59643 merged)
+/home/user/src/rails-dl-fork/activerecord/lib/active_record/model_schema/schema_context.rb:64:in 'block in ActiveRecord::ModelSchema::SchemaContext#primary_key_definition': undefined method '_primary_key_definition' for nil (NoMethodError)
+  User first: User loaded: true, User hooks: 1, Admin hooks: 1
+## 59643 merged by hand with e0cc2ada8f, both lines kept
+## rails-dl-fork (59643 merged)
+  Admin first: User loaded: true, User hooks: 1, Admin hooks: 1
+  User first: User loaded: true, User hooks: 1, Admin hooks: 1

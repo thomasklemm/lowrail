@@ -1,0 +1,22 @@
+head e0cc2ada8fa820d1dff8bc9a6e3e37ad0c4d7d99
+#### postgresql outage.rb refused 400
+## rails-dl2
+400 models, no block {"ActiveRecord::NoDatabaseError" => 5058}
+#### postgresql outage.rb pool 250
+## rails-dl2
+250 models, no block {"ActiveRecord::ConnectionTimeoutError" => 500}
+#### postgresql failed_load.rb enum 2000
+## rails-dl2
+2000 models, no block {"RuntimeError" => 16000}
+#### postgresql failed_load.rb missing_table 1000
+## rails-dl2
+1000 models, no block {"ActiveRecord::StatementInvalid" => 8000}
+#### mysql2 failed_load.rb enum 2000
+## rails-dl2
+2000 models, no block {"RuntimeError" => 16000}
+#### postgresql, 2 threads, refused 600
+## rails-dl2
+600 models, no block {"ActiveRecord::NoDatabaseError" => 5316}
+#### sqlite3 siblings.rb
+## rails-dl2
+200 models, no block

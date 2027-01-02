@@ -1,0 +1,46 @@
+#### refused
+## r81
+150 models, no block {"ActiveRecord::NoDatabaseError" => 2143}
+## r-7c942fbab8
+150 models, no block {"ActiveRecord::NoDatabaseError" => 2304}
+## r-7a0bdf9883
+150 models, no block {"ActiveRecord::NoDatabaseError" => 2464}
+## r-b5200ac8f2
+150 models, no block {"ActiveRecord::NoDatabaseError" => 1604}
+## rails
+BLOCKED for 10 s at model 1 of 150: 8 threads {"ActiveRecord::NoDatabaseError" => 2}
+  1 at active_record/model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  2 at active_record/model_schema.rb:217:in 'Thread::Monitor#synchronize'
+  5 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  plain query: 1
+  new request: stuck
+## rails-hooks
+BLOCKED for 10 s at model 1 of 150: 8 threads {"ActiveRecord::NoDatabaseError" => 2}
+  1 at active_record/model_schema.rb:750:in 'Thread::Monitor#synchronize'
+  2 at active_record/model_schema.rb:217:in 'Thread::Monitor#synchronize'
+  5 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  plain query: 1
+  new request: stuck
+#### pool
+## r81
+150 models, no block {"ActiveRecord::ConnectionTimeoutError" => 1200}
+## r-7c942fbab8
+150 models, no block {"ActiveRecord::ConnectionTimeoutError" => 300}
+## r-7a0bdf9883
+150 models, no block {"ActiveRecord::ConnectionTimeoutError" => 300}
+## r-b5200ac8f2
+150 models, no block {"ActiveRecord::ConnectionTimeoutError" => 300}
+## rails
+BLOCKED for 10 s at model 1 of 150: 12 threads {"ActiveRecord::ConnectionTimeoutError" => 1}
+  1 at active_record/model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  3 at active_record/model_schema.rb:217:in 'Thread::Monitor#synchronize'
+  8 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  plain query: 1
+  new request: stuck
+## rails-hooks
+BLOCKED for 10 s at model 1 of 150: 12 threads {"ActiveRecord::ConnectionTimeoutError" => 1}
+  1 at active_record/model_schema.rb:750:in 'Thread::Monitor#synchronize'
+  3 at active_record/model_schema.rb:217:in 'Thread::Monitor#synchronize'
+  8 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+  plain query: 1
+  new request: stuck
