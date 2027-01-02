@@ -10,8 +10,7 @@ from 2012.
 
 ## CI
 
-* **Red on three PRs, none because of our change.** [rails/rails#61245](https://github.com/rails/rails/pull/61245) hit the
-  `ForkTrackerTest` flake that [rails/rails#61353](https://github.com/rails/rails/pull/61353) fixes.
+* **Red on two PRs, neither because of our change.**
   [rack/rack#2557](https://github.com/rack/rack/pull/2557) fails two Sinatra markdown tests in the downstream jobs.
   [trailblazer/cells-rails#75](https://github.com/trailblazer/cells-rails/pull/75) has
   [16 failures](https://github.com/trailblazer/cells-rails/actions/runs/42038773640) from outdated dependencies; its
@@ -105,7 +104,7 @@ from 2012.
 | [rails/rails#61241](https://github.com/rails/rails/pull/61241) | UFC1 | 2026-12-30 | passed | Accept unlinked files in Active Storage |
 | [rails/rails#61242](https://github.com/rails/rails/pull/61242) | SEL1 | 2026-12-30 | passed | Log errors in streamed templates again |
 | [rails/rails#61244](https://github.com/rails/rails/pull/61244) | CMN1 | 2026-12-30 | passed | Keep cache hits for objects that share a cache key |
-| [rails/rails#61245](https://github.com/rails/rails/pull/61245) | AJC1 | 2026-12-30 | running | Send `as: :json` test requests without params as JSON again |
+| [rails/rails#61245](https://github.com/rails/rails/pull/61245) | AJC1 | 2026-12-30 | passed | Send `as: :json` test requests without params as JSON again |
 | [rails/rails#61246](https://github.com/rails/rails/pull/61246) | RLL1 | 2026-12-30 | passed | Fix the locals of a renderable object rendered in a controller |
 | [rails/rails#61251](https://github.com/rails/rails/pull/61251) | TRX1 | 2026-12-30 | passed | Restore record-specific hidden input ids for Trix |
 | [rails/rails#61252](https://github.com/rails/rails/pull/61252) | RHM1 | 2026-12-30 | passed | Don't let changes to `request.host` change the request |
