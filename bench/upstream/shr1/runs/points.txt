@@ -1,0 +1,16 @@
+## 7c942fbab8 (before the merge of 59530)
+         columns_read  {"columns new, new -> Admin, attribute_names new, hook calls 3" => 10}
+         before_hooks  {"columns new, new -> Admin, attribute_names new, hook calls 3" => 10}
+         after_hooks   {"columns new, new -> Admin, attribute_names new, hook calls 3" => 10}
+## main 003a7d3349
+         columns_read  {"columns new, new -> User, attribute_names OLD, hook calls 1" => 10}
+         before_hooks  {"columns new, new -> User, attribute_names OLD, hook calls 1" => 10}
+         after_hooks   {"columns new, new -> Admin, attribute_names OLD, hook calls 2" => 10}
+## fix c91453b47f
+         columns_read  {"columns new, new -> Admin, attribute_names new, hook calls 3" => 10}
+         before_hooks  {"columns new, new -> Admin, attribute_names new, hook calls 3" => 10}
+         after_hooks   {"columns new, new -> Admin, attribute_names new, hook calls 3" => 10}
+## 8.1.4.1
+         columns_read  {"columns new, new -> Admin, attribute_names new, hook calls 3" => 10}
+         before_hooks  {"columns new, new -> Admin, attribute_names new, hook calls 2" => 10}
+         after_hooks   {"columns new, new -> Admin, attribute_names new, hook calls 3" => 10}

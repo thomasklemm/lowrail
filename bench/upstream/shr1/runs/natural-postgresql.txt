@@ -1,0 +1,20 @@
+######## 8.1.4.1
+two_changes  postgresql 200 trials: hooks skipped not countable, stale limit 0
+reset_twice  postgresql 200 trials: hooks skipped not countable, stale limit 0
+warm         postgresql 200 trials: hooks skipped not countable, stale limit 0
+######## 7c942fbab8 (before the merge of 59530)
+two_changes  postgresql 200 trials: hooks skipped 0, stale limit 0
+reset_twice  postgresql 200 trials: hooks skipped 0, stale limit 0
+warm         postgresql 200 trials: hooks skipped 0, stale limit 0
+######## 7023f49426 (the merge of 59530)
+two_changes  postgresql 200 trials: hooks skipped 193, stale limit 0
+reset_twice  postgresql 200 trials: hooks skipped 147, stale limit 1
+warm         postgresql 200 trials: hooks skipped 0, stale limit 0
+######## main 003a7d3349
+two_changes  postgresql 200 trials: hooks skipped 192, stale limit 38
+reset_twice  postgresql 200 trials: hooks skipped 146, stale limit 33
+warm         postgresql 200 trials: hooks skipped 0, stale limit 0
+######## fix c91453b47f
+two_changes  postgresql 200 trials: hooks skipped 0, stale limit 0
+reset_twice  postgresql 200 trials: hooks skipped 0, stale limit 0
+warm         postgresql 200 trials: hooks skipped 0, stale limit 0

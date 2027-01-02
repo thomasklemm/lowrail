@@ -1,0 +1,9 @@
+Base 003a7d3349 vs head c91453b47f; floors from base: sqlite 3.37.0, postgresql 10.0, mysql 5.7.9, ruby 3.3.5
+
+| Version | Build (s) | Base | Head | New failures in head |
+| --- | --- | --- | --- | --- |
+| SQLite 3.37.2 (floor, Ruby 4.1.0) | 39 | pass: 96 runs, 250 assertions, 0 failures, 0 errors, 0 skips | pass: 101 runs, 262 assertions, 0 failures, 0 errors, 0 skips |  |
+| SQLite 3.46.1 (middle, Ruby 4.1.0) | 42 | pass: 96 runs, 250 assertions, 0 failures, 0 errors, 0 skips | pass: 101 runs, 262 assertions, 0 failures, 0 errors, 0 skips |  |
+| PostgreSQL postgres:10 (floor), server 10.21 (Debian 10.21-1.pgdg90+1) | 4 | pass: 96 runs, 250 assertions, 0 failures, 0 errors, 0 skips | pass: 101 runs, 262 assertions, 0 failures, 0 errors, 0 skips |  |
+| MySQL 5.7.9 (floor), server 5.7.9 | 35 | pass: 96 runs, 250 assertions, 0 failures, 0 errors, 0 skips | pass: 101 runs, 262 assertions, 0 failures, 0 errors, 0 skips |  |
+| Ruby 3.3.5 (floor, sqlite3 gem's SQLite) | 99 | pass: 95 runs, 248 assertions, 0 failures, 0 errors, 0 skips | pass: 100 runs, 260 assertions, 0 failures, 0 errors, 0 skips |  |

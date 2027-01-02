@@ -1,0 +1,27 @@
+# run 1
+## 7c942fbab8 (before the merge of 59530)
+names 300 trials: old columns 236, stale methods 0, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+## main 003a7d3349
+names 300 trials: old columns 61, stale methods 106, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+## fix c91453b47f
+names 300 trials: old columns 73, stale methods 108, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+## 8.1.4.1
+names 300 trials: old columns 247, stale methods 0, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+# run 2
+## 7c942fbab8 (before the merge of 59530)
+names 300 trials: old columns 238, stale methods 0, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+## main 003a7d3349
+names 300 trials: old columns 73, stale methods 107, wrong values 0  in threads {ArgumentError => 17}, User.new raises 3 of 3 times {["User has no attribute `b` to define a reader for", "columns_hash has b: false", "attribute_names has b: true"] => 4}, only sometimes 
+## fix c91453b47f
+names 300 trials: old columns 67, stale methods 113, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+## 8.1.4.1
+names 300 trials: old columns 264, stale methods 0, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+# run 3
+## 7c942fbab8 (before the merge of 59530)
+names 300 trials: old columns 247, stale methods 0, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+## main 003a7d3349
+names 300 trials: old columns 79, stale methods 95, wrong values 0  in threads {ArgumentError => 13}, User.new raises 3 of 3 times {["User has no attribute `b` to define a reader for", "columns_hash has b: false", "attribute_names has b: true"] => 3}, only sometimes 
+## fix c91453b47f
+names 300 trials: old columns 77, stale methods 113, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
+## 8.1.4.1
+names 300 trials: old columns 267, stale methods 0, wrong values 0  in threads {}, User.new raises 3 of 3 times , only sometimes 
