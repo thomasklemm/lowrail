@@ -732,14 +732,16 @@ None.
   stays held: single raw reads already share strings with the local cache on 8.1.
 - **Equal records on a cold cache (2026-12-30).** [CVW1](../../bench/upstream/pr-queue/items/CVW1.md) tracks
   `fetch_multi` storing the old title under the current version. Also on 8.1.4.1. Separate write policy, no patch.
-- **AMS1 and LOO1, singleton classes made per serializer and per sanitized node (2026-12-30): built locally, not
-  pushed.** AMS1 (active_model_serializers) cuts Mastodon's public timeline by 8% to 14% under the JITs, but the scope
-  then loses to a module extended onto a built serializer, and serializers without a `scope_name` take about 10% more
-  instructions. LOO1 (Loofah) cuts Campfire's bot message list by 5% to 13%, but gives every Nokogiri node `scrub!`,
-  which the maintainer's own open PR tests against. Astra asked for changes on both first heads; the current heads need
-  a new review. The same sweep of 17 apps found no other source worth a branch.
-  [Record](runtime-classes.md), queue items [AMS1](../../bench/upstream/pr-queue/items/AMS1.md) and
-  [LOO1](../../bench/upstream/pr-queue/items/LOO1.md).
+- **AMS1, a singleton class per serializer with a `scope_name` (2026-12-30, reworked 2027-01-01): built locally, not
+  pushed.** The serializer class now gets one module that looks the name up on each instance. Mastodon's public timeline takes 12% to
+  15% less time under YJIT and 7% under ZJIT. `extend` on a serializer behaves as before; a few rarer ways to change
+  method lookup can override the scope. A class used both with and without a `scope_name`, or a subclass of one used with it, takes 9% to 13% more instructions
+  without one, which waits for a decision. [Record](runtime-classes.md#ams1-on-mastodon),
+  [queue item](../../bench/upstream/pr-queue/items/AMS1.md).
+- **LOO1, decorating each sanitized node (2026-12-30): rejected in review, built locally, not pushed.** It cuts Campfire's
+  bot message list by 5% to 13%, but gives every Nokogiri node `scrub!`, which the maintainer's own open PR tests
+  against, and a conflicting `scrub!` returns unsanitized markup. The same sweep of 17 apps found no other source worth a branch.
+  [Record](runtime-classes.md#loo1), [queue item](../../bench/upstream/pr-queue/items/LOO1.md).
 - **RHS1, sanitizing without Loofah's decorators (2026-12-30): dropped, built locally, not pushed.** It replaces LOO1, which was
   rejected, inside rails-html-sanitizer alone. A comment takes 48% to 58% fewer instructions with the same output, but among whole
   requests only Campfire's message list and message update moved, under ZJIT and in one of two rounds. One review approves its output, the other

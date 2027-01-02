@@ -6,7 +6,7 @@
 
 **Warm Rails apps don't keep invalidating compiled code. They make singleton classes, and three gems make most of
 them.** http_accept_language costs rubygems.org 23% of its time under ZJIT, as it does Mastodon and Loomio.
-active_model_serializers costs Mastodon's heavy API pages 5% to 13% under both JITs. Loofah extends every node it sanitizes.
+active_model_serializers costs Mastodon's heavy API pages 10% to 15% under YJIT and 6% to 10% under ZJIT. Loofah extends every node it sanitizes.
 Without that, Campfire's bot message list takes 5% to 13% less time and Writebook's book page 6% to 8%.
 
 Three branches are built, local and held: [AMS1](../../bench/upstream/pr-queue/items/AMS1.md),
@@ -55,7 +55,7 @@ repeated with fresh processes, and "first / second" gives both.
 | Source | Who runs it | Cost of the whole request | Fix | Taken? |
 | --- | --- | --- | --- | --- |
 | http_accept_language 2.1.1, singleton method on the Rack env | Mastodon, Loomio, rubygems.org; 29.9M downloads | rubygems.org, ZJIT: −24.2% / −23.0% without it (A/A −2.1% / −0.2%). YJIT: no change outside A/A | no exact gem fix: `env.http_accept_language` is documented. An app can delete the middleware | open gem PR 80 adds an opt-out; ZJIT side is ZSC1 |
-| active_model_serializers 0.10, singleton method per serializer | Mastodon; 145M downloads, 107M of them 0.10 | public timeline: YJIT −11.3% / −13.5%, ZJIT −8.3% / −8.7%, interpreter −6.4% | AMS1, near exact | no PR or issue found |
+| active_model_serializers 0.10, singleton method per serializer | Mastodon; 145M downloads, 107M of them 0.10 | public timeline: YJIT −15.1% / −12.5%, ZJIT −7.3% / −7.4%, interpreter −7.4% / −6.3% | AMS1, near exact | no PR or issue found |
 | Loofah, `extend` per node and node set | 8 of 17 apps; 799M downloads | Campfire mix: ZJIT −2.1% to −4.2% in four runs, YJIT −1.4% to −3.4%; its bot message list −5% to −13%. Discourse's `ProcessPost` −2.5% to −4.3%. Nothing outside the noise in Loomio, Hackatime, Fizzy and the Discourse mix | LOO1, rejected; RHS1 covers only calls through rails-html-sanitizer | no PR for the cost; #293 pulls the other way |
 | Discourse's `TopicPoster`, an OpenStruct with one member not declared | Discourse | `latest.json`, ZJIT −5.6% (A/A +0.1%), crawler page −5.0% | one word in the app | a Discourse developer's PR 41396, closed by the stale bot on 2026-09-04 |
 | kt-paperclip 8.0.1, `extend` per attachment | Mastodon; 28.5M | mix, ZJIT −1.5% (A/A −0.5%, patched pair −1.2%): not clearly outside the noise | not small: the module depends on each attachment's options | PR 90, closed unmerged in 2023 |
@@ -63,45 +63,71 @@ repeated with fresh processes, and "first / second" gives both.
 
 ### AMS1 on Mastodon
 
-| Page | Serializers with a singleton class | YJIT, first / second | ZJIT, first / second | Interpreter |
-| --- | ---: | ---: | ---: | ---: |
-| public timeline | 360 | −11.3% / −13.5% | −8.3% / −8.7% | −6.4% |
-| notifications | 270 | −11.0% / −12.7% | −7.1% / −8.8% | −6.8% |
-| account statuses | 180 | −7.0% / −11.1% | −7.1% / −5.0% | −4.9% |
-| status context | 16 | −1.3% / −4.4% | −1.1% / −1.1% | −1.7% |
-| all 14 operations | | −2.3% / −4.7% | −2.0% / −1.5% | −1.7% |
-| A/A, all operations | | −1.0% / +0.4% | −0.2% / +0.5% | +1.3% |
+**Reworked on 2027-01-01.** A serializer class gets a private module prepended the first time it is built with a
+`scope_name`. The module looks the name up on each instance, so no instance needs a singleton class. The
+[patch](../../bench/upstream/runtime_classes/ams.patch) replaces the first version, which answered the name in `method_missing` on every
+serializer, made serializers without a `scope_name` 9% to 10% dearer and let `serializer.extend` override the scope.
 
-The public timeline goes from 58.5 to 52.5 ms and from 62.3 to 53.9 ms under YJIT. The timings ran on the
-first head, `16d55bbe`. The current one, `bfe662e4`, differs in a comment, the tests and the changelog.
+Wall time per page, two cohorts of fresh processes with 60 rounds each, A/A in brackets:
 
-Callgrind on the current head, interpreter, both arms run twice:
+| Page | YJIT | ZJIT | Interpreter |
+| --- | --- | --- | --- |
+| public timeline | −15.1% (−4.3%), −12.5% (+0.5%) | −7.3% (+5.2%), −7.4% (−0.6%) | −7.4% (+0.7%), −6.3% (−1.7%) |
+| notifications | −9.8% (+2.4%), −12.8% (−0.6%) | −9.9% (+1.0%), −7.9% (−3.0%) | −6.3% (+0.3%), −5.7% (−1.9%) |
+| account statuses | −10.6% (−2.4%), −10.3% (−2.0%) | −6.0% (+0.3%), −6.7% (−2.3%) | −6.9% (+1.6%), −5.4% (−1.1%) |
+| all 14 operations | −5.9% (−1.2%), −4.5% (−0.7%) | −3.4% (+1.4%), −2.8% (−0.3%) | −3.0% (+2.2%), −1.6% (−1.7%) |
 
-| Page | Instructions | A/A | Objects |
-| --- | ---: | ---: | ---: |
-| public timeline | −3.53% | 0.36% | −8.05% |
-| notifications | −3.77% | 0.35% | −7.34% |
-| account statuses | −3.42% | 0.30% | −7.51% |
-| status context | −0.98% | 0.06% | −2.52% |
+In the interpreter the mix is not clear of the A/A; the three pages are. The JIT windows were not flat: each process
+compiled 9 to 16 more methods under YJIT and 40 to 50 under ZJIT while it was measured. `LinkCrawlWorker` looked 2% to 9% slower in all six
+cells. With the two versions swapped the second slot was still the slower one (+11%), now running the unchanged gem, so
+that is the harness. The three pages changed sign, as they should (+5.6% to +6.8%).
 
-Instructions to build and serialize one small serializer, with every JIT window flat:
+Callgrind instructions to build and serialize one small serializer, every JIT window flat:
 
-| Case | Interpreter | YJIT | ZJIT |
-| --- | ---: | ---: | ---: |
-| scope not read | −28.1% | −44.6% | −47.5% |
-| scope read once | −30.1% | −46.0% | −48.6% |
-| no `scope_name` | **+10.3%** | **+10.0%** | **+9.0%** |
+| Case | 4.1.0 interpreter | 4.1.0 YJIT | 4.1.0 ZJIT | 4.0.10 interpreter | 4.0.10 YJIT |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| scope not read | −28.0% | −46.6% | −47.6% | −24.4% | −44.9% |
+| scope read once | −29.6% | −47.8% | −48.1% | −25.2% | −45.4% |
+| no `scope_name` | +0.3% | no change, see below | within A/A | +0.3% | +0.4% |
+| no `scope_name`, class also used with one | **+10.7%** | **+12.8%** | **+8.9%** | **+11.0%** | **+12.1%** |
 
-**A serializer without a `scope_name` gets slower**, by 3,700 to 6,600 instructions for six attributes (A/A at most 4.6%).
-From the code, the cause is that `respond_to?` now has a `respond_to_missing?` to ask for each attribute the serializer
-doesn't define. Dropping its `super` call didn't fix it (+6.9%, +12.1%, +8.9%). Controllers pass a `scope_name` by
-default, so this mostly hits serializers used outside them.
+The A/A is at most 0.4%, except in the two scoped YJIT cells on 4.1.0 (2.1% and 2.4%) and one ZJIT cell (0.9%).
 
-The fix answers the scope name in `method_missing` instead of defining it on each instance. Astra's verdict on the first
-head was "changes". It ran 90 cases on both versions and found a real difference: a module extended onto a serializer
-**after** it was built now wins over the controller's scope, where today the scope wins. With an attribute guarded by
-`if: :current_user`, that can show an attribute the scope would hide. No serializer in Mastodon does this, and we
-know no app that does. No singleton-free version keeps that order. The maintainers would have to accept it.
+**The last row is a real cost, on 4.0.10 too.** Once a class has been built with a `scope_name`, `respond_to?` asks the
+module's `respond_to_missing?` for each attribute the serializer doesn't define. That hits a class used both in
+controllers and, without a `scope_name`, elsewhere, and every subclass of a class built with one: +10.9% in the interpreter, +12.6%
+under YJIT and +9.2% under ZJIT on 4.1.0, +10.8% and +11.7% on 4.0.10 (A/A at most 0.2%). Other classes don't pay it.
+
+The YJIT cell without a `scope_name` read +4.3% in the main run. That is not the change: processes land on about 41,700
+or about 43,600 instructions, with or without it. Eight repeats left it open, because 5 of 7 patched processes with the normal warm-up were on the
+higher level against 3 of 14 unpatched. So 24 more runs followed, half of them with the unchanged gem at a path of the same length as
+a control: 0 of 12 patched processes were high and 9 of 60 unpatched. In all, 5 of 19 against 12 of 74. In the one pair
+of dumps compared, `malloc` internals account for the difference.
+
+What was tried instead:
+
+* **A method per serializer class and scope name**, the direction #1661 left: instances without that name then list it in
+  `method`, `defined?` and `public_methods`, and hiding it needs a `respond_to?` override that runs for every attribute.
+* **A cached anonymous subclass per class and name**: the fastest, but `instance_of?`, `subclasses` and `inspect` change.
+* **One cached module per name, passed to `extend`**: still a singleton class per instance, and only 18% faster under YJIT.
+
+**No design without a singleton class per instance keeps the scope ahead of everything.** Ruby looks in an instance's
+singleton class before its ordinary class, and some ways of adding to it call no Ruby method that could step in. The patch covers
+`extend` before, during and after `initialize`. These can still override the scope: a module included through the
+singleton class, `Kernel#extend` called unbound or by an own `extend` without `super`, a singleton `method_missing` defined before `super`,
+and a serializer class changed while an instance is alive. With `if: :current_user` each can show an attribute the scope hides. We found no app that does
+this to a serializer: none of the serializers in the app copies here, Mastodon's 144 files included, overrides
+`respond_to?` or `method_missing` or extends an instance. The GitHub code searches were few. `Marshal.dump` of a serializer with a `scope_name`
+used to raise and now works.
+
+**Ordinary serializer code gives the same output.** 26 class features, alone and in ordered pairs, on one class and across parent and child,
+give 7,654 identical rows on Ruby 4.1.0 and 2.7 ([script](../../bench/upstream/runtime_classes/ams_fuzz.rb)); the 288-row probe matches too. The gem's 19 CI
+cells pass with and without the change on `beb8d5ee`. Counts and timings ran on `3490a3b2`, and the subclass counts on `31bfc3f0`; the library code differs by one
+comment line.
+
+Astra and Opus approve the code. Neon had asked for changes on `c2354793`, which were adopted, and gave no verdict after that: Gemini refused
+twice, so Opus took its place. Opus found that the PR text misread #1661 and left out the cost for subclasses.
+The `respond_to?` check has a test now, which fails without it on Ruby 2.4 and 2.7 only.
 
 ### LOO1
 
@@ -228,12 +254,12 @@ missing.
 * Docuseal, whose copy failed to set up, and the apps that don't install on Ruby 4.1.0, such as Chatwoot.
 * Loofah's and the serializers' cost on Ruby master, wall time on an a1.xxlarge orb, and benchmark-ips tables. All of them
   are needed before a PR body can quote a time.
-* Whole-request instructions for AMS1 under YJIT and ZJIT, and for LOO1 under ZJIT. Campfire's YJIT Callgrind windows
+* Whole-request instructions for AMS1's reworked head, and for LOO1 under ZJIT. Campfire's YJIT Callgrind windows
   were still compiling and mostly inside A/A, so they are not reported.
 * Other Ruby and Rails versions, and JRuby and TruffleRuby, which Loofah's CI covers.
 * For RHS1: the suite on Ruby 3.2 to 3.4, ruby-head, JRuby, TruffleRuby and Nokogiri 1.19.7, whole-request instructions, and any app
   whose rich text goes through the built-in scrubbers.
-* A review of AMS1's current head. Astra reviewed the first one.
+* For AMS1: ruby-head, JRuby and TruffleRuby. Neon reviewed four heads but not the last, because Gemini refused the run.
 * Writebook's first timing cell. Its four processes shared one Redis cache of rendered pages, so it is dropped; the two reported
   cells had a cache per process. Campfire keeps its fragments in the process, so its cells were never affected.
 
@@ -241,7 +267,9 @@ missing.
 
 [Scripts](../../bench/upstream/runtime_classes): `events.patch` applies to Ruby 4.1.0; `events.sh` logs, `rank_events.rb`
 ranks; `time_ab.rb` runs one timing cell; `pricing/` holds the stand-in patches for the sources without a branch;
-`ams_probe.rb`, `loofah_probe.rb` and `sanitizer_probe.rb` compare two checkouts. App copies come from `script/census setup`.
+`ams_probe.rb`, `ams_edge_probe.rb`, `ams_dispatch_probe.rb`, `ams_fuzz.rb`, `loofah_probe.rb` and `sanitizer_probe.rb` compare two checkouts.
+`ams_matrix.sh` runs the serializers' CI matrix in Docker, and `ams_body.rb` and `ams_subclass_body.rb` hold the cases for `script/upstream-bench`. App copies come from `script/census setup`.
 
 Raw runs of 2026-12-30: [events](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/events-20261230.tar.xz), [timing](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/timing-20261230.tar.xz),
 [Callgrind](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/callgrind-20261230.tar.xz) and [per call](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/percall-20261230.tar.xz), and [RHS1](https://github.com/thomasklemm/lowrail-data/blob/3aedf782b498c2befeec31e66ff303e07869b58e/bench/upstream/runtime_classes/sanitizer-20261230.tar.xz). Home paths are shortened in them.
+Raw runs of AMS1's rework: [subclass counts, final matrix and feature pairs](https://github.com/thomasklemm/lowrail-data/blob/4050c3e5880482c8021bb953282f383f0d99e275/bench/upstream/runtime_classes/ams1-final-20270102.tar.xz) and [timing, per call, matrix and probes](https://github.com/thomasklemm/lowrail-data/blob/9f46353f6bedd5cdcc7434b40f028b9126deb91e/bench/upstream/runtime_classes/ams1-rework-20270101.tar.xz).

@@ -16,3 +16,7 @@ options = { scope: 1, scope_name: :current_user }
 UpstreamBench.report("scope not read") { PostSerializer.new(post, options).serializable_hash }
 UpstreamBench.report("scope read once") { OwnPostSerializer.new(post, options).serializable_hash }
 UpstreamBench.report("no scope_name") { PostSerializer.new(post, {}).serializable_hash }
+# The same without a scope_name, for a class that is also built with one in this process.
+class MixedPostSerializer < PostSerializer; end
+MixedPostSerializer.new(post, options).serializable_hash
+UpstreamBench.report("no scope_name, class also used with one") { MixedPostSerializer.new(post, {}).serializable_hash }
