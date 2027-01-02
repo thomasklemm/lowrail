@@ -15,7 +15,7 @@ back to the start of 8.2, found eleven more and one fault in a new option. A [fo
 after that found no regression that needs a fix. A [fifth pass](#fifth-pass-the-merges-up-to-2027-01-01) over the next 40 found one in the range and three older
 ones. kamipo fixed three of the four after our report; the last is too rare for a PR. A [sixth pass](#sixth-pass-the-merges-up-to-789de24219) over the
 next 26 found two breaks in the range and three older ones. Three are reported (2027-01-01). A [seventh pass](#seventh-pass-the-merges-up-to-35ddff2427)
-over the next 28 found four in the range and two older ones, all in `through` associations. None of these six is reported.
+over the next 28 found four in the range and two older ones, all in `through` associations. The first two are reported (2027-01-02).
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
@@ -395,7 +395,7 @@ Not breaks, or not worth reporting:
 
 The coordinating thread asked for the 28 merges from `789de24219` to `35ddff2427`, and how they work together. **Two of them break something, both in
 `through` associations: 61415 three times and 61383 once. Two older breaks turned up as well, and one of those is the likeliest to hit an app.** Nothing was
-built or posted. The cases already posted on 61415 are left out.
+built. The first two were posted on 61415 on 2027-01-02 with Thomas's OK (issuecomment-8303073089). The cases posted there before are left out.
 
 [One script](../../bench/upstream/merge_hunt_2026_12_30/seventh_pass.rb) shows all six. `DB_URL` runs it on another database: PostgreSQL 17 and MySQL 8.4.6 gave
 the same, except where the table says so. The script gives the same on main `d653171433`, one merge later.
