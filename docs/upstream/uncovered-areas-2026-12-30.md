@@ -82,7 +82,19 @@ selects. That holds in the interpreter, YJIT and ZJIT. It is sensitive: 88 lines
 when the second pass is. Active Record's
 SQLite suite has 11,550 runs and no failures. Its five errors come from this machine, which lacks the `sqlite3`
 command and the pg gem. The one accepted difference is that an override of the private `should_record_timestamps?`
-is called less often. No independent review, PostgreSQL or MySQL suite has run.
+is called less often. The later independent review found the time zone counterexample above.
+
+### UT1 follow-up: comparing attributes again after callbacks (2027-01-02)
+
+**Keep both timestamp checks and leave UT1 on hold.** On Rails [main](https://github.com/rails/rails/commit/5c688a301dc374936f143d706cebf3620df30ff6),
+reusing the first comparison result lost a `before_update` edit in all six SQLite cases. `save!` returned true,
+but the stored value, timestamp and lock version stayed unchanged. Reusing decoded values changed what a nested
+`==` saw. Reusing plaintext hid a change of encryption context and skipped a key provider error.
+
+For an encrypted JSON snapshot replaced with different data, `changed_from_assignment?` decodes the original
+and returns true. A shortcut in `changed_in_place?` would miss that work entirely. The
+[traces, probes and A/A runs](https://github.com/thomasklemm/lowrail-data/blob/3238518c1627521ad208d244dfb6ed779ae016ce/bench/upstream/ut1/comparisons-20270102.tar.xz)
+measure the cost of a check on SQLite with synthetic inputs, not a saving in Sure. No new patch went to review.
 
 ## Encryption costs little where the apps use it
 

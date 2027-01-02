@@ -13,7 +13,7 @@ introduced_by: 47767
 depends_on: []
 stacked_on:
 alternative_of:
-evidence: [docs/upstream/uncovered-areas-2026-12-30.md, bench/upstream/ut1/UT1.patch, bench/upstream/ut1/diff.rb, bench/upstream/ut1/micro.rb, bench/upstream/uncovered_areas/uncovered-20261230.tar.xz]
+evidence: [docs/upstream/uncovered-areas-2026-12-30.md, bench/upstream/ut1/UT1.patch, bench/upstream/ut1/diff.rb, bench/upstream/ut1/micro.rb, bench/upstream/uncovered_areas/uncovered-20261230.tar.xz, bench/upstream/ut1/comparisons-20270102.tar.xz]
 impact: "Every Active Record update that checks for changes twice; it shows where an updated record has read JSON, serialized, encrypted or Action Text attributes. Instructions, YJIT / ZJIT: Sure bank import -3.8 to -6.0% / -3.9 to -5.8% (A/A up to 0.4%), Campfire PATCH message -1.6% / -1.9%, Fizzy PATCH comment -1.3% / -2.3% (ZJIT A/A 1.6%), Docuseal PUT template -1.4% (YJIT). CPU time: Sure import into a 180-row snapshot 3.0 and 3.8% (YJIT), 3.9 and 2.3% (ZJIT) in two runs; Campfire and Fizzy unresolved. No effect measured in Casa, Mastodon, Chatwoot, Lago, Redprints."
 rank:
 risky: false
