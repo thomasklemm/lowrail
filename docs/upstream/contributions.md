@@ -725,7 +725,8 @@ None.
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)
   found FP4 to FP10. FP5, FP4 and FP6 passed both reviews and wait for Rails slots. FP6 covers FP7.
-  FP8 to FP10 and the `head` options case found during review (FP11) are held.
+  FP8 to FP10 are held. [FP11](../../bench/upstream/pr-queue/items/FP11.md) stays held after review on January 2:
+  copying the outer options still lets the URL helper consume the nested route name.
 - **GBD1, `body:` of a GET request in integration tests (2026-12-30).** [Reviewed](../../bench/upstream/pr-queue/items/GBD1.md) and queued on
   2027-01-01: the new test option is documented to send a body. First held because the case is rare and the fix calls private rack-test methods.
 - **Rails 8.2 cache multi reads (2026-12-30).** Opened as #61244: [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits
@@ -733,7 +734,9 @@ None.
   #57004, then warm hits and `redis:` regressed in #60918. [CRM1](../../bench/upstream/pr-queue/items/CRM1.md)
   stays held: single raw reads already share strings with the local cache on 8.1.
 - **Equal records on a cold cache (2026-12-30).** [CVW1](../../bench/upstream/pr-queue/items/CVW1.md) tracks
-  `fetch_multi` storing the old title under the current version. Also on 8.1.4.1. Separate write policy, no patch.
+  `fetch_multi` storing the old title under the current version. Also on 8.1.4.1. The January 2 patch loses the
+  version on extended Strings and stays held. [AVC1](../../bench/upstream/pr-queue/items/AVC1.md) reproduces
+  stale partials independently: Action View collapses equal keys before the cache sees them.
 - **AMS1, a singleton class per serializer with a `scope_name` (2026-12-30, reworked 2027-01-01 and 2027-01-02): dropped, built
   locally, not pushed.** It took 12% to 15% off Mastodon's public timeline under YJIT, but the module it prepends to a serializer class can make a later
   `alias_method :x, :method_missing` recurse until `SystemStackError`. Including the module once avoids that and makes every serializer without a
