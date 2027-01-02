@@ -727,6 +727,9 @@ None.
   found FP4 to FP10. FP4 and FP6 wait for Rails slots. FP6 covers FP7. FP8 to FP10 are held.
   [January 2 replay](https://github.com/thomasklemm/lowrail-data/blob/7def5f2670fb5bdbda2d158cf55bfee4cfe514c5/bench/upstream/forgotten-places-1230/routing-cache-20270102.tar.xz):
   hold [FP5](../../bench/upstream/pr-queue/items/FP5.md) because `dup` drops the destination's own `to_h`, losing `.json`.
+  The [replacement](https://github.com/thomasklemm/lowrail-data/blob/462f8a8e11af2400bf9cb6e616bd62472633a1fa/bench/upstream/forgotten-places-1230/fp5-redirect-20270102.tar.xz)
+  restores the format and host checks. Keep it held: if a Proc returns the response options or `params` points to them,
+  the redirect URL now includes flash values that the parent removed.
   [URL1](../../bench/upstream/pr-queue/items/URL1.md) preserves the nested route name. With it,
   [FP11](../../bench/upstream/pr-queue/items/FP11.md) keeps Location and Content-Type across requests. Both remain local.
 - **GBD1, `body:` of a GET request in integration tests (2026-12-30).** [Reviewed](../../bench/upstream/pr-queue/items/GBD1.md) and queued on
