@@ -410,6 +410,10 @@ Checked 2026-12-25 with `setup --ruby 4.1.0 --rails 24b33779f4`, first on the ap
 | Flow | 4.0.10 | cbor 0.5.10.3 doesn't build (`Data_Get_Struct`), also with the overlay |
 | Fizzy | 4.1.0 | installs from its 4.0 lock. The census overlay follows rails/rails#59530 (`7023f49426`), after which `primary_key` reads the schema context that Fizzy's `uuid_primary_keys.rb` override of the internal `build_schema_context` is building, so it recursed; the overlay asks the schema cache instead. fizzy-mysql shares the overlay; not checked here (no MySQL) |
 
+Checked again on 2027-01-01 for the weekly boot check (Rails v8.1.4.1, and main for Flow, which needs marcel 2):
+CodeTriage (bluecloth), Chatwoot (commonmarker 0.23.12) and Flow (cbor's msgpack buffer, `Data_Get_Struct`) still
+don't install on 4.1.0, with or without the overlay, so the check keeps them on 4.0.10 (`RailsMainBoot::STAY`).
+
 **Lobsters on Rails main** (any Ruby) follows an intended Rails change that is fixed in the gem but unreleased. Since rails/rails#59141 (`1f32b09101`), defining a reader for a name that isn't an attribute raises on purpose. Its author fixed activerecord-typedstore first (byroot/activerecord-typedstore#114, `263050a196`, "Don't generate Active Record readers for store accessors"), but 1.6.0 (2024) is still the latest release, so the census overlay pins the gem to that commit. Move it back to the released gem once a release has the fix; the PR watch reports new versions.
 
 **Heap settings on 4.1.0.** Ruby 4.1.0 ignores `RUBY_GC_HEAP_n_INIT_SLOTS`, so

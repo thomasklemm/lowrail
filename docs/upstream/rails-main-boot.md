@@ -36,8 +36,8 @@ A failure records its class, message, first app frame, first Rails frame, first 
 * **8.1 passes, main fails.** For tests, each test that passes on 8.1 and fails or errors on main, grouped by failure.
 * **For apps that already target 8.2** (campfire and fizzy set `load_defaults 8.2`, so 8.1 cannot boot them), the
   previous run's main is the base: the check failed now and passed on the previous run's main.
-* **New** means the previous record (the newest `bench/upstream/rails-main-boot/*/results.json` before DATE on the
-  same Ruby version) did not have the same app and signature. A signature is the check, the error class and the first message line, with paths,
+* **New** means the app's previous record (the newest `bench/upstream/rails-main-boot/*/results.json` before DATE
+  in which the app ran on the same Ruby version) did not have the same app and signature. A signature is the check, the error class and the first message line, with paths,
   line numbers and addresses masked. Breaks that disappear are listed as fixed.
 
 ## Attribution and ownership
@@ -59,7 +59,10 @@ normal [submission queue](../DECISIONS.md#submission-queue-2026-11-03) rules.
 
 ## Setup and limits
 
-* Copies are `.corpus/boot-APP` (`--corpus`), fetched with census setup's overlays and reused across runs. The
+* Copies are `.corpus/boot-APP` (`--corpus`), fetched with census setup's overlays and reused across runs. Apps
+  that need the [frontier-master overlay](../../fixtures/corpus/frontier-master/README.md) on Ruby 4.1
+  (`NEEDS_FRONTIER`: Writebook, Thinkroom, Lago, Sure, Loomio, Discourse, Mastodon, Lobsters, Docuseal) get
+  `.corpus/boot-frontier-APP` with it applied on top, so the 4.0.10 copies stay unchanged. The
   first run creates each database on the 8.1 tree (`db:create db:schema:load`, marker `tmp/.boot-db`). No assets,
   JavaScript build or seeds: boot needs none.
 * Services as in [census.md](census.md): PostgreSQL (pgvector for Chatwoot and Discourse, pg_partman for Lago),
@@ -85,7 +88,9 @@ normal [submission queue](../DECISIONS.md#submission-queue-2026-11-03) rules.
   are compared with the previous run's main.
 * **Runtime** (2026-11-25, 2 vCPU, 3 GB): a cold orb takes about 33 minutes, almost all of it in bundling (Chatwoot's
   grpc and Lago's Rust extension are built from source). With warm copies and bundles a run takes about 3 minutes,
-  including a 13-step bisect.
+  including a 13-step bisect. On Ruby 4.1.0 (2027-01-01) the first bundle took 56 minutes, most of it grpc for
+  Loomio built from source; the script sets `GRPC_RUBY_BUILD_PROCS=1` because parallel grpc compiles exhaust the
+  orb's memory. A warm run takes about 3 minutes.
 * Production boot with census environment values (throwaway secrets, `SECRET_KEY_BASE_DUMMY`). Code that only runs
   per request, per job, or in development is not covered. That is what `--tests` and the census are for.
 
@@ -94,8 +99,15 @@ normal [submission queue](../DECISIONS.md#submission-queue-2026-11-03) rules.
 Weekly, Mondays 07:00 Tallinn time (05:00 UTC), on this thread's orb in existing mode, so runs reuse the warm
 copies and bundles (about 3 minutes; a cold 2 vCPU orb takes about 33). Set by Thomas on 2026-11-25.
 
-**Ruby:** 4.0.10, the script's own default (`RailsMainBoot::RUBY`), since 2026-12-21; 4.0.9 before. The check looks
-for Rails regressions, so it stays on 4.0.x when the census moves to 4.1 ([ruby-4.1-switch.md](ruby-4.1-switch.md)).
-A Ruby change restarts the series: `previous` only matches runs on the same Ruby version, and the first run on the new
-Ruby compares once against the last run on the old one with `--previous DATE`, on the same Rails commits. The 4.0.10
-restart is [rails-main-boot-2026-12-21-ruby-4.0.10.md](rails-main-boot-2026-12-21-ruby-4.0.10.md).
+**Ruby:** 4.1.0 per app since 2027-01-01 (Thomas): every app that installs on 4.1.0 boots there, and the apps in
+`RailsMainBoot::STAY` stay on 4.0.10, the ones that don't install on 4.1.0
+([census.md](census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)): CodeTriage (bluecloth), Chatwoot (its vendored
+commonmarker 0.23) and Flow (cbor 0.5.10.3, temporalio), checked again on 2027-01-01. The mise Ruby that runs the
+script doesn't matter; each app gets its own through `Census.ruby_bin`. `--ruby R` runs every app on R.
+
+Each app keeps its own series: `previous` matches only runs in which that app ran on the same Ruby version (the
+per-app `ruby` in `results.json`, format 2; older runs have one Ruby for all), so a Ruby change restarts that app's
+series instead of showing up as a Rails break. `--previous DATE` picks that run, under the same rule. The 4.1.0 baseline is
+[rails-main-boot-2027-01-01.md](rails-main-boot-2027-01-01.md); its comparison with the 4.0.10 run on the same
+Rails commits is at its end. Before that: 4.0.10 from 2026-12-21
+([restart](rails-main-boot-2026-12-21-ruby-4.0.10.md)), 4.0.9 before.
