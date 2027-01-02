@@ -27,8 +27,9 @@ measurements and decisions. Older Campfire work, Roundhouse and a review of anot
 
 ## Counts (2027-01-01)
 
-**326 PRs in 53 repositories: 193 merged, 65 closed unmerged, 68 open (no drafts).** rails/rails: 124 merged, 31 closed,
-15 open. **24 issues: 7 open, 17 closed.** Read from GitHub on 2027-01-01 at 14:20 UTC, plus the merge of FRJ1 and the opening of RIN1 at 18:35 UTC, with the search and exclusions of
+**327 PRs in 54 repositories: 193 merged, 65 closed unmerged, 69 open (no drafts).** rails/rails: 124 merged, 31 closed,
+15 open. **25 issues: 6 open, 19 closed.** Read from GitHub on 2027-01-01 at 14:20 UTC, plus the merge of FRJ1 and the opening of RIN1 at 18:35 UTC,
+AAA1 opened and issue rails/rails 61375 closed on 2027-01-02, with the search and exclusions of
 [Counts (2026-12-01)](contributions-archive.md#counts-2026-12-01). GitHub's own count of merged rails/rails PRs is 125, because it includes #7260
 from 2012. The [README](../../README.md#upstream-so-far) has the table per repository, the [inventory](inventory.md) every
 open PR.
@@ -624,13 +625,14 @@ Open on 2026-11-04 09:45 UTC: the seven PRs below (#59557, #59564, #59565, #5956
 - [#3768](https://github.com/karafka/karafka/pull/3768) (KFK1), accept the job in `KarafkaAdapter#stopping?`, which Rails 8.2 passes ([item](../../bench/upstream/pr-queue/items/KFK1.md)). **Ready**, opened 2026-12-30, head `6f0812ff9f`. Thomas signed the CLA on 2026-12-30; it also covers later contributions to Karafka. CI waits for a maintainer to start it.
 - [#1315](https://github.com/ruby-shoryuken/shoryuken/pull/1315) (SRY1), the same in `ShoryukenAdapter#stopping?` ([item](../../bench/upstream/pr-queue/items/SRY1.md)). **Ready**, opened 2026-12-30, head `29483b4acd`.
 
-### Gems on Rails 8.2 — byroot/activerecord-typedstore, drapergem/draper and active-hash/active_hash
+### Gems on Rails 8.2 — byroot/activerecord-typedstore, drapergem/draper, active-hash/active_hash and chaadow/active_record-acts_as
 
-Found by the [third round of gem suites](ecosystem-round-3.md). CI on all three waits for a maintainer to start it.
+Found by the [third round of gem suites](ecosystem-round-3.md). CI on the first three waits for a maintainer to start it.
 
 - [#116](https://github.com/byroot/activerecord-typedstore/pull/116) (ATS1), define the store's attribute methods again after `reset_column_information`, a side effect of our RCM1 ([item](../../bench/upstream/pr-queue/items/ATS1.md)). **Ready**, opened 2026-12-31, head `89fa7ce96f`.
 - [#969](https://github.com/drapergem/draper/pull/969) (DPR1), keep decorators decorated when a job or a `deliver_later` mail receives them ([item](../../bench/upstream/pr-queue/items/DPR1.md)). **Ready**, opened 2026-12-31, head `9f0cc3373e`.
 - [#353](https://github.com/active-hash/active_hash/pull/353) (AHH1), support polymorphic `belongs_to` and `where` with ActiveHash records ([item](../../bench/upstream/pr-queue/items/AHH1.md)). **Ready**, opened 2026-12-31, head `fc3b29609c`.
+- [#62](https://github.com/chaadow/active_record-acts_as/pull/62) (AAA1), load on Rails main again and route `where` through `_where!` ([item](../../bench/upstream/pr-queue/items/AAA1.md)). Fixes our issue #61. **Ready**, opened 2027-01-02 with Thomas's OK, head `2156a675cf`.
 
 ### Lint safety — rubocop/rubocop-performance
 

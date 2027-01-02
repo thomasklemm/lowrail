@@ -1,10 +1,10 @@
-# Upstream inventory · 2027-01-01
+# Upstream inventory · 2027-01-02
 
-**68 open PRs, no merge conflicts, no drafts. None waits for an answer from us.** State, mergeability and CI of every open
+**69 open PRs, no merge conflicts, no drafts. None waits for an answer from us.** State, mergeability and CI of every open
 PR and the state of every issue were read from GitHub on 2027-01-01 at 14:20 UTC. Comments and reviews were last read on
 every PR on 2026-12-30; the watcher has followed them since.
 
-Since October 19: **326 PRs, 193 merged, 65 closed unmerged, 68 open** ([ledger](contributions.md#counts-2027-01-01)).
+Since October 19: **327 PRs, 193 merged, 65 closed unmerged, 69 open** ([ledger](contributions.md#counts-2027-01-01)).
 rails/rails has 124 merged, 31 closed and 15 open. GitHub's own count of merged Rails PRs is 125, because it includes one
 from 2012.
 
@@ -119,6 +119,7 @@ from 2012.
 | [byroot/activerecord-typedstore#116](https://github.com/byroot/activerecord-typedstore/pull/116) | ATS1 | 2026-12-31 | awaits approval | Define the store's attribute methods again on Rails 8.2 |
 | [drapergem/draper#969](https://github.com/drapergem/draper/pull/969) | DPR1 | 2026-12-31 | awaits approval | Keep records decorated in jobs on Rails 8.2 |
 | [active-hash/active_hash#353](https://github.com/active-hash/active_hash/pull/353) | AHH1 | 2026-12-31 | awaits approval | Support assigning and querying ActiveHash records on Rails 8.2 |
+| [chaadow/active_record-acts_as#62](https://github.com/chaadow/active_record-acts_as/pull/62) | AAA1 | 2027-01-02 | not run yet | Support Rails main |
 
 ### Open issues
 
@@ -128,5 +129,5 @@ from 2012.
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | No response |
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | No response |
 | [shioyama/mobility#692](https://github.com/shioyama/mobility/issues/692) | 2026-11-05 | No response |
-| [chaadow/active_record-acts_as#61](https://github.com/chaadow/active_record-acts_as/issues/61) | 2026-11-05 | No response |
+| [chaadow/active_record-acts_as#61](https://github.com/chaadow/active_record-acts_as/issues/61) | 2026-11-05 | Our [#62](https://github.com/chaadow/active_record-acts_as/pull/62) fixes it |
 | [Shopify/ruby#1095](https://github.com/Shopify/ruby/issues/1095) | 2026-11-03 | No response |
