@@ -544,6 +544,13 @@ survives. With the trial it is already gone, as on 8.1.4.1. Assigning a valid re
 before the transaction rolls back; neither ran on main. An invalid replacement raises `RecordNotSaved` instead of `MissingAttributeError`.
 These checks in `probes/replacement.rb` rule out treating removal and replacement as interchangeable. Hold this trial before review.
 
+**Hold HMA1.** [Restricting the fallback to explicit removal](https://github.com/thomasklemm/lowrail-data/blob/c796c623af5cf96d834dddc7261c61b5a89a92f1/bench/upstream/merge_hunt_2026_12_30/hma1-explicit-nil-20270102.tar.xz)
+on owners without optimistic locking preserved replacement behavior. Only 96 of 7,200 cases changed on each database.
+But if an `all_queries` scope hides the owner after loading the profile, the counter update matches no row. On SQLite,
+PostgreSQL and MySQL the trial reported success with zero profiles and a count of one. Main raises and keeps the profile.
+Clearing the inverse first instead makes `before_destroy` write to another instance: `user.save!` loses the callback's note
+(`probes/callback.rb`). For the original case without locking, selecting `profiles_count` along with `id` avoids the error.
+
 Two more counter cases stay on hold:
 
 * Without an inverse, `a.profile.account = b; a.profile = nil` removes a row that still belongs to `a` but
