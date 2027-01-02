@@ -14,6 +14,7 @@ the coordinator's recurring jobs in [coordinator.md](coordinator.md).
 | Ruby | Evidence runs on Ruby 4.1.0. Apps that don't install on it stay on 4.0.10 ([list](upstream/census.md#ruby-pin-410-and-the-apps-that-stay-on-4010)). ZJIT is also measured on Ruby master. [Twelve large apps on 4.1.0](upstream/ruby-4.1-heavy-apps.md): all but Chatwoot run with updated or patched gems. |
 | Our Ruby PRs | Nine open. All were [checked again on master](../bench/upstream/ruby-open-prs-2027-01-01/) on 2027-01-01, and none needs a change. |
 | Gems on Rails main | [Round 3](upstream/ecosystem-round-3.md) ran the suites of 199 gem repositories. Fixes for activerecord-typedstore, draper and active_hash are open. |
+| Rubydex | Eleven PRs open, without comments; hosted CI needs a maintainer's approval. The [plan](upstream/rubydex-plan.md) says what to rebase after each merge and what comes next. The coordinator has looked after them since 2027-01-02. |
 | Flaky Rails tests | [Survey to 2027-01-01](upstream/rails-ci-flakiness.md): four of our fixes merged, one is open (FTK1). |
 | Cost of Rails 8.2 | [Main against 8.1.4.1, 2027-01-01](upstream/rails-82-vs-81-cost.md): 67 of 75 requests and jobs in eight apps take fewer instructions (interpreter). The seven that rose over 1% are all on rubygems.org; RIN1, open, fixes the cause of six. |
 | Latest census | [Census 16](upstream/rails-main-census-2026-12-29.md): over 123 operations, the median request takes 0.57% fewer instructions than on Rails main a week earlier. Four operations rose by more than 1%. |
