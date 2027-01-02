@@ -537,6 +537,13 @@ other writer's change on all three databases. Keep the trial as evidence until a
 `User.select(:id).find(1).profile = nil` raises `MissingAttributeError` for `profiles_count` during removal. The row remains.
 The full select removes the row and stores zero. On 8.1.4.1 both remove it but leave the count at one (`probes/partial.rb`).
 
+[HMA1 trials](https://github.com/thomasklemm/lowrail-data/blob/3b86d349468c819939098fab44c294ea1e01765e/bench/upstream/merge_hunt_2026_12_30/hma1-partial-owner-20270102.tar.xz):
+`partial.patch` uses the existing foreign-key update when the counter is absent. It fixes explicit removal in the SQLite reproducer.
+But `build_profile(name: "new"); user.save!` still raises `MissingAttributeError` without a locking column. On main the old profile
+survives. With the trial it is already gone, as on 8.1.4.1. Assigning a valid replacement runs `after_destroy` and `before_create`
+before the transaction rolls back; neither ran on main. An invalid replacement raises `RecordNotSaved` instead of `MissingAttributeError`.
+These checks in `probes/replacement.rb` rule out treating removal and replacement as interchangeable. Hold this trial before review.
+
 Two more counter cases stay on hold:
 
 * Without an inverse, `a.profile.account = b; a.profile = nil` removes a row that still belongs to `a` but
