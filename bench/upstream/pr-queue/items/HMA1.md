@@ -1,0 +1,19 @@
+---
+id: HMA1
+repo: rails/rails
+kind: fix
+area: Active Record partially selected has_one owners
+thread: T-01a2d64d-638c-739b-8b97-a6836092e721
+base: main
+state: held
+impact: "Removing a profile with a counter cache from a user loaded with select(:id) raises on main, even without optimistic locking. On 8.1.4.1 it removes the row but leaves the count high."
+evidence: [bench/upstream/merge_hunt_2026_12_30/lock-version-has-one-20270102.tar.xz]
+note: "2027-01-02: separate from HLO1. Reproduced without a locking column in probes/partial.rb. No patch."
+passes: []
+---
+
+# Allow removing a has_one record without selecting the counter
+
+## For Thomas
+
+With `dependent: :destroy` and an inverse, `User.select(:id).find(1).profile = nil` raises `MissingAttributeError` and leaves the row in place. Loading the whole user works.

@@ -488,7 +488,7 @@ Not breaks, or not worth reporting:
 ## Eighth pass: the merges up to `5c688a301d`
 
 **Removing a `has_one` record can make the next save of its owner fail.** The counter update now increments `lock_version`
-in the database. If Rails cannot find the inverse association, the owner in memory keeps its old version. No other writer is needed.
+in the database. The owner in memory keeps its old version if Rails cannot find the inverse association or the child forgot it on `reload`. No other writer is needed.
 The change starts at [61405](https://github.com/rails/rails/pull/61405) for `dependent: :delete` and one round earlier at
 [61400](https://github.com/rails/rails/pull/61400) for `:destroy`. The seventh pass missed the latter.
 
@@ -505,13 +505,32 @@ user.profile = nil
 user.update!(name: "New") # ActiveRecord::StaleObjectError
 ```
 
-With `lock_version` and `profiles_count` on `users` and an existing profile, 8.1.4.1 saves but leaves the count one too high.
-`build_profile` has the same problem. `create_profile!` already fails on 8.1.4.1. Setting `inverse_of: :account` on the
-`has_one` fixes the tested `:delete` case on main. A fix must still reject a genuinely stale owner.
+**[HLO1](../../bench/upstream/pr-queue/items/HLO1.md).** With `lock_version` and `profiles_count` on `users` and an existing profile,
+8.1.4.1 saves but leaves the count one too high. A scope on `has_one` can also prevent inverse detection. `preload` and `eager_load` do not help.
+Even with an automatic or explicit inverse, `user.profile.reload` before removal reproduces the error. After a reload, building,
+creating or assigning a replacement also makes the next save fail. Without an inverse, creating a replacement already fails on 8.1.4.1.
+
+The [follow-up probes and trial patches](https://github.com/thomasklemm/lowrail-data/blob/337bd80125d0cc82688bf79cbd5293bb30436322/bench/upstream/merge_hunt_2026_12_30/lock-version-has-one-20270102.tar.xz)
+cover removals, replacements, direct deletes, `has_many` and rollbacks. Each column counts cases, not requests in apps.
+
+| SQLite, Ruby 4.1.0 | Stale errors without another writer (3,150 cases) | Missed conflicts (4,410 cases) |
+| --- | ---: | ---: |
+| 8.1.4.1 | 1,454 | 524 |
+| Main | 594 | 0 |
+| Restore the inverse before removal | 514 | 0 |
+| Pass the owner to the counter update | 454 | 0 |
+
+The main and owner runs matched byte for byte across SQLite, PostgreSQL and MySQL for each version. The owner trial still
+miscounts after `becomes` in a separate probe: it saves with a count of one and no profile. Main stores zero but raises on save.
+Neither trial is ready. `has_many` with `:destroy` can already raise on 8.1 after a child reload; `:delete_all` updates through the owner.
+
+**[HMA1](../../bench/upstream/pr-queue/items/HMA1.md) needs no locking column.** With an inverse and `dependent: :destroy`,
+`User.select(:id).find(1).profile = nil` raises `MissingAttributeError` for `profiles_count` during removal. The row remains.
+The full select removes the row and stores zero. On 8.1.4.1 both remove it but leave the count at one (`probes/partial.rb`).
 
 Two more counter cases stay on hold:
 
-* With the same missing inverse, `a.profile.account = b; a.profile = nil` removes a row that still belongs to `a` but
+* Without an inverse, `a.profile.account = b; a.profile = nil` removes a row that still belongs to `a` but
   decrements `b`'s count. Neither count is right. On 8.1.4.1 only `a`'s count was wrong. This requires an unsaved reassignment.
 * [61313](https://github.com/rails/rails/pull/61313) counts join rows and deletes them in separate queries. On MySQL,
   `order(:position).limit(3)` with ties left wrong counters in 65 of 200 trials, down from 200 before the merge.
