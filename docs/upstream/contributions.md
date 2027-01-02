@@ -732,7 +732,7 @@ None.
   stays held: single raw reads already share strings with the local cache on 8.1.
 - **Equal records on a cold cache (2026-12-30).** [CVW1](../../bench/upstream/pr-queue/items/CVW1.md) tracks
   `fetch_multi` storing the old title under the current version. Also on 8.1.4.1. Separate write policy, no patch.
-- **AMS1, a singleton class per serializer with a `scope_name` (2026-12-30, reworked 2027-01-01 and 2027-01-02): recommended to drop, built
+- **AMS1, a singleton class per serializer with a `scope_name` (2026-12-30, reworked 2027-01-01 and 2027-01-02): dropped, built
   locally, not pushed.** It took 12% to 15% off Mastodon's public timeline under YJIT, but the module it prepends to a serializer class can make a later
   `alias_method :x, :method_missing` recurse until `SystemStackError`. Including the module once avoids that and makes every serializer without a
   `scope_name` 9% to 13% dearer, on Ruby 4.0.10 too. [Record](runtime-classes.md#second-rework-and-why-it-stops),

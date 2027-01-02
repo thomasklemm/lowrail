@@ -9,10 +9,10 @@ them.** http_accept_language costs rubygems.org 23% of its time under ZJIT, as i
 active_model_serializers costs Mastodon's heavy API pages 10% to 15% under YJIT and 6% to 10% under ZJIT. Loofah extends every node it sanitizes.
 Without that, Campfire's bot message list takes 5% to 13% less time and Writebook's book page 6% to 8%.
 
-**AMS1 should be dropped (2027-01-02):** the version without a cost for other serializers can recurse until `SystemStackError`, and the version without that crash makes
+**AMS1 was dropped on 2027-01-02:** the version without a cost for other serializers can recurse until `SystemStackError`, and the version without that crash makes
 every serializer without a `scope_name` 9% to 13% dearer ([details](#second-rework-and-why-it-stops)).
 
-Three branches are built, local and held: [AMS1](../../bench/upstream/pr-queue/items/AMS1.md),
+Three branches are built, local and not to be opened: [AMS1](../../bench/upstream/pr-queue/items/AMS1.md),
 [LOO1](../../bench/upstream/pr-queue/items/LOO1.md) and [RHS1](../../bench/upstream/pr-queue/items/RHS1.md). None is fully exact, and the review says so: each narrows what
 the gem allows today, so its maintainer has to want the change. Nothing was pushed or posted.
 
@@ -162,7 +162,7 @@ The extended script gives 23,236 rows, with late changes, copies, arguments and 
 Before Ruby 3.0 `64c45e71` can also ignore the `method_missing` of a module included in a class after use, as plain Ruby does with any prepended one.
 Both versions still lose the scope to `def serializer.method_missing`, and the included one also passes arguments to an overridden `scope` and rejects a name that only responds to `to_str`.
 
-**Recommendation: drop AMS1.** The prepended module can't be made safe. The included one brings back the cost that the rework was meant to remove, on 4.0.10 too. Each round of review found new differences.
+**Dropped.** The prepended module can't be made safe. The included one brings back the cost that the rework was meant to remove, on 4.0.10 too. Each round of review found new differences.
 Astra gave no verdict on `64c45e71`, because OpenAI's checks refused the run. Opus asks for changes and would open only the included version, if its cost is accepted.
 
 Every run was checked for the library it loaded. The count runs and Mastodon timings of 2027-01-01 used the right trees, and the 7,654 rows came out the same with each tree's own Gemfile. Mastodon was not timed again.
