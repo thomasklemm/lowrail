@@ -17,7 +17,7 @@ depends_on: [RDX9]
 stacked_on:
 alternative_of:
 impact: "a constant below a namespace that only compact definitions create resolves from nested modules and classes too, and is no longer listed as dead code"
-evidence: [bench/upstream/rubydex_census/rdx19]
+evidence: [bench/upstream/rubydex_census/rdx19, bench/upstream/rubydex_census/rdx19/callgrind-2027-01-01.tar.xz]
 rank: 2
 risky: true
 contributing: "CONTRIBUTING: tests, clippy, rustfmt and rubocop; no CHANGELOG or sign-off asked. No PR template, no rule about AI (AGENTS.md has instructions for agents). CLA check on the PR"

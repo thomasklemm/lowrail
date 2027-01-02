@@ -26,8 +26,9 @@ doesn't.
   retarget a reference that base resolved. Shrunk, they involve implicit namespaces and stale results after an edit,
   both of which main has too. In the three I rewrote with an explicit namespace, base and head agree.
 * [Cost](instructions.txt): 1% to 6% more instructions in resolution on four apps. Wall time was too noisy to claim.
-  Mastodon and Discourse have an A/A control, Rails and GitLab don't. The raw Callgrind files aren't in lowrail-data
-  yet: this work had no permission to push there, and they contain local paths.
+  Mastodon and Discourse have an A/A control, Rails and GitLab don't. The
+  [raw Callgrind files](https://github.com/thomasklemm/lowrail-data/blob/69cd1584844fb0218abf5b7b5bb886266d61e3ae/bench/upstream/rubydex_census/rdx19/callgrind-2027-01-01.tar.xz)
+  have `/ORB` in place of the home directory.
 
 The measurements above ran on `d609e08864`, which has the same code. The final head only rewrites a doc comment.
 
