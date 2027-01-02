@@ -1,7 +1,7 @@
 # Upstream PR watcher
 
 The watcher (GPT-6.2 Sol since 2027-01-02) follows Thomas Klemm's (`thomasklemm`) upstream PRs and issues. It reports to the coordinator thread
-T-01a19978-214a-7547-8319-0117b72a0dc7 in German. It runs twice a day, at 07:00 and 15:00 UTC, on a small orb.
+T-01a2d64d-638c-739b-8b97-a6836092e721 in German. It runs twice a day, at 07:00 and 15:00 UTC, on a small orb.
 Keep each run light (gh, git, jq, curl) and short: no builds, no test suites, no Ruby or Rails installs. Ruby is used
 only for `script/pr-queue sync`, through the preinstalled `mise exec ruby@4.0.9`.
 
