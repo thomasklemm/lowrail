@@ -73,6 +73,17 @@ Searched open issues and PRs for the helper names, `mutate`, `frozen`, duplicate
 
 ## Second-round verification
 
+**FP5 follow-up, January 2.** Keep [FP5](../../bench/upstream/pr-queue/items/FP5.md) held. The earlier 48 cases below missed
+inherited host permissions and indirect references to response options. [Five narrower experiments](https://github.com/thomasklemm/lowrail-data/blob/da25158038eeabf1ace2965747931b2e5a9e6adf/bench/upstream/forgotten-places-1230/fp5-scope-20270102.tar.xz)
+on [Rails main](https://github.com/rails/rails/commit/5c688a301dc374936f143d706cebf3620df30ff6) covered 4,240 request pairs each.
+Copying only in Flash misses API controllers. Copying in instrumentation misses controllers using Redirecting alone.
+Copying in both Flash and Redirecting for strings preserves the options in all 352 String pairs, but `redirect_to @post, options`
+still loses the second notice. Both path-only variants distinguish `/posts/1` from the same URL with a scheme and host.
+
+For a plain options hash and an independent destination, `redirect_to "/posts/1", **options` kept both notices and the
+original keys on Ruby 4.0.10 and 4.1.0, even with frozen options. Keep URL inputs separate: a Proc returning `options`
+or `params: options` can then include the notice in the query. These were isolated controller probes, not a suite run.
+
 **FP5.** The second request failed on base with `OpenRedirectError`. Resetting the session between requests matters: `flash.clear` alone left the first notice in the session. Removing notice, the flash hash, status or host permission individually now fails the test. [redirects.rb](../../bench/upstream/forgotten-places-1230/redirects.rb) compared Base and API controllers under ZJIT: all 48 fresh responses or errors matched, including explicit false and a truthy hash default. Shared and frozen inputs matched fresh on the branch. Without `key?`, both controllers accepted an external redirect with no explicit permission. Only hash destinations need copying. API bypasses Flash. Instrumentation forwards, and back redirects delegate. `9dde7d8de0` already had destructive flash handling before the variable rename. The ownership hits concern status assignment order (60749), invalid or default codes (53056, 45393), docs (59728) and multi-step redirects (44976). None preserves shared options.
 
 FP11 came from review, outside the selected fixes. In a controller, `OPTS = { location: "/posts/1", content_type: "text/plain" }` and `def index = head(:created, OPTS)` gave two 201 responses on both pins. Only the first had Location; the second was HTML. Held without a patch. An initial open search for head/location/mutate found no match.
