@@ -16,6 +16,7 @@ after that found no regression that needs a fix. A [fifth pass](#fifth-pass-the-
 ones. kamipo fixed three of the four after our report; the last is too rare for a PR. A [sixth pass](#sixth-pass-the-merges-up-to-789de24219) over the
 next 26 found two breaks in the range and three older ones. Three are reported (2027-01-01). A [seventh pass](#seventh-pass-the-merges-up-to-35ddff2427)
 over the next 28 found four in the range and two older ones, all in `through` associations. The first two are reported (2027-01-02).
+An [eighth pass](#eighth-pass-the-merges-up-to-5c688a301d) over the next three found a new failure when saving a `has_one` owner with optimistic locking.
 
 No app is confirmed to hit TSD1 or HCC1. GitLab's `User` declares associations of TSD1's shape.
 
@@ -484,6 +485,53 @@ Not breaks, or not worth reporting:
 
 [Probes and outputs](https://github.com/thomasklemm/lowrail-data/blob/cc271a21303f48bce3fc79bddc6c9c46b8314ccf/bench/upstream/merge_hunt_2026_12_30/seventh-pass.tar.xz).
 
+## Eighth pass: the merges up to `5c688a301d`
+
+**Removing a `has_one` record can make the next save of its owner fail.** The counter update now increments `lock_version`
+in the database. If Rails cannot find the inverse association, the owner in memory keeps its old version. No other writer is needed.
+The change starts at [61405](https://github.com/rails/rails/pull/61405) for `dependent: :delete` and one round earlier at
+[61400](https://github.com/rails/rails/pull/61400) for `:destroy`. The seventh pass missed the latter.
+
+```ruby
+class User < ActiveRecord::Base
+  has_one :profile, foreign_key: :user_id, dependent: :delete
+end
+class Profile < ActiveRecord::Base
+  belongs_to :account, class_name: "User", foreign_key: :user_id, counter_cache: :profiles_count
+end
+
+user = User.find(1)
+user.profile = nil
+user.update!(name: "New") # ActiveRecord::StaleObjectError
+```
+
+With `lock_version` and `profiles_count` on `users` and an existing profile, 8.1.4.1 saves but leaves the count one too high.
+`build_profile` has the same problem. `create_profile!` already fails on 8.1.4.1. Setting `inverse_of: :account` on the
+`has_one` fixes the tested `:delete` case on main. A fix must still reject a genuinely stale owner.
+
+Two more counter cases stay on hold:
+
+* With the same missing inverse, `a.profile.account = b; a.profile = nil` removes a row that still belongs to `a` but
+  decrements `b`'s count. Neither count is right. On 8.1.4.1 only `a`'s count was wrong. This requires an unsaved reassignment.
+* [61313](https://github.com/rails/rails/pull/61313) counts join rows and deletes them in separate queries. On MySQL,
+  `order(:position).limit(3)` with ties left wrong counters in 65 of 200 trials, down from 200 before the merge.
+  There were no misses with unique positions on main, or with ties on SQLite or PostgreSQL. A tied order does not determine which rows to delete.
+
+### The three merges together
+
+Ruby 4.1.0, Rails 8.1.4.1, `35ddff2427` before the range and `5c688a301d` after it. The [reproducer](../../bench/upstream/merge_hunt_2026_12_30/eighth_pass.rb)
+also ran on 8-1-stable and on each side of the relevant merges. Use a disposable database only: the script replaces tables.
+The probes read isolation levels from the database and compared counters with plain SQL counts.
+
+| Check | Result |
+| --- | --- |
+| [61402](https://github.com/rails/rails/pull/61402), nested transactions against a model of pool isolation | All 2,000 programs per adapter matched on SQLite, PostgreSQL 17.12 and MySQL 8.4.6 (trilogy and mysql2). Before the range, 632 failed on SQLite and 642 on each other adapter. |
+| 61405, `has_one` removals and replacements | 8,000 cases on SQLite and 4,000 each on PostgreSQL and MySQL. The tests distinguish the owner's counter from other counters and rows already gone. A rollback can leave a stale count in memory even when the stored count is right. |
+| 61313, `has_many :through` deletions | Of 12,000 SQLite cases, 9,969 passed on main, 6,752 before the range and 5,592 on 8.1.4.1. Many others raised on all three. Of 4,000 per server database, one previously passing MySQL case regressed with a limited scope, none on PostgreSQL. |
+| Both associations on one join table under pool isolation | 1,996 of 2,000 sequences passed per adapter. The other four used stale objects and already failed before the range. Reloading records gave 4,000 of 4,000 on SQLite. |
+
+[Probes and outputs](https://github.com/thomasklemm/lowrail-data/blob/f4264fc7c37cea347767a695fe48abbe649f6d82/bench/upstream/merge_hunt_2026_12_30/eighth-pass.tar.xz).
+
 ## Not checked
 
 * **MySQL** itself: the second to fourth pass used MariaDB, with trilogy and mysql2. The fifth used neither; the sixth ran MySQL 8.4.6. Most first-pass probes ran on SQLite only.
@@ -496,6 +544,9 @@ Not breaks, or not worth reporting:
   `touch` runs that differ from before the range, whose cause I didn't look up.
 * **Seventh pass:** real apps, the full Rails suites, ZJIT, mysql2, serialized attributes on PostgreSQL and MySQL, generated apps (61401), and merges after
   `35ddff2427`: 61402 (the isolation level of a pool) was on main when the pass ended.
+* **Eighth pass:** real apps, full Rails suites, ZJIT, isolation across databases or threads, lost connections, Ractor and merges after
+  `5c688a301d`. SQLite supports only `read_uncommitted` here. The combined mysql2 0.5.7 probe ran without prepared statements:
+  with them Ruby 4.1.0 crashed in `Mysql2::Result#fields` even before the range. Cause unknown.
 * **ZJIT** ran only on attributes, inline templates, callbacks, the query cache, TSD1's conditions and attribute methods during resets.
 * **Ractor** changes, and rails/rails 59369 (frozen `Symbol#to_s`), which needs a Ruby below 4.1.
 * `limits_per_record`, `distinct_on` and `has_json`, which are new in 8.2, except where old code reaches them.

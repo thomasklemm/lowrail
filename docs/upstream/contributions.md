@@ -717,6 +717,7 @@ None.
 
 ## Held
 
+- **Counter caches (2027-01-02, [eighth pass](rails-82-merge-hunt-2026-12-30.md#eighth-pass-the-merges-up-to-5c688a301d)).** Investigating a stale owner after `has_one` removal without an inverse. Hold two miscounts: an unsaved reassignment and a MySQL limit with tied positions. No upstream action.
 - **Two i18n ideas from slim-i18n (2027-01-01, [record](slim-i18n-ideas.md)).** P3 keeps each text split at its placeholders: 19 to 12 objects for `t` with `name:`, 28% fewer instructions under YJIT. It is Sampo Kuokkanen's idea and changes the same lines as the open i18n#772, so it waits for that PR and is his to propose. P2, an early return in `Fallbacks#resolve_entry`, saves 1% to 3% and is too small alone. No queue items.
 - **Fifteen approved Rails fixes wait for a slot (2027-01-01).** GitHub allows 15 open Rails PRs per author. Thomas
   left the order to the coordinator: SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, TEL1, FP1, SXE1,

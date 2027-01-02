@@ -38,7 +38,7 @@ Then `git add`, `script/check-secrets FILES`, `script/commit --push -F MSGFILE`.
 
 ## Check new Rails merges for regressions
 
-The [record](upstream/rails-82-merge-hunt-2026-12-30.md) holds seven passes up to `35ddff2427`. The next one starts with `d9ca39efc7` (counter cache when a `has_one` record is deleted) and 61402, in a new thread.
+The [record](upstream/rails-82-merge-hunt-2026-12-30.md) holds eight passes through `5c688a301d`. Start the next pass after that merge in a new thread.
 
 1. List the first-parent merges since the last pass that change a `lib` or `app` directory, and read their diffs. Look for a second caller of a changed helper.
 2. Probe the risky ones with [env.sh](../bench/upstream/merge_hunt_2026_12_30/env.sh): the same script on 8-1-stable, before the merge, at the merge and on main. Random cases need a reference that doesn't use the changed code, such as a walk in Ruby or the association with joins.
