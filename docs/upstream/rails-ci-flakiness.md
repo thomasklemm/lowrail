@@ -206,7 +206,7 @@ See the queue item for the passes.
 
 ## Data
 
-In Lowrail's orb backup, `flk1/`: `scrape_builds.py`, `fetch_logs.py`, `parse_logs.py`, `rank.py`, `flakes.py`,
+The first survey's `flk1/` was missing from the coordinator's backup on 2027-01-02. It held `scrape_builds.py`, `fetch_logs.py`, `parse_logs.py`, `rank.py`, `flakes.py`,
 `redcauses.py`, `jobstats.py`; outputs in `flk1/data/` (`builds.jsonl`, `failures.jsonl`, `flakes.txt`, `rank.txt`,
 `redcauses.txt`, the job logs); loops and probes in `flk1/loops/`.
 
@@ -229,8 +229,12 @@ read, not of the older ones.
 
 All 4,396 builds since the first survey (Nov 15 to Dec 30): 3,569 passed, 548 failed, 279 canceled; 437 of the failed ones
 outside the stable branches. The logs of every job that failed with exit code 1 were read, by the same rule as above:
-a failure counts as a flake when fewer than half of the sibling jobs of its build fail the same test. Scripts:
-`flk2/` in the coordinator's orb backup.
+a failure counts as a flake when fewer than half of the sibling jobs of its build fail the same test.
+
+The [survey archive](https://github.com/thomasklemm/lowrail-data/blob/db481ce1742622912e8e9c6d4d6e2347cd4c5f78/bench/upstream/rails_ci_flakiness/survey-2027-01-01.tar.xz)
+includes the January 1 update through build 141430. `flk2/` holds the scripts, probes and patch. `flk2-data/` holds
+the build list and parsed failures without titles, log excerpts or source locations. Topic branches have stable labels.
+Before rerunning `rank.py`, fetch the sibling job lists with `jobs.sh`; the archive omits them and the raw logs.
 
 ### Still open on main, by red builds
 
