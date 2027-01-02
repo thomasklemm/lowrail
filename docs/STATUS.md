@@ -22,8 +22,8 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 
 ## Running now
 
-* **Rails slots.** GitHub allows us 15 open Rails PRs, and all are taken. Eighteen reviewed fixes wait; the next one opens
-  whenever one merges. Order: SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, TEL1, FP1, SXE1,
+* **Rails slots.** GitHub allows us 15 open Rails PRs, and all are taken. Nineteen reviewed fixes wait; the next one opens
+  whenever one merges. Order: SNV1, DCA1, AJK2, IRT1, MNY1, FP3, FP5, DEM1, SHR1, TEL1, FP1, SXE1,
   DEP1, TGZ1, FP4, FP6, GBD1, ATT1, ECL1.
 * **Ruby and ZJIT work is paused** until the ZJIT team has merged our open PRs ([rule](DECISIONS.md)). That stops ZSC1, ZJIT and
   per-request singleton classes ([record](upstream/zjit-singleton-class.md)), and the weekly Ruby differential.
