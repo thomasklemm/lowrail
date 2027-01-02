@@ -219,6 +219,7 @@ the [inventory](inventory.md) is complete. Age in days on 2026-12-01. "Waits on"
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | open |
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | open |
 | [rails/rails#61155](https://github.com/rails/rails/issues/61155) | 2026-12-29 | closed by us 2027-01-01; fixed on main by 61210 (HOL2) |
+| [rails/rails#61375](https://github.com/rails/rails/issues/61375) | 2027-01-01 | fixed 2027-01-02 by 61389 (Lebyy). A scope that reads the link's columns still raises when the link is loaded first; posted there ([probe](../../bench/upstream/hol2/limited_link_probe.rb)) |
 
 ## Counts (2026-11-27)
 

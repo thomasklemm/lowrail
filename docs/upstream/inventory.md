@@ -125,7 +125,6 @@ from 2012.
 | Issue | Opened | State |
 | --- | --- | --- |
 | [rails/rails#61208](https://github.com/rails/rails/issues/61208) | 2026-12-30 | A contributor wants to take it |
-| [rails/rails#61375](https://github.com/rails/rails/issues/61375) | 2027-01-01 | Limited `:through` beside its link on SQLite and MariaDB. Lebyy opened [#61389](https://github.com/rails/rails/pull/61389) on 2027-01-02; on SQLite it fixes the reported cases and breaks none of ours. A scope that reads the link's columns still raises when the link is loaded first ([probe](../../bench/upstream/hol2/limited_link_probe.rb)) |
 | [Shopify/rubydex#1117](https://github.com/Shopify/rubydex/issues/1117) | 2026-11-30 | No response |
 | [Shopify/ruby#1133](https://github.com/Shopify/ruby/issues/1133) | 2026-11-25 | No response |
 | [shioyama/mobility#692](https://github.com/shioyama/mobility/issues/692) | 2026-11-05 | No response |

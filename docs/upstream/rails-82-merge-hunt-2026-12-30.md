@@ -290,6 +290,10 @@ The coordinating thread asked for everything after the fifth pass: 26 merges, `e
 Thomas's OK: 60755 and 61213 on rails/rails 61355 (issuecomment-8292121834), 61361 on its own PR (issuecomment-8292122186). The other two
 are only recorded: the double condition is rare, and no gem or app with such a type is known.
 
+**Update 2027-01-02:** rails/rails 61415 (merged 07:21 UTC) fixes both cases reported on 61355. Three related cases still fail on main `e19c77fb68`, and were
+posted on 61415 with Thomas's OK (issuecomment-8302335864): `preload` omits records the reader returns, `preload` raises with a raw SQL join in
+between (right in 8.1), and the reader raises with a subquery in the source's condition (right in 8.1). [Script](../../bench/upstream/merge_hunt_2026_12_30/through_gaps_61415.rb).
+
 [One script](../../bench/upstream/merge_hunt_2026_12_30/sixth_pass.rb) shows all five on SQLite. The first, third and fourth give the same on PostgreSQL 17 and
 MySQL 8.4.6; the other two don't depend on the database. The open rails/rails 61372 fixes none of them.
 
