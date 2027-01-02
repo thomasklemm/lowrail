@@ -1,0 +1,40 @@
+diff --git a/activerecord/lib/active_record/connection_adapters/abstract_adapter.rb b/activerecord/lib/active_record/connection_adapters/abstract_adapter.rb
+index e7a8a924c7..ec66c27be2 100644
+--- a/activerecord/lib/active_record/connection_adapters/abstract_adapter.rb
++++ b/activerecord/lib/active_record/connection_adapters/abstract_adapter.rb
+@@ -1229,8 +1229,8 @@ def verify
+       #
+       #: () -> void
+       def verify!
+-        if @needs_reconnect || !active?
+-          @lock.synchronize do
++        @lock.synchronize do
++          if @needs_reconnect || !active?
+             if @unconfigured_connection
+               attempt_configure_connection do
+                 @raw_connection = @unconfigured_connection
+diff --git a/activerecord/test/cases/adapter_test.rb b/activerecord/test/cases/adapter_test.rb
+index 89c685e2ed..54d7c1bb22 100644
+--- a/activerecord/test/cases/adapter_test.rb
++++ b/activerecord/test/cases/adapter_test.rb
+@@ -2018,6 +2018,20 @@ def teardown
+         connection&.disconnect!
+       end
+ 
++      test "verify! checks whether the connection is active under its lock" do
++        connection = without_ractor_proxy { ActiveRecord::Base.connection_pool }.send(:new_connection)
++        connection.lock_thread = Fiber.current
++        locked = nil
++
++        connection.stub(:active?, -> { locked = connection.lock.mon_owned?; true }) do
++          connection.verify!
++        end
++
++        assert_true locked
++      ensure
++        connection&.disconnect!
++      end
++
+       test "rollback after configure_connection lost the connection does not commit" do
+         assert_rollback_after_reconnect_does_not_commit { |connection| fail_configure_once(connection) }
+       end

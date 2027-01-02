@@ -231,8 +231,9 @@ All 4,396 builds since the first survey (Nov 15 to Dec 30): 3,569 passed, 548 fa
 outside the stable branches. The logs of every job that failed with exit code 1 were read, by the same rule as above:
 a failure counts as a flake when fewer than half of the sibling jobs of its build fail the same test.
 
-The [survey archive](https://github.com/thomasklemm/lowrail-data/blob/db481ce1742622912e8e9c6d4d6e2347cd4c5f78/bench/upstream/rails_ci_flakiness/survey-2027-01-01.tar.xz)
-includes the January 1 update through build 141430. `flk2/` holds the scripts, probes and patch. `flk2-data/` holds
+The [survey scripts and probes](../../bench/upstream/rails_ci_flakiness/flk2/) use `/tmp/bk` for Buildkite data
+and `/tmp/r410/inst/bin` for Ruby. The [survey archive](https://github.com/thomasklemm/lowrail-data/blob/db481ce1742622912e8e9c6d4d6e2347cd4c5f78/bench/upstream/rails_ci_flakiness/survey-2027-01-01.tar.xz)
+includes the January 1 update through build 141430. `flk2-data/` holds
 the build list and parsed failures without titles, log excerpts or source locations. Topic branches have stable labels.
 Before rerunning `rank.py`, fetch the sibling job lists with `jobs.sh`; the archive omits them and the raw logs.
 
@@ -253,8 +254,8 @@ Before rerunning `rank.py`, fetch the sibling job lists with `jobs.sh`; the arch
 reconnects, opens a transaction and queries in between, `verify!` raises "Cannot reconnect inside a transaction that
 already sent queries" on a healthy connection. Forcing that order reproduces the CI message, and taking the lock first
 removes it. **That does not explain the CI failure:** the test opens no transaction, and the fixtures' transaction is gone
-after the first `disconnect!`. 1,800 runs on trilogy with MariaDB and 900 on SQLite did not fail. The change is kept as a
-patch (`flk2/A-verify-under-lock.patch`), not as a queue item.
+after the first `disconnect!`. 1,800 runs on trilogy with MariaDB and 900 on SQLite did not fail. We kept the
+[patch](../../bench/upstream/rails_ci_flakiness/flk2/A-verify-under-lock.patch) out of the queue.
 
 `ForkTrackerTest`: the child runs the fork callbacks with `@callbacks.each`. `EventedFileUpdateChecker` removes its
 callback in a finalizer. If that happens after the checker's callback ran, the list moves up and the next callback, the

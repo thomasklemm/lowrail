@@ -151,7 +151,8 @@ the interpreter, 4 objects less; `has_many through ids` −2.8% to −3.3%. Acti
 ## Increases per call, and what causes them
 
 239 calls, all flat: under YJIT 36 rose by more than 1% and 193 fell, median −15.0%. In the interpreter 74 rose and 139 fell, median −4.7%. The coordinating thread measured the time on another
-machine at log level `info` ([script](../../bench/upstream/rails82_cost/time82.rb)): main `1b3b4d07d9` against 8.1.4.1, SQLite, best of 40 blocks, two interleaved runs a side.
+machine at log level `info` ([script](../../bench/upstream/rails82_cost/time82.rb), [timings](../../bench/upstream/rails82_cost/time82.tsv)):
+main `1b3b4d07d9` against 8.1.4.1, SQLite, best of 40 blocks, two interleaved runs a side.
 
 | Call | Instructions, YJIT | Time, YJIT | Cause, and its price against its parent | Verdict |
 | --- | ---: | ---: | --- | --- |
