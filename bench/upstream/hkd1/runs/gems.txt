@@ -1,0 +1,19 @@
+## 8.1.4.1
+normalizers sti on 8.1.4.1: 100 models, no block {}, name "x", table users
+normalizers single on 8.1.4.1: 100 models, no block {}, name "x", table users
+torque sti on 8.1.4.1: 100 models, no block {"ActiveRecord::StatementInvalid: PG::UndefinedTable: ERROR:  relation \"crm.crm\" does not exist" => 600}, name " x ", table crm.users
+torque single on 8.1.4.1: 100 models, no block {}, name " x ", table crm.users
+## main 93b40e3e7a
+normalizers sti on 8.2.0.alpha: BLOCKED at model 1 of 100, 9 threads {}
+  1 at active_record/model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  8 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+normalizers sti on 8.2.0.alpha: BLOCKED at model 1 of 100, 9 threads {}
+  1 at active_record/model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  8 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+normalizers sti on 8.2.0.alpha: BLOCKED at model 1 of 100, 9 threads {}
+  1 at active_record/model_schema.rb:762:in 'Thread::Monitor#synchronize'
+  8 at active_record/model_schema.rb:652:in 'Thread::Monitor#synchronize'
+normalizers single on 8.2.0.alpha: 100 models, no block {}, name "x", table users
+/home/user/src/torque-postgresql/lib/torque/postgresql/relation.rb:161:in 'Array#concat': can't modify frozen Array: [:limit, :offset, :lock, :readonly, :reordering, :strict_loading, :reverse_order, :distinct, :create_with, :skip_query_cache, :with_recursive] 
+	from /home/user/src/torque-postgresql/lib/torque/postgresql/relation.rb:161:in '<module:PostgreSQL>'
+	from /home/user/src/torque-postgresql/lib/torque/postgresql/relation.rb:9:in '<module:Torque>'
