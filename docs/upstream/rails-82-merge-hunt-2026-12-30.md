@@ -524,6 +524,15 @@ The main and owner runs matched byte for byte across SQLite, PostgreSQL and MySQ
 miscounts after `becomes` in a separate probe: it saves with a count of one and no profile. Main stores zero but raises on save.
 Neither trial is ready. `has_many` with `:destroy` can already raise on 8.1 after a child reload; `:delete_all` updates through the owner.
 
+**Hold HLO1.** [Further trials](https://github.com/thomasklemm/lowrail-data/blob/a18e834ec4697201aa86ebce851c569bcacab6fb/bench/upstream/merge_hunt_2026_12_30/hlo1-lock-version-20270102.tar.xz)
+showed that passing the owner also writes an unsaved `profiles_count += 5` to the database. Keeping main's counter update and advancing
+only the owner's in-memory version avoids both problems. It left 454 stale errors and missed none of the 4,410 conflicts on each database.
+But it changes four library files and still leaves string and composite keys and custom association primary keys unresolved.
+
+The affected row count alone is unsafe. With `primary_key: :code`, another writer can change user 1's code from `c` to `d` and
+give `c` to user 2. The counter update touches one row, user 2's. Advancing user 1's version then lets a stale save overwrite the
+other writer's change on all three databases. Keep the trial as evidence until a smaller approach can establish row identity.
+
 **[HMA1](../../bench/upstream/pr-queue/items/HMA1.md) needs no locking column.** With an inverse and `dependent: :destroy`,
 `User.select(:id).find(1).profile = nil` raises `MissingAttributeError` for `profiles_count` during removal. The row remains.
 The full select removes the row and stores zero. On 8.1.4.1 both remove it but leave the count at one (`probes/partial.rb`).
