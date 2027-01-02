@@ -1,0 +1,25 @@
+diff --git a/activerecord/test/cases/encryption/encryptable_record_test.rb b/activerecord/test/cases/encryption/encryptable_record_test.rb
+index 6d6671fc54..a73f152935 100644
+--- a/activerecord/test/cases/encryption/encryptable_record_test.rb
++++ b/activerecord/test/cases/encryption/encryptable_record_test.rb
+@@ -631,6 +631,20 @@ def name
+     assert_equal [250], title_length_errors(model)
+   end
+ 
++  test "validate column sizes while the schemas of the subclasses are still being reset" do
++    model = topic_class
++    topic = model.new(title: "a" * 250)
++    Class.new(model).define_singleton_method(:reload_schema_from_cache) do |*args|
++      topic.validate
++      super(*args)
++    end
++
++    def model.table_name = "events"
++    model.reset_column_information
++
++    assert_equal [{ error: :too_long, count: 5 }], topic.errors.details[:title]
++  end
++
+   test "validate column sizes of records built before the schema is loaded again" do
+     model = topic_class("events")
+     topic = model.new(title: "a" * 250)

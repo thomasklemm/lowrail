@@ -1,0 +1,16 @@
+== 7c942fbab8 2026-11-09 Merge pull request #59708 from yahonda/fix-flaky-console-prompt-wait
+255, then 510 while loading  (300 fits):     {column: 510, results: [[true, []], [true, []]], listed: [510]}
+510, then 255 while loading  (300 too long): {column: 255, results: [[false, [255]], [false, [255]]], listed: [255]}
+255, 510, 255 while loading  (300 too long): {column: 255, results: [[false, [255, 255]], [false, [255, 255]]], listed: [255, 255]}
+== 7023f49426 2026-11-09 Merge pull request #59530 from matthewd/schema-context-pk
+255, then 510 while loading  (300 fits):     {column: 510, results: [[false, [255]], [false, [255]]], listed: [255]}
+510, then 255 while loading  (300 too long): {column: 255, results: [[true, []], [true, []]], listed: [510]}
+255, 510, 255 while loading  (300 too long): {column: 255, results: [[false, [255]], [false, [255]]], listed: [255, 510]}
+== 7c942fbab8 2026-11-09 Merge pull request #59708 from yahonda/fix-flaky-console-prompt-wait
+255, then 510 while loading  (300 fits):     {column: 510, results: [[true, []], [true, []]], listed: [510]}
+510, then 255 while loading  (300 too long): {column: 255, results: [[false, [255]], [false, [255]]], listed: [255]}
+255, 510, 255 while loading  (300 too long): {column: 255, results: [[false, [255, 255]], [false, [255, 255]]], listed: [255, 255]}
+== 7023f49426 2026-11-09 Merge pull request #59530 from matthewd/schema-context-pk
+255, then 510 while loading  (300 fits):     {column: 510, results: [[false, [255]], [false, [255]]], listed: [255]}
+510, then 255 while loading  (300 too long): {column: 255, results: [[true, []], [true, []]], listed: [510]}
+255, 510, 255 while loading  (300 too long): {column: 255, results: [[false, [255]], [false, [255]]], listed: [255, 510]}

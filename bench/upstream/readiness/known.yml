@@ -1785,7 +1785,7 @@ findings:
     status: gem-side
     record: docs/upstream/ecosystem-round-3.md
     checked: round-ecosystem-3 903bb50d2a
-    note: '10 of them are RBK1 (prepared); the rest are private Active Record API, see the record'
+    note: '10 of them are RBK1 (fixed on main by rails/rails 61249); the rest are private Active Record API, see the record'
   - id: R3-activeadmin
     suite: 'activeadmin'
     signature: 'view_context_class|EXTENSION_LOOKUP|PolymorphicInputWithoutCollectionError|not a paginated scope'

@@ -1,0 +1,8 @@
+savepoint update: [5, "c"]
+savepoint id change: ActiveRecord::RecordNotFound: Couldn't find Tick with 'at'=2026-01-02 03:04:05 UTC
+id change, full rollback, reload: ActiveRecord::RecordNotFound: Couldn't find Tick with 'at'=2026-01-02 03:04:05 UTC
+savepoint destroy: ActiveRecord::RecordNotFound: Couldn't find Tick with 'at'=2026-01-02 03:04:05 UTC
+after_rollback writes: ActiveRecord::RecordNotFound: Couldn't find TickCb with 'at'=2026-01-02 03:04:05 UTC
+savepoint create: [5, true]
+touch/increment: ActiveRecord::RecordNotFound: Couldn't find Tick with 'at'=2026-01-02 03:04:05 UTC
+composite with time: [[1, 2026-01-02 03:04:05 UTC], "a"]

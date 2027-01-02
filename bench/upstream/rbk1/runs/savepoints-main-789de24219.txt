@@ -1,0 +1,8 @@
+savepoint update: [2026-01-02 03:04:05 UTC, "c"]
+savepoint id change: [2026-01-02 03:04:05 UTC, [], [2026-01-02 03:04:05 UTC]]
+id change, full rollback, reload: [2026-01-02 03:04:05 UTC, 2026-01-02 03:04:05 UTC]
+savepoint destroy: [2026-01-02 03:04:05 UTC, false, 2026-01-02 03:04:05 UTC]
+after_rollback writes: [2026-01-02 03:04:05 UTC, "fallback"]
+savepoint create: [2026-01-03 03:04:05 UTC, true]
+touch/increment: [2026-01-02 03:04:05 UTC, ["name"]]
+composite with time: [[1, 2026-01-02 03:04:05 UTC], "a"]

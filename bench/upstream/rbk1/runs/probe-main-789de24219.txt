@@ -1,0 +1,26 @@
+new: [true, ["id", "name", "created_at", "updated_at"], ["name", "created_at", "updated_at"], true, nil, nil, ["id", "name", "created_at", "updated_at"]]
+select no id, no-op save: [true, ["id", "name"], [], false, nil, nil, ["id", "name"]]
+select no id, save!: RuntimeError: app error
+select no id, change: [true, ["id", "name"], ["name"], false, nil, nil, ["id", "name"]]
+select no id, destroy: [true, ["id", "name"], [], false, nil, nil, ["id", "name"]]
+pk without column new: ActiveModel::MissingAttributeError: can't write unknown attribute `id`
+pk without column save: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: logs.id:
+SELECT "logs".* FROM "logs" ORDER BY "logs"."id" ASC LIMIT ?
+ 
+view with pk id save: ActiveRecord::StatementInvalid: SQLite3::SQLException: no such column: vs.id:
+SELECT "vs".* FROM "vs" ORDER BY "vs"."id" ASC LIMIT ?
+         
+no pk new: {"name" => "x"}
+explicit id: [true, ["id", "name", "created_at", "updated_at"], ["id", "name", "created_at", "updated_at"], true, 77, 77, ["id", "name", "created_at", "updated_at"]]
+cp nil: [[nil, nil], {"a" => nil, "b" => nil, "name" => "x"}]
+cp: [[1, 2], {"a" => 1, "b" => 2, "name" => "x"}, true]
+id changed in tx: [9, ["id", "updated_at"]]
+id set after: [nil, ["name", "created_at", "updated_at"]]
+time pk new: [2026-01-02 03:04:05 UTC, true, ["at", "name"]]
+time pk update: [2026-01-02 03:04:05 UTC, ["name"], "y"]
+time pk update, then save again: [[2026-01-02 03:04:05 UTC, "y"]]
+time pk destroy, reload: 2026-01-02 03:04:05 UTC
+string pk nil: ActiveRecord::NotNullViolation: SQLite3::ConstraintException: NOT NULL constraint failed: uu.id
+to_param: "5_4_3_2_1_2026_5_2_false_UTC"
+find: "y"
+destroy id: 2026-01-02 03:04:05 UTC

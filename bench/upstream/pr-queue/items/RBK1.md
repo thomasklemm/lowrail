@@ -20,9 +20,9 @@ rank:
 risky: false
 contributing: "Rails: one change per PR; a message that explains what and why; tests that fail without the change; no CHANGELOG for a minor fix of an unreleased regression"
 ci: {head: "0bf469819787ca5d1dc8e6c8fdd0f5e58348f261", ran: ["bundle exec rake test:sqlite3 in activerecord, Ruby 4.1.0: 11729 runs, no failures", "bundle exec rubocop on the changed files"], skipped: ["the mysql2, trilogy, postgresql and sqlite3_ractor suites", "the other Ruby versions of the CI matrix"]}
-state: held
+state: superseded
 pr:
-note: "2026-12-31: found by active_type 2.8.0 in the ecosystem round 3. Wait for kamipo's open 61249 before opening: it rewrites the same method and keeps Array() on the id (its head dd13567a87 still gives 5), so rebase onto it or suggest the fix there with Thomas's approval. 61249 already fixes the nil case, so drop that paragraph after rebasing. The nil case in the text has no test of its own."
+note: "2027-01-01: superseded by rails/rails 61249 (kamipo, merged 2027-01-01 as c5b8d7a773). It remembers each key column by its name instead of wrapping the id with Array(), so a time key and a missing id both survive a rollback. Our time key test fails on the parent of the merge (id 5) and passes on the merge and on main 789de24219, on SQLite and PostgreSQL. The probe on main gives the same output as our fix. Nothing to open. 2026-12-31: found by active_type 2.8.0 in the ecosystem round 3. Wait for kamipo's open 61249 before opening: it rewrites the same method and keeps Array() on the id (its head dd13567a87 still gives 5), so rebase onto it or suggest the fix there with Thomas's approval. 61249 already fixes the nil case, so drop that paragraph after rebasing. The nil case in the text has no test of its own."
 ownership: {date: 2026-12-31, checked: ["open PRs cross-referencing #57638","open PRs naming restore_transaction_record_state that change activerecord/lib/active_record/transactions.rb","rails/rails#61249 and what references it"], hits: ["names restore_transaction_record_state, changes its file (2 open PRs name it): rails/rails#60029 (PR, open, paracycle): Add `ActiveRecord::Base#transaction_changes`","tracker: rails/rails#61249 (open): Keep what callbacks did around a savepoint rollback"]}
 passes:
   - {reviewer: astra, orb: "TU-035ODxWbQAXcceTuY2zaW1", head: "bc88e41a44", date: 2026-12-31, verdict: changes, open: "a table without a primary key but with an id value raised on rollback; fixed on 0bf4698197"}
@@ -58,4 +58,4 @@ What changes: Rails compares and restores the identifier as one value again inst
 
 Why it is safe: number, text and composite identifiers are restored as before, and tables without an identifier are still left alone.
 
-The open question: kamipo is rewriting the same method in #61249. The fix should wait until that lands, then be rebased.
+Nothing left to do: kamipo rewrote the same method in #61249, merged on 2027-01-01, and that fixed it.
