@@ -724,9 +724,11 @@ None.
 - **Forgotten places (2026-12-30).** [Thirty fixes outside Active Record](forgotten-places-1230.md) led to
   [FP1](../../bench/upstream/pr-queue/items/FP1.md) and [FP3](../../bench/upstream/pr-queue/items/FP3.md), both waiting for one of the 15 Rails slots. [FP2](../../bench/upstream/pr-queue/items/FP2.md) is held: `transmit` documents a hash, and no
   ordinary channel sends a bare `false`. [Another thirty](forgotten-places-1230.md#second-30-continue-selectively)
-  found FP4 to FP10. FP5, FP4 and FP6 passed both reviews and wait for Rails slots. FP6 covers FP7.
-  FP8 to FP10 are held. [FP11](../../bench/upstream/pr-queue/items/FP11.md) stays held after review on January 2:
-  copying the outer options still lets the URL helper consume the nested route name.
+  found FP4 to FP10. FP4 and FP6 wait for Rails slots. FP6 covers FP7. FP8 to FP10 are held.
+  [January 2 replay](https://github.com/thomasklemm/lowrail-data/blob/7def5f2670fb5bdbda2d158cf55bfee4cfe514c5/bench/upstream/forgotten-places-1230/routing-cache-20270102.tar.xz):
+  hold [FP5](../../bench/upstream/pr-queue/items/FP5.md) because `dup` drops the destination's own `to_h`, losing `.json`.
+  [URL1](../../bench/upstream/pr-queue/items/URL1.md) preserves the nested route name. With it,
+  [FP11](../../bench/upstream/pr-queue/items/FP11.md) keeps Location and Content-Type across requests. Both remain local.
 - **GBD1, `body:` of a GET request in integration tests (2026-12-30).** [Reviewed](../../bench/upstream/pr-queue/items/GBD1.md) and queued on
   2027-01-01: the new test option is documented to send a body. First held because the case is rare and the fix calls private rack-test methods.
 - **Rails 8.2 cache multi reads (2026-12-30).** Opened as #61244: [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits
@@ -735,7 +737,8 @@ None.
   stays held: single raw reads already share strings with the local cache on 8.1.
 - **Equal records on a cold cache (2026-12-30).** [CVW1](../../bench/upstream/pr-queue/items/CVW1.md) tracks
   `fetch_multi` storing the old title under the current version. Also on 8.1.4.1. The January 2 patch loses the
-  version on extended Strings and stays held. [AVC1](../../bench/upstream/pr-queue/items/AVC1.md) reproduces
+  version on extended Strings. Its replacement overwrites an unrelated entry if the next block mutates the first key.
+  Hold both. [AVC1](../../bench/upstream/pr-queue/items/AVC1.md) reproduces
   stale partials independently: Action View collapses equal keys before the cache sees them.
 - **AMS1, a singleton class per serializer with a `scope_name` (2026-12-30, reworked 2027-01-01 and 2027-01-02): dropped, built
   locally, not pushed.** It took 12% to 15% off Mastodon's public timeline under YJIT, but the module it prepends to a serializer class can make a later
