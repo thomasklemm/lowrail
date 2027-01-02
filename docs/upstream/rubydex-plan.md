@@ -51,7 +51,7 @@ of both outliers are in [Performance](#performance-release-build-2026-11-30) bel
    | 2 two mixins found only through the superclass block each other | 19 | issue #1106, no PR | held (RDX10): needs a per-argument Name, wait for #1091 |
    | 3 class nested under its superclass in an implicit namespace | 1 | #1087, PR #1088 | wait |
    | 3b a conditional alias (`Minitest = MiniTest unless defined? Minitest`, aasm) sorted before the module turns it into an alias, so `include Minitest::Expectations` on `Object` never resolves (order dependence, see Performance) | 6 + 15,640 of sure's 16,804 unresolved | issue #811 (vinistock, correctness open); #1091 doesn't fix it | no small exact fix (RDX11 check, 2026-11-30); wait |
-   | 4 compact-only namespace read from two levels deep | 1 | our #1117 | wait for #1102 |
+   | 4 compact-only namespace read from two levels deep | 1 | our issue #1117, fix held as RDX19 | wait for #1119 and the direction of #1101/#1102 |
    | 5 `include A::M` then a bare `X`: rubydex takes top-level `X` before the included module's | 1 | nothing; the fix is #1101's step 3 (quiescence pass), and #1102 adds its `final_pass` | issue, no PR ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)) |
    | 6 constants in mixin call arguments | 3 | our #1118 | waiting |
    | 7 `Target.prepend(self)` in a module body | 2 | nothing | issue question or add-on |
@@ -96,6 +96,11 @@ matches, 7 wrong targets, and two unreported indexing gaps worth a small PR each
    ([reported there](https://github.com/Shopify/rubydex/pull/1088#issuecomment-8217911380) 2026-12-30, approved by Thomas; he sees any answer to a reply before it is posted)
    ([evidence](../../bench/upstream/rubydex_census/edits/README.md)).
 
+5. RBS reference offsets, found by Neon and not started: in `class C < A::B[Integer]` the RBS indexer records the
+   reference to `A` at the `::` and the one to `B` over the whole `A::B[Integer]`. A rename that uses these
+   offsets would edit the wrong text (not run). On main, outside #1116, which covers Ruby files only
+   ([probe](../../bench/upstream/rubydex_reviews/wrapup-2027-01-02/README.md)).
+
 Then: the oracle on booted census apps.
 
 ## Order
@@ -113,6 +118,9 @@ maintainer response. Next:
 4. RDX18, a class keeps its singleton when a module it extends is edited. Reviewed, held: one case in
    16 census apps.
    RDX17, singleton ancestors after reopening, is held: every version broke another edit.
+   Both commits are kept in lowrail-data ([wrap-up](../../bench/upstream/rubydex_reviews/wrapup-2027-01-02/README.md)).
+   RDX19, the fix for #1117, is held until #1119 has merged and the direction of #1101 and #1102 is clear. Then ask
+   Thomas.
 5. The included-constant issue, approved by thermos-sol and Astra. No RDX12 PR: a fix on main conflicts with
    #1101/#1102 ([feasibility](../../bench/upstream/rubydex_census/rdx12-feasibility/README.md)).
 

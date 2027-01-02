@@ -15,12 +15,12 @@ depends_on: []
 stacked_on:
 alternative_of:
 impact: "editing a module no longer removes the singleton class of the classes that extend it"
-evidence: [bench/upstream/rubydex_census/edits]
+evidence: [bench/upstream/rubydex_census/edits, bench/upstream/rubydex_reviews/wrapup-2027-01-02]
 rank: 3
 risky: false
 state: held
 pr:
-note: "HELD 2026-12-30, reviewed and working, but rare: editing each file that defines an extended module loses one singleton class in 16 census apps, an anonymous one in chatwoot (lost18.rb). Other calls usually create the singleton again. Not worth another PR while eleven are open without a response. The useful part of RDX17, found in its review 2026-12-30. Astra's code for creating the singleton again, plus entry instead of insert (Neon). No OK from Thomas to open yet. The branch is not pushed. A reopening file that adds an extend still misses it, as on main (RDX17)."
+note: "HELD 2026-12-30, reviewed and working, but rare: editing each file that defines an extended module loses one singleton class in 16 census apps, an anonymous one in chatwoot (lost18.rb). Other calls usually create the singleton again. Not worth another PR while eleven are open without a response. The useful part of RDX17, found in its review 2026-12-30. Astra's code for creating the singleton again, plus entry instead of insert (Neon). No OK from Thomas to open yet. The branch is not pushed. The commit is kept in lowrail-data: commits.bundle in bench/upstream/rubydex_reviews/wrapup-2027-01-02, branch recreate-extended-singletons. A reopening file that adds an extend still misses it, as on main (RDX17)."
 contributing: "CONTRIBUTING: tests, clippy, rustfmt and rubocop; no CHANGELOG or sign-off asked. No PR template. CLA check on the PR"
 ci: {head: "03c58cd1f1", ran: ["bundle exec rake lint", "bundle exec rake compile", "bundle exec rdx lint", "bundle exec rake cargo_test", "bundle exec rake test"], skipped: ["macOS and Windows: no such machine", "Ruby 3.3 and 3.4: ran on 4.0.9 only", "license check: not run"]}
 ownership:
