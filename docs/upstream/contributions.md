@@ -732,11 +732,10 @@ None.
   stays held: single raw reads already share strings with the local cache on 8.1.
 - **Equal records on a cold cache (2026-12-30).** [CVW1](../../bench/upstream/pr-queue/items/CVW1.md) tracks
   `fetch_multi` storing the old title under the current version. Also on 8.1.4.1. Separate write policy, no patch.
-- **AMS1, a singleton class per serializer with a `scope_name` (2026-12-30, reworked 2027-01-01): built locally, not
-  pushed.** The serializer class now gets one module that looks the name up on each instance. Mastodon's public timeline takes 12% to
-  15% less time under YJIT and 7% under ZJIT. `extend` on a serializer behaves as before; a few rarer ways to change
-  method lookup can override the scope. A class used both with and without a `scope_name`, or a subclass of one used with it, takes 9% to 13% more instructions
-  without one, which waits for a decision. [Record](runtime-classes.md#ams1-on-mastodon),
+- **AMS1, a singleton class per serializer with a `scope_name` (2026-12-30, reworked 2027-01-01 and 2027-01-02): recommended to drop, built
+  locally, not pushed.** It took 12% to 15% off Mastodon's public timeline under YJIT, but the module it prepends to a serializer class can make a later
+  `alias_method :x, :method_missing` recurse until `SystemStackError`. Including the module once avoids that and makes every serializer without a
+  `scope_name` 9% to 13% dearer, on Ruby 4.0.10 too. [Record](runtime-classes.md#second-rework-and-why-it-stops),
   [queue item](../../bench/upstream/pr-queue/items/AMS1.md).
 - **LOO1, decorating each sanitized node (2026-12-30): rejected in review, built locally, not pushed.** It cuts Campfire's
   bot message list by 5% to 13%, but gives every Nokogiri node `scrub!`, which the maintainer's own open PR tests

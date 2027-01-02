@@ -6,22 +6,22 @@ area: ActiveModel::Serializer#initialize
 reviewer:
 thread: T-01a2c68a-5ee2-7185-82f3-a9c06592128c
 branch: thomasklemm/scope-name-once-per-class
-head: "beb8d5ee5f6c90cf75b4f195be02e414bdf7d14c"
+head: "64c45e71e195755917e169832db12446a7624e30"
 base: 0-10-stable
 built_on: "6934c8bd"
 introduced_by: 1661
 depends_on: []
 stacked_on:
 alternative_of:
-ci: {head: "beb8d5ee5f6c90cf75b4f195be02e414bdf7d14c", ran: ["bundle exec rake (isolated, test, rubocop) in all 19 cells of the CI matrix, Ruby 2.4 to 3.4 and Rails 4.2 to 8.1, with and without the change: bench/upstream/runtime_classes/ams_matrix.sh"], skipped: ["ruby-head, JRuby, TruffleRuby: not in the matrix, not run"]}
+ci: {head: "64c45e71e195755917e169832db12446a7624e30", ran: ["bundle exec rake (isolated, test, rubocop) in all 19 cells of the CI matrix: tests pass, rubocop FAILS in every cell (Style/SignalException)"], skipped: ["ruby-head, JRuby, TruffleRuby: not in the matrix, not run"]}
 contributing: "CONTRIBUTING: tests, CHANGELOG entry, squashed commit, the suite on the supported Rubies, VERSION untouched. PR template with Purpose, Changes, Caveats, Related GitHub issues, Additional helpful information. No CLA. Neither mentions AI."
-impact: "145M downloads, 107M of them 0.10. Mastodon, wall, two cohorts: public timeline YJIT -15.1% / -12.5%, ZJIT -7.3% / -7.4%; notifications YJIT -9.8% / -12.8%, ZJIT -9.9% / -7.9%; account statuses YJIT -10.6% / -10.3%, ZJIT -6.0% / -6.7%; 14 operations YJIT -5.9% / -4.5%, ZJIT -3.4% / -2.8%. Per serializer with a scope_name -47% instructions under YJIT. Cost: +9% to +13% for a serializer without a scope_name whose class, or a parent of it, is also used with one, on 4.0.10 too."
-evidence: [bench/upstream/runtime_classes/ams1-rework-20270101.tar.xz, bench/upstream/runtime_classes/ams1-final-20270102.tar.xz, bench/upstream/runtime_classes/ams.patch, bench/upstream/runtime_classes/ams_body.rb, bench/upstream/runtime_classes/ams_subclass_body.rb, bench/upstream/runtime_classes/ams_probe.rb, bench/upstream/runtime_classes/ams_edge_probe.rb, bench/upstream/runtime_classes/ams_dispatch_probe.rb, bench/upstream/runtime_classes/ams_fuzz.rb, bench/upstream/runtime_classes/ams_matrix.sh]
+impact: "145M downloads, 107M of them 0.10. Mastodon, wall, measured on 3490a3b2 and not repeated: public timeline YJIT -15.1% / -12.5%, ZJIT -7.3% / -7.4%; 14 operations YJIT -5.9% / -4.5%. This head, per serializer with a scope_name: -43% instructions under YJIT on 4.1.0, -41% on 4.0.10. Cost: +9% to +12% for a serializer without one whose class, or a parent of it, is also used with one."
+evidence: [bench/upstream/runtime_classes/ams1-round2-20270102.tar.xz, bench/upstream/runtime_classes/ams_included.patch, bench/upstream/runtime_classes/ams_alias_probe.rb, bench/upstream/runtime_classes/ams1-rework-20270101.tar.xz, bench/upstream/runtime_classes/ams1-final-20270102.tar.xz, bench/upstream/runtime_classes/ams.patch, bench/upstream/runtime_classes/ams_body.rb, bench/upstream/runtime_classes/ams_subclass_body.rb, bench/upstream/runtime_classes/ams_probe.rb, bench/upstream/runtime_classes/ams_edge_probe.rb, bench/upstream/runtime_classes/ams_dispatch_probe.rb, bench/upstream/runtime_classes/ams_fuzz.rb, bench/upstream/runtime_classes/ams_matrix.sh]
 rank:
 risky: true
 state: held
 pr:
-note: "Local branch only, not pushed. The coordinating thread reports that Thomas approved the PR on 2027-01-01, before this head existed. Held for one decision: on 4.0.10 a class used with and without a scope_name, or a subclass of one used with it, takes 11% to 12% more instructions without one. The cause is known (respond_to_missing? runs for each attribute the serializer doesn't define) and the body says it. Counts and timings ran on 3490a3b2; its library code has one more comment line. Not run: wall time on a1.xxlarge, benchmark-ips, Ruby master. Mastodon takes no AI contributions; this targets the gem only. Record: docs/upstream/runtime-classes.md."
+note: "2027-01-02: recommended to drop, for Thomas and the coordinator to decide. Do not open this head: alias_method on method_missing after the class was first used recurses until SystemStackError, which a prepended module cannot avoid, and RuboCop fails. The alternative (ams_included.patch) has no crash but makes every serializer without a scope_name 9% to 13% dearer, on 4.0.10 too. The body below belongs to this head and was not approved. Local branch only, not pushed. Record: docs/upstream/runtime-classes.md."
 passes:
   - {reviewer: astra, orb: T-01a2c68a-5ee2-7185-82f3-a9c06592128c, head: "16d55bbed236ccf0cbf6238ed764b692b599167e", date: 2026-12-30, verdict: changes, open: "A module extended onto a serializer after it was built wins over the scope: with a nil scope and attribute(:secret, if: :current_user), base omits the attribute and the head shows it when the module forwards current_user to the model. No singleton-free version keeps that order. Adopted in bfe662e4: history (1661, not 1675), commit message, body and caveats. Not adopted: the reviewer would drop the change unless the maintainers accept the narrower contract. Readability L2."}
   - {reviewer: neon, orb: TU-035P20vsndk9Jck7DLUCOH, head: "86299143410bfe8b0200d2ae145a061571267f58", date: 2027-01-01, verdict: changes, open: "A test failed RuboCop on Ruby 3.0 to 3.4, uninitialized variable warnings on 2.4 to 2.7, FrozenError on frozen serializer classes, wrong figures in the body. All fixed in 1532dfa1."}
@@ -35,6 +35,8 @@ passes:
   - {reviewer: opus, orb: TU-035P5GuzeqD9XEoait14fx, head: "f43cdae3cd77f5111b374bcb5e5e1e0a2fae2186", date: 2027-01-02, verdict: changes, open: "In Neon's place, because Gemini refused. Approved the code; two sentences of the body were wrong (what #1661 fixed, and the cost for subclasses). Its texts and two tests adopted verbatim in 31bfc3f0. Declined: dropping the frozen check, which Neon asked for."}
   - {reviewer: astra, orb: TU-035P2GtcWlL8EdoBIL1oLh, head: "31bfc3f09aaefa01740127f65bcede0192927bd1", date: 2027-01-02, verdict: changes, open: "Approved the body. The new test failed RuboCop; its one-line replacement is the only change in beb8d5ee, so the approval carries over."}
   - {reviewer: astra, orb: TU-035P2GtcWlL8EdoBIL1oLh, head: "beb8d5ee5f6c90cf75b4f195be02e414bdf7d14c", date: 2027-01-02, verdict: approve, open: "Verdict on 31bfc3f0 with its replacement adopted word for word; not reviewed again."}
+  - {reviewer: thermos-astra, orb: T-01a19978-214a-7547-8319-0117b72a0dc7, head: "beb8d5ee5f6c90cf75b4f195be02e414bdf7d14c", date: 2027-01-02, verdict: changes, open: "Run by the coordinating thread. A module prepended after first use wins over the scope, dup keeps it, def s.method_missing wins, the scope method takes arguments; a to_str name raises. All reproduced; fixed in 64c45e71 except def s.method_missing, which the body names."}
+  - {reviewer: thermos-opus, orb: TU-035P6kh679Wwp3Y8ahPPtp, head: "64c45e71e195755917e169832db12446a7624e30", date: 2027-01-02, verdict: changes, open: "An alias of method_missing or respond_to_missing? made after first use recurses; RuboCop fails; the body leaves the crash out. Both reproduced. Would include the module once instead, or drop the PR if its cost is not acceptable. Astra's thermos review (TU-035P6kej74yYlOjYIXU89P) gave no verdict: OpenAI's checks refused it."}
 ---
 
 # Avoid a singleton class for each serializer with a scope_name
@@ -45,18 +47,19 @@ Controllers set `scope_name` to `:current_user` by default. A serializer that do
 
 | Instructions to build and serialize a small post, Ruby 4.1 with YJIT | Before | After |
 | --- | ---: | ---: |
-| `scope_name` set, not read | 92,456 | 49,373 |
-| `scope_name` set, read once | 102,941 | 53,760 |
-| No `scope_name`, class also used with one | 41,769 | 47,118 |
+| `scope_name` set, not read | 91,507 | 52,474 |
+| `scope_name` set, read once | 101,377 | 56,913 |
+| No `scope_name`, class also used with one | 42,702 | 47,023 |
 
 #### Changes
 
-The serializer class now gets a module prepended that looks the name up on each instance. An instance still answers only its own `scope_name`. The singleton method stays for extended instances, frozen classes, private or protected methods of that name, and classes that already override `respond_to?` when the module would first be prepended.
+The serializer class now gets a module prepended that looks the name up on each instance. An instance still answers only its own `scope_name`. The singleton method stays for extended instances, frozen classes, private or protected methods of that name, and classes that override `respond_to?` or got another module prepended later.
 
 #### Caveats
 
-- Code that changes method lookup in other ways, such as including a module in an instance's singleton class or changing a serializer class after it was used, can now override the scope, so an attribute with `if: :current_user` can appear where it was left out before.
-- `dup` now keeps the scope method, `Marshal.dump` no longer raises because of it, and `methods` no longer lists it.
+- Code that changes one instance can now override the scope: a `method_missing` defined on it (`def serializer.method_missing`), a module included in its singleton class, or extending it without `Serializer#extend`, such as through `Kernel.instance_method(:extend)`. So can changing a serializer class while one of its instances is in use. An attribute with `if: :current_user` can then appear where it was left out before.
+- On Ruby before 3.0, a module included in a serializer class after the class was used can have its `method_missing` ignored, because Ruby keeps the old `super` target.
+- `Marshal.dump` no longer raises because of the scope method, and `methods` no longer lists it.
 - A class used both with and without a `scope_name` takes more instructions without one, as the last row shows. So does a subclass of a class used with one. Other classes take about as many as before.
 
 #### Related GitHub issues

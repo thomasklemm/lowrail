@@ -7,6 +7,7 @@ require "active_support/all"
 require "rails"
 require "action_controller"
 require "active_model_serializers"
+at_exit { warn "lib: #{$LOADED_FEATURES.grep(%r{active_model/serializer\.rb}).join(" ")}  BUNDLE_GEMFILE=#{ENV["BUNDLE_GEMFILE"]}" }
 
 class Model < ActiveModelSerializers::Model
   attributes :id, :title, :current_user, :method

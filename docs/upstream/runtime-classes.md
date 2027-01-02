@@ -9,6 +9,9 @@ them.** http_accept_language costs rubygems.org 23% of its time under ZJIT, as i
 active_model_serializers costs Mastodon's heavy API pages 10% to 15% under YJIT and 6% to 10% under ZJIT. Loofah extends every node it sanitizes.
 Without that, Campfire's bot message list takes 5% to 13% less time and Writebook's book page 6% to 8%.
 
+**AMS1 should be dropped (2027-01-02):** the version without a cost for other serializers can recurse until `SystemStackError`, and the version without that crash makes
+every serializer without a `scope_name` 9% to 13% dearer ([details](#second-rework-and-why-it-stops)).
+
 Three branches are built, local and held: [AMS1](../../bench/upstream/pr-queue/items/AMS1.md),
 [LOO1](../../bench/upstream/pr-queue/items/LOO1.md) and [RHS1](../../bench/upstream/pr-queue/items/RHS1.md). None is fully exact, and the review says so: each narrows what
 the gem allows today, so its maintainer has to want the change. Nothing was pushed or posted.
@@ -63,7 +66,7 @@ repeated with fresh processes, and "first / second" gives both.
 
 ### AMS1 on Mastodon
 
-**Reworked on 2027-01-01.** A serializer class gets a private module prepended the first time it is built with a
+**Reworked on 2027-01-01, and not to be opened: see [below](#second-rework-and-why-it-stops).** This section describes `beb8d5ee`; the patch file now holds `64c45e71`. A serializer class gets a private module prepended the first time it is built with a
 `scope_name`. The module looks the name up on each instance, so no instance needs a singleton class. The
 [patch](../../bench/upstream/runtime_classes/ams.patch) replaces the first version, which answered the name in `method_missing` on every
 serializer, made serializers without a `scope_name` 9% to 10% dearer and let `serializer.extend` override the scope.
@@ -120,14 +123,49 @@ this to a serializer: none of the serializers in the app copies here, Mastodon's
 `respond_to?` or `method_missing` or extends an instance. The GitHub code searches were few. `Marshal.dump` of a serializer with a `scope_name`
 used to raise and now works.
 
-**Ordinary serializer code gives the same output.** 26 class features, alone and in ordered pairs, on one class and across parent and child,
-give 7,654 identical rows on Ruby 4.1.0 and 2.7 ([script](../../bench/upstream/runtime_classes/ams_fuzz.rb)); the 288-row probe matches too. The gem's 19 CI
+**The probes of that day found no difference in ordinary code, and missed five.** 26 class features, alone and in ordered pairs, on one class and across parent and child,
+give 7,654 identical rows on Ruby 4.1.0 and 2.7 (the script had no late changes, copies, arguments or aliases then); the 288-row probe matches too. The gem's 19 CI
 cells pass with and without the change on `beb8d5ee`. Counts and timings ran on `3490a3b2`, and the subclass counts on `31bfc3f0`; the library code differs by one
 comment line.
 
 Astra and Opus approve the code. Neon had asked for changes on `c2354793`, which were adopted, and gave no verdict after that: Gemini refused
 twice, so Opus took its place. Opus found that the PR text misread #1661 and left out the cost for subclasses.
 The `respond_to?` check has a test now, which fails without it on Ruby 2.4 and 2.7 only.
+
+### Second rework, and why it stops
+
+On 2027-01-02 a review of `beb8d5ee` found four differences, all reproduced: a module with `method_missing` prepended to the class after first use wins over the
+scope for new instances, `dup` keeps the scope, the scope method takes arguments, and a name that only responds to `to_str` raises. Head `64c45e71` fixes them. Each
+build checks that the module is still first in the class's ancestors and that `respond_to?` is Kernel's, and `initialize_dup` clears the name.
+
+**Opus then found a crash that `beb8d5ee` has too.** `alias_method` on `method_missing` or `respond_to_missing?`, in a class already built with a `scope_name` or in a
+subclass loaded later, captures the prepended method. Its `super` leads back to the override, so the next unknown name ends in `SystemStackError`; the unchanged gem answers
+correctly ([script](../../bench/upstream/runtime_classes/ams_alias_probe.rb)). A prepended module can't avoid that. The head also fails the gem's RuboCop in all 19 CI cells.
+
+Opus's alternative includes the module in `ActiveModel::Serializer` once ([patch](../../bench/upstream/runtime_classes/ams_included.patch)). Classes stay unchanged at run time, and the
+crash is gone. But every serializer without a `scope_name` then pays. Callgrind instructions, one serializer:
+
+| Case | 4.1.0 interpreter | 4.1.0 YJIT | 4.1.0 ZJIT | 4.0.10 interpreter | 4.0.10 YJIT |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `64c45e71`, scope not read | −24.4% | −42.7% | −44.9% | −20.1% | −41.1% |
+| `64c45e71`, scope read once | −26.4% | −43.9% | −45.8% | −21.4% | −41.8% |
+| `64c45e71`, no `scope_name` | +0.1% | within A/A | −0.1% | +0.4% | within A/A |
+| `64c45e71`, none, class also used with one | +10.8% | +10.1% (A/A 4.3%) | +9.3% | +11.2% | +9.7% |
+| `64c45e71`, none, parent class used with one | +11.0% | +12.0% | +9.1% | +11.0% | +11.9% |
+| included module, scope not read | −25.2% | −43.9% | −43.8% | −21.2% | −43.0% |
+| included module, scope read once | −26.9% | −44.3% | −46.4% | −22.2% | −43.3% |
+| included module, no `scope_name` | **+11.8%** | **+8.6%** (Opus: +12.6%) | **+6.8%** (A/A 4.3%) | **+11.7%** | **+8.9%** |
+
+The A/A is at most 0.9%, except in four 4.1.0 cells without a `scope_name`: 4.6%, 4.3% and 2.3% for `64c45e71` under YJIT, and 4.3% for the included module under ZJIT. Processes land on two levels there, as described above.
+
+The extended script gives 23,236 rows, with late changes, copies, arguments and aliases. The included module matches the unchanged gem on all of them on Ruby 2.4, 2.7 and 4.1; `64c45e71` differs in 248 on 4.1, all with an alias.
+Before Ruby 3.0 `64c45e71` can also ignore the `method_missing` of a module included in a class after use, as plain Ruby does with any prepended one.
+Both versions still lose the scope to `def serializer.method_missing`, and the included one also passes arguments to an overridden `scope` and rejects a name that only responds to `to_str`.
+
+**Recommendation: drop AMS1.** The prepended module can't be made safe. The included one brings back the cost that the rework was meant to remove, on 4.0.10 too. Each round of review found new differences.
+Astra gave no verdict on `64c45e71`, because OpenAI's checks refused the run. Opus asks for changes and would open only the included version, if its cost is accepted.
+
+Every run was checked for the library it loaded. The count runs and Mastodon timings of 2027-01-01 used the right trees, and the 7,654 rows came out the same with each tree's own Gemfile. Mastodon was not timed again.
 
 ### LOO1
 
@@ -259,7 +297,7 @@ missing.
 * Other Ruby and Rails versions, and JRuby and TruffleRuby, which Loofah's CI covers.
 * For RHS1: the suite on Ruby 3.2 to 3.4, ruby-head, JRuby, TruffleRuby and Nokogiri 1.19.7, whole-request instructions, and any app
   whose rich text goes through the built-in scrubbers.
-* For AMS1: ruby-head, JRuby and TruffleRuby. Neon reviewed four heads but not the last, because Gemini refused the run.
+* For AMS1: ruby-head, JRuby and TruffleRuby, and Mastodon's pages on `64c45e71` and the included version.
 * Writebook's first timing cell. Its four processes shared one Redis cache of rendered pages, so it is dropped; the two reported
   cells had a cache per process. Campfire keeps its fragments in the process, so its cells were never affected.
 
@@ -267,9 +305,9 @@ missing.
 
 [Scripts](../../bench/upstream/runtime_classes): `events.patch` applies to Ruby 4.1.0; `events.sh` logs, `rank_events.rb`
 ranks; `time_ab.rb` runs one timing cell; `pricing/` holds the stand-in patches for the sources without a branch;
-`ams_probe.rb`, `ams_edge_probe.rb`, `ams_dispatch_probe.rb`, `ams_fuzz.rb`, `loofah_probe.rb` and `sanitizer_probe.rb` compare two checkouts.
+`ams_probe.rb`, `ams_edge_probe.rb`, `ams_dispatch_probe.rb`, `ams_alias_probe.rb`, `ams_fuzz.rb`, `loofah_probe.rb` and `sanitizer_probe.rb` compare two checkouts.
 `ams_matrix.sh` runs the serializers' CI matrix in Docker, and `ams_body.rb` and `ams_subclass_body.rb` hold the cases for `script/upstream-bench`. App copies come from `script/census setup`.
 
 Raw runs of 2026-12-30: [events](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/events-20261230.tar.xz), [timing](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/timing-20261230.tar.xz),
 [Callgrind](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/callgrind-20261230.tar.xz) and [per call](https://github.com/thomasklemm/lowrail-data/blob/6ec3bfcc1508f07962abdbff7b075d0082f00efb/bench/upstream/runtime_classes/percall-20261230.tar.xz), and [RHS1](https://github.com/thomasklemm/lowrail-data/blob/3aedf782b498c2befeec31e66ff303e07869b58e/bench/upstream/runtime_classes/sanitizer-20261230.tar.xz). Home paths are shortened in them.
-Raw runs of AMS1's rework: [subclass counts, final matrix and feature pairs](https://github.com/thomasklemm/lowrail-data/blob/4050c3e5880482c8021bb953282f383f0d99e275/bench/upstream/runtime_classes/ams1-final-20270102.tar.xz) and [timing, per call, matrix and probes](https://github.com/thomasklemm/lowrail-data/blob/9f46353f6bedd5cdcc7434b40f028b9126deb91e/bench/upstream/runtime_classes/ams1-rework-20270101.tar.xz).
+Raw runs of AMS1's second rework: [counts, matrix and rows](https://github.com/thomasklemm/lowrail-data/blob/dba229ab9d9a243e4fd591294b70c6f9cc85cf7c/bench/upstream/runtime_classes/ams1-round2-20270102.tar.xz). Of the first: [subclass counts, final matrix and feature pairs](https://github.com/thomasklemm/lowrail-data/blob/4050c3e5880482c8021bb953282f383f0d99e275/bench/upstream/runtime_classes/ams1-final-20270102.tar.xz) and [timing, per call, matrix and probes](https://github.com/thomasklemm/lowrail-data/blob/9f46353f6bedd5cdcc7434b40f028b9126deb91e/bench/upstream/runtime_classes/ams1-rework-20270101.tar.xz).
