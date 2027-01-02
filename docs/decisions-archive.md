@@ -1311,3 +1311,7 @@ The section as it stood; each linked doc holds its current state.
 Thomas, 2027-01-01, after the rework of DJO2: the coordinator pushes reworks a maintainer asked for and posts the replies itself once they are reviewed. Until then three standing approvals applied, such a push and its reply needed his OK each time, and the rule read:
 
 * **He sees the text first** when a reply pushes back on a maintainer, answers "is this worth it", or responds to a maintainer's review comments, even if someone asked for it. Check its facts and tone first.
+
+**2027-01-02, Review gates, Effort.** Thomas moved the coordinator to Astra and the watcher from Sonnet to Sol. Replaced wording:
+
+> Sonnet (`anthropic/claude-sonnet-5-5`) runs only mechanical threads, such as watching, scripted reruns and rebases without logic conflicts. A task that stops being mechanical goes to Opus, which also reviews what Sonnet produces for upstream or a decision.

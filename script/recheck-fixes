@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Runs the tests of queued rails/rails fixes on current Rails main, merged in, with and without the change to lib.
+# Run it before `script/pr-queue open`, whose `ci: base` must be the main SHA printed here.
+#
+#   script/recheck-fixes ID...     a test file must pass "with" and fail "without"
+#
+# SQLite in memory and Ruby 4.1.0 (script/install-ruby 4.1.0; RUBY_PREFIX picks another). The Rails clone stays in
+# .lowrail/recheck. Library changes are the files under */lib/ and */app/.
+set -euo pipefail
+[ $# -ge 1 ] || { sed -n '5s/^# *//p' "$0" >&2; exit 2; }
+root=$(cd "$(dirname "$0")/.." && pwd)
+prefix=${RUBY_PREFIX:-$("$HOME/.local/bin/mise" where ruby@4.1.0)}
+[ -x "$prefix/bin/ruby" ] || { echo "recheck-fixes: no Ruby in $prefix" >&2; exit 1; }
+export PATH="$prefix/bin:/usr/local/bin:/usr/bin:/bin" BUNDLE_WITHOUT=job:cable:storage:lint:mdl:view:doc:rubocop
+unset BUNDLE_GEMFILE RUBYOPT
+git() { /usr/bin/git -c gc.auto=0 "$@"; }
+rails=$root/.lowrail/recheck/rails
+[ -d "$rails" ] || git clone -q --filter=blob:none https://github.com/rails/rails "$rails"
+cd "$rails"
+git remote get-url fork >/dev/null 2>&1 || git remote add fork https://github.com/thomasklemm/rails
+git fetch -q origin main
+git checkout -q -f --detach origin/main
+bundle check >/dev/null 2>&1 || bundle install --quiet
+echo "main $(git rev-parse origin/main)"
+status=0
+for id in "$@"; do
+  item=$root/bench/upstream/pr-queue/items/$id.md
+  head=$(sed -n 's/^head: "\(.*\)"/\1/p' "$item")
+  branch=$(sed -n 's/^branch: //p' "$item")
+  tree=$root/.lowrail/recheck/$id
+  git fetch -q fork "$branch"
+  [[ $(git rev-parse FETCH_HEAD) == "$head"* ]] || { echo "$id: fork branch isn't at $head"; status=1; continue; }
+  tip=$(git rev-parse FETCH_HEAD)
+  git worktree remove --force "$tree" 2>/dev/null || true
+  git worktree add -q --detach "$tree" origin/main
+  cp Gemfile.lock "$tree/"
+  if ! git -C "$tree" -c user.name=x -c user.email=x@x merge -q --no-commit --no-ff "$tip" >/dev/null 2>&1; then
+    echo "$id: conflicts in $(git -C "$tree" diff --name-only --diff-filter=U | tr '\n' ' ')"; status=1
+    git worktree remove --force "$tree"; continue
+  fi
+  changed=$(git -C "$tree" diff --cached --name-only origin/main)
+  for pass in with without; do
+    if [ $pass = without ]; then
+      for file in $(grep -E '/(lib|app)/' <<<"$changed" | grep -v '/test/' || true); do
+        if git cat-file -e "origin/main:$file" 2>/dev/null; then git -C "$tree" checkout -q origin/main -- "$file"; else rm -f "$tree/$file"; fi
+      done
+    fi
+    for test in $(grep '_test\.rb$' <<<"$changed" || true); do
+      result=$(cd "$tree/${test%%/*}" && ARCONN=sqlite3_mem AJ_ADAPTER=test timeout 600 bundle exec ruby -W0 -Ilib:test "${test#*/}" 2>&1 |
+        grep -E '^[0-9]+ runs|LoadError|cannot load' | head -1) || true
+      echo "$id $pass $(basename "$test"): ${result:-no result}"
+    done
+  done
+  git worktree remove --force "$tree"
+done
+exit $status

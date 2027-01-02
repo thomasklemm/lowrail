@@ -48,7 +48,7 @@ to read first ([DECISIONS](../../../docs/DECISIONS.md#upstream-etiquette)).
   jobs we couldn't run in `skipped` with the reason, for example `["Windows: no Windows machine"]`. A new head needs a
   new run. When the repository has no CI, run and list its own test command.
 * `ci: base` is the Rails main SHA that the branch was merged into for the last run of its tests, with and without the change.
-  `open` refuses a rails/rails item when main has moved since.
+  `open` refuses a rails/rails item when main has moved since. `script/recheck-fixes ID` does that run and prints the SHA.
 
 ## Rebasing a CHANGELOG-only conflict
 

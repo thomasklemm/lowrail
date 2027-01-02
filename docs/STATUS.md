@@ -1,7 +1,8 @@
-# Status · 2027-01-01
+# Status · 2027-01-02
 
 Lowrail runs real open-source Rails apps on Rails main, finds avoidable work and wrong results, and sends small, exact
-fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIONS.md).
+fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIONS.md),
+the coordinator's recurring jobs in [coordinator.md](coordinator.md).
 
 ## Where things stand
 
