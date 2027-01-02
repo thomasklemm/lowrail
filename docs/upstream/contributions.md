@@ -733,6 +733,9 @@ None.
   [String-only alternatives](forgotten-places-1230.md#second-round-verification) still lose notices for record destinations.
   [URL1](../../bench/upstream/pr-queue/items/URL1.md) preserves the nested route name. With it,
   [FP11](../../bench/upstream/pr-queue/items/FP11.md) keeps Location and Content-Type across requests. Both remain local.
+  [RDS1](../../bench/upstream/pr-queue/items/RDS1.md) preserves the status in the first argument alone. The local fix
+  leaves [RRS1](../../bench/upstream/pr-queue/items/RRS1.md) unchanged: two routes sharing redirect options return
+  308 and then 301. [Probes and patch](https://github.com/thomasklemm/lowrail-data/blob/4d7ca96a80b35fe9364c3ad32beaf401b6a3a5ee/bench/upstream/forgotten-places-1230/rds1-20270102.tar.xz).
 - **GBD1, `body:` of a GET request in integration tests (2026-12-30).** [Reviewed](../../bench/upstream/pr-queue/items/GBD1.md) and queued on
   2027-01-01: the new test option is documented to send a body. First held because the case is rare and the fix calls private rack-test methods.
 - **Rails 8.2 cache multi reads (2026-12-30).** Opened as #61244: [CMN1](../../bench/upstream/pr-queue/items/CMN1.md) keeps hits
