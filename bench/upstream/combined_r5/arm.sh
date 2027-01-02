@@ -17,9 +17,13 @@ case $arm in w*) sha=$main;; o*) sha=$without;; c*) sha=$clean;; esac
 export RUBY_GC_HEAP_INIT_BYTES=67108864 VALGRIND_PREFIX=/opt/c8-valgrind
 mode=${phase#*-}; [[ $phase == wall ]] && mode=yjit
 json=$out/$app/$tag$arm/$app-${mode/%interp/interpreter}.json
+exec 9> "/tmp/r5-$app.lock"; flock 9 # one process per app copy, whichever queue starts it
 [[ -e $json ]] && { echo "kept $json"; exit 0; }
+if [[ $phase == ir-yjit ]]; then # Callgrind under the JIT needs up to 2.5 GB per process: at most six at once
+  until for i in 1 2 3 4 5 6; do exec 8> "/tmp/r5-slot$i.lock"; flock -n 8 && break; done; flock -n 8; do sleep 3; done
+fi
 cd "$root"
-bash "$here/db.sh" restore "$app" || exit 1
+bash "$here/db.sh" restore "$app" 8>&- 9>&- || exit 1
 tool=script/census extra=() pin=()
 case $phase in ir-*) tool=script/cpu-census;; wall) extra=(--wall); [[ $CPU ]] && pin=(taskset -c "$CPU");; esac
 "${pin[@]}" "$tool" run --out "$out/$app" --ruby 4.1.0 --apps "$app" --modes "$mode" --rails "$HOME/w/rails-canon@$sha" --label "$tag$arm" "${extra[@]}" > "/tmp/r5-$phase-$app-$tag$arm.log" 2>&1

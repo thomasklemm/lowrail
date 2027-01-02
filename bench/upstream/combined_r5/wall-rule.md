@@ -18,3 +18,13 @@ which every process passed the harness's gate, with the number of apps and block
 **Claim.** "Less time" needs all of: the interval lies below 0, both A/A intervals contain 0, and neither order nor
 the strict figure points the other way. An interval that contains 0 is "within noise". A failed A/A means no time claim
 at all. There is no claim per app.
+
+**Window sizes**, chosen from single processes on Rails main only, before any process of the other tree was timed:
+cycles per window so that a warm window takes about 0.5 s. Apps that use PostgreSQL are spread over the lanes.
+
+```sh
+LANE1="mastodon:2 blog:28 writebook:10"
+LANE2="casa:2 hackatime:5 react-starter-kit:34"
+LANE3="rubygems:5 fizzy:3 redprints-cfp:30"
+LANE4="lobsters:5 campfire:5 pingcrm:18"
+```

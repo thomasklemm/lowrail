@@ -18,7 +18,7 @@ their trees:
 git clone https://github.com/rails/rails.git rails-canon && cd rails-canon
 git checkout 789de24219c651d2d425fbf6b7985708c5047858
 git apply --index ../lowrail/bench/upstream/combined_r5/without.patch
-git write-tree   # WITHOUT_TREE, the tree of b8630fc469
+git write-tree   # 921d9605e9495f3195ad20881e9f8d29d43476aa, the tree of b8630fc469
 ```
 
 ## Runs

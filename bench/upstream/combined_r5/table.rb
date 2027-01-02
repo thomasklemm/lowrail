@@ -24,6 +24,7 @@ pct = ->(r, d = 2) { format("%+.#{d}f%%", (r - 1) * 100).sub("-", "−") }
 rubies = []
 sql = { change: [], aa: [] }
 dropped = []
+wider = []
 ops = APPS.flat_map do |app|
   files = labels.map { "#{out}/#{phase}/#{app}/#{_1}/#{app}-#{mode}.json" }
   missing = files.reject { File.exist?(_1) }
@@ -31,6 +32,10 @@ ops = APPS.flat_map do |app|
   runs = files.map { JSON.parse(File.read(_1)) }
   rubies.concat(runs.map { _1["ruby"] })
   raise "#{app}: trees #{runs.map { _1["rails"] }}" unless runs.map { _1["rails"] } == wanted
+  if ir # cpu-census doesn't compare dependency locks; the object runs did, so the lock must be theirs
+    checked = labels.map { JSON.parse(File.read("#{out}/alloc-interp/#{app}/#{_1}/#{app}-interpreter.json"))["lock_sha256"] }
+    raise "#{app}: lock is not the object run's" unless runs.map { _1["lock_sha256"] } == checked
+  end
   raise "#{app}: mode" unless runs.all? { _1["mode"] == mode }
   files.each do |f|
     meta = JSON.parse(File.read(File.join(File.dirname(f), "meta.json")))["runs"].last
@@ -43,6 +48,10 @@ ops = APPS.flat_map do |app|
   raise "#{app}: workloads differ" unless rows.map { _1.keys.sort }.uniq.one?
   rows[0].keys.filter_map do |name|
     ws = rows.map { _1[name] }
+    if ir
+      flat = ws.each_slice(2).map { |pair| pair.select { _1["jit_flat"] }.map { _1["ir_per_op"] } }
+      wider << { app:, v: flat.map { _1.sum / _1.size } } if flat.none?(&:empty?)
+    end
     if ir && !ws.all? { _1["jit_flat"] }
       dropped << "#{app} #{name}"
       next
@@ -91,6 +100,11 @@ puts "Up beyond A/A: #{ops.select { beyond.(_1) == 1 }.map { "#{_1[:app]} #{_1[:
 puts "SQL digest differs between trees: #{sql[:change].size} #{sql[:change]}; within a tree: #{sql[:aa].size} #{sql[:aa]}" unless ir
 puts "Not JIT-flat, left out: #{dropped.size} #{dropped.join(", ")}" if ir
 puts "GC runs in a window: #{ops.flat_map { _1[:gc] }.tally}" if ir
+if mode == "yjit" && ir # an observation beside the claim: it has no A/A of its own
+  by_app = wider.group_by { _1[:app] }
+  puts "At least one flat run in each tree, flat runs only: #{wider.size} operations in #{by_app.size} apps, " \
+    "every app the same #{pct.(geo.(by_app.values.map { |r| r.sum { _1[:v][0] } / r.sum { _1[:v][1] } }))}, median #{pct.(median.(wider.map { _1[:v][0] / _1[:v][1] }))}"
+end
 if tsv
   File.write(tsv, "app\tkind\toperation\twith\twith2\twithout\twithout2\tchange_pct\n" +
     ops.map { |o| [o[:app], o[:kind], o[:name], *o[:v].map { _1.round(2) }, ((ratio.([o]) - 1) * 100).round(3)].join("\t") + "\n" }.join)
