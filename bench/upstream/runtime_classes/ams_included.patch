@@ -1,0 +1,172 @@
+--- a/lib/active_model/serializer.rb	2027-01-02 01:27:14.587505621 +0000
++++ b/lib/active_model/serializer.rb	2027-01-02 01:33:14.510453943 +0000
+@@ -314,20 +314,61 @@
+ 
+     # END SERIALIZER MACROS
+ 
++    module ScopeNameMethods
++      private
++
++      def respond_to_missing?(name, include_private = false)
++        name == @_scope_name || super
++      end
++
++      def method_missing(name, *args)
++        name == @_scope_name ? scope(*args) : super
++      end
++      ruby2_keywords :method_missing if respond_to?(:ruby2_keywords, true)
++    end
++    private_constant :ScopeNameMethods
++    include ScopeNameMethods
++
++    # @api private
++    def self._scope_name_missing?(scope_name)
++      !method_defined?(scope_name) && !private_method_defined?(scope_name) &&
++        instance_method(:method_missing).owner == ScopeNameMethods &&
++        instance_method(:respond_to_missing?).owner == ScopeNameMethods &&
++        instance_method(:respond_to?).owner == Kernel
++    end
++
+     attr_accessor :object, :root, :scope
+ 
+     # `scope_name` is set as :current_user by default in the controller.
+     # If the instance does not have a method named `scope_name`, it
+-    # defines the method so that it calls the +scope+.
++    # answers that name with the +scope+.
+     def initialize(object, options = {})
+       self.object = object
+       self.instance_options = options
+       self.root = instance_options[:root]
+       self.scope = instance_options[:scope]
++      @_scope_name = nil
+ 
+       return if !(scope_name = instance_options[:scope_name]) || respond_to?(scope_name)
+ 
+-      define_singleton_method scope_name, -> { scope }
++      if !defined?(@_extended) && self.class._scope_name_missing?(scope_name)
++        @_scope_name = scope_name.to_sym
++      else
++        define_singleton_method scope_name, -> { scope }
++      end
++    end
++
++    def initialize_dup(*)
++      @_scope_name = nil
++      super
++    end
++
++    def extend(*)
++      @_extended = true
++      if defined?(@_scope_name) && @_scope_name && !singleton_methods(false).include?(@_scope_name)
++        define_singleton_method @_scope_name, -> { scope }
++      end
++      super
+     end
+ 
+     def success?
+--- a/test/action_controller/serialization_scope_name_test.rb	2027-01-02 01:27:14.591505654 +0000
++++ b/test/action_controller/serialization_scope_name_test.rb	2027-01-02 01:44:51.084159952 +0000
+@@ -74,6 +74,103 @@
+       end
+     end
+   end
++  class ScopeNameTest < ActiveSupport::TestCase
++    def build_class(&block)
++      serializer_class = Class.new(ActiveModel::Serializer) { attribute(:user) { current_user } }
++      serializer_class.class_eval(&block) if block
++      serializer_class
++    end
++
++    def build(serializer_class, options = { scope: 'scope', scope_name: :current_user })
++      serializer_class.new(Post.new, options)
++    end
++
++    def test_scope_name_wins_over_a_private_or_protected_method
++      [:private, :protected].each do |visibility|
++        serializer_class = build_class do
++          define_method(:current_user) { 'own' }
++          send(visibility, :current_user)
++        end
++        assert_equal({ user: 'scope' }, build(serializer_class).serializable_hash)
++      end
++    end
++
++    def test_scope_name_with_an_overridden_respond_to
++      serializer_class = Class.new(ActiveModel::Serializer) do
++        attribute(:user, if: -> { defined?(current_user) }) { current_user }
++
++        def respond_to?(name, _include_private = false)
++          super(name) || object.respond_to?(name)
++        end
++      end
++      assert_equal({ user: 'scope' }, build(serializer_class).serializable_hash)
++    end
++
++    def test_scope_name_wins_over_method_missing
++      serializer_class = build_class do
++        def method_missing(name, *args, **options)
++          [name, args, options]
++        end
++
++        def respond_to_missing?(name, include_private = false)
++          name == :other || super
++        end
++      end
++      serializer = build(serializer_class)
++      assert_equal({ user: 'scope' }, serializer.serializable_hash)
++      assert_respond_to serializer, :other
++      assert_equal [:other, [1], { key: 2 }], serializer.other(1, key: 2)
++    end
++
++    def test_scope_name_wins_over_a_module_the_serializer_is_extended_with
++      serializer = build(build_class)
++      serializer.extend(Module.new { define_method(:current_user) { 'module' } })
++      assert_equal({ user: 'scope' }, serializer.serializable_hash)
++    end
++
++    def test_scope_name_wins_over_method_missing_of_a_module_extended_before_initialize
++      serializer_class = build_class do
++        def initialize(*)
++          extend(Module.new { define_method(:method_missing) { |*| 'module' } })
++          super
++        end
++      end
++      assert_equal({ user: 'scope' }, build(serializer_class).serializable_hash)
++    end
++
++    def test_scope_name_wins_over_method_missing_of_a_module_prepended_after_first_use
++      serializer_class = build_class
++      build(serializer_class)
++      serializer_class.send(:prepend, Module.new { define_method(:method_missing) { |*| 'module' } })
++      assert_equal({ user: 'scope' }, build(serializer_class).serializable_hash)
++    end
++
++    def test_method_missing_aliased_after_first_use
++      serializer_class = build_class
++      build(serializer_class)
++      serializer_class.class_eval do
++        alias_method :original_method_missing, :method_missing
++        define_method(:method_missing) { |name, *args| original_method_missing(name, *args) }
++      end
++      assert_raises(NoMethodError) { build(serializer_class).unknown }
++    end
++
++    def test_dup_does_not_keep_the_scope_name
++      serializer = build(build_class).dup
++      refute_respond_to serializer, :current_user
++      assert_raises(NameError) { serializer.serializable_hash }
++    end
++
++    def test_scope_name_belongs_to_one_serializer
++      serializer_class = build_class
++      assert_respond_to build(serializer_class), :current_user
++      [{ scope: 'scope' }, { scope: 'scope', scope_name: :viewer }].each do |options|
++        serializer = build(serializer_class, options)
++        refute_respond_to serializer, :current_user
++        assert_raises(NameError) { serializer.serializable_hash }
++      end
++    end
++  end
+   class DefaultScopeTest < ActionController::TestCase
+     tests PostTestController
+ 

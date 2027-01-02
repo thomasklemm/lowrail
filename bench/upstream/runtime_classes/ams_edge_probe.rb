@@ -1,6 +1,7 @@
 # Further cases beside ams_probe.rb: methods and modules added after a serializer was built. ruby ams_edge_probe.rb CHECKOUT
 $LOAD_PATH.unshift File.join(File.expand_path(ARGV.fetch(0)), "lib")
 require "active_support/all"; require "rails"; require "action_controller"; require "active_model_serializers"
+at_exit { warn "lib: #{$LOADED_FEATURES.grep(%r{active_model/serializer\.rb}).join(" ")}  BUNDLE_GEMFILE=#{ENV["BUNDLE_GEMFILE"]}" }
 class Resource < ActiveModelSerializers::Model; attributes :current_user; end
 module Forward; def current_user = object.current_user; end
 class Secret < ActiveModel::Serializer; attribute(:secret, if: :current_user) { :hidden }; end

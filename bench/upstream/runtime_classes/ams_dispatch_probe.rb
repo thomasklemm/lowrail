@@ -1,6 +1,7 @@
 # ruby ams_dispatch_probe.rb CHECKOUT: code that changes method lookup before or while a serializer is built
 $LOAD_PATH.unshift File.join(File.expand_path(ARGV.fetch(0)), "lib")
 require "active_support/all"; require "active_model_serializers"
+at_exit { warn "lib: #{$LOADED_FEATURES.grep(%r{active_model/serializer\.rb}).join(" ")}  BUNDLE_GEMFILE=#{ENV["BUNDLE_GEMFILE"]}" }
 Forwarding = Module.new { private; def method_missing(name, *args, &block) = object.respond_to?(name) ? object.public_send(name, *args, &block) : super }
 NotMissing = Module.new { def respond_to_missing?(*) = false }
 POST = Class.new(ActiveModelSerializers::Model) { attributes :current_user }.new(current_user: :author)

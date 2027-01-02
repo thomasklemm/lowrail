@@ -1,7 +1,9 @@
 # Differential cases: every ordered combination of up to 3 class features, on parent/child, several instance uses.
-# Prints one line per case. Ruby 2.4 syntax. ruby -ITREE/lib fuzz.rb
+# Then the same features added after the class was first used, and instances copied, extended or changed after they were built.
+# Prints one line per case. Ruby 2.4 syntax. BUNDLE_GEMFILE=TREE's Gemfile ruby -rbundler/setup ams_fuzz.rb
 require 'logger'; require 'active_support/all'; require 'active_model_serializers'
 ActiveModelSerializers.logger = Logger.new(nil)
+warn "lib: #{$LOADED_FEATURES.grep(%r{active_model/serializer\.rb}).join(' ')}  BUNDLE_GEMFILE=#{ENV['BUNDLE_GEMFILE']}"
 $VERBOSE = nil
 class WithUser < ActiveModelSerializers::Model; attributes :id, :current_user; end
 class Without < ActiveModelSerializers::Model; attributes :id; end
@@ -27,6 +29,9 @@ F = {
   inc_priv: ->(_) { include PRIV }, pre_priv: ->(_) { prepend PRIV }, inc_pub: ->(_) { include PUB },
   delegate: ->(_) { delegate :name, to: :current_user, allow_nil: true },
   scope: ->(_) { def scope; :own_scope; end },
+  alias_mm: ->(_) { alias_method :old_mm, :method_missing; def method_missing(n, *a) n == :zed ? 1 : old_mm(n, *a) end },
+  alias_rtm: ->(_) { alias_method :old_rtm, :respond_to_missing?; def respond_to_missing?(n, p = false) n == :zed || old_rtm(n, p) end },
+  alias_rt: ->(_) { alias_method :old_rt, :respond_to?; def respond_to?(n, p = false) old_rt(n, p) end },
   ext_before: ->(_) { def initialize(*) extend(PUB); super end },
   ext_after: ->(_) { def initialize(*) super; extend(PUB) end },
   ext_after_mmr: ->(_) { def initialize(*) super; extend(MMR) end },
@@ -43,12 +48,13 @@ ATTRS = lambda do |_|
   attribute(:if_resp, if: -> { respond_to?(:current_user) }) { 1 }
   attribute(:try) { try(:current_user) }
   attributes :current_user
+  attribute(:unknown) { nope }
 end
 OPTS = { nil: { scope: nil, scope_name: :current_user }, alice: { scope: :alice, scope_name: :current_user }, other: { scope: :alice, scope_name: :viewer }, none: { scope: :alice } }
 def one(k, m, o)
   s = k.new(m, o.dup)
   k._attributes_data.map { |n, a| "#{n}=" + (begin; a.excluded?(s) ? '-' : a.value(s).inspect; rescue NameError, ArgumentError, SystemStackError, FrozenError => e; e.class.name; end) }.join(',')
-rescue NameError, ArgumentError, RuntimeError => e
+rescue NameError, ArgumentError, RuntimeError, SystemStackError => e
   "new:#{e.class}"
 end
 FrozenError = Class.new(RuntimeError) unless defined?(FrozenError)
@@ -71,5 +77,46 @@ combos.each do |c|
     ch = Class.new(pa); begin; ch.class_exec(ch, &F[c[1]]); rescue StandardError; next; end
     run("child #{c.join('+')} o#{i}", ch, order)
     run("parent #{c.join('+')} o#{i}", pa, order)
+  end
+end
+
+def value(k, s)
+  k._attributes_data.map { |n, a| "#{n}=" + (begin; a.excluded?(s) ? '-' : a.value(s).inspect; rescue StandardError, SystemStackError => e; e.class.name; end) }.join(',')
+end
+LATE = F.merge(
+  pre_rtm_false: ->(_) { prepend(Module.new { def respond_to_missing?(*) false end }) },
+  pre_rt_drop: ->(_) { prepend(Module.new { def respond_to?(n, p = false) super(n) end }) },
+  pre_plain: ->(_) { prepend(Module.new { def name; end }) },
+  pre_scope: ->(_) { prepend(Module.new { def scope(admin: false) admin end }) }
+)
+names.product(LATE.keys).each do |early, late|
+  next if early == :frozen
+  [:same, :child, :child_late, :parent_late].each do |where|
+    pa = Class.new(ActiveModel::Serializer); pa.class_exec(pa, &ATTRS)
+    begin; pa.class_exec(pa, &F[early]); rescue StandardError; next; end
+    k = where == :same ? pa : Class.new(pa)
+    MODELS.each_value { |m| OPTS.each_value { |o| one(pa, m, o); one(k, m, o) unless where == :child } }
+    target = where == :parent_late ? pa : k
+    begin; target.class_exec(target, &LATE[late]); rescue StandardError; next; end
+    run("late #{where} #{early}+#{late}", k, %i[nil none alice other])
+  end
+end
+OPS = {
+  dup: ->(s) { s.dup }, dup2: ->(s) { s.dup.dup }, clone: ->(s) { s.clone }, clone_dup: ->(s) { s.clone.dup }, dup_clone: ->(s) { s.dup.clone },
+  freeze: ->(s) { s.freeze }, freeze_dup: ->(s) { s.freeze.dup }, deep_dup: ->(s) { s.deep_dup },
+  extend: ->(s) { s.extend(Module.new) }, extend_mmr: ->(s) { s.extend(MMR) }, extend_mm: ->(s) { s.extend(MM) }, extend_pub: ->(s) { s.extend(PUB) }, extend_priv: ->(s) { s.extend(PRIV) },
+  extend_dup: ->(s) { s.extend(MMR).dup }, dup_extend: ->(s) { s.dup.extend(MMR) }, own_def: ->(s) { def s.current_user; :own_singleton; end; s },
+  own_scope: ->(s) { s.scope = :changed; s }, call_args: ->(s) { s.define_singleton_method(:scope) { |admin: :no| admin }; s }
+}
+CALLS = { args: ->(s) { s.current_user(1) }, kwargs: ->(s) { s.current_user(admin: true) }, nil_arg: ->(s) { s.current_user(nil) }, block: ->(s) { s.current_user { 1 } },
+  send: ->(s) { s.send(:current_user) }, public_send: ->(s) { s.public_send(:current_user) }, method: ->(s) { s.method(:current_user).call }, try: ->(s) { s.try(:current_user) }, other: ->(s) { s.viewer(1) } }
+names.each do |f|
+  k = Class.new(ActiveModel::Serializer); k.class_exec(k, &ATTRS)
+  begin; k.class_exec(k, &F[f]); rescue StandardError; next; end
+  MODELS.each do |mn, m|
+    OPTS.each do |on, o|
+      OPS.each { |opn, op| s = begin; op.call(k.new(m, o.dup)); rescue StandardError, SystemStackError => e; e.class; end; puts "op #{f} #{mn} #{on} #{opn} #{s.is_a?(Class) ? s : value(k, s)}" }
+      CALLS.each { |cn, c| puts "call #{f} #{mn} #{on} #{cn} #{(begin; c.call(k.new(m, o.dup)); rescue StandardError, SystemStackError => e; e.class; end).inspect}" }
+    end
   end
 end

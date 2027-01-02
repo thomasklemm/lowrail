@@ -1,6 +1,6 @@
-From beb8d5ee5f6c90cf75b4f195be02e414bdf7d14c Mon Sep 17 00:00:00 2001
+From 64c45e71e195755917e169832db12446a7624e30 Mon Sep 17 00:00:00 2001
 From: Thomas Klemm <github@tklemm.eu>
-Date: Sat, 2 Jan 2027 00:45:54 +0000
+Date: Sat, 2 Jan 2027 01:21:55 +0000
 Subject: [PATCH] Avoid a singleton class for each serializer with a scope_name
 
 Controllers set scope_name to :current_user by default. A serializer
@@ -10,14 +10,14 @@ lookup.
 
 Prepend a module to the serializer class instead, which looks the name
 up on each instance, so that one instance's name doesn't reach another.
-Keep the singleton method for extended instances, frozen classes and
+Keep the singleton method for extended instances, frozen classes,
 serializers that override respond_to? or have a private or protected
-method of that name.
+method of that name, and classes with another module prepended later.
 ---
  CHANGELOG.md                                  |  1 +
- lib/active_model/serializer.rb                | 39 +++++++++-
- .../serialization_scope_name_test.rb          | 74 +++++++++++++++++++
- 3 files changed, 112 insertions(+), 2 deletions(-)
+ lib/active_model/serializer.rb                | 48 +++++++++-
+ .../serialization_scope_name_test.rb          | 87 +++++++++++++++++++
+ 3 files changed, 134 insertions(+), 2 deletions(-)
 
 diff --git a/CHANGELOG.md b/CHANGELOG.md
 index 34543ac7..fcd20aa4 100644
@@ -32,10 +32,10 @@ index 34543ac7..fcd20aa4 100644
  ### [v0.10.16 (2025-12-05)](https://github.com/rails-api/active_model_serializers/compare/v0.10.15...v0.10.16)
  
 diff --git a/lib/active_model/serializer.rb b/lib/active_model/serializer.rb
-index 90c75597..e9e33f52 100644
+index 90c75597..85521f7f 100644
 --- a/lib/active_model/serializer.rb
 +++ b/lib/active_model/serializer.rb
-@@ -314,20 +314,55 @@ module ActiveModel
+@@ -314,20 +314,64 @@ module ActiveModel
  
      # END SERIALIZER MACROS
  
@@ -47,7 +47,9 @@ index 90c75597..e9e33f52 100644
 +      end
 +
 +      def method_missing(name, *args)
-+        name == @_scope_name ? scope(*args) : super
++        return super unless name == @_scope_name
++        raise ArgumentError, "wrong number of arguments (given #{args.size}, expected 0)" unless args.empty?
++        scope
 +      end
 +      ruby2_keywords :method_missing if respond_to?(:ruby2_keywords, true)
 +    end
@@ -55,10 +57,12 @@ index 90c75597..e9e33f52 100644
 +
 +    # @api private
 +    def self._prepend_scope_name_methods(scope_name)
-+      return if frozen? || method_defined?(scope_name) || private_method_defined?(scope_name)
-+      return @_scope_name_methods if defined?(@_scope_name_methods)
++      return if frozen? || !scope_name.respond_to?(:to_sym)
++      return if method_defined?(scope_name) || private_method_defined?(scope_name)
++      return if instance_method(:respond_to?).owner != Kernel
 +
-+      @_scope_name_methods = instance_method(:respond_to?).owner == Kernel && prepend(ScopeNameMethods)
++      @_scope_name_methods ||= prepend(ScopeNameMethods)
++      ancestors.first == ScopeNameMethods
 +    end
 +
      attr_accessor :object, :root, :scope
@@ -84,6 +88,11 @@ index 90c75597..e9e33f52 100644
 +      end
 +    end
 +
++    def initialize_dup(*)
++      @_scope_name = nil
++      super
++    end
++
 +    def extend(*)
 +      @_extended = true
 +      if defined?(@_scope_name) && @_scope_name && !singleton_methods(false).include?(@_scope_name)
@@ -94,10 +103,10 @@ index 90c75597..e9e33f52 100644
  
      def success?
 diff --git a/test/action_controller/serialization_scope_name_test.rb b/test/action_controller/serialization_scope_name_test.rb
-index 32a04a58..d96959db 100644
+index 32a04a58..907560ad 100644
 --- a/test/action_controller/serialization_scope_name_test.rb
 +++ b/test/action_controller/serialization_scope_name_test.rb
-@@ -74,6 +74,80 @@ module SerializationScopeTesting
+@@ -74,6 +74,93 @@ module SerializationScopeTesting
        end
      end
    end
@@ -163,6 +172,19 @@ index 32a04a58..d96959db 100644
 +        end
 +      end
 +      assert_equal({ user: 'scope' }, build(serializer_class).serializable_hash)
++    end
++
++    def test_scope_name_wins_over_method_missing_of_a_module_prepended_after_first_use
++      serializer_class = build_class
++      build(serializer_class)
++      serializer_class.send(:prepend, Module.new { define_method(:method_missing) { |*| 'module' } })
++      assert_equal({ user: 'scope' }, build(serializer_class).serializable_hash)
++    end
++
++    def test_dup_does_not_keep_the_scope_name
++      serializer = build(build_class).dup
++      refute_respond_to serializer, :current_user
++      assert_raises(NameError) { serializer.serializable_hash }
 +    end
 +
 +    def test_scope_name_belongs_to_one_serializer
