@@ -60,11 +60,11 @@ we dropped, with the reasons.
 
 ### What they add up to
 
-On 2026-11-27 we reverted 78 of our then 85 merged Rails PRs on Rails main and measured the difference. With them, 105
-workloads in eleven apps allocate **6.60% fewer objects** on Ruby 4.0.10, and ruby-bench's Rails benchmarks run
-0.9% (lobsters), 2.9% (railsbench) and 9.5% (shipit) fewer instructions per iteration
-([combined effect](docs/upstream/combined-effect.md#round-4-every-merged-pr-on-rails-main-2026-11-27)). These are
-counts of work, not a measured speedup.
+We took 67 of our 71 merged performance PRs back out of Rails main and measured the difference on Ruby 4.1.0. With
+them, a benchmark of twelve open-source apps, each counted equally, allocates **6% fewer objects** and runs **4% fewer
+instructions** in the interpreter, and takes **about 3% less time** under YJIT (95% interval 2.2% to 4.0%). This is
+seeded data on one machine, not production traffic, and not a comparison of Rails versions
+([combined effect, 2027-01-01](docs/upstream/combined-effect.md#round-5-our-performance-prs-on-rails-main-2027-01-01)).
 
 ## How we work
 

@@ -16,7 +16,7 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 | Flaky Rails tests | [Survey to 2027-01-01](upstream/rails-ci-flakiness.md): four of our fixes merged, one is open (FTK1). |
 | Cost of Rails 8.2 | [Main against 8.1.4.1, 2027-01-01](upstream/rails-82-vs-81-cost.md): 67 of 75 requests and jobs in eight apps take fewer instructions (interpreter). The seven that rose over 1% are all on rubygems.org; RIN1, open, fixes the cause of six. |
 | Latest census | [Census 16](upstream/rails-main-census-2026-12-29.md): over 123 operations, the median request takes 0.57% fewer instructions than on Rails main a week earlier. Four operations rose by more than 1%. |
-| Combined effect | [Round 4, 2026-11-27](upstream/combined-effect.md#round-4-every-merged-pr-on-rails-main-2026-11-27): 78 of our merged Rails PRs together save 6.60% of objects over 105 workloads. Later merges are not measured. |
+| Combined effect | [Round 5, 2027-01-01](upstream/combined-effect.md#round-5-our-performance-prs-on-rails-main-2027-01-01): on Rails main and Ruby 4.1.0, an equal-weight benchmark of twelve seeded apps allocates 6.0% fewer objects and runs 4.0% fewer instructions in the interpreter, and takes about 3% less time under YJIT, than with our performance PRs reverted. |
 | lowrail-profile | [0.1.2](../gem/README-profile.md) is on RubyGems since 2026-11-27. |
 | Lowering engine | Archived on 2026-12-21; its documents left main on 2027-01-01 ([prototype.md](prototype.md)). |
 
@@ -28,7 +28,6 @@ fixes to Rails, Ruby and gems. Rules and decisions are in [DECISIONS.md](DECISIO
 * **Ruby and ZJIT work is paused** until the ZJIT team has merged our open PRs ([rule](DECISIONS.md)). That stops ZSC1, ZJIT and
   per-request singleton classes ([record](upstream/zjit-singleton-class.md)), and the weekly Ruby differential.
 * **YJIT round: finished.** No large lever is left in Rails besides RIN1, which is open. The one prototype, TAD1, is held ([report](upstream/yjit-rails-round.md)).
-* **Combined effect, round 5.** What all our merged Rails performance PRs save together today, with time under YJIT.
 
 Work that waits, with the reason, is in the [queue](../bench/upstream/pr-queue/README.md) as `held` items and in the
 ledger under [Held](upstream/contributions.md#held). Leads to take up next are ranked in the

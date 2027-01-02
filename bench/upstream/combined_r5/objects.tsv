@@ -1,0 +1,124 @@
+app	kind	operation	with	with2	without	without2	change_pct
+blog	html	GET articles	2031.0	2032.5	2119.45	2119.85	-4.147
+blog	html	GET article	1891.7	1892.95	2032.9	2033.2	-6.922
+blog	html	GET article edit	1617.25	1619.3	1723.85	1724.55	-6.143
+blog	json	GET articles.json	1080.7	1080.7	1149.7	1149.7	-6.002
+blog	json	GET article.json	633.7	633.7	671.7	671.7	-5.657
+blog	form	PATCH article (redirect)	1426.35	1430.3	1495.65	1494.1	-4.452
+blog	form	POST article invalid (422)	3822.35	3824.05	4103.8	4105.5	-6.857
+blog	form	POST comment (redirect)	1840.0	1835.5	1879.35	1951.45	-4.054
+blog	json	PATCH article.json	1018.1	1018.1	1090.1	1090.1	-6.605
+blog	job	perform Turbo::Streams::ActionBroadcastJob	579.45	579.45	643.45	643.45	-9.946
+campfire	html	GET room	5591.8	5592.0	5613.5	5613.0	-0.38
+campfire	html	GET sidebar	5319.8	5319.8	5339.8	5339.8	-0.375
+campfire	html	GET search	5348.5	5348.5	5368.5	5367.8	-0.366
+campfire	turbo	POST message (turbo_stream)	10686.95	10687.4	11119.7	11119.85	-3.89
+campfire	form	PATCH message (redirect)	10418.8	10418.8	10732.4	10731.8	-2.919
+campfire	json	GET bot messages.json	5264.75	5265.45	5409.75	5410.45	-2.68
+campfire	json	POST bot message (201)	10527.7	10528.35	11097.9	11098.4	-5.137
+campfire	job	perform Room::PushMessageJob	1314.55	1314.55	1492.25	1491.55	-11.888
+campfire	job	perform Message::BroadcastUnreadRoomJob	784.2	784.2	869.55	870.2	-9.849
+casa	html	GET dashboard	3940.6	3943.25	4345.8	4350.85	-9.346
+casa	html	GET casa cases	10084.75	10079.65	10799.0	10796.4	-6.626
+casa	html	GET casa case	15074.0	15072.85	17212.7	17209.25	-12.42
+casa	html	GET casa case edit	21279.0	21282.1	24781.8	24777.0	-14.12
+casa	html	GET volunteers	14864.2	14867.5	16290.15	16288.15	-8.738
+casa	html	GET supervisors	9853.15	9853.7	11075.6	11076.35	-11.038
+casa	html	GET case contacts	29341.25	29340.3	31555.7	31555.6	-7.019
+casa	json	POST api sign_in.json	1068.5	1068.5	1168.5	1168.5	-8.558
+casa	form	PATCH casa case (redirect)	4037.95	4038.95	4668.3	4667.1	-13.481
+casa	json	PATCH casa case.json	3746.1	3749.8	4326.0	4324.3	-13.345
+fizzy	html	GET board	26848.25	26848.25	29796.2	29796.15	-9.894
+fizzy	html	GET cards	13856.9	13856.9	15168.9	15168.9	-8.649
+fizzy	html	GET notifications	6872.95	6872.95	7482.95	7482.95	-8.152
+fizzy	html	GET card	12037.0	12037.0	13313.0	13313.0	-9.585
+fizzy	json	GET cards.json	14482.55	14483.55	15403.55	15404.55	-5.979
+fizzy	json	GET card.json	2784.75	2784.75	3058.75	3058.75	-8.958
+fizzy	turbo	POST comment (turbo_stream)	13453.55	13454.4	14404.95	14436.9	-6.705
+fizzy	turbo	PATCH comment (turbo_stream)	10581.55	10581.45	11190.95	11192.8	-5.454
+fizzy	json	POST comment.json (201)	12151.35	12151.15	12920.2	12919.35	-5.948
+fizzy	mailer	deliver MagicLinkMailer	4963.75	4963.6	5091.7	5091.7	-2.514
+fizzy	job	perform Mention::CreateJob	1341.55	1341.55	1474.55	1474.55	-9.02
+fizzy	job	perform NotifyRecipientsJob	4348.65	4348.65	4706.65	4706.65	-7.606
+fizzy	job	perform Event::WebhookDispatchJob	856.5	856.5	933.5	933.5	-8.249
+fizzy	job	perform Card::ActivitySpike::DetectionJob	2950.6	2950.6	3179.65	3179.6	-7.203
+hackatime	html	GET dashboard	12792.4	12793.25	13494.05	13490.2	-5.183
+hackatime	html	GET projects	7419.4	7417.05	8057.2	8055.8	-7.922
+hackatime	html	GET leaderboards	6285.0	6284.05	6719.6	6715.75	-6.448
+hackatime	html	GET settings profile	7659.0	7657.8	8074.15	8069.85	-5.124
+hackatime	json	GET dashboard (Inertia XHR)	11628.15	11625.9	12297.3	12303.1	-5.473
+hackatime	json	GET dashboard stats (deferred)	9679.85	9678.05	10176.55	10174.35	-4.879
+hackatime	json	GET leaderboard entries (deferred)	2580.4	2578.7	2782.55	2785.8	-7.35
+hackatime	form	PATCH display name (Inertia redirect)	2896.15	2893.3	3075.2	3074.3	-5.855
+hackatime	form	PATCH username invalid (Inertia 422)	7625.1	7622.45	8089.35	8089.65	-5.757
+hackatime	json	GET statusbar today	2317.15	2317.7	2572.05	2572.9	-9.915
+hackatime	json	POST heartbeat	4049.55	4047.9	4418.5	4420.05	-8.385
+lobsters	html	GET home	24368.35	24368.4	25203.7	25201.15	-3.309
+lobsters	html	GET active	24541.85	24543.85	25375.25	25376.7	-3.283
+lobsters	html	GET story	19501.0	19501.85	20333.6	20331.2	-4.087
+lobsters	html	GET tag	7385.05	7381.2	7906.85	7905.25	-6.614
+lobsters	json	GET hottest.json	10126.45	10122.15	10926.75	10927.9	-7.349
+lobsters	json	GET story.json	8370.95	8372.4	9132.15	9133.25	-8.333
+lobsters	form	POST story vote toggle	3609.0	3608.65	3837.75	3839.15	-5.982
+lobsters	form	POST comment preview	4875.2	4873.9	5135.2	5137.8	-5.1
+lobsters	form	POST comment (XHR)	9365.8	9359.05	10072.65	10068.95	-7.034
+lobsters	mailer	deliver EmailReplyMailer#reply	1807.85	1807.85	1820.85	1820.85	-0.714
+lobsters	job	perform NotifyCommentJob	847.5	847.5	921.5	921.5	-8.03
+mastodon	html	GET profile	9929.9	9929.9	10409.9	10409.9	-4.611
+mastodon	html	GET status page	10331.6	10331.6	11311.6	11311.6	-8.664
+mastodon	json	GET webfinger	1016.55	1016.55	1149.55	1149.55	-11.57
+mastodon	json	GET home timeline	1860.5	1860.5	2072.5	2072.5	-10.229
+mastodon	json	GET public timeline	53882.95	53882.95	57465.95	57465.95	-6.235
+mastodon	json	GET account statuses	34419.7	34419.7	36902.7	36902.7	-6.729
+mastodon	json	GET status context	9535.65	9535.65	10667.65	10667.65	-10.612
+mastodon	json	GET notifications	79487.85	79487.85	84993.85	84993.85	-6.478
+mastodon	json	POST favourite toggle	4888.65	4888.65	6083.65	6083.65	-19.643
+mastodon	json	POST status	8213.8	8213.8	9747.8	9747.8	-15.737
+mastodon	job	perform TriggerWebhookWorker	3400.75	3400.75	4242.75	4242.75	-19.846
+mastodon	job	perform DistributionWorker	6980.9	6980.9	8182.9	8182.9	-14.689
+mastodon	job	perform LinkCrawlWorker	189.45	189.45	233.45	233.45	-18.848
+mastodon	job	perform ActivityPub::DistributionWorker	1854.5	1854.5	2382.5	2382.5	-22.162
+pingcrm	html	GET dashboard	1801.45	1801.55	1875.95	1876.3	-3.978
+pingcrm	html	GET contacts	3209.0	3214.2	3352.5	3353.6	-4.219
+pingcrm	html	GET organizations	2781.85	2778.65	2891.55	2890.85	-3.838
+pingcrm	html	GET contact edit	4081.95	4078.95	4248.45	4249.4	-3.965
+pingcrm	json	GET contacts (Inertia JSON)	2964.9	2965.85	3090.75	3092.45	-4.083
+pingcrm	json	GET organizations (Inertia JSON)	2532.7	2533.25	2631.35	2629.6	-3.707
+pingcrm	form	PUT contact (Inertia redirect)	1807.35	1811.65	1889.2	1887.55	-4.177
+pingcrm	form	POST contact invalid (Inertia errors)	2290.7	2296.6	2402.45	2402.2	-4.524
+react-starter-kit	html	GET home	2075.85	2073.9	2115.95	2122.55	-2.094
+react-starter-kit	html	GET dashboard	2078.5	2075.9	2121.55	2126.9	-2.214
+react-starter-kit	html	GET settings profile	2072.35	2069.3	2114.8	2118.9	-2.174
+react-starter-kit	html	GET settings sessions	2202.8	2204.75	2287.5	2293.2	-3.78
+react-starter-kit	json	GET dashboard (Inertia JSON)	1521.55	1523.7	1569.85	1572.05	-3.076
+react-starter-kit	form	PATCH profile (Inertia redirect)	1524.8	1519.35	1575.9	1572.15	-3.3
+react-starter-kit	form	PATCH profile invalid (Inertia errors)	1727.85	1729.45	1787.4	1783.25	-3.174
+react-starter-kit	mailer	deliver UserMailer#email_verification	1511.65	1511.7	1527.7	1527.6	-1.046
+redprints-cfp	html	GET home	1655.2	1656.6	1702.8	1704.3	-2.797
+redprints-cfp	html	GET proposals	1889.45	1890.9	1979.05	1981.0	-4.538
+redprints-cfp	html	GET proposal	2119.1	2121.7	2264.5	2263.1	-6.334
+redprints-cfp	html	GET proposal edit	2239.85	2236.3	2376.45	2375.35	-5.801
+redprints-cfp	json	GET proposals (Inertia JSON)	1546.85	1546.5	1629.75	1626.9	-5.014
+redprints-cfp	form	PATCH proposal (Inertia redirect)	1806.6	1809.0	1907.95	1909.6	-5.29
+redprints-cfp	form	POST proposal invalid (Inertia errors)	2358.95	2354.75	2650.7	2649.8	-11.071
+redprints-cfp	mailer	deliver ProposalMailer#proposal_submitted	1993.65	1994.6	2006.65	2007.6	-0.648
+rubygems	html	GET home	6320.15	6319.25	6530.95	6529.75	-3.226
+rubygems	html	GET gems index	8776.8	8776.8	9256.8	9256.8	-5.185
+rubygems	html	GET gem show	14866.9	14866.9	16251.9	16251.9	-8.522
+rubygems	html	GET gem versions	9458.8	9458.8	10376.8	10376.95	-8.847
+rubygems	html	GET profile	9719.15	9721.2	10431.6	10433.85	-6.83
+rubygems	html	GET profile gem search	9463.65	9463.8	10153.45	10168.05	-6.86
+rubygems	html	GET organization	11062.0	11063.05	11887.7	11888.2	-6.943
+rubygems	json	GET api v1 gem.json	2359.7	2359.7	2818.7	2818.7	-16.284
+rubygems	json	GET api v1 versions.json	1309.05	1309.05	1451.0	1451.75	-9.806
+rubygems	form	POST api v1 web hook	1869.75	1869.75	2110.75	2110.75	-11.418
+rubygems	job	perform UploadInfoFileJob	1013.65	1013.65	1047.65	1047.65	-3.245
+rubygems	job	perform UploadNamesFileJob	641.3	644.1	666.9	667.65	-3.683
+writebook	html	GET books	4243.95	4240.8	4408.0	4409.0	-3.768
+writebook	html	GET book	5428.15	5429.1	5833.25	5832.75	-6.933
+writebook	html	GET leaf	7403.3	7403.45	8195.75	8196.15	-9.67
+writebook	html	GET leaf.md	3424.25	3429.25	3651.25	3647.25	-6.097
+writebook	turbo	PATCH page (turbo_stream)	7550.35	7549.75	8134.3	8135.7	-7.191
+writebook	form	POST search	4412.45	4412.2	4625.0	4622.35	-4.571
+writebook	turbo	POST page (turbo_stream)	6500.7	6504.5	6874.45	6874.8	-5.412
+writebook	job	perform Turbo::Streams::BroadcastJob	543.55	543.55	580.55	580.55	-6.373

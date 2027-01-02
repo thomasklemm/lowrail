@@ -1,0 +1,2709 @@
+diff --git a/actionpack/lib/action_controller/metal/allow_browser.rb b/actionpack/lib/action_controller/metal/allow_browser.rb
+index e20ebd645d..6576c7ace4 100644
+--- a/actionpack/lib/action_controller/metal/allow_browser.rb
++++ b/actionpack/lib/action_controller/metal/allow_browser.rb
+@@ -1,6 +1,5 @@
+ # frozen_string_literal: true
+ 
+-require "active_support/core_ext/hash/indifferent_access"
+ require "active_support/ractors"
+ 
+ module ActionController # :nodoc:
+@@ -88,8 +87,6 @@ class BrowserBlocker # :nodoc:
+           modern: { safari: 17.2, chrome: 120, firefox: 121, opera: 106, ie: false }.freeze
+         }.freeze
+ 
+-        EXPANDED_SETS = SETS.transform_values { |set| set.with_indifferent_access.freeze }.freeze
+-
+         attr_reader :request, :versions
+ 
+         def initialize(request, versions:)
+@@ -143,7 +140,7 @@ def minimum_browser_version_for_browser
+           end
+ 
+           def expanded_versions
+-            @expanded_versions ||= EXPANDED_SETS[versions] || versions.with_indifferent_access
++            @expanded_versions ||= (SETS[versions] || versions).with_indifferent_access
+           end
+ 
+           def normalized_browser_name
+diff --git a/actionpack/lib/action_controller/metal/renderers.rb b/actionpack/lib/action_controller/metal/renderers.rb
+index 0e52dd1681..26c5191ccd 100644
+--- a/actionpack/lib/action_controller/metal/renderers.rb
++++ b/actionpack/lib/action_controller/metal/renderers.rb
+@@ -51,11 +51,7 @@ module All
+       include Renderers
+ 
+       def _all_renderers # :nodoc:
+-        if _renderers.empty?
+-          Renderers.all
+-        else
+-          _renderers + Renderers.all
+-        end
++        _renderers + Renderers.all
+       end
+     end
+ 
+diff --git a/actionpack/lib/action_dispatch/http/url.rb b/actionpack/lib/action_dispatch/http/url.rb
+index d17f861c21..bb1f214191 100644
+--- a/actionpack/lib/action_dispatch/http/url.rb
++++ b/actionpack/lib/action_dispatch/http/url.rb
+@@ -202,11 +202,7 @@ def extract_subdomains_from(host, tld_length)
+           end
+ 
+           def build_host_url(host, port, protocol, options, path)
+-            # Keep regexp encoding validation while avoiding captures for ordinary Strings.
+-            if String === host && host.instance_of?(String) && !host.empty? && !host.match?(/[:\[]/)
+-              host = host.dup
+-              port = nil unless options.key?(:port)
+-            elsif match = host.match(HOST_REGEXP)
++            if match = host.match(HOST_REGEXP)
+               protocol_from_host = match[1] if protocol.nil?
+               host               = match[2]
+               port               = match[3] unless options.key? :port
+@@ -234,16 +230,6 @@ def named_host?(host)
+           end
+ 
+           def normalize_protocol(protocol)
+-            # Preserve the generic path's encoding behavior for other inputs.
+-            if String === protocol && protocol.instance_of?(String) && protocol.encoding == Encoding::UTF_8
+-              case protocol
+-              when "http", "http:", "http://"
+-                return "http://"
+-              when "https", "https:", "https://"
+-                return "https://"
+-              end
+-            end
+-
+             case protocol
+             when nil
+               secure_protocol ? "https://" : "http://"
+@@ -262,12 +248,11 @@ def normalize_host(_host, options)
+             tld_length = options[:tld_length] || self.tld_length
+             subdomain  = options.fetch :subdomain, true
+             domain     = options[:domain]
+-            subdomain_from_host = subdomain == true
+-
+-            return _host if subdomain_from_host && domain.nil?
+ 
+             host = +""
+-            if subdomain_from_host
++            if subdomain == true
++              return _host if domain.nil?
++
+               host << extract_subdomains_from(_host, tld_length).join(".")
+             elsif subdomain
+               host << subdomain.to_param
+diff --git a/actionpack/lib/action_dispatch/journey/formatter.rb b/actionpack/lib/action_dispatch/journey/formatter.rb
+index 5d9b0bf687..8fb4ddbd7d 100644
+--- a/actionpack/lib/action_dispatch/journey/formatter.rb
++++ b/actionpack/lib/action_dispatch/journey/formatter.rb
+@@ -124,12 +124,9 @@ def freeze
+         def extract_parameterized_parts(route, options, recall)
+           parameterized_parts = recall.merge(options)
+ 
+-          # Keep the prefix through the last supplied part, plus all required parts.
+-          parts = route.parts
+-          last_kept = parts.rindex { |part|
+-            (options.key?(part) || route.scope_options.key?(part)) && !(options[part].nil? && recall[part].nil?)
+-          } || -1
+-          keys_to_keep = parts.take(last_kept + 1) | route.required_parts
++          keys_to_keep = route.parts.reverse_each.drop_while { |part|
++            !(options.key?(part) || route.scope_options.key?(part)) || (options[part].nil? && recall[part].nil?)
++          } | route.required_parts
+ 
+           parameterized_parts.delete_if do |bad_key, _|
+             !keys_to_keep.include?(bad_key)
+diff --git a/actionpack/lib/action_dispatch/journey/visitors.rb b/actionpack/lib/action_dispatch/journey/visitors.rb
+index 256622e9a1..8a67de8d15 100644
+--- a/actionpack/lib/action_dispatch/journey/visitors.rb
++++ b/actionpack/lib/action_dispatch/journey/visitors.rb
+@@ -17,7 +17,7 @@ def self.required_segment(symbol)
+       end
+ 
+       def initialize(parts)
+-        @parts      = join_adjacent_literals(parts).freeze
++        @parts      = parts.freeze
+         @parameters = @parts.filter_map { |part| part.is_a?(Symbol) ? part : (part.name if Glob === part) }
+         @parameters = @parameters.empty? ? EMPTY_ARRAY : @parameters.freeze
+       end
+@@ -34,7 +34,9 @@ def evaluate(hash)
+       # shared buffer avoids the intermediate arrays and strings a
+       # join-based evaluation allocates on every generated URL.
+       protected def add_to(buffer, hash)
+-        return if @parameters.any? { |name| hash[name].nil? }
++        @parameters.each do |name|
++          return if hash[name].nil?
++        end
+ 
+         @parts.each do |part|
+           case part
+@@ -49,18 +51,6 @@ def evaluate(hash)
+           end
+         end
+       end
+-
+-      private
+-        # Joins adjacent literals, so "/", "posts", "/" is appended as one "/posts/".
+-        def join_adjacent_literals(parts)
+-          parts.each_with_object([]) do |part, joined|
+-            if String === part && String === joined.last
+-              joined[-1] = -(joined.last + part)
+-            else
+-              joined << part
+-            end
+-          end
+-        end
+     end
+ 
+     # The optional `(.:format)` group most routes end with, shared by all of them.
+diff --git a/actionpack/test/controller/allow_browser_test.rb b/actionpack/test/controller/allow_browser_test.rb
+index 62f876b327..2351f28613 100644
+--- a/actionpack/test/controller/allow_browser_test.rb
++++ b/actionpack/test/controller/allow_browser_test.rb
+@@ -208,10 +208,6 @@ class AllowBrowserRactorTest < ActiveSupport::TestCase
+     assert_ractor_shareable ActionController::AllowBrowser::ClassMethods.const_get(:DEFAULT_UNSUPPORTED_BROWSER_RESPONSE)
+   end
+ 
+-  test "the expanded named version sets are shareable" do
+-    assert_ractor_shareable ActionController::AllowBrowser::BrowserBlocker::EXPANDED_SETS
+-  end
+-
+   test "allow_browser registers a shareable callback when the application opts in" do
+     old_action = ActiveSupport::Ractors.unshareable_proc_action
+     ActiveSupport::Ractors.unshareable_proc_action = :raise
+diff --git a/actionpack/test/controller/api/renderers_test.rb b/actionpack/test/controller/api/renderers_test.rb
+index e0f994fb32..e7a9a4b2da 100644
+--- a/actionpack/test/controller/api/renderers_test.rb
++++ b/actionpack/test/controller/api/renderers_test.rb
+@@ -22,10 +22,6 @@ def two
+     render xml: Model.new
+   end
+ 
+-  def json_and_xml
+-    render json: Model.new, xml: Model.new
+-  end
+-
+   def plain
+     render plain: "Hi from plain", status: 500
+   end
+@@ -40,11 +36,6 @@ def test_render_json
+     assert_equal({ a: "b" }.to_json, @response.body)
+   end
+ 
+-  def test_first_matching_renderer_wins
+-    get :json_and_xml
+-    assert_equal({ a: "b" }.to_json, @response.body)
+-  end
+-
+   def test_render_xml
+     get :two
+     assert_response :success
+diff --git a/actionpack/test/controller/renderers_test.rb b/actionpack/test/controller/renderers_test.rb
+index e9727ea1f8..d9fb105f76 100644
+--- a/actionpack/test/controller/renderers_test.rb
++++ b/actionpack/test/controller/renderers_test.rb
+@@ -50,10 +50,6 @@ def render_simon_says
+       render simon: "foo"
+     end
+ 
+-    def render_json_and_xml
+-      render json: JsonRenderable.new, xml: XmlRenderable.new
+-    end
+-
+     def respond_to_mime
+       respond_to do |type|
+         type.json do
+@@ -72,13 +68,6 @@ def respond_to_mime
+     end
+   end
+ 
+-  class LocalRenderersController < TestController
+-    use_renderers :xml
+-  end
+-
+-  class InheritedRenderersController < LocalRenderersController
+-  end
+-
+   tests TestController
+ 
+   def setup
+@@ -100,30 +89,6 @@ def test_using_custom_render_option
+     ActionController.remove_renderer :simon
+   end
+ 
+-  def test_renderer_added_and_removed_between_renders
+-    ActionController.add_renderer(:simon) { |says, _| self.response_body = "Simon says: #{says}" }
+-    get :render_simon_says
+-    assert_equal "Simon says: foo", @response.body
+-
+-    ActionController.remove_renderer(:simon)
+-    assert_raise(ActionView::MissingTemplate) { get :render_simon_says }
+-  ensure
+-    ActionController.remove_renderer(:simon)
+-  end
+-
+-  def test_first_matching_renderer_wins_without_local_renderers
+-    get :render_json_and_xml
+-    assert_equal({ a: :b }.to_json, @response.body)
+-  end
+-
+-  def test_local_renderers_come_first_also_when_inherited
+-    [LocalRenderersController, InheritedRenderersController].each do |controller|
+-      @controller = controller.new
+-      get :render_json_and_xml
+-      assert_equal "<i-am-xml/>", @response.body
+-    end
+-  end
+-
+   def test_raises_missing_template_no_renderer
+     assert_raise ActionView::MissingTemplate do
+       get :respond_to_mime, format: "csv"
+diff --git a/actionpack/test/dispatch/routing/route_set_test.rb b/actionpack/test/dispatch/routing/route_set_test.rb
+index c86ec704a4..3a4ea14749 100644
+--- a/actionpack/test/dispatch/routing/route_set_test.rb
++++ b/actionpack/test/dispatch/routing/route_set_test.rb
+@@ -281,11 +281,11 @@ class FooController < ActionController::Base
+             draw { resources :posts }
+ 
+             on_ractor(@set.url_helpers) do |helpers|
+-              [helpers.posts_path, helpers.post_path(7), helpers.post_path(7, page: 2)]
++              [helpers.posts_path, helpers.post_path(7)]
+             end
+           end
+ 
+-          assert_equal(["/posts", "/posts/7", "/posts/7?page=2"], results)
++          assert_equal(["/posts", "/posts/7"], results)
+         end
+ 
+         test "route paths can be formatted inside a ractor" do
+diff --git a/actionpack/test/dispatch/url_generation_test.rb b/actionpack/test/dispatch/url_generation_test.rb
+index 4d0269d375..3bf4e3d4fb 100644
+--- a/actionpack/test/dispatch/url_generation_test.rb
++++ b/actionpack/test/dispatch/url_generation_test.rb
+@@ -90,22 +90,6 @@ def app
+       assert_equal "http://www.example.com/foo", foo_url(host: "httpz://www.example.com", protocol: "http://")
+     end
+ 
+-    test "nonempty plain hosts are not mutated by domain extractors" do
+-      extractor = Module.new do
+-        def self.domain_from(host, _tld_length)
+-          host.replace("example.org")
+-        end
+-      end
+-
+-      [+"original.example.com", "original.example.com"].each do |host|
+-        ActionDispatch::Http::URL.with(domain_extractor: extractor) do
+-          assert_equal "https://cdn.example.org/foo", foo_url(host: host, protocol: "https", subdomain: "cdn")
+-        end
+-
+-        assert_equal "original.example.com", host
+-      end
+-    end
+-
+     test "default ports are removed from the host" do
+       assert_equal "http://www.example.com/foo", foo_url(host: "www.example.com:80", protocol: "http://")
+       assert_equal "https://www.example.com/foo", foo_url(host: "www.example.com:443", protocol: "https://")
+diff --git a/actionview/lib/action_view/buffers.rb b/actionview/lib/action_view/buffers.rb
+index 933b1b8cf5..6bcac4728f 100644
+--- a/actionview/lib/action_view/buffers.rb
++++ b/actionview/lib/action_view/buffers.rb
+@@ -48,7 +48,7 @@ def <<(value)
+         @raw_buffer << if value.html_safe?
+           value
+         else
+-          ERB::Escape.html_escape(value)
++          ERB::Util.unwrapped_html_escape(value)
+         end
+       end
+       self
+diff --git a/actionview/lib/action_view/helpers/asset_tag_helper.rb b/actionview/lib/action_view/helpers/asset_tag_helper.rb
+index 58891c0d91..dd5b17bf2f 100644
+--- a/actionview/lib/action_view/helpers/asset_tag_helper.rb
++++ b/actionview/lib/action_view/helpers/asset_tag_helper.rb
+@@ -132,7 +132,7 @@ def javascript_include_tag(*sources)
+         integrity = options["integrity"]
+         rel = options["type"] == "module" || options["type"] == :module ? "modulepreload" : "preload"
+ 
+-        sources_tags = sources.uniq.map! { |source|
++        sources_tags = sources.uniq.map { |source|
+           href = path_to_javascript(source, path_options)
+           if use_preload_links_header && !options["defer"] && href.present? && !href.start_with?("data:")
+             preload_link = "<#{preload_link_href(href)}>; rel=#{rel}; as=script"
+@@ -225,7 +225,7 @@ def stylesheet_link_tag(*sources)
+         nopush = options["nopush"].nil? || options.delete("nopush")
+         integrity = options["integrity"]
+ 
+-        sources_tags = sources.uniq.map! { |source|
++        sources_tags = sources.uniq.map { |source|
+           href = path_to_stylesheet(source, path_options)
+           if use_preload_links_header && href.present? && !href.start_with?("data:")
+             preload_link = "<#{preload_link_href(href)}>; rel=preload; as=style"
+diff --git a/actionview/lib/action_view/helpers/asset_url_helper.rb b/actionview/lib/action_view/helpers/asset_url_helper.rb
+index 006edac628..312950bf4b 100644
+--- a/actionview/lib/action_view/helpers/asset_url_helper.rb
++++ b/actionview/lib/action_view/helpers/asset_url_helper.rb
+@@ -121,7 +121,7 @@ module Helpers # :nodoc:
+     #   )
+     #
+     module AssetUrlHelper
+-      URI_REGEXP = %r{^(?:[-a-z]+://|(?:cid|data):|//)}i
++      URI_REGEXP = %r{^[-a-z]+://|^(?:cid|data):|^//}i
+ 
+       # This is the entry point for all assets.
+       # When using an asset pipeline gem (e.g. propshaft or sprockets-rails), the
+diff --git a/actionview/lib/action_view/helpers/form_tag_helper.rb b/actionview/lib/action_view/helpers/form_tag_helper.rb
+index d6a8f9b0c5..4ab573b46c 100644
+--- a/actionview/lib/action_view/helpers/form_tag_helper.rb
++++ b/actionview/lib/action_view/helpers/form_tag_helper.rb
+@@ -110,12 +110,9 @@ def field_id(object_name, method_name, *suffixes, index: nil, namespace: nil)
+           object_name = object_name.model_name.singular
+         end
+ 
+-        sanitized_object_name = object_name.to_s
+-        sanitized_object_name = sanitized_object_name.gsub(/\]\[|[^-a-zA-Z0-9:.]/, "_") if sanitized_object_name.match?(/[^-a-zA-Z0-9:._]/)
+-        sanitized_object_name = sanitized_object_name.delete_suffix("_") if sanitized_object_name.end_with?("_")
++        sanitized_object_name = object_name.to_s.gsub(/\]\[|[^-a-zA-Z0-9:.]/, "_").delete_suffix("_")
+ 
+-        sanitized_method_name = method_name.to_s
+-        sanitized_method_name = sanitized_method_name.delete_suffix("?") if sanitized_method_name.end_with?("?")
++        sanitized_method_name = method_name.to_s.delete_suffix("?")
+ 
+         [
+           namespace,
+@@ -158,7 +155,7 @@ def label_text(object_name, method_name, object: nil, value: nil)
+       # ```
+       #
+       def field_name(object_name, method_name, *method_names, multiple: false, index: nil)
+-        names = method_names.empty? ? "" : method_names.map! { |name| "[#{name}]" }.join
++        names = method_names.map! { |name| "[#{name}]" }.join
+ 
+         # a little duplication to construct fewer strings
+         case
+@@ -297,9 +294,7 @@ def select_tag(name, option_tags = nil, options = {})
+       # # => <input class="ip-input" id="ip" maxlength="15" name="ip" size="20" type="text" value="0.0.0.0" />
+       # ```
+       def text_field_tag(name, value = nil, options = {})
+-        options = options.stringify_keys
+-        id = sanitize_to_id(name) unless options.key?("id")
+-        tag :input, { "type" => "text", "name" => name, "id" => id, "value" => value }.update(options)
++        tag :input, { "type" => "text", "name" => name, "id" => sanitize_to_id(name), "value" => value }.update(options.stringify_keys)
+       end
+ 
+       # Creates a label element. Accepts a block.
+@@ -1208,9 +1203,7 @@ def form_tag_with_body(html_options, content)
+ 
+         # see http://www.w3.org/TR/html4/types.html#type-name
+         def sanitize_to_id(name)
+-          id = name.to_s.delete("]")
+-          id.tr!("^-a-zA-Z0-9:.", "_")
+-          id
++          name.to_s.delete("]").tr("^-a-zA-Z0-9:.", "_")
+         end
+ 
+         def set_default_disable_with(value, tag_options)
+diff --git a/actionview/lib/action_view/helpers/tag_helper.rb b/actionview/lib/action_view/helpers/tag_helper.rb
+index 25c73ad622..8c9199d89d 100644
+--- a/actionview/lib/action_view/helpers/tag_helper.rb
++++ b/actionview/lib/action_view/helpers/tag_helper.rb
+@@ -1352,7 +1352,7 @@ def self.define_element(name, code_generator:, method_name: name) # :nodoc:
+           code_generator.class_eval do |batch|
+             batch << "\n" <<
+               "def #{method_name}(content = nil, escape: true, **options, &block)" <<
+-              "  tag_string(#{name.inspect}, options, content, escape: escape, &block)" <<
++              "  tag_string(#{name.inspect}, content, options, escape: escape, &block)" <<
+               "end"
+           end
+         end
+@@ -1371,7 +1371,7 @@ def self.define_self_closing_element(name, code_generator:, method_name: name) #
+             batch << "\n" <<
+               "def #{method_name}(content = nil, escape: true, **options, &block)" <<
+               "  if content || block" <<
+-              "    tag_string(#{name.inspect}, options, content, escape: escape, &block)" <<
++              "    tag_string(#{name.inspect}, content, options, escape: escape, &block)" <<
+               "  else" <<
+               "   self_closing_tag_string(#{name.inspect}, options, escape)" <<
+               "  end" <<
+@@ -1612,7 +1612,7 @@ def tag_options(options, escape = true) # :nodoc:
+         end
+ 
+         private
+-          def tag_string(name, options, content = nil, escape: true, &block)
++          def tag_string(name, content = nil, options, escape: true, &block)
+             if content && block_given?
+               content += @view_context.capture(self, &block)
+             elsif block_given?
+@@ -1653,8 +1653,6 @@ def append_tag_option(output, key, value, escape)
+             key = ERB::Util.xml_name_escape(key) if escape
+ 
+             case value
+-            when String
+-              value = escape ? ERB::Util.unwrapped_html_escape(value) : value.to_s
+             when Array, Hash, Set
+               value = TagHelper.build_tag_values(value) if key == "class"
+               value = escape ? @view_context.safe_join(value, " ") : value.join(" ")
+@@ -1694,7 +1692,7 @@ def method_missing(called, *args, escape: true, **options, &block)
+ 
+             TagHelper.ensure_valid_html5_tag_name(name)
+ 
+-            tag_string(name, options, *args, escape: escape, &block)
++            tag_string(name, *args, options, escape: escape, &block)
+           end
+       end
+ 
+@@ -1772,7 +1770,7 @@ def tag(name = nil, options = nil, open = false, escape = true)
+           tag_builder
+         else
+           ensure_valid_html5_tag_name(name)
+-          "<#{name}#{tag_builder.tag_options(options, escape) if options}#{open ? ">" : " />"}".freeze.html_safe
++          "<#{name}#{tag_builder.tag_options(options, escape) if options}#{open ? ">" : " />"}".html_safe
+         end
+       end
+ 
+diff --git a/actionview/lib/action_view/helpers/tags/base.rb b/actionview/lib/action_view/helpers/tags/base.rb
+index c4394908a7..b5e2b93b30 100644
+--- a/actionview/lib/action_view/helpers/tags/base.rb
++++ b/actionview/lib/action_view/helpers/tags/base.rb
+@@ -122,7 +122,7 @@ def tag_id(index = nil, namespace = nil)
+           end
+ 
+           def sanitized_method_name
+-            @sanitized_method_name ||= @method_name.end_with?("?") ? @method_name.delete_suffix("?") : @method_name
++            @sanitized_method_name ||= @method_name.delete_suffix("?")
+           end
+ 
+           def sanitized_value(value)
+diff --git a/actionview/lib/action_view/lookup_context.rb b/actionview/lib/action_view/lookup_context.rb
+index 800e8f362f..27b5820d9a 100644
+--- a/actionview/lib/action_view/lookup_context.rb
++++ b/actionview/lib/action_view/lookup_context.rb
+@@ -275,15 +275,10 @@ def initialize_details(target, details)
+     def formats=(values)
+       if values
+         values = values.dup
+-        defaults = default_formats if values.delete "*/*"
++        values.concat(default_formats) if values.delete "*/*"
+         values.uniq!
+ 
+         Template.validate_formats(values)
+-
+-        if defaults
+-          values.concat(defaults)
+-          values.uniq!
+-        end
+       end
+ 
+       @html_fallback_for_js = values && values.length == 1 && values[0] == :js
+diff --git a/actionview/lib/action_view/renderer/abstract_renderer.rb b/actionview/lib/action_view/renderer/abstract_renderer.rb
+index 0219c7e60c..ebfbda1f66 100644
+--- a/actionview/lib/action_view/renderer/abstract_renderer.rb
++++ b/actionview/lib/action_view/renderer/abstract_renderer.rb
+@@ -177,14 +177,7 @@ def prepend_formats(formats) # :doc:
+         formats = Array(formats)
+         return if formats.empty? || @lookup_context.html_fallback_for_js
+ 
+-        current = @lookup_context.formats
+-        if formats.size == 1 && !current.empty? && formats.first.equal?(current.first)
+-          # The format already leads, so the union would rebuild the same list.
+-          # Assign it anyway so formats= still normalizes and validates it.
+-          @lookup_context.formats = current
+-        else
+-          @lookup_context.formats = formats | current
+-        end
++        @lookup_context.formats = formats | @lookup_context.formats
+       end
+ 
+       def build_rendered_template(content, template)
+diff --git a/actionview/test/template/lookup_context_test.rb b/actionview/test/template/lookup_context_test.rb
+index bea29e48c3..070560ed67 100644
+--- a/actionview/test/template/lookup_context_test.rb
++++ b/actionview/test/template/lookup_context_test.rb
+@@ -97,26 +97,6 @@ def with_i18n_proxy_and_copy
+     end
+ 
+     assert_equal 'Invalid formats: :invalid, "also bad"', ex.message
+-
+-    ex = assert_raises ArgumentError do
+-      @lookup_context.formats = [:invalid, "*/*", :invalid]
+-    end
+-
+-    assert_equal "Invalid formats: :invalid", ex.message
+-  end
+-
+-  test "prepending formats validates them even when the format already leads" do
+-    lookup_context = ActionView::LookupContext.new([], formats: [])
+-    ex = assert_raises ArgumentError do
+-      ActionView::TemplateRenderer.new(lookup_context).send(:prepend_formats, [nil])
+-    end
+-    assert_equal "Invalid formats: nil", ex.message
+-
+-    lookup_context = ActionView::LookupContext.new([], formats: [:html, :invalid])
+-    ex = assert_raises ArgumentError do
+-      ActionView::TemplateRenderer.new(lookup_context).send(:prepend_formats, :html)
+-    end
+-    assert_equal "Invalid formats: :invalid", ex.message
+   end
+ 
+   test "provides getters and setters for locale" do
+diff --git a/activejob/lib/active_job/arguments.rb b/activejob/lib/active_job/arguments.rb
+index d0928d5b4d..8d44421fe5 100644
+--- a/activejob/lib/active_job/arguments.rb
++++ b/activejob/lib/active_job/arguments.rb
+@@ -221,11 +221,9 @@ def custom_serialized?(hash)
+       end
+ 
+       def serialize_hash(argument)
+-        hash = {}
+-        argument.each do |key, value|
++        argument.each_with_object({}) do |(key, value), hash|
+           hash[serialize_hash_key(key)] = serialize_argument(value)
+         end
+-        hash
+       end
+ 
+       def deserialize_hash(serialized_hash)
+diff --git a/activemodel/lib/active_model/attribute_methods.rb b/activemodel/lib/active_model/attribute_methods.rb
+index f5378be58e..ea238ac8e7 100644
+--- a/activemodel/lib/active_model/attribute_methods.rb
++++ b/activemodel/lib/active_model/attribute_methods.rb
+@@ -422,7 +422,7 @@ def inherited(base) # :nodoc:
+         end
+ 
+         def resolve_attribute_name(name)
+-          attribute_aliases.fetch(name = super, name)
++          attribute_aliases.fetch(super, &:itself)
+         end
+ 
+         def generated_attribute_methods
+diff --git a/activemodel/lib/active_model/attribute_mutation_tracker.rb b/activemodel/lib/active_model/attribute_mutation_tracker.rb
+index dc2569699c..f8755c2e56 100644
+--- a/activemodel/lib/active_model/attribute_mutation_tracker.rb
++++ b/activemodel/lib/active_model/attribute_mutation_tracker.rb
+@@ -38,8 +38,6 @@ def change_to_attribute(attr_name)
+     end
+ 
+     def any_changes?
+-      return false if !@forced_changes && attributes_unchanged_since_load?
+-
+       attr_names.any? { |attr| changed?(attr) }
+     end
+ 
+@@ -77,11 +75,6 @@ def attr_names
+         attributes.keys
+       end
+ 
+-      def attributes_unchanged_since_load?
+-        # Standalone dirty models can keep their attributes in a plain Hash.
+-        attributes.respond_to?(:unchanged_since_load?) && attributes.unchanged_since_load?
+-      end
+-
+       def attribute_changed?(attr_name)
+         @forced_changes&.include?(attr_name) || !!attributes[attr_name].changed?
+       end
+@@ -101,10 +94,6 @@ def initialize(attributes)
+       @finalized_changes = nil
+     end
+ 
+-    def any_changes?
+-      !forced_changes.empty?
+-    end
+-
+     def changed_in_place?(attr_name)
+       false
+     end
+diff --git a/activemodel/lib/active_model/attribute_set.rb b/activemodel/lib/active_model/attribute_set.rb
+index be3aa7dd15..4c649be698 100644
+--- a/activemodel/lib/active_model/attribute_set.rb
++++ b/activemodel/lib/active_model/attribute_set.rb
+@@ -67,10 +67,6 @@ def read_only?
+       true
+     end
+ 
+-    def unchanged_since_load? # :nodoc:
+-      false
+-    end
+-
+     attr_reader :attributes
+ 
+     private
+@@ -248,10 +244,6 @@ def read_only?
+       false
+     end
+ 
+-    def unchanged_since_load? # :nodoc:
+-      false
+-    end
+-
+     protected
+       attr_reader :attributes
+ 
+@@ -309,8 +301,8 @@ class LazyIndexedAttributeSet < AttributeSet # :nodoc:
+     # Builder::Context, for looking up the model's attributes by index.
+     #: (Array[untyped], Hash[String, Integer] | ActiveModel::IndexedRow::ExtendedIndexes, ActiveModel::AttributeSet::Builder::Context) -> void
+     def initialize(row, indexes, ctx)
+-      # Start without an attribute cache: indexed reads can cast directly
+-      # from the row until an operation needs an Attribute object.
++      # Attributes are only built when something needs one (a write, a
++      # default, or #materialize), so +@attributes+ starts out +nil+.
+       super(nil)
+       @row = row
+       @ctx = ctx
+@@ -353,7 +345,8 @@ def key?(name)
+ 
+     #: () -> Array[String]
+     def keys
+-      row_keys.keep_if do |name|
++      keys = row_keys | @ctx.type_keys
++      keys.keep_if do |name|
+         index = index_for_name(name)
+         if attribute = lookup(index)
+           attribute.initialized?
+@@ -363,27 +356,6 @@ def keys
+       end
+     end
+ 
+-    #: () -> bool
+-    def unchanged_since_load? # :nodoc:
+-      if @build_attributes_on_read
+-        return @attributes.none? && @casted_values.all?(UNCAST)
+-      end
+-      return false if @attributes || !@casted_values.all?(UNCAST)
+-
+-      indexes.each_value do |index|
+-        return false unless IndexedRow.key_at?(@row, index)
+-      end
+-
+-      # A concurrent build can have moved a value out of the cast slots.
+-      return false if @attributes
+-
+-      # A dirty scan would capture the raw values in attributes. Snapshot
+-      # the result row before deferring those builds to the first read.
+-      @row = @row.dup.freeze unless @row.frozen?
+-      @attributes ||= Array.new(indexes.size)
+-      @build_attributes_on_read = true
+-    end
+-
+     # Same keys, in the same order, as #keys. Values the row has are read
+     # like the generated readers do, without building an Attribute for each.
+     #: () -> Hash[String, untyped]
+@@ -402,16 +374,6 @@ def to_hash
+     end
+     alias :to_h :to_hash
+ 
+-    #: () -> Hash[String, untyped]
+-    def values_before_type_cast
+-      attributes_to_hash { |attribute| attribute.value_before_type_cast }
+-    end
+-
+-    #: () -> Hash[String, untyped]
+-    def values_for_database
+-      attributes_to_hash { |attribute| attribute.value_for_database }
+-    end
+-
+     #: (String) ?{ (String) -> untyped } -> untyped
+     def fetch_value(name, &block)
+       index = index_for_name(name)
+@@ -488,28 +450,19 @@ def deep_dup
+ 
+     #: () { (ActiveModel::Attribute) -> ActiveModel::Attribute } -> ActiveModel::LazyIndexedAttributeSet
+     def map(&block)
+-      materialize_attribute_slots
++      materialize
+       dup.transform_attributes!(&block)
+     end
+ 
+     protected
+-      #: () -> Array[ActiveModel::Attribute?]?
+-      def materialize_attribute_slots
+-        unless @materialized
+-          row_keys.each { |key| self[key] }
+-          @materialized = true
+-        end
+-        @attributes
+-      end
+-
+       # An IndexedRow of every attribute, for the methods that work on all
+       # of them. Built on each call, so writes must go through #store.
+       #: () -> ActiveModel::IndexedRow::Mutable
+       def attributes
+-        slots = materialize_attribute_slots
++        materialize
+ 
+         row = IndexedRow.unset_row(indexes.size)
+-        slots&.each_with_index { |attr, i| row[i] = attr if attr }
++        @attributes&.each_with_index { |attr, i| row[i] = attr if attr }
+         IndexedRow::Mutable.new(indexes, row)
+       end
+ 
+@@ -531,28 +484,13 @@ def transform_attributes!
+       end
+ 
+     private
+-      def initialize_clone(other, ...)
+-        if @build_attributes_on_read && !@materialized
+-          # Freezing clones this set. Build on the source so existing trackers
+-          # share the same attributes as the frozen record.
+-          @attributes = other.materialize_attribute_slots
++      #: () -> void
++      def materialize
++        unless @materialized
++          row_keys.each { |key| self[key] }
++          @ctx.type_keys.each { |key| self[key] }
+           @materialized = true
+         end
+-        super
+-      end
+-
+-      #: () { (ActiveModel::Attribute) -> untyped } -> Hash[String, untyped]
+-      def attributes_to_hash
+-        snapshot = materialize_attribute_slots&.dup
+-        hash = {}
+-        return hash unless snapshot
+-
+-        indexes.each_key do |name|
+-          if attribute = snapshot[index_for_name(name)]
+-            hash[name] = yield(attribute)
+-          end
+-        end
+-        hash
+       end
+ 
+       # +indexes+ has every name the set can hold, so a name without an
+@@ -625,13 +563,12 @@ def write(name)
+         store(index, yield(attribute))
+       end
+ 
+-      #: (String?, Integer) { (ActiveModel::Attribute) -> untyped } -> untyped
++      # The value at +index+ for an attribute that hasn't been built or cast
++      # yet: cast from the row (and kept in +@casted_values+), or the block's
++      # result for the default attribute when the row doesn't have it.
++      #: (String, Integer) { (ActiveModel::Attribute) -> untyped } -> untyped
+       def cast_value(name, index)
+-        if @build_attributes_on_read
+-          # Keep track of reads of nil and keep mutable values on the attribute
+-          # that the next dirty check will inspect.
+-          yield default_attribute(name, index)
+-        elsif IndexedRow.key_at?(@row, index)
++        if IndexedRow.key_at?(@row, index)
+           @casted_values[index] = type_for(index).deserialize(@row[index])
+         else
+           yield default_attribute(name, index, false, nil)
+@@ -651,7 +588,7 @@ def row_keys
+ 
+       #: () -> void
+       def freeze_attributes
+-        materialize_attribute_slots
++        materialize
+         @attributes ||= Array.new(indexes.size)
+         @attributes.freeze
+       end
+@@ -667,17 +604,10 @@ def default_attribute(
+           casted = @casted_values.fetch(index, UNCAST)
+           accessed = !UNCAST.equal?(casted)
+           casted = nil unless accessed
+-          # Don't let the caller's lookup string become the serialized name.
+-          name = @ctx.name_at(index) || name_at(index) if @build_attributes_on_read
+ 
+           attribute = Attribute.from_database(name, value, type_for(index), casted)
+           attribute.mark_as_accessed if accessed
+-          if @build_attributes_on_read
+-            # A competing read might have already returned this slot's value.
+-            @attributes[index] ||= attribute
+-          else
+-            store(index, attribute)
+-          end
++          store(index, attribute)
+         elsif @ctx.type_key_at?(index)
+           if attr = @ctx.default_at(index)
+             store(index, attr.dup)
+@@ -959,10 +889,6 @@ def read_only?
+       false
+     end
+ 
+-    def unchanged_since_load? # :nodoc:
+-      false
+-    end
+-
+     protected
+       attr_reader :shared, :own
+ 
+diff --git a/activemodel/lib/active_model/attribute_set/builder.rb b/activemodel/lib/active_model/attribute_set/builder.rb
+index 54849aa07d..b07a6da61b 100644
+--- a/activemodel/lib/active_model/attribute_set/builder.rb
++++ b/activemodel/lib/active_model/attribute_set/builder.rb
+@@ -6,12 +6,13 @@ module ActiveModel
+   class AttributeSet # :nodoc:
+     class Builder # :nodoc:
+       class TypeTable # :nodoc:
+-        attr_reader :types, :type_keys_lut
++        attr_reader :types, :type_keys_lut, :type_keys
+ 
+         #: (Array[String], Hash[String, Type::Value]) -> void
+         def initialize(names, types)
+           @types = names.map { |name| types[name] }.freeze
+           @type_keys_lut = names.map { |name| types.key?(name) }.freeze
++          @type_keys = types.keys.freeze
+           freeze
+         end
+       end
+@@ -19,6 +20,8 @@ def initialize(names, types)
+       # What a LazyIndexedAttributeSet looks up about the model's attributes, by
+       # their index in the builder's #indexes.
+       class Context # :nodoc:
++        attr_reader :type_keys
++
+         # +names+ are the attribute names by index, +type_table+ their
+         # TypeTable, and +defaults+ the default attributes by index that
+         # attributes a row doesn't have fall back to.
+@@ -27,6 +30,7 @@ def initialize(names, type_table, defaults)
+           @names = names
+           @types = type_table.types
+           @type_keys_lut = type_table.type_keys_lut
++          @type_keys = type_table.type_keys
+           @defaults = defaults
+           freeze
+         end
+diff --git a/activemodel/lib/active_model/error.rb b/activemodel/lib/active_model/error.rb
+index 6082c51357..1c663a481a 100644
+--- a/activemodel/lib/active_model/error.rb
++++ b/activemodel/lib/active_model/error.rb
+@@ -84,21 +84,16 @@ def self.generate_message(attribute, type, base, options) # :nodoc:
+         attribute = attribute.to_s
+         attribute = attribute.remove(/\[\d+\]/) if attribute.include?("[")
+ 
+-        defaults = []
+-        base.class.lookup_ancestors.each do |klass|
+-          defaults << :"#{i18n_scope}.errors.models.#{klass.model_name.i18n_key}.attributes.#{attribute}.#{type}"
+-          defaults << :"#{i18n_scope}.errors.models.#{klass.model_name.i18n_key}.#{type}"
++        defaults = base.class.lookup_ancestors.flat_map do |klass|
++          [ :"#{i18n_scope}.errors.models.#{klass.model_name.i18n_key}.attributes.#{attribute}.#{type}",
++            :"#{i18n_scope}.errors.models.#{klass.model_name.i18n_key}.#{type}" ]
+         end
+         defaults << :"#{i18n_scope}.errors.messages.#{type}"
+ 
+-        unless options[:message]
+-          [defaults.drop(1), [:"errors.attributes.#{attribute}.#{type}", :"errors.messages.#{type}"]].each do |other_keys|
+-            catch(:exception) do
+-              translation = I18n.translate(defaults.first, **options, default: other_keys, throw: true)
+-              return translation unless translation.nil?
+-            end
+-          end
+-        end
++        catch(:exception) do
++          translation = I18n.translate(defaults.first, **options, default: defaults.drop(1), throw: true)
++          return translation unless translation.nil?
++        end unless options[:message]
+       else
+         defaults = []
+       end
+diff --git a/activemodel/lib/active_model/errors.rb b/activemodel/lib/active_model/errors.rb
+index 29fdb5397a..9918a14dd3 100644
+--- a/activemodel/lib/active_model/errors.rb
++++ b/activemodel/lib/active_model/errors.rb
+@@ -518,8 +518,6 @@ def full_messages_for(attribute, type = nil)
+     # ```
+     #: (Symbol | String, ?untyped) -> Array[String]
+     def messages_for(attribute, type = nil)
+-      return [] if @errors.empty?
+-
+       where(attribute, type).map(&:message)
+     end
+ 
+diff --git a/activemodel/test/cases/attribute_set_test.rb b/activemodel/test/cases/attribute_set_test.rb
+index bf50d53585..3f066b1577 100644
+--- a/activemodel/test/cases/attribute_set_test.rb
++++ b/activemodel/test/cases/attribute_set_test.rb
+@@ -2,7 +2,6 @@
+ 
+ require "cases/helper"
+ require "active_model/attribute_set"
+-require "active_model/attribute_mutation_tracker"
+ require "active_support/testing/isolation"
+ require "active_support/testing/ractors_assertions"
+ require "json"
+@@ -19,56 +18,6 @@ class AttributeSetTest < ActiveModel::TestCase
+       assert_equal "bar", attributes["bar"].name
+     end
+ 
+-    test "checking an unread row for changes does not build attributes" do
+-      builder = AttributeSet::Builder.new({ "a" => Type::String.new, "b" => Type::String.new }, AttributeSet.new(IndexedRow::Mutable[{}]), [])
+-      set = builder.build_from_row(["one", nil], builder.indexes)
+-      tracker = AttributeMutationTracker.new(set)
+-
+-      2.times { assert_not_predicate tracker, :any_changes? }
+-      assert_empty set.instance_variable_get(:@attributes).compact
+-
+-      assert_nil set.fetch_value("b")
+-      assert_equal ["b"], set.accessed
+-
+-      set.fetch_value("a") << "!"
+-      assert_predicate tracker, :any_changes?
+-      assert_equal({ "a" => ["one", "one!"] }, tracker.changes)
+-    end
+-
+-    test "a concurrent dirty check keeps the attribute built on first read" do
+-      builder = AttributeSet::Builder.new({ "a" => Type::String.new }, AttributeSet.new(IndexedRow::Mutable[{}]), [])
+-      set = builder.build_from_row(["one"], builder.indexes)
+-      tracker = AttributeMutationTracker.new(set)
+-      assert_not_predicate tracker, :any_changes?
+-
+-      entered = Queue.new
+-      resume = Queue.new
+-      paused = false
+-      set.define_singleton_method(:lookup) do |index|
+-        attribute = super(index)
+-        unless paused
+-          paused = true
+-          entered << true
+-          resume.pop(timeout: 5) || raise("dirty check did not resume")
+-        end
+-        attribute
+-      end
+-
+-      single_attribute_check = Thread.new { tracker.changed?("a") }
+-      begin
+-        assert entered.pop(timeout: 5), "dirty check did not reach the lookup"
+-        value = set.fetch_value("a")
+-      ensure
+-        resume << true
+-        single_attribute_check.join
+-      end
+-
+-      assert_not single_attribute_check.value
+-      value << "!"
+-      assert_same value, set.fetch_value("a")
+-      assert_equal({ "a" => ["one", "one!"] }, tracker.changes)
+-    end
+-
+     test "building with custom types" do
+       builder = AttributeSet::Builder.new({ "foo" => Type::Float.new }, AttributeSet.new(IndexedRow::Mutable[{}]), ["foo"])
+       row = builder.row_from_hash("foo" => "3.3", "bar" => "4.4")
+diff --git a/activemodel/test/cases/validations/i18n_generate_message_validation_test.rb b/activemodel/test/cases/validations/i18n_generate_message_validation_test.rb
+index d48727c619..d3e44945db 100644
+--- a/activemodel/test/cases/validations/i18n_generate_message_validation_test.rb
++++ b/activemodel/test/cases/validations/i18n_generate_message_validation_test.rb
+@@ -149,16 +149,4 @@ def test_generate_message_odd_with_default_message
+   def test_generate_message_even_with_default_message
+     assert_equal "must be even", @person.errors.generate_message(:title, :even, value: "title", count: 10)
+   end
+-
+-  def test_generate_message_without_translation_lists_every_key_considered
+-    message = @person.errors.generate_message(:title, :unknown, value: "title")
+-
+-    %w[
+-      activemodel.errors.models.person.attributes.title.unknown
+-      activemodel.errors.models.person.unknown
+-      activemodel.errors.messages.unknown
+-      errors.attributes.title.unknown
+-      errors.messages.unknown
+-    ].each { |key| assert_includes message, "en.#{key}" }
+-  end
+ end
+diff --git a/activemodel/test/cases/validations/i18n_validation_test.rb b/activemodel/test/cases/validations/i18n_validation_test.rb
+index 5bf87289c0..5c89080396 100644
+--- a/activemodel/test/cases/validations/i18n_validation_test.rb
++++ b/activemodel/test/cases/validations/i18n_validation_test.rb
+@@ -481,21 +481,6 @@ def test_validates_with_message_symbol_must_translate_per_model
+     assert_equal ["I am a custom error"], @person.errors[:title]
+   end
+ 
+-  def test_error_messages_prefer_each_models_attribute_then_model_before_its_ancestors
+-    subclass = Class.new(person_class)
+-    subclass.define_singleton_method(:model_name) { ActiveModel::Name.new(self, nil, "SpecialPerson") }
+-
+-    I18n.backend.store_translations "en", activemodel: { errors: { models: {
+-      special_person: { blank: "child model", invalid: "child model", attributes: { title: { invalid: "child attribute" } } },
+-      person: { too_short: "parent model", attributes: { title: { blank: "parent attribute", too_short: "parent fallback" } } }
+-    } } }
+-
+-    person = subclass.new
+-    assert_equal "child attribute", ActiveModel::Error.new(person, :title, :invalid).message
+-    assert_equal "child model", ActiveModel::Error.new(person, :title, :blank).message
+-    assert_equal "parent fallback", ActiveModel::Error.new(person, :title, :too_short).message
+-  end
+-
+   def test_validates_with_message_string
+     person_class.validates_presence_of :title, message: "I am a custom error"
+     @person.title = nil
+diff --git a/activerecord/lib/active_record/associations/association.rb b/activerecord/lib/active_record/associations/association.rb
+index 24ef0b0f69..a9256328bd 100644
+--- a/activerecord/lib/active_record/associations/association.rb
++++ b/activerecord/lib/active_record/associations/association.rb
+@@ -283,12 +283,12 @@ def find_target(async: false)
+             end
+           end
+ 
+-          klass.with_connection do |c|
+-            sc = reflection.association_scope_cache(klass, routes, c) do |params|
+-              as = AssociationScope.create { |_, column| params.bind(column) }
+-              target_scope.merge!(as.scope(self, routes))
+-            end
++          sc = reflection.association_scope_cache(klass, routes) do |params|
++            as = AssociationScope.create { |_, column| params.bind(column) }
++            target_scope.merge!(as.scope(self, routes))
++          end
+ 
++          klass.with_connection do |c|
+             sc.execute(->(name) { owner.read_attr(name) }, c, async: async) do |record|
+               set_inverse_instance(record)
+               set_strict_loading(record)
+diff --git a/activerecord/lib/active_record/associations/association_scope.rb b/activerecord/lib/active_record/associations/association_scope.rb
+index ea130f7f28..22765313d4 100644
+--- a/activerecord/lib/active_record/associations/association_scope.rb
++++ b/activerecord/lib/active_record/associations/association_scope.rb
+@@ -26,7 +26,7 @@ def scope(association, routes = nil)
+         scope = klass.unscoped
+         owner = association.owner
+         routes ||= reflection.association_route_chain(origin_class: owner.class, destination_class: klass)
+-        chain = get_chain(reflection, association, scope, routes)
++        chain = get_chain(reflection, association, scope.alias_tracker, routes)
+ 
+         extensions = reflection.extensions
+         scope.extending!(extensions) unless extensions.empty?
+@@ -96,15 +96,13 @@ def association_route(**)
+           end
+         end
+ 
+-        def get_chain(reflection, association, scope, routes)
++        def get_chain(reflection, association, tracker, routes)
+           name = reflection.name
+           chain = []
+-          tracker = nil
+           reflection.chain.zip(routes) do |refl, route|
+             if chain.empty?
+               chain << Reflection::RuntimeReflection.new(reflection, association, route)
+             else
+-              tracker ||= scope.alias_tracker
+               aliased_table = tracker.aliased_table_for(refl.klass.arel_table) do
+                 refl.alias_candidate(name)
+               end
+diff --git a/activerecord/lib/active_record/associations/disable_joins_association_scope.rb b/activerecord/lib/active_record/associations/disable_joins_association_scope.rb
+index b3f83a017c..09236f6a89 100644
+--- a/activerecord/lib/active_record/associations/disable_joins_association_scope.rb
++++ b/activerecord/lib/active_record/associations/disable_joins_association_scope.rb
+@@ -12,7 +12,7 @@ def scope(association, routes = nil)
+         owner = association.owner
+         unscoped = association.klass.unscoped
+         routes ||= source_reflection.association_route_chain(origin_class: owner.class, destination_class: association.klass)
+-        reverse_chain = get_chain(source_reflection, association, unscoped, routes).reverse
++        reverse_chain = get_chain(source_reflection, association, unscoped.alias_tracker, routes).reverse
+ 
+         first_route = reverse_chain.first.association_route
+         lookup = Lookup.new(ids: [first_route.origin_key.value_of(owner)], order_rank: 0)
+diff --git a/activerecord/lib/active_record/associations/join_dependency/join_association.rb b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+index 52a7f4e5fe..9fff8538fa 100644
+--- a/activerecord/lib/active_record/associations/join_dependency/join_association.rb
++++ b/activerecord/lib/active_record/associations/join_dependency/join_association.rb
+@@ -28,7 +28,7 @@ def join_constraints(foreign_table, foreign_klass, join_type, alias_tracker)
+ 
+           reflection_chain = reflection.chain
+           reflection_chain.each_with_index do |reflection, index|
+-            table, terminated = yield reflection, reflection_chain.drop(index)
++            table, terminated = yield reflection, reflection_chain[index..]
+             @table ||= table
+ 
+             if terminated
+diff --git a/activerecord/lib/active_record/associations/through_association.rb b/activerecord/lib/active_record/associations/through_association.rb
+index 885677eee7..02726275e9 100644
+--- a/activerecord/lib/active_record/associations/through_association.rb
++++ b/activerecord/lib/active_record/associations/through_association.rb
+@@ -91,16 +91,9 @@ def construct_join_attributes(*records, query: false)
+         # to try to properly support stale-checking for nested associations.
+         def stale_state
+           if through_reflection.belongs_to?
+-            foreign_key = through_reflection.foreign_key
+-
+-            if foreign_key.instance_of?(String)
+-              value = owner.read_attr(foreign_key)
+-              [value] if value
+-            else
+-              Array(foreign_key).filter_map do |foreign_key_column|
+-                owner.read_attr(foreign_key_column)
+-              end.presence
+-            end
++            Array(through_reflection.foreign_key).filter_map do |foreign_key_column|
++              owner.read_attr(foreign_key_column)
++            end.presence
+           end
+         end
+ 
+diff --git a/activerecord/lib/active_record/attribute_methods/time_zone_conversion.rb b/activerecord/lib/active_record/attribute_methods/time_zone_conversion.rb
+index d6cfdb0e08..e725ef34cc 100644
+--- a/activerecord/lib/active_record/attribute_methods/time_zone_conversion.rb
++++ b/activerecord/lib/active_record/attribute_methods/time_zone_conversion.rb
+@@ -9,10 +9,7 @@ class TimeZoneConverter < ActiveSupport::Delegation::DelegateClass(Type::Value)
+         include Type::QueryPredicates::Decorator
+ 
+         def self.new(subtype)
+-          return subtype if self === subtype
+-
+-          converter = super
+-          converter.instance_of?(TimeZoneConverter) && subtype.frozen? ? converter.freeze : converter
++          self === subtype ? subtype : super
+         end
+ 
+         def subtype
+diff --git a/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb b/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb
+index d0d877d565..d625964836 100644
+--- a/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb
++++ b/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb
+@@ -212,7 +212,7 @@ def initialize
+         end
+ 
+         def lease(context)
+-          self[context] || @lease_mutex.synchronize do
++          @lease_mutex.synchronize do
+             fetch_or_store(context) do
+               Lease.new(@terminated_flag)
+             end
+diff --git a/activerecord/lib/active_record/connection_adapters/abstract/database_statements.rb b/activerecord/lib/active_record/connection_adapters/abstract/database_statements.rb
+index 731b8bc238..9e86f7d26f 100644
+--- a/activerecord/lib/active_record/connection_adapters/abstract/database_statements.rb
++++ b/activerecord/lib/active_record/connection_adapters/abstract/database_statements.rb
+@@ -63,7 +63,7 @@ def cacheable_query(klass, arel) # :nodoc:
+           collector = collector()
+           collector.retryable = true
+           sql, binds = visitor.compile(arel.ast, collector)
+-          query = klass.query(sql.freeze, retryable: collector.retryable)
++          query = klass.query(sql, retryable: collector.retryable)
+         else
+           collector = klass.partial_query_collector
+           collector.retryable = true
+@@ -908,8 +908,6 @@ def finish_intent_log(intent, exception: nil) # :nodoc:
+       end
+ 
+       def finalize_remaining_intents # :nodoc:
+-        return if @unfinalized_intents.empty?
+-
+         intents = @unfinalized_intents
+         @unfinalized_intents = []
+ 
+@@ -958,11 +956,8 @@ def perform_query(raw_connection, intent)
+           raise NotImplementedError
+         end
+ 
+-        NO_WARNINGS = [].freeze
+-        private_constant :NO_WARNINGS
+-
+         def collect_warnings(raw_result)
+-          NO_WARNINGS
++          []
+         end
+ 
+         # Receive a native adapter result object and returns an ActiveRecord::Result object.
+diff --git a/activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb b/activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb
+index 13127995a5..872ec80467 100644
+--- a/activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb
++++ b/activerecord/lib/active_record/connection_adapters/abstract/query_cache.rb
+@@ -39,9 +39,9 @@ def #{method_name}(...)
+ 
+       # This is the actual query cache store.
+       #
+-      # It has an internal hash whose keys are either SQL strings, or Key
+-      # structs of the SQL string and its binds, if there are binds. The hash
+-      # values are their corresponding ActiveRecord::Result objects.
++      # It has an internal hash whose keys are either SQL strings, or arrays of
++      # two elements [SQL string, binds], if there are binds. The hash values
++      # are their corresponding ActiveRecord::Result objects.
+       #
+       # Keeping the hash size under max size is achieved with LRU eviction.
+       #
+@@ -50,12 +50,6 @@ def #{method_name}(...)
+       # down below). The version value may be externally changed as a way to
+       # signal cache invalidation, that is why all methods have a guard for it.
+       class Store # :nodoc:
+-        Key = Struct.new(:sql, :binds, :hash) do
+-          def initialize(sql, binds)
+-            super(sql, binds, [sql, binds].hash)
+-          end
+-        end
+-
+         attr_accessor :enabled, :dirties
+         alias_method :enabled?, :enabled
+         alias_method :dirties?, :dirties
+@@ -289,7 +283,7 @@ def unset_query_cache!
+         end
+ 
+         def lookup_sql_cache(sql, name, binds)
+-          key = binds.empty? ? sql : Store::Key.new(sql, binds)
++          key = binds.empty? ? sql : [sql, binds]
+ 
+           result = nil
+           @lock.synchronize do
+@@ -307,7 +301,7 @@ def lookup_sql_cache(sql, name, binds)
+         end
+ 
+         def cache_sql(sql, name, binds)
+-          key = binds.empty? ? sql : Store::Key.new(sql, binds)
++          key = binds.empty? ? sql : [sql, binds]
+           result = nil
+           hit = true
+ 
+diff --git a/activerecord/lib/active_record/connection_adapters/abstract_mysql_adapter.rb b/activerecord/lib/active_record/connection_adapters/abstract_mysql_adapter.rb
+index a73c0aef96..b65b2d310c 100644
+--- a/activerecord/lib/active_record/connection_adapters/abstract_mysql_adapter.rb
++++ b/activerecord/lib/active_record/connection_adapters/abstract_mysql_adapter.rb
+@@ -1038,7 +1038,7 @@ def extended_type_map_key
+         end
+ 
+         def collect_warnings(_initial_result)
+-          return super if ActiveRecord.db_warnings_action.nil? || @raw_connection.warning_count == 0
++          return [] if ActiveRecord.db_warnings_action.nil? || @raw_connection.warning_count == 0
+ 
+           warning_count = @raw_connection.warning_count
+           result = @raw_connection.query("SHOW WARNINGS")
+diff --git a/activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb b/activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb
+index b1f8742d55..414b982850 100644
+--- a/activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb
++++ b/activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb
+@@ -242,22 +242,25 @@ def perform_query(raw_connection, intent)
+           end
+ 
+           def cast_result(result)
+-            ar_result = if (fields = result.fields).empty?
++            ar_result = if result.fields.empty?
+               ActiveRecord::Result.empty(affected_rows: result.cmd_tuples)
+             else
++              fields = result.fields
+               types = Array.new(fields.size)
+-              missing_oids = nil
++              field_types = Array.new(fields.size)
++              missing_oids = []
+ 
+               fields.size.times do |index|
+                 ftype = result.ftype(index)
+-                (missing_oids ||= []) << ftype unless type_map.key?(ftype)
++                field_types[index] = ftype
++                missing_oids << ftype unless type_map.key?(ftype)
+               end
+ 
+-              if missing_oids
++              if missing_oids.any?
+                 load_additional_types(missing_oids)
+ 
+                 fields.size.times do |index|
+-                  ftype = result.ftype(index)
++                  ftype = field_types[index]
+                   next if type_map.key?(ftype)
+ 
+                   register_unknown_oid_type(ftype, fields[index])
+@@ -265,7 +268,7 @@ def cast_result(result)
+               end
+ 
+               fields.size.times do |index|
+-                ftype = result.ftype(index)
++                ftype = field_types[index]
+                 fmod  = result.fmod(index)
+                 types[index] = get_oid_type(ftype, fmod, fields[index])
+               end
+@@ -288,8 +291,6 @@ def build_truncate_statements(table_names)
+           end
+ 
+           def collect_warnings(_result)
+-            return super if @notice_receiver_sql_warnings.empty?
+-
+             warnings, @notice_receiver_sql_warnings = @notice_receiver_sql_warnings, []
+             warnings
+           end
+diff --git a/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb b/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb
+index e0f9be5d69..41d3a6d710 100644
+--- a/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb
++++ b/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb
+@@ -1211,11 +1211,7 @@ def retryable_query_error?(exception)
+         def get_oid_type(oid, fmod, column_name, sql_type = "")
+           load_additional_types([oid]) unless type_map.key?(oid)
+ 
+-          if sql_type.empty?
+-            type_map.fetch_result_type(oid, fmod) { register_unknown_oid_type(oid, column_name) }
+-          else
+-            type_map.fetch(oid, fmod, sql_type) { register_unknown_oid_type(oid, column_name) }
+-          end
++          type_map.fetch(oid, fmod, sql_type) { register_unknown_oid_type(oid, column_name) }
+         end
+ 
+         def load_additional_types(oids)
+@@ -1300,19 +1296,18 @@ def sql_key(sql)
+         # the statement key.
+         def prepare_statement(sql, binds, conn)
+           sql_key = sql_key(sql)
+-          if (stmt = @statements[sql_key])
+-            return stmt
+-          end
+-
+-          nextkey = @statements.next_key
+-          begin
+-            conn.send_prepare(nextkey, sql)
+-            result = get_result(conn)
+-            result&.check
+-          rescue => e
+-            raise translate_exception_class(e, sql, binds)
++          unless @statements.key? sql_key
++            nextkey = @statements.next_key
++            begin
++              conn.send_prepare(nextkey, sql)
++              result = get_result(conn)
++              result&.check
++            rescue => e
++              raise translate_exception_class(e, sql, binds)
++            end
++            @statements[sql_key] = nextkey
+           end
+-          @statements[sql_key] = nextkey
++          @statements[sql_key]
+         end
+ 
+         # Connects to a PostgreSQL server and sets up the adapter depending on the
+diff --git a/activerecord/lib/active_record/connection_adapters/sqlite3/database_statements.rb b/activerecord/lib/active_record/connection_adapters/sqlite3/database_statements.rb
+index 73e559051b..b9a04896ec 100644
+--- a/activerecord/lib/active_record/connection_adapters/sqlite3/database_statements.rb
++++ b/activerecord/lib/active_record/connection_adapters/sqlite3/database_statements.rb
+@@ -138,7 +138,8 @@ def perform_query(raw_connection, intent)
+               raw_connection.execute_batch2(intent.processed_sql)
+             else
+               stmt = if intent.prepare
+-                (@statements[intent.processed_sql] ||= raw_connection.prepare(intent.processed_sql)).reset!
++                @statements[intent.processed_sql] ||= raw_connection.prepare(intent.processed_sql)
++                @statements[intent.processed_sql].reset!
+               else
+                 # Don't cache statements if they are not prepared.
+                 raw_connection.prepare(intent.processed_sql)
+@@ -166,8 +167,7 @@ def perform_query(raw_connection, intent)
+                     0
+                   end
+ 
+-                  result_type_map = type_map
+-                  ActiveRecord::Result.new(stmt.columns, rows, stmt.types.map { |t| result_type_map.lookup(t) }, affected_rows: affected_rows)
++                  ActiveRecord::Result.new(stmt.columns, rows, stmt.types.map { |t| type_map.lookup(t) }, affected_rows: affected_rows)
+                 end
+               ensure
+                 stmt.close unless intent.prepare
+diff --git a/activerecord/lib/active_record/delegated_type.rb b/activerecord/lib/active_record/delegated_type.rb
+index 983fcb70f0..7b414ae0c7 100644
+--- a/activerecord/lib/active_record/delegated_type.rb
++++ b/activerecord/lib/active_record/delegated_type.rb
+@@ -277,7 +277,6 @@ def define_delegated_type_methods(role, types:, options:)
+         primary_key = options[:primary_key] || "id"
+         role_type = options[:foreign_type] || "#{role}_type"
+         role_id   = options[:foreign_key] || "#{role}_id"
+-        role_class = :"#{role}_class"
+ 
+         define_singleton_method "#{role}_types" do
+           types.map(&:to_s)
+@@ -288,11 +287,11 @@ def define_delegated_type_methods(role, types:, options:)
+         end
+ 
+         define_method "#{role}_name" do
+-          public_send(role_class).model_name.singular.inquiry
++          public_send("#{role}_class").model_name.singular.inquiry
+         end
+ 
+         define_method "build_#{role}" do |*params|
+-          public_send("#{role}=", public_send(role_class).new(*params))
++          public_send("#{role}=", public_send("#{role}_class").new(*params))
+         end
+ 
+         types.each do |type|
+diff --git a/activerecord/lib/active_record/enum.rb b/activerecord/lib/active_record/enum.rb
+index fbd27d4df5..03a7b36b86 100644
+--- a/activerecord/lib/active_record/enum.rb
++++ b/activerecord/lib/active_record/enum.rb
+@@ -326,8 +326,7 @@ def _enum(enum_name, values, prefix: nil, suffix: nil, scopes: true, instance_me
+           subtype = subtype.subtype if EnumType === subtype
+           deprecate_enum_array_on_string_column(name, mapping.labels) if mapping.deprecated_on?(subtype)
+ 
+-          enum_type = EnumType.new(name, mapping.for_type(subtype), subtype, raise_on_invalid_values: !validate)
+-          subtype.frozen? ? enum_type.freeze : enum_type
++          EnumType.new(name, mapping.for_type(subtype), subtype, raise_on_invalid_values: !validate)
+         end
+ 
+         value_method_names = []
+diff --git a/activerecord/lib/active_record/querying.rb b/activerecord/lib/active_record/querying.rb
+index 556c17f1d3..8c597e9696 100644
+--- a/activerecord/lib/active_record/querying.rb
++++ b/activerecord/lib/active_record/querying.rb
+@@ -114,7 +114,7 @@ def _load_from_sql(result_set, &block) # :nodoc:
+           }
+         else
+           # Instantiate a homogeneous set
+-          result_set.map_rows_for_attributes(attributes_builder) { |row, indexes|
++          result_set.map_rows(attributes_builder.indexes) { |row, indexes|
+             instantiate_instance_of(self, row, indexes, &block)
+           }
+         end
+diff --git a/activerecord/lib/active_record/railties/controller_runtime.rb b/activerecord/lib/active_record/railties/controller_runtime.rb
+index df23757c40..4ccc02878e 100644
+--- a/activerecord/lib/active_record/railties/controller_runtime.rb
++++ b/activerecord/lib/active_record/railties/controller_runtime.rb
+@@ -16,7 +16,7 @@ def log_process_action(payload)
+             queries_count = payload[:queries_count] || 0
+             cached_queries_count = payload[:cached_queries_count] || 0
+             messages << ("ActiveRecord: %.1fms (%d %s, %d cached)" % [db_runtime.to_f, queries_count,
+-                                                                      queries_count == 1 ? "query" : "queries", cached_queries_count])
++                                                                      "query".pluralize(queries_count), cached_queries_count])
+           end
+ 
+           messages
+diff --git a/activerecord/lib/active_record/reflection.rb b/activerecord/lib/active_record/reflection.rb
+index eb04da6119..481246a808 100644
+--- a/activerecord/lib/active_record/reflection.rb
++++ b/activerecord/lib/active_record/reflection.rb
+@@ -394,9 +394,11 @@ def without_source_type # :nodoc:
+         self
+       end
+ 
+-      def association_scope_cache(klass, routes, connection, &block)
++      def association_scope_cache(klass, routes, &block)
+         key = [self, *routes]
+-        klass.cached_find_by_statement(connection, key, &block)
++        klass.with_connection do |connection|
++          klass.cached_find_by_statement(connection, key, &block)
++        end
+       end
+ 
+       def association_route_for_join(origin_class, destination_class: klass)
+@@ -968,11 +970,6 @@ def collect_join_chain
+         [self]
+       end
+ 
+-      # The scopes of the chain, which is only this reflection.
+-      def constraints
+-        scopes
+-      end
+-
+       # Pass the concrete target class for polymorphic associations.
+       def clear_association_scope_cache(klass = self.klass) # :nodoc:
+         AssociationRoute::Cache.clear(self)
+@@ -1534,11 +1531,11 @@ def association_route_chain(origin_class: active_record, destination_class: klas
+         end
+       end
+ 
+-      def association_scope_cache(klass, routes, connection, &block)
++      def association_scope_cache(klass, routes, &block)
+         # The default scopes of the through models are part of the statement and
+         # can change between loads.
+         if chain.drop(1).any? { |reflection| reflection.klass.has_default_scope? }
+-          StatementCache.create(connection, &block)
++          klass.with_connection { |connection| StatementCache.create(connection, &block) }
+         else
+           super
+         end
+diff --git a/activerecord/lib/active_record/relation.rb b/activerecord/lib/active_record/relation.rb
+index 48b6631da0..8cd0650e53 100644
+--- a/activerecord/lib/active_record/relation.rb
++++ b/activerecord/lib/active_record/relation.rb
+@@ -1502,7 +1502,7 @@ def pluck_from_records(*column_names) # :nodoc:
+       relation ? relation.pluck(*column_names) : pluck(*column_names).uniq
+     end
+ 
+-    def alias_tracker(joins = FROZEN_EMPTY_ARRAY, aliases = nil) # :nodoc:
++    def alias_tracker(joins = [], aliases = nil) # :nodoc:
+       ActiveRecord::Associations::AliasTracker.create(model.connection_pool, table.name, joins, aliases,
+         limits_per_record: !skip_limits_per_record_value)
+     end
+@@ -1687,7 +1687,7 @@ def exec_main_query(async: false)
+             end
+           else
+             model.with_connection do |c|
+-              model._query_by_sql(c, arel, FROZEN_EMPTY_ARRAY, async: async)
++              model._query_by_sql(c, arel, async: async)
+             end
+           end
+         end
+diff --git a/activerecord/lib/active_record/relation/merger.rb b/activerecord/lib/active_record/relation/merger.rb
+index 30afa836bc..c5d87b58fd 100644
+--- a/activerecord/lib/active_record/relation/merger.rb
++++ b/activerecord/lib/active_record/relation/merger.rb
+@@ -48,7 +48,8 @@ class Merger # :nodoc:
+ 
+       def initialize(relation, other)
+         @relation = relation
+-        @values   = other.values_for_merge
++        @shared_values = other.values_for_merge
++        @values   = @shared_values.dup
+         @other    = other
+       end
+ 
+@@ -58,16 +59,13 @@ def initialize(relation, other)
+                         :order, :fallback_order, :reverse_order, :lock, :create_with, :reordering, :with, :with_recursive,
+                         :distinct_on
+                       ]).freeze
+-      NORMAL_VALUE_BANG_METHODS = NORMAL_VALUES.index_with { |name| :"#{name}!" }.freeze
+ 
+       def merge
+-        return relation if other_contributes_nothing? && where_and_having_clauses_empty?
+-
+         # Merging a relation's values into themselves is a no-op, and `unscope!`
+         # would delete them while they are read.
+-        return relation if values.equal?(relation.values_for_merge)
++        return relation if @shared_values.equal?(relation.values_for_merge)
+ 
+-        NORMAL_VALUE_BANG_METHODS.each do |name, bang_method|
++        NORMAL_VALUES.each do |name|
+           value = if name == :unscope
+             other.table_name_qualified_unscope_values
+           else
+@@ -78,7 +76,7 @@ def merge
+           # `false.blank?` returns `true`, so there needs to be an extra check so that explicit `false` values
+           # don't fall through the cracks.
+           unless value.nil? || (value.blank? && false != value)
+-            relation.public_send(bang_method, *value)
++            relation.public_send(:"#{name}!", *value)
+           end
+         end
+ 
+@@ -97,18 +95,6 @@ def merge
+       end
+ 
+       private
+-        # `Post.none.only(:order)` removes the WHERE clause from `Post.none`,
+-        # but the merge must still make the receiver return no records.
+-        def other_contributes_nothing?
+-          values.empty? && !other.null_relation?
+-        end
+-
+-        # Merging an empty WHERE or HAVING clause into a nonempty one can
+-        # remove duplicate predicates from the receiver.
+-        def where_and_having_clauses_empty?
+-          relation.where_clause.empty? && relation.having_clause.empty?
+-        end
+-
+         def merge_select_values
+           return if other.select_values.empty?
+ 
+@@ -211,7 +197,7 @@ def merge_multi_values
+           relation._fallback_order!(other.fallback_order_values.dup) if other.fallback_order_values.any?
+ 
+           relation.with_values |= other.with_values unless other.with_values.empty?
+-          relation.extending!(*other.extensions) unless other.extensions.empty?
++          relation.extending!(*other.extensions)
+         end
+ 
+         def merge_single_values
+diff --git a/activerecord/lib/active_record/relation/predicate_builder/array_handler.rb b/activerecord/lib/active_record/relation/predicate_builder/array_handler.rb
+index 1437fd90ed..a0e3603cdf 100644
+--- a/activerecord/lib/active_record/relation/predicate_builder/array_handler.rb
++++ b/activerecord/lib/active_record/relation/predicate_builder/array_handler.rb
+@@ -14,7 +14,7 @@ def call(attribute, value)
+ 
+         values = value.map { |x| x.respond_to?(:id) ? x.id : x }
+         nils = values.compact!
+-        ranges = values.extract! { |v| v.is_a?(Range) } if values.any? { |v| v.is_a?(Range) }
++        ranges = values.extract! { |v| v.is_a?(Range) }
+         blanks = values.extract! { |v| normalized_to_nil?(attribute, v) } if attribute.type_caster.normalized?
+ 
+         values_predicate =
+@@ -34,7 +34,7 @@ def call(attribute, value)
+           values_predicate = values_predicate.or(predicate_builder.build(attribute, blanks.first))
+         end
+ 
+-        if ranges.nil?
++        if ranges.empty?
+           values_predicate
+         else
+           array_predicates = ranges.map! { |range| predicate_builder.build(attribute, range) }
+diff --git a/activerecord/lib/active_record/relation/query_methods.rb b/activerecord/lib/active_record/relation/query_methods.rb
+index 7b95e345e6..e530418c3b 100644
+--- a/activerecord/lib/active_record/relation/query_methods.rb
++++ b/activerecord/lib/active_record/relation/query_methods.rb
+@@ -2603,7 +2603,7 @@ def build_select(arel)
+         if context.ignored_columns.any? || model.enumerate_columns_in_select_statements || context.only_columns.any?
+           arel.project(*context.mapped_table.column_names.map { |field| table[field] })
+         else
+-          arel.projections << table[Arel.star]
++          arel.project(table[Arel.star])
+         end
+       end
+ 
+diff --git a/activerecord/lib/active_record/relation/spawn_methods.rb b/activerecord/lib/active_record/relation/spawn_methods.rb
+index 0e873436b6..5680bf7c7c 100644
+--- a/activerecord/lib/active_record/relation/spawn_methods.rb
++++ b/activerecord/lib/active_record/relation/spawn_methods.rb
+@@ -72,7 +72,7 @@ def merge_into(relation) # :nodoc:
+     # ```
+     def except(*skips)
+       skips |= [:with_recursive] if skips.include?(:with)
+-      relation_with @values.except(*skips)
++      relation_with values.except(*skips)
+     end
+ 
+     # Keeps only the condition(s) specified in `onlies` in the query, removing all others.
+@@ -83,7 +83,7 @@ def except(*skips)
+     # ```
+     def only(*onlies)
+       onlies |= [:with_recursive] if onlies.include?(:with)
+-      relation_with @values.slice(*onlies)
++      relation_with values.slice(*onlies)
+     end
+ 
+     private
+diff --git a/activerecord/lib/active_record/relation/where_clause.rb b/activerecord/lib/active_record/relation/where_clause.rb
+index f319f59d71..9471d285ae 100644
+--- a/activerecord/lib/active_record/relation/where_clause.rb
++++ b/activerecord/lib/active_record/relation/where_clause.rb
+@@ -27,9 +27,7 @@ def |(other)
+       end
+ 
+       def merge(other)
+-        return EMPTY if EMPTY.equal?(self) && EMPTY.equal?(other)
+-
+-        predicates = empty? ? self.predicates : except_predicates(other.extract_attributes)
++        predicates = except_predicates(other.extract_attributes)
+ 
+         WhereClause.new(predicates | other.predicates)
+       end
+@@ -67,12 +65,8 @@ def to_h(table_name = nil, equality_only: false)
+       end
+ 
+       def ast
+-        if predicates.size == 1 && (node = predicates.first) && !node.eql?("")
+-          wrap_sql_literal(node)
+-        else
+-          nodes = predicates_with_wrapped_sql_literals
+-          nodes.one? ? nodes.first : Arel::Nodes::And.new(nodes)
+-        end
++        predicates = predicates_with_wrapped_sql_literals
++        predicates.one? ? predicates.first : Arel::Nodes::And.new(predicates)
+       end
+ 
+       def ==(other)
+@@ -116,7 +110,8 @@ def contradiction?
+       # `outer_tables` are the tables that the query has without the joins of the
+       # scope, so comparing a column with one of theirs needs none of those joins.
+       def references_other_tables?(table, outer_tables = nil)
+-        predicates.any? { |node| predicate_references_other_table?(node, table, outer_tables) }
++        _, others = partition_by_table(table, outer_tables)
++        !others.empty?
+       end
+ 
+       # False if in doubt, such as for a subquery or an SQL string.
+@@ -153,8 +148,6 @@ def self.names_table?(sql, name)
+       # Splits into the predicates only on `table` and the others, such as the
+       # ones on other tables or SQL strings.
+       def partition_by_table(table, outer_tables = nil)
+-        return [self, WhereClause.empty] unless references_other_tables?(table, outer_tables)
+-
+         others, own = predicates.partition { |node| predicate_references_other_table?(node, table, outer_tables) }
+         [WhereClause.new(own), WhereClause.new(others)]
+       end
+@@ -317,13 +310,13 @@ def invert_predicate(node)
+         end
+ 
+         def except_predicates(columns)
+-          return predicates if columns.empty? || predicates.empty?
++          return predicates if columns.empty?
+ 
+           attrs = columns.extract! { |node| node.is_a?(Arel::Attribute) }
+-          non_attrs = columns.extract! { |node| node.is_a?(Arel::Predications) } unless columns.empty?
++          non_attrs = columns.extract! { |node| node.is_a?(Arel::Predications) }
+ 
+           predicates.reject do |node|
+-            if non_attrs && !non_attrs.empty? && equality_node?(node) && node.left.is_a?(Arel::Predications)
++            if !non_attrs.empty? && equality_node?(node) && node.left.is_a?(Arel::Predications)
+               non_attrs.include?(node.left)
+             end || Arel.fetch_attribute(node) do |attr|
+               attrs.include?(attr) || columns.include?(attr.name.to_s)
+@@ -332,24 +325,21 @@ def except_predicates(columns)
+         end
+ 
+         def predicates_with_wrapped_sql_literals
+-          nodes = []
+-          predicates.each do |node|
+-            next if node.eql?("")
+-
+-            nodes << wrap_sql_literal(node)
+-          end
+-          nodes
+-        end
+-
+-        def wrap_sql_literal(node)
+-          case node
+-          when Arel::Nodes::SqlLiteral, Arel::Nodes::BoundSqlLiteral, ::String
+-            Arel::Nodes::Grouping.new(node)
+-          else node
++          non_empty_predicates.map do |node|
++            case node
++            when Arel::Nodes::SqlLiteral, Arel::Nodes::BoundSqlLiteral, ::String
++              Arel::Nodes::Grouping.new(node)
++            else node
++            end
+           end
+         end
+ 
+         EMPTY = new([].freeze).freeze
++        ARRAY_WITH_EMPTY_STRING = [""].freeze
++
++        def non_empty_predicates
++          predicates - ARRAY_WITH_EMPTY_STRING
++        end
+ 
+         def extract_node_value(node)
+           if node.respond_to?(:value_before_type_cast)
+diff --git a/activerecord/lib/active_record/result.rb b/activerecord/lib/active_record/result.rb
+index ca525a8dd7..19fb2114d9 100644
+--- a/activerecord/lib/active_record/result.rb
++++ b/activerecord/lib/active_record/result.rb
+@@ -219,19 +219,6 @@ def map_rows(column_map) # :nodoc:
+       @rows.map { |row| yield layout.build(row), indexes }
+     end
+ 
+-    # Skips building a RowLayout when the rows are already in the builder's slot order.
+-    #: [T] (ActiveModel::AttributeSet::Builder) { (Array[untyped], Hash[String, Integer] | ActiveModel::IndexedRow::ExtendedIndexes) -> T } -> Array[T]
+-    def map_rows_for_attributes(builder, &block) # :nodoc:
+-      indexes = builder.indexes
+-      names = builder.names
+-      # Ignored columns can leave holes in the builder's slots.
+-      if names.size == indexes.size && names.eql?(@columns)
+-        @rows.map { |row| yield row, indexes }
+-      else
+-        map_rows(indexes, &block)
+-      end
+-    end
+-
+     # Like #map_rows, but each row is laid out for the column map that
+     # +column_map_for+ returns for that row's value of +column_name+, and
+     # that value is yielded with the row. +column_map_for+ is called once
+diff --git a/activerecord/lib/active_record/scoping/named.rb b/activerecord/lib/active_record/scoping/named.rb
+index 474b3a9a25..3fe33a6684 100644
+--- a/activerecord/lib/active_record/scoping/named.rb
++++ b/activerecord/lib/active_record/scoping/named.rb
+@@ -74,12 +74,12 @@ def all_queries_scope # :nodoc:
+         end
+ 
+         def default_extensions # :nodoc:
+-          return Relation::FROZEN_EMPTY_ARRAY unless has_default_scope?
++          return [] unless has_default_scope?
+ 
+           if scope = scope_for_association || build_default_scope
+             scope.extensions
+           else
+-            Relation::FROZEN_EMPTY_ARRAY
++            []
+           end
+         end
+ 
+@@ -215,21 +215,10 @@ def scope(name, body, &block)
+           scope_method =
+             if body.respond_to?(:to_proc)
+               scope_body = ActiveSupport::Ractors.try_shareable_proc(&body)
+-              if scope_body.lambda? && scope_body.parameters.empty?
+-                # A lambda without parameters raises ArgumentError for any
+-                # argument, so the method can take none and skip allocating
+-                # an empty rest Array and kwrest Hash per call.
+-                proc do
+-                  scope = all._exec_scope(&scope_body)
+-                  scope = scope.extending(extension) if extension
+-                  scope
+-                end
+-              else
+-                proc do |*args, **kwargs|
+-                  scope = all._exec_scope(*args, **kwargs, &scope_body)
+-                  scope = scope.extending(extension) if extension
+-                  scope
+-                end
++              proc do |*args, **kwargs|
++                scope = all._exec_scope(*args, **kwargs, &scope_body)
++                scope = scope.extending(extension) if extension
++                scope
+               end
+             else
+               callable = body
+diff --git a/activerecord/lib/active_record/timestamp.rb b/activerecord/lib/active_record/timestamp.rb
+index 529e4093de..7c77dd53c4 100644
+--- a/activerecord/lib/active_record/timestamp.rb
++++ b/activerecord/lib/active_record/timestamp.rb
+@@ -139,11 +139,10 @@ def create_or_update(touch: true, **)
+ 
+     def record_update_timestamps
+       if @_touch_record && should_record_timestamps?
+-        current_time = nil
++        current_time = current_time_from_proper_timezone
+ 
+         timestamp_attributes_for_update_in_model.each do |column|
+           next if will_save_change_to_attribute?(column)
+-          current_time ||= current_time_from_proper_timezone
+           _write_attribute(column, current_time)
+         end
+       end
+diff --git a/activerecord/lib/active_record/type/hash_lookup_type_map.rb b/activerecord/lib/active_record/type/hash_lookup_type_map.rb
+index 3ff728720f..3002615def 100644
+--- a/activerecord/lib/active_record/type/hash_lookup_type_map.rb
++++ b/activerecord/lib/active_record/type/hash_lookup_type_map.rb
+@@ -8,7 +8,6 @@ def initialize
+         @cache = Concurrent::Map.new do |h, key|
+           h.fetch_or_store(key, Concurrent::Map.new)
+         end
+-        @result_type_keys = Concurrent::Map.new
+       end
+ 
+       def lookup(lookup_key, *args)
+@@ -21,25 +20,6 @@ def fetch(lookup_key, *args, &block)
+         end
+       end
+ 
+-      # Same as <tt>fetch(lookup_key, modifier, "")</tt>, for lookups without a
+-      # SQL type, such as PostgreSQL result columns. The <tt>[modifier, ""]</tt>
+-      # cache key is reused once a type was cached under it, instead of a new
+-      # Array on every call, and dropped with the cached types (#register_type,
+-      # #clear).
+-      def fetch_result_type(lookup_key, modifier, &block)
+-        unless args = @result_type_keys[modifier]
+-          args = [modifier, ""].freeze
+-          new_key = true
+-        end
+-
+-        type = @cache[lookup_key].fetch_or_store(args) do
+-          perform_fetch(lookup_key, *args, &block)
+-        end
+-        # Only after the type was cached, so failed lookups retain nothing.
+-        @result_type_keys.put_if_absent(modifier, args) if new_key
+-        type
+-      end
+-
+       def register_type(key, value = nil, &block)
+         raise ::ArgumentError unless value || block
+ 
+@@ -50,13 +30,11 @@ def register_type(key, value = nil, &block)
+           @mapping[key] = proc { value }
+         end
+         @cache.clear
+-        @result_type_keys.clear
+       end
+ 
+       def clear
+         @mapping.clear
+         @cache.clear
+-        @result_type_keys.clear
+       end
+ 
+       def alias_type(type, alias_type)
+diff --git a/activerecord/lib/arel/nodes/window.rb b/activerecord/lib/arel/nodes/window.rb
+index 336539edc0..9341c9d1ec 100644
+--- a/activerecord/lib/arel/nodes/window.rb
++++ b/activerecord/lib/arel/nodes/window.rb
+@@ -13,7 +13,7 @@ def initialize
+ 
+       def order(*expr)
+         # FIXME: We SHOULD NOT be converting these to SqlLiteral automatically
+-        @orders.concat expr.map! { |x|
++        @orders.concat expr.map { |x|
+           String === x || Symbol === x ? Nodes::SqlLiteral.new(x.to_s) : x
+         }
+         self
+@@ -21,7 +21,7 @@ def order(*expr)
+ 
+       def partition(*expr)
+         # FIXME: We SHOULD NOT be converting these to SqlLiteral automatically
+-        @partitions.concat expr.map! { |x|
++        @partitions.concat expr.map { |x|
+           String === x || Symbol === x ? Nodes::SqlLiteral.new(x.to_s) : x
+         }
+         self
+diff --git a/activerecord/lib/arel/select_manager.rb b/activerecord/lib/arel/select_manager.rb
+index 737ddea4c3..1a0c6d7e29 100644
+--- a/activerecord/lib/arel/select_manager.rb
++++ b/activerecord/lib/arel/select_manager.rb
+@@ -147,7 +147,7 @@ def window(name)
+     def project(*projections)
+       # FIXME: converting these to SQLLiterals is probably not good, but
+       # rails tests require it.
+-      @ctx.projections.concat projections.map! { |x|
++      @ctx.projections.concat projections.map { |x|
+         STRING_OR_SYMBOL_CLASS.include?(x.class) ? Nodes::SqlLiteral.new(x.to_s) : x
+       }
+       self
+@@ -188,7 +188,7 @@ def distinct_on(*columns)
+ 
+     def order(*expr)
+       # FIXME: We SHOULD NOT be converting these to SqlLiteral automatically
+-      @ast.orders.concat expr.map! { |x|
++      @ast.orders.concat expr.map { |x|
+         STRING_OR_SYMBOL_CLASS.include?(x.class) ? Nodes::SqlLiteral.new(x.to_s) : x
+       }
+       self
+diff --git a/activerecord/test/cases/adapters/postgresql/type_map_registration_test.rb b/activerecord/test/cases/adapters/postgresql/type_map_registration_test.rb
+index f9142f45b0..95250bf2d4 100644
+--- a/activerecord/test/cases/adapters/postgresql/type_map_registration_test.rb
++++ b/activerecord/test/cases/adapters/postgresql/type_map_registration_test.rb
+@@ -36,20 +36,4 @@ def test_custom_type_is_registered
+     type_map = ActiveRecord::Base.lease_connection.send(:type_map)
+     assert type_map.key?("test_custom")
+   end
+-
+-  def test_result_column_types_follow_type_map_changes
+-    connection = ActiveRecord::Base.lease_connection
+-    connection.reload_type_map
+-    sql = "SELECT 1.5::numeric(5,1) AS amount"
+-    assert_kind_of ActiveRecord::ConnectionAdapters::PostgreSQL::OID::Decimal, connection.select_all(sql).column_types["amount"]
+-
+-    custom = ActiveRecord::Type::String.new
+-    connection.send(:type_map).register_type(1700, custom) # numeric
+-    assert_same custom, connection.select_all(sql).column_types["amount"]
+-
+-    connection.reload_type_map
+-    assert_kind_of ActiveRecord::ConnectionAdapters::PostgreSQL::OID::Decimal, connection.select_all(sql).column_types["amount"]
+-  ensure
+-    connection&.reload_type_map
+-  end
+ end
+diff --git a/activerecord/test/cases/association_route_test.rb b/activerecord/test/cases/association_route_test.rb
+index 859cc93a07..722aebeb89 100644
+--- a/activerecord/test/cases/association_route_test.rb
++++ b/activerecord/test/cases/association_route_test.rb
+@@ -235,12 +235,10 @@ def test_cached_association_reads_logical_inputs_from_each_owner
+       first_reference = AliasedRouteComment.new(route_fk: first.id)
+       second_reference = AliasedRouteComment.new(route_fk: second.id)
+ 
+-      Post.with_connection do |connection|
+-        assert_equal first, first_reference.routed_post
+-        statement = reflection.association_scope_cache(Post, routes, connection)
+-        assert_equal second, second_reference.routed_post
+-        assert_same statement, reflection.association_scope_cache(Post, routes, connection)
+-      end
++      assert_equal first, first_reference.routed_post
++      statement = reflection.association_scope_cache(Post, routes)
++      assert_equal second, second_reference.routed_post
++      assert_same statement, reflection.association_scope_cache(Post, routes)
+     end
+   end
+ 
+@@ -327,12 +325,10 @@ def test_cached_association_loads_bind_each_owners_constraint_values
+       routes = reflection.association_route_chain(origin_class: Member, destination_class: Sponsor)
+ 
+       each_statement_mode do
+-        Sponsor.with_connection do |connection|
+-          assert_equal first_target, first.reload_sponsor
+-          statement = reflection.association_scope_cache(Sponsor, routes, connection)
+-          assert_equal second_target, second.reload_sponsor
+-          assert_same statement, reflection.association_scope_cache(Sponsor, routes, connection)
+-        end
++        assert_equal first_target, first.reload_sponsor
++        statement = reflection.association_scope_cache(Sponsor, routes)
++        assert_equal second_target, second.reload_sponsor
++        assert_same statement, reflection.association_scope_cache(Sponsor, routes)
+       end
+     end
+   end
+diff --git a/activerecord/test/cases/associations/has_one_through_associations_test.rb b/activerecord/test/cases/associations/has_one_through_associations_test.rb
+index 59e377a179..d0d2f147aa 100644
+--- a/activerecord/test/cases/associations/has_one_through_associations_test.rb
++++ b/activerecord/test/cases/associations/has_one_through_associations_test.rb
+@@ -405,24 +405,6 @@ def test_has_one_through_belongs_to_should_update_when_the_through_foreign_key_c
+     assert_equal dashboards(:second), minivan.dashboard
+   end
+ 
+-  def test_has_one_through_belongs_to_stale_state_wraps_only_the_foreign_key_value
+-    minivan = minivans(:cool_first)
+-    proxy = minivan.association(:dashboard)
+-
+-    assert_equal [minivan.speedometer_id], proxy.send(:stale_state)
+-
+-    # The second round runs on warm call sites.
+-    counts = 2.times.map do
+-      before = GC.stat(:total_allocated_objects)
+-      proxy.send(:stale_state)
+-      GC.stat(:total_allocated_objects) - before
+-    end
+-    assert_equal 1, counts.last
+-
+-    minivan.speedometer_id = nil
+-    assert_nil proxy.send(:stale_state)
+-  end
+-
+   def test_has_one_through_belongs_to_setting_belongs_to_foreign_key_after_nil_target_loaded
+     minivan = Minivan.new
+ 
+diff --git a/activerecord/test/cases/attribute_methods/time_zone_converter_test.rb b/activerecord/test/cases/attribute_methods/time_zone_converter_test.rb
+index daa4faff9b..f42afdd9db 100644
+--- a/activerecord/test/cases/attribute_methods/time_zone_converter_test.rb
++++ b/activerecord/test/cases/attribute_methods/time_zone_converter_test.rb
+@@ -17,37 +17,6 @@ def test_comparison_with_date_time_type
+           assert_not_equal value, "foo"
+         end
+ 
+-        def test_time_zone_aware_model_default_attributes_are_shareable
+-          timezone_aware_topic = Class.new(ActiveRecord::Base) do
+-            self.table_name = "topics"
+-            self.time_zone_aware_attributes = true
+-          end
+-
+-          assert_instance_of TimeZoneConverter, timezone_aware_topic.type_for_attribute(:written_on)
+-          assert Ractor.shareable?(timezone_aware_topic._default_attributes)
+-        end
+-
+-        def test_unfrozen_subtype_stays_unfrozen
+-          subtype = ActiveRecord::Type::DateTime.new
+-          converter = TimeZoneConverter.new(subtype)
+-
+-          assert_not_predicate converter, :frozen?
+-          assert_not_predicate subtype, :frozen?
+-        end
+-
+-        def test_subclass_with_its_own_state_stays_unfrozen
+-          subclass = Class.new(TimeZoneConverter) do
+-            def cast(value)
+-              @last_value = value
+-              super
+-            end
+-          end
+-          converter = subclass.new(ActiveRecord::Type::DateTime.new.freeze)
+-
+-          assert_not_predicate converter, :frozen?
+-          assert_nothing_raised { converter.cast("2026-11-03 12:00:00") }
+-        end
+-
+         def test_time_attributes_with_fixed_date_normalization
+           old_time_zone = Time.zone
+ 
+diff --git a/activerecord/test/cases/attribute_methods_test.rb b/activerecord/test/cases/attribute_methods_test.rb
+index 93e03bf164..9eccc789d6 100644
+--- a/activerecord/test/cases/attribute_methods_test.rb
++++ b/activerecord/test/cases/attribute_methods_test.rb
+@@ -397,27 +397,6 @@ def setup
+     assert_equal Topic.column_names, Topic.instantiate(topic.attributes_for_database).attributes.keys
+   end
+ 
+-  test "attributes_for_database serializes the attributes the record had when it was called" do
+-    topic = Topic.new(title: "title", author_name: "David")
+-    title = Object.new
+-    title.define_singleton_method(:to_s) { topic.author_name = "Mary"; "title" }
+-    topic.title = title
+-
+-    assert_equal "David", topic.attributes_for_database["author_name"]
+-    assert_equal "Mary", topic.author_name
+-  end
+-
+-  test "attributes_before_type_cast returns the attributes the record had when it was called" do
+-    topic = nil
+-    klass = Class.new(Topic) do
+-      attribute :title, default: -> { topic.author_name = "Mary"; "title" }
+-    end
+-    topic = klass.new(author_name: "David")
+-
+-    assert_equal "David", topic.attributes_before_type_cast["author_name"]
+-    assert_equal "Mary", topic.author_name
+-  end
+-
+   test "read attributes after type cast on a date" do
+     tz = "Pacific Time (US & Canada)"
+ 
+diff --git a/activerecord/test/cases/delegated_type_test.rb b/activerecord/test/cases/delegated_type_test.rb
+index 0cc46bd638..b541435ee6 100644
+--- a/activerecord/test/cases/delegated_type_test.rb
++++ b/activerecord/test/cases/delegated_type_test.rb
+@@ -47,23 +47,6 @@ class DelegatedTypeTest < ActiveRecord::TestCase
+     assert_predicate @entry_with_comment.entryable_name, :comment?
+   end
+ 
+-  test "delegated type name with custom foreign_type" do
+-    assert_equal "message", @entry_with_message.thing_name
+-    assert_equal "post", @entry_with_post.thing_name
+-    assert_predicate @entry_with_post.thing_name, :post?
+-  end
+-
+-  test "delegated type name uses the current delegated class" do
+-    @entry_with_message.entryable_type = "Comment"
+-    assert_equal "comment", @entry_with_message.entryable_name
+-
+-    def @entry_with_message.entryable_class
+-      Post
+-    end
+-    assert_equal "post", @entry_with_message.entryable_name
+-    assert_equal "comment", @entry_with_message.thing_name
+-  end
+-
+   test "delegated type predicates" do
+     assert_predicate @entry_with_message, :message?
+     assert_not @entry_with_message.comment?
+@@ -130,15 +113,5 @@ def @entry_with_message.entryable_class
+   test "builder method" do
+     assert_respond_to Entry.new, :build_entryable
+     assert_equal Message, Entry.new(entryable_type: "Message").build_entryable.class
+-
+-    entry = Entry.new(entryable_type: "Message")
+-    def entry.entryable_class
+-      Comment
+-    end
+-
+-    comment = entry.build_entryable(body: "Hello world!")
+-    assert_instance_of Comment, comment
+-    assert_equal "Hello world!", comment.body
+-    assert_same comment, entry.entryable
+   end
+ end
+diff --git a/activerecord/test/cases/relation/merging_test.rb b/activerecord/test/cases/relation/merging_test.rb
+index 09ec241ece..29f1866e01 100644
+--- a/activerecord/test/cases/relation/merging_test.rb
++++ b/activerecord/test/cases/relation/merging_test.rb
+@@ -13,17 +13,6 @@
+ class RelationMergingTest < ActiveRecord::TestCase
+   fixtures :developers, :comments, :authors, :author_addresses, :posts, :ratings
+ 
+-  def test_merge_relation_without_values
+-    relation = Post.where(id: 1).where(id: 1)
+-    assert_equal Post.where(id: 1).to_sql, relation.merge(Post.all).to_sql
+-
+-    relation = Post.group(:id).having("id > 0")
+-    assert_equal relation.to_sql, relation.having("id > 0").merge(Post.all).to_sql
+-
+-    assert_predicate Post.all.merge(Post.none.only(:order)), :null_relation?
+-    assert_empty Post.all.merge(Post.none.except(:where))
+-  end
+-
+   def test_merge_in_clause
+     david, mary, bob = authors = authors(:david, :mary, :bob)
+ 
+diff --git a/activerecord/test/cases/relation/where_clause_test.rb b/activerecord/test/cases/relation/where_clause_test.rb
+index 93bc430547..90378adbf7 100644
+--- a/activerecord/test/cases/relation/where_clause_test.rb
++++ b/activerecord/test/cases/relation/where_clause_test.rb
+@@ -220,14 +220,6 @@ class WhereClauseTest < ActiveRecord::TestCase
+       assert_equal expected, where_clause.ast
+     end
+ 
+-    test "ast of a single predicate" do
+-      predicate = table["id"].in([1, 2, 3])
+-
+-      assert_same predicate, WhereClause.new([predicate]).ast
+-      assert_equal Arel::Nodes::Grouping.new(Arel.sql("foo = bar")), WhereClause.new([Arel.sql("foo = bar")]).ast
+-      assert_equal Arel::Nodes::And.new([]), WhereClause.new([""]).ast
+-    end
+-
+     test "ast removes any empty strings" do
+       where_clause = WhereClause.new([table["id"].in([1, 2, 3])])
+       where_clause_with_empty = WhereClause.new([table["id"].in([1, 2, 3]), Arel.sql("")])
+diff --git a/activerecord/test/cases/scoping/named_scoping_test.rb b/activerecord/test/cases/scoping/named_scoping_test.rb
+index dda2cb37af..ffec075c3a 100644
+--- a/activerecord/test/cases/scoping/named_scoping_test.rb
++++ b/activerecord/test/cases/scoping/named_scoping_test.rb
+@@ -221,24 +221,6 @@ def test_scopes_body_is_a_callable
+     assert_equal "The scope body needs to be callable.", e.message
+   end
+ 
+-  def test_scope_arguments_follow_the_scope_body
+-    klass = Class.new(Post) do
+-      scope :approved, -> { where(approved: true) }
+-      scope :loose, proc { where(approved: true) }
+-      scope :keywordless, ->(**nil) { where(approved: true) }
+-    end
+-
+-    wrong_number = "wrong number of arguments (given 1, expected 0)"
+-    assert_equal wrong_number, assert_raises(ArgumentError) { klass.approved(1) }.message
+-    assert_equal wrong_number, assert_raises(ArgumentError) { klass.approved(approved: false) }.message
+-    assert_equal wrong_number, assert_raises(ArgumentError) { klass.all.approved(1) }.message
+-    assert_equal "no keywords accepted", assert_raises(ArgumentError) { klass.keywordless(approved: false) }.message
+-    assert_equal "no keywords accepted", assert_raises(ArgumentError) { klass.all.keywordless(approved: false) }.message
+-    assert_equal klass.approved.to_sql, klass.keywordless.to_sql
+-    assert_equal klass.approved.to_sql, klass.loose(1, approved: false).to_sql
+-    assert_equal klass.approved.to_sql, klass.all.loose(1).to_sql
+-  end
+-
+   def test_scopes_name_is_relation_method
+     conflicts = [
+       :records,
+diff --git a/activerecord/test/cases/statement_cache_test.rb b/activerecord/test/cases/statement_cache_test.rb
+index a5131c5675..1b417895dd 100644
+--- a/activerecord/test/cases/statement_cache_test.rb
++++ b/activerecord/test/cases/statement_cache_test.rb
+@@ -186,13 +186,6 @@ def test_statement_cache_values_differ
+       assert_not_equal first_books, additional_books
+     end
+ 
+-    if ActiveRecord::Base.lease_connection.prepared_statements
+-      def test_cached_prepared_queries_return_frozen_sql
+-        query, binds = @connection.cacheable_query(StatementCache, Book.where(name: "my book").arel)
+-        assert_predicate query.sql_for(binds, @connection), :frozen?
+-      end
+-    end
+-
+     def test_unprepared_statements_dont_share_a_cache_with_prepared_statements
+       Book.create(name: "my book")
+       Book.create(name: "my other book")
+diff --git a/activerecord/test/cases/timestamp_test.rb b/activerecord/test/cases/timestamp_test.rb
+index c8ba1e5905..b855d45ac8 100644
+--- a/activerecord/test/cases/timestamp_test.rb
++++ b/activerecord/test/cases/timestamp_test.rb
+@@ -300,40 +300,6 @@ def change_name; end
+     assert_equal @previously_updated_at, @developer.updated_at
+   end
+ 
+-  def test_updating_a_changed_record_reads_the_current_time_once
+-    time = Time.now.utc.change(usec: 0)
+-
+-    assert_called(Developer, :current_time_from_proper_timezone, returns: time) do
+-      @developer.update!(name: "Jack Bauer")
+-    end
+-
+-    assert_equal time, @developer.updated_at
+-  end
+-
+-  def test_updating_a_changed_record_writes_the_same_time_to_every_update_timestamp
+-    @developer.update!(name: "Jack Bauer")
+-
+-    assert_equal @developer.updated_at, @developer.updated_on
+-  end
+-
+-  def test_updating_a_record_whose_before_update_callback_restores_the_timestamp_updates_it
+-    klass = Class.new(ActiveRecord::Base) do
+-      self.table_name = "developers"
+-
+-      include Developer::TimestampAliases
+-
+-      before_update { self.updated_at = updated_at_in_database }
+-    end
+-
+-    developer = klass.find(@developer.id)
+-
+-    travel(1.second) do
+-      developer.update!(name: "Jack Bauer")
+-    end
+-
+-    assert_not_equal @previously_updated_at, developer.reload.updated_at
+-  end
+-
+   def test_saving_a_record_with_a_belongs_to_that_specifies_touching_the_parent_should_update_the_parent_updated_at
+     pet   = Pet.first
+     owner = pet.owner
+diff --git a/activerecord/test/cases/type/type_map_test.rb b/activerecord/test/cases/type/type_map_test.rb
+index 28410e92e0..f5aed062d0 100644
+--- a/activerecord/test/cases/type/type_map_test.rb
++++ b/activerecord/test/cases/type/type_map_test.rb
+@@ -204,74 +204,6 @@ def test_fetch_yields_args
+         assert_equal "bar-1-2-3", mapping.fetch("bar", 1, 2, 3) { |*args| args.join("-") }
+       end
+ 
+-      def test_fetch_result_type_matches_fetch_without_sql_type
+-        mapping = HashLookupTypeMap.new
+-        mapping.register_type("numeric") { |_, modifier, sql_type| +"numeric(#{modifier}, #{sql_type.inspect})" }
+-
+-        type = mapping.fetch_result_type("numeric", 5)
+-
+-        assert_equal 'numeric(5, "")', type
+-        assert_same type, mapping.fetch("numeric", 5, "")
+-        assert_same type, mapping.fetch_result_type("numeric", 5)
+-        assert_equal 'numeric(6, "")', mapping.fetch_result_type("numeric", 6)
+-        assert_equal "fallback", mapping.fetch_result_type("missing", 5) { "fallback" }
+-      end
+-
+-      def test_fetch_result_type_after_register_and_clear
+-        mapping = HashLookupTypeMap.new
+-        mapping.register_type("numeric", "old")
+-        assert_equal "old", mapping.fetch_result_type("numeric", 5)
+-
+-        mapping.register_type("numeric", "new")
+-        assert_equal "new", mapping.fetch_result_type("numeric", 5)
+-
+-        mapping.clear
+-        assert_equal "fallback", mapping.fetch_result_type("numeric", 5) { "fallback" }
+-        mapping.register_type("numeric", "newest")
+-        assert_equal "newest", mapping.fetch_result_type("numeric", 5)
+-      end
+-
+-      def test_result_type_keys_belong_to_the_type_map
+-        mapping = HashLookupTypeMap.new
+-        mapping.register_type("numeric", "decimal")
+-        mapping.fetch_result_type("numeric", 5)
+-        keys = mapping.instance_variable_get(:@result_type_keys)
+-
+-        assert_equal [5], keys.keys
+-        assert_empty HashLookupTypeMap.new.instance_variable_get(:@result_type_keys).keys
+-
+-        mapping.clear
+-        assert_empty keys.keys
+-      end
+-
+-      def test_failed_result_type_lookups_retain_no_keys
+-        mapping = HashLookupTypeMap.new
+-        mapping.register_type("numeric") { raise ArgumentError }
+-
+-        3.times do |modifier|
+-          assert_raises(ArgumentError) { mapping.fetch_result_type("numeric", modifier) }
+-        end
+-        assert_raises(ArgumentError) { mapping.fetch_result_type("missing", 3) { raise ArgumentError } }
+-
+-        assert_empty mapping.instance_variable_get(:@result_type_keys).keys
+-      end
+-
+-      def test_blocks_mutating_their_arguments_do_not_change_the_result_type_key
+-        mapping = HashLookupTypeMap.new
+-        calls = 0
+-        mapping.register_type("numeric") do |_, *args|
+-          calls += 1
+-          args.clear
+-          "decimal"
+-        end
+-
+-        assert_equal "decimal", mapping.fetch_result_type("numeric", 5)
+-        assert_equal "decimal", mapping.fetch_result_type("numeric", 5)
+-        assert_equal "missing", mapping.fetch_result_type("other", 5) { |*args| args.clear; "missing" }
+-        assert_equal "missing", mapping.fetch_result_type("other", 5) { flunk "the cached type was not used" }
+-        assert_equal 1, calls
+-      end
+-
+       private
+         def klass
+           HashLookupTypeMap
+diff --git a/activerecord/test/cases/yaml_serialization_test.rb b/activerecord/test/cases/yaml_serialization_test.rb
+index 5a8899fbe6..76ad181b10 100644
+--- a/activerecord/test/cases/yaml_serialization_test.rb
++++ b/activerecord/test/cases/yaml_serialization_test.rb
+@@ -99,26 +99,6 @@ def test_types_of_virtual_columns_are_not_changed_on_round_trip
+     assert_equal 5, dumped.posts_count
+   end
+ 
+-  def test_selected_alias_read_through_becomes_keeps_its_name_on_round_trip
+-    topic = Topic.select("topics.*, 'selected' AS extra_title").first
+-    model = Class.new(Topic) { attribute :extra_title, :string }
+-
+-    assert_not_predicate topic, :changed?
+-    assert_equal "selected", topic.becomes(model).extra_title
+-    assert_equal "selected", YAML.unsafe_load(YAML.dump(topic))[:extra_title]
+-  end
+-
+-  def test_first_read_after_a_dirty_check_does_not_cache_a_mutable_attribute_name
+-    topic = Topic.first
+-    name = +"title"
+-
+-    assert_not_predicate topic, :changed?
+-    title = topic.read_attribute(name)
+-    name.replace("other")
+-
+-    assert_equal title, YAML.unsafe_load(YAML.dump(topic)).title
+-  end
+-
+   def test_a_yaml_version_is_provided_for_future_backwards_compat
+     coder = {}
+     Topic.first.encode_with(coder)
+diff --git a/activestorage/app/models/active_storage/blob/representable.rb b/activestorage/app/models/active_storage/blob/representable.rb
+index 59a38439d4..e4a73ea3fd 100644
+--- a/activestorage/app/models/active_storage/blob/representable.rb
++++ b/activestorage/app/models/active_storage/blob/representable.rb
+@@ -194,9 +194,8 @@ def default_variant_format
+     end
+ 
+     def format
+-      extension = filename.extension
+-      if extension.present? && Marcel::MimeType.for(extension: extension) == content_type
+-        extension
++      if filename.extension.present? && Marcel::MimeType.for(extension: filename.extension) == content_type
++        filename.extension
+       else
+         Marcel::Magic.new(content_type.to_s).extensions.first
+       end
+diff --git a/activesupport/lib/active_support/core_ext/hash/slice.rb b/activesupport/lib/active_support/core_ext/hash/slice.rb
+index c70ff8936e..334db2583d 100644
+--- a/activesupport/lib/active_support/core_ext/hash/slice.rb
++++ b/activesupport/lib/active_support/core_ext/hash/slice.rb
+@@ -28,10 +28,6 @@ def slice!(*keys)
+   # ```
+   #: (*top) -> Hash[K, V]
+   def extract!(*keys)
+-    result = self.class.new
+-    keys.each do |key|
+-      result[key] = delete(key) if has_key?(key)
+-    end
+-    result
++    keys.each_with_object(self.class.new) { |key, result| result[key] = delete(key) if has_key?(key) }
+   end
+ end
+diff --git a/activesupport/lib/active_support/core_ext/module/attribute_accessors_per_thread.rb b/activesupport/lib/active_support/core_ext/module/attribute_accessors_per_thread.rb
+index 40c72ed9b7..63874e36c9 100644
+--- a/activesupport/lib/active_support/core_ext/module/attribute_accessors_per_thread.rb
++++ b/activesupport/lib/active_support/core_ext/module/attribute_accessors_per_thread.rb
+@@ -52,13 +52,11 @@ def thread_mattr_reader(*syms, instance_reader: true, instance_accessor: true, d
+       raise NameError.new("invalid attribute name: #{sym}") unless /^[_A-Za-z]\w*$/.match?(sym)
+ 
+       # The following generated method concatenates `object_id` because we want
+-      # subclasses to maintain independent values. The key for this module is
+-      # a frozen literal, so reading or writing it doesn't build a String.
+-      key = "attr_#{sym}_#{object_id}"
++      # subclasses to maintain independent values.
+       if default.nil?
+         class_eval(<<~RUBY, __FILE__, __LINE__ + 1)
+           def self.#{sym}
+-            key = object_id == #{object_id} ? "#{key}".freeze : "attr_#{sym}_\#{object_id}"
++            key = "attr_#{sym}_\#{object_id}"
+             ::ActiveSupport::IsolatedExecutionState[key]
+           end
+         RUBY
+@@ -68,7 +66,7 @@ def self.#{sym}
+ 
+         class_eval(<<~RUBY, __FILE__, __LINE__ + 1)
+           def self.#{sym}
+-            key = object_id == #{object_id} ? "#{key}".freeze : "attr_#{sym}_\#{object_id}"
++            key = "attr_#{sym}_\#{object_id}"
+             value = ::ActiveSupport::IsolatedExecutionState[key]
+ 
+             if value.nil? && !::ActiveSupport::IsolatedExecutionState.key?(key)
+@@ -119,12 +117,10 @@ def thread_mattr_writer(*syms, instance_writer: true, instance_accessor: true) #
+       raise NameError.new("invalid attribute name: #{sym}") unless /^[_A-Za-z]\w*$/.match?(sym)
+ 
+       # The following generated method concatenates `object_id` because we want
+-      # subclasses to maintain independent values. The key for this module is
+-      # a frozen literal, so reading or writing it doesn't build a String.
+-      key = "attr_#{sym}_#{object_id}"
++      # subclasses to maintain independent values.
+       class_eval(<<~RUBY, __FILE__, __LINE__ + 1)
+         def self.#{sym}=(obj)
+-          key = object_id == #{object_id} ? "#{key}".freeze : "attr_#{sym}_\#{object_id}"
++          key = "attr_#{sym}_\#{object_id}"
+           ::ActiveSupport::IsolatedExecutionState[key] = obj
+         end
+       RUBY
+diff --git a/activesupport/lib/active_support/hash_with_indifferent_access.rb b/activesupport/lib/active_support/hash_with_indifferent_access.rb
+index 6396136b20..9e58709c45 100644
+--- a/activesupport/lib/active_support/hash_with_indifferent_access.rb
++++ b/activesupport/lib/active_support/hash_with_indifferent_access.rb
+@@ -242,12 +242,8 @@ def assoc(key)
+     # counters.fetch(:bar) { |key| 0 } # => 0
+     # counters.fetch(:zoo)           # => KeyError: key not found: "zoo"
+     # ```
+-    def fetch(key, default = (no_default = true; nil))
+-      if no_default
+-        super(convert_key(key))
+-      else
+-        super(convert_key(key), default)
+-      end
++    def fetch(key, *extras)
++      super(convert_key(key), *extras)
+     end
+ 
+     # Same as `Hash#dig` where the key passed as argument can be
+diff --git a/activesupport/lib/active_support/message_encryptor.rb b/activesupport/lib/active_support/message_encryptor.rb
+index f462762f7c..88aeaffb53 100644
+--- a/activesupport/lib/active_support/message_encryptor.rb
++++ b/activesupport/lib/active_support/message_encryptor.rb
+@@ -189,10 +189,7 @@ def initialize(secret, sign_secret = nil, **options)
+       super(**options)
+       @secret = secret
+       @cipher = options[:cipher] || self.class.default_cipher
+-      cipher = new_cipher
+-      @aead_mode = cipher.authenticated?
+-      @length_of_encoded_iv = length_after_encode(cipher.iv_len)
+-      @length_of_encoded_auth_tag = length_after_encode(AUTH_TAG_LENGTH)
++      @aead_mode = new_cipher.authenticated?
+       @verifier = if !@aead_mode
+         MessageVerifier.new(sign_secret || secret, **options, serializer: NullSerializer)
+       end
+@@ -309,6 +306,7 @@ def encrypt(data)
+       end
+ 
+       def decrypt(encrypted_message)
++        cipher = new_cipher
+         encrypted_data, iv, auth_tag = extract_parts(encrypted_message)
+ 
+         # Currently the OpenSSL bindings do not raise an error if auth_tag is
+@@ -318,7 +316,6 @@ def decrypt(encrypted_message)
+           throw :invalid_message_format, "truncated auth_tag"
+         end
+ 
+-        cipher = new_cipher
+         cipher.decrypt
+         cipher.key = @secret
+         cipher.iv  = iv
+diff --git a/activesupport/lib/active_support/notifications/fanout.rb b/activesupport/lib/active_support/notifications/fanout.rb
+index 76788102c1..f3d1cd03dd 100644
+--- a/activesupport/lib/active_support/notifications/fanout.rb
++++ b/activesupport/lib/active_support/notifications/fanout.rb
+@@ -381,16 +381,14 @@ def finish_with_values(_name, _id, _payload)
+       include FanoutIteration
+ 
+       def build_handle(name, id, payload)
+-        groups = groups_for(name)
++        groups = groups_for(name).map do |group_klass, grouped_listeners|
++          group_klass.new(grouped_listeners, name, id, payload)
++        end
+ 
+         if groups.empty?
+           NullHandle
+         else
+-          instances = []
+-          groups.each do |group_klass, grouped_listeners|
+-            instances << group_klass.new(grouped_listeners, name, id, payload)
+-          end
+-          Handle.new(name, id, instances, payload)
++          Handle.new(name, id, groups, payload)
+         end
+       end
+ 
+diff --git a/activesupport/lib/active_support/ordered_options.rb b/activesupport/lib/active_support/ordered_options.rb
+index a6ae471906..9d9b8e86b7 100644
+--- a/activesupport/lib/active_support/ordered_options.rb
++++ b/activesupport/lib/active_support/ordered_options.rb
+@@ -38,7 +38,8 @@ module ActiveSupport
+   # ```
+   #
+   class OrderedOptions < Hash
+-    alias_method :_get, :[] # :nodoc:
++    alias_method :_get, :[] # preserve the original #[] method
++    protected :_get # make it protected
+ 
+     def []=(key, value)
+       super(key.to_sym, value)
+diff --git a/activesupport/lib/active_support/subscriber.rb b/activesupport/lib/active_support/subscriber.rb
+index ed68a94a4b..120918b7df 100644
+--- a/activesupport/lib/active_support/subscriber.rb
++++ b/activesupport/lib/active_support/subscriber.rb
+@@ -84,11 +84,6 @@ def subscribers
+         @@subscribers ||= []
+       end
+ 
+-      # Method names for the String patterns attached on this class, frozen and
+-      # replaced on change so that it can be read concurrently and from other
+-      # Ractors.
+-      attr_reader :event_method_names # :nodoc:
+-
+       private
+         attr_reader :subscriber, :notifier, :namespace
+ 
+@@ -100,9 +95,6 @@ def add_event_subscriber(event) # :doc:
+           # Don't add multiple subscribers (e.g. if methods are redefined).
+           return if pattern_subscribed?(pattern)
+ 
+-          if pattern.instance_of?(String) && (dot = pattern.index("."))
+-            @event_method_names = (@event_method_names || {}).merge(pattern => pattern[0, dot].to_sym).freeze
+-          end
+           subscriber.patterns[pattern] = notifier.subscribe(pattern, subscriber)
+         end
+ 
+@@ -115,7 +107,6 @@ def remove_event_subscriber(event) # :doc:
+ 
+           notifier.unsubscribe(subscriber.patterns[pattern])
+           subscriber.patterns.delete(pattern)
+-          @event_method_names = @event_method_names.except(pattern).freeze if @event_method_names&.key?(pattern)
+         end
+ 
+         def find_attached_subscriber
+@@ -148,8 +139,8 @@ def initialize
+     end
+ 
+     def call(event)
+-      name = event.name
+-      send(self.class.event_method_names&.[](name) || name[0, name.index(".")], event)
++      method = event.name[0, event.name.index(".")]
++      send(method, event)
+     end
+   end
+ end
+diff --git a/activesupport/test/message_encryptor_test.rb b/activesupport/test/message_encryptor_test.rb
+index e5bd823da6..21c72e8807 100644
+--- a/activesupport/test/message_encryptor_test.rb
++++ b/activesupport/test/message_encryptor_test.rb
+@@ -127,14 +127,6 @@ def test_aead_mode_encryption
+     assert_equal @data, encryptor.decrypt_and_verify(message)
+   end
+ 
+-  test "rejects malformed encrypted messages before building a decrypt cipher" do
+-    encryptor = ActiveSupport::MessageEncryptor.new(@secret, cipher: "aes-256-gcm")
+-
+-    assert_not_called(encryptor, :new_cipher) do
+-      assert_aead_not_decrypted(encryptor, "invalid format")
+-    end
+-  end
+-
+   def test_aead_mode_with_hmac_cbc_cipher_text
+     encryptor = ActiveSupport::MessageEncryptor.new(@secret, cipher: "aes-256-gcm")
+ 
+@@ -187,14 +179,6 @@ def test_inspect_does_not_show_secrets
+     end
+   end
+ 
+-  test "a short secret raises when encrypting or decrypting, not on initialize" do
+-    encryptor = ActiveSupport::MessageEncryptor.new("short", cipher: "aes-256-gcm")
+-    assert_raise(ArgumentError) { encryptor.encrypt_and_sign("alice") }
+-
+-    valid_message = ActiveSupport::MessageEncryptor.new(@secret, cipher: "aes-256-gcm").encrypt_and_sign("alice")
+-    assert_raise(ArgumentError) { encryptor.decrypt_and_verify(valid_message) }
+-  end
+-
+   def test_invalid_base64_argument
+     assert_not_decrypted("jrcc<!--esi-->rkls<!--esx-->tyx9")
+   end
+diff --git a/activesupport/test/subscriber_test.rb b/activesupport/test/subscriber_test.rb
+index 1af544d1bc..65e42670b8 100644
+--- a/activesupport/test/subscriber_test.rb
++++ b/activesupport/test/subscriber_test.rb
+@@ -148,84 +148,4 @@ def test_publish_event_preserve_units
+ 
+     assert_in_delta event.duration / 1_000.0, computed_duration, 0.05
+   end
+-
+-  def test_dispatches_to_handlers_named_like_internal_state
+-    handled = []
+-    subscriber = Class.new(ActiveSupport::Subscriber) do
+-      define_method(:event_method_names) { |event| handled << [:event_method_names, event.name] }
+-      define_method(:open_party) { |event| handled << [:open_party, event.name] }
+-    end
+-    subscriber.attach_to :doodle
+-
+-    ActiveSupport::Notifications.instrument("event_method_names.doodle")
+-    ActiveSupport::Notifications.instrument("open_party.doodle")
+-
+-    assert_equal [[:event_method_names, "event_method_names.doodle"], [:open_party, "open_party.doodle"]], handled
+-  ensure
+-    subscriber.detach_from :doodle
+-  end
+-
+-  def test_dispatches_on_the_event_name_before_its_first_dot
+-    handled = []
+-    subscriber = Class.new(ActiveSupport::Subscriber) do
+-      define_method(:open) { |event| handled << [:open, event.name] }
+-      define_method(:"open.party") { |event| handled << [:"open.party", event.name] }
+-    end
+-    subscriber.attach_to :doodle
+-
+-    ActiveSupport::Notifications.instrument("open.party.doodle")
+-
+-    assert_equal [[:open, "open.party.doodle"]], handled
+-  ensure
+-    subscriber.detach_from :doodle
+-  end
+-
+-  def test_attaches_and_detaches_subscribers_with_regexp_patterns
+-    handled = []
+-    subscriber = Class.new(ActiveSupport::Subscriber) do
+-      def self.prepare_pattern(event) = /\A#{event}\.doodle\z/
+-      define_method(:open_party) { |event| handled << event.name }
+-    end
+-    subscriber.attach_to :doodle
+-
+-    ActiveSupport::Notifications.instrument("open_party.doodle")
+-    subscriber.detach_from :doodle
+-    ActiveSupport::Notifications.instrument("open_party.doodle")
+-
+-    assert_equal ["open_party.doodle"], handled
+-  ensure
+-    subscriber.detach_from :doodle
+-  end
+-
+-  def test_event_method_names_stay_shareable_with_string_subclass_patterns
+-    pattern_class = Class.new(String)
+-    handled = []
+-    subscriber = Class.new(ActiveSupport::Subscriber) do
+-      define_singleton_method(:prepare_pattern) { |event| pattern_class.new("#{event}.doodle") }
+-      define_method(:open_party) { |event| handled << event.name }
+-    end
+-    subscriber.attach_to :doodle
+-
+-    ActiveSupport::Notifications.instrument("open_party.doodle")
+-
+-    assert_equal ["open_party.doodle"], handled
+-    assert Ractor.shareable?(subscriber.event_method_names)
+-  ensure
+-    subscriber.detach_from :doodle
+-  end
+-
+-  def test_subscriber_that_skips_super_in_initialize_receives_events_when_subscribed_directly
+-    handled = []
+-    subscriber = Class.new(ActiveSupport::Subscriber) do
+-      def initialize; end
+-      define_method(:hello) { |event| handled << event.name }
+-    end
+-
+-    subscription = ActiveSupport::Notifications.subscribe("hello.manual", subscriber.new)
+-    ActiveSupport::Notifications.instrument("hello.manual")
+-
+-    assert_equal ["hello.manual"], handled
+-  ensure
+-    ActiveSupport::Notifications.unsubscribe(subscription)
+-  end
+ end
