@@ -14,7 +14,7 @@ depends_on: []
 stacked_on:
 alternative_of:
 impact: "Priced from census 16 profiles: tables_in_string took 7.87% of Lobsters' story.json, over 1% in 2 of 130 operations, both in one app. #61076 made that page 1.52% dearer (A/A 0.05). Measured on this head, Ruby 4.1.0 interpreter instructions per request: story.json -4.36% (A/A 0.06), story -1.04% (0.13); comment preview +0.19% (0.11); the other eight Lobsters operations inside A/A. Per call, a query with a string join and a reference: -3.1% interpreter, -6.5% YJIT (400 warmup calls), -6.5% ZJIT (100), flat windows. Ten chained writes, which never call it, +0.18% ZJIT (A/A 0.02). Scans string joins for includes with references, and complex order terms for limited eager loads. Objects: story +2.10 (A/A 2.00), otherwise inside A/A. No wall time measured; no JIT run of whole requests."
-evidence: [bench/upstream/census16/branches-20261230.tar.xz, bench/upstream/census16/percall-20261230.tar.xz, bench/upstream/census16/table-names.patch, bench/upstream/census16/table_names.rb]
+evidence: [bench/upstream/census16/branches-20261230.tar.xz, bench/upstream/census16/percall-20261230.tar.xz, bench/upstream/census16/table-names.patch, bench/upstream/census16/table_names.rb, bench/upstream/census16/read-20270102.tar.xz]
 rank:
 risky: true
 state: held

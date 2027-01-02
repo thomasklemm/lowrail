@@ -13,7 +13,7 @@ depends_on: []
 stacked_on:
 alternative_of:
 impact: "Withdrawn head; these savings do not support a proposal. Priced from census 16 profiles: references_eager_loaded_tables? took 8.44% of Lobsters' story.json, over 1% in 5 of 130 operations, nothing in the median one. This reduces the eager-loading checks that build joins from three to two. Measured on this head, Ruby 4.1.0 interpreter instructions per request: Lobsters story.json -2.80% (A/A 0.06), story -0.58% (0.13); Fizzy cards.json -0.87% (0.07), board -0.70% (0.07), cards -0.68% (0.05). Eight other operations rose 0.04-0.13% outside A/A. Per call, includes with a join and a reference to the joined table: -5% to -9% interpreter, -8% to -9% YJIT, -9% to -10% ZJIT, flat windows (string join under YJIT only after 100 warmup calls, not 400). No wall time measured; no JIT run of whole requests."
-evidence: [bench/upstream/census16/branches-20261230.tar.xz, bench/upstream/census16/percall-20261230.tar.xz, bench/upstream/census16/load-join-dependency.patch, bench/upstream/census16/eager_loading.rb]
+evidence: [bench/upstream/census16/branches-20261230.tar.xz, bench/upstream/census16/percall-20261230.tar.xz, bench/upstream/census16/load-join-dependency.patch, bench/upstream/census16/eager_loading.rb, bench/upstream/census16/read-20270102.tar.xz]
 rank:
 risky: true
 state: closed

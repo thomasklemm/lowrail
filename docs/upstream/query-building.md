@@ -1,5 +1,11 @@
 # QB1: how much of query building repeats, and what could be cached
 
+**2027-01-02:** On [Rails main](https://github.com/rails/rails/commit/5c688a301dc374936f143d706cebf3620df30ff6),
+the [SQLite probe](https://github.com/thomasklemm/lowrail-data/blob/927ce0d58ef12cecedef2f4a97b2c30aa5a8db36/bench/upstream/census16/read-20270102.tar.xz)
+warms the reader, then uses a fresh owner with an unloaded target and no counter cache. Only bare `to_a` reaches
+`association_scope_cache`. Bare `count`, `size` and `exists?` build Arel, as do all four after `where(sold: true)`.
+Before pricing a cache, count bare calls separately in apps. The November trace cannot distinguish these receivers by SQL.
+
 **2026-12-30:** Both association changes landed: [MB1](https://github.com/rails/rails/pull/59810) on November 26
 and [the cached reader](https://github.com/rails/rails/pull/59212) on December 23. The estimates below predate both.
 Neither covers bare `count`, `size` or `exists?`; the old totals include scoped calls that cannot use a shared statement.

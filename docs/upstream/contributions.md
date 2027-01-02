@@ -844,6 +844,11 @@ None.
   during its own query; the fix is known and unbuilt. Don't pass the answer to `preload_associations` either: gems override it
   with one argument. Too small, at about 0.1% of a request each: `Ractors.main?` per quoted name, `connection_lease` (a
   safety check) and `limits_per_record?`. Nothing submitted.
+  [January 2 replay](https://github.com/thomasklemm/lowrail-data/blob/927ce0d58ef12cecedef2f4a97b2c30aa5a8db36/bench/upstream/census16/read-20270102.tar.xz):
+  even within one load, reusing the first join tree lost a row when a scope changed its bind without changing the SQL template.
+  Keep ELM1 and EJD1 withdrawn. A different TIS1 scanner took 2.04% fewer interpreter instructions for two UTF-8 SQLite
+  loads on Ruby 4.0.10 (A/A 0.042%) but 3.87% more alternating UTF-8 and ISO-8859-1 (0.043%). Alternating on Ruby 4.1.0
+  took 1.73% fewer (0.035%). No app frequency or timing evidence. Keep it held. See also [QB1](query-building.md).
 
 - **[Census 15](rails-main-census-2026-12-22.md), 2026-12-22.** [AIP1](../../bench/upstream/pr-queue/items/AIP1.md)
   walks lazy attributes by name and slot. Opus approved `c03e56c62a`; Thomas has not reviewed it. The ten-row query

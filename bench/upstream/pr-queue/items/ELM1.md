@@ -13,7 +13,7 @@ depends_on: []
 stacked_on:
 alternative_of:
 impact: "Withdrawn head; these savings no longer support a proposal. Priced before building from census 16 profiles: references_eager_loaded_tables? took 8.44% of Lobsters' story.json, 4.51% and 4.31% of two Fizzy pages, over 1% in 5 of 130 operations and nothing in the median one. Measured on this head, Ruby 4.1.0 interpreter instructions per request: Lobsters story.json -5.61% (A/A 0.01), Fizzy board -2.78% (0.09), cards.json -2.69% (0.04), Lobsters story -1.26% (0.07), Fizzy cards -0.66% (0.05). Per call -10% to -18% interpreter, -17% to -18% YJIT, -18% to -19% ZJIT on includes with a join and a reference to the joined table. No wall time measured. Whole requests under YJIT ran only on the earlier head 5b724ea1ca and did not settle; ZJIT whole requests were not run."
-evidence: [bench/upstream/census16/branch-20261230.tar.xz, bench/upstream/census16/eager-loading.patch, bench/upstream/census16/eager_loading.rb]
+evidence: [bench/upstream/census16/branch-20261230.tar.xz, bench/upstream/census16/eager-loading.patch, bench/upstream/census16/eager_loading.rb, bench/upstream/census16/read-20270102.tar.xz]
 rank:
 risky: true
 state: superseded
